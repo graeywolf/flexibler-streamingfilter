@@ -8,7 +8,7 @@
 <style>
   :root {
     --bg: #121419; --card: #1c1f27; --line: #2c303b; --text: #e8e9ed;
-    --muted: #9aa0ad; --accent: #4fb3ff; --good: #5bd28a; --warn: #f2c14e; --star: #ffcc4d;
+    --muted: #9aa0ad; --accent: #4fb3ff; --good: #5bd28a; --bad: #ff6b6b; --warn: #f2c14e; --star: #ffcc4d;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -16,29 +16,31 @@
          background: var(--bg); color: var(--text); }
   header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 6px; }
   h1 { font-size: 19px; margin: 0; }
-  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
-           border-radius: 999px; padding: 7px 14px; cursor: pointer; }
-  button:hover { border-color: var(--muted); }
+  button, a.btnlink { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+  button:hover, a.btnlink:hover { border-color: var(--muted); }
   button.on { background: var(--accent); border-color: var(--accent); color: #06121c; font-weight: 600; }
-  a.btnlink { color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line);
-              border-radius: 999px; padding: 7px 14px; display: inline-block; }
   button.small { padding: 4px 10px; font-size: 13px; }
-  select, input[type=text], input[type=password], input[type=search], input[type=date] {
+  button.inc { background: rgba(91,210,138,.18); border-color: var(--good); color: var(--good); font-weight: 600; }
+  button.exc { background: rgba(255,107,107,.15); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+  select, input[type=text], input[type=password], input[type=search], input[type=date], textarea {
     font: inherit; font-size: 14px; color: inherit; background: var(--card); border: 1px solid var(--line);
     border-radius: 8px; padding: 6px 8px; min-width: 0; }
   input[type=date] { color-scheme: dark; }
+  textarea { width: 100%; min-height: 70px; font-size: 12px; }
   nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 6px 16px 10px;
         border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
   .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   .tabs button { white-space: nowrap; border-radius: 8px; }
   .tabs .cnt { opacity: .7; font-size: 12px; }
   .ctl { display: flex; flex-direction: column; gap: 8px; }
-  .ctl[hidden] { display: none; }
-  .seg { display: inline-flex; gap: 6px; }
+  .seg { display: inline-flex; gap: 6px; flex-wrap: wrap; }
   .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips button { white-space: nowrap; }
   .chips.wrap { flex-wrap: wrap; overflow: visible; }
   .chips .add { border-style: dashed; color: var(--muted); }
+  .legend { font-size: 12px; color: var(--muted); margin-top: -4px; }
+  .legend b.g { color: var(--good); } .legend b.r { color: var(--bad); }
   .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .tog { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted);
          border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; user-select: none; }
@@ -49,8 +51,10 @@
   #status { color: var(--muted); margin-bottom: 12px; min-height: 1.4em; font-size: 14px; }
   #status.err { color: var(--warn); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .grid.mini { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; margin-top: 10px; }
   .card { background: var(--card); border-radius: 10px; overflow: hidden; cursor: pointer;
           display: flex; flex-direction: column; border: 1px solid transparent; }
+  .grid.mini .card { background: var(--bg); }
   .card:hover { border-color: var(--line); }
   .card.dim .poster { opacity: .4; }
   .poster { aspect-ratio: 2/3; background: #262a34 center/cover no-repeat; position: relative; }
@@ -82,7 +86,7 @@
   .dlg { padding: 18px; overflow-y: auto; max-height: 90vh; }
   .dlg h2 { margin: 0 0 10px; font-size: 18px; }
   .dlg h3 { margin: 18px 0 8px; font-size: 15px; }
-  .row { display: flex; gap: 8px; align-items: center; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .row input { flex: 1; }
   .help { color: var(--muted); font-size: 13px; margin: 4px 0; }
   .help ol { padding-left: 20px; margin: 6px 0; }
@@ -100,19 +104,39 @@
   .existing { display: flex; flex-wrap: wrap; gap: 6px; }
   .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
   .detail { display: flex; gap: 16px; }
-  .detail img.p { width: 150px; border-radius: 8px; align-self: flex-start; }
+  .detail .pwrap { position: relative; align-self: flex-start; cursor: zoom-in; }
+  .detail .pwrap img { width: 150px; border-radius: 8px; display: block; }
+  .detail .pwrap span { position: absolute; bottom: 6px; right: 6px; background: rgba(0,0,0,.75); border-radius: 6px; padding: 1px 6px; font-size: 12px; }
   .detail .info { flex: 1; min-width: 0; }
   .detail .sub { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .detail .ratings { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .detail .ratings > span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 13px; }
   .detail .btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
   .detail .links a { display: inline-block; color: var(--accent); margin-right: 14px; margin-top: 6px; }
   .detail .upcoming { background: rgba(242,193,78,.1); border: 1px solid rgba(242,193,78,.35); color: var(--warn);
                       border-radius: 8px; padding: 6px 10px; font-size: 13px; margin: 8px 0; }
+  .provlinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+  .provlinks a { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--text); text-decoration: none; font-size: 11px; width: 64px; text-align: center; }
+  .provlinks img { width: 40px; height: 40px; border-radius: 9px; border: 2px solid transparent; }
+  .provlinks a.mine img { border-color: var(--good); }
+  .provlinks a.other { opacity: .5; }
+  .provlinks .deep { color: var(--good); }
   .trailer { position: relative; width: 100%; aspect-ratio: 16/9; margin-top: 12px; }
   .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
+  /* Bildergalerie */
+  #gallery { width: 100vw; height: 100vh; max-width: 100vw; max-height: 100vh; border: 0; border-radius: 0; background: #000; }
+  #gallery .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; height: 100%; scrollbar-width: none; }
+  #gallery .strip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; scroll-snap-align: center; }
+  #gallery .gbar { position: fixed; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+  #gallery .gbar > * { pointer-events: auto; }
+  #gallery .gnav { position: fixed; top: 50%; transform: translateY(-50%); font-size: 22px; padding: 10px 16px; background: rgba(0,0,0,.5); }
+  #gallery .gprev { left: 10px; } #gallery .gnext { right: 10px; }
+  #gallery .gcount { background: rgba(0,0,0,.6); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
   @media (max-width: 520px) {
     .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
     .detail { flex-direction: column; }
-    .detail img.p { width: 120px; }
+    .detail .pwrap img { width: 130px; }
+    #gallery .gnav { display: none; }
   }
 </style>
 </head>
@@ -131,16 +155,24 @@
     <button data-view="worth">Lohnt sich?</button>
   </div>
 
+  <div class="seg" id="typeSeg">
+    <button data-type="all">Alles</button>
+    <button data-type="movie">Filme</button>
+    <button data-type="tv">Serien</button>
+  </div>
+
   <!-- Steuerung: Entdecken -->
   <div class="ctl" id="ctlDiscover">
     <div class="searchrow">
       <input id="search" type="search" placeholder="Titel suchen (zeigt alle Anbieter) …" enterkeyhint="search">
     </div>
-    <div class="seg typeSeg">
-      <button data-type="movie">Filme</button>
-      <button data-type="tv">Serien</button>
+    <div class="seg" id="modeSeg">
+      <button data-mode="popular">Beliebt</button>
+      <button data-mode="new">Neuheiten</button>
+      <button data-mode="top">Bestbewertet</button>
     </div>
     <div class="chips" id="cats"></div>
+    <div class="legend">Kategorie antippen: 1× <b class="g">grün = nur das</b>, 2× <b class="r">rot = ohne das</b>, 3× aus. Mehrere grüne müssen alle passen.</div>
     <div class="filters">
       <select id="optSort" title="Sortierung">
         <option value="auto">Sortierung: Standard</option>
@@ -169,14 +201,9 @@
     </div>
   </div>
 
-  <!-- Steuerung: Merkliste / Gesehen -->
-  <div class="ctl" id="ctlList" hidden>
+  <!-- Steuerung: Gesehen -->
+  <div class="ctl" id="ctlSeen" hidden>
     <div class="filters">
-      <select id="listType">
-        <option value="">Filme &amp; Serien</option>
-        <option value="movie">nur Filme</option>
-        <option value="tv">nur Serien</option>
-      </select>
       <select id="listSort">
         <option value="date">zuletzt gesehen</option>
         <option value="rating">meine Bewertung</option>
@@ -189,10 +216,12 @@
   <div class="ctl" id="ctlWorth" hidden>
     <div class="filters">
       <select id="worthProv" title="Dienst"></select>
-      <div class="seg typeSeg">
-        <button data-type="movie">Filme</button>
-        <button data-type="tv">Serien</button>
-      </div>
+      <select id="worthMin">
+        <option value="0">★ alle</option>
+        <option value="6">ab ★ 6</option>
+        <option value="7">ab ★ 7</option>
+        <option value="8">ab ★ 8</option>
+      </select>
     </div>
     <div class="filters">
       <select id="worthSince">
@@ -204,12 +233,6 @@
         <option value="last">erschienen, seit ich ihn zuletzt hatte</option>
       </select>
       <label class="tog" id="worthLastWrap" hidden>zuletzt gehabt bis <input type="date" id="worthLast"></label>
-      <select id="worthMin">
-        <option value="0">★ alle</option>
-        <option value="6">ab ★ 6</option>
-        <option value="7">ab ★ 7</option>
-        <option value="8">ab ★ 8</option>
-      </select>
     </div>
   </div>
 </nav>
@@ -221,9 +244,10 @@
 </main>
 
 <footer>
-  Flexibler Streamingfilter v1.2<br>
+  Flexibler Streamingfilter v1.3<br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
-  Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a><br>
+  Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
+  Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a><br>
   Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.
 </footer>
 
@@ -244,13 +268,43 @@
         <li>Den „API-Schlüssel“ (oder den langen „Lesezugriffs-Token“) kopieren und hier einfügen.</li>
       </ol>
     </div>
-    <h3>2. Meine Dienste</h3>
+
+    <h3>2. IMDb &amp; Rotten Tomatoes (optional)</h3>
+    <div class="row">
+      <input id="omdbInput" type="password" placeholder="OMDb-Schlüssel (optional)" autocomplete="off">
+    </div>
+    <div class="help">
+      Für IMDb-, Rotten-Tomatoes- und Metacritic-Werte im Detailfenster. Kostenlosen Schlüssel holen auf
+      <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com</a> („FREE“, 1000 Abfragen/Tag), per Mail aktivieren, hier einfügen.
+    </div>
+
+    <h3>3. Meine Dienste</h3>
     <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
     <div class="row" id="provFilterRow" hidden>
       <input id="provFilter" type="search" placeholder="Dienst suchen …">
     </div>
     <div id="provList" class="provlist"></div>
     <div class="help">Tipp: „Amazon Video“ ist der Leih-/Kauf-Shop – für das Prime-Abo „Amazon Prime Video“ anhaken.</div>
+
+    <h3>4. Sichern &amp; Laden</h3>
+    <div class="help">Sichert Merkliste, Gesehen, Bewertungen, eigene Kategorien und Einstellungen – z. B. um auf eine neue Version der Datei umzuziehen.</div>
+    <div class="row">
+      <button id="bkDownload">⬇ Sicherung herunterladen</button>
+      <button id="bkCopy">📋 Sicherung kopieren</button>
+      <label class="tog"><input type="checkbox" id="bkKeys"> Schlüssel mitsichern</label>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="bkLoadFile">⬆ Sicherung laden (Datei)</button>
+      <input type="file" id="bkFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="help">Oder Sicherungstext hier einfügen:</div>
+    <textarea id="bkText" placeholder="{ … }"></textarea>
+    <div class="row"><button id="bkLoadText" class="small">Aus Text laden</button></div>
+    <div class="row" style="margin-top:8px">
+      <button id="csvSeen" class="small">Gesehen als CSV</button>
+      <button id="csvWatch" class="small">Merkliste als CSV</button>
+    </div>
+
     <div class="actions">
       <button id="settingsClose">Schließen</button>
       <button id="settingsSave" class="on">Speichern</button>
@@ -266,7 +320,9 @@
       <div class="help">Deine Kategorien (✕ zum Löschen):</div>
       <div class="existing" id="catExisting"></div>
     </div>
-    <h3>Neue Kategorie für <span id="catTypeName"></span></h3>
+    <h3>Neue Kategorie für
+      <select id="catType"><option value="movie">Filme</option><option value="tv">Serien</option></select>
+    </h3>
     <input id="catName" type="text" placeholder="Name, z. B. Zeitreise" style="width:100%">
     <div class="help">Genres (alle angehakten müssen zutreffen):</div>
     <div id="catGenres" class="genrelist"></div>
@@ -306,10 +362,22 @@
   <div class="dlg" id="detailBody"></div>
 </dialog>
 
+<!-- Bildergalerie -->
+<dialog id="gallery">
+  <div class="strip" id="gStrip"></div>
+  <div class="gbar">
+    <span class="gcount" id="gCount"></span>
+    <button id="gClose">✕ Schließen</button>
+  </div>
+  <button class="gnav gprev" id="gPrev">‹</button>
+  <button class="gnav gnext" id="gNext">›</button>
+</dialog>
+
 <script>
 "use strict";
 
 // ================= Grundeinstellungen =================
+const VERSION = "1.3";
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
 const REGION = "DE";
@@ -323,24 +391,34 @@ const store = {
   set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
 };
 const getKey = () => (localStorage.getItem("su_key") || "").trim();
+const getOmdb = () => (localStorage.getItem("su_omdb") || "").trim();
 
 const state = {
   view: "discover",
-  type: localStorage.getItem("su_type") || "movie",
-  cat: localStorage.getItem("su_cat") || "popular",
+  type: localStorage.getItem("su_type") || "all",
+  mode: localStorage.getItem("su_mode") || "popular",
+  gsel: store.get("su_gsel", null),       // Kategorie-ID -> 1 (mit) / 2 (ohne)
   query: "",
-  page: 1, totalPages: 1, run: 0,
+  page: 1, totalPages: 1, run: 0, tp: {},
   allProviders: [],
   selected: store.get("su_providers", null),
   opts: Object.assign({ sort: "auto", minVote: 0, newDays: 90, showAll: false, showSeen: false,
-                        listType: "", listSort: "date", worthProv: null, worthSince: "0", worthMin: 7 },
+                        listSort: "date", worthProv: null, worthSince: "0", worthMin: 7 },
                       store.get("su_opts", {})),
 };
-let watch = store.get("su_watch", {});        // Merkliste
-let seen = store.get("su_seen", {});          // Gesehen (+ eigene Bewertung)
+// Übernahme aus Version 1.2 (dort gab es nur eine Kategorie gleichzeitig)
+if (!state.gsel) {
+  const old = localStorage.getItem("su_cat");
+  state.gsel = {};
+  if (old === "new" || old === "top") state.mode = old;
+  else if (old && old !== "popular") state.gsel[old] = 1;
+}
+let watch = store.get("su_watch", {});
+let seen = store.get("su_seen", {});
 let customCats = store.get("su_customcats", []);
-let lastSub = store.get("su_lastsub", {});    // Dienst-ID -> Datum "zuletzt gehabt"
+let lastSub = store.get("su_lastsub", {});
 const saveOpts = () => store.set("su_opts", state.opts);
+const saveGsel = () => store.set("su_gsel", state.gsel);
 const saveWatch = () => { store.set("su_watch", watch); updateCounts(); };
 const saveSeen = () => { store.set("su_seen", seen); updateCounts(); };
 
@@ -354,7 +432,8 @@ function daysUntil(iso) { const a = new Date(iso + "T00:00:00"), b = new Date(to
 const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("de-DE");
 const keyOf = (type, id) => type + ":" + id;
 const dateField = t => (t === "movie" ? "primary_release_date" : "first_air_date");
-const typeName = t => (t === "movie" ? "Filme" : "Serien");
+const typeName = t => (t === "movie" ? "Filme" : t === "tv" ? "Serien" : "Filme & Serien");
+const typesNow = () => (state.type === "all" ? ["movie", "tv"] : [state.type]);
 
 function setStatus(text, isErr = false) {
   const el = $("#status"); el.textContent = text; el.classList.toggle("err", isErr);
@@ -364,18 +443,34 @@ function errorText(e) {
   if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
   return "Fehler beim Laden (" + e.message + "). Internetverbindung prüfen.";
 }
+function ranges(nums) { // [1,2,3,5] -> "1–3, 5"
+  const out = []; let s = null, p = null;
+  for (const n of [...nums].sort((a, b) => a - b)) {
+    if (s === null) { s = p = n; continue; }
+    if (n === p + 1) { p = n; continue; }
+    out.push(s === p ? `${s}` : `${s}–${p}`); s = p = n;
+  }
+  if (s !== null) out.push(s === p ? `${s}` : `${s}–${p}`);
+  return out.join(", ");
+}
+function download(filename, text, mime) {
+  const url = URL.createObjectURL(new Blob([text], { type: mime }));
+  const a = document.createElement("a"); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
 
-// Einheitliches Format für Titel aus allen API-Antworten
 function norm(r, type) {
   return {
     type: r.media_type || type, id: r.id, title: r.title || r.name || "",
+    date: r.release_date || r.first_air_date || "",
     year: (r.release_date || r.first_air_date || "").slice(0, 4), poster: r.poster_path || null,
-    vote: r.vote_average || 0, votes: r.vote_count || 0,
+    vote: r.vote_average || 0, votes: r.vote_count || 0, pop: r.popularity || 0,
     lang: r.original_language, genres: r.genre_ids || (r.genres || []).map(g => g.id),
   };
 }
 const record = it => ({ type: it.type, id: it.id, title: it.title, year: it.year, poster: it.poster });
-const itemCache = new Map(); // key -> normalisierter Titel
+const itemCache = new Map();
 
 // ================= TMDB-Zugriff (mit Warteschlange) =================
 let active = 0; const queue = [];
@@ -421,12 +516,11 @@ async function loadAllProviders() {
 }
 const providerById = id => state.allProviders.find(p => p.provider_id === id);
 const provName = id => providerById(id)?.provider_name || "?";
-const logoImg = (id, dim) => {
+const logoImg = id => {
   const p = providerById(id);
-  return p ? `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}"${dim ? ' style="opacity:.35"' : ""}>` : "";
+  return p ? `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}">` : "";
 };
 
-// Verfügbarkeit eines einzelnen Titels – das ist die „Doppelprüfung“
 const providerCache = new Map();
 async function titleProviders(type, id) {
   const k = keyOf(type, id);
@@ -440,37 +534,145 @@ async function titleProviders(type, id) {
 }
 const mineOf = info => (info ? info.ids.filter(id => state.selected.includes(id)) : []);
 
+// ================= Direktlinks zu den Anbietern =================
+// Dienstnamen auf einen gemeinsamen Schlüssel bringen ("Netflix basic with Ads" -> "netflix")
+function pkey(name) {
+  const s = String(name).toLowerCase();
+  if (/netflix/.test(s)) return "netflix";
+  if (/prime video|amazon prime/.test(s)) return "prime";
+  if (/disney/.test(s)) return "disney";
+  if (/crunchyroll/.test(s)) return "crunchyroll";
+  if (/apple tv/.test(s)) return "appletv";
+  if (/paramount/.test(s)) return "paramount";
+  if (/joyn/.test(s)) return "joyn";
+  if (/rtl/.test(s)) return "rtl";
+  if (/\bwow\b/.test(s)) return "wow";
+  if (/youtube/.test(s)) return "youtube";
+  return s;
+}
+const SEARCH_URL = {
+  netflix: q => `https://www.netflix.com/search?q=${q}`,
+  prime: q => `https://www.amazon.de/s?k=${q}&i=instant-video`,
+  disney: q => `https://www.disneyplus.com/search?q=${q}`,
+  crunchyroll: q => `https://www.crunchyroll.com/search?q=${q}`,
+  appletv: q => `https://tv.apple.com/de/search?term=${q}`,
+  youtube: q => `https://www.youtube.com/results?search_query=${q}`,
+};
+const justWatchSearch = title => `https://www.justwatch.com/de/Suche?q=${encodeURIComponent(title)}`;
+
+// Wikidata kennt für viele Titel die IDs bei Netflix, Prime Video, Disney+ usw. – ganz ohne Schlüssel.
+const deepCache = new Map();
+async function deepLinks(type, id) {
+  const k = keyOf(type, id);
+  if (deepCache.has(k)) return deepCache.get(k);
+  const prop = type === "movie" ? "P4947" : "P4983"; // TMDB-Film-ID / TMDB-Serien-ID
+  const q = `SELECT ?label ?val ?fmt WHERE {
+    ?item wdt:${prop} "${Number(id)}" . ?item ?p ?val .
+    ?prop wikibase:directClaim ?p ; wikibase:propertyType wikibase:ExternalId ; wdt:P1630 ?fmt ; rdfs:label ?label .
+    FILTER(LANG(?label) = "en")
+    FILTER(REGEX(?label, "netflix|prime video|disney|crunchyroll|apple tv|paramount|joyn|rtl|wow", "i"))
+  } LIMIT 50`;
+  const out = {};
+  try {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+    const res = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q),
+                            { headers: { accept: "application/sparql-results+json" }, signal: ctrl.signal });
+    clearTimeout(t);
+    if (res.ok) {
+      const data = await res.json();
+      for (const b of data.results.bindings) {
+        const key = pkey(b.label.value);
+        if (!out[key] && b.fmt.value.includes("$1")) out[key] = b.fmt.value.replace("$1", b.val.value);
+      }
+    }
+  } catch { /* Wikidata nicht erreichbar – dann eben Suchlinks */ }
+  deepCache.set(k, out);
+  return out;
+}
+function providerLink(pid, title, deep) {
+  const key = pkey(provName(pid));
+  if (deep && deep[key]) return { url: deep[key], deep: true };
+  const q = encodeURIComponent(title);
+  if (SEARCH_URL[key]) return { url: SEARCH_URL[key](q), deep: false };
+  return { url: justWatchSearch(title), deep: false };
+}
+
 // ================= Kategorien =================
+const MODES = {
+  popular: { name: "Beliebt", p: () => ({}) },
+  new:     { name: "Neuheiten", p: t => ({ [dateField(t) + ".gte"]: isoDaysAgo(state.opts.newDays), [dateField(t) + ".lte"]: today(), "vote_count.gte": 0 }) },
+  top:     { name: "Bestbewertet", p: t => ({ sort_by: "vote_average.desc", "vote_count.gte": t === "movie" ? 500 : 200 }) },
+};
+// Ein Genre: inc = Filter „mit“, exc = Filter „ohne“, match = Prüfung am einzelnen Titel
+function genreCat(id, name, movieG, tvG, only) {
+  const g = t => (t === "movie" ? movieG : tvG);
+  return {
+    id, name, only,
+    inc: t => ({ genres: [g(t)] }),
+    exc: t => ({ without_genres: [g(t)] }),
+    match: it => it.genres.includes(g(it.type)),
+  };
+}
 const BUILTIN = [
-  { id: "popular", name: "Beliebt",      p: () => ({}) },
-  { id: "new",     name: "Neuheiten",    p: t => ({ [dateField(t) + ".gte"]: isoDaysAgo(state.opts.newDays), [dateField(t) + ".lte"]: today(), "vote_count.gte": 0 }) },
-  { id: "top",     name: "Bestbewertet", p: t => ({ sort_by: "vote_average.desc", "vote_count.gte": t === "movie" ? 500 : 200 }) },
-  { id: "anime",   name: "Anime",        p: () => ({ with_genres: "16", with_original_language: "ja" }) },
-  { id: "fantasy", name: t => (t === "movie" ? "Fantasy" : "Sci-Fi & Fantasy"), p: t => ({ with_genres: t === "movie" ? "14" : "10765" }) },
-  { id: "scifi",   name: "Science-Fiction", only: "movie", p: () => ({ with_genres: "878" }) },
-  { id: "action",  name: "Action",       p: t => ({ with_genres: t === "movie" ? "28" : "10759" }) },
-  { id: "comedy",  name: "Komödie",      p: () => ({ with_genres: "35" }) },
-  { id: "crime",   name: "Krimi",        p: () => ({ with_genres: "80" }) },
-  { id: "thriller",name: t => (t === "movie" ? "Thriller" : "Mystery"), p: t => ({ with_genres: t === "movie" ? "53" : "9648" }) },
-  { id: "horror",  name: "Horror", only: "movie", p: () => ({ with_genres: "27" }) },
-  { id: "drama",   name: "Drama",        p: () => ({ with_genres: "18" }) },
-  { id: "doku",    name: "Doku",         p: () => ({ with_genres: "99" }) },
-  { id: "family",  name: "Familie",      p: () => ({ with_genres: "10751" }) },
+  { id: "anime", name: "Anime",
+    inc: () => ({ genres: [16], lang: "ja" }), exc: () => ({}),
+    match: it => it.genres.includes(16) && it.lang === "ja" },
+  genreCat("fantasy", t => (t === "tv" ? "Sci-Fi & Fantasy" : "Fantasy"), 14, 10765),
+  genreCat("scifi", "Science-Fiction", 878, 10765, "movie"),
+  genreCat("action", "Action", 28, 10759),
+  genreCat("comedy", "Komödie", 35, 35),
+  genreCat("crime", "Krimi", 80, 80),
+  genreCat("thriller", t => (t === "tv" ? "Mystery" : "Thriller"), 53, 9648),
+  genreCat("horror", "Horror", 27, 27, "movie"),
+  genreCat("drama", "Drama", 18, 18),
+  genreCat("doku", "Doku", 99, 99),
+  genreCat("family", "Familie", 10751, 10751),
+  genreCat("animation", "Animation", 16, 16),
 ];
 function customToCat(c) {
   return {
     id: c.id, name: c.name, only: c.type, custom: true,
-    p: () => ({
-      with_genres: (c.genres || []).join(","),
-      with_keywords: (c.keywords || []).map(k => k.id).join("|"),
-      with_original_language: c.lang || "",
-    }),
+    inc: () => ({ genres: c.genres || [], keywords: (c.keywords || []).map(k => k.id), lang: c.lang || "" }),
+    exc: () => ({ without_keywords: (c.keywords || []).map(k => k.id) }),
+    // Ausschluss am Titel prüfen (Stichwörter kennt die Liste nicht – die filtert TMDB)
+    match: it => (c.genres?.length || c.lang) ? (c.genres || []).every(g => it.genres.includes(g)) && (!c.lang || it.lang === c.lang) : false,
   };
 }
 const allCats = () => [...BUILTIN, ...customCats.map(customToCat)];
-const visibleCats = () => allCats().filter(c => !c.only || c.only === state.type);
-const currentCat = () => visibleCats().find(c => c.id === state.cat) || BUILTIN[0];
+const catById = id => allCats().find(c => c.id === id);
 const catName = c => (typeof c.name === "function" ? c.name(state.type) : c.name);
+const visibleCats = () => allCats().filter(c => !c.only || state.type === "all" || c.only === state.type);
+
+// Filter für einen Typ zusammenbauen; null = dieser Typ passt nicht (z. B. „Horror“ grün, aber Serien)
+function genreFilter(t) {
+  const genres = new Set(), keywords = [], without = new Set(), withoutKw = new Set(), excl = [];
+  let lang = "";
+  for (const [id, st] of Object.entries(state.gsel)) {
+    const c = catById(id); if (!c) continue;
+    if (c.only && c.only !== t) { if (st === 1 && state.type === "all") return null; continue; }
+    if (st === 1) {
+      const f = c.inc(t);
+      (f.genres || []).forEach(g => genres.add(g));
+      if (f.keywords?.length) keywords.push(f.keywords.join("|"));
+      if (f.lang && !lang) lang = f.lang;
+    } else {
+      const f = c.exc(t);
+      (f.without_genres || []).forEach(g => without.add(g));
+      (f.without_keywords || []).forEach(k => withoutKw.add(k));
+      excl.push(c);
+    }
+  }
+  return {
+    params: {
+      with_genres: [...genres].join(","),
+      with_keywords: keywords.length === 1 ? keywords[0] : keywords.join(","),
+      with_original_language: lang,
+      without_genres: [...without].filter(g => !genres.has(g)).join(","),
+      without_keywords: [...withoutKw].join(","),
+    },
+    excluded: it => excl.some(c => c.match(it)),
+  };
+}
 
 function sortParams(t, s) {
   const df = dateField(t);
@@ -483,12 +685,21 @@ function sortParams(t, s) {
     default: return {};
   }
 }
+// Bei „Alles“ werden Filme und Serien gemischt – hier die Reihenfolge danach
+function mergeSort(items) {
+  const s = state.opts.sort;
+  const cmp = s === "rating" || (s === "auto" && state.mode === "top") ? (a, b) => b.vote - a.vote
+    : s === "new" ? (a, b) => b.date.localeCompare(a.date)
+    : s === "old" ? (a, b) => a.date.localeCompare(b.date)
+    : s === "az" ? (a, b) => a.title.localeCompare(b.title, "de")
+    : (a, b) => b.pop - a.pop;
+  return items.sort(cmp);
+}
 
 // ================= Karten =================
 function starsHTML(k, rating) {
   return `<div class="stars" data-k="${esc(k)}">${[1, 2, 3, 4, 5].map(v => `<span data-v="${v}" class="${v <= rating ? "f" : ""}">★</span>`).join("")}</div>`;
 }
-
 function cardHTML(it, info, extra = "") {
   const k = keyOf(it.type, it.id);
   itemCache.set(k, it);
@@ -500,6 +711,7 @@ function cardHTML(it, info, extra = "") {
   if (dim) logos = others.length
     ? `<span class="note warn">nur bei ${esc(others.slice(0, 2).map(provName).join(", "))}${others.length > 2 ? " …" : ""}</span>`
     : `<span class="note warn">nicht im Abo</span>`;
+  const typeTag = state.type === "all" ? ` · ${it.type === "movie" ? "Film" : "Serie"}` : "";
   return `
     <div class="card${dim ? " dim" : ""}" data-type="${it.type}" data-id="${it.id}">
       <div class="poster" ${poster}>
@@ -508,42 +720,41 @@ function cardHTML(it, info, extra = "") {
         <div class="badges">${seen[k] ? '<span class="b-seen" title="Gesehen">✓</span>' : ""}${watch[k] ? '<span class="b-watch" title="Auf der Merkliste">★</span>' : ""}</div>
       </div>
       <div class="meta">
-        <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}</span></div>
+        <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
         ${extra}
         <div class="logos">${logos}</div>
       </div>
     </div>`;
 }
 
-// ================= Ansicht: Entdecken =================
-function discoverParams(withProviders) {
-  const p = {
-    language: LANG, region: REGION, watch_region: REGION,
-    with_watch_monetization_types: MONETIZATION,
-    sort_by: "popularity.desc", "vote_count.gte": 20, include_adult: false, page: state.page,
-    ...currentCat().p(state.type),
-    ...sortParams(state.type, state.opts.sort),
-  };
-  if (withProviders) p.with_watch_providers = state.selected.join("|"); // "|" = ODER
-  if (state.opts.minVote > 0) p["vote_average.gte"] = state.opts.minVote;
-  return p;
+// ================= Laden mit Seiten (für Entdecken, Suche, Lohnt sich) =================
+// Holt eine Seite pro Typ (Filme/Serien) und mischt sie bei „Alles“
+async function fetchTypes(page, builder) {
+  const res = await Promise.all(typesNow().map(async t => {
+    const b = builder(t);
+    if (!b) return [];
+    if (state.tp[t] !== undefined && page > state.tp[t]) return [];
+    const data = await tmdb(b.path, { ...b.params, page });
+    state.tp[t] = Math.min(data.total_pages || 1, 500);
+    return data.results.map(r => norm(r, t)).filter(it => !b.post || b.post(it));
+  }));
+  const items = res.flat();
+  return typesNow().length > 1 ? mergeSort(items) : items;
 }
+const maxPages = () => Math.max(0, ...typesNow().map(t => state.tp[t] || 0));
 
-// Lädt Seiten nach, bis genug Titel übrig bleiben, die die Prüfung bestehen
-async function loadPaged(reset, buildParams, path, keep, statusFn) {
+async function loadPaged(reset, fetchPage, keep, statusFn) {
   const run = reset ? ++state.run : state.run;
-  if (reset) { state.page = 1; state.hidden = 0; state.shown = 0; state.keys = new Set(); $("#grid").innerHTML = ""; }
+  if (reset) { state.page = 1; state.hidden = 0; state.shown = 0; state.keys = new Set(); state.tp = {}; $("#grid").innerHTML = ""; }
   $("#more").hidden = true;
   setStatus("Lade …");
   try {
-    let added = 0, tries = 0, data;
+    let added = 0, tries = 0;
     while (true) {
-      data = await tmdb(path(), buildParams());
+      let items = await fetchPage(state.page);
       if (run !== state.run) return;
-      state.totalPages = Math.min(data.total_pages || 1, 500);
-      state.totalResults = data.total_results || 0;
-      let items = data.results.filter(r => !r.media_type || r.media_type === "movie" || r.media_type === "tv").map(r => norm(r, state.type))
-        .filter(it => !state.keys.has(keyOf(it.type, it.id)));        // keine doppelten Titel
+      state.totalPages = maxPages();
+      items = items.filter(it => !state.keys.has(keyOf(it.type, it.id)));
       items.forEach(it => state.keys.add(keyOf(it.type, it.id)));
       const infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
       if (run !== state.run) return;
@@ -560,16 +771,41 @@ async function loadPaged(reset, buildParams, path, keep, statusFn) {
   } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
 }
 
+// ================= Ansicht: Entdecken =================
+function selectionText() {
+  const inc = [], exc = [];
+  for (const [id, st] of Object.entries(state.gsel)) { const c = catById(id); if (c) (st === 1 ? inc : exc).push(catName(c)); }
+  let s = MODES[state.mode].name;
+  if (inc.length) s += " · " + inc.join(" + ");
+  if (exc.length) s += " · ohne " + exc.join(", ");
+  return s;
+}
+
 function loadDiscover(reset) {
   if (!state.selected?.length) { setStatus("Keine Dienste ausgewählt – in den Einstellungen mindestens einen anhaken.", true); return; }
   const showAll = state.opts.showAll;
+  const filters = {};
   return loadPaged(reset,
-    () => discoverParams(!showAll),
-    () => "/discover/" + state.type,
+    page => fetchTypes(page, t => {
+      const gf = genreFilter(t);
+      if (!gf) return null;
+      filters[t] = gf;
+      const params = {
+        language: LANG, region: REGION, watch_region: REGION,
+        with_watch_monetization_types: MONETIZATION,
+        sort_by: "popularity.desc", "vote_count.gte": 20, include_adult: false,
+        ...gf.params,
+        ...MODES[state.mode].p(t),
+        ...sortParams(t, state.opts.sort),
+      };
+      if (!showAll) params.with_watch_providers = state.selected.join("|");
+      if (state.opts.minVote > 0) params["vote_average.gte"] = state.opts.minVote;
+      return { path: "/discover/" + t, params, post: it => !gf.excluded(it) };
+    }),
     ({ it, info }) => (state.opts.showSeen || !seen[keyOf(it.type, it.id)]) && (showAll || mineOf(info).length > 0),
     () => {
       const names = state.selected.map(provName).join(", ");
-      let s = `${catName(currentCat())} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + names}`;
+      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + names}`;
       if (!state.shown) s = "Nichts gefunden für diese Auswahl. " + s;
       if (state.hidden) s += ` · ${state.hidden} ausgeblendet (gesehen oder laut Einzelprüfung nicht auf deinen Diensten)`;
       setStatus(s);
@@ -578,27 +814,29 @@ function loadDiscover(reset) {
 
 function loadSearch(reset) {
   return loadPaged(reset,
-    () => ({ query: state.query, language: LANG, region: REGION, include_adult: false, page: state.page }),
-    () => "/search/multi",
+    async page => {
+      const data = await tmdb("/search/multi", { query: state.query, language: LANG, region: REGION, include_adult: false, page });
+      state.tp = { movie: Math.min(data.total_pages || 1, 500), tv: Math.min(data.total_pages || 1, 500) };
+      return data.results.filter(r => typesNow().includes(r.media_type)).map(r => norm(r));
+    },
     () => true,
     () => setStatus(state.shown ? `Suche „${state.query}“ · deine Dienste hervorgehoben, andere abgedunkelt` : `Nichts gefunden für „${state.query}“.`));
 }
 
-// ================= Ansicht: Merkliste =================
+// ================= Details-Daten =================
 const detailCache = new Map();
 async function titleDetails(type, id) {
   const k = keyOf(type, id);
   if (detailCache.has(k)) return detailCache.get(k);
   const d = await tmdb(`/${type}/${id}`, {
     language: LANG,
-    append_to_response: type === "movie" ? "external_ids,release_dates,videos" : "external_ids,videos",
+    append_to_response: type === "movie" ? "external_ids,release_dates,videos,recommendations" : "external_ids,content_ratings,videos,recommendations",
     include_video_language: "de,en,null",
   });
   detailCache.set(k, d);
   return d;
 }
 
-// „Erscheint in X Tagen“ – so weit TMDB es weiß
 function upcomingText(type, d) {
   if (!d) return "";
   const when = iso => { const n = daysUntil(iso); return n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} Tagen`; };
@@ -619,10 +857,53 @@ function upcomingText(type, d) {
   return "";
 }
 
+function fskOf(type, d) {
+  if (type === "movie") {
+    const de = d.release_dates?.results?.find(r => r.iso_3166_1 === REGION);
+    const c = (de?.release_dates || []).map(r => r.certification).find(Boolean);
+    return c ? "FSK " + c : "";
+  }
+  const c = d.content_ratings?.results?.find(r => r.iso_3166_1 === REGION)?.rating;
+  return c ? "FSK " + c : "";
+}
+
+const omdbCache = new Map();
+async function omdbRatings(imdb) {
+  const key = getOmdb();
+  if (!key || !imdb) return null;
+  if (omdbCache.has(imdb)) return omdbCache.get(imdb);
+  const res = await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(imdb)}&apikey=${encodeURIComponent(key)}`);
+  const data = await res.json();
+  if (data.Response === "False") throw new Error(data.Error || "OMDb-Fehler");
+  omdbCache.set(imdb, data);
+  return data;
+}
+
+// Welche Staffeln laufen bei welchem meiner Dienste?
+async function seasonAvailability(id, d, showMine) {
+  const seasons = (d.seasons || []).filter(s => s.season_number > 0).slice(0, 40);
+  if (seasons.length < 2 || !showMine.length) return "";
+  const per = await Promise.all(seasons.map(s =>
+    tmdb(`/tv/${id}/season/${s.season_number}/watch/providers`).then(r => {
+      const de = r.results?.[REGION];
+      return de ? [...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id) : null;
+    }).catch(() => null)));
+  const known = seasons.filter((s, i) => per[i] !== null);
+  if (!known.length) return "";
+  const parts = showMine.map(pid => {
+    const have = seasons.filter((s, i) => per[i] && per[i].includes(pid)).map(s => s.season_number);
+    if (have.length === known.length) return `${provName(pid)}: alle Staffeln`;
+    if (!have.length) return `${provName(pid)}: keine Staffel einzeln gelistet`;
+    return `${provName(pid)}: nur Staffel ${ranges(have)} (von ${seasons.length})`;
+  });
+  return parts.join(" · ");
+}
+
+// ================= Ansicht: Merkliste =================
 async function loadWatch() {
   const run = ++state.run;
   $("#grid").innerHTML = ""; $("#more").hidden = true;
-  let items = Object.values(watch).filter(w => !state.opts.listType || w.type === state.opts.listType);
+  let items = Object.values(watch).filter(w => typesNow().includes(w.type));
   if (!items.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf „☆ Merken“ tippen."); return; }
   setStatus("Prüfe aktuelle Verfügbarkeit …");
   try {
@@ -634,7 +915,6 @@ async function loadWatch() {
       return { w, info, d };
     }));
     if (run !== state.run) return;
-    // Änderungen erkennen: neu auf / weg von meinen Diensten
     for (const { w, info } of res) {
       if (!info) continue;
       const now = mineOf(info);
@@ -668,7 +948,7 @@ async function loadWatch() {
 function loadSeen() {
   ++state.run;
   $("#more").hidden = true;
-  let items = Object.values(seen).filter(s => !state.opts.listType || s.type === state.opts.listType);
+  let items = Object.values(seen).filter(s => typesNow().includes(s.type));
   const sorts = {
     date: (a, b) => (b.seenAt || 0) - (a.seenAt || 0),
     rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0),
@@ -685,40 +965,38 @@ function loadSeen() {
 
 // ================= Ansicht: Lohnt sich? =================
 function fillWorthProviders() {
-  const sel = $("#worthProv");
   const notMine = state.allProviders.filter(p => !state.selected.includes(p.provider_id));
   const mine = state.allProviders.filter(p => state.selected.includes(p.provider_id));
   if (!state.opts.worthProv || !providerById(state.opts.worthProv)) state.opts.worthProv = notMine[0]?.provider_id || null;
   const opt = p => `<option value="${p.provider_id}" ${p.provider_id === state.opts.worthProv ? "selected" : ""}>${esc(p.provider_name)}</option>`;
-  sel.innerHTML = `<optgroup label="Nicht ausgewählt">${notMine.map(opt).join("")}</optgroup><optgroup label="Deine Dienste">${mine.map(opt).join("")}</optgroup>`;
+  $("#worthProv").innerHTML = `<optgroup label="Nicht ausgewählt">${notMine.map(opt).join("")}</optgroup><optgroup label="Deine Dienste">${mine.map(opt).join("")}</optgroup>`;
 }
-
 function worthSinceDate() {
   const s = state.opts.worthSince;
   if (s === "0") return null;
   if (s === "last") return lastSub[state.opts.worthProv] || null;
   return isoDaysAgo(Number(s));
 }
-
 function loadWorth(reset) {
   const pid = state.opts.worthProv;
   if (!pid) { setStatus("Keine Dienste geladen – erst den Schlüssel in den Einstellungen eintragen.", true); return; }
   if (state.opts.worthSince === "last" && !lastSub[pid]) {
-    $("#grid").innerHTML = "";
+    ++state.run; $("#grid").innerHTML = ""; $("#more").hidden = true;
     setStatus("Trage oben ein, bis wann du diesen Dienst zuletzt hattest.");
     return;
   }
   const since = worthSinceDate();
-  const df = dateField(state.type);
   const isMineAlready = state.selected.includes(pid);
   return loadPaged(reset,
-    () => ({
-      language: LANG, region: REGION, watch_region: REGION, with_watch_providers: pid,
-      with_watch_monetization_types: MONETIZATION, sort_by: "popularity.desc", include_adult: false,
-      "vote_count.gte": 50, "vote_average.gte": state.opts.worthMin || "", page: state.page,
-      [df + ".gte"]: since || "", [df + ".lte"]: since ? today() : "",
+    page => fetchTypes(page, t => {
+      const df = dateField(t);
+      return { path: "/discover/" + t, params: {
+        language: LANG, region: REGION, watch_region: REGION, with_watch_providers: pid,
+        with_watch_monetization_types: MONETIZATION, sort_by: "popularity.desc", include_adult: false,
+        "vote_count.gte": 50, "vote_average.gte": state.opts.worthMin || "",
+        [df + ".gte"]: since || "", [df + ".lte"]: since ? today() : "",
+      } };
     }),
-    () => "/discover/" + state.type,
     ({ it, info }) => info && info.ids.includes(pid) && !seen[keyOf(it.type, it.id)] && (isMineAlready || mineOf(info).length === 0),
     () => {
       const name = provName(pid);
@@ -731,12 +1009,13 @@ function loadWorth(reset) {
     });
 }
 
-// ================= Details =================
+// ================= Detailfenster =================
 let detailKey = null;
 async function openDetail(type, id) {
   detailKey = keyOf(type, id);
   $("#detailBody").innerHTML = "<p>Lade …</p>";
-  $("#detail").showModal();
+  if (!$("#detail").open) $("#detail").showModal();
+  $("#detailBody").scrollTop = 0;
   try {
     const [d, prov] = await Promise.all([titleDetails(type, id), titleProviders(type, id)]);
     if (detailKey !== keyOf(type, id)) return;
@@ -744,6 +1023,7 @@ async function openDetail(type, id) {
       try { const en = await tmdb(`/${type}/${id}`, { language: "en-US" }); d.overview = en.overview ? en.overview + " (englisch)" : ""; } catch {}
     }
     renderDetail(type, d, prov);
+    loadDetailExtras(type, d, prov);
   } catch (e) {
     $("#detailBody").innerHTML = `<p>${esc(errorText(e))}</p><div class="actions"><button data-act="close">Schließen</button></div>`;
   }
@@ -754,14 +1034,26 @@ function pickTrailer(d) {
   const score = v => (v.type === "Trailer" ? 0 : v.type === "Teaser" ? 2 : 4) + (v.iso_639_1 === "de" ? 0 : 1) + (v.official ? 0 : 0.5);
   return vids.sort((a, b) => score(a) - score(b))[0] || null;
 }
-
 function youtubeHref(key) {
   const url = "https://www.youtube.com/watch?v=" + key;
   const ua = navigator.userAgent;
-  // In Chrome auf Android direkt die YouTube-App öffnen (sonst Browser als Rückfall)
   if (/Android/i.test(ua) && !/Firefox/i.test(ua))
     return `intent://www.youtube.com/watch?v=${key}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(url)};end`;
   return url;
+}
+
+function provLinksHTML(type, d, prov, deep) {
+  const mine = mineOf(prov);
+  const others = prov.ids.filter(id => !mine.includes(id));
+  const title = d.title || d.name || "";
+  const one = (pid, cls) => {
+    const p = providerById(pid); if (!p) return "";
+    const l = providerLink(pid, title, deep);
+    return `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${l.deep ? "Direkt zum Titel" : "Suche beim Anbieter"}">
+      <img src="${IMG}w92${esc(p.logo_path)}" alt=""><span>${esc(p.provider_name)}</span>
+      <span class="${l.deep ? "deep" : "note"}">${l.deep ? "direkt" : "Suche"}</span></a>`;
+  };
+  return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
 
 function renderDetail(type, d, prov) {
@@ -770,7 +1062,9 @@ function renderDetail(type, d, prov) {
   itemCache.set(k, it);
   const extra = type === "movie"
     ? (d.runtime ? d.runtime + " Min." : "")
-    : [d.number_of_seasons && d.number_of_seasons + " Staffel(n)", d.status === "Ended" ? "abgeschlossen" : d.status === "Returning Series" ? "läuft weiter" : ""].filter(Boolean).join(" · ");
+    : [d.number_of_seasons && `${d.number_of_seasons} Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
+       d.number_of_episodes && `${d.number_of_episodes} Folgen`,
+       d.status === "Ended" ? "abgeschlossen" : d.status === "Returning Series" ? "läuft weiter" : d.status === "Canceled" ? "abgesetzt" : ""].filter(Boolean).join(" · ");
   const genres = (d.genres || []).map(g => g.name).join(", ");
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
   const mine = mineOf(prov);
@@ -779,13 +1073,14 @@ function renderDetail(type, d, prov) {
   const trailer = pickTrailer(d);
   const canEmbed = location.protocol === "http:" || location.protocol === "https:";
   const isAnime = d.original_language === "ja" && (d.genres || []).some(g => g.id === 16);
+  const fsk = fskOf(type, d);
   const s = seen[k];
+  const title = d.title || d.name || "";
 
   let availability;
-  if (mine.length) availability = `Läuft bei dir auf: <b>${esc(mine.map(provName).join(", "))}</b>`;
-  else availability = `<span class="note warn">Nicht auf deinen Diensten.</span>`;
-  if (others.length) availability += `<br><span class="note">Außerdem bei: ${esc(others.map(provName).join(", "))}</span>`;
   if (!prov.ids.length) availability = `<span class="note warn">Derzeit bei keinem Dienst im Abo.</span>`;
+  else if (mine.length) availability = `Läuft bei dir auf: <b>${esc(mine.map(provName).join(", "))}</b>${others.length ? ` <span class="note">· außerdem bei ${esc(others.map(provName).join(", "))}</span>` : ""}`;
+  else availability = `<span class="note warn">Nicht auf deinen Diensten</span> <span class="note">· aber bei ${esc(others.map(provName).join(", "))}</span>`;
 
   let trailerBtn = "";
   if (trailer) trailerBtn = canEmbed
@@ -794,11 +1089,13 @@ function renderDetail(type, d, prov) {
 
   $("#detailBody").innerHTML = `
     <div class="detail">
-      ${d.poster_path ? `<img class="p" src="${IMG}w342${esc(d.poster_path)}" alt="">` : ""}
+      ${d.poster_path ? `<div class="pwrap" data-act="gallery" title="Bilder ansehen"><img src="${IMG}w342${esc(d.poster_path)}" alt=""><span>🖼 Bilder</span></div>` : ""}
       <div class="info">
-        <h2>${esc(it.title)} <span class="year">${esc(it.year)}</span></h2>
-        <div class="sub">${esc([genres, extra].filter(Boolean).join(" · "))}</div>
-        <div class="sub">★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} bei TMDB (${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen)</div>
+        <h2>${esc(title)} <span class="year">${esc(it.year)}</span></h2>
+        <div class="sub">${esc([genres, extra, fsk].filter(Boolean).join(" · "))}</div>
+        <div class="ratings" id="dRatings">
+          <span title="TMDB">TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} <span class="note">(${(d.vote_count || 0).toLocaleString("de-DE")})</span></span>
+        </div>
         ${up ? `<div class="upcoming">📅 ${esc(up)}</div>` : ""}
         <div class="btnrow">
           <button data-act="watch" class="${watch[k] ? "on" : ""}">${watch[k] ? "★ Gemerkt" : "☆ Merken"}</button>
@@ -808,28 +1105,72 @@ function renderDetail(type, d, prov) {
         ${s ? `<div class="sub">Deine Bewertung: ${starsHTML(k, s.rating || 0)}</div>` : ""}
         <p>${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
         <div class="sub">${availability}</div>
-        <div class="logos">${mine.map(id => logoImg(id)).join("")}${others.map(id => logoImg(id, true)).join("")}</div>
+        <div class="sub" id="dSeasons"></div>
+        <div class="provlinks" id="dProvLinks">${provLinksHTML(type, d, prov, deepCache.get(k))}</div>
         <div class="links">
-          ${prov.link ? `<a href="${esc(prov.link)}" target="_blank" rel="noopener">Wo ansehen ↗</a>` : ""}
+          <a href="${esc(justWatchSearch(title))}" target="_blank" rel="noopener">JustWatch ↗</a>
           ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener">IMDb ↗</a>` : ""}
-          ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(d.name || d.title || "")}" target="_blank" rel="noopener">MyAnimeList ↗</a>` : ""}
+          ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(title)}" target="_blank" rel="noopener">MyAnimeList ↗</a>` : ""}
         </div>
         <div id="trailerBox"></div>
+        ${(d.recommendations?.results || []).length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
       </div>
     </div>
     <div class="actions"><button data-act="close">Schließen</button></div>`;
 }
 
-let dirty = false; // wurde im Detailfenster etwas geändert?
+// Nachladen im Hintergrund: Direktlinks, IMDb/RT, Staffeln
+function loadDetailExtras(type, d, prov) {
+  const k = keyOf(type, d.id);
+  const still = () => detailKey === k && $("#dProvLinks");
+  if (prov.ids.length && !deepCache.has(k)) {
+    deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(type, d, prov, deep); });
+  }
+  const imdb = d.external_ids?.imdb_id || d.imdb_id;
+  if (getOmdb() && imdb) {
+    omdbRatings(imdb).then(o => {
+      if (!still() || !o) return;
+      const r = name => o.Ratings?.find(x => x.Source === name)?.Value;
+      const parts = [];
+      if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span>IMDb ★ ${esc(o.imdbRating)} <span class="note">(${esc(o.imdbVotes)})</span></span>`);
+      if (r("Rotten Tomatoes")) parts.push(`<span>🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
+      if (r("Metacritic")) parts.push(`<span>Metacritic ${esc(r("Metacritic"))}</span>`);
+      $("#dRatings").insertAdjacentHTML("beforeend", parts.join(""));
+    }).catch(e => { if (still()) $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn">IMDb: ${esc(e.message)}</span>`); });
+  }
+  if (type === "tv") {
+    seasonAvailability(d.id, d, mineOf(prov)).then(txt => { if (still() && txt) $("#dSeasons").textContent = "Staffeln: " + txt; });
+  }
+}
+
+async function showRecs() {
+  const k = detailKey, [type] = k.split(":");
+  const d = detailCache.get(k);
+  const box = $("#recBox");
+  box.innerHTML = "<div class='help'>Prüfe Verfügbarkeit …</div>";
+  const recs = (d.recommendations?.results || []).slice(0, 20).map(r => norm(r, type));
+  const infos = await Promise.all(recs.map(it => titleProviders(it.type, it.id).catch(() => null)));
+  if (detailKey !== k) return;
+  const rows = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => mineOf(r.info).length && !seen[keyOf(r.it.type, r.it.id)]);
+  box.innerHTML = rows.length
+    ? `<div class="grid mini">${rows.map(r => cardHTML(r.it, r.info)).join("")}</div>`
+    : "<div class='help'>Keine ähnlichen Titel auf deinen Diensten gefunden.</div>";
+}
+
+let dirty = false;
 $("#detail").addEventListener("click", e => {
   if (e.target.id === "detail") { $("#detail").close(); return; }
   const star = e.target.closest(".stars span");
   if (star) { rateFromStar(star); return; }
+  const rec = e.target.closest("#recBox .card");
+  if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const k = detailKey, it = itemCache.get(k);
   switch (b.dataset.act) {
     case "close": $("#detail").close(); break;
+    case "gallery": openGallery(); break;
+    case "recs": b.disabled = true; showRecs(); break;
     case "watch":
       if (watch[k]) delete watch[k];
       else watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
@@ -850,53 +1191,92 @@ $("#detail").addEventListener("click", e => {
   }
 });
 function rerenderDetail() {
-  const [type, id] = detailKey.split(":");
+  const [type] = detailKey.split(":");
   const k = detailKey;
-  if (detailCache.has(k) && providerCache.has(k)) renderDetail(type, detailCache.get(k), providerCache.get(k));
+  if (detailCache.has(k) && providerCache.has(k)) {
+    const seasons = $("#dSeasons")?.textContent, ratings = $("#dRatings")?.innerHTML;
+    renderDetail(type, detailCache.get(k), providerCache.get(k));
+    if (seasons) $("#dSeasons").textContent = seasons;
+    if (ratings) $("#dRatings").innerHTML = ratings;
+  }
 }
 $("#detail").addEventListener("close", () => {
-  $("#trailerBox") && ($("#trailerBox").innerHTML = ""); // Video stoppen
+  if ($("#trailerBox")) $("#trailerBox").innerHTML = "";
   if (!dirty) return;
   dirty = false;
   if (state.view === "watch") loadWatch();
   else if (state.view === "seen") loadSeen();
-  else refreshCard(detailKey);
+  else $$(".card").forEach(el => refreshCard(el));
 });
-
-// Einzelne Karte nach Änderung aktualisieren (ohne neu zu laden)
-function refreshCard(k) {
-  const [type, id] = k.split(":");
-  const el = $(`.card[data-type="${type}"][data-id="${id}"]`);
-  if (!el) return;
+function refreshCard(el) {
+  const k = keyOf(el.dataset.type, el.dataset.id);
   if (state.view === "discover" && !state.query && seen[k] && !state.opts.showSeen) { el.remove(); return; }
   const it = itemCache.get(k);
   if (it) el.outerHTML = cardHTML(it, providerCache.get(k) || null);
 }
-
 function rateFromStar(span) {
   const box = span.closest(".stars");
   const k = box.dataset.k, v = Number(span.dataset.v);
   if (!seen[k]) return;
-  seen[k].rating = seen[k].rating === v ? 0 : v; // gleicher Stern nochmal = Bewertung löschen
+  seen[k].rating = seen[k].rating === v ? 0 : v;
   saveSeen();
   box.querySelectorAll("span").forEach(s => s.classList.toggle("f", Number(s.dataset.v) <= seen[k].rating));
   dirty = true;
 }
 
+// ================= Bildergalerie =================
+async function openGallery() {
+  const [type, id] = detailKey.split(":");
+  const strip = $("#gStrip");
+  strip.innerHTML = ""; $("#gCount").textContent = "Lade Bilder …";
+  $("#gallery").showModal();
+  try {
+    const r = await tmdb(`/${type}/${id}/images`, { include_image_language: "de,en,null" });
+    const imgs = [
+      ...(r.backdrops || []).slice(0, 20).map(i => IMG + "w1280" + i.file_path),
+      ...(r.posters || []).slice(0, 10).map(i => IMG + "w780" + i.file_path),
+    ];
+    if (!imgs.length) { $("#gCount").textContent = "Keine Bilder vorhanden"; return; }
+    strip.innerHTML = imgs.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join("");
+    strip.scrollLeft = 0;
+    updateGalleryCount();
+  } catch (e) { $("#gCount").textContent = errorText(e); }
+}
+function updateGalleryCount() {
+  const strip = $("#gStrip"), n = strip.children.length;
+  if (!n) return;
+  const i = Math.round(strip.scrollLeft / strip.clientWidth) + 1;
+  $("#gCount").textContent = `${Math.min(i, n)} / ${n} · wischen`;
+}
+$("#gStrip").addEventListener("scroll", updateGalleryCount, { passive: true });
+$("#gClose").addEventListener("click", () => $("#gallery").close());
+$("#gPrev").addEventListener("click", () => $("#gStrip").scrollBy({ left: -$("#gStrip").clientWidth, behavior: "smooth" }));
+$("#gNext").addEventListener("click", () => $("#gStrip").scrollBy({ left: $("#gStrip").clientWidth, behavior: "smooth" }));
+document.addEventListener("keydown", e => {
+  if (!$("#gallery").open) return;
+  if (e.key === "ArrowRight") $("#gNext").click();
+  if (e.key === "ArrowLeft") $("#gPrev").click();
+});
+
 // ================= Eigene Kategorien =================
 const genreCache = {};
 let kwChosen = [];
-async function openCatDialog() {
-  $("#catTypeName").textContent = typeName(state.type);
+async function loadCatGenres() {
+  const t = $("#catType").value;
+  $("#catGenres").innerHTML = "<span class='help'>Lade Genres …</span>";
+  try {
+    if (!genreCache[t]) genreCache[t] = (await tmdb(`/genre/${t}/list`, { language: LANG })).genres;
+    $("#catGenres").innerHTML = genreCache[t].map(g => `<label><input type="checkbox" value="${g.id}">${esc(g.name)}</label>`).join("");
+  } catch (e) { $("#catGenres").innerHTML = `<span class="help">${esc(errorText(e))}</span>`; }
+}
+function openCatDialog() {
+  $("#catType").value = state.type === "tv" ? "tv" : "movie";
   $("#catName").value = ""; $("#kwInput").value = ""; $("#kwResults").innerHTML = ""; $("#catLang").value = "";
   kwChosen = []; renderKwChosen(); renderExistingCats();
   $("#catDlg").showModal();
-  $("#catGenres").innerHTML = "<span class='help'>Lade Genres …</span>";
-  try {
-    if (!genreCache[state.type]) genreCache[state.type] = (await tmdb(`/genre/${state.type}/list`, { language: LANG })).genres;
-    $("#catGenres").innerHTML = genreCache[state.type].map(g => `<label><input type="checkbox" value="${g.id}">${esc(g.name)}</label>`).join("");
-  } catch (e) { $("#catGenres").innerHTML = `<span class="help">${esc(errorText(e))}</span>`; }
+  loadCatGenres();
 }
+$("#catType").addEventListener("change", loadCatGenres);
 function renderExistingCats() {
   $("#catExistingWrap").hidden = !customCats.length;
   $("#catExisting").innerHTML = customCats.map(c => `<button class="small" data-del="${esc(c.id)}">${esc(c.name)} (${typeName(c.type)}) ✕</button>`).join("");
@@ -930,21 +1310,69 @@ $("#catExisting").addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
   customCats = customCats.filter(c => c.id !== b.dataset.del);
   store.set("su_customcats", customCats);
-  if (state.cat === b.dataset.del) state.cat = "popular";
+  delete state.gsel[b.dataset.del]; saveGsel();
   renderExistingCats(); renderNav();
 });
 $("#catClose").addEventListener("click", () => { $("#catDlg").close(); renderNav(); loadView(true); });
 $("#catSave").addEventListener("click", () => {
+  const t = $("#catType").value;
   const genres = $$("#catGenres input:checked").map(i => Number(i.value));
   const lang = $("#catLang").value;
   if (!genres.length && !kwChosen.length && !lang) { alert("Bitte mindestens ein Genre, Stichwort oder eine Sprache wählen."); return; }
-  const gNames = (genreCache[state.type] || []).filter(g => genres.includes(g.id)).map(g => g.name);
+  const gNames = (genreCache[t] || []).filter(g => genres.includes(g.id)).map(g => g.name);
   const name = $("#catName").value.trim() || [...gNames, ...kwChosen.map(k => k.name)].join(" + ") || "Eigene";
-  const c = { id: "c" + Date.now(), name, type: state.type, genres, keywords: kwChosen, lang };
+  const c = { id: "c" + Date.now(), name, type: t, genres, keywords: kwChosen, lang };
   customCats.push(c);
   store.set("su_customcats", customCats);
-  state.cat = c.id; localStorage.setItem("su_cat", c.id);
+  state.gsel[c.id] = 1; saveGsel();
   $("#catDlg").close(); renderNav(); loadView(true);
+});
+
+// ================= Sichern & Laden =================
+const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_type", "su_mode"];
+function backupText() {
+  const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
+  const data = {};
+  for (const k of keys) { const v = localStorage.getItem(k); if (v != null) data[k] = v; }
+  return JSON.stringify({ app: "flexibler-streamingfilter", version: VERSION, exported: new Date().toISOString(), data }, null, 1);
+}
+function restoreBackup(text) {
+  let obj;
+  try { obj = JSON.parse(text); } catch { alert("Das ist keine gültige Sicherung (kein JSON)."); return; }
+  if (obj?.app !== "flexibler-streamingfilter" || typeof obj.data !== "object") { alert("Das ist keine Sicherung vom Flexiblen Streamingfilter."); return; }
+  const count = s => { try { return Object.keys(JSON.parse(s || "{}")).length; } catch { return 0; } };
+  const nSeen = count(obj.data.su_seen), nWatch = count(obj.data.su_watch);
+  if (!confirm(`Sicherung vom ${new Date(obj.exported).toLocaleString("de-DE")} laden?\n${nWatch} gemerkt, ${nSeen} gesehen.\nDeine aktuellen Listen werden dabei ersetzt.`)) return;
+  for (const [k, v] of Object.entries(obj.data)) if (k.startsWith("su_") && typeof v === "string") localStorage.setItem(k, v);
+  location.reload();
+}
+$("#bkDownload").addEventListener("click", () => download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"));
+$("#bkCopy").addEventListener("click", async () => {
+  const t = backupText();
+  try { await navigator.clipboard.writeText(t); $("#bkCopy").textContent = "✓ Kopiert"; }
+  catch { $("#bkText").value = t; $("#bkText").select(); $("#bkCopy").textContent = "Text unten markiert – kopieren"; }
+  setTimeout(() => ($("#bkCopy").textContent = "📋 Sicherung kopieren"), 2500);
+});
+$("#bkLoadFile").addEventListener("click", () => $("#bkFile").click());
+$("#bkFile").addEventListener("change", async e => { const f = e.target.files[0]; if (f) restoreBackup(await f.text()); e.target.value = ""; });
+$("#bkLoadText").addEventListener("click", () => { const t = $("#bkText").value.trim(); if (t) restoreBackup(t); });
+
+function csv(rows) {
+  return "\ufeff" + rows.map(r => r.map(v => { v = String(v ?? ""); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; }).join(";")).join("\r\n");
+}
+const tmdbUrl = (type, id) => `https://www.themoviedb.org/${type}/${id}`;
+$("#csvSeen").addEventListener("click", () => {
+  const rows = [["Typ", "Titel", "Jahr", "Gesehen am", "Meine Bewertung (0-5)", "TMDB-Link"],
+    ...Object.values(seen).sort((a, b) => (b.seenAt || 0) - (a.seenAt || 0))
+      .map(s => [s.type === "movie" ? "Film" : "Serie", s.title, s.year, new Date(s.seenAt).toLocaleDateString("de-DE"), s.rating || "", tmdbUrl(s.type, s.id)])];
+  download(`streamingfilter-gesehen-${today()}.csv`, csv(rows), "text/csv");
+});
+$("#csvWatch").addEventListener("click", () => {
+  const rows = [["Typ", "Titel", "Jahr", "Gemerkt am", "Zuletzt auf meinen Diensten", "TMDB-Link"],
+    ...Object.values(watch).sort((a, b) => (b.added || 0) - (a.added || 0))
+      .map(w => [w.type === "movie" ? "Film" : "Serie", w.title, w.year, w.added ? new Date(w.added).toLocaleDateString("de-DE") : "",
+                 (w.lastMine || []).map(provName).join(", "), tmdbUrl(w.type, w.id)])];
+  download(`streamingfilter-merkliste-${today()}.csv`, csv(rows), "text/csv");
 });
 
 // ================= Navigation =================
@@ -953,25 +1381,23 @@ function updateCounts() {
   $("#cntWatch").textContent = nw ? `(${nw})` : "";
   $("#cntSeen").textContent = ns ? `(${ns})` : "";
 }
-
 function renderNav() {
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
-  $$(".typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
+  $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
+  $$("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.mode === state.mode && !state.query));
   $("#ctlDiscover").hidden = state.view !== "discover";
-  $("#ctlList").hidden = !(state.view === "watch" || state.view === "seen");
+  $("#ctlSeen").hidden = state.view !== "seen";
   $("#ctlWorth").hidden = state.view !== "worth";
-  $("#listSort").hidden = state.view !== "seen";
-  if (!visibleCats().some(c => c.id === state.cat)) state.cat = "popular";
+  const hasSel = Object.keys(state.gsel).length > 0;
   $("#cats").innerHTML = visibleCats()
-    .map(c => `<button data-cat="${esc(c.id)}" class="${c.id === state.cat && !state.query ? "on" : ""}">${esc(catName(c))}</button>`)
-    .join("") + `<button class="add" data-cat="__add">+ Kategorie</button>`;
+    .map(c => { const st = state.gsel[c.id]; return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}">${esc(catName(c))}</button>`; })
+    .join("") + (hasSel ? `<button class="add" data-cat="__reset">✕ zurücksetzen</button>` : "") + `<button class="add" data-cat="__add">+ Kategorie</button>`;
   $("#optSort").value = state.opts.sort;
   $("#optMin").value = String(state.opts.minVote);
   $("#optDays").value = String(state.opts.newDays);
-  $("#optDays").hidden = state.cat !== "new";
+  $("#optDays").hidden = state.mode !== "new";
   $("#optAll").checked = state.opts.showAll;
   $("#optSeen").checked = state.opts.showSeen;
-  $("#listType").value = state.opts.listType;
   $("#listSort").value = state.opts.listSort;
   $("#worthSince").value = state.opts.worthSince;
   $("#worthMin").value = String(state.opts.worthMin);
@@ -979,7 +1405,6 @@ function renderNav() {
   $("#worthLast").value = lastSub[state.opts.worthProv] || "";
   if (state.allProviders.length) fillWorthProviders();
 }
-
 function loadView(reset = true) {
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
@@ -992,15 +1417,27 @@ $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   state.view = b.dataset.view; renderNav(); loadView(true);
 });
-$$(".typeSeg").forEach(seg => seg.addEventListener("click", e => {
+$("#typeSeg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   state.type = b.dataset.type; localStorage.setItem("su_type", state.type);
   renderNav(); loadView(true);
-}));
+});
+$("#modeSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.mode = b.dataset.mode; localStorage.setItem("su_mode", state.mode);
+  state.query = ""; $("#search").value = "";
+  renderNav(); loadView(true);
+});
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.cat === "__add") { openCatDialog(); return; }
-  state.cat = b.dataset.cat; localStorage.setItem("su_cat", state.cat);
+  const id = b.dataset.cat;
+  if (id === "__add") { openCatDialog(); return; }
+  if (id === "__reset") state.gsel = {};
+  else {
+    const st = state.gsel[id] || 0;                // 0 aus → 1 grün → 2 rot → 0 aus
+    if (st === 2) delete state.gsel[id]; else state.gsel[id] = st + 1;
+  }
+  saveGsel();
   state.query = ""; $("#search").value = "";
   renderNav(); loadView(true);
 });
@@ -1010,7 +1447,6 @@ optChange("#optMin", t => state.opts.minVote = Number(t.value));
 optChange("#optDays", t => state.opts.newDays = Number(t.value));
 optChange("#optAll", t => state.opts.showAll = t.checked);
 optChange("#optSeen", t => state.opts.showSeen = t.checked);
-optChange("#listType", t => state.opts.listType = t.value);
 optChange("#listSort", t => state.opts.listSort = t.value);
 optChange("#worthProv", t => state.opts.worthProv = Number(t.value));
 optChange("#worthSince", t => state.opts.worthSince = t.value);
@@ -1020,12 +1456,8 @@ optChange("#worthLast", t => { lastSub[state.opts.worthProv] = t.value; store.se
 let searchTimer;
 $("#search").addEventListener("input", e => {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => {
-    state.query = e.target.value.trim();
-    renderNav(); loadView(true);
-  }, 450);
+  searchTimer = setTimeout(() => { state.query = e.target.value.trim(); renderNav(); loadView(true); }, 450);
 });
-
 $("#grid").addEventListener("click", e => {
   const star = e.target.closest(".stars span");
   if (star) { e.stopPropagation(); rateFromStar(star); dirty = false; return; }
@@ -1055,6 +1487,7 @@ function renderProviderList() {
 }
 async function openSettings() {
   $("#keyInput").value = getKey();
+  $("#omdbInput").value = getOmdb();
   dialogSelection = [...(state.selected || [])];
   $("#settings").showModal();
   await showProvidersInDialog();
@@ -1081,6 +1514,8 @@ $("#provList").addEventListener("change", e => {
   dialogSelection = [...set];
 });
 $("#settingsSave").addEventListener("click", async () => {
+  const newOmdb = $("#omdbInput").value.trim();
+  if (newOmdb !== getOmdb()) { localStorage.setItem("su_omdb", newOmdb); omdbCache.clear(); }
   const newKey = $("#keyInput").value.trim();
   if (newKey !== getKey()) {
     localStorage.setItem("su_key", newKey);
