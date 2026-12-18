@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121419">
+<title>Was läuft bei mir?</title>
+<style>
+  :root {
+    --bg: #121419; --card: #1c1f27; --line: #2c303b; --text: #e8e9ed;
+    --muted: #9aa0ad; --accent: #4fb3ff; --good: #5bd28a; --warn: #f2c14e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+         background: var(--bg); color: var(--text); }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+           padding: 14px 16px 6px; }
+  h1 { font-size: 20px; margin: 0; }
+  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
+           border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.on { background: var(--accent); border-color: var(--accent); color: #06121c; font-weight: 600; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 16px 10px;
+        border-bottom: 1px solid var(--line); }
+  .seg { display: inline-flex; gap: 6px; margin-bottom: 8px; }
+  .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .chips button { white-space: nowrap; }
+  main { padding: 14px 16px 30px; max-width: 1400px; margin: 0 auto; }
+  #status { color: var(--muted); margin-bottom: 12px; min-height: 1.4em; }
+  #status.err { color: var(--warn); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border-radius: 10px; overflow: hidden; cursor: pointer;
+          display: flex; flex-direction: column; border: 1px solid transparent; }
+  .card:hover { border-color: var(--line); }
+  .poster { aspect-ratio: 2/3; background: #262a34 center/cover no-repeat; position: relative; }
+  .poster .noimg { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px;
+                   text-align: center; color: var(--muted); font-size: 13px; }
+  .rating { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.75); border-radius: 6px;
+            padding: 2px 6px; font-size: 13px; font-weight: 600; }
+  .meta { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .title { font-weight: 600; font-size: 14px; line-height: 1.25; }
+  .year { color: var(--muted); font-weight: 400; }
+  .logos { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .logos img { width: 22px; height: 22px; border-radius: 5px; }
+  #more { display: block; margin: 22px auto 0; padding: 10px 24px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 16px 24px; }
+  footer a { color: var(--muted); }
+  dialog { background: var(--card); color: var(--text); border: 1px solid var(--line); border-radius: 14px;
+           width: min(680px, 94vw); max-height: 90vh; padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  .dlg { padding: 18px; overflow-y: auto; max-height: 90vh; }
+  .dlg h2 { margin: 0 0 10px; font-size: 18px; }
+  .dlg h3 { margin: 18px 0 8px; font-size: 15px; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  input[type=text], input[type=password], input[type=search] {
+    font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 8px; padding: 8px 10px; flex: 1; min-width: 0; }
+  .help { color: var(--muted); font-size: 13px; }
+  .help ol { padding-left: 20px; margin: 6px 0; }
+  .help a { color: var(--accent); }
+  .provlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px;
+              max-height: 320px; overflow-y: auto; margin-top: 8px; }
+  .prov { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px;
+          border: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+  .prov img { width: 26px; height: 26px; border-radius: 6px; }
+  .prov:has(input:checked) { border-color: var(--good); background: rgba(91,210,138,.08); }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .detail { display: flex; gap: 16px; }
+  .detail img.p { width: 150px; border-radius: 8px; align-self: flex-start; }
+  .detail .info { flex: 1; min-width: 0; }
+  .detail .sub { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
+  .detail a.btn { display: inline-block; color: var(--accent); margin-right: 14px; margin-top: 10px; }
+  @media (max-width: 520px) {
+    .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+    .detail { flex-direction: column; }
+    .detail img.p { width: 120px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Was läuft bei mir?</h1>
+  <button id="btnSettings">⚙ Einstellungen</button>
+</header>
+
+<nav>
+  <div class="seg" id="typeSeg">
+    <button data-type="movie">Filme</button>
+    <button data-type="tv">Serien</button>
+  </div>
+  <div class="chips" id="cats"></div>
+</nav>
+
+<main>
+  <div id="status"></div>
+  <div id="grid" class="grid"></div>
+  <button id="more" hidden>Mehr laden</button>
+</main>
+
+<footer>
+  Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
+  Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a><br>
+  Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.
+</footer>
+
+<!-- Einstellungen -->
+<dialog id="settings">
+  <div class="dlg">
+    <h2>Einstellungen</h2>
+
+    <h3>1. TMDB-Schlüssel</h3>
+    <div class="row">
+      <input id="keyInput" type="password" placeholder="API-Schlüssel oder Lesezugriffs-Token einfügen" autocomplete="off">
+      <button id="keyToggle" title="Anzeigen/Verbergen">👁</button>
+    </div>
+    <div class="help">
+      Der Schlüssel wird nur in diesem Browser gespeichert, nicht in der Datei.
+      <ol>
+        <li>Konto anlegen auf <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>, E-Mail bestätigen.</li>
+        <li>Einstellungen → <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">API</a> → Schlüssel beantragen, „persönlich/privat“ wählen.</li>
+        <li>Den „API-Schlüssel“ (oder den langen „Lesezugriffs-Token“) kopieren und hier einfügen.</li>
+      </ol>
+    </div>
+
+    <h3>2. Meine Dienste</h3>
+    <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
+    <div class="row" id="provFilterRow" hidden>
+      <input id="provFilter" type="search" placeholder="Dienst suchen …">
+    </div>
+    <div id="provList" class="provlist"></div>
+
+    <div class="actions">
+      <button id="settingsClose">Schließen</button>
+      <button id="settingsSave" class="on">Speichern</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Details -->
+<dialog id="detail">
+  <div class="dlg" id="detailBody"></div>
+</dialog>
+
+<script>
+"use strict";
+
+// ---------- Grundeinstellungen ----------
+const API = "https://api.themoviedb.org/3";
+const IMG = "https://image.tmdb.org/t/p/";
+const REGION = "DE";
+const LANG = "de-DE";
+const DEFAULT_PROVIDERS = ["Netflix", "Amazon Prime Video"]; // beim ersten Start vorausgewählt
+
+const LS = { key: "su_key", prov: "su_providers", type: "su_type", cat: "su_cat" };
+
+// ---------- Kategorien ----------
+// p(type) liefert die Discover-Filter für Filme ("movie") bzw. Serien ("tv").
+// "only" schränkt eine Kategorie auf einen Typ ein.
+const dateField = t => (t === "movie" ? "primary_release_date" : "first_air_date");
+const CATS = [
+  { id: "popular", name: "Beliebt",       p: () => ({}) },
+  { id: "new",     name: "Neuheiten",     p: t => ({ [dateField(t) + ".gte"]: daysAgo(180), [dateField(t) + ".lte"]: daysAgo(0), "vote_count.gte": 0 }) },
+  { id: "top",     name: "Bestbewertet",  p: t => ({ sort_by: "vote_average.desc", "vote_count.gte": t === "movie" ? 500 : 200 }) },
+  { id: "anime",   name: "Anime",         p: () => ({ with_genres: "16", with_original_language: "ja" }) },
+  { id: "fantasy", name: t => (t === "movie" ? "Fantasy" : "Sci-Fi & Fantasy"), p: t => ({ with_genres: t === "movie" ? "14" : "10765" }) },
+  { id: "scifi",   name: "Science-Fiction", only: "movie", p: () => ({ with_genres: "878" }) },
+  { id: "action",  name: "Action",        p: t => ({ with_genres: t === "movie" ? "28" : "10759" }) },
+  { id: "comedy",  name: "Komödie",       p: () => ({ with_genres: "35" }) },
+  { id: "crime",   name: "Krimi",         p: () => ({ with_genres: "80" }) },
+  { id: "thriller",name: t => (t === "movie" ? "Thriller" : "Mystery"), p: t => ({ with_genres: t === "movie" ? "53" : "9648" }) },
+  { id: "horror",  name: "Horror", only: "movie", p: () => ({ with_genres: "27" }) },
+  { id: "drama",   name: "Drama",         p: () => ({ with_genres: "18" }) },
+  { id: "doku",    name: "Doku",          p: () => ({ with_genres: "99" }) },
+  { id: "family",  name: "Familie",       p: () => ({ with_genres: "10751" }) },
+];
+
+// ---------- Zustand ----------
+const state = {
+  type: localStorage.getItem(LS.type) || "movie",
+  cat: localStorage.getItem(LS.cat) || "popular",
+  page: 1,
+  totalPages: 1,
+  run: 0,                 // verhindert, dass alte Antworten neue überschreiben
+  allProviders: [],       // alle Dienste in DE (aus der API)
+  selected: JSON.parse(localStorage.getItem(LS.prov) || "null"), // Liste von provider_id
+};
+const providerCache = new Map(); // "movie:123" -> Liste der Dienst-IDs
+
+// ---------- Hilfsfunktionen ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+const getKey = () => (localStorage.getItem(LS.key) || "").trim();
+const catName = c => (typeof c.name === "function" ? c.name(state.type) : c.name);
+const yearOf = it => (it.release_date || it.first_air_date || "").slice(0, 4);
+const titleOf = it => it.title || it.name || "";
+
+function setStatus(text, isErr = false) {
+  const el = $("#status");
+  el.textContent = text;
+  el.classList.toggle("err", isErr);
+}
+
+async function tmdb(path, params = {}) {
+  const key = getKey();
+  if (!key) throw new Error("NOKEY");
+  const url = new URL(API + path);
+  const headers = { accept: "application/json" };
+  // Langer Token (beginnt mit "eyJ") -> Header, kurzer API-Schlüssel -> Parameter
+  if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key;
+  else url.searchParams.set("api_key", key);
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
+  }
+  const res = await fetch(url, { headers });
+  if (res.status === 401) throw new Error("BADKEY");
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+function errorText(e) {
+  if (e.message === "NOKEY") return "Noch kein TMDB-Schlüssel eingetragen – oben auf ⚙ Einstellungen tippen.";
+  if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
+  return "Fehler beim Laden (" + e.message + "). Internetverbindung prüfen.";
+}
+
+// ---------- Dienste (Provider) ----------
+async function loadAllProviders() {
+  const [m, t] = await Promise.all([
+    tmdb("/watch/providers/movie", { watch_region: REGION, language: LANG }),
+    tmdb("/watch/providers/tv", { watch_region: REGION, language: LANG }),
+  ]);
+  const map = new Map();
+  for (const p of [...m.results, ...t.results]) {
+    if (!map.has(p.provider_id)) map.set(p.provider_id, p);
+  }
+  const prio = p => (p.display_priorities && p.display_priorities[REGION]) ?? p.display_priority ?? 999;
+  state.allProviders = [...map.values()].sort((a, b) => prio(a) - prio(b));
+
+  if (!state.selected) {
+    state.selected = state.allProviders
+      .filter(p => DEFAULT_PROVIDERS.includes(p.provider_name))
+      .map(p => p.provider_id);
+    localStorage.setItem(LS.prov, JSON.stringify(state.selected));
+  }
+}
+
+function providerById(id) { return state.allProviders.find(p => p.provider_id === id); }
+
+function renderProviderList() {
+  const box = $("#provList");
+  const q = $("#provFilter").value.trim().toLowerCase();
+  const chosen = new Set(currentDialogSelection());
+  box.innerHTML = state.allProviders
+    .filter(p => !q || p.provider_name.toLowerCase().includes(q) || chosen.has(p.provider_id))
+    .map(p => `
+      <label class="prov">
+        <input type="checkbox" value="${p.provider_id}" ${chosen.has(p.provider_id) ? "checked" : ""}>
+        <img src="${IMG}w92${esc(p.logo_path)}" alt="" loading="lazy">
+        <span>${esc(p.provider_name)}</span>
+      </label>`).join("");
+}
+
+// Auswahl, die gerade im Dialog angehakt ist (auch noch nicht gespeichert)
+let dialogSelection = null;
+function currentDialogSelection() { return dialogSelection ?? state.selected ?? []; }
+
+// ---------- Titel laden ----------
+function discoverParams() {
+  const cat = CATS.find(c => c.id === state.cat) || CATS[0];
+  return {
+    language: LANG,
+    region: REGION,
+    watch_region: REGION,
+    with_watch_providers: (state.selected || []).join("|"),          // "|" = ODER
+    with_watch_monetization_types: "flatrate|ads|free",               // im Abo, nicht leihen/kaufen
+    sort_by: "popularity.desc",
+    "vote_count.gte": 20,
+    include_adult: false,
+    page: state.page,
+    ...cat.p(state.type),
+  };
+}
+
+async function loadTitles(reset) {
+  if (reset) {
+    state.page = 1;
+    $("#grid").innerHTML = "";
+  }
+  const run = ++state.run;
+  $("#more").hidden = true;
+
+  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); return; }
+  if (!state.selected || state.selected.length === 0) {
+    setStatus("Keine Dienste ausgewählt – in den Einstellungen mindestens einen anhaken.", true);
+    return;
+  }
+
+  setStatus("Lade …");
+  try {
+    const data = await tmdb("/discover/" + state.type, discoverParams());
+    if (run !== state.run) return;
+    state.totalPages = Math.min(data.total_pages || 1, 500);
+
+    const names = state.selected.map(id => providerById(id)?.provider_name).filter(Boolean);
+    const cat = CATS.find(c => c.id === state.cat);
+    setStatus(data.total_results
+      ? `${data.total_results.toLocaleString("de-DE")} Titel · ${catName(cat)} · auf ${names.join(", ")}`
+      : "Nichts gefunden für diese Auswahl.");
+
+    renderCards(data.results);
+    $("#more").hidden = state.page >= state.totalPages;
+    fillProviderLogos(data.results, run);
+  } catch (e) {
+    if (run === state.run) setStatus(errorText(e), true);
+  }
+}
+
+function renderCards(items) {
+  const html = items.map(it => {
+    const poster = it.poster_path ? `style="background-image:url('${IMG}w342${esc(it.poster_path)}')"` : "";
+    const rating = it.vote_count ? `<span class="rating">★ ${it.vote_average.toFixed(1)}</span>` : "";
+    return `
+      <div class="card" data-id="${it.id}">
+        <div class="poster" ${poster}>
+          ${it.poster_path ? "" : `<div class="noimg">${esc(titleOf(it))}</div>`}
+          ${rating}
+        </div>
+        <div class="meta">
+          <div class="title">${esc(titleOf(it))} <span class="year">${esc(yearOf(it))}</span></div>
+          <div class="logos" id="logos-${state.type}-${it.id}"></div>
+        </div>
+      </div>`;
+  }).join("");
+  $("#grid").insertAdjacentHTML("beforeend", html);
+}
+
+// Holt pro Titel, auf welchem MEINER Dienste er läuft (für die kleinen Logos)
+async function titleProviders(type, id) {
+  const k = type + ":" + id;
+  if (providerCache.has(k)) return providerCache.get(k);
+  const data = await tmdb(`/${type}/${id}/watch/providers`);
+  const de = data.results?.[REGION] || {};
+  const ids = [...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id);
+  const result = { ids: [...new Set(ids)], link: de.link };
+  providerCache.set(k, result);
+  return result;
+}
+
+async function fillProviderLogos(items, run) {
+  const type = state.type;
+  await Promise.all(items.map(async it => {
+    try {
+      const { ids } = await titleProviders(type, it.id);
+      if (run !== state.run) return;
+      const mine = ids.filter(id => state.selected.includes(id));
+      const el = document.getElementById(`logos-${type}-${it.id}`);
+      if (!el) return;
+      el.innerHTML = mine.map(id => {
+        const p = providerById(id);
+        return p ? `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}">` : "";
+      }).join("");
+    } catch { /* Logos sind nur Zusatz – Fehler ignorieren */ }
+  }));
+}
+
+// ---------- Details ----------
+async function openDetail(id) {
+  const type = state.type;
+  const body = $("#detailBody");
+  body.innerHTML = "<p>Lade …</p>";
+  $("#detail").showModal();
+  try {
+    const [d, prov] = await Promise.all([
+      tmdb(`/${type}/${id}`, { language: LANG, append_to_response: "external_ids" }),
+      titleProviders(type, id),
+    ]);
+    let overview = d.overview;
+    if (!overview) {
+      const en = await tmdb(`/${type}/${id}`, { language: "en-US" });
+      overview = en.overview ? en.overview + " (englisch)" : "Keine Beschreibung vorhanden.";
+    }
+    const extra = type === "movie"
+      ? (d.runtime ? d.runtime + " Min." : "")
+      : [d.number_of_seasons && d.number_of_seasons + " Staffel(n)", d.status === "Ended" ? "abgeschlossen" : d.status === "Returning Series" ? "läuft weiter" : ""].filter(Boolean).join(" · ");
+    const genres = (d.genres || []).map(g => g.name).join(", ");
+    const imdb = d.external_ids?.imdb_id || d.imdb_id;
+    const all = prov.ids.map(providerById).filter(Boolean);
+
+    body.innerHTML = `
+      <div class="detail">
+        ${d.poster_path ? `<img class="p" src="${IMG}w342${esc(d.poster_path)}" alt="">` : ""}
+        <div class="info">
+          <h2>${esc(d.title || d.name)} <span class="year">${esc((d.release_date || d.first_air_date || "").slice(0, 4))}</span></h2>
+          <div class="sub">${esc([genres, extra].filter(Boolean).join(" · "))}</div>
+          <div class="sub">★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} bei TMDB (${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen)</div>
+          <p>${esc(overview)}</p>
+          <div class="sub">Im Abo bei:</div>
+          <div class="logos">${all.map(p => `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}" style="${state.selected.includes(p.provider_id) ? "" : "opacity:.35"}">`).join("") || "<span class='help'>keine Angabe</span>"}</div>
+          ${prov.link ? `<a class="btn" href="${esc(prov.link)}" target="_blank" rel="noopener">Wo ansehen ↗</a>` : ""}
+          ${imdb ? `<a class="btn" href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener">IMDb ↗</a>` : ""}
+        </div>
+      </div>
+      <div class="actions"><button onclick="this.closest('dialog').close()">Schließen</button></div>`;
+  } catch (e) {
+    body.innerHTML = `<p>${esc(errorText(e))}</p><div class="actions"><button onclick="this.closest('dialog').close()">Schließen</button></div>`;
+  }
+}
+
+// ---------- Navigation ----------
+function renderNav() {
+  document.querySelectorAll("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
+  const visible = CATS.filter(c => !c.only || c.only === state.type);
+  if (!visible.some(c => c.id === state.cat)) state.cat = "popular";
+  $("#cats").innerHTML = visible
+    .map(c => `<button data-cat="${c.id}" class="${c.id === state.cat ? "on" : ""}">${esc(catName(c))}</button>`)
+    .join("");
+}
+
+$("#typeSeg").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.type = b.dataset.type;
+  localStorage.setItem(LS.type, state.type);
+  renderNav(); loadTitles(true);
+});
+
+$("#cats").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.cat = b.dataset.cat;
+  localStorage.setItem(LS.cat, state.cat);
+  renderNav(); loadTitles(true);
+});
+
+$("#grid").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (c) openDetail(Number(c.dataset.id));
+});
+
+$("#more").addEventListener("click", () => { state.page++; loadTitles(false); });
+
+$("#detail").addEventListener("click", e => { if (e.target.id === "detail") e.target.close(); });
+
+// ---------- Einstellungen ----------
+async function openSettings() {
+  $("#keyInput").value = getKey();
+  dialogSelection = [...(state.selected || [])];
+  $("#settings").showModal();
+  await showProvidersInDialog();
+}
+
+async function showProvidersInDialog() {
+  if (!getKey()) { $("#provHint").hidden = false; $("#provFilterRow").hidden = true; $("#provList").innerHTML = ""; return; }
+  try {
+    if (!state.allProviders.length) {
+      $("#provHint").hidden = false;
+      $("#provHint").textContent = "Lade Dienste …";
+      await loadAllProviders();
+      if (!dialogSelection.length) dialogSelection = [...state.selected];
+    }
+    $("#provHint").hidden = true;
+    $("#provFilterRow").hidden = false;
+    renderProviderList();
+  } catch (e) {
+    $("#provHint").hidden = false;
+    $("#provHint").textContent = errorText(e);
+  }
+}
+
+$("#btnSettings").addEventListener("click", openSettings);
+$("#settingsClose").addEventListener("click", () => $("#settings").close());
+$("#keyToggle").addEventListener("click", () => {
+  const i = $("#keyInput"); i.type = i.type === "password" ? "text" : "password";
+});
+$("#provFilter").addEventListener("input", renderProviderList);
+$("#provList").addEventListener("change", e => {
+  const id = Number(e.target.value);
+  const set = new Set(dialogSelection);
+  e.target.checked ? set.add(id) : set.delete(id);
+  dialogSelection = [...set];
+});
+
+$("#settingsSave").addEventListener("click", async () => {
+  const newKey = $("#keyInput").value.trim();
+  const keyChanged = newKey !== getKey();
+  localStorage.setItem(LS.key, newKey);
+  if (keyChanged) {
+    state.allProviders = [];
+    providerCache.clear();
+    await showProvidersInDialog();            // nach neuem Schlüssel Dienste laden, Dialog bleibt offen
+    if (state.allProviders.length) {
+      $("#provHint").hidden = false;
+      $("#provHint").textContent = "Schlüssel funktioniert ✓ – Dienste prüfen und nochmal „Speichern“ tippen.";
+    }
+    return;
+  }
+  if (state.allProviders.length) {
+    state.selected = [...dialogSelection];
+    localStorage.setItem(LS.prov, JSON.stringify(state.selected));
+  }
+  $("#settings").close();
+  loadTitles(true);
+});
+
+// ---------- Start ----------
+(async function init() {
+  renderNav();
+  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); openSettings(); return; }
+  try { await loadAllProviders(); } catch (e) { setStatus(errorText(e), true); return; }
+  loadTitles(true);
+})();
+</script>
+</body>
+</html>
