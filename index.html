@@ -8,40 +8,71 @@
 <style>
   :root {
     --bg: #121419; --card: #1c1f27; --line: #2c303b; --text: #e8e9ed;
-    --muted: #9aa0ad; --accent: #4fb3ff; --good: #5bd28a; --warn: #f2c14e;
+    --muted: #9aa0ad; --accent: #4fb3ff; --good: #5bd28a; --warn: #f2c14e; --star: #ffcc4d;
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
          background: var(--bg); color: var(--text); }
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
-           padding: 14px 16px 6px; }
-  h1 { font-size: 20px; margin: 0; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 6px; }
+  h1 { font-size: 19px; margin: 0; }
   button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line);
            border-radius: 999px; padding: 7px 14px; cursor: pointer; }
   button:hover { border-color: var(--muted); }
   button.on { background: var(--accent); border-color: var(--accent); color: #06121c; font-weight: 600; }
-  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 16px 10px;
-        border-bottom: 1px solid var(--line); }
-  .seg { display: inline-flex; gap: 6px; margin-bottom: 8px; }
+  a.btnlink { color: inherit; text-decoration: none; background: var(--card); border: 1px solid var(--line);
+              border-radius: 999px; padding: 7px 14px; display: inline-block; }
+  button.small { padding: 4px 10px; font-size: 13px; }
+  select, input[type=text], input[type=password], input[type=search], input[type=date] {
+    font: inherit; font-size: 14px; color: inherit; background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 6px 8px; min-width: 0; }
+  input[type=date] { color-scheme: dark; }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 6px 16px 10px;
+        border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { white-space: nowrap; border-radius: 8px; }
+  .tabs .cnt { opacity: .7; font-size: 12px; }
+  .ctl { display: flex; flex-direction: column; gap: 8px; }
+  .ctl[hidden] { display: none; }
+  .seg { display: inline-flex; gap: 6px; }
   .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
   .chips button { white-space: nowrap; }
+  .chips.wrap { flex-wrap: wrap; overflow: visible; }
+  .chips .add { border-style: dashed; color: var(--muted); }
+  .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .tog { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted);
+         border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; user-select: none; }
+  .tog:has(input:checked) { color: var(--text); border-color: var(--accent); }
+  .searchrow { display: flex; gap: 6px; }
+  .searchrow input { flex: 1; }
   main { padding: 14px 16px 30px; max-width: 1400px; margin: 0 auto; }
-  #status { color: var(--muted); margin-bottom: 12px; min-height: 1.4em; }
+  #status { color: var(--muted); margin-bottom: 12px; min-height: 1.4em; font-size: 14px; }
   #status.err { color: var(--warn); }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
   .card { background: var(--card); border-radius: 10px; overflow: hidden; cursor: pointer;
           display: flex; flex-direction: column; border: 1px solid transparent; }
   .card:hover { border-color: var(--line); }
+  .card.dim .poster { opacity: .4; }
   .poster { aspect-ratio: 2/3; background: #262a34 center/cover no-repeat; position: relative; }
   .poster .noimg { position: absolute; inset: 0; display: grid; place-items: center; padding: 8px;
                    text-align: center; color: var(--muted); font-size: 13px; }
   .rating { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.75); border-radius: 6px;
             padding: 2px 6px; font-size: 13px; font-weight: 600; }
-  .meta { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .badges { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; }
+  .badges span { background: rgba(0,0,0,.75); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
+  .badges .b-seen { color: var(--good); }
+  .badges .b-watch { color: var(--star); }
+  .meta { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
   .title { font-weight: 600; font-size: 14px; line-height: 1.25; }
   .year { color: var(--muted); font-weight: 400; }
-  .logos { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; }
+  .logos { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; align-items: center; }
   .logos img { width: 22px; height: 22px; border-radius: 5px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .note.good { color: var(--good); }
+  .note.warn { color: var(--warn); }
+  .stars { display: inline-flex; gap: 1px; font-size: 18px; line-height: 1; user-select: none; }
+  .stars span { cursor: pointer; color: #4a4f5c; padding: 0 1px; }
+  .stars span.f { color: var(--star); }
   #more { display: block; margin: 22px auto 0; padding: 10px 24px; }
   footer { color: var(--muted); font-size: 12px; text-align: center; padding: 10px 16px 24px; }
   footer a { color: var(--muted); }
@@ -52,10 +83,8 @@
   .dlg h2 { margin: 0 0 10px; font-size: 18px; }
   .dlg h3 { margin: 18px 0 8px; font-size: 15px; }
   .row { display: flex; gap: 8px; align-items: center; }
-  input[type=text], input[type=password], input[type=search] {
-    font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line);
-    border-radius: 8px; padding: 8px 10px; flex: 1; min-width: 0; }
-  .help { color: var(--muted); font-size: 13px; }
+  .row input { flex: 1; }
+  .help { color: var(--muted); font-size: 13px; margin: 4px 0; }
   .help ol { padding-left: 20px; margin: 6px 0; }
   .help a { color: var(--accent); }
   .provlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px;
@@ -64,12 +93,22 @@
           border: 1px solid var(--line); cursor: pointer; font-size: 13px; }
   .prov img { width: 26px; height: 26px; border-radius: 6px; }
   .prov:has(input:checked) { border-color: var(--good); background: rgba(91,210,138,.08); }
-  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+  .genrelist { display: flex; flex-wrap: wrap; gap: 6px; }
+  .genrelist label { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .genrelist label:has(input:checked) { border-color: var(--accent); background: rgba(79,179,255,.12); }
+  .genrelist input { display: none; }
+  .existing { display: flex; flex-wrap: wrap; gap: 6px; }
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
   .detail { display: flex; gap: 16px; }
   .detail img.p { width: 150px; border-radius: 8px; align-self: flex-start; }
   .detail .info { flex: 1; min-width: 0; }
-  .detail .sub { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
-  .detail a.btn { display: inline-block; color: var(--accent); margin-right: 14px; margin-top: 10px; }
+  .detail .sub { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+  .detail .btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  .detail .links a { display: inline-block; color: var(--accent); margin-right: 14px; margin-top: 6px; }
+  .detail .upcoming { background: rgba(242,193,78,.1); border: 1px solid rgba(242,193,78,.35); color: var(--warn);
+                      border-radius: 8px; padding: 6px 10px; font-size: 13px; margin: 8px 0; }
+  .trailer { position: relative; width: 100%; aspect-ratio: 16/9; margin-top: 12px; }
+  .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
   @media (max-width: 520px) {
     .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
     .detail { flex-direction: column; }
@@ -85,11 +124,94 @@
 </header>
 
 <nav>
-  <div class="seg" id="typeSeg">
-    <button data-type="movie">Filme</button>
-    <button data-type="tv">Serien</button>
+  <div class="tabs" id="tabs">
+    <button data-view="discover">Entdecken</button>
+    <button data-view="watch">Merkliste <span class="cnt" id="cntWatch"></span></button>
+    <button data-view="seen">Gesehen <span class="cnt" id="cntSeen"></span></button>
+    <button data-view="worth">Lohnt sich?</button>
   </div>
-  <div class="chips" id="cats"></div>
+
+  <!-- Steuerung: Entdecken -->
+  <div class="ctl" id="ctlDiscover">
+    <div class="searchrow">
+      <input id="search" type="search" placeholder="Titel suchen (zeigt alle Anbieter) …" enterkeyhint="search">
+    </div>
+    <div class="seg typeSeg">
+      <button data-type="movie">Filme</button>
+      <button data-type="tv">Serien</button>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="filters">
+      <select id="optSort" title="Sortierung">
+        <option value="auto">Sortierung: Standard</option>
+        <option value="pop">Beliebtheit</option>
+        <option value="rating">Bewertung</option>
+        <option value="new">Neueste zuerst</option>
+        <option value="old">Älteste zuerst</option>
+        <option value="az">A–Z</option>
+      </select>
+      <select id="optMin" title="Mindestbewertung">
+        <option value="0">★ alle</option>
+        <option value="5">ab ★ 5</option>
+        <option value="6">ab ★ 6</option>
+        <option value="7">ab ★ 7</option>
+        <option value="8">ab ★ 8</option>
+      </select>
+      <select id="optDays" title="Zeitraum für Neuheiten">
+        <option value="30">letzte 30 Tage</option>
+        <option value="60">letzte 60 Tage</option>
+        <option value="90">letzte 90 Tage</option>
+        <option value="180">letzte 6 Monate</option>
+        <option value="365">letztes Jahr</option>
+      </select>
+      <label class="tog"><input type="checkbox" id="optAll"> Alle Anbieter</label>
+      <label class="tog"><input type="checkbox" id="optSeen"> Gesehene zeigen</label>
+    </div>
+  </div>
+
+  <!-- Steuerung: Merkliste / Gesehen -->
+  <div class="ctl" id="ctlList" hidden>
+    <div class="filters">
+      <select id="listType">
+        <option value="">Filme &amp; Serien</option>
+        <option value="movie">nur Filme</option>
+        <option value="tv">nur Serien</option>
+      </select>
+      <select id="listSort">
+        <option value="date">zuletzt gesehen</option>
+        <option value="rating">meine Bewertung</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Steuerung: Lohnt sich? -->
+  <div class="ctl" id="ctlWorth" hidden>
+    <div class="filters">
+      <select id="worthProv" title="Dienst"></select>
+      <div class="seg typeSeg">
+        <button data-type="movie">Filme</button>
+        <button data-type="tv">Serien</button>
+      </div>
+    </div>
+    <div class="filters">
+      <select id="worthSince">
+        <option value="0">gesamter Katalog</option>
+        <option value="30">erschienen in den letzten 30 Tagen</option>
+        <option value="60">erschienen in den letzten 60 Tagen</option>
+        <option value="90">erschienen in den letzten 90 Tagen</option>
+        <option value="365">erschienen im letzten Jahr</option>
+        <option value="last">erschienen, seit ich ihn zuletzt hatte</option>
+      </select>
+      <label class="tog" id="worthLastWrap" hidden>zuletzt gehabt bis <input type="date" id="worthLast"></label>
+      <select id="worthMin">
+        <option value="0">★ alle</option>
+        <option value="6">ab ★ 6</option>
+        <option value="7">ab ★ 7</option>
+        <option value="8">ab ★ 8</option>
+      </select>
+    </div>
+  </div>
 </nav>
 
 <main>
@@ -108,7 +230,6 @@
 <dialog id="settings">
   <div class="dlg">
     <h2>Einstellungen</h2>
-
     <h3>1. TMDB-Schlüssel</h3>
     <div class="row">
       <input id="keyInput" type="password" placeholder="API-Schlüssel oder Lesezugriffs-Token einfügen" autocomplete="off">
@@ -122,17 +243,59 @@
         <li>Den „API-Schlüssel“ (oder den langen „Lesezugriffs-Token“) kopieren und hier einfügen.</li>
       </ol>
     </div>
-
     <h3>2. Meine Dienste</h3>
     <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
     <div class="row" id="provFilterRow" hidden>
       <input id="provFilter" type="search" placeholder="Dienst suchen …">
     </div>
     <div id="provList" class="provlist"></div>
-
+    <div class="help">Tipp: „Amazon Video“ ist der Leih-/Kauf-Shop – für das Prime-Abo „Amazon Prime Video“ anhaken.</div>
     <div class="actions">
       <button id="settingsClose">Schließen</button>
       <button id="settingsSave" class="on">Speichern</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Eigene Kategorie -->
+<dialog id="catDlg">
+  <div class="dlg">
+    <h2>Eigene Kategorien</h2>
+    <div id="catExistingWrap">
+      <div class="help">Deine Kategorien (✕ zum Löschen):</div>
+      <div class="existing" id="catExisting"></div>
+    </div>
+    <h3>Neue Kategorie für <span id="catTypeName"></span></h3>
+    <input id="catName" type="text" placeholder="Name, z. B. Zeitreise" style="width:100%">
+    <div class="help">Genres (alle angehakten müssen zutreffen):</div>
+    <div id="catGenres" class="genrelist"></div>
+    <div class="help">Stichwort (optional, meist englisch – z. B. „time travel“, „vampire“, „isekai“):</div>
+    <div class="row">
+      <input id="kwInput" type="text" placeholder="Stichwort eingeben">
+      <button id="kwSearch">Suchen</button>
+    </div>
+    <div id="kwResults" class="chips wrap" style="margin-top:6px"></div>
+    <div id="kwChosen" class="chips wrap" style="margin-top:6px"></div>
+    <div class="help">Originalsprache:</div>
+    <select id="catLang">
+      <option value="">egal</option>
+      <option value="ja">Japanisch</option>
+      <option value="ko">Koreanisch</option>
+      <option value="zh">Chinesisch</option>
+      <option value="de">Deutsch</option>
+      <option value="en">Englisch</option>
+      <option value="fr">Französisch</option>
+      <option value="es">Spanisch</option>
+      <option value="it">Italienisch</option>
+      <option value="da">Dänisch</option>
+      <option value="sv">Schwedisch</option>
+      <option value="no">Norwegisch</option>
+      <option value="tr">Türkisch</option>
+      <option value="hi">Hindi</option>
+    </select>
+    <div class="actions">
+      <button id="catClose">Schließen</button>
+      <button id="catSave" class="on">Kategorie speichern</button>
     </div>
   </div>
 </dialog>
@@ -145,114 +308,742 @@
 <script>
 "use strict";
 
-// ---------- Grundeinstellungen ----------
+// ================= Grundeinstellungen =================
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
 const REGION = "DE";
 const LANG = "de-DE";
-const DEFAULT_PROVIDERS = ["Netflix", "Amazon Prime Video"]; // beim ersten Start vorausgewählt
+const DEFAULT_PROVIDERS = ["Netflix", "Amazon Prime Video"];
+const MONETIZATION = "flatrate|ads|free"; // im Abo / mit Werbung / gratis – kein Leihen oder Kaufen
 
-const LS = { key: "su_key", prov: "su_providers", type: "su_type", cat: "su_cat" };
-
-// ---------- Kategorien ----------
-// p(type) liefert die Discover-Filter für Filme ("movie") bzw. Serien ("tv").
-// "only" schränkt eine Kategorie auf einen Typ ein.
-const dateField = t => (t === "movie" ? "primary_release_date" : "first_air_date");
-const CATS = [
-  { id: "popular", name: "Beliebt",       p: () => ({}) },
-  { id: "new",     name: "Neuheiten",     p: t => ({ [dateField(t) + ".gte"]: daysAgo(180), [dateField(t) + ".lte"]: daysAgo(0), "vote_count.gte": 0 }) },
-  { id: "top",     name: "Bestbewertet",  p: t => ({ sort_by: "vote_average.desc", "vote_count.gte": t === "movie" ? 500 : 200 }) },
-  { id: "anime",   name: "Anime",         p: () => ({ with_genres: "16", with_original_language: "ja" }) },
-  { id: "fantasy", name: t => (t === "movie" ? "Fantasy" : "Sci-Fi & Fantasy"), p: t => ({ with_genres: t === "movie" ? "14" : "10765" }) },
-  { id: "scifi",   name: "Science-Fiction", only: "movie", p: () => ({ with_genres: "878" }) },
-  { id: "action",  name: "Action",        p: t => ({ with_genres: t === "movie" ? "28" : "10759" }) },
-  { id: "comedy",  name: "Komödie",       p: () => ({ with_genres: "35" }) },
-  { id: "crime",   name: "Krimi",         p: () => ({ with_genres: "80" }) },
-  { id: "thriller",name: t => (t === "movie" ? "Thriller" : "Mystery"), p: t => ({ with_genres: t === "movie" ? "53" : "9648" }) },
-  { id: "horror",  name: "Horror", only: "movie", p: () => ({ with_genres: "27" }) },
-  { id: "drama",   name: "Drama",         p: () => ({ with_genres: "18" }) },
-  { id: "doku",    name: "Doku",          p: () => ({ with_genres: "99" }) },
-  { id: "family",  name: "Familie",       p: () => ({ with_genres: "10751" }) },
-];
-
-// ---------- Zustand ----------
-const state = {
-  type: localStorage.getItem(LS.type) || "movie",
-  cat: localStorage.getItem(LS.cat) || "popular",
-  page: 1,
-  totalPages: 1,
-  run: 0,                 // verhindert, dass alte Antworten neue überschreiben
-  allProviders: [],       // alle Dienste in DE (aus der API)
-  selected: JSON.parse(localStorage.getItem(LS.prov) || "null"), // Liste von provider_id
+// ================= Speicher (nur im Browser) =================
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
 };
-const providerCache = new Map(); // "movie:123" -> Liste der Dienst-IDs
+const getKey = () => (localStorage.getItem("su_key") || "").trim();
 
-// ---------- Hilfsfunktionen ----------
+const state = {
+  view: "discover",
+  type: localStorage.getItem("su_type") || "movie",
+  cat: localStorage.getItem("su_cat") || "popular",
+  query: "",
+  page: 1, totalPages: 1, run: 0,
+  allProviders: [],
+  selected: store.get("su_providers", null),
+  opts: Object.assign({ sort: "auto", minVote: 0, newDays: 90, showAll: false, showSeen: false,
+                        listType: "", listSort: "date", worthProv: null, worthSince: "0", worthMin: 7 },
+                      store.get("su_opts", {})),
+};
+let watch = store.get("su_watch", {});        // Merkliste
+let seen = store.get("su_seen", {});          // Gesehen (+ eigene Bewertung)
+let customCats = store.get("su_customcats", []);
+let lastSub = store.get("su_lastsub", {});    // Dienst-ID -> Datum "zuletzt gehabt"
+const saveOpts = () => store.set("su_opts", state.opts);
+const saveWatch = () => { store.set("su_watch", watch); updateCounts(); };
+const saveSeen = () => { store.set("su_seen", seen); updateCounts(); };
+
+// ================= Hilfsfunktionen =================
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function daysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
-const getKey = () => (localStorage.getItem(LS.key) || "").trim();
-const catName = c => (typeof c.name === "function" ? c.name(state.type) : c.name);
-const yearOf = it => (it.release_date || it.first_air_date || "").slice(0, 4);
-const titleOf = it => it.title || it.name || "";
+function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+const today = () => isoDaysAgo(0);
+function daysUntil(iso) { const a = new Date(iso + "T00:00:00"), b = new Date(today() + "T00:00:00"); return Math.round((a - b) / 86400000); }
+const fmtDate = iso => new Date(iso + "T00:00:00").toLocaleDateString("de-DE");
+const keyOf = (type, id) => type + ":" + id;
+const dateField = t => (t === "movie" ? "primary_release_date" : "first_air_date");
+const typeName = t => (t === "movie" ? "Filme" : "Serien");
 
 function setStatus(text, isErr = false) {
-  const el = $("#status");
-  el.textContent = text;
-  el.classList.toggle("err", isErr);
+  const el = $("#status"); el.textContent = text; el.classList.toggle("err", isErr);
 }
-
-async function tmdb(path, params = {}) {
-  const key = getKey();
-  if (!key) throw new Error("NOKEY");
-  const url = new URL(API + path);
-  const headers = { accept: "application/json" };
-  // Langer Token (beginnt mit "eyJ") -> Header, kurzer API-Schlüssel -> Parameter
-  if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key;
-  else url.searchParams.set("api_key", key);
-  for (const [k, v] of Object.entries(params)) {
-    if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
-  }
-  const res = await fetch(url, { headers });
-  if (res.status === 401) throw new Error("BADKEY");
-  if (!res.ok) throw new Error("HTTP " + res.status);
-  return res.json();
-}
-
 function errorText(e) {
   if (e.message === "NOKEY") return "Noch kein TMDB-Schlüssel eingetragen – oben auf ⚙ Einstellungen tippen.";
   if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
   return "Fehler beim Laden (" + e.message + "). Internetverbindung prüfen.";
 }
 
-// ---------- Dienste (Provider) ----------
+// Einheitliches Format für Titel aus allen API-Antworten
+function norm(r, type) {
+  return {
+    type: r.media_type || type, id: r.id, title: r.title || r.name || "",
+    year: (r.release_date || r.first_air_date || "").slice(0, 4), poster: r.poster_path || null,
+    vote: r.vote_average || 0, votes: r.vote_count || 0,
+    lang: r.original_language, genres: r.genre_ids || (r.genres || []).map(g => g.id),
+  };
+}
+const record = it => ({ type: it.type, id: it.id, title: it.title, year: it.year, poster: it.poster });
+const itemCache = new Map(); // key -> normalisierter Titel
+
+// ================= TMDB-Zugriff (mit Warteschlange) =================
+let active = 0; const queue = [];
+function schedule(fn) { return new Promise((res, rej) => { queue.push({ fn, res, rej }); pump(); }); }
+function pump() {
+  while (active < 8 && queue.length) {
+    const { fn, res, rej } = queue.shift(); active++;
+    fn().then(res, rej).finally(() => { active--; pump(); });
+  }
+}
+async function tmdb(path, params = {}) {
+  const key = getKey();
+  if (!key) throw new Error("NOKEY");
+  const url = new URL(API + path);
+  const headers = { accept: "application/json" };
+  if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; else url.searchParams.set("api_key", key);
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
+  return schedule(async () => {
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(url, { headers });
+      if (res.status === 429 && attempt < 2) { await new Promise(r => setTimeout(r, 1200)); continue; }
+      if (res.status === 401) throw new Error("BADKEY");
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }
+  });
+}
+
+// ================= Dienste =================
 async function loadAllProviders() {
   const [m, t] = await Promise.all([
     tmdb("/watch/providers/movie", { watch_region: REGION, language: LANG }),
     tmdb("/watch/providers/tv", { watch_region: REGION, language: LANG }),
   ]);
   const map = new Map();
-  for (const p of [...m.results, ...t.results]) {
-    if (!map.has(p.provider_id)) map.set(p.provider_id, p);
-  }
+  for (const p of [...m.results, ...t.results]) if (!map.has(p.provider_id)) map.set(p.provider_id, p);
   const prio = p => (p.display_priorities && p.display_priorities[REGION]) ?? p.display_priority ?? 999;
   state.allProviders = [...map.values()].sort((a, b) => prio(a) - prio(b));
-
   if (!state.selected) {
-    state.selected = state.allProviders
-      .filter(p => DEFAULT_PROVIDERS.includes(p.provider_name))
-      .map(p => p.provider_id);
-    localStorage.setItem(LS.prov, JSON.stringify(state.selected));
+    state.selected = state.allProviders.filter(p => DEFAULT_PROVIDERS.includes(p.provider_name)).map(p => p.provider_id);
+    store.set("su_providers", state.selected);
+  }
+}
+const providerById = id => state.allProviders.find(p => p.provider_id === id);
+const provName = id => providerById(id)?.provider_name || "?";
+const logoImg = (id, dim) => {
+  const p = providerById(id);
+  return p ? `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}"${dim ? ' style="opacity:.35"' : ""}>` : "";
+};
+
+// Verfügbarkeit eines einzelnen Titels – das ist die „Doppelprüfung“
+const providerCache = new Map();
+async function titleProviders(type, id) {
+  const k = keyOf(type, id);
+  if (providerCache.has(k)) return providerCache.get(k);
+  const data = await tmdb(`/${type}/${id}/watch/providers`);
+  const de = data.results?.[REGION] || {};
+  const ids = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
+  const result = { ids, link: de.link };
+  providerCache.set(k, result);
+  return result;
+}
+const mineOf = info => (info ? info.ids.filter(id => state.selected.includes(id)) : []);
+
+// ================= Kategorien =================
+const BUILTIN = [
+  { id: "popular", name: "Beliebt",      p: () => ({}) },
+  { id: "new",     name: "Neuheiten",    p: t => ({ [dateField(t) + ".gte"]: isoDaysAgo(state.opts.newDays), [dateField(t) + ".lte"]: today(), "vote_count.gte": 0 }) },
+  { id: "top",     name: "Bestbewertet", p: t => ({ sort_by: "vote_average.desc", "vote_count.gte": t === "movie" ? 500 : 200 }) },
+  { id: "anime",   name: "Anime",        p: () => ({ with_genres: "16", with_original_language: "ja" }) },
+  { id: "fantasy", name: t => (t === "movie" ? "Fantasy" : "Sci-Fi & Fantasy"), p: t => ({ with_genres: t === "movie" ? "14" : "10765" }) },
+  { id: "scifi",   name: "Science-Fiction", only: "movie", p: () => ({ with_genres: "878" }) },
+  { id: "action",  name: "Action",       p: t => ({ with_genres: t === "movie" ? "28" : "10759" }) },
+  { id: "comedy",  name: "Komödie",      p: () => ({ with_genres: "35" }) },
+  { id: "crime",   name: "Krimi",        p: () => ({ with_genres: "80" }) },
+  { id: "thriller",name: t => (t === "movie" ? "Thriller" : "Mystery"), p: t => ({ with_genres: t === "movie" ? "53" : "9648" }) },
+  { id: "horror",  name: "Horror", only: "movie", p: () => ({ with_genres: "27" }) },
+  { id: "drama",   name: "Drama",        p: () => ({ with_genres: "18" }) },
+  { id: "doku",    name: "Doku",         p: () => ({ with_genres: "99" }) },
+  { id: "family",  name: "Familie",      p: () => ({ with_genres: "10751" }) },
+];
+function customToCat(c) {
+  return {
+    id: c.id, name: c.name, only: c.type, custom: true,
+    p: () => ({
+      with_genres: (c.genres || []).join(","),
+      with_keywords: (c.keywords || []).map(k => k.id).join("|"),
+      with_original_language: c.lang || "",
+    }),
+  };
+}
+const allCats = () => [...BUILTIN, ...customCats.map(customToCat)];
+const visibleCats = () => allCats().filter(c => !c.only || c.only === state.type);
+const currentCat = () => visibleCats().find(c => c.id === state.cat) || BUILTIN[0];
+const catName = c => (typeof c.name === "function" ? c.name(state.type) : c.name);
+
+function sortParams(t, s) {
+  const df = dateField(t);
+  switch (s) {
+    case "pop": return { sort_by: "popularity.desc" };
+    case "rating": return { sort_by: "vote_average.desc", "vote_count.gte": t === "movie" ? 300 : 100 };
+    case "new": return { sort_by: df + ".desc", [df + ".lte"]: today() };
+    case "old": return { sort_by: df + ".asc", "vote_count.gte": 50 };
+    case "az": return { sort_by: t === "movie" ? "title.asc" : "name.asc", "vote_count.gte": 50 };
+    default: return {};
   }
 }
 
-function providerById(id) { return state.allProviders.find(p => p.provider_id === id); }
+// ================= Karten =================
+function starsHTML(k, rating) {
+  return `<div class="stars" data-k="${esc(k)}">${[1, 2, 3, 4, 5].map(v => `<span data-v="${v}" class="${v <= rating ? "f" : ""}">★</span>`).join("")}</div>`;
+}
 
+function cardHTML(it, info, extra = "") {
+  const k = keyOf(it.type, it.id);
+  itemCache.set(k, it);
+  const mine = mineOf(info);
+  const dim = info && mine.length === 0;
+  const others = info ? info.ids.filter(id => !mine.includes(id)) : [];
+  const poster = it.poster ? `style="background-image:url('${IMG}w342${esc(it.poster)}')"` : "";
+  let logos = mine.map(id => logoImg(id)).join("");
+  if (dim) logos = others.length
+    ? `<span class="note warn">nur bei ${esc(others.slice(0, 2).map(provName).join(", "))}${others.length > 2 ? " …" : ""}</span>`
+    : `<span class="note warn">nicht im Abo</span>`;
+  return `
+    <div class="card${dim ? " dim" : ""}" data-type="${it.type}" data-id="${it.id}">
+      <div class="poster" ${poster}>
+        ${it.poster ? "" : `<div class="noimg">${esc(it.title)}</div>`}
+        ${it.votes ? `<span class="rating">★ ${it.vote.toFixed(1)}</span>` : ""}
+        <div class="badges">${seen[k] ? '<span class="b-seen" title="Gesehen">✓</span>' : ""}${watch[k] ? '<span class="b-watch" title="Auf der Merkliste">★</span>' : ""}</div>
+      </div>
+      <div class="meta">
+        <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}</span></div>
+        ${extra}
+        <div class="logos">${logos}</div>
+      </div>
+    </div>`;
+}
+
+// ================= Ansicht: Entdecken =================
+function discoverParams(withProviders) {
+  const p = {
+    language: LANG, region: REGION, watch_region: REGION,
+    with_watch_monetization_types: MONETIZATION,
+    sort_by: "popularity.desc", "vote_count.gte": 20, include_adult: false, page: state.page,
+    ...currentCat().p(state.type),
+    ...sortParams(state.type, state.opts.sort),
+  };
+  if (withProviders) p.with_watch_providers = state.selected.join("|"); // "|" = ODER
+  if (state.opts.minVote > 0) p["vote_average.gte"] = state.opts.minVote;
+  return p;
+}
+
+// Lädt Seiten nach, bis genug Titel übrig bleiben, die die Prüfung bestehen
+async function loadPaged(reset, buildParams, path, keep, statusFn) {
+  const run = reset ? ++state.run : state.run;
+  if (reset) { state.page = 1; state.hidden = 0; state.shown = 0; state.keys = new Set(); $("#grid").innerHTML = ""; }
+  $("#more").hidden = true;
+  setStatus("Lade …");
+  try {
+    let added = 0, tries = 0, data;
+    while (true) {
+      data = await tmdb(path(), buildParams());
+      if (run !== state.run) return;
+      state.totalPages = Math.min(data.total_pages || 1, 500);
+      state.totalResults = data.total_results || 0;
+      let items = data.results.filter(r => !r.media_type || r.media_type === "movie" || r.media_type === "tv").map(r => norm(r, state.type))
+        .filter(it => !state.keys.has(keyOf(it.type, it.id)));        // keine doppelten Titel
+      items.forEach(it => state.keys.add(keyOf(it.type, it.id)));
+      const infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
+      if (run !== state.run) return;
+      const rows = items.map((it, i) => ({ it, info: infos[i] })).filter(keep);
+      state.hidden += items.length - rows.length;
+      state.shown += rows.length;
+      $("#grid").insertAdjacentHTML("beforeend", rows.map(r => cardHTML(r.it, r.info)).join(""));
+      added += rows.length;
+      if (added >= 10 || state.page >= state.totalPages || ++tries >= 4) break;
+      state.page++;
+    }
+    statusFn();
+    $("#more").hidden = state.page >= state.totalPages;
+  } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
+}
+
+function loadDiscover(reset) {
+  if (!state.selected?.length) { setStatus("Keine Dienste ausgewählt – in den Einstellungen mindestens einen anhaken.", true); return; }
+  const showAll = state.opts.showAll;
+  return loadPaged(reset,
+    () => discoverParams(!showAll),
+    () => "/discover/" + state.type,
+    ({ it, info }) => (state.opts.showSeen || !seen[keyOf(it.type, it.id)]) && (showAll || mineOf(info).length > 0),
+    () => {
+      const names = state.selected.map(provName).join(", ");
+      let s = `${catName(currentCat())} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + names}`;
+      if (!state.shown) s = "Nichts gefunden für diese Auswahl. " + s;
+      if (state.hidden) s += ` · ${state.hidden} ausgeblendet (gesehen oder laut Einzelprüfung nicht auf deinen Diensten)`;
+      setStatus(s);
+    });
+}
+
+function loadSearch(reset) {
+  return loadPaged(reset,
+    () => ({ query: state.query, language: LANG, region: REGION, include_adult: false, page: state.page }),
+    () => "/search/multi",
+    () => true,
+    () => setStatus(state.shown ? `Suche „${state.query}“ · deine Dienste hervorgehoben, andere abgedunkelt` : `Nichts gefunden für „${state.query}“.`));
+}
+
+// ================= Ansicht: Merkliste =================
+const detailCache = new Map();
+async function titleDetails(type, id) {
+  const k = keyOf(type, id);
+  if (detailCache.has(k)) return detailCache.get(k);
+  const d = await tmdb(`/${type}/${id}`, {
+    language: LANG,
+    append_to_response: type === "movie" ? "external_ids,release_dates,videos" : "external_ids,videos",
+    include_video_language: "de,en,null",
+  });
+  detailCache.set(k, d);
+  return d;
+}
+
+// „Erscheint in X Tagen“ – so weit TMDB es weiß
+function upcomingText(type, d) {
+  if (!d) return "";
+  const when = iso => { const n = daysUntil(iso); return n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} Tagen`; };
+  if (type === "tv") {
+    const ne = d.next_episode_to_air;
+    if (ne?.air_date && daysUntil(ne.air_date) >= 0)
+      return `Nächste Folge S${ne.season_number}E${ne.episode_number} am ${fmtDate(ne.air_date)} (${when(ne.air_date)})`;
+    return "";
+  }
+  const de = d.release_dates?.results?.find(r => r.iso_3166_1 === REGION);
+  const names = { 1: "Premiere", 2: "Kinostart (begrenzt)", 3: "Kinostart", 4: "Digital", 5: "DVD/Blu-ray", 6: "TV" };
+  const future = (de?.release_dates || [])
+    .map(r => ({ type: r.type, date: (r.release_date || "").slice(0, 10) }))
+    .filter(r => r.date && daysUntil(r.date) >= 0)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (future.length) return future.slice(0, 2).map(r => `${names[r.type] || "Start"} in DE am ${fmtDate(r.date)} (${when(r.date)})`).join(" · ");
+  if (d.release_date && daysUntil(d.release_date) >= 0) return `Erscheint am ${fmtDate(d.release_date)} (${when(d.release_date)})`;
+  return "";
+}
+
+async function loadWatch() {
+  const run = ++state.run;
+  $("#grid").innerHTML = ""; $("#more").hidden = true;
+  let items = Object.values(watch).filter(w => !state.opts.listType || w.type === state.opts.listType);
+  if (!items.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf „☆ Merken“ tippen."); return; }
+  setStatus("Prüfe aktuelle Verfügbarkeit …");
+  try {
+    const res = await Promise.all(items.map(async w => {
+      const [info, d] = await Promise.all([
+        titleProviders(w.type, w.id).catch(() => null),
+        titleDetails(w.type, w.id).catch(() => null),
+      ]);
+      return { w, info, d };
+    }));
+    if (run !== state.run) return;
+    // Änderungen erkennen: neu auf / weg von meinen Diensten
+    for (const { w, info } of res) {
+      if (!info) continue;
+      const now = mineOf(info);
+      if (Array.isArray(w.lastMine)) {
+        const gained = now.filter(id => !w.lastMine.includes(id));
+        const lost = w.lastMine.filter(id => !now.includes(id));
+        if (gained.length || lost.length) {
+          w.note = [gained.length && "Neu bei " + gained.map(provName).join(", "), lost.length && "Nicht mehr bei " + lost.map(provName).join(", ")].filter(Boolean).join(" · ");
+          w.noteGood = gained.length > 0 && !lost.length;
+          w.noteAt = Date.now();
+        }
+      }
+      w.lastMine = now;
+    }
+    saveWatch();
+    res.sort((a, b) => (mineOf(b.info).length > 0) - (mineOf(a.info).length > 0) || (b.w.added || 0) - (a.w.added || 0));
+    $("#grid").innerHTML = res.map(({ w, info, d }) => {
+      const it = d ? Object.assign(norm(d, w.type), { type: w.type }) : w;
+      const lines = [];
+      if (w.note && Date.now() - (w.noteAt || 0) < 14 * 86400000) lines.push(`<div class="note ${w.noteGood ? "good" : "warn"}">${esc(w.note)}</div>`);
+      const up = upcomingText(w.type, d);
+      if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
+      return cardHTML(it, info, lines.join(""));
+    }).join("");
+    const avail = res.filter(r => mineOf(r.info).length).length;
+    setStatus(`${res.length} gemerkt · ${avail} davon gerade auf deinen Diensten`);
+  } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
+}
+
+// ================= Ansicht: Gesehen =================
+function loadSeen() {
+  ++state.run;
+  $("#more").hidden = true;
+  let items = Object.values(seen).filter(s => !state.opts.listType || s.type === state.opts.listType);
+  const sorts = {
+    date: (a, b) => (b.seenAt || 0) - (a.seenAt || 0),
+    rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0),
+    az: (a, b) => a.title.localeCompare(b.title, "de"),
+  };
+  items.sort(sorts[state.opts.listSort] || sorts.date);
+  if (!items.length) { $("#grid").innerHTML = ""; setStatus("Noch nichts als gesehen markiert. In einem Titel auf „✓ Gesehen“ tippen."); return; }
+  $("#grid").innerHTML = items.map(s =>
+    cardHTML(s, null, `<div class="note">gesehen am ${new Date(s.seenAt).toLocaleDateString("de-DE")}</div>${starsHTML(keyOf(s.type, s.id), s.rating || 0)}`)).join("");
+  const rated = items.filter(s => s.rating);
+  const avg = rated.length ? (rated.reduce((a, s) => a + s.rating, 0) / rated.length).toFixed(1) : null;
+  setStatus(`${items.length} gesehen${avg ? ` · deine Durchschnittsbewertung ${avg} ★` : ""} · Sterne antippen zum Bewerten`);
+}
+
+// ================= Ansicht: Lohnt sich? =================
+function fillWorthProviders() {
+  const sel = $("#worthProv");
+  const notMine = state.allProviders.filter(p => !state.selected.includes(p.provider_id));
+  const mine = state.allProviders.filter(p => state.selected.includes(p.provider_id));
+  if (!state.opts.worthProv || !providerById(state.opts.worthProv)) state.opts.worthProv = notMine[0]?.provider_id || null;
+  const opt = p => `<option value="${p.provider_id}" ${p.provider_id === state.opts.worthProv ? "selected" : ""}>${esc(p.provider_name)}</option>`;
+  sel.innerHTML = `<optgroup label="Nicht ausgewählt">${notMine.map(opt).join("")}</optgroup><optgroup label="Deine Dienste">${mine.map(opt).join("")}</optgroup>`;
+}
+
+function worthSinceDate() {
+  const s = state.opts.worthSince;
+  if (s === "0") return null;
+  if (s === "last") return lastSub[state.opts.worthProv] || null;
+  return isoDaysAgo(Number(s));
+}
+
+function loadWorth(reset) {
+  const pid = state.opts.worthProv;
+  if (!pid) { setStatus("Keine Dienste geladen – erst den Schlüssel in den Einstellungen eintragen.", true); return; }
+  if (state.opts.worthSince === "last" && !lastSub[pid]) {
+    $("#grid").innerHTML = "";
+    setStatus("Trage oben ein, bis wann du diesen Dienst zuletzt hattest.");
+    return;
+  }
+  const since = worthSinceDate();
+  const df = dateField(state.type);
+  const isMineAlready = state.selected.includes(pid);
+  return loadPaged(reset,
+    () => ({
+      language: LANG, region: REGION, watch_region: REGION, with_watch_providers: pid,
+      with_watch_monetization_types: MONETIZATION, sort_by: "popularity.desc", include_adult: false,
+      "vote_count.gte": 50, "vote_average.gte": state.opts.worthMin || "", page: state.page,
+      [df + ".gte"]: since || "", [df + ".lte"]: since ? today() : "",
+    }),
+    () => "/discover/" + state.type,
+    ({ it, info }) => info && info.ids.includes(pid) && !seen[keyOf(it.type, it.id)] && (isMineAlready || mineOf(info).length === 0),
+    () => {
+      const name = provName(pid);
+      let s = isMineAlready
+        ? `${name} hast du schon ausgewählt – hier siehst du dessen Titel.`
+        : `${state.shown}${state.page < state.totalPages ? "+" : ""} ${typeName(state.type)} bei ${name}, die es auf deinen Diensten nicht gibt und die du noch nicht gesehen hast`;
+      if (since) s += ` · erschienen seit ${fmtDate(since)}`;
+      s += ` (${state.page} von ${state.totalPages} Seiten geprüft)`;
+      setStatus(s);
+    });
+}
+
+// ================= Details =================
+let detailKey = null;
+async function openDetail(type, id) {
+  detailKey = keyOf(type, id);
+  $("#detailBody").innerHTML = "<p>Lade …</p>";
+  $("#detail").showModal();
+  try {
+    const [d, prov] = await Promise.all([titleDetails(type, id), titleProviders(type, id)]);
+    if (detailKey !== keyOf(type, id)) return;
+    if (!d.overview) {
+      try { const en = await tmdb(`/${type}/${id}`, { language: "en-US" }); d.overview = en.overview ? en.overview + " (englisch)" : ""; } catch {}
+    }
+    renderDetail(type, d, prov);
+  } catch (e) {
+    $("#detailBody").innerHTML = `<p>${esc(errorText(e))}</p><div class="actions"><button data-act="close">Schließen</button></div>`;
+  }
+}
+
+function pickTrailer(d) {
+  const vids = (d.videos?.results || []).filter(v => v.site === "YouTube");
+  const score = v => (v.type === "Trailer" ? 0 : v.type === "Teaser" ? 2 : 4) + (v.iso_639_1 === "de" ? 0 : 1) + (v.official ? 0 : 0.5);
+  return vids.sort((a, b) => score(a) - score(b))[0] || null;
+}
+
+function youtubeHref(key) {
+  const url = "https://www.youtube.com/watch?v=" + key;
+  const ua = navigator.userAgent;
+  // In Chrome auf Android direkt die YouTube-App öffnen (sonst Browser als Rückfall)
+  if (/Android/i.test(ua) && !/Firefox/i.test(ua))
+    return `intent://www.youtube.com/watch?v=${key}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  return url;
+}
+
+function renderDetail(type, d, prov) {
+  const k = keyOf(type, d.id);
+  const it = Object.assign(norm(d, type), { type });
+  itemCache.set(k, it);
+  const extra = type === "movie"
+    ? (d.runtime ? d.runtime + " Min." : "")
+    : [d.number_of_seasons && d.number_of_seasons + " Staffel(n)", d.status === "Ended" ? "abgeschlossen" : d.status === "Returning Series" ? "läuft weiter" : ""].filter(Boolean).join(" · ");
+  const genres = (d.genres || []).map(g => g.name).join(", ");
+  const imdb = d.external_ids?.imdb_id || d.imdb_id;
+  const mine = mineOf(prov);
+  const others = prov.ids.filter(id => !mine.includes(id));
+  const up = upcomingText(type, d);
+  const trailer = pickTrailer(d);
+  const canEmbed = location.protocol === "http:" || location.protocol === "https:";
+  const isAnime = d.original_language === "ja" && (d.genres || []).some(g => g.id === 16);
+  const s = seen[k];
+
+  let availability;
+  if (mine.length) availability = `Läuft bei dir auf: <b>${esc(mine.map(provName).join(", "))}</b>`;
+  else availability = `<span class="note warn">Nicht auf deinen Diensten.</span>`;
+  if (others.length) availability += `<br><span class="note">Außerdem bei: ${esc(others.map(provName).join(", "))}</span>`;
+  if (!prov.ids.length) availability = `<span class="note warn">Derzeit bei keinem Dienst im Abo.</span>`;
+
+  let trailerBtn = "";
+  if (trailer) trailerBtn = canEmbed
+    ? `<button data-act="trailer" data-yt="${esc(trailer.key)}">▶ Trailer</button>`
+    : `<a class="btnlink" href="${esc(youtubeHref(trailer.key))}" target="_blank" rel="noopener">▶ Trailer (YouTube)</a>`;
+
+  $("#detailBody").innerHTML = `
+    <div class="detail">
+      ${d.poster_path ? `<img class="p" src="${IMG}w342${esc(d.poster_path)}" alt="">` : ""}
+      <div class="info">
+        <h2>${esc(it.title)} <span class="year">${esc(it.year)}</span></h2>
+        <div class="sub">${esc([genres, extra].filter(Boolean).join(" · "))}</div>
+        <div class="sub">★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} bei TMDB (${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen)</div>
+        ${up ? `<div class="upcoming">📅 ${esc(up)}</div>` : ""}
+        <div class="btnrow">
+          <button data-act="watch" class="${watch[k] ? "on" : ""}">${watch[k] ? "★ Gemerkt" : "☆ Merken"}</button>
+          <button data-act="seen" class="${s ? "on" : ""}">${s ? "✓ Gesehen" : "✓ Als gesehen markieren"}</button>
+          ${trailerBtn}
+        </div>
+        ${s ? `<div class="sub">Deine Bewertung: ${starsHTML(k, s.rating || 0)}</div>` : ""}
+        <p>${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
+        <div class="sub">${availability}</div>
+        <div class="logos">${mine.map(id => logoImg(id)).join("")}${others.map(id => logoImg(id, true)).join("")}</div>
+        <div class="links">
+          ${prov.link ? `<a href="${esc(prov.link)}" target="_blank" rel="noopener">Wo ansehen ↗</a>` : ""}
+          ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener">IMDb ↗</a>` : ""}
+          ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(d.name || d.title || "")}" target="_blank" rel="noopener">MyAnimeList ↗</a>` : ""}
+        </div>
+        <div id="trailerBox"></div>
+      </div>
+    </div>
+    <div class="actions"><button data-act="close">Schließen</button></div>`;
+}
+
+let dirty = false; // wurde im Detailfenster etwas geändert?
+$("#detail").addEventListener("click", e => {
+  if (e.target.id === "detail") { $("#detail").close(); return; }
+  const star = e.target.closest(".stars span");
+  if (star) { rateFromStar(star); return; }
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const k = detailKey, it = itemCache.get(k);
+  switch (b.dataset.act) {
+    case "close": $("#detail").close(); break;
+    case "watch":
+      if (watch[k]) delete watch[k];
+      else watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
+      saveWatch(); dirty = true; rerenderDetail(); break;
+    case "seen":
+      if (seen[k]) delete seen[k];
+      else { seen[k] = { ...record(it), seenAt: Date.now(), rating: 0 }; delete watch[k]; saveWatch(); }
+      saveSeen(); dirty = true; rerenderDetail(); break;
+    case "trailer": {
+      const box = $("#trailerBox");
+      if (box.innerHTML) { box.innerHTML = ""; break; }
+      const key = b.dataset.yt;
+      box.innerHTML = `<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/${esc(key)}?autoplay=1&playsinline=1&rel=0"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <div class="links"><a href="${esc(youtubeHref(key))}" target="_blank" rel="noopener">In YouTube öffnen ↗</a></div>`;
+      break;
+    }
+  }
+});
+function rerenderDetail() {
+  const [type, id] = detailKey.split(":");
+  const k = detailKey;
+  if (detailCache.has(k) && providerCache.has(k)) renderDetail(type, detailCache.get(k), providerCache.get(k));
+}
+$("#detail").addEventListener("close", () => {
+  $("#trailerBox") && ($("#trailerBox").innerHTML = ""); // Video stoppen
+  if (!dirty) return;
+  dirty = false;
+  if (state.view === "watch") loadWatch();
+  else if (state.view === "seen") loadSeen();
+  else refreshCard(detailKey);
+});
+
+// Einzelne Karte nach Änderung aktualisieren (ohne neu zu laden)
+function refreshCard(k) {
+  const [type, id] = k.split(":");
+  const el = $(`.card[data-type="${type}"][data-id="${id}"]`);
+  if (!el) return;
+  if (state.view === "discover" && !state.query && seen[k] && !state.opts.showSeen) { el.remove(); return; }
+  const it = itemCache.get(k);
+  if (it) el.outerHTML = cardHTML(it, providerCache.get(k) || null);
+}
+
+function rateFromStar(span) {
+  const box = span.closest(".stars");
+  const k = box.dataset.k, v = Number(span.dataset.v);
+  if (!seen[k]) return;
+  seen[k].rating = seen[k].rating === v ? 0 : v; // gleicher Stern nochmal = Bewertung löschen
+  saveSeen();
+  box.querySelectorAll("span").forEach(s => s.classList.toggle("f", Number(s.dataset.v) <= seen[k].rating));
+  dirty = true;
+}
+
+// ================= Eigene Kategorien =================
+const genreCache = {};
+let kwChosen = [];
+async function openCatDialog() {
+  $("#catTypeName").textContent = typeName(state.type);
+  $("#catName").value = ""; $("#kwInput").value = ""; $("#kwResults").innerHTML = ""; $("#catLang").value = "";
+  kwChosen = []; renderKwChosen(); renderExistingCats();
+  $("#catDlg").showModal();
+  $("#catGenres").innerHTML = "<span class='help'>Lade Genres …</span>";
+  try {
+    if (!genreCache[state.type]) genreCache[state.type] = (await tmdb(`/genre/${state.type}/list`, { language: LANG })).genres;
+    $("#catGenres").innerHTML = genreCache[state.type].map(g => `<label><input type="checkbox" value="${g.id}">${esc(g.name)}</label>`).join("");
+  } catch (e) { $("#catGenres").innerHTML = `<span class="help">${esc(errorText(e))}</span>`; }
+}
+function renderExistingCats() {
+  $("#catExistingWrap").hidden = !customCats.length;
+  $("#catExisting").innerHTML = customCats.map(c => `<button class="small" data-del="${esc(c.id)}">${esc(c.name)} (${typeName(c.type)}) ✕</button>`).join("");
+}
+function renderKwChosen() {
+  $("#kwChosen").innerHTML = kwChosen.map(k => `<button class="small on" data-kwdel="${k.id}">${esc(k.name)} ✕</button>`).join("");
+}
+async function searchKeywords() {
+  const q = $("#kwInput").value.trim(); if (!q) return;
+  $("#kwResults").innerHTML = "<span class='help'>Suche …</span>";
+  try {
+    const r = await tmdb("/search/keyword", { query: q });
+    $("#kwResults").innerHTML = r.results.length
+      ? r.results.slice(0, 12).map(k => `<button class="small" data-kwadd="${k.id}" data-name="${esc(k.name)}">+ ${esc(k.name)}</button>`).join("")
+      : "<span class='help'>Kein Stichwort gefunden – englisch versuchen.</span>";
+  } catch (e) { $("#kwResults").innerHTML = `<span class="help">${esc(errorText(e))}</span>`; }
+}
+$("#kwSearch").addEventListener("click", searchKeywords);
+$("#kwInput").addEventListener("keydown", e => { if (e.key === "Enter") searchKeywords(); });
+$("#kwResults").addEventListener("click", e => {
+  const b = e.target.closest("[data-kwadd]"); if (!b) return;
+  const id = Number(b.dataset.kwadd);
+  if (!kwChosen.some(k => k.id === id)) kwChosen.push({ id, name: b.dataset.name });
+  renderKwChosen();
+});
+$("#kwChosen").addEventListener("click", e => {
+  const b = e.target.closest("[data-kwdel]"); if (!b) return;
+  kwChosen = kwChosen.filter(k => k.id !== Number(b.dataset.kwdel)); renderKwChosen();
+});
+$("#catExisting").addEventListener("click", e => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  customCats = customCats.filter(c => c.id !== b.dataset.del);
+  store.set("su_customcats", customCats);
+  if (state.cat === b.dataset.del) state.cat = "popular";
+  renderExistingCats(); renderNav();
+});
+$("#catClose").addEventListener("click", () => { $("#catDlg").close(); renderNav(); loadView(true); });
+$("#catSave").addEventListener("click", () => {
+  const genres = $$("#catGenres input:checked").map(i => Number(i.value));
+  const lang = $("#catLang").value;
+  if (!genres.length && !kwChosen.length && !lang) { alert("Bitte mindestens ein Genre, Stichwort oder eine Sprache wählen."); return; }
+  const gNames = (genreCache[state.type] || []).filter(g => genres.includes(g.id)).map(g => g.name);
+  const name = $("#catName").value.trim() || [...gNames, ...kwChosen.map(k => k.name)].join(" + ") || "Eigene";
+  const c = { id: "c" + Date.now(), name, type: state.type, genres, keywords: kwChosen, lang };
+  customCats.push(c);
+  store.set("su_customcats", customCats);
+  state.cat = c.id; localStorage.setItem("su_cat", c.id);
+  $("#catDlg").close(); renderNav(); loadView(true);
+});
+
+// ================= Navigation =================
+function updateCounts() {
+  const nw = Object.keys(watch).length, ns = Object.keys(seen).length;
+  $("#cntWatch").textContent = nw ? `(${nw})` : "";
+  $("#cntSeen").textContent = ns ? `(${ns})` : "";
+}
+
+function renderNav() {
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  $$(".typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
+  $("#ctlDiscover").hidden = state.view !== "discover";
+  $("#ctlList").hidden = !(state.view === "watch" || state.view === "seen");
+  $("#ctlWorth").hidden = state.view !== "worth";
+  $("#listSort").hidden = state.view !== "seen";
+  if (!visibleCats().some(c => c.id === state.cat)) state.cat = "popular";
+  $("#cats").innerHTML = visibleCats()
+    .map(c => `<button data-cat="${esc(c.id)}" class="${c.id === state.cat && !state.query ? "on" : ""}">${esc(catName(c))}</button>`)
+    .join("") + `<button class="add" data-cat="__add">+ Kategorie</button>`;
+  $("#optSort").value = state.opts.sort;
+  $("#optMin").value = String(state.opts.minVote);
+  $("#optDays").value = String(state.opts.newDays);
+  $("#optDays").hidden = state.cat !== "new";
+  $("#optAll").checked = state.opts.showAll;
+  $("#optSeen").checked = state.opts.showSeen;
+  $("#listType").value = state.opts.listType;
+  $("#listSort").value = state.opts.listSort;
+  $("#worthSince").value = state.opts.worthSince;
+  $("#worthMin").value = String(state.opts.worthMin);
+  $("#worthLastWrap").hidden = state.opts.worthSince !== "last";
+  $("#worthLast").value = lastSub[state.opts.worthProv] || "";
+  if (state.allProviders.length) fillWorthProviders();
+}
+
+function loadView(reset = true) {
+  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
+  if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
+  if (state.view === "watch") return loadWatch();
+  if (state.view === "seen") return loadSeen();
+  if (state.view === "worth") return loadWorth(reset);
+}
+
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.view = b.dataset.view; renderNav(); loadView(true);
+});
+$$(".typeSeg").forEach(seg => seg.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  state.type = b.dataset.type; localStorage.setItem("su_type", state.type);
+  renderNav(); loadView(true);
+}));
+$("#cats").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cat === "__add") { openCatDialog(); return; }
+  state.cat = b.dataset.cat; localStorage.setItem("su_cat", state.cat);
+  state.query = ""; $("#search").value = "";
+  renderNav(); loadView(true);
+});
+const optChange = (id, fn) => $(id).addEventListener("change", e => { fn(e.target); saveOpts(); renderNav(); loadView(true); });
+optChange("#optSort", t => state.opts.sort = t.value);
+optChange("#optMin", t => state.opts.minVote = Number(t.value));
+optChange("#optDays", t => state.opts.newDays = Number(t.value));
+optChange("#optAll", t => state.opts.showAll = t.checked);
+optChange("#optSeen", t => state.opts.showSeen = t.checked);
+optChange("#listType", t => state.opts.listType = t.value);
+optChange("#listSort", t => state.opts.listSort = t.value);
+optChange("#worthProv", t => state.opts.worthProv = Number(t.value));
+optChange("#worthSince", t => state.opts.worthSince = t.value);
+optChange("#worthMin", t => state.opts.worthMin = Number(t.value));
+optChange("#worthLast", t => { lastSub[state.opts.worthProv] = t.value; store.set("su_lastsub", lastSub); });
+
+let searchTimer;
+$("#search").addEventListener("input", e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.query = e.target.value.trim();
+    renderNav(); loadView(true);
+  }, 450);
+});
+
+$("#grid").addEventListener("click", e => {
+  const star = e.target.closest(".stars span");
+  if (star) { e.stopPropagation(); rateFromStar(star); dirty = false; return; }
+  const c = e.target.closest(".card");
+  if (c) openDetail(c.dataset.type, Number(c.dataset.id));
+});
+$("#more").addEventListener("click", () => {
+  state.page++;
+  if (state.view === "worth") loadWorth(false);
+  else if (state.query) loadSearch(false);
+  else loadDiscover(false);
+});
+
+// ================= Einstellungen =================
+let dialogSelection = null;
 function renderProviderList() {
-  const box = $("#provList");
   const q = $("#provFilter").value.trim().toLowerCase();
-  const chosen = new Set(currentDialogSelection());
-  box.innerHTML = state.allProviders
+  const chosen = new Set(dialogSelection || []);
+  $("#provList").innerHTML = state.allProviders
     .filter(p => !q || p.provider_name.toLowerCase().includes(q) || chosen.has(p.provider_id))
     .map(p => `
       <label class="prov">
@@ -261,252 +1052,58 @@ function renderProviderList() {
         <span>${esc(p.provider_name)}</span>
       </label>`).join("");
 }
-
-// Auswahl, die gerade im Dialog angehakt ist (auch noch nicht gespeichert)
-let dialogSelection = null;
-function currentDialogSelection() { return dialogSelection ?? state.selected ?? []; }
-
-// ---------- Titel laden ----------
-function discoverParams() {
-  const cat = CATS.find(c => c.id === state.cat) || CATS[0];
-  return {
-    language: LANG,
-    region: REGION,
-    watch_region: REGION,
-    with_watch_providers: (state.selected || []).join("|"),          // "|" = ODER
-    with_watch_monetization_types: "flatrate|ads|free",               // im Abo, nicht leihen/kaufen
-    sort_by: "popularity.desc",
-    "vote_count.gte": 20,
-    include_adult: false,
-    page: state.page,
-    ...cat.p(state.type),
-  };
-}
-
-async function loadTitles(reset) {
-  if (reset) {
-    state.page = 1;
-    $("#grid").innerHTML = "";
-  }
-  const run = ++state.run;
-  $("#more").hidden = true;
-
-  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); return; }
-  if (!state.selected || state.selected.length === 0) {
-    setStatus("Keine Dienste ausgewählt – in den Einstellungen mindestens einen anhaken.", true);
-    return;
-  }
-
-  setStatus("Lade …");
-  try {
-    const data = await tmdb("/discover/" + state.type, discoverParams());
-    if (run !== state.run) return;
-    state.totalPages = Math.min(data.total_pages || 1, 500);
-
-    const names = state.selected.map(id => providerById(id)?.provider_name).filter(Boolean);
-    const cat = CATS.find(c => c.id === state.cat);
-    setStatus(data.total_results
-      ? `${data.total_results.toLocaleString("de-DE")} Titel · ${catName(cat)} · auf ${names.join(", ")}`
-      : "Nichts gefunden für diese Auswahl.");
-
-    renderCards(data.results);
-    $("#more").hidden = state.page >= state.totalPages;
-    fillProviderLogos(data.results, run);
-  } catch (e) {
-    if (run === state.run) setStatus(errorText(e), true);
-  }
-}
-
-function renderCards(items) {
-  const html = items.map(it => {
-    const poster = it.poster_path ? `style="background-image:url('${IMG}w342${esc(it.poster_path)}')"` : "";
-    const rating = it.vote_count ? `<span class="rating">★ ${it.vote_average.toFixed(1)}</span>` : "";
-    return `
-      <div class="card" data-id="${it.id}">
-        <div class="poster" ${poster}>
-          ${it.poster_path ? "" : `<div class="noimg">${esc(titleOf(it))}</div>`}
-          ${rating}
-        </div>
-        <div class="meta">
-          <div class="title">${esc(titleOf(it))} <span class="year">${esc(yearOf(it))}</span></div>
-          <div class="logos" id="logos-${state.type}-${it.id}"></div>
-        </div>
-      </div>`;
-  }).join("");
-  $("#grid").insertAdjacentHTML("beforeend", html);
-}
-
-// Holt pro Titel, auf welchem MEINER Dienste er läuft (für die kleinen Logos)
-async function titleProviders(type, id) {
-  const k = type + ":" + id;
-  if (providerCache.has(k)) return providerCache.get(k);
-  const data = await tmdb(`/${type}/${id}/watch/providers`);
-  const de = data.results?.[REGION] || {};
-  const ids = [...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id);
-  const result = { ids: [...new Set(ids)], link: de.link };
-  providerCache.set(k, result);
-  return result;
-}
-
-async function fillProviderLogos(items, run) {
-  const type = state.type;
-  await Promise.all(items.map(async it => {
-    try {
-      const { ids } = await titleProviders(type, it.id);
-      if (run !== state.run) return;
-      const mine = ids.filter(id => state.selected.includes(id));
-      const el = document.getElementById(`logos-${type}-${it.id}`);
-      if (!el) return;
-      el.innerHTML = mine.map(id => {
-        const p = providerById(id);
-        return p ? `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}">` : "";
-      }).join("");
-    } catch { /* Logos sind nur Zusatz – Fehler ignorieren */ }
-  }));
-}
-
-// ---------- Details ----------
-async function openDetail(id) {
-  const type = state.type;
-  const body = $("#detailBody");
-  body.innerHTML = "<p>Lade …</p>";
-  $("#detail").showModal();
-  try {
-    const [d, prov] = await Promise.all([
-      tmdb(`/${type}/${id}`, { language: LANG, append_to_response: "external_ids" }),
-      titleProviders(type, id),
-    ]);
-    let overview = d.overview;
-    if (!overview) {
-      const en = await tmdb(`/${type}/${id}`, { language: "en-US" });
-      overview = en.overview ? en.overview + " (englisch)" : "Keine Beschreibung vorhanden.";
-    }
-    const extra = type === "movie"
-      ? (d.runtime ? d.runtime + " Min." : "")
-      : [d.number_of_seasons && d.number_of_seasons + " Staffel(n)", d.status === "Ended" ? "abgeschlossen" : d.status === "Returning Series" ? "läuft weiter" : ""].filter(Boolean).join(" · ");
-    const genres = (d.genres || []).map(g => g.name).join(", ");
-    const imdb = d.external_ids?.imdb_id || d.imdb_id;
-    const all = prov.ids.map(providerById).filter(Boolean);
-
-    body.innerHTML = `
-      <div class="detail">
-        ${d.poster_path ? `<img class="p" src="${IMG}w342${esc(d.poster_path)}" alt="">` : ""}
-        <div class="info">
-          <h2>${esc(d.title || d.name)} <span class="year">${esc((d.release_date || d.first_air_date || "").slice(0, 4))}</span></h2>
-          <div class="sub">${esc([genres, extra].filter(Boolean).join(" · "))}</div>
-          <div class="sub">★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} bei TMDB (${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen)</div>
-          <p>${esc(overview)}</p>
-          <div class="sub">Im Abo bei:</div>
-          <div class="logos">${all.map(p => `<img src="${IMG}w92${esc(p.logo_path)}" alt="${esc(p.provider_name)}" title="${esc(p.provider_name)}" style="${state.selected.includes(p.provider_id) ? "" : "opacity:.35"}">`).join("") || "<span class='help'>keine Angabe</span>"}</div>
-          ${prov.link ? `<a class="btn" href="${esc(prov.link)}" target="_blank" rel="noopener">Wo ansehen ↗</a>` : ""}
-          ${imdb ? `<a class="btn" href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener">IMDb ↗</a>` : ""}
-        </div>
-      </div>
-      <div class="actions"><button onclick="this.closest('dialog').close()">Schließen</button></div>`;
-  } catch (e) {
-    body.innerHTML = `<p>${esc(errorText(e))}</p><div class="actions"><button onclick="this.closest('dialog').close()">Schließen</button></div>`;
-  }
-}
-
-// ---------- Navigation ----------
-function renderNav() {
-  document.querySelectorAll("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
-  const visible = CATS.filter(c => !c.only || c.only === state.type);
-  if (!visible.some(c => c.id === state.cat)) state.cat = "popular";
-  $("#cats").innerHTML = visible
-    .map(c => `<button data-cat="${c.id}" class="${c.id === state.cat ? "on" : ""}">${esc(catName(c))}</button>`)
-    .join("");
-}
-
-$("#typeSeg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.type = b.dataset.type;
-  localStorage.setItem(LS.type, state.type);
-  renderNav(); loadTitles(true);
-});
-
-$("#cats").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  state.cat = b.dataset.cat;
-  localStorage.setItem(LS.cat, state.cat);
-  renderNav(); loadTitles(true);
-});
-
-$("#grid").addEventListener("click", e => {
-  const c = e.target.closest(".card"); if (c) openDetail(Number(c.dataset.id));
-});
-
-$("#more").addEventListener("click", () => { state.page++; loadTitles(false); });
-
-$("#detail").addEventListener("click", e => { if (e.target.id === "detail") e.target.close(); });
-
-// ---------- Einstellungen ----------
 async function openSettings() {
   $("#keyInput").value = getKey();
   dialogSelection = [...(state.selected || [])];
   $("#settings").showModal();
   await showProvidersInDialog();
 }
-
 async function showProvidersInDialog() {
   if (!getKey()) { $("#provHint").hidden = false; $("#provFilterRow").hidden = true; $("#provList").innerHTML = ""; return; }
   try {
     if (!state.allProviders.length) {
-      $("#provHint").hidden = false;
-      $("#provHint").textContent = "Lade Dienste …";
+      $("#provHint").hidden = false; $("#provHint").textContent = "Lade Dienste …";
       await loadAllProviders();
       if (!dialogSelection.length) dialogSelection = [...state.selected];
     }
-    $("#provHint").hidden = true;
-    $("#provFilterRow").hidden = false;
+    $("#provHint").hidden = true; $("#provFilterRow").hidden = false;
     renderProviderList();
-  } catch (e) {
-    $("#provHint").hidden = false;
-    $("#provHint").textContent = errorText(e);
-  }
+  } catch (e) { $("#provHint").hidden = false; $("#provHint").textContent = errorText(e); }
 }
-
 $("#btnSettings").addEventListener("click", openSettings);
 $("#settingsClose").addEventListener("click", () => $("#settings").close());
-$("#keyToggle").addEventListener("click", () => {
-  const i = $("#keyInput"); i.type = i.type === "password" ? "text" : "password";
-});
+$("#keyToggle").addEventListener("click", () => { const i = $("#keyInput"); i.type = i.type === "password" ? "text" : "password"; });
 $("#provFilter").addEventListener("input", renderProviderList);
 $("#provList").addEventListener("change", e => {
-  const id = Number(e.target.value);
-  const set = new Set(dialogSelection);
+  const id = Number(e.target.value), set = new Set(dialogSelection);
   e.target.checked ? set.add(id) : set.delete(id);
   dialogSelection = [...set];
 });
-
 $("#settingsSave").addEventListener("click", async () => {
   const newKey = $("#keyInput").value.trim();
-  const keyChanged = newKey !== getKey();
-  localStorage.setItem(LS.key, newKey);
-  if (keyChanged) {
-    state.allProviders = [];
-    providerCache.clear();
-    await showProvidersInDialog();            // nach neuem Schlüssel Dienste laden, Dialog bleibt offen
+  if (newKey !== getKey()) {
+    localStorage.setItem("su_key", newKey);
+    state.allProviders = []; providerCache.clear(); detailCache.clear();
+    await showProvidersInDialog();
     if (state.allProviders.length) {
       $("#provHint").hidden = false;
       $("#provHint").textContent = "Schlüssel funktioniert ✓ – Dienste prüfen und nochmal „Speichern“ tippen.";
     }
     return;
   }
-  if (state.allProviders.length) {
-    state.selected = [...dialogSelection];
-    localStorage.setItem(LS.prov, JSON.stringify(state.selected));
-  }
+  if (state.allProviders.length) { state.selected = [...dialogSelection]; store.set("su_providers", state.selected); }
   $("#settings").close();
-  loadTitles(true);
+  renderNav(); loadView(true);
 });
 
-// ---------- Start ----------
+// ================= Start =================
 (async function init() {
+  updateCounts();
   renderNav();
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); openSettings(); return; }
   try { await loadAllProviders(); } catch (e) { setStatus(errorText(e), true); return; }
-  loadTitles(true);
+  renderNav();
+  loadView(true);
 })();
 </script>
 </body>
