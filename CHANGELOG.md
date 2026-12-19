@@ -5,6 +5,32 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.9 – Großes Update: Vorlagen, Reihen, Kalender, Netz, Tagebuch, Import
+**Kategorien**
+- **32 Vorlagen** im Kategorie-Dialog, z. B. Zombie, Apokalypse, Zeitreise, Superhelden, True Crime, Heist, Spionage, Weltraum, Dystopie, Isekai, Samurai, Weihnachten, K-Drama. Ein Tipp legt die Kategorie an, ein zweiter nimmt sie wieder raus.
+- Bei der Stichwortsuche nimmt ein Tipp auf ein ausgewähltes Ergebnis es wieder raus. Nichts wird mehr automatisch mit ausgewählt.
+
+**Titel & Merkliste**
+- **📚 Filmreihen:** Gehört ein Film zu einer Reihe, zeigt das Titel-Fenster „Teil der Reihe“. Dort stehen alle Teile in Reihenfolge, nummeriert und mit „n davon gesehen“.
+- **▶ Als Nächstes:** Oben in der Merkliste steht für jede angefangene Serie die nächste Folge, mit „✓ gesehen“ zum Abhaken. Serien, die in den nächsten 14 Tagen weitergehen, sind mit „📅 in N T.“ markiert.
+- **📅 Kalender** (Merkliste → 📅): Monatsansicht mit neuen Folgen und Kinostarts aus deiner Merkliste, dazu eigene Termine über 📅 im Titel-Fenster. Als `.ics` in jeden Kalender exportierbar.
+- 🔔 kann auch Handy-Benachrichtigungen schicken, z. B. wenn ein gemerkter Titel auf einem deiner Dienste erscheint.
+
+**Personen**
+- **🔥 Diese Woche angesagt** statt einer festen Liste. Schauspiel und Regie, ohne Randfiguren.
+- **🕸 Personen-Netz:** Deine gefolgten Personen als Netz. Linien zeigen gemeinsame Titel, eine Linie antippen listet sie. Graue Punkte sind Leute, die mit mehreren deiner Favoriten gedreht haben. Das stärkste Paar wird als **👑 Lieblings-Duo** gold hervorgehoben. Talkshows, Preisverleihungen und Gastauftritte zählen nicht.
+- **🔗 Wie viele Schritte?** Zwei Personen wählen. Die App sucht die kürzeste Verbindung über gemeinsame Filme und Serien, bis zu 3 Schritte.
+
+**Statistik, Import & Export**
+- **📔 Dein Seh-Jahr:** Heatmap der letzten 12 Monate mit aktiven Tagen und längster Serie am Stück. Ein Kästchen antippen zeigt, was du an dem Tag geschaut hast. Ab jetzt merkt sich die App dafür jede gesehene Folge und jeden Film mit Datum.
+- **📥 Import** (⚙ → Sichern & Laden): Letterboxd (ZIP oder CSV), IMDb (Watchlist oder Bewertungen), Trakt (JSON) und Netflix-Sehaktivität. Die Dateien werden nur im Browser gelesen. Bestehendes bleibt, es kommt nur dazu.
+- **📤 Für Letterboxd:** Gesehenes mit Sternen oder die Merkliste als Letterboxd-CSV.
+
+**Sonstiges**
+- Die Leisten oben schieben sich beim Runterscrollen weg und kommen beim Hochscrollen zurück.
+- Doppelte Dienste wie „Crunchyroll Amazon Channel“ neben Crunchyroll werden zusammengefasst.
+- Im Abo-Check stehen Channels und Kids-Varianten nur noch über die Suche.
+
 ## v2.8.1 – Filterzeile passt immer
 - Die Filterzeile in Entdecken bricht auch auf schmalen Handys und bei großer Schrift nicht mehr um. ☰ bleibt rechts, die Auswahlfelder werden schmaler.
 - **🌐 Alle** ist jetzt ein Knopf ohne Kästchen. Ist er an, leuchtet er blau.

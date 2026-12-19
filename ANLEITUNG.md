@@ -30,11 +30,11 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 |---|---|
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
 | **🔥/🎬/🏢** | Trends, Kino, Studios & Sender – **nochmal antippen** schaltet weiter (der helle Teil ist aktiv) |
-| **👤** | Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen |
-| **Merkliste** | Gemerkte Titel, eigene Listen, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
+| **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 🔗 „Wie viele Schritte?“ |
+| **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 📅 Kalender, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? |
-| **Statistik** | Geschaute Zeit, Lieblingsgenres, Bewertungen |
+| **Statistik** | Geschaute Zeit, 📔 Seh-Jahr (Heatmap), Lieblingsgenres, Bewertungen |
 
 ---
 
@@ -72,6 +72,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Anime-Abend:** Kategorie „Anime“ grün, Sortierung „★ ↓“.
 - **Was ist neu?** 📅 „≤ 30 T.“ und „Neu ↓“.
 - **Ohne Horror:** „Horror“ zweimal antippen (rot).
+- **Zombie-Abend:** „+ Kategorie“ → Vorlage „🧟 Zombie“ antippen → speichern.
 - **Eigene Kategorie:** „+ Kategorie“ → Stichwort suchen (z. B. „isekai“, „time travel“) → antippen → speichern.
   Ähnlich geschriebene Stichwörter kommen automatisch mit, „+ alle … zusammenfassen“ nimmt verwandte dazu.
 - **Serie weiterschauen:** Serie öffnen → „📺 Fortschritt“ → Folgen antippen. Langes Drücken hakt alles bis dorthin ab.
@@ -83,6 +84,11 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Keine Idee?** 🎲 → „~45 Min.“ → 3 Vorschläge. Der gelbe Kasten zeigt, welche Dienste und Kategorien aus „Entdecken“ genutzt werden.
 - **Eigene Liste:** Titel öffnen → ☆ → 📂 → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.
 - **Kinderabend:** Filme, FSK ≤ 6.
+- **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
+- **Termine im Handy-Kalender:** Merkliste → 📅 → „.ics exportieren“ → Datei mit dem Kalender öffnen.
+- **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
+- **Kevin-Bacon-Spiel:** 👤 → „🔗 Wie viele Schritte?“ → zwei Personen wählen.
+- **Umzug von Letterboxd:** Bei Letterboxd unter Settings → Data die Daten exportieren. Dann hier ⚙ → Sichern & Laden → „📥 Import“ → ZIP wählen → Übernehmen.
 
 ---
 
@@ -98,7 +104,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 6. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
 7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
 8. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
-9. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export.
+9. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
 
 ---
 
