@@ -424,7 +424,7 @@
 <div id="toast" hidden></div>
 
 <footer>
-  Flexibler Streamingfilter v1.7<br>
+  Flexibler Streamingfilter v1.7.1 · <a href="#" id="footSupport">☕ Unterstützen</a><br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a><br>
@@ -621,7 +621,13 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "1.7";
+const VERSION = "1.7.1";
+// ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
+const SUPPORT_LINKS = {
+  kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
+  bmac: "",     // z. B. "https://www.buymeacoffee.com/DEINNAME"
+  paypal: "",   // z. B. "https://paypal.me/DEINNAME"
+};
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
 const REGION = "DE";
@@ -2822,6 +2828,8 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "1.7.1": ["☕ „Unterstützen“-Knopf unten in der App und im ⓘ-Fenster",
+            "Der Browser wird gebeten, deine Daten dauerhaft zu behalten"],
   "1.7": ["Aktive Kategorien rücken nach links – schnell wieder abwählen ohne Scrollen",
           "Abo-Check: neue Titel werden nicht mehr fälschlich aussortiert, dazu „Neu bei … ↗“ (JustWatch)",
           "ⓘ oben: Hilfe mit allen Symbolen und Beispielen",
@@ -2837,8 +2845,13 @@ const WHATSNEW = {
 };
 const helpSec = (title, body, open = false) => `<details class="helpsec"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`;
 const ul = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
+function cmpVer(a, b) {
+  const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; }
+  return 0;
+}
 function newsListHTML(fromVer) {
-  const vers = Object.keys(WHATSNEW).filter(v => !fromVer || Number(v) > Number(fromVer)).sort((a, b) => Number(b) - Number(a));
+  const vers = Object.keys(WHATSNEW).filter(v => !fromVer || cmpVer(v, fromVer) > 0).sort((a, b) => cmpVer(b, a));
   return vers.map(v => `<b>v${v}</b>${ul(WHATSNEW[v])}`).join("");
 }
 function openHelp() {
@@ -2878,7 +2891,7 @@ function openHelp() {
       "„Sichern &amp; Laden“ (⚙) nimmt deine Listen zu einer neuen Version der Datei mit",
       "Grau/abgedunkelt = läuft nicht auf deinen Diensten"]))}
     ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null))}
-    <div class="actions"><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button><button class="on" data-hclose="1">Schließen</button></div>`;
+    <div class="actions"><button class="small" id="helpSupport">☕ Unterstützen</button><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button><button class="on" data-hclose="1">Schließen</button></div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 function showWelcome() {
@@ -2910,7 +2923,22 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#welcomeGo")) { $("#helpDlg").close(); openSettings(); return; }
   if (e.target.closest("#helpWelcome")) { showWelcome(); return; }
   if (e.target.closest("#whatsHelp")) openHelp();
+  if (e.target.closest("#helpSupport")) openSupport();
 });
+// ☕ Unterstützen
+function openSupport() {
+  const item = (key, label, icon) => SUPPORT_LINKS[key]
+    ? `<a class="btnlink" href="${esc(SUPPORT_LINKS[key])}" target="_blank" rel="noopener">${icon} ${label}</a>`
+    : `<button disabled title="noch nicht eingerichtet">${icon} ${label} <span class="note">(noch nicht eingerichtet)</span></button>`;
+  $("#helpBody").innerHTML = `
+    <h2>☕ Unterstützen</h2>
+    <p>Dir gefällt der Flexible Streamingfilter? Die App ist und bleibt kostenlos. Wenn du magst, kannst du mir einen Kaffee spendieren – freiwillig und ohne Gegenleistung.</p>
+    <div class="togcol">${item("kofi", "Ko-fi", "☕")}${item("bmac", "Buy Me a Coffee", "🍵")}${item("paypal", "PayPal", "💶")}</div>
+    <p class="help">Danke! Weitersagen hilft genauso.</p>
+    <div class="actions"><button class="on" data-hclose="1">Schließen</button></div>`;
+  if (!$("#helpDlg").open) $("#helpDlg").showModal();
+}
+$("#footSupport").addEventListener("click", e => { e.preventDefault(); openSupport(); });
 
 // ================= Einstellungen =================
 let dialogSelection = null;
@@ -2981,6 +3009,7 @@ $("#settingsSave").addEventListener("click", async () => {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   updateCounts();
   renderNav();
+  try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("su_lastver");
   localStorage.setItem("su_lastver", VERSION);
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }

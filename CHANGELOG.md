@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v1.7.1 – Unterstützen
+- **☕ „Unterstützen“** im Fuß der App und im ⓘ-Fenster: Ko-fi, Buy Me a Coffee und PayPal. Die Links stehen oben in der Datei in `SUPPORT_LINKS` und sind noch leer, die Knöpfe zeigen deshalb „noch nicht eingerichtet“.
+- Der Browser wird gebeten, die gespeicherten Daten dauerhaft zu behalten (`navigator.storage.persist`).
+- Der „Neu in Version“-Hinweis vergleicht jetzt auch dreistellige Versionsnummern richtig.
+
 ## v1.7 – Hilfe & Feinschliff
 - **Aktive Kategorien rücken nach links:** Grüne und rote Knöpfe stehen vorne, so lassen sie sich ohne Scrollen wieder abwählen.
 - **Abo-Check repariert:** Mit Zeitraum brauchen Titel jetzt nur noch wenige TMDB-Bewertungen. Vorher fielen ganz neue Titel komplett raus, z. B. „bei WOW nichts in 60 Tagen“.
