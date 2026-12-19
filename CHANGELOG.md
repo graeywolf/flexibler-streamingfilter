@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.2 – Netze & Welten
+Alle neuen Ansichten teilen sich eine „lebendige“ Grafik: Knoten lassen sich ziehen und schwingen zurück, mit einem Finger verschiebst du die Ansicht, mit zwei zoomst du, ⤢ holt alles ins Bild. Ruht alles, pausiert die Grafik und schont so den Akku.
+
+- **🌞 Sonnensystem** (Studio öffnen → 🌞, Person → „🌞 Sonnensystem“): Das Studio oder die Person ist die Sonne, die bekanntesten Titel (Top 40, auf Wunsch 80) hängen an Fäden. Größe = Bekanntheit, näher an der Sonne = besser bewertet, ✓ gesehen, ★ gemerkt, blauer Rand = auf deinen Diensten. Gruppieren nach Genre, Jahrzehnt, Bewertung, deinem Stand, Verfügbarkeit, Regie (Studios) oder Rolle (Personen), jede Gruppe bekommt einen eigenen Mond. Bei Studios wie Ghibli überspringt die Genre-Gruppe das Genre, das fast alle Titel haben (Animation).
+- **🕸 Serien-Netz** (Serie öffnen → „🕸 Serien-Netz“): Wer spielt mit wem, und in wie vielen Folgen? Groß und mittig sind die Hauptfiguren, dicke Linien bedeuten viele gemeinsame Folgen. Der Staffel-Regler (▶ spielt ab) lässt das Netz Staffel für Staffel wachsen. Umschalter Schauspieler ↔ Rollennamen, gelbe Zahl = so viele Titel von der Person hast du schon gesehen. Linie antippen zeigt z. B. „33 gemeinsame Folgen, zuerst zusammen in S1E1“. Hinweis: Die Hauptbesetzung kennt TMDB nur pro Staffel, Gaststars dagegen genau pro Folge.
+- **🪐 Serien-Galaxie** (Merkliste → 🪐): Deine angefangenen Serien kreisen um dich. Größe = Folgenzahl, Ring = Fortschritt, je länger nicht geschaut, desto weiter draußen. Antippen zeigt „weiter mit S2E4“.
+- **🌌 Titel-Universum** (Statistik → „Dein Titel-Universum“): Deine gesehenen Titel, verbunden über gemeinsame Hauptdarsteller und Regie, so dass sich Cluster wie „Nolan-Welt“ bilden. Oben stehen deine Knotenpunkt-Personen, ein Tipp darauf hebt ihre Titel hervor. ✨ Tipps sind die bekanntesten noch nicht gesehenen Titel dieser Personen. Die Besetzungen werden einmal geladen und dann auf dem Gerät gemerkt.
+- **🧵 Entdeckungspfad** (Titel → „🧵 Pfad“ oder Person → „🧵 Pfad“): Tippen klappt auf, abwechselnd Titel → Personen → Titel. Dein Weg leuchtet golden, unten stehen die Brotkrumen zum Zurückspringen, lange drücken öffnet.
+- **🧭 Stimmungs-Kompass** (🎲 → 🧭): Ein Feld mit leicht ↔ schwer und ruhig ↔ spannend. Antippen oder ziehen, und passende Titel auf deinen Diensten erscheinen als Punkte im Feld und als Liste. Mit 🌐 auch auf allen Diensten.
+- **🎯 Ensemble-Radar:** Lange auf eine Person drücken zeigt die Titel, aus denen du sie kennst.
+
+---
+
 ## v3.1.1 – Filmabend überarbeitet
 - **Kategorien statt fester Genres:** Der Filmabend nutzt jetzt deine App-Kategorien (die gleichen wie in Entdecken), für Film und Serie gleich. „＋ Kategorie“ legt direkt eine neue an.
 - **👻 Horror auch bei Serien:** TMDB kennt für Serien kein Horror-, Thriller- oder Romance-Genre. Horror läuft bei Serien deshalb über Stichwörter (horror, j-horror).

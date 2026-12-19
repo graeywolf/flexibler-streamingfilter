@@ -30,7 +30,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 |---|---|
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
 | **🔥/🎬/🏢** | Trends, Kino, Studios & Sender – **nochmal antippen** schaltet weiter (der helle Teil ist aktiv) |
-| **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 🔗 „Wie viele Schritte?“ |
+| **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 🔗 „Wie viele Schritte?“, 🌞 Sonnensystem, 🧵 Entdeckungspfad |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 📅 Kalender, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste |
@@ -56,9 +56,12 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
 | 🖼 | Poster-Wand (Merkliste & Gesehen) |
+| 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
+| 🌞 | Sonnensystem eines Studios oder einer Person |
+| ⤢ | In den lebendigen Grafiken: alles ins Bild holen |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
-| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell oder 🍿 Filmabend |
+| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
 | 💬 | Feedback (im Fuß der App) |
@@ -96,6 +99,13 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Welches Abo als Nächstes?** Abo-Check → „🧮 Optimierer“ → Abo-Hopping-Plan.
 - **Dein Jahresrückblick:** Statistik → „✨ Dein Jahr …“ → durchtippen → am Ende teilen.
 - **Wie hat sich jemand entwickelt?** Person öffnen → „📈 Karriere“.
+- **Was fehlt mir noch von Ghibli?** 🏢 Studios → Studio Ghibli → 🌞 → „👁 Dein Stand“.
+- **Wer gehört bei einer Serie zum Kern?** Serie öffnen → „🕸 Serien-Netz“ → ▶ und zusehen, wie das Netz wächst.
+- **Welche Serie habe ich liegen lassen?** Merkliste → 🪐 → die Planeten ganz außen.
+- **Neues über Lieblingsleute finden:** Statistik → „🌌 Dein Titel-Universum“ → ✨ Tipps antippen.
+- **Von einem Film zum nächsten treiben lassen:** Titel öffnen → „🧵 Pfad“ → abwechselnd Personen und Titel antippen.
+- **Heute eher leicht und lustig?** 🎲 → 🧭 → unten links ins Feld tippen.
+- **Woher kenne ich die?** Titel → „🎯 Ensemble-Radar“ → lange auf ein Gesicht drücken.
 - **Kevin-Bacon-Spiel:** 👤 → „🔗 Wie viele Schritte?“ → zwei Personen wählen.
 - **Umzug von Letterboxd:** Bei Letterboxd unter Settings → Data die Daten exportieren. Dann hier ⚙ → Sichern & Laden → „📥 Import“ → ZIP wählen → Übernehmen.
 

@@ -465,6 +465,118 @@
   @keyframes epop { from { transform: scale(0); opacity: 0; } }
   .ens g[data-pid] { cursor: pointer; }
   .enssum { font-size: 14px; margin-top: 8px; }
+  #ensBody { position: relative; }
+  .enspop { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 40px rgba(0,0,0,.6); animation: sppop .35s cubic-bezier(.3,1.5,.5,1); }
+  .enspop .x { position: absolute; right: 8px; top: 8px; }
+  .sprow i.noimg { display: block; width: 64px; height: 96px; border-radius: 6px; background: #2a303d; }
+
+  /* v3.2 lebendige Grafik */
+  .decide button[data-dec="comp"] { background: linear-gradient(120deg, #1d4e89, #c06c2b); border: 0; } .decide button[data-dec="comp"] small { color: #ffffffcc; }
+  .compass { position: relative; aspect-ratio: 1; max-width: 420px; margin: 10px auto 6px; border-radius: 22px; overflow: hidden; touch-action: none; cursor: crosshair; border: 1px solid var(--line);
+    background: radial-gradient(circle at 0% 100%, rgba(91,210,138,.55), transparent 58%), radial-gradient(circle at 0% 0%, rgba(255,159,74,.55), transparent 58%), radial-gradient(circle at 100% 100%, rgba(110,120,255,.55), transparent 58%), radial-gradient(circle at 100% 0%, rgba(229,83,75,.6), transparent 58%), #1a1e28; }
+  .compass::before, .compass::after { content: ""; position: absolute; background: rgba(255,255,255,.12); }
+  .compass::before { left: 50%; top: 6%; bottom: 6%; width: 1px; } .compass::after { top: 50%; left: 6%; right: 6%; height: 1px; }
+  .cax { position: absolute; font-size: 11px; font-weight: 700; color: #ffffffb0; text-transform: uppercase; letter-spacing: .08em; pointer-events: none; }
+  .cax.t { top: 6px; left: 50%; transform: translateX(-50%); } .cax.b { bottom: 6px; left: 50%; transform: translateX(-50%); }
+  .cax.l { left: 6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; margin-left: 8px; } .cax.r { right: 6px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right center; margin-right: 8px; }
+  .cq { position: absolute; transform: translate(-50%,-50%); font-size: 28px; text-align: center; pointer-events: none; opacity: .9; line-height: 1; }
+  .cq small { display: block; font-size: 11px; font-weight: 700; color: #fff; margin-top: 3px; text-shadow: 0 1px 3px #000; }
+  .cmark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,.25); box-shadow: 0 0 0 6px rgba(255,255,255,.15), 0 0 24px rgba(255,255,255,.7); pointer-events: none; z-index: 2; animation: cpulse 1.6s ease-in-out infinite; }
+  @keyframes cpulse { 50% { box-shadow: 0 0 0 12px rgba(255,255,255,.06), 0 0 30px rgba(255,255,255,.8); } }
+  .cdot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: #2a303d; cursor: pointer; animation: spin .45s cubic-bezier(.3,1.6,.5,1) both; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  .cdot img { width: 100%; height: 100%; object-fit: cover; }
+  .spk.uk { stroke: #6a7fae; stroke-opacity: .45; }
+  .spk.tipk { stroke: #f5c542; stroke-opacity: .5; stroke-dasharray: 3 5; }
+  .spn.uni .spf { border-radius: 30%; }
+  .spn.uni .spl { font-size: 8.5px; max-width: 80px; opacity: .85; }
+  .spn.uni.fav .spf { border-color: var(--star); }
+  .unil { font-size: 10px; opacity: .75; padding: 1px 6px; }
+  .spn.lone { opacity: .55; } .spn.lone .spl { display: none; }
+  .spn.tip .spf { border: 2px dashed #f5c542; box-shadow: 0 0 18px rgba(245,197,66,.6); animation: spin .5s both, tipglow 2.4s ease-in-out infinite alternate; }
+  .spb.tipb { background: none; font-size: 14px; }
+  @keyframes tipglow { to { box-shadow: 0 0 28px 6px rgba(245,197,66,.75); } }
+  .unil { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 12px; font-weight: 800; color: #f5c542; background: rgba(18,20,25,.7); padding: 2px 8px; border-radius: 10px; white-space: nowrap; border: 1px solid rgba(245,197,66,.35); }
+  .unil small { color: var(--muted); font-weight: 600; }
+  .storybtn.uni { background: linear-gradient(120deg, #1b2440, #2a1f45); }
+  .spn.pt .spf { border-radius: 8px; width: calc(1.5 * var(--r)); left: calc(-.75 * var(--r)); height: calc(2.2 * var(--r)); top: calc(-1.1 * var(--r)); }
+  .spn.pt .spl { top: calc(1.1 * var(--r) + 2px); }
+  .spn.side { opacity: .4; } .spn.side .spl { display: none; }
+  .spn.trail .spf { border-color: #f5c542; }
+  .spn.head .spf { border: 3px solid #f5c542; box-shadow: 0 0 24px 4px rgba(245,197,66,.55); }
+  .spn.head .spl { color: #f5c542; font-weight: 700; font-size: 11.5px; }
+  .spn.busy .spf { animation: busy .8s ease-in-out infinite alternate; }
+  @keyframes busy { to { transform: scale(1.12); box-shadow: 0 0 30px 8px rgba(245,197,66,.6); } }
+  .spk.gold { stroke: #f5c542; stroke-opacity: .85; filter: drop-shadow(0 0 4px rgba(245,197,66,.8)); }
+  .spk.pk { stroke: #4a5672; stroke-opacity: .6; }
+  .spfoot { padding: 6px 12px 12px; border-top: 1px solid var(--line); background: rgba(18,20,25,.9); }
+  .crumbs { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-bottom: 6px; }
+  .crumbs button { flex: none; background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; padding: 4px 6px; border-radius: 8px; cursor: pointer; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crumbs button.on { color: #f5c542; font-weight: 700; background: rgba(245,197,66,.12); }
+  .crumbs span { color: #5d677c; flex: none; }
+  .snrange { display: flex; align-items: center; gap: 8px; flex: none; }
+  .snrange input { width: 130px; accent-color: var(--accent); } .snrange b { font-size: 13px; white-space: nowrap; min-width: 92px; }
+  .spk.sn { stroke: var(--accent); }
+  .spn.per.small .spl { font-size: 8.5px; opacity: .75; max-width: 70px; }
+  .spn.per.main .spf { border-color: var(--accent); box-shadow: 0 0 14px rgba(79,179,255,.35); }
+  .spn.per.known .spf { border-color: var(--star); }
+  .spn.per.main .spl { font-weight: 700; font-size: 11px; }
+  .gorb { fill: none; stroke: #2c3446; stroke-dasharray: 2 6; }
+  .glab { fill: #6d7890; font-size: 12px; text-anchor: middle; }
+  .spn.planet .spl { font-size: 11px; font-weight: 600; }
+  .spn.me .spf { border-color: var(--accent); background: radial-gradient(circle, #2a4a6a, #16202e); box-shadow: 0 0 30px 6px rgba(79,179,255,.35); animation: spin .6s both; }
+  .spn.me .spi { color: var(--text); font-size: 22px; } .spn.me .spl { color: var(--accent); }
+  .spn .gring { position: absolute; pointer-events: none; overflow: visible; }
+  .gbg { fill: none; stroke: #2c3446; stroke-width: 3; } .gfg { fill: none; stroke: var(--good); stroke-width: 3.5; stroke-linecap: round; }
+  .spn.planet .spf { box-shadow: 0 0 12px rgba(0,0,0,.6); }
+  .spn.planet.fin .gfg { stroke: var(--star); }
+  .spn .spl small { color: var(--good); font-weight: 700; }
+  #spaceDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: radial-gradient(ellipse at 50% 45%, #1a2030 0%, var(--bg) 70%); }
+  .space { height: 100%; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+  .space .wsort:empty { display: none; }
+  .spstage { flex: 1; position: relative; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .spworld { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .spworld.ease { transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+  .splinks { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+  .spk { stroke: #3a4459; stroke-linecap: round; }
+  .spk.thread { stroke: #4a5672; stroke-opacity: .55; stroke-dasharray: 2 4; }
+  .spk.mlink { stroke: var(--accent); stroke-opacity: .35; }
+  .sph { stroke: transparent; stroke-width: 16; pointer-events: stroke; cursor: pointer; }
+  .spn { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+  .spn .spf { position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-radius: 50%; overflow: hidden; background: #2a303d; border: 2px solid #3a4253; box-sizing: border-box; display: flex; align-items: center; justify-content: center; cursor: grab; transition: width .4s, height .4s, left .4s, top .4s, border-color .3s, box-shadow .3s; animation: spin .5s cubic-bezier(.3,1.6,.5,1) both; }
+  .spn .spf img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .spn .spi { font-weight: 800; color: var(--muted); font-size: calc(var(--r) * .8); }
+  .spn .spl { position: absolute; top: calc(var(--r) + 2px); left: 50%; transform: translateX(-50%); font-size: 10px; white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis; color: var(--text); text-shadow: 0 1px 3px #000, 0 0 6px #000; pointer-events: none; }
+  .spn .spb { position: absolute; left: calc(var(--r) * .55); top: calc(var(--r) * -1.05); font-size: 10px; min-width: 15px; height: 15px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #06121c; pointer-events: none; }
+  .spb.ok, b.ok { background: var(--good); } .spb.st, b.st { background: var(--star); }
+  b.ok, b.st { color: #06121c; border-radius: 6px; padding: 0 4px; font-size: 11px; }
+  .spn.seen .spf { border-color: var(--good); box-shadow: 0 0 10px rgba(91,210,138,.55); }
+  .spn.wl .spf { border-color: var(--star); }
+  .spn.mine .spf { outline: 1.5px solid var(--accent); outline-offset: 1.5px; }
+  .mine-l { outline: 2px solid var(--accent); border-radius: 6px; padding: 0 4px; }
+  .spn.grp .spf { border-color: var(--mc, #3a4253); }
+  .spn.seen.grp .spf { border-color: var(--good); }
+  .spn.sun .spf { border: 3px solid #f5c542; box-shadow: 0 0 0 6px rgba(245,197,66,.12), 0 0 40px 10px rgba(245,197,66,.35); animation: spin .6s both, sunglow 4s ease-in-out infinite alternate; }
+  .spn.sun.logo .spf { background: #f4f1e8; } .spn.sun.logo .spf img { object-fit: contain; padding: 14%; box-sizing: border-box; }
+  .spn.sun .spl { font-size: 13px; font-weight: 700; color: #f5c542; }
+  .spn.sun.boing .spf { animation: boing .6s cubic-bezier(.3,1.8,.5,1); }
+  .spn.moon .spf { border: 0; box-shadow: 0 0 16px var(--mc); }
+  .spn .ml { font-size: 11.5px; font-weight: 700; color: var(--mc); max-width: 140px; }
+  .spn .ml small { color: var(--muted); font-weight: 500; }
+  .spn.out { opacity: 0; transition: opacity .3s; }
+  .spn.dim { opacity: .28; } .spn.dim .spl { display: none; }
+  @keyframes spin { from { transform: scale(0); } }
+  @keyframes sunglow { to { box-shadow: 0 0 0 10px rgba(245,197,66,.08), 0 0 60px 16px rgba(245,197,66,.45); } }
+  @keyframes boing { 30% { transform: scale(1.25); } 60% { transform: scale(.92); } }
+  .spstatus { padding: 6px 14px 8px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .spstatus:empty { display: none; }
+  .spfoot:empty { display: none; }
+  .sppop { position: absolute; left: 10px; right: 10px; bottom: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: 0 10px 40px rgba(0,0,0,.6); animation: sppop .35s cubic-bezier(.3,1.5,.5,1); max-height: 46%; overflow-y: auto; z-index: 3; }
+  .sppop .x { position: absolute; right: 8px; top: 8px; }
+  @keyframes sppop { from { transform: translateY(30px) scale(.95); opacity: 0; } }
+  .spp { display: flex; gap: 12px; padding-right: 30px; } .spp > img { width: 70px; border-radius: 8px; align-self: flex-start; }
+  .spp .btnrow { margin-top: 8px; }
+  .sprow { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 4px; }
+  .sprow span { flex: none; width: 64px; text-align: center; cursor: pointer; } .sprow img { width: 64px; border-radius: 6px; display: block; } .sprow small { font-size: 10px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .enssum .note { display: block; margin-top: 4px; }
   #wallDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
   .wall { height: 100%; display: flex; flex-direction: column; }
@@ -703,6 +815,7 @@
         <button data-kino="soon">Demnächst</button>
       </div>
       <button id="studioBack" hidden>← Studios</button>
+      <button id="studioSolar" hidden data-help="Sonnensystem: alle bekannten Titel des Studios an Fäden um die Sonne – gruppierbar nach Genre, Jahrzehnt, Regie …">🌞</button>
       <button id="studioPin" hidden data-help="Anpinnen: Das Studio steht dann oben in der Studio-Übersicht.">📌</button>
       <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
       <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
@@ -719,7 +832,8 @@
     <div class="filters nowrap">
       <select id="listSort" title="Sortierung"></select>
       <button class="icon" id="listRev" data-help="Sortier-Richtung umdrehen"></button>
-      <button class="icon push" id="btnWall" data-help="Poster-Wand: alle Poster als große Wand – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen.">🖼</button>
+      <button class="icon push" id="btnGalaxy" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut.">🪐</button>
+      <button class="icon" id="btnWall" data-help="Poster-Wand: alle Poster als große Wand – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen.">🖼</button>
       <button class="icon" id="btnLayout2" data-help="Ansicht umschalten: Kacheln oder kompakte Liste (kleines Bild, Titel, Infos) – gut zum Durchscrollen.">☰</button>
     </div>
   </div>
@@ -1004,6 +1118,7 @@
       <button data-dec="rnd"><span>🎲</span><b>Zufall</b><small>3 Vorschläge passend zu deiner Zeit</small></button>
       <button data-dec="duel"><span>⚔️</span><b>Film-Duell</b><small>Merkliste im K.-o.-System – am Ende steht ein Sieger</small></button>
       <button data-dec="night"><span>🍿</span><b>Filmabend</b><small>Mehrere Leute, ein Film: findet die Schnittmenge</small></button>
+      <button data-dec="comp"><span>🧭</span><b>Stimmungs-Kompass</b><small>Leicht oder schwer, ruhig oder spannend? Tipp auf deine Laune</small></button>
     </div>
   </div>
 </dialog>
@@ -1019,6 +1134,12 @@
     <div id="nightBody"></div>
   </div>
 </dialog>
+<dialog id="compDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🧭 Stimmungs-Kompass</h2>
+    <div id="compBody"></div>
+  </div>
+</dialog>
 <dialog id="wallDlg">
   <div class="wall">
     <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="wallTitle">🖼 Poster-Wand</h2>
@@ -1027,10 +1148,20 @@
     <div class="wgrid" id="wallGrid"></div>
   </div>
 </dialog>
+<dialog id="spaceDlg">
+  <div class="space">
+    <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="spTitle"></h2><span class="wz" id="spTools"></span></div>
+    <div class="wsort chips" id="spChips"></div>
+    <div class="spstage" id="spStage"><div class="spworld" id="spWorld"><svg class="splinks" id="spLinks"></svg><div id="spNodes"></div></div></div>
+    <div class="spstatus" id="spStatus"></div>
+    <div class="spfoot" id="spFoot"></div>
+    <div class="sppop" id="spPop" hidden></div>
+  </div>
+</dialog>
 <dialog id="ensDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎯 Ensemble-Radar</h2>
-    <div class="help">Je näher an der Mitte, desto mehr hast du von dieser Person schon gesehen. Antippen öffnet die Person.</div>
+    <div class="help">Je näher an der Mitte, desto mehr hast du von dieser Person schon gesehen. Antippen öffnet die Person, lange drücken zeigt, woher du sie kennst.</div>
     <div id="ensBody"></div>
   </div>
 </dialog>
@@ -1125,7 +1256,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.1.1";
+const VERSION = "3.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2415,6 +2546,7 @@ async function loadStats() {
       <div class="tile"><div class="v">ca. ${hours.toLocaleString("de-DE")} Std.</div><div class="l">geschaute Zeit${shows.length ? " (Serien als komplett gerechnet)" : ""}</div></div>
       <div class="tile"><div class="v">${avg} ★</div><div class="l">deine Durchschnittsbewertung · ${rated.length} bewertet</div></div>
     </div>
+    ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>🌌</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button>` : ""}
     ${heatmapHTML()}
     ${timelineHTML(items)}
     ${radar}
@@ -2622,7 +2754,7 @@ function renderDetail(type, d, prov) {
       <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll">📚 Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
-      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button>${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button>` : ""}</div>
+      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="links">
@@ -2754,6 +2886,8 @@ $("#detail").addEventListener("click", e => {
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
     case "ensemble": openEnsemble(detailKey, detailCache.get(detailKey)); break;
+    case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
+    case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
@@ -2920,6 +3054,8 @@ function renderPerson() {
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
       <button class="small ${personState.career ? "on" : ""}" data-cact="career" data-help="Karriere-Kurve: alle Titel nach Jahr und Bewertung">📈 Karriere</button>
+      <button class="small" data-cact="solar" data-help="Sonnensystem: die Person als Sonne, ihre Titel an Fäden">🌞 Sonnensystem</button>
+      <button class="small" data-cact="path" data-help="Entdeckungspfad: von dieser Person aus weitertippen">🧵 Pfad</button>
     </div>
     ${personState.career ? careerHTML() : ""}
     <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders()))}` : "Prüfe Verfügbarkeit …"}</div>
@@ -2942,6 +3078,8 @@ $("#credDlg").addEventListener("click", e => {
     case "alltoggle": personState.all = b.checked; renderPerson(); break;
     case "sort": personState.sort = personState.sort === "pop" ? "new" : "pop"; renderPerson(); break;
     case "career": personState.career = !personState.career; renderPerson(); break;
+    case "path": { const p = personState.p; openPath({ kind: "p", id: p.id, name: p.name, img: p.profile_path }); break; }
+    case "solar": { const p = personState.p; openSolar({ kind: "person", id: p.id, name: p.name, img: p.profile_path }); break; }
     case "csvg": {
       const pt = b.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(b.getScreenCTM().inverse());
       let best = null, bd = 1e9; careerPts.forEach(p => { const dd = (p.sx - q.x) ** 2 + (p.sy - q.y) ** 2; if (dd < bd) { bd = dd; best = p; } });
@@ -3508,6 +3646,7 @@ function renderNav() {
   $("#studioBack").hidden = !studioOpen;
   $("#studioFollow").hidden = !studioOpen;
   $("#studioPin").hidden = !studioOpen;
+  $("#studioSolar").hidden = !studioOpen;
   if (studioOpen) {
     const pin = studios.some(x => x.kind === state.studio.kind && x.id === state.studio.id);
     $("#studioPin").classList.toggle("on", pin); $("#studioPin").title = pin ? "Angepinnt" : "Anpinnen";
@@ -3564,6 +3703,8 @@ function renderNav() {
   const isLst = v === "watch" || v === "seen";
   $("#ctlList").hidden = !isLst;
   $("#seenCats").hidden = v !== "seen";
+  $("#btnGalaxy").hidden = v !== "watch" || state.type === "movie";
+  $("#btnWall").classList.toggle("push", $("#btnGalaxy").hidden);
   if (v === "seen") {
     const sc = state.opts.seenCat, emo = state.opts.catEmoji;
     $("#seenCats").innerHTML = visibleCats().filter(c => c.id !== "anime").sort((a, b) => (b.id === sc) - (a.id === sc)).map(c => { const nm = catName(c); return `<button data-sc="${esc(c.id)}" class="${sc === c.id ? "inc" : ""}" title="${esc(nm)}">${esc(emo && c.emoji ? c.emoji + " " + nm : nm)}</button>`; }).join("")
@@ -4777,7 +4918,29 @@ async function openEnsemble(k, d) {
     <text x="${C}" y="${C - R[0] + 11}" class="elab" text-anchor="middle">5+</text><text x="${C}" y="${C - R[1] + 11}" class="elab" text-anchor="middle">3–4</text><text x="${C}" y="${C - R[2] + 11}" class="elab" text-anchor="middle">1–2</text><text x="${C}" y="${C - R[3] + 11}" class="elab" text-anchor="middle">neu für dich</text>
     ${poster}${nodes}</svg>
     <div class="enssum">Du kennst <b>${known.length} von ${people.length}</b> aus der Besetzung.${top && top.n ? ` Am vertrautesten: <b>${esc(top.name)}</b> – ${plural(top.n, "Titel", "Titel")} gesehen.<span class="note">z. B. ${top.hits.slice(0, 4).map(h => esc(h.title)).join(" · ")}</span>` : " Alles neue Gesichter – spannend!"}</div></div>`;
-  body.querySelector("svg").onclick = ev => { const g = ev.target.closest("[data-pid]"); if (g) { $("#ensDlg").close(); openPerson(Number(g.dataset.pid), true); } };
+  // Tippen = Person öffnen · lange drücken = Titel zeigen, woher du die Person kennst
+  const svgEl = body.querySelector("svg"), byId = new Map(people.map(p => [String(p.id), p]));
+  let lt = 0, longDone = false;
+  svgEl.addEventListener("contextmenu", ev => ev.preventDefault());
+  svgEl.addEventListener("pointerdown", ev => { const g = ev.target.closest("[data-pid]"); longDone = false; clearTimeout(lt); if (g) lt = setTimeout(() => { longDone = true; ensWhy(byId.get(g.dataset.pid)); }, 480); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(t => svgEl.addEventListener(t, () => clearTimeout(lt)));
+  svgEl.onclick = ev => { if (longDone) { longDone = false; return; } const g = ev.target.closest("[data-pid]"); if (g) { $("#ensDlg").close(); openPerson(Number(g.dataset.pid), true); } };
+  function ensWhy(p) {
+    if (!p) return;
+    navigator.vibrate?.(15);
+    let pop = body.querySelector(".enspop"); if (!pop) { pop = document.createElement("div"); pop.className = "enspop"; body.appendChild(pop); }
+    const hits = [...p.hits].sort((a, b) => (b.year || "").localeCompare(a.year || ""));
+    pop.innerHTML = `<button class="small x" data-ex>✕</button><b>${esc(p.name)}</b>
+      <div class="note">${hits.length ? `Kennst du aus ${plural(hits.length, "Titel", "Titeln")}:` : "Von dieser Person hast du noch nichts gesehen."}</div>
+      ${hits.length ? `<div class="sprow">${hits.map(h => `<span data-ek="${h.k}">${h.poster ? `<img src="${IMG}w92${esc(h.poster)}" alt="">` : `<i class="noimg"></i>`}<small>${esc(h.title)}</small><small class="note">${esc(h.year || "")}</small></span>`).join("")}</div>` : ""}
+      <div class="btnrow"><button class="small on" data-ep="${p.id}">Person öffnen ›</button></div>`;
+    pop.style.animation = "none"; void pop.offsetWidth; pop.style.animation = "";
+    pop.onclick = e => {
+      if (e.target.closest("[data-ex]")) { pop.remove(); return; }
+      const t = e.target.closest("[data-ek]"); if (t) { const [ty, id] = t.dataset.ek.split(":"); openDetail(ty, Number(id)); return; }
+      const pe = e.target.closest("[data-ep]"); if (pe) { $("#ensDlg").close(); openPerson(Number(pe.dataset.ep), true); }
+    };
+  }
 }
 
 // 🖼 Poster-Wand: alles als Poster, sortiert nach Jahr / Bewertung / Farbe / Datum – mit Zwei-Finger-Zoom
@@ -4899,7 +5062,7 @@ async function fillGap(d) {
 $("#decideDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-dec]"); if (!b) return;
   $("#decideDlg").close();
-  ({ rnd: openRandom, duel: openDuel, night: openNight })[b.dataset.dec]();
+  ({ rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass })[b.dataset.dec]();
 });
 
 // ⚔️ Film-Duell: K.-o.-Runden mit der Merkliste
@@ -5140,7 +5303,785 @@ async function findNight(more) {
   } catch (e) { if (run === nightRun) $("#nRes").innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 
+// ================= v3.2 =================
+// 🌌 Lebendige Grafik (gemeinsam für Sonnensystem, Serien-Netz, Galaxie, Universum, Pfad)
+// Knoten = HTML-Elemente, Linien = SVG – alles in einer „Welt“, die mit einem Finger verschoben und mit zwei gezoomt wird.
+// Physik: Federn, Abstoßung, Schwerkraft zur Mitte, Dämpfung. Schläft ein, wenn alles ruht (schont den Akku).
+const SP = { nodes: [], links: [], byId: new Map(), raf: 0, cam: { x: 0, y: 0, s: 1 }, W: 360, H: 600, o: {}, calm: 0, drag: null, ptrs: new Map(), follow: null };
+function spOpen(title, o = {}) {
+  spStop(); const prev = SP.o; SP.o = {}; prev.onClose?.();
+  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.calm = 0; SP.follow = null;
+  $("#spNodes").innerHTML = ""; $("#spLinks").innerHTML = ""; $("#spPop").hidden = true; $("#spFoot").innerHTML = ""; $("#spChips").innerHTML = ""; $("#spTools").innerHTML = "";
+  $("#spTitle").textContent = title; $("#spStatus").textContent = "";
+  $("#spaceDlg").dataset.mode = o.mode || "";
+  if (!$("#spaceDlg").open) $("#spaceDlg").showModal();
+  const r = $("#spStage").getBoundingClientRect(); SP.W = r.width || 360; SP.H = r.height || 600;
+  SP.cam = { x: 0, y: 0, s: o.scale || 1 }; spCam();
+}
+function spCam(ease) {
+  const w = $("#spWorld");
+  w.classList.toggle("ease", !!ease);
+  w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`;
+}
+// n: {id, x, y, r, html, cls, m?, fixed?, g? (eigene Schwerkraft), q? (Abstoßung)}
+function spNode(n) {
+  if (SP.byId.has(n.id)) return SP.byId.get(n.id);
+  Object.assign(n, { vx: n.vx || 0, vy: n.vy || 0, m: n.m || Math.max(.6, (n.r * n.r) / 300), q: n.q ?? 1 });
+  if (n.x == null) { const a = Math.random() * 6.283; n.x = Math.cos(a) * 30; n.y = Math.sin(a) * 30; }
+  const el = document.createElement("div");
+  el.className = "spn " + (n.cls || ""); el.dataset.id = n.id;
+  el.innerHTML = n.html;
+  n.el = el; spSize(n, n.r);
+  $("#spNodes").appendChild(el);
+  SP.nodes.push(n); SP.byId.set(n.id, n);
+  return n;
+}
+function spSize(n, r) { n.r = r; n.m = Math.max(.6, (r * r) / 300); n.el.style.setProperty("--r", r + "px"); }
+function spDel(n) {
+  if (!n) return;
+  SP.nodes = SP.nodes.filter(x => x !== n); SP.byId.delete(n.id);
+  SP.links.filter(l => l.a === n || l.b === n).forEach(spUnlink);
+  const el = n.el; el.classList.add("out"); setTimeout(() => el.remove(), 350);
+}
+// l: {len, k, cls, w}
+function spLink(a, b, l = {}) {
+  const L = Object.assign({ a, b, len: 100, k: .03, w: 1.5 }, l);
+  const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "line");
+  g.setAttribute("class", "spk " + (L.cls || "")); g.setAttribute("stroke-width", L.w);
+  $("#spLinks").appendChild(g); L.el = g;
+  if (L.tap) { const h = document.createElementNS(ns, "line"); h.setAttribute("class", "sph"); $("#spLinks").appendChild(h); L.hit = h; h._link = L; }
+  SP.links.push(L); return L;
+}
+function spUnlink(L) { SP.links = SP.links.filter(x => x !== L); L.el.remove(); L.hit?.remove(); }
+function spClearLinks(pred = () => true) { SP.links.filter(pred).forEach(spUnlink); }
+function spKick() { SP.calm = 0; if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); }
+function spStop() { if (SP.raf) cancelAnimationFrame(SP.raf); SP.raf = 0; }
+function spPhys(dt) {
+  let energy = 0;
+  {
+    const N = SP.nodes, G = SP.o.grav ?? .012, REP = SP.o.rep ?? 1;
+    const GY = SP.o.gy ?? (SP.H > SP.W * 1.2 ? .5 : 1);
+    for (const n of N) { const g = n.g ?? G; n.fx = -n.x * g * n.m; n.fy = -n.y * g * n.m * GY; }
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+      const a = N[i], b = N[j]; let dx = a.x - b.x, dy = a.y - b.y; let d2 = dx * dx + dy * dy;
+      if (d2 > 90000) continue;
+      if (d2 < .01) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = .5; }
+      const d = Math.sqrt(d2), min = a.r + b.r + (SP.o.pad ?? 8);
+      let f = REP * 260 * a.q * b.q / Math.max(d2, 400) * (a.r + b.r) / 20;
+      if (d < min) f += (min - d) * .9;
+      a.fx += f * dx / d; a.fy += f * dy / d; b.fx -= f * dx / d; b.fy -= f * dy / d;
+    }
+    for (const L of SP.links) {
+      const a = L.a, b = L.b, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || .01, f = (d - L.len) * L.k * 10;
+      a.fx += f * dx / d; a.fy += f * dy / d; b.fx -= f * dx / d; b.fy -= f * dy / d;
+    }
+    const damp = SP.o.damp ?? .84;
+    for (const n of N) {
+      if (n.fixed || n === SP.drag?.n) { n.vx = n.vy = 0; continue; }
+      n.vx = (n.vx + n.fx / n.m * dt * 6) * damp; n.vy = (n.vy + n.fy / n.m * dt * 6) * damp;
+      const sp = Math.hypot(n.vx, n.vy); if (sp > 40) { n.vx *= 40 / sp; n.vy *= 40 / sp; }
+      n.x += n.vx; n.y += n.vy; energy += n.vx * n.vx + n.vy * n.vy;
+    }
+  }
+  return energy;
+}
+let spLast = 0;
+function spTick(t) {
+  SP.raf = 0;
+  const dt = Math.min(.05, (t - (spLast || t)) / 1000) || .016; spLast = t;
+  let energy = 0;
+  if (SP.o.step) SP.o.step(dt, t); else energy = spPhys(dt);
+  spRender();
+  if (SP.follow) { const f = SP.follow; SP.cam.x += (-f.x * SP.cam.s - SP.cam.x) * .08; SP.cam.y += (-f.y * SP.cam.s - SP.cam.y) * .08; spCam(); if (Math.abs(-f.x * SP.cam.s - SP.cam.x) + Math.abs(-f.y * SP.cam.s - SP.cam.y) > 1) energy += 1; }
+  SP.calm = energy < .02 * Math.max(1, SP.nodes.length) && !SP.drag ? SP.calm + 1 : 0;
+  if (SP.fitWhenCalm && (SP.calm > 25 || t - SP.fitWhenCalm > 4000)) { SP.fitWhenCalm = 0; spFit(); }
+  if ($("#spaceDlg").open && !document.hidden && (SP.o.step || SP.calm < 40)) SP.raf = requestAnimationFrame(spTick);
+}
+function spRender() {
+  for (const n of SP.nodes) n.el.style.transform = `translate(${n.x.toFixed(1)}px,${n.y.toFixed(1)}px)`;
+  for (const L of SP.links) for (const e of [L.el, L.hit]) if (e) { e.setAttribute("x1", L.a.x.toFixed(1)); e.setAttribute("y1", L.a.y.toFixed(1)); e.setAttribute("x2", L.b.x.toFixed(1)); e.setAttribute("y2", L.b.y.toFixed(1)); }
+  SP.o.render?.();
+}
+// Alles ins Bild holen
+function spFit(pad = 30, maxS = 1.6) {
+  if (!SP.nodes.length) return;
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  SP.nodes.forEach(n => { x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r); y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r + 14); });
+  const s = Math.min(maxS, (SP.W - pad * 2) / Math.max(1, x1 - x0), (SP.H - pad * 2) / Math.max(1, y1 - y0));
+  SP.cam = { s, x: -(x0 + x1) / 2 * s, y: -(y0 + y1) / 2 * s }; spCam(true);
+}
+// Physik vorab laufen lassen (ohne Zeichnen), damit es nicht wild losspringt
+function spSettle(n = 120) { if (SP.o.step) return; for (let i = 0; i < n; i++) spPhys(.016); spRender(); }
+function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="small x" data-spa="popx">✕</button>` + html; p.hidden = false; p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
+// Bedienung: Knoten ziehen (Schwung beim Loslassen), Hintergrund verschieben, zwei Finger zoomen, Mausrad zoomt
+(() => {
+  const st = $("#spStage");
+  const world = (cx, cy) => { const r = st.getBoundingClientRect(); return { x: (cx - r.left - SP.W / 2 - SP.cam.x) / SP.cam.s, y: (cy - r.top - SP.H / 2 - SP.cam.y) / SP.cam.s }; };
+  let pinch = null, pan = null, longT = 0;
+  st.addEventListener("pointerdown", e => {
+    SP.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (SP.ptrs.size === 2) { clearTimeout(longT); if (SP.drag) { SP.drag.n.fixed = SP.drag.wasFixed; SP.drag = null; } pan = null; const [a, b] = [...SP.ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: SP.cam.s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2, cam: { ...SP.cam } }; return; }
+    const el = e.target.closest(".spn"), n = el && SP.byId.get(el.dataset.id);
+    st.setPointerCapture(e.pointerId);
+    if (n) {
+      const w = world(e.clientX, e.clientY);
+      SP.drag = { n, dx: n.x - w.x, dy: n.y - w.y, sx: e.clientX, sy: e.clientY, t: Date.now(), moved: false, wasFixed: n.fixed, hist: [] };
+      SP.follow = null;
+      clearTimeout(longT); longT = setTimeout(() => { if (SP.drag && !SP.drag.moved) { const d = SP.drag; SP.drag = null; d.n.fixed = d.wasFixed; SP.o.onLong?.(d.n); } }, 560);
+    } else pan = { sx: e.clientX, sy: e.clientY, cam: { ...SP.cam }, moved: false, target: e.target };
+  });
+  st.addEventListener("pointermove", e => {
+    if (!SP.ptrs.has(e.pointerId)) return;
+    SP.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && SP.ptrs.size === 2) {
+      const [a, b] = [...SP.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), s = Math.max(.25, Math.min(3.5, pinch.s * d / pinch.d));
+      const r = st.getBoundingClientRect(), px = pinch.cx - r.left - SP.W / 2, py = pinch.cy - r.top - SP.H / 2;
+      SP.cam.s = s; SP.cam.x = px - (px - pinch.cam.x) * s / pinch.s + ((a.x + b.x) / 2 - pinch.cx); SP.cam.y = py - (py - pinch.cam.y) * s / pinch.s + ((a.y + b.y) / 2 - pinch.cy);
+      SP.follow = null; spCam(); return;
+    }
+    const D = SP.drag;
+    if (D) {
+      if (!D.moved && Math.hypot(e.clientX - D.sx, e.clientY - D.sy) < 7) return;
+      D.moved = true; clearTimeout(longT);
+      const w = world(e.clientX, e.clientY); D.n.x = w.x + D.dx; D.n.y = w.y + D.dy;
+      D.hist.push({ x: D.n.x, y: D.n.y, t: performance.now() }); if (D.hist.length > 5) D.hist.shift();
+      if (SP.o.step) spRender(); spKick(); return;
+    }
+    if (pan) {
+      if (!pan.moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 7) return;
+      pan.moved = true; SP.follow = null;
+      SP.cam.x = pan.cam.x + e.clientX - pan.sx; SP.cam.y = pan.cam.y + e.clientY - pan.sy; spCam();
+    }
+  });
+  const up = e => {
+    SP.ptrs.delete(e.pointerId); clearTimeout(longT);
+    if (pinch) { if (SP.ptrs.size < 2) pinch = null; pan = null; return; }
+    const D = SP.drag;
+    if (D) {
+      SP.drag = null;
+      if (!D.moved) { if (Date.now() - D.t < 560) SP.o.onTap?.(D.n, e); }
+      else {
+        const h = D.hist; if (h.length >= 2) { const a = h[0], b = h[h.length - 1], dt = Math.max(16, b.t - a.t) / 16; D.n.vx = (b.x - a.x) / dt; D.n.vy = (b.y - a.y) / dt; }
+        D.n.fixed = D.wasFixed; SP.o.onDrop?.(D.n);
+      }
+      spKick(); return;
+    }
+    if (pan && !pan.moved) {
+      const L = pan.target?._link;
+      if (L) SP.o.onTapLink?.(L, e); else { $("#spPop").hidden = true; SP.o.onTapBg?.(); }
+    }
+    pan = null;
+  };
+  st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
+  st.addEventListener("wheel", e => {
+    e.preventDefault();
+    const r = st.getBoundingClientRect(), px = e.clientX - r.left - SP.W / 2, py = e.clientY - r.top - SP.H / 2, s0 = SP.cam.s, s = Math.max(.25, Math.min(3.5, s0 * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
+    SP.cam.x = px - (px - SP.cam.x) * s / s0; SP.cam.y = py - (py - SP.cam.y) * s / s0; SP.cam.s = s; SP.follow = null; spCam();
+  }, { passive: false });
+})();
+$("#spaceDlg").addEventListener("close", () => { spStop(); SP.o.onClose?.(); SP.o = {}; SP.nodes = []; SP.links = []; SP.byId = new Map(); $("#spNodes").innerHTML = ""; $("#spLinks").innerHTML = ""; });
+$("#spaceDlg").addEventListener("click", e => {
+  const b = e.target.closest("[data-spa]"); if (!b) return;
+  if (b.dataset.spa === "popx") { $("#spPop").hidden = true; return; }
+  if (b.dataset.spa === "fit") { spFit(); return; }
+  if (b.dataset.spa === "open") { const [t, id] = b.dataset.k.split(":"); openDetail(t, Number(id)); return; }
+  if (b.dataset.spa === "person") { openPerson(Number(b.dataset.pid), true); return; }
+  SP.o.onAct?.(b.dataset.spa, b, e);
+});
+window.addEventListener("resize", () => { if (!$("#spaceDlg").open) return; const r = $("#spStage").getBoundingClientRect(); SP.W = r.width; SP.H = r.height; spCam(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("#spaceDlg").open) spKick(); });
+// kleine Bausteine
+const spImg = (path, size = "w185") => path ? `<img src="${IMG}${size}${esc(path)}" alt="" loading="lazy" draggable="false">` : "";
+const spTitleHTML = (t, label = true) => `<div class="spf">${spImg(t.poster) || `<span class="spi">${esc((t.title || "?")[0])}</span>`}</div>${seen[t.k] ? '<b class="spb ok">✓</b>' : watch[t.k] ? '<b class="spb st">★</b>' : ""}${label ? `<span class="spl">${esc(t.title)}</span>` : ""}`;
+const spTitleCls = t => `t${seen[t.k] ? " seen" : ""}${watch[t.k] ? " wl" : ""}`;
+function spTitlePop(t, extra = "") {
+  spPop(`<div class="spp">${t.poster ? `<img src="${IMG}w185${esc(t.poster)}" alt="">` : ""}<div><b>${esc(t.title)}</b>
+    <div class="note">${[t.year, t.type === "tv" ? "Serie" : "Film", t.vote ? "★ " + t.vote.toFixed(1) : "", t.votes ? t.votes.toLocaleString("de-DE") + " Stimmen" : ""].filter(Boolean).join(" · ")}</div>
+    <div class="note">${seen[t.k] ? "👁 gesehen" : watch[t.k] ? "★ auf deiner Merkliste" : ""}${t.mine === true ? `${seen[t.k] || watch[t.k] ? " · " : ""}▶ auf deinen Diensten` : ""}</div>${extra}
+    <div class="btnrow"><button class="small on" data-spa="open" data-k="${t.k}">Öffnen ›</button></div></div></div>`);
+}
+// Verfügbarkeit nachladen und als Rand markieren
+async function spMarkMine(list) {
+  const prov = activeProviders();
+  await pool(list, 5, async t => { try { const info = await titleProviders(t.type, t.id); t.mine = info.ids.some(id => prov.includes(id)); t.flat = info.ids.length > 0; const n = SP.byId.get(t.k); if (n) n.el.classList.toggle("mine", t.mine); } catch {} });
+}
+
+// 🌞 Sonnensystem: Studio/Sender/Person als Sonne, Titel hängen an Fäden.
+// Größe = Bekanntheit (Stimmen), Fadenlänge = Bewertung (besser = näher), umschaltbare Gruppen mit eigenen Monden.
+const SOLAR_GROUPS = { none: "☀️ Alle", genre: "🎭 Genre", decade: "📅 Jahrzehnt", rating: "★ Bewertung", stand: "👁 Dein Stand", avail: "📺 Verfügbar", dir: "🎬 Regie", role: "🎬 Rolle" };
+const MOON_COL = ["#4fb3ff", "#f5c542", "#5bd28a", "#ff7a7a", "#b48cff", "#3cc9c0", "#ff9f4a", "#ff6bb5", "#9aa0ad"];
+let solar = null;
+async function openSolar(src) {
+  solar = { src, titles: [], group: state.opts.solarGroup || "none", cap: 40 };
+  if (solar.group === "dir" && src.kind === "person") solar.group = "role";
+  if (solar.group === "role" && src.kind !== "person") solar.group = "dir";
+  spOpen(`🌞 ${src.name}`, { mode: "solar", grav: .004, rep: 1.4, damp: .86, pad: 12, onTap: solarTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: solarAct });
+  $("#spStatus").textContent = "Lade Titel …";
+  try {
+    let list = [];
+    if (src.kind === "person") {
+      const c = await tmdb(`/person/${src.id}/combined_credits`, { language: LANG });
+      const ok = x => (x.media_type === "movie" || x.media_type === "tv") && (x.genre_ids || []).length && !(x.genre_ids || []).some(g => NOSHOW.has(g));
+      const m = new Map();
+      for (const x of c.cast || []) if (ok(x) && !SELF.test(x.character || "") && !(x.media_type === "tv" && (x.episode_count || 0) < 2 && (x.order ?? 0) > 20)) { const k = keyOf(x.media_type, x.id); if (!m.has(k)) m.set(k, { ...norm(x), role: "Schauspiel", char: x.character || "" }); }
+      for (const x of c.crew || []) if (ok(x) && ["Director", "Screenplay", "Writer", "Producer", "Original Music Composer", "Director of Photography", "Creator"].includes(x.job)) {
+        const k = keyOf(x.media_type, x.id), job = { Director: "Regie", Screenplay: "Drehbuch", Writer: "Drehbuch", Producer: "Produktion", "Original Music Composer": "Musik", "Director of Photography": "Kamera", Creator: "Idee" }[x.job];
+        if (!m.has(k)) m.set(k, { ...norm(x), role: job }); else if (job === "Regie") m.get(k).role = "Regie";
+      }
+      list = [...m.values()];
+    } else {
+      const types = src.kind === "network" ? ["tv"] : ["movie", "tv"], key = src.kind === "network" ? "with_networks" : "with_companies";
+      const pages = await Promise.all(types.flatMap(t => [1, 2, 3].map(p => tmdb(`/discover/${t}`, { language: LANG, include_adult: false, sort_by: "vote_count.desc", page: p, [key]: src.id }).then(r => r.results.map(x => norm(x, t))).catch(() => []))));
+      list = pages.flat();
+    }
+    const seenK = new Set();
+    solar.all = list.filter(t => t.votes > 0 && !seenK.has(keyOf(t.type, t.id)) && seenK.add(keyOf(t.type, t.id))).map(t => ({ ...t, k: keyOf(t.type, t.id) })).sort((a, b) => b.votes - a.votes);
+    if (!solar.all.length) { $("#spStatus").textContent = "Keine Titel mit Bewertungen gefunden."; return; }
+    await loadGenres().catch(() => {});
+    solarBuild();
+    spMarkMine(solar.all.slice(0, 80)).then(() => { if (solar?.group === "avail") solarGroup("avail"); });
+  } catch (e) { $("#spStatus").textContent = errorText(e); }
+}
+function solarChips() {
+  const keys = Object.keys(SOLAR_GROUPS).filter(g => g !== (solar.src.kind === "person" ? "dir" : "role"));
+  $("#spChips").innerHTML = keys.map(g => `<button class="${solar.group === g ? "on" : ""}" data-spa="sg" data-g="${g}">${SOLAR_GROUPS[g]}</button>`).join("")
+    + (solar.all.length > 40 ? `<button data-spa="cap">${solar.cap === 40 ? `＋ alle ${Math.min(80, solar.all.length)}` : "nur Top 40"}</button>` : "");
+  $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
+}
+function solarBuild() {
+  [...SP.nodes].forEach(n => n.id !== "sun" && spDel(n));
+  const src = solar.src, titles = solar.titles = solar.all.slice(0, solar.cap);
+  const maxV = Math.max(...titles.map(t => t.votes));
+  if (!SP.byId.has("sun")) {
+    const img = src.img ? `<img src="${IMG}${src.kind === "person" ? "w185" : "w300"}${esc(src.img)}" alt="" draggable="false">` : `<span class="spi">${esc(src.name[0])}</span>`;
+    spNode({ id: "sun", x: 0, y: 0, r: 44, fixed: true, cls: "sun" + (src.kind === "person" ? " ppl" : " logo"), html: `<div class="spf">${img}</div><span class="spl">${esc(src.name)}</span>` });
+  }
+  titles.forEach((t, i) => {
+    const a = i * 2.39996, d = 120 + i * 4;
+    const n = spNode({ id: t.k, x: Math.cos(a) * d, y: Math.sin(a) * d, r: 11 + 19 * Math.sqrt(t.votes / maxV), cls: spTitleCls(t) + (t.mine ? " mine" : ""), html: spTitleHTML(t, t.votes / maxV > (titles.length > 50 ? .3 : .18) || titles.length < 20) });
+    n.t = t;
+  });
+  solarChips();
+  solarGroup(solar.group, true);
+  $("#spStatus").innerHTML = `Größe = Bekanntheit · näher an der Sonne = besser bewertet · <b class="ok">✓</b> gesehen · <b class="st">★</b> gemerkt · <span class="mine-l">Rand</span> = auf deinen Diensten · ziehen &amp; loslassen 😉`;
+}
+const decadeOf = y => (y ? y.slice(0, 3) + "0er" : "ohne Jahr");
+function solarKey(t, g) {
+  if (g === "genre") { const gl = genreCache[t.type] || [], dom = solar.domG || new Set(), id = (t.genres || []).find(x => !dom.has(x)) ?? (t.genres || [])[0]; return gl.find(x => x.id === id)?.name || "Sonstiges"; }
+  if (g === "decade") return decadeOf(t.year);
+  if (g === "rating") return t.vote >= 8 ? "★ 8+" : t.vote >= 7 ? "★ 7–8" : t.vote >= 6 ? "★ 6–7" : "★ unter 6";
+  if (g === "stand") return seen[t.k] ? "👁 gesehen" : watch[t.k] ? "★ gemerkt" : "noch offen";
+  if (g === "avail") return t.mine == null ? "wird geprüft" : t.mine ? "▶ deine Dienste" : t.flat ? "anderes Abo" : "nicht im Abo";
+  if (g === "dir") return t.dir || (t.type === "tv" ? "Serien" : "?");
+  if (g === "role") return t.role || "Schauspiel";
+  return null;
+}
+async function solarGroup(g, first) {
+  solar.group = g; state.opts.solarGroup = g; saveOpts(); solarChips();
+  if (g === "dir" && solar.titles.some(t => t.type === "movie" && t.dir == null)) {
+    $("#spStatus").textContent = "Lade Regie …";
+    await pool(solar.titles.filter(t => t.type === "movie" && t.dir == null), 6, async t => { try { const c = await tmdb(`/movie/${t.id}/credits`); t.dir = (c.crew || []).find(x => x.job === "Director")?.name || "?"; } catch { t.dir = "?"; } });
+    if (!solar || solar.group !== g) return;
+  }
+  [...SP.nodes].filter(n => n.moon).forEach(spDel);
+  spClearLinks();
+  { const cnt = {}; solar.titles.forEach(t => (t.genres || []).forEach(x => (cnt[x] = (cnt[x] || 0) + 1))); solar.domG = new Set(Object.keys(cnt).filter(x => cnt[x] > solar.titles.length * .6).map(Number)); }
+  const sun = SP.byId.get("sun"), titles = solar.titles;
+  const len = t => 70 + (9 - Math.max(4, Math.min(9, t.vote || 5))) * 34;
+  if (g === "none") titles.forEach(t => { const n = SP.byId.get(t.k); spLink(sun, n, { len: len(t) * 1.25 + n.r, k: .012, cls: "thread" }); });
+  else {
+    const groups = new Map();
+    titles.forEach(t => { const key = solarKey(t, g); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(t); });
+    let order = [...groups.entries()];
+    if (g === "decade" || g === "rating") order.sort((a, b) => a[0].localeCompare(b[0]) * (g === "rating" ? -1 : 1));
+    else order.sort((a, b) => b[1].length - a[1].length);
+    if (order.length > 5) { const single = order.filter(x => x[1].length === 1 && x[0] !== "Weitere"); if (single.length > 1) order = [...order.filter(x => !single.includes(x)), ["Weitere", single.flatMap(x => x[1])]]; }
+    if (order.length > 9) { const rest = order.slice(8).flatMap(x => x[1]); order = [...order.slice(0, 8), ["Weitere", rest]]; }
+    order.forEach(([key, list], i) => {
+      const a = (i / order.length) * 6.283 - 1.57, col = MOON_COL[i % MOON_COL.length];
+      const moon = spNode({ id: "moon:" + key, x: Math.cos(a) * 220, y: Math.sin(a) * 300, r: 15, q: 5, cls: "moon", html: `<div class="spf" style="background:${col}"></div><span class="spl ml">${esc(key)} <small>${list.length}</small></span>` });
+      moon.moon = true; moon.el.style.setProperty("--mc", col);
+      spLink(sun, moon, { len: 170 + Math.sqrt(list.length) * 34, k: .02, cls: "mlink", w: 2.5 });
+      list.forEach(t => { const n = SP.byId.get(t.k); n.el.style.setProperty("--mc", col); spLink(moon, n, { len: len(t) * .55 + n.r + 14, k: .02, cls: "thread" }); });
+    });
+  }
+  SP.nodes.forEach(n => { if (!n.moon && n.id !== "sun") n.el.classList.toggle("grp", g !== "none"); n.vx += (Math.random() - .5) * 6; n.vy += (Math.random() - .5) * 6; });
+  if (first) { spSettle(160); spFit(); }
+  spKick();
+  if (!first) SP.fitWhenCalm = performance.now();
+  if (first !== true) $("#spStatus").innerHTML = g === "none" ? "Größe = Bekanntheit · näher an der Sonne = besser bewertet · ziehen &amp; loslassen 😉" : `Gruppiert nach ${SOLAR_GROUPS[g].replace(/^\S+ /, "")} · jeder Mond ist eine Gruppe · näher am Mond = besser bewertet`;
+}
+function solarTap(n) {
+  if (n.id === "sun") { n.el.classList.remove("boing"); void n.el.offsetWidth; n.el.classList.add("boing"); SP.nodes.forEach(m => { if (m !== n) { const d = Math.hypot(m.x, m.y) || 1; m.vx += m.x / d * 14; m.vy += m.y / d * 14; } }); spKick(); return; }
+  if (n.moon) { const key = n.id.slice(5), list = solar.titles.filter(t => SP.links.some(l => l.a === n && l.b.t === t));
+    spPop(`<b>${esc(key)}</b> <span class="note">${plural(list.length, "Titel", "Titel")} · ${list.filter(t => seen[t.k]).length} gesehen</span><div class="sprow">${list.slice(0, 30).map(t => `<span data-spa="open" data-k="${t.k}">${t.poster ? `<img src="${IMG}w92${esc(t.poster)}" alt="">` : ""}<small>${esc(t.title)}</small></span>`).join("")}</div>`); return; }
+  if (n.t) spTitlePop(n.t, n.t.char ? `<div class="note">als ${esc(n.t.char)}</div>` : n.t.role && n.t.role !== "Schauspiel" ? `<div class="note">${esc(n.t.role)}</div>` : "");
+}
+function solarAct(a, b) {
+  if (a === "sg") solarGroup(b.dataset.g);
+  if (a === "cap") { solar.cap = solar.cap === 40 ? 80 : 40; solarBuild(); spMarkMine(solar.titles).then(() => { if (solar?.group === "avail") solarGroup("avail"); }); }
+}
+$("#studioSolar").addEventListener("click", () => { const st = state.studio; if (st) openSolar({ kind: st.kind, id: st.id, name: st.name, img: st.logo }); });
+
+// 🕸 Serien-Netz: Wer spielt mit wem in welchen Folgen? Staffel-Regler lässt das Netz wachsen.
+// Hauptbesetzung kennt TMDB nur pro Staffel (zählt dann für jede Folge der Staffel), Gaststars exakt pro Folge.
+let snet = null;
+async function openSeriesNet(id, d) {
+  const seasons = (d.seasons || []).filter(x => x.season_number > 0 && x.episode_count).slice(0, 30);
+  if (!seasons.length) { toast("Keine Staffeln bei TMDB."); return; }
+  const me = snet = { id, d, seasons, upTo: 1, role: !!state.opts.snetRole, people: new Map(), eps: [], play: 0 };
+  spOpen(`🕸 ${d.name}`, { mode: "snet", grav: .006, rep: 1.8, pad: 18, onTap: snetTap, onTapLink: snetLink, onLong: n => openPerson(Number(n.id.slice(2)), true), onAct: snetAct, onClose: () => { clearInterval(me.play); if (snet === me) snet = null; } });
+  $("#spStatus").textContent = `Lade ${plural(seasons.length, "Staffel", "Staffeln")} …`;
+  try {
+    let done = 0;
+    const data = await pool(seasons, 4, async s => { const r = await tmdb(`/tv/${id}/season/${s.season_number}`, { language: LANG, append_to_response: "credits" }).catch(() => null); $("#spStatus").textContent = `Lade Staffeln … ${++done}/${seasons.length}`; return r; });
+    if (snet !== me) return;
+    data.forEach((sd, i) => {
+      if (!sd) return;
+      const sn = seasons[i].season_number, regs = (sd.credits?.cast || []).filter(c => !SELF.test(c.character || ""));
+      (sd.episodes || []).forEach(ep => {
+        const key = sn * 1000 + ep.episode_number;
+        snet.eps.push({ key, s: sn, e: ep.episode_number });
+        const add = (c, guest) => {
+          if (!c.id) return;
+          if (!snet.people.has(c.id)) snet.people.set(c.id, { id: c.id, name: c.name, img: c.profile_path, chars: new Set(), eps: [], regS: new Set() });
+          const p = snet.people.get(c.id); if (c.character) p.chars.add(c.character.replace(/\s*\(.*?\)\s*/g, "").trim()); p.eps.push(key); if (!guest) p.regS.add(sn);
+        };
+        regs.forEach(c => add(c, false));
+        (ep.guest_stars || []).filter(c => !SELF.test(c.character || "")).forEach(c => add(c, true));
+      });
+    });
+    snet.people.forEach(p => { p.eps = [...new Set(p.eps)].sort((a, b) => a - b); p.char = [...p.chars].filter(Boolean)[0] || ""; });
+    snet.maxS = Math.max(...snet.eps.map(e => e.s));
+    snet.upTo = snet.maxS;
+    snetTools();
+    snetUpdate(true);
+    snetKnown();
+  } catch (e) { $("#spStatus").textContent = errorText(e); }
+}
+const epName = k => `S${Math.floor(k / 1000)}E${k % 1000}`;
+function snetTools() {
+  const s = snet;
+  $("#spChips").innerHTML = `<div class="snrange"><button class="icon" data-spa="play" title="Abspielen">${s.play ? "⏸" : "▶"}</button>
+    <input type="range" id="snRange" min="1" max="${s.maxS}" value="${s.upTo}" ${s.maxS < 2 ? "disabled" : ""}><b id="snLbl">bis Staffel ${s.upTo}</b></div>
+    <button class="${s.role ? "" : "on"}" data-spa="role" data-v="0">🎭 Schauspieler</button><button class="${s.role ? "on" : ""}" data-spa="role" data-v="1">🗣 Rollen</button>`;
+  $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
+  $("#snRange").oninput = e => { s.upTo = Number(e.target.value); $("#snLbl").textContent = `bis Staffel ${s.upTo}`; clearTimeout(s.rt); s.rt = setTimeout(() => snetUpdate(), 120); };
+}
+// Wer ist bis Staffel S dabei, und wie stark hängen sie zusammen?
+function snetUpdate(first) {
+  const s = snet, lim = (s.upTo + 1) * 1000;
+  const ppl = [...s.people.values()].map(p => ({ p, eps: p.eps.filter(k => k < lim) })).filter(x => x.eps.length >= 2 || [...x.p.regS].some(n => n <= s.upTo))
+    .sort((a, b) => b.eps.length - a.eps.length).slice(0, 34);
+  const max = Math.max(1, ...ppl.map(x => x.eps.length)), keep = new Set(ppl.map(x => "p:" + x.p.id));
+  [...SP.nodes].filter(n => !keep.has(n.id)).forEach(spDel);
+  spClearLinks();
+  ppl.forEach((x, i) => {
+    const id = "p:" + x.p.id, r = 9 + 19 * Math.sqrt(x.eps.length / max), main = x.eps.length >= max * .5;
+    let n = SP.byId.get(id);
+    if (!n) {
+      const near = SP.nodes[Math.floor(Math.random() * SP.nodes.length)], a = Math.random() * 6.283;
+      n = spNode({ id, x: first ? Math.cos(i * 2.4) * (40 + i * 9) : (near?.x || 0) + Math.cos(a) * 60, y: first ? Math.sin(i * 2.4) * (40 + i * 9) : (near?.y || 0) + Math.sin(a) * 60, r, html: "" });
+    }
+    n.pp = x.p; n.cnt = x.eps; spSize(n, r);
+    n.g = .004 + .03 * (x.eps.length / max);   // viele Folgen = zur Mitte
+    n.el.className = "spn per" + (main ? " main" : "") + (n.known ? " known" : "") + (r < 15 && !main ? " small" : "");
+    n.el.innerHTML = `<div class="spf">${spImg(x.p.img, "w92") || `<span class="spi">${esc(x.p.name[0])}</span>`}</div>${n.known ? `<b class="spb st">${n.known.length > 99 ? 99 : n.known.length}</b>` : ""}<span class="spl">${esc(s.role && x.p.char ? x.p.char : x.p.name)}</span>`;
+  });
+  // Linien: gemeinsame Folgen; pro Person nur die stärksten, sonst wird es ein Wollknäuel
+  const cand = [];
+  for (let i = 0; i < ppl.length; i++) { const A = new Set(ppl[i].eps); for (let j = i + 1; j < ppl.length; j++) { let c = 0, first = 0; for (const k of ppl[j].eps) if (A.has(k)) { c++; if (!first) first = k; } if (c >= 2) cand.push({ i, j, c, first, rel: c / Math.min(ppl[i].eps.length, ppl[j].eps.length) }); } }
+  cand.sort((a, b) => b.c - a.c);
+  // Hauptfiguren (Top 6) sind untereinander alle verbunden; alle anderen hängen nur an ihren 2 stärksten Partnern
+  const maxC = Math.max(1, ...cand.map(c => c.c)), deg = new Array(ppl.length).fill(0), MAIN = 6;
+  cand.forEach(c => {
+    const both = c.i < MAIN && c.j < MAIN;
+    if (!both) { if ((c.i >= MAIN && deg[c.i] >= 2) || (c.j >= MAIN && deg[c.j] >= 2)) return; if (c.i >= MAIN && c.j >= MAIN && c.rel < .5) return; if (c.i >= MAIN) deg[c.i]++; if (c.j >= MAIN) deg[c.j]++; }
+    const L = spLink(SP.byId.get("p:" + ppl[c.i].p.id), SP.byId.get("p:" + ppl[c.j].p.id), { len: both ? 120 : 60 + 130 * (1 - c.c / maxC), k: both ? .015 : .008 + .02 * c.rel, w: (1 + 5 * c.c / maxC).toFixed(1), cls: "sn", tap: true, c: c.c, first: c.first });
+    L.el.setAttribute("stroke-opacity", (.18 + .5 * c.c / maxC).toFixed(2));
+  });
+  const shown = SP.links.length;
+  $("#spStatus").innerHTML = `${plural(ppl.length, "Person", "Personen")} · ${shown} Verbindungen bis Staffel ${s.upTo} · groß &amp; mittig = viele Folgen · dicke Linie = viele gemeinsame Folgen · <b class="st">n</b> = so viele Titel von ihr hast du gesehen`;
+  if (first) { spSettle(200); spFit(); } else SP.fitWhenCalm = performance.now();
+  SP.nodes.forEach(n => { n.vx += (Math.random() - .5) * 3; n.vy += (Math.random() - .5) * 3; });
+  spKick();
+}
+// ⭐ Wen kennst du schon aus anderen Titeln?
+async function snetKnown() {
+  const s = snet, me = keyOf("tv", s.id), seenK = new Set(Object.keys(seen));
+  const top = [...s.people.values()].sort((a, b) => b.eps.length - a.eps.length).slice(0, 34);
+  await pool(top, 5, async p => {
+    try { const w = await personWorks(p.id); p.known = [...w.values()].filter(x => x.k !== me && seenK.has(x.k)); } catch { p.known = []; }
+    const n = SP.byId.get("p:" + p.id);
+    if (n && p.known.length && snet) { n.known = p.known; n.el.classList.add("known"); if (!n.el.querySelector(".spb")) n.el.insertAdjacentHTML("beforeend", `<b class="spb st">${Math.min(99, p.known.length)}</b>`); }
+  });
+}
+function snetTap(n) {
+  const p = n.pp; if (!p) return;
+  const s = snet, eps = n.cnt || [], seasons = [...new Set(eps.map(k => Math.floor(k / 1000)))];
+  const kn = p.known || [];
+  spPop(`<div class="spp">${p.img ? `<img src="${IMG}w185${esc(p.img)}" alt="">` : ""}<div><b>${esc(p.name)}</b>${p.char ? `<div class="note">als <b>${esc(p.char)}</b></div>` : ""}
+    <div class="note">${plural(eps.length, "Folge", "Folgen")} bis Staffel ${s.upTo} · Staffel ${ranges(seasons)}${eps.length ? ` · erste Folge ${epName(eps[0])}` : ""}</div>
+    <div class="note">${[...p.regS].length ? "⭐ Hauptbesetzung in Staffel " + ranges([...p.regS].sort((a, b) => a - b)) : "Gastrolle"}</div>
+    ${kn.length ? `<div class="note">👁 kennst du aus: ${kn.slice(0, 5).map(x => esc(x.title)).join(" · ")}${kn.length > 5 ? " …" : ""}</div>` : ""}
+    <div class="btnrow"><button class="small on" data-spa="person" data-pid="${p.id}">Person öffnen ›</button></div></div></div>`);
+  SP.nodes.forEach(m => m.el.classList.toggle("dim", m !== n && !SP.links.some(l => (l.a === n && l.b === m) || (l.b === n && l.a === m))));
+}
+function snetLink(L) {
+  const a = L.a.pp, b = L.b.pp;
+  spPop(`<b>${esc(a.name)} &amp; ${esc(b.name)}</b><div class="note">${snet.role && a.char && b.char ? `${esc(a.char)} &amp; ${esc(b.char)} · ` : ""}${plural(L.c, "gemeinsame Folge", "gemeinsame Folgen")} bis Staffel ${snet.upTo} · zuerst zusammen in ${epName(L.first)}</div>`);
+}
+function snetAct(a, b) {
+  const s = snet; if (!s) return;
+  if (a === "role") { s.role = b.dataset.v === "1"; state.opts.snetRole = s.role; saveOpts(); snetTools(); snetUpdate(); }
+  if (a === "play") {
+    if (s.play) { clearInterval(s.play); s.play = 0; snetTools(); return; }
+    s.upTo = 1; snetTools(); snetUpdate();
+    s.play = setInterval(() => { if (!snet || s.upTo >= s.maxS) { clearInterval(s.play); s.play = 0; snet && snetTools(); return; } s.upTo++; $("#snRange").value = s.upTo; $("#snLbl").textContent = `bis Staffel ${s.upTo}`; snetUpdate(); }, 1600);
+    snetTools();
+  }
+}
+$("#spaceDlg").addEventListener("click", e => { if (snet && !e.target.closest(".spn") && !e.target.closest(".sppop") && e.target.closest("#spStage")) SP.nodes.forEach(m => m.el.classList.remove("dim")); });
+
+// 🪐 Serien-Galaxie: angefangene Serien kreisen um dich. Größe = Folgen, Ring = Fortschritt, lange nicht geschaut = weit draußen.
+let galaxy = null;
+async function openGalaxy() {
+  const keys = Object.keys(progress).filter(k => k.startsWith("tv:"));
+  const me = galaxy = { done: !!state.opts.galDone, paused: false, list: [] };
+  spOpen("🪐 Serien-Galaxie", { mode: "galaxy", step: galStep, onTap: galTap, onAct: galAct, onLong: n => n.g0 && openDetail("tv", n.g0.id), onClose: () => { if (galaxy === me) galaxy = null; } });
+  if (!keys.length) { $("#spStatus").textContent = "Noch keine angefangene Serie – hake im Titel-Fenster einer Serie Folgen ab, dann kreist sie hier."; return; }
+  $("#spStatus").textContent = "Rechne Fortschritt …";
+  const last = {}; for (const x of diary) if (x.k && x.s != null && keys.includes(x.k)) last[x.k] = Math.max(last[x.k] || 0, x.t);
+  const rows = await pool(keys, 4, async k => { try { const d = await titleDetails("tv", Number(k.slice(3))); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status }; } catch { return null; } });
+  if (galaxy !== me) return;
+  galaxy.list = rows.filter(r => r && r.st.aired);
+  galBuild();
+}
+const GAL_R = d => 90 + 230 * Math.min(1, Math.log1p(Math.max(0, d)) / Math.log1p(400));
+function galBuild() {
+  [...SP.nodes].forEach(spDel); $("#spLinks").innerHTML = "";
+  const g = galaxy, list = g.list.filter(r => g.done || r.st.watched < r.st.aired);
+  $("#spChips").innerHTML = `<button class="${g.done ? "" : "on"}" data-spa="gdone" data-v="0">▶ am Schauen</button><button class="${g.done ? "on" : ""}" data-spa="gdone" data-v="1">＋ auch fertige</button>`;
+  $("#spTools").innerHTML = `<button class="icon" data-spa="gpause" title="Anhalten">${g.paused ? "▶" : "⏸"}</button><button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
+  // Bahnen: diese Woche, 1 Monat, 6 Monate, 1 Jahr
+  const ns = "http://www.w3.org/2000/svg";
+  [[7, "diese Woche"], [30, "1 Monat"], [180, "6 Monate"], [400, "1 Jahr +"]].forEach(([d, l]) => {
+    const r = GAL_R(d), c = document.createElementNS(ns, "circle"); c.setAttribute("r", r); c.setAttribute("class", "gorb"); $("#spLinks").appendChild(c);
+    const t = document.createElementNS(ns, "text"); t.setAttribute("y", -r - 4); t.setAttribute("class", "glab"); t.textContent = l; $("#spLinks").appendChild(t);
+  });
+  spNode({ id: "me", x: 0, y: 0, r: 34, fixed: true, cls: "sun me", html: `<div class="spf"><span class="spi">${list.length}</span></div><span class="spl">am Schauen</span>` });
+  const maxA = Math.max(1, ...list.map(r => r.st.aired));
+  list.sort((a, b) => b.last - a.last).forEach((r, i) => {
+    const days = (Date.now() - r.last) / 86400000, R = GAL_R(days), pct = r.st.watched / r.st.aired, rad = 17 + 22 * Math.sqrt(r.st.aired / maxA);
+    const C = 2 * Math.PI * (rad + 4);
+    const n = spNode({ id: r.k, r: rad, cls: "planet" + (pct >= 1 ? " fin" : ""), html: `<svg class="gring" viewBox="${-rad - 6} ${-rad - 6} ${2 * rad + 12} ${2 * rad + 12}" style="width:${2 * rad + 12}px;height:${2 * rad + 12}px;left:${-rad - 6}px;top:${-rad - 6}px"><circle r="${rad + 4}" class="gbg"/><circle r="${rad + 4}" class="gfg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/></svg>
+      <div class="spf">${spImg(r.poster, "w92")}</div><span class="spl">${esc(r.title)} <small>${Math.round(pct * 100)}%</small></span>` });
+    n.g0 = r; n.R = R; n.ang = i * 2.39996; n.w = .22 / Math.pow(R / 100, 1.5) * (i % 5 === 3 ? -1 : 1) * .5;
+    n.x = Math.cos(n.ang) * R; n.y = Math.sin(n.ang) * R;
+  });
+  spRender(); spFit(10, 1.5);
+  $("#spStatus").innerHTML = list.length ? `Größe = Folgenzahl · Ring = dein Fortschritt · je weiter draußen, desto länger nicht mehr geschaut · antippen = weiter schauen` : "Alles fertig geschaut 🎉 – mit „＋ auch fertige“ siehst du sie trotzdem.";
+  spKick();
+}
+function galStep(dt) {
+  if (!galaxy || galaxy.paused) return;
+  for (const n of SP.nodes) if (n.R && n !== SP.drag?.n) { n.ang += n.w * dt; n.x = Math.cos(n.ang) * n.R; n.y = Math.sin(n.ang) * n.R * .92; }
+}
+function galTap(n) {
+  const r = n.g0;
+  if (!r) { n.el.classList.remove("boing"); void n.el.offsetWidth; n.el.classList.add("boing"); return; }
+  const days = Math.round((Date.now() - r.last) / 86400000);
+  spPop(`<div class="spp">${r.poster ? `<img src="${IMG}w185${esc(r.poster)}" alt="">` : ""}<div><b>${esc(r.title)}</b>
+    <div class="note">${r.st.watched}/${r.st.aired} Folgen · ${Math.round(r.st.watched / r.st.aired * 100)}%${r.st.next ? ` · weiter mit <b>S${r.st.next.s}E${r.st.next.e}</b>` : ""}</div>
+    <div class="note">zuletzt ${days < 1 ? "heute" : days < 2 ? "gestern" : `vor ${days} Tagen`} geschaut${["Ended", "Canceled"].includes(r.status) ? " · abgeschlossen" : ""}</div>
+    <div class="btnrow"><button class="small on" data-spa="open" data-k="${r.k}">Weiterschauen ›</button></div></div></div>`);
+}
+function galAct(a, b) {
+  if (!galaxy) return;
+  if (a === "gdone") { galaxy.done = b.dataset.v === "1"; state.opts.galDone = galaxy.done; saveOpts(); galBuild(); }
+  if (a === "gpause") { galaxy.paused = !galaxy.paused; b.textContent = galaxy.paused ? "▶" : "⏸"; }
+}
+$("#btnGalaxy").addEventListener("click", openGalaxy);
+
+// 🌌 Titel-Universum: deine gesehenen Titel, verbunden über gemeinsame Schauspieler/Regie.
+// Cluster bilden sich von selbst („Nolan-Welt“), ungesehene Titel deiner Lieblingsleute leuchten als Tipp.
+let castIdx = store.get("su_castidx", {});
+let uni = null;
+function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 600) ks.slice(0, ks.length - 600).forEach(k => delete castIdx[k]); store.set("su_castidx", castIdx); }
+async function openUniverse() {
+  const me = uni = { cap: state.opts.uniCap || 60, labels: [] };
+  spOpen("🌌 Titel-Universum", { mode: "uni", grav: .005, rep: 1.7, pad: 12, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
+  await uniBuild(me);
+}
+async function uniBuild(me) {
+  [...SP.nodes].forEach(spDel); spClearLinks(); $("#spNodes").querySelectorAll(".unil").forEach(x => x.remove());
+  const all = Object.values(seen).filter(s => typesNow().includes(s.type))
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0));
+  const items = all.slice(0, me.cap).map(s => ({ k: keyOf(s.type, s.id), type: s.type, id: s.id, title: s.title, poster: s.poster, year: s.year, rating: s.rating || 0 }));
+  $("#spChips").innerHTML = [60, 120].map(c => `<button class="${me.cap === c ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : "bis 120"}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
+  $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
+  if (items.length < 3) { $("#spStatus").textContent = "Markiere ein paar mehr Titel als gesehen – dann entsteht hier dein Universum."; return; }
+  const todo = items.filter(t => !castIdx[t.k]); let done = 0;
+  if (todo.length) $("#spStatus").textContent = `Schaue Besetzungen nach … 0/${todo.length}`;
+  await pool(todo, 6, async t => { const c = await titleCast(t.k).catch(() => []); castIdx[t.k] = c.slice(0, 18).map(p => [p.id, p.name]); if (uni === me) $("#spStatus").textContent = `Schaue Besetzungen nach … ${++done}/${todo.length}`; });
+  if (todo.length) saveCastIdx();
+  if (uni !== me) return;
+  // Person -> Titel
+  const who = new Map();
+  // nur Hauptrollen (erste 10 der Besetzung) und Regie verbinden – sonst hängt alles über Nebenrollen zusammen
+  items.forEach(t => { const c = castIdx[t.k] || []; c.forEach(([id, name], i) => { if (i >= 10 && i < 15) return; if (!who.has(id)) who.set(id, { id, name, ts: [] }); who.get(id).ts.push(t); }); });
+  // Kanten: gemeinsame Personen
+  const pair = new Map();
+  who.forEach(p => { if (p.ts.length < 2 || p.ts.length > 25) return; for (let i = 0; i < p.ts.length; i++) for (let j = i + 1; j < p.ts.length; j++) { const key = p.ts[i].k < p.ts[j].k ? p.ts[i].k + "|" + p.ts[j].k : p.ts[j].k + "|" + p.ts[i].k; if (!pair.has(key)) pair.set(key, { a: p.ts[i], b: p.ts[j], ppl: [] }); pair.get(key).ppl.push(p.name); } });
+  const deg = new Map(); [...pair.values()].forEach(e => { deg.set(e.a.k, (deg.get(e.a.k) || 0) + 1); deg.set(e.b.k, (deg.get(e.b.k) || 0) + 1); });
+  items.forEach((t, i) => {
+    const d = deg.get(t.k) || 0, a = i * 2.39996, R = d ? 60 + i * 3 : 260 + Math.random() * 60;
+    const n = spNode({ id: t.k, x: Math.cos(a) * R, y: Math.sin(a) * R, r: 10 + Math.min(7, d) + (t.rating >= 5 ? 3 : 0), cls: "t uni" + (d ? "" : " lone") + (t.rating >= 5 ? " fav" : ""), html: `<div class="spf">${spImg(t.poster, "w92") || `<span class="spi">${esc(t.title[0])}</span>`}</div><span class="spl">${esc(t.title)}</span>` });
+    n.t = t; if (!d) n.g = .02;
+  });
+  const per = new Map();
+  [...pair.values()].sort((x, y) => y.ppl.length - x.ppl.length).forEach(e => {
+    const ca = per.get(e.a.k) || 0, cb = per.get(e.b.k) || 0; if ((ca >= 4 || cb >= 4) && e.ppl.length < 3) return;
+    per.set(e.a.k, ca + 1); per.set(e.b.k, cb + 1);
+    const L = spLink(SP.byId.get(e.a.k), SP.byId.get(e.b.k), { len: 70 + 110 / e.ppl.length, k: e.ppl.length === 1 ? .003 : .006 * Math.min(5, e.ppl.length), w: Math.min(5, .8 + e.ppl.length * .9), cls: "uk" });
+    L.ppl = e.ppl;
+  });
+  // Knotenpunkte: Personen mit 3+ Titeln bekommen ein Schild in der Mitte ihrer Titel
+  me.hubs = [...who.values()].filter(p => p.ts.length >= 3).sort((a, b) => b.ts.length - a.ts.length).slice(0, 8);
+  me.labels = [];
+  $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join(""));
+  spSettle(220); spFit(16, 1.3); spKick();
+  const lone = items.filter(t => !deg.get(t.k)).length;
+  $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · Linien = gemeinsame Schauspieler oder Regie · ${lone ? `${lone} ohne Verbindung schweben außen · ` : ""}👤 oben = deine Knotenpunkte (antippen hebt ihre Titel hervor)`;
+  if (state.opts.uniTips !== false) uniTips(me);
+}
+// ✨ Tipps: das bekannteste noch nicht gesehene Werk deiner Knotenpunkt-Personen
+async function uniTips(me) {
+  const hubs = (me.hubs || []).slice(0, 4), used = new Set(SP.nodes.map(n => n.id));
+  await pool(hubs, 3, async p => {
+    try {
+      const w = await personWorks(p.id);
+      const ty = p.ts.filter(t => t.type === "tv").length > p.ts.length / 2 ? "tv" : "movie", yNow = new Date().getFullYear();
+      const tip = [...w.values()].filter(x => x.type === ty && !seen[x.k] && !used.has(x.k) && x.poster && x.year && Number(x.year) <= yNow).sort((a, b) => b.pop - a.pop)[0];
+      if (!tip || uni !== me) return; used.add(tip.k);
+      const anchor = p.ts.map(t => SP.byId.get(t.k)).filter(Boolean);
+      const cx = anchor.reduce((s, n) => s + n.x, 0) / anchor.length, cy = anchor.reduce((s, n) => s + n.y, 0) / anchor.length;
+      const far = anchor.reduce((b, a) => Math.hypot(a.x, a.y) > Math.hypot(b.x, b.y) ? a : b), dd = Math.hypot(far.x, far.y) || 1;
+      const n = spNode({ id: tip.k, x: far.x + far.x / dd * 60, y: far.y + far.y / dd * 60, r: 16, q: 2.5, cls: "t tip", html: `<div class="spf">${spImg(tip.poster, "w92")}</div><b class="spb tipb">✨</b><span class="spl">${esc(tip.title)}</span>` });
+      n.t = { ...tip }; n.tipFrom = p;
+      spLink(far, n, { len: 75, k: .01, w: 1.5, cls: "tipk" });
+      spKick();
+    } catch {}
+  });
+  if (uni === me) setTimeout(() => uni === me && spFit(16, 1.3), 1500);
+}
+function uniLabels() {
+  if (!uni?.labels) return;
+  for (const { p, el } of uni.labels) {
+    const ns = p.ts.map(t => SP.byId.get(t.k)).filter(Boolean); if (!ns.length) continue;
+    const x = ns.reduce((s, n) => s + n.x, 0) / ns.length, y = ns.reduce((s, n) => s + n.y, 0) / ns.length;
+    const spread = ns.reduce((a, n) => a + Math.hypot(n.x - x, n.y - y), 0) / ns.length;
+    el.style.display = spread < 150 ? "" : "none";
+    el._x = spread < 150 ? x : null; el._y = y;
+  }
+  // Schilder nicht übereinander: nach unten schieben
+  const ls = uni.labels.map(l => l.el).filter(e => e._x != null).sort((a, b) => a._y - b._y), placed = [];
+  for (const el of ls) {
+    const w = el.offsetWidth || 90; let y = el._y;
+    for (let k = 0; k < 8; k++) { const hit = placed.find(p => Math.abs(p.x - el._x) < (p.w + w) / 2 && Math.abs(p.y - y) < 20); if (!hit) break; y = hit.y + 21; }
+    placed.push({ x: el._x, y, w });
+    el.style.transform = `translate(${el._x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
+  }
+}
+function uniTap(n) {
+  if (!n.t) return;
+  if (n.tipFrom) { spTitlePop(n.t, `<div class="note">✨ Tipp, weil du ${plural(n.tipFrom.ts.length, "Titel", "Titel")} mit <b>${esc(n.tipFrom.name)}</b> gesehen hast: ${n.tipFrom.ts.slice(0, 4).map(t => esc(t.title)).join(" · ")}</div>`); return; }
+  const ls = SP.links.filter(l => l.a === n || l.b === n), nb = new Set(ls.map(l => (l.a === n ? l.b : l.a)));
+  const ppl = {}; ls.forEach(l => (l.ppl || []).forEach(x => (ppl[x] = (ppl[x] || 0) + 1)));
+  const top = Object.entries(ppl).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  spTitlePop({ ...n.t, vote: 0 }, top.length ? `<div class="note">verbunden über ${top.map(([x, c]) => `<b>${esc(x)}</b>${c > 1 ? ` (${c})` : ""}`).join(", ")}</div>` : `<div class="note">Noch keine Verbindung zu deinen anderen Titeln.</div>`);
+  SP.nodes.forEach(m => m.el.classList.toggle("dim", m !== n && !nb.has(m)));
+}
+function uniAct(a, b) {
+  if (!uni) return;
+  if (a === "ucap") { uni.cap = Number(b.dataset.c); state.opts.uniCap = uni.cap; saveOpts(); uniBuild(uni); }
+  if (a === "hub") {
+    const on = !b.classList.contains("on"), hub = uni.hubs[Number(b.dataset.i)];
+    document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on);
+    const ks = new Set(hub.ts.map(t => t.k)); SP.nodes.forEach(n => n.el.classList.toggle("dim", on && !ks.has(n.id) && n.tipFrom !== hub));
+    $("#spPop").hidden = true; return;
+  }
+  if (a === "utips") { state.opts.uniTips = state.opts.uniTips === false; saveOpts(); uniBuild(uni); }
+}
+$("#spStage").addEventListener("pointerup", e => { if ((uni || path) && !e.target.closest(".spn")) SP.nodes.forEach(m => m.el.classList.remove("dim")); });
+
+// 🧵 Entdeckungspfad: vom Lieblingsfilm aus durchtippen – Titel → Personen → Titel …, dein Weg leuchtet als goldene Spur.
+let path = null;
+function pathTitleNode(t, x, y, parent) {
+  const k = keyOf(t.type, t.id), id = "t:" + k;
+  const n = spNode({ id, x, y, r: 22, cls: "t pt", html: `<div class="spf">${spImg(t.poster, "w92") || `<span class="spi">${esc((t.title || "?")[0])}</span>`}</div>${seen[k] ? '<b class="spb ok">✓</b>' : watch[k] ? '<b class="spb st">★</b>' : ""}<span class="spl">${esc(t.title)}</span>` });
+  n.t = { ...t, k }; n.kind = "t"; n.parent = parent || null;
+  titleProviders(t.type, t.id).then(info => { const mine = info.ids.some(i => activeProviders().includes(i)); n.t.mine = mine; n.el.classList.toggle("mine", mine); }).catch(() => {});
+  return n;
+}
+function pathPersonNode(p, x, y, parent) {
+  const n = spNode({ id: "p:" + p.id, x, y, r: 18, cls: "per pp", html: `<div class="spf">${spImg(p.img, "w92") || `<span class="spi">${esc(p.name[0])}</span>`}</div><span class="spl">${esc(p.name)}</span>` });
+  n.p = p; n.kind = "p"; n.parent = parent || null; return n;
+}
+async function openPath(start) {
+  const me = path = { trail: [], busy: false };
+  spOpen("🧵 Entdeckungspfad", { mode: "path", grav: .0015, rep: 1.3, pad: 10, onTap: pathTap, onLong: pathOpen, onAct: pathAct, onClose: () => { if (path === me) path = null; } });
+  $("#spStatus").innerHTML = "Antippen klappt auf: Titel → Personen → Titel … · lange drücken öffnet · ganz unten springst du zurück";
+  const n = start.kind === "p" ? pathPersonNode(start, 0, 0) : pathTitleNode(start, 0, 0);
+  n.fixed = false; await pathStep(n);
+}
+async function pathStep(n) {
+  const P = path; if (!P || P.busy) return;
+  // Weg kürzen, falls von weiter vorne abgezweigt wird
+  const at = P.trail.indexOf(n);
+  if (at >= 0) P.trail = P.trail.slice(0, at + 1);
+  else { const pi = P.trail.indexOf(n.parent); if (pi >= 0) P.trail = P.trail.slice(0, pi + 1); P.trail.push(n); }
+  // alles weg, was nicht am Weg oder direkt am letzten Schritt hängt
+  const onTrail = new Set(P.trail), recent = new Set(P.trail.slice(-3));
+  [...SP.nodes].filter(m => !onTrail.has(m) && !recent.has(m.parent)).forEach(spDel);
+  if (!n.kids) {
+    P.busy = true; n.el.classList.add("busy");
+    try {
+      let kids = [];
+      if (n.kind === "t") {
+        const c = await titleCast(n.t.k); kids = [...new Map(c.map(p => [p.id, p])).values()].filter(p => !SP.byId.has("p:" + p.id)).slice(0, 7).map(p => ({ kind: "p", ...p }));
+      } else {
+        const w = await personWorks(n.p.id); kids = [...w.values()].filter(t => !SP.byId.has("t:" + t.k)).sort((a, b) => b.pop - a.pop).slice(0, 7).map(t => ({ kind: "t", type: t.type, id: t.id, title: t.title, poster: t.poster, year: t.year }));
+      }
+      n.kids = kids;
+    } catch (e) { toast(errorText(e)); n.kids = []; }
+    P.busy = false; n.el.classList.remove("busy");
+    if (path !== P) return;
+  }
+  // Kinder im Bogen weg vom Vorgänger auffächern
+  const prev = P.trail[P.trail.length - 2], base = prev ? Math.atan2(n.y - prev.y, n.x - prev.x) : -Math.PI / 2, spread = prev ? 2.4 : 6.283;
+  n.kids.forEach((c, i) => {
+    const id = c.kind === "p" ? "p:" + c.id : "t:" + keyOf(c.type, c.id); if (SP.byId.has(id)) return;
+    const a = base + (n.kids.length > 1 ? (i / (n.kids.length - (prev ? 1 : 0)) - (prev ? .5 : 0)) * spread : 0), x = n.x + Math.cos(a) * 30, y = n.y + Math.sin(a) * 30;
+    const m = c.kind === "p" ? pathPersonNode(c, x, y, n) : pathTitleNode(c, x, y, n);
+    m.vx = Math.cos(a) * 9; m.vy = Math.sin(a) * 9;
+  });
+  pathLinks();
+  SP.follow = n; spKick();
+}
+function pathLinks() {
+  const P = path; spClearLinks();
+  const onTrail = new Set(P.trail);
+  SP.nodes.forEach(m => {
+    if (!m.parent || !SP.byId.has(m.parent.id)) return;
+    const gold = onTrail.has(m) && onTrail.has(m.parent);
+    spLink(m.parent, m, { len: gold ? 150 : 95, k: gold ? .03 : .025, w: gold ? 4 : 1.5, cls: gold ? "gold" : "pk" });
+  });
+  const head = P.trail[P.trail.length - 1];
+  SP.nodes.forEach(m => { m.el.classList.toggle("trail", onTrail.has(m)); m.el.classList.toggle("head", m === head); m.el.classList.toggle("side", !onTrail.has(m) && m.parent !== head); m.fixed = false; });
+  P.trail.forEach((m, i) => { if (i < P.trail.length - 1) m.g = .004; });
+  $("#spFoot").innerHTML = `<div class="crumbs">${P.trail.map((m, i) => `<button data-spa="crumb" data-i="${i}" class="${i === P.trail.length - 1 ? "on" : ""}">${esc(m.kind === "t" ? m.t.title : m.p.name)}</button>`).join("<span>›</span>")}</div>
+    <div class="btnrow"><button class="small on" data-spa="popen">${head.kind === "t" ? "🎬 Titel öffnen" : "👤 Person öffnen"} ›</button>${P.trail.length > 1 ? `<button class="small" data-spa="crumb" data-i="0">↺ zum Anfang</button>` : ""}</div>`;
+  const c = $("#spFoot .crumbs"); c.scrollLeft = c.scrollWidth;
+}
+function pathTap(n) { pathStep(n); }
+function pathOpen(n) { if (n.kind === "t") openDetail(n.t.type, n.t.id); else openPerson(n.p.id, true); }
+function pathAct(a, b) {
+  const P = path; if (!P) return;
+  if (a === "crumb") pathStep(P.trail[Number(b.dataset.i)]);
+  if (a === "popen") pathOpen(P.trail[P.trail.length - 1]);
+}
+$("#stats").addEventListener("click", e => { if (e.target.closest("[data-uni]")) openUniverse(); });
+
+// 🧭 Stimmungs-Kompass: x = leicht ↔ schwer, y = ruhig ↔ spannend. Jedes Genre hat einen Platz im Feld,
+// ein Titel liegt im Mittel seiner Genres. Tippen sucht passende Titel auf deinen Diensten und zeigt sie als Punkte im Feld.
+const MOOD = {
+  movie: { 35: [-.8, -.1], 10751: [-.85, -.55], 16: [-.6, -.25], 10749: [-.35, -.6], 10402: [-.5, -.45], 12: [-.35, .55], 28: [-.1, .85], 14: [-.3, .3], 878: [.15, .5],
+    80: [.45, .5], 53: [.45, .85], 27: [.6, .95], 9648: [.35, .4], 18: [.65, -.35], 10752: [.85, .5], 36: [.7, -.45], 99: [.55, -.75], 37: [.2, .25], 10770: [-.2, -.3] },
+  tv: { 35: [-.8, -.1], 10751: [-.85, -.55], 10762: [-.95, -.4], 16: [-.6, -.15], 10759: [-.2, .8], 10765: [0, .5], 80: [.45, .55], 9648: [.4, .45], 18: [.65, -.3],
+    10768: [.85, .45], 99: [.55, -.75], 37: [.2, .25], 10766: [-.1, -.5], 10764: [-.6, -.4] },
+};
+const MOOD_Q = [["☀️", "Wohlfühlen", -.65, -.6], ["🎢", "Abenteuer", -.6, .65], ["🌧", "Tiefgang", .6, -.6], ["🔪", "Nervenkitzel", .65, .7]];
+let comp = null;
+function moodOf(it) {
+  const M = MOOD[it.type] || MOOD.movie, pts = (it.genres || []).map(g => M[g]).filter(Boolean);
+  if (it.type === "tv" && (it.genres || []).includes(16) && it.lang === "ja") pts.push([.1, .5]);   // Anime ist oft actionreicher
+  if (!pts.length) return null;
+  return [pts.reduce((s, p) => s + p[0], 0) / pts.length, pts.reduce((s, p) => s + p[1], 0) / pts.length];
+}
+function openCompass() {
+  comp = comp || { type: state.type === "tv" ? "tv" : "movie", pt: null, all: false, res: [] };
+  $("#compDlg").showModal();
+  renderCompass();
+}
+function renderCompass() {
+  const c = comp, P = c.pt;
+  $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
+      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌐 alle Dienste</label></div>
+    <div class="compass" id="compField">
+      <span class="cax t">spannend</span><span class="cax b">ruhig</span><span class="cax l">leicht</span><span class="cax r">schwer</span>
+      ${MOOD_Q.map(([e, n, x, y]) => `<span class="cq" style="left:${(x + 1) * 50}%;top:${(1 - y) * 50}%">${e}<small>${n}</small></span>`).join("")}
+      <div id="compDots"></div>
+      <div class="cmark" id="compMark" ${P ? `style="left:${(P[0] + 1) * 50}%;top:${(1 - P[1]) * 50}%"` : "hidden"}></div>
+    </div>
+    <div class="help" id="compHint">${P ? "" : "Tippe in das Feld, worauf du Lust hast – oder zieh den Punkt herum."}</div>
+    <div class="grid mini" id="compRes"></div>`;
+  if (c.res.length) drawCompRes();
+}
+function compPoint(e) {
+  const f = $("#compField").getBoundingClientRect();
+  const x = Math.max(-1, Math.min(1, ((e.clientX - f.left) / f.width) * 2 - 1)), y = Math.max(-1, Math.min(1, 1 - ((e.clientY - f.top) / f.height) * 2));
+  comp.pt = [x, y];
+  const m = $("#compMark"); m.hidden = false; m.style.left = (x + 1) * 50 + "%"; m.style.top = (1 - y) * 50 + "%";
+  const q = MOOD_Q.reduce((b, q) => (Math.hypot(q[2] - x, q[3] - y) < Math.hypot(b[2] - x, b[3] - y) ? q : b));
+  $("#compHint").textContent = `${q[0]} eher ${q[1]} · ${x < -.3 ? "leicht" : x > .3 ? "schwer" : "mittel"} & ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "ausgewogen"}`;
+}
+async function findCompass() {
+  const c = comp, [px, py] = c.pt, M = MOOD[c.type], run = c.run = (c.run || 0) + 1;
+  const ranked = Object.entries(M).map(([g, p]) => [Number(g), Math.hypot(p[0] - px, p[1] - py)]).sort((a, b) => a[1] - b[1]);
+  const near = ranked.slice(0, 3).map(x => x[0]), far = ranked.filter(x => x[1] > 1.45).map(x => x[0]).filter(g => !near.includes(g));
+  $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">Suche …</div>`;
+  const prov = activeProviders();
+  try {
+    const pages = await Promise.all([1, 2, 3].map(pg => tmdb(`/discover/${c.type}`, { language: LANG, include_adult: false, sort_by: "popularity.desc", page: pg, with_genres: near.join("|"), without_genres: far.join(","),
+      "vote_count.gte": c.type === "movie" ? 200 : 80, [c.type === "movie" ? "primary_release_date.lte" : "first_air_date.lte"]: today(), ...(c.all ? {} : { watch_region: REGION, with_watch_providers: prov.join("|"), with_watch_monetization_types: MONETIZATION }) }).then(r => r.results).catch(() => [])));
+    if (run !== c.run) return;
+    const seenIds = new Set();
+    c.res = pages.flat().filter(r => !seenIds.has(r.id) && seenIds.add(r.id)).map(r => { const it = norm(r, c.type); it.mood = moodOf(it); return it; })
+      .filter(it => it.mood && !seen[keyOf(it.type, it.id)])
+      .map(it => ({ it, d: Math.hypot(it.mood[0] - px, it.mood[1] - py) - (it.vote - 6.5) * .05 }))
+      .sort((a, b) => a.d - b.d).slice(0, 24).map(x => x.it);
+    drawCompRes();
+  } catch (e) { $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
+}
+function drawCompRes() {
+  const c = comp;
+  // Punkte im Feld: leicht gestreut, damit gleiche Genre-Mischungen nicht aufeinander liegen
+  $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
+    return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}w92${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
+  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
+}
+(() => {
+  let dragging = false, t0 = 0;
+  const dlg = $("#compDlg");
+  dlg.addEventListener("pointerdown", e => { if (!e.target.closest("#compField") || e.target.closest(".cdot")) return; dragging = true; t0 = Date.now(); e.target.closest("#compField").setPointerCapture(e.pointerId); compPoint(e); });
+  dlg.addEventListener("pointermove", e => { if (dragging) compPoint(e); });
+  const end = () => { if (!dragging) return; dragging = false; findCompass(); };
+  dlg.addEventListener("pointerup", end); dlg.addEventListener("pointercancel", end);
+  dlg.addEventListener("click", e => {
+    const t = e.target.closest("[data-ct]"); if (t) { comp.type = t.dataset.ct; comp.res = []; renderCompass(); if (comp.pt) findCompass(); return; }
+    if (e.target.id === "compAll") { comp.all = e.target.checked; if (comp.pt) findCompass(); return; }
+    const d = e.target.closest(".cdot,.card");
+    if (d) { const [ty, id] = (d.dataset.k || `${d.dataset.type}:${d.dataset.id}`).split(":"); openDetail(ty, Number(id)); }
+  });
+})();
+
 const WHATSNEW = {
+  "3.2": ["🌞 Sonnensystem für Studios & Personen: Titel an Fäden, gruppierbar nach Genre, Jahrzehnt, Regie … – zum Anfassen und Schleudern",
+    "🕸 Serien-Netz mit Staffel-Regler: Wer spielt mit wem, und wie wächst die Serie? · 🪐 Serien-Galaxie in der Merkliste",
+    "🌌 Titel-Universum in der Statistik: deine Titel, verbunden über gemeinsame Leute, mit ✨ Tipps · 🧵 Entdeckungspfad im Titel- und Personen-Fenster",
+    "🧭 Stimmungs-Kompass im 🎲-Menü: leicht ↔ schwer, ruhig ↔ spannend antippen",
+    "🎯 Ensemble-Radar: lange auf eine Person drücken zeigt, woher du sie kennst"],
   "3.1.1": ["🍿 Filmabend: deine Kategorien statt fester Genres – mit „＋ Kategorie“, und 👻 Horror gibt es jetzt auch bei Serien",
     "Pro Person wählbar: „eins davon reicht“ oder „alles zusammen“ (z. B. Fantasy UND Anime)",
     "🌐 Schalter für Titel außerhalb deiner Dienste · alle Treffer statt nur ein paar, mit „⬇ Mehr suchen“"],
