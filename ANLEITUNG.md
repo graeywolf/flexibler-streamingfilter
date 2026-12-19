@@ -33,8 +33,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 🔗 „Wie viele Schritte?“ |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 📅 Kalender, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
-| **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? |
-| **Statistik** | Geschaute Zeit, 📔 Seh-Jahr (Heatmap), Lieblingsgenres, Bewertungen |
+| **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste |
+| **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, 🎯 Geschmacks-Radar, 🌍 Filmwelt, Bewertungen |
 
 ---
 
@@ -87,6 +87,10 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
 - **Termine im Handy-Kalender:** Merkliste → 📅 → „.ics exportieren“ → Datei mit dem Kalender öffnen.
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
+- **Lohnt sich die Serie bis zum Ende?** Serie öffnen → „🟩 Folgen-Heatmap“.
+- **Welches Abo als Nächstes?** Abo-Check → „🧮 Optimierer“ → Abo-Hopping-Plan.
+- **Dein Jahresrückblick:** Statistik → „✨ Dein Jahr …“ → durchtippen → am Ende teilen.
+- **Wie hat sich jemand entwickelt?** Person öffnen → „📈 Karriere“.
 - **Kevin-Bacon-Spiel:** 👤 → „🔗 Wie viele Schritte?“ → zwei Personen wählen.
 - **Umzug von Letterboxd:** Bei Letterboxd unter Settings → Data die Daten exportieren. Dann hier ⚙ → Sichern & Laden → „📥 Import“ → ZIP wählen → Übernehmen.
 

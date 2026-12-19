@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.0 – Rückblick, Heatmaps, Optimierer
+- **✨ Dein Jahr als Story:** In der Statistik oben steht „Dein Jahr 2026“. Wie bei einer Story tippst du durch die Karten: Filme und Folgen, Stunden, Genre des Jahres, Binge-Serie, stärkster Monat, Highlight, die Person, die du am häufigsten gesehen hast, Länder, erster und letzter Titel. Zum Schluss kommt ein Teilen-Knopf. Rechts tippen blättert weiter, links zurück, Halten pausiert.
+- **🟩 Folgen-Heatmap:** Im Titel-Fenster einer Serie zeigt „Folgen-Heatmap“ jede Folge als farbiges Kästchen nach TMDB-Bewertung, mit Staffel-Schnitt, bester und schwächster Folge. Gesehene Folgen haben einen weißen Rand.
+- **🧮 Abo-Optimierer** (Abo-Check → 🧮): Zeigt, wie viel deiner Merkliste du mit deinen Diensten schauen kannst, die beste Kombi aus 1, 2 oder 3 Diensten und einen **Abo-Hopping-Plan**: jeden Monat ein Dienst, die Titel aufklappbar. Channel-Varianten zählen zum Hauptdienst.
+- **🎯 Geschmacks-Radar:** Ein Netzdiagramm deiner Genres zeigt, wie viel du schaust und wie gut du bewertest. Darunter steht **⚖️ Wo du anders bewertest**: deine Sterne gegen den TMDB-Schnitt, mit den größten Abweichungen nach oben und unten.
+- **🌍 Deine Filmwelt:** Eine Punkte-Weltkarte, auf der jedes Land nach der Zahl deiner Titel leuchtet. Ein Land antippen zeigt Beispiele.
+- **📈 Karriere-Kurve:** Im Personen-Fenster zeigt „📈 Karriere“ alle Titel nach Jahr und Bewertung. Größere Punkte sind bekannter, blaue hast du gesehen, die gelbe Linie ist der Trend. Ein Punkt antippen zeigt Details und „Öffnen“.
+- Die Statistik zeigt die Bewertungs-Balken nur, wenn du schon etwas bewertet hast.
+- Kalender-Einträge zeigen immer den richtigen Titel und das Poster.
+
 ## v2.9 – Großes Update: Vorlagen, Reihen, Kalender, Netz, Tagebuch, Import
 **Kategorien**
 - **32 Vorlagen** im Kategorie-Dialog, z. B. Zombie, Apokalypse, Zeitreise, Superhelden, True Crime, Heist, Spionage, Weltraum, Dystopie, Isekai, Samurai, Weihnachten, K-Drama. Ein Tipp legt die Kategorie an, ein zweiter nimmt sie wieder raus.

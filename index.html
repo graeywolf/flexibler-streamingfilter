@@ -441,6 +441,98 @@
     .hbar { grid-template-columns: 90px 1fr 30px; }
     .studios { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
   }
+  /* v3.0 */
+  .storybtn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 12px; padding: 14px 16px; border: 0; border-radius: 16px; color: #fff; text-align: left; font-size: 15px;
+              background: linear-gradient(120deg, #6a3df0, #e2407a 60%, #f59e3b); box-shadow: 0 6px 24px #e2407a40; }
+  .storybtn span:first-child { font-size: 26px; } .storybtn span:nth-child(2) { flex: 1; display: flex; flex-direction: column; } .storybtn small { opacity: .85; }
+  .storybtn span:last-child { font-size: 24px; }
+  .radar { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
+  .radar text { fill: var(--muted); font-size: 10.5px; }
+  .rgrid { fill: none; stroke: var(--line); stroke-width: 1; }
+  .rshare { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; animation: rgrow .7s ease-out; transform-origin: 150px 130px; }
+  .rlike { fill: none; stroke: var(--star); stroke-width: 2; stroke-dasharray: 5 4; stroke-linejoin: round; animation: rgrow .9s ease-out; transform-origin: 150px 130px; }
+  @keyframes rgrow { from { transform: scale(0); opacity: 0; } }
+  .rleg { display: flex; gap: 14px; justify-content: center; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .rleg i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+  .rleg .ls { background: var(--accent); } .rleg .ll { background: var(--star); }
+  .dhead { font-size: 13px; font-weight: 600; margin: 10px 0 4px; }
+  .drow { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; cursor: pointer; }
+  .drow .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .drow .you { color: var(--star); white-space: nowrap; } .drow .tm { color: var(--muted); white-space: nowrap; font-size: 12px; }
+  .drow .dd { font-weight: 700; min-width: 38px; text-align: right; } .dd.pos { color: var(--good); } .dd.neg { color: var(--accent); }
+  .wmap { width: 100%; display: block; margin: 4px 0 6px; }
+  .wmap g { fill: #2a303d; } .wmap g.wl1 { fill: #1f5f8f; } .wmap g.wl2 { fill: #2b86c4; } .wmap g.wl3 { fill: #45a8ee; } .wmap g.wl4 { fill: #9fdcff; }
+  .wmap g:not(.wl0) { cursor: pointer; }
+  .epwrap { overflow-x: auto; margin: 10px -4px; padding: 0 4px 6px; }
+  .epgrid { display: flex; flex-direction: column; gap: 3px; width: max-content; }
+  .eprow { display: flex; gap: 3px; align-items: center; }
+  .eplab { width: 34px; flex: none; font-size: 12px; color: var(--muted); font-weight: 600; position: sticky; left: 0; background: var(--card); }
+  .epavg { font-size: 11px; color: var(--muted); padding-left: 6px; white-space: nowrap; }
+  i.epc { font-style: normal; width: 34px; height: 26px; flex: none; border-radius: 5px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #0d1117; cursor: pointer; }
+  .epc.la { background: #1fa45b; color: #fff; } .epc.lb { background: #5bd28a; } .epc.lc { background: #b9e36b; } .epc.ld { background: #f2c14e; } .epc.le { background: #f28c4e; } .epc.lf { background: #e5534b; color: #fff; } .epc.lx { background: #2a303d; color: var(--muted); }
+  .epc.seen { box-shadow: inset 0 0 0 2px #fff; } .epc.sel { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .epleg { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; font-size: 11px; color: var(--muted); }
+  .epleg i.epc { width: 30px; height: 20px; cursor: default; }
+  .epbest { display: flex; flex-direction: column; gap: 3px; font-size: 13px; margin-top: 6px; }
+  .epinfo, .cinfo { margin-top: 10px; padding: 9px 11px; background: var(--bg); border-radius: 10px; font-size: 13px; min-height: 40px; }
+  .cinfo .small { margin-left: 6px; }
+  .career svg { width: 100%; display: block; margin-top: 8px; touch-action: manipulation; }
+  .career text { fill: var(--muted); font-size: 9px; }
+  .cgrid { stroke: var(--line); stroke-width: .6; }
+  .ctrend { fill: none; stroke: var(--star); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+  .career circle { transition: r .2s; } circle.cs { fill: var(--accent); fill-opacity: .85; } circle.cn { fill: #7d8595; fill-opacity: .35; stroke: #9aa0ad; stroke-width: .6; }
+  circle.cpk { stroke: var(--star); stroke-width: 1.6; } circle.csel { stroke: #fff; stroke-width: 2; }
+  .cleg { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin: 2px 0 6px; }
+  .cleg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+  .cleg i.cs { background: var(--accent); } .cleg i.cn { background: #7d859566; border: 1px solid #9aa0ad; }
+  .accentbtn { border-color: var(--accent); color: var(--accent); }
+  .optnow { display: flex; gap: 14px; align-items: center; margin: 10px 0 6px; font-size: 14px; }
+  .ring { --p: 0; width: 74px; height: 74px; flex: none; border-radius: 50%; display: grid; place-items: center;
+          background: radial-gradient(var(--card) 60%, transparent 61%), conic-gradient(var(--accent) calc(var(--p) * 1%), var(--line) 0); }
+  .ring b { font-size: 18px; }
+  #optiBody h3 { font-size: 15px; margin: 16px 0 6px; }
+  .optcombo { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 6px; }
+  .optcombo.mine { border-color: var(--good); }
+  .optcombo .logos { display: flex; } .optcombo .logos img { width: 30px; height: 30px; border-radius: 8px; margin-right: -6px; border: 2px solid var(--card); }
+  .optcombo .nm { flex: 1; font-size: 13px; padding-left: 6px; }
+  .optcombo .pc, .optplan .pc { font-weight: 700; color: var(--accent); text-align: right; } .optcombo small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+  .optplan { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 6px; padding: 6px 10px; }
+  .optplan summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-size: 14px; }
+  .optplan summary::-webkit-details-marker { display: none; }
+  .optplan summary img, .optbar img { width: 26px; height: 26px; border-radius: 7px; }
+  .optplan .mo { font-size: 12px; color: var(--muted); width: 58px; } .optplan .pc { margin-left: auto; }
+  .optplan .note { padding: 6px 0 2px; }
+  .have { font-size: 11px; color: var(--good); border: 1px solid var(--good); border-radius: 8px; padding: 0 5px; }
+  .optbar { display: flex; align-items: center; gap: 8px; margin: 5px 0; font-size: 13px; }
+  .optbar .nm { width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .optbar .track { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; } .optbar .fill { height: 100%; background: var(--accent); border-radius: 4px; }
+  .optbar.mine .nm { color: var(--good); font-weight: 600; } .optbar.mine .fill { background: var(--good); }
+  .optbar .n { width: 26px; text-align: right; color: var(--muted); }
+  #storyDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: #000; }
+  .story { position: relative; height: 100%; max-width: 480px; margin: 0 auto; overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .sbars { position: absolute; top: 12px; left: 12px; right: 52px; display: flex; gap: 4px; z-index: 3; }
+  .sbars i { flex: 1; height: 3px; background: #ffffff40; border-radius: 2px; overflow: hidden; }
+  .sbars i b { display: block; height: 100%; width: 0; background: #fff; } .sbars i.done b { width: 100%; }
+  .sbars i.cur b { animation: sfill 6.5s linear forwards; } .story.paused .sbars i.cur b { animation-play-state: paused; }
+  @keyframes sfill { to { width: 100%; } }
+  .sclose { position: absolute; top: 4px; right: 8px; z-index: 3; background: none; border: 0; color: #fff; font-size: 22px; padding: 6px 10px; }
+  .scard { position: absolute; inset: 0; padding: 64px 26px 48px; display: flex; flex-direction: column; justify-content: center; gap: 14px; color: #fff; text-align: center; }
+  .scard > * { animation: sin .6s both; } .scard > *:nth-child(2) { animation-delay: .12s; } .scard > *:nth-child(3) { animation-delay: .24s; } .scard > *:nth-child(4) { animation-delay: .36s; } .scard > *:nth-child(5) { animation-delay: .48s; }
+  @keyframes sin { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+  .scard .se { font-size: 64px; line-height: 1; } .scard .sk { font-size: 15px; opacity: .85; text-transform: uppercase; letter-spacing: .12em; }
+  .scard .sn { font-size: 72px; font-weight: 800; line-height: 1; letter-spacing: -.02em; } .scard .st { font-size: 26px; font-weight: 700; line-height: 1.2; }
+  .scard .ss { font-size: 16px; opacity: .9; line-height: 1.45; } .scard .sp { width: 52%; max-width: 220px; aspect-ratio: 2/3; margin: 0 auto; border-radius: 14px; background: #0003 center/cover; box-shadow: 0 16px 50px #0008; }
+  .scard .sp.round { width: 46%; aspect-ratio: 1; border-radius: 50%; }
+  .scard .smonths { display: flex; align-items: flex-end; gap: 4px; height: 120px; padding: 0 6px; }
+  .scard .smonths div { flex: 1; background: #ffffff55; border-radius: 4px 4px 0 0; min-height: 3px; position: relative; } .scard .smonths div.top { background: #fff; }
+  .scard .smonths span { position: absolute; bottom: -18px; left: 0; right: 0; font-size: 10px; opacity: .8; }
+  .scard .slist { text-align: left; margin: 0 auto; font-size: 17px; line-height: 1.7; } .scard .flags { font-size: 34px; letter-spacing: 4px; }
+  .scard .sbtn { align-self: center; background: #fff; color: #111; border: 0; border-radius: 22px; padding: 10px 20px; font-weight: 700; font-size: 15px; }
+  .sg0 { background: linear-gradient(160deg, #3b1d8f, #8a2be2 55%, #e2407a); } .sg1 { background: linear-gradient(160deg, #0b4f6c, #01baef); }
+  .sg2 { background: linear-gradient(160deg, #8e2de2, #4a00e0); } .sg3 { background: linear-gradient(160deg, #f12711, #f5af19); }
+  .sg4 { background: linear-gradient(160deg, #11998e, #38ef7d); } .sg5 { background: linear-gradient(160deg, #232526, #414345); }
+  .sg6 { background: linear-gradient(160deg, #c31432, #240b36); } .sg7 { background: linear-gradient(160deg, #1e3c72, #2a5298); }
+  .sg8 { background: linear-gradient(160deg, #ff512f, #dd2476); } .sg9 { background: linear-gradient(160deg, #0f2027, #2c5364); }
 </style>
 </head>
 <body>
@@ -573,6 +665,7 @@
         <option value="az">A–Z</option>
       </select>
       <button class="icon" id="worthRev" data-help="Sortier-Richtung umdrehen">⇅</button>
+      <button class="small accentbtn" id="optiBtn" data-help="Abo-Optimierer: Welche Dienste decken deine Merkliste am besten ab?">🧮 Optimierer</button>
     </div>
     <div class="infobox" id="worthInfo" hidden>
       <b>Abo-Check:</b> Wähle einen Dienst, den du gerade <i>nicht</i> hast. Gezeigt wird nur, was es <b>dort gibt, aber nicht auf deinen Diensten</b>,
@@ -809,6 +902,23 @@
 </dialog>
 
 <!-- Neuigkeiten -->
+<dialog id="epDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🟩 <span id="epTitle"></span></h2>
+    <div class="help">Jede Folge als Kästchen, gefärbt nach TMDB-Bewertung. Grün = Highlight, Rot = eher schwach.</div>
+    <div id="epBody"></div>
+  </div>
+</dialog>
+<dialog id="optiDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🧮 Abo-Optimierer</h2>
+    <div class="help">Rechnet mit deiner Merkliste (ohne Gesehenes): Welche Dienste lohnen sich dafür am meisten?</div>
+    <div id="optiBody"></div>
+  </div>
+</dialog>
+<dialog id="storyDlg">
+  <div class="story" id="storyBox"><div class="sbars" id="sBars"></div><button class="sclose" data-dclose title="Schließen">✕</button><div class="scard" id="sCard"></div></div>
+</dialog>
 <dialog id="netDlg">
   <div class="dlg netdlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🕸 Dein Personen-Netz</h2>
@@ -883,7 +993,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.9";
+const VERSION = "3.0";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1839,15 +1949,16 @@ async function titleImages(type, id) {
 }
 function statsInfo(type, d) {
   const base = { genreNames: (d.genres || []).map(g => g.name), genreIds: (d.genres || []).map(g => g.id), lang: d.original_language,
-                 vote: d.vote_average || 0, votes: d.vote_count || 0, date: d.release_date || d.first_air_date || "" };
+                 vote: d.vote_average || 0, votes: d.vote_count || 0, date: d.release_date || d.first_air_date || "",
+                 ctry: type === "movie" ? (d.production_countries || []).map(c => c.iso_3166_1) : (d.origin_country || []) };
   if (type === "movie") return { ...base, minutes: d.runtime || 0 };
   const ep = (d.episode_run_time || [])[0] || d.last_episode_to_air?.runtime || 0;
-  return { ...base, minutes: ep * (d.number_of_episodes || 0) };
+  return { ...base, minutes: ep * (d.number_of_episodes || 0), epMin: ep };
 }
 async function ensureSeenInfo(items) {
-  const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined);
+  const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined || s.ctry === undefined);
   if (!missing.length) return;
-  await Promise.all(missing.map(async s => { try { Object.assign(s, statsInfo(s.type, await titleDetails(s.type, s.id))); } catch {} }));
+  await pool(missing, 8, async s => { Object.assign(s, statsInfo(s.type, await titleDetails(s.type, s.id))); });
   saveSeen();
 }
 
@@ -2134,20 +2245,25 @@ async function loadStats() {
   const mName = m => new Date(2000, m, 1).toLocaleDateString("de-DE", { month: "short" }).replace(".", "");
   const best = [...rated].sort((a, b) => b.rating - a.rating || (b.seenAt || 0) - (a.seenAt || 0)).slice(0, 6);
   const hours = Math.round(minutes / 60);
+  const sy = new Date().getMonth() === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
+  const radar = radarHTML(items);
   box.innerHTML = `
+    ${storyCount(sy) ? `<button class="storybtn" data-story="${sy}"><span>✨</span><span><b>Dein Jahr ${sy}</b><small>als Story ansehen</small></span><span>›</span></button>` : ""}
     <div class="tiles">
       <div class="tile"><div class="v">${items.length}</div><div class="l">gesehen · ${movies.length} Filme, ${shows.length} Serien</div></div>
       <div class="tile"><div class="v">ca. ${hours.toLocaleString("de-DE")} Std.</div><div class="l">geschaute Zeit${shows.length ? " (Serien als komplett gerechnet)" : ""}</div></div>
       <div class="tile"><div class="v">${avg} ★</div><div class="l">deine Durchschnittsbewertung · ${rated.length} bewertet</div></div>
     </div>
     ${heatmapHTML()}
-    <div class="panel"><h3>Lieblingsgenres</h3>
+    ${radar}
+    ${worldHTML(items)}
+    ${radar ? "" : `<div class="panel"><h3>Lieblingsgenres</h3>
       ${topGenres.length ? topGenres.map(([g, n]) => `<div class="hbar" title="${esc(g)}: ${n}"><span>${esc(g)}</span><div class="track"><div class="fill" style="width:${(n / gMax) * 100}%"></div></div><span class="n">${n}</span></div>`).join("") : "<div class='help'>Noch keine Genres.</div>"}
-    </div>
-    <div class="panel"><h3>Deine Bewertungen</h3>
+    </div>`}
+    ${!rated.length ? "" : `<div class="panel"><h3>Deine Bewertungen</h3>
       <div class="cols">${starCount.map((n, i) => `<div class="c" title="${i + 1} ★: ${n}"><span class="cv">${n || ""}</span><div class="bar" style="height:${(n / sMax) * 90}%"></div></div>`).join("")}</div>
       <div class="collabels">${starCount.map((n, i) => `<span>${"★".repeat(i + 1)}</span>`).join("")}</div>
-    </div>
+    </div>`}
     <div class="panel"><h3>Gesehen pro Monat</h3>
       <div class="cols">${monthCount.map((n, i) => `<div class="c" title="${mName(months[i].m)} ${months[i].y}: ${n}"><span class="cv">${n || ""}</span><div class="bar" style="height:${(n / mMax) * 90}%"></div></div>`).join("")}</div>
       <div class="collabels">${months.map(({ m }) => `<span>${mName(m)}</span>`).join("")}</div>
@@ -2342,6 +2458,7 @@ function renderDetail(type, d, prov) {
       <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll">📚 Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
+      ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<div class="btnrow"><button data-act="ephm" class="small coll">🟩 Folgen-Heatmap: <b>Welche Folgen sind die besten?</b> ›</button></div>` : ""}
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="links">
@@ -2472,6 +2589,7 @@ $("#detail").addEventListener("click", e => {
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
+    case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -2636,7 +2754,9 @@ function renderPerson() {
       <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
+      <button class="small ${personState.career ? "on" : ""}" data-cact="career" data-help="Karriere-Kurve: alle Titel nach Jahr und Bewertung">📈 Karriere</button>
     </div>
+    ${personState.career ? careerHTML() : ""}
     <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders()))}` : "Prüfe Verfügbarkeit …"}</div>
     <div class="grid mini" id="personGrid">${rows.map(r => cardHTML(r.it, r.info)).join("")}</div></div>`;
 }
@@ -2656,6 +2776,16 @@ $("#credDlg").addEventListener("click", e => {
     case "all": personState.all = true; renderPerson(); break;
     case "alltoggle": personState.all = b.checked; renderPerson(); break;
     case "sort": personState.sort = personState.sort === "pop" ? "new" : "pop"; renderPerson(); break;
+    case "career": personState.career = !personState.career; renderPerson(); break;
+    case "csvg": {
+      const pt = b.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(b.getScreenCTM().inverse());
+      let best = null, bd = 1e9; careerPts.forEach(p => { const dd = (p.sx - q.x) ** 2 + (p.sy - q.y) ** 2; if (dd < bd) { bd = dd; best = p; } });
+      if (!best || bd > 900) break;
+      b.querySelectorAll("circle.csel").forEach(c => c.classList.remove("csel")); b.querySelector(`circle[data-i="${best.i}"]`)?.classList.add("csel");
+      $("#cInfo").innerHTML = `<b>${esc(best.title)}</b> (${best.year}) · ★ ${best.v.toFixed(1)}${best.role ? " · " + esc(best.role) : ""}${seen[best.k] ? " · 👁 gesehen" : ""} <button class="small" data-cact="copen" data-k="${best.k}">Öffnen ›</button>`;
+      break;
+    }
+    case "copen": { const [t, id] = b.dataset.k.split(":"); $("#credDlg").close(); openDetail(t, Number(id)); break; }
     case "follow": {
       const p = personState.p;
       if (follows.persons[p.id]) delete follows.persons[p.id];
@@ -3427,6 +3557,12 @@ $("#search").addEventListener("input", e => {
   searchTimer = setTimeout(() => { state.query = e.target.value.trim(); renderNav(); loadView(true); }, 450);
 });
 function gridClick(e) {
+  const sb = e.target.closest("[data-story]");
+  if (sb) { openStory(Number(sb.dataset.story)); return; }
+  const cc = e.target.closest("[data-cc]");
+  if (cc) { const c = cc.dataset.cc, ex = worldEx[c] || []; toast(`${regionName(c)}: ${plural(ex.length, "Titel", "Titel")} – z. B. ${ex.slice(0, 3).join(", ")}`); return; }
+  const dr = e.target.closest(".drow");
+  if (dr) { openDetail(dr.dataset.type, Number(dr.dataset.id)); return; }
   const pn = e.target.closest("[data-pnet]");
   if (pn) { pn.dataset.pnet === "net" ? openNet() : openHop(); return; }
   const nxok = e.target.closest("[data-nx]");
@@ -3863,12 +3999,12 @@ async function calAutoEntries() {
     const d = await titleDetails(type, Number(id)).catch(() => null); if (!d) return;
     if (type === "tv") {
       const ne = d.next_episode_to_air;
-      if (ne?.air_date) out.push({ date: ne.air_date, k, title: rec.title, poster: rec.poster, note: `S${ne.season_number}E${ne.episode_number}${ne.episode_number === 1 ? " · neue Staffel" : ""}`, auto: true });
+      if (ne?.air_date) out.push({ date: ne.air_date, k, title: d.title || d.name || rec.title, poster: d.poster_path || rec.poster, note: `S${ne.season_number}E${ne.episode_number}${ne.episode_number === 1 ? " · neue Staffel" : ""}`, auto: true });
     } else {
       const de = d.release_dates?.results?.find(r => r.iso_3166_1 === REGION);
       for (const x of de?.release_dates || []) {
         const day = x.release_date?.slice(0, 10);
-        if (day && daysUntil(day) >= -31 && (x.type === 3 || x.type === 4)) out.push({ date: day, k, title: rec.title, poster: rec.poster, note: x.type === 3 ? "🎬 Kinostart" : "💻 Digital", auto: true });
+        if (day && daysUntil(day) >= -31 && (x.type === 3 || x.type === 4)) out.push({ date: day, k, title: d.title || d.name || rec.title, poster: d.poster_path || rec.poster, note: x.type === 3 ? "🎬 Kinostart" : "💻 Digital", auto: true });
       }
     }
   }));
@@ -4105,7 +4241,296 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
   $(sel).addEventListener("change", e => { state.opts.notify[key] = e.target.checked; saveOpts(); }));
 
 // ================= Hilfe, Willkommen, Was ist neu =================
+// ================= v3.0 =================
+// begrenzt gleichzeitige Abfragen (schont TMDB und das Handy)
+async function pool(list, n, fn) {
+  const q = [...list.entries()], out = [];
+  await Promise.all(Array.from({ length: Math.min(n, q.length) }, async () => { while (q.length) { const [i, x] = q.shift(); try { out[i] = await fn(x, i); } catch { out[i] = null; } } }));
+  return out;
+}
+const fmt1 = v => v.toFixed(1).replace(".", ",");
+let regionNames = null;
+const regionName = c => { try { regionNames = regionNames || new Intl.DisplayNames(["de"], { type: "region" }); return regionNames.of(c); } catch { return c; } };
+const flagOf = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : "🏳";
+
+// 🟩 Folgen-Heatmap: Staffeln × Folgen, gefärbt nach Bewertung
+const epHeatCache = new Map();
+async function openEpHeat(id, d) {
+  $("#epDlg").showModal();
+  $("#epTitle").textContent = d?.name || "Folgen-Heatmap";
+  const body = $("#epBody"); body.innerHTML = `<div class="help">Lade alle Folgen …</div>`;
+  try {
+    let seasons = epHeatCache.get(id);
+    if (!seasons) {
+      const nums = (d.seasons || []).filter(x => x.season_number > 0 && x.episode_count).map(x => x.season_number).slice(0, 60);
+      const chunks = []; for (let i = 0; i < nums.length; i += 20) chunks.push(nums.slice(i, i + 20));
+      const res = await Promise.all(chunks.map(c => tmdb(`/tv/${id}`, { language: LANG, append_to_response: c.map(n => "season/" + n).join(",") })));
+      seasons = nums.map(n => {
+        const sd = res.map(r => r["season/" + n]).find(Boolean);
+        return sd ? { n, eps: (sd.episodes || []).map(e => ({ e: e.episode_number, name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date })) } : null;
+      }).filter(x => x && x.eps.length);
+      epHeatCache.set(id, seasons);
+    }
+    renderEpHeat(id, seasons);
+  } catch (e) { body.innerHTML = `<p>${esc(errorText(e))}</p>`; }
+}
+const epLv = (v, c) => !c || !v ? "x" : v >= 9 ? "a" : v >= 8.3 ? "b" : v >= 7.6 ? "c" : v >= 6.8 ? "d" : v >= 6 ? "e" : "f";
+function renderEpHeat(id, seasons) {
+  const done = progress[keyOf("tv", id)]?.eps || {};
+  const ok = e => e.c >= 3 && e.v;
+  const all = seasons.flatMap(x => x.eps.filter(ok).map(e => ({ ...e, s: x.n })));
+  const best = [...all].sort((a, b) => b.v - a.v)[0], worst = [...all].sort((a, b) => a.v - b.v)[0];
+  const rows = seasons.map(x => {
+    const r = x.eps.filter(ok), avg = r.length ? r.reduce((a, e) => a + e.v, 0) / r.length : 0;
+    return `<div class="eprow"><span class="eplab">S${x.n}</span>${x.eps.map(e => `<i class="epc l${epLv(e.v, e.c)}${(done[x.n] || []).includes(e.e) ? " seen" : ""}" data-ep="${x.n}|${e.e}">${ok(e) ? fmt1(e.v) : "–"}</i>`).join("")}<span class="epavg">⌀ ${avg ? fmt1(avg) : "–"}</span></div>`;
+  }).join("");
+  $("#epBody").innerHTML = `
+    ${best ? `<div class="epbest"><span>🏆 Beste Folge: <b>S${best.s}E${best.e}</b> „${esc(best.name || "")}“ · ★ ${fmt1(best.v)}</span>${worst && worst !== best ? `<span>😴 Schwächste: <b>S${worst.s}E${worst.e}</b> „${esc(worst.name || "")}“ · ★ ${fmt1(worst.v)}</span>` : ""}</div>` : `<div class="help">Noch zu wenige Bewertungen.</div>`}
+    <div class="epwrap"><div class="epgrid">${rows}</div></div>
+    <div class="epleg"><i class="epc la">9+</i><i class="epc lb">8,3</i><i class="epc lc">7,6</i><i class="epc ld">6,8</i><i class="epc le">6</i><i class="epc lf">&lt;6</i><span>· weißer Rand = gesehen</span></div>
+    <div class="epinfo" id="epInfo">Kästchen antippen für Titel und Datum.</div>`;
+  $("#epBody").onclick = ev => {
+    const c = ev.target.closest("[data-ep]"); if (!c) return;
+    const [sn, en] = c.dataset.ep.split("|").map(Number), e = seasons.find(x => x.n === sn)?.eps.find(x => x.e === en); if (!e) return;
+    $("#epBody").querySelectorAll(".epc.sel").forEach(x => x.classList.remove("sel")); c.classList.add("sel");
+    $("#epInfo").innerHTML = `<b>S${sn}E${en}</b> · ${esc(e.name || "")}<br>★ ${e.v ? fmt1(e.v) : "–"} <span class="note">(${e.c.toLocaleString("de-DE")} Stimmen)</span>${e.date ? " · " + fmtDate(e.date) : ""}`;
+  };
+}
+
+// 🧮 Abo-Optimierer: welche Dienste decken die Merkliste ab?
+async function openOpti() {
+  $("#optiDlg").showModal();
+  const body = $("#optiBody");
+  const items = Object.values(watch).filter(w => !seen[keyOf(w.type, w.id)]);
+  if (!items.length) { body.innerHTML = `<p class="help">Deine Merkliste ist leer. Merk dir ein paar Titel mit ☆, dann rechnet der Optimierer aus, welche Dienste sich dafür lohnen.</p>`; return; }
+  body.innerHTML = `<div class="help">Prüfe ${items.length} Titel deiner Merkliste …</div><div class="impbar"><div id="optiProg"></div></div>`;
+  let done = 0;
+  const infos = await pool(items, 8, async w => { const r = await titleProviders(w.type, w.id); done++; const pr = $("#optiProg"); if (pr) pr.style.width = done / items.length * 100 + "%"; return r; });
+  const cover = new Map(), none = [];
+  items.forEach((w, i) => {
+    let gs = new Set((infos[i]?.ids || []).map(groupOf).filter(g => g && !SHOP.test(g.name)));
+    // „HBO Max Amazon Channel“ zählt nicht extra, wenn es HBO Max selbst auch gibt
+    gs = new Set([...gs].filter(g => ![...gs].some(o => o !== g && g.name.toLowerCase().startsWith(o.name.toLowerCase() + " "))));
+    if (!gs.size) none.push(w);
+    gs.forEach(g => { if (!cover.has(g)) cover.set(g, new Set()); cover.get(g).add(i); });
+  });
+  const groups = [...cover.keys()].sort((a, b) => cover.get(b).size - cover.get(a).size);
+  const mine = selectedGroups(), T = items.length, pct = n => Math.round(n / T * 100);
+  const union = gs => { const u = new Set(); gs.forEach(g => cover.get(g)?.forEach(i => u.add(i))); return u; };
+  const nowN = union(mine).size;
+  const best = {}, check = gs => { const n = union(gs).size; if (!best[gs.length] || n > best[gs.length].n) best[gs.length] = { gs, n }; };
+  const top = groups.slice(0, 14);
+  for (let a = 0; a < top.length; a++) { check([top[a]]); for (let b = a + 1; b < top.length; b++) { check([top[a], top[b]]); for (let c = b + 1; c < top.length; c++) check([top[a], top[b], top[c]]); } }
+  // Abo-Hopping: jeden Monat der Dienst mit den meisten noch offenen Titeln
+  const left = new Set(items.map((_, i) => i)), plan = [];
+  while (plan.length < 5) {
+    let bg = null, bn = 0;
+    for (const g of groups) { let n = 0; cover.get(g).forEach(i => left.has(i) && n++); if (n > bn) { bn = n; bg = g; } }
+    if (!bg) break;
+    const got = [...cover.get(bg)].filter(i => left.has(i)); got.forEach(i => left.delete(i)); plan.push({ g: bg, items: got.map(i => items[i]) });
+  }
+  const logo = g => g.logo ? `<img src="${IMG}w92${esc(g.logo)}" alt="">` : "";
+  body.innerHTML = `
+    <div class="optnow"><div class="ring" style="--p:${pct(nowN)}"><b>${pct(nowN)}%</b></div><div>Mit deinen jetzigen Diensten kannst du <b>${nowN} von ${T}</b> gemerkten Titeln im Abo schauen.${none.length ? `<div class="note">${plural(none.length, "Titel gibt", "Titel gibt")} es gerade bei keinem Abo-Dienst – nur Leihen/Kaufen oder Kino.</div>` : ""}</div></div>
+    <h3>🏆 Beste Kombi</h3>
+    ${[1, 2, 3].filter(n => best[n]).map(n => `<div class="optcombo${best[n].gs.every(g => mine.includes(g)) ? " mine" : ""}"><span class="logos">${best[n].gs.map(logo).join("")}</span><span class="nm">${best[n].gs.map(g => esc(g.name)).join(" + ")}</span><span class="pc">${pct(best[n].n)}%<small>${best[n].n} Titel</small></span></div>`).join("")}
+    <h3>🔁 Abo-Hopping: ein Dienst pro Monat</h3>
+    <div class="help">Statt alles gleichzeitig: einen Dienst buchen, dort die Merkliste abarbeiten, kündigen, zum nächsten. Antippen zeigt die Titel.</div>
+    ${plan.map((p, i) => `<details class="optplan"><summary><span class="mo">${i + 1}. Monat</span>${logo(p.g)}<b>${esc(p.g.name)}</b>${mine.includes(p.g) ? ' <span class="have">hast du</span>' : ""}<span class="pc">+${p.items.length}</span></summary><div class="note">${p.items.map(w => esc(w.title)).join(" · ")}</div></details>`).join("")}
+    <h3>📊 Alle Dienste</h3>
+    ${groups.slice(0, 20).map(g => `<div class="optbar${mine.includes(g) ? " mine" : ""}">${logo(g)}<span class="nm">${esc(g.name)}</span><div class="track"><div class="fill" style="width:${cover.get(g).size / T * 100}%"></div></div><span class="n">${cover.get(g).size}</span></div>`).join("")}
+    <div class="note">Grün = hast du schon. Preise kennt TMDB nicht – die vergleichst du am besten selbst.</div>`;
+}
+$("#optiBtn").addEventListener("click", openOpti);
+
+// 🎯 Geschmacks-Radar + „Wo du anders bewertest“
+function radarHTML(items) {
+  const gc = {}, gr = {};
+  items.forEach(s => (s.genreNames || []).forEach(g => { gc[g] = (gc[g] || 0) + 1; if (s.rating) (gr[g] = gr[g] || []).push(s.rating); }));
+  const axes = Object.entries(gc).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  if (axes.length < 3) return "";
+  const N = axes.length, cx = 150, cy = 130, R = 88, mx = axes[0][1];
+  const pt = (i, f) => { const a = -Math.PI / 2 + i * 2 * Math.PI / N; return [cx + Math.cos(a) * R * f, cy + Math.sin(a) * R * f]; };
+  const poly = fs => fs.map((f, i) => pt(i, f).map(v => v.toFixed(1)).join(",")).join(" ");
+  const share = axes.map(([, n]) => .12 + .88 * n / mx);
+  const liking = axes.map(([g]) => gr[g]?.length ? gr[g].reduce((a, b) => a + b, 0) / gr[g].length / 5 : 0);
+  const short = g => g.replace("Science Fiction", "Sci-Fi").replace("Action & Adventure", "Action").replace("Sci-Fi & Fantasy", "Sci-Fi/Fantasy").replace("War & Politics", "Krieg").replace("Dokumentarfilm", "Doku");
+  const web = [.25, .5, .75, 1].map(f => `<polygon points="${poly(axes.map(() => f))}" class="rgrid"/>`).join("") + axes.map((_, i) => `<line x1="${cx}" y1="${cy}" x2="${pt(i, 1)[0].toFixed(1)}" y2="${pt(i, 1)[1].toFixed(1)}" class="rgrid"/>`).join("");
+  const labels = axes.map(([g], i) => { const [x, y] = pt(i, 1.14); const an = Math.abs(x - cx) < 8 ? "middle" : x > cx ? "start" : "end"; return `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" text-anchor="${an}">${esc(short(g))}</text>`; }).join("");
+  const hasLike = liking.filter(Boolean).length >= 3;
+  const diffs = items.filter(s => s.rating && s.vote && (s.votes || 0) >= 50).map(s => ({ s, d: s.rating * 2 - s.vote }));
+  const up = [...diffs].sort((a, b) => b.d - a.d).filter(x => x.d >= 1).slice(0, 3), down = [...diffs].sort((a, b) => a.d - b.d).filter(x => x.d <= -1).slice(0, 3);
+  const avgD = diffs.length ? diffs.reduce((a, x) => a + x.d, 0) / diffs.length : 0;
+  const gd = Object.keys(gc).map(g => { const xs = diffs.filter(x => x.s.genreNames?.includes(g)); return { g, n: xs.length, d: xs.length ? xs.reduce((a, x) => a + x.d, 0) / xs.length - avgD : 0 }; })
+    .filter(x => x.n >= 3).sort((a, b) => Math.abs(b.d) - Math.abs(a.d))[0];
+  const row = x => `<div class="drow" data-type="${x.s.type}" data-id="${x.s.id}"><span class="t">${esc(x.s.title)}</span><span class="you">${"★".repeat(x.s.rating)}</span><span class="tm">TMDB ${fmt1(x.s.vote)}</span><span class="dd ${x.d > 0 ? "pos" : "neg"}">${x.d > 0 ? "+" : ""}${fmt1(x.d)}</span></div>`;
+  return `<div class="panel"><h3>🎯 Geschmacks-Radar</h3>
+    <svg class="radar" viewBox="0 0 300 258">${web}<polygon points="${poly(share)}" class="rshare"/>${hasLike ? `<polygon points="${poly(liking.map(f => Math.max(f, .04)))}" class="rlike"/>` : ""}${labels}</svg>
+    <div class="rleg"><span><i class="ls"></i>wie viel du schaust</span>${hasLike ? `<span><i class="ll"></i>wie gut du es bewertest</span>` : ""}</div>
+    ${diffs.length >= 3 ? `<h3 style="margin-top:14px">⚖️ Wo du anders bewertest</h3>
+      <div class="help">${Math.abs(avgD) < .4 ? "Im Schnitt bewertest du ziemlich wie die Masse." : avgD > 0 ? `Im Schnitt gibst du <b>${fmt1(avgD)}</b> Punkte mehr als TMDB – eher großzügig.` : `Im Schnitt gibst du <b>${fmt1(-avgD)}</b> Punkte weniger als TMDB – eher streng.`}${gd && Math.abs(gd.d) >= .7 ? ` Bei <b>${esc(gd.g)}</b> bist du ${gd.d > 0 ? "besonders begeistert" : "besonders kritisch"}.` : ""} <span class="note">(Sterne × 2 gegen TMDB-Schnitt)</span></div>
+      ${up.length ? `<div class="dhead">💚 Du magst es mehr als die Masse</div>${up.map(row).join("")}` : ""}
+      ${down.length ? `<div class="dhead">🧊 Du siehst es kritischer</div>${down.map(row).join("")}` : ""}` : ""}
+  </div>`;
+}
+
+// 🌍 Weltkarte: Punkte-Raster (Natural Earth, vereinfacht), jedes Land gefärbt nach Anzahl
+const WMAP = {"W": 100, "H": 46, "codes": "CA,GL,NO,RU,US,FI,IS,SE,AX,GB,DK,LV,IE,DE,PL,BY,KZ,BE,UA,MN,CN,FR,AT,HU,RO,IT,BA,RS,UZ,JP,ES,AL,BG,TR,GE,TM,KG,GR,IR,AZ,TJ,KP,MA,DZ,TN,SY,IQ,AF,PK,KR,LY,JO,IN,MX,EG,SA,NP,EH,MM,MR,ML,AE,OM,TW,NE,TD,SD,LA,VN,YE,TH,PH,GT,HN,NI,SN,ET,GN,BF,NG,PA,CO,VE,SL,CI,GH,BJ,CM,CF,SS,SO,LK,GY,SR,LR,ID,MY,BR,CD,UG,KE,EC,GA,CG,PE,TZ,PG,AO,SB,ZM,MW,BO,MZ,AU,MG,CL,NA,BW,ZW,AR,PY,ZA,UY,NZ,VA,VU,FM,MH,MP,VI,GU,AS,PR,GS,IO,SH,PN,AI,FK,KY,BM,VG,TC,MS,JE,GG,IM,TT,TO,TG,TL,CH,SZ,SK,SI,SG,SC,ST,SM,WS,VC,LC,KN,RW,QA,PT,PW,NU,CK,NL,AW,CW,NR,ME,MD,MC,MU,MT,MV,MK,LU,LT,LI,LS,LB,KW,KI,JM,IL,PS,HT,GW,GD,GM,PM,WF,MF,BL,PF,NC,TF,FJ,EE,ER,GQ,SV,DO,DM,DJ,FO,CZ,CY,CU,HR,CR,KM,MO,HK,CV,KH,BI,BN,BT,BZ,BB,BD,BH,BS,HM,NF,AM,AG,AD,SX", "grid": "                         000000  11111111111111                                                                        0 0 00 000 11111111111111         2                        3                                      0000 000000      11111111111                     3        3333333      33                         000000 0  0000      11111111                          3 3 333333333333    3               444444 00000 0000  0 0  00     1111111            22533   3   3 3 33333333333333333333333333333333  4444440000000000000000  00 0  11111     6        77753 3 33333333333333333333333333333333333333     44444400000000000000     0     111         Ă   277 55533333333333333333333333333333333333333333    44444 40000000000000    000      1             227785û33333333333333333333333333333333333  3          44    400000000000     0000               9   :77  ;3333333333333333333333333333333     3                   0000000000000 000000             <Ã9  ==>>æ??33333333@@@333333333333333333     3                     00000000000000000000              9 å==ă>>BBB3333@33@@@@@@3333C33333DD3333                          44444444444000000  ó              ÂEEç=FÊBßBBB33@@@@@@@@@@@DCCCCCCCDDDD3333                          444444444440044 0                 EEàÏĆKHH 3333 @@L@@@@@DDDDCCCCCCDDDD33 M                         444444444444444                  NNę E­ ÞäQ Q  R  @SL@LTTDDDDDDDDDDDDDD                              4444444444444                  ÖNN      UQQQQQėW SSSLXDDDDDDDDDDDDD  Y                              4444444444444                   Z [[] â    Ą^__VVVVS``aDDDDDDDDDDDD  b  M                            44444444444    ½               ZZ[[]c     îd__VVVV``aaeDDDDDDDDDDDD  M                                fff44                       Z[[[[[ccccggghh_êVVV`aaeeiDDDDDDDDDDD                                    ff4    4                  Zj[[[[[ccccgg hhhhē VVaeeeeeeďkDDDDDD                                    ffff     Ĕ                 jlm[[[[ccccggg hhhno   eeeeeeĒkDDDDĊDp                                     ff  f ¼ą ¿              lllmm[[qqrrcsss hhhho    eeee  kktu                                          fffĐ  ìïÿµĚ             llmmmqqqrrrssss hvv     eee   kwwu   x                                        yþ{     Āđ         ċ ò|mmmqqqqrrssssü vv       e     wwt          ³                                   ć   Ü ñ            ð~~mrrssss}ā         e     k Č                                                            ~Ær}}}}       e    w         ×    ¯    °                                             }}}                Ď                    ë                                        ý       ã      Ì                                                             ÎÔ                             Ý                                             č    Í                                                                                 ·                                                                                         Ç              ô Ð                                    ¸      ¡ Ĉ                       ¢¢ ¢                   ÷                                   ¡¡¡  £                     ¢¢¢ ¢      ®  ú ÅØ                           ¤                 ¥¥¥¦§§¡  ££ á                  ¢¢¢¢¢¢¢              Ù                          ¨©               ¥¥¦¦§¡  £                   ¢¢¢¢¢¢¢¢¢¢    ø                 ¹               ¤¨¨¨©                 ¥¥¦ªÉ   £                   ¢¢¢¢¢¢¢¢¢¢                                      ¤¨¨¨¨                  ¥¥ªèª                       ¢¢¢¢¢¢¢¢¢¢¢   Ė                                 ¨¨¨¨«                   ªªª                        ¢¢¢¢¢¢¢¢¢¢¢                                     ¤¨¨¨«                    ª                          ¢     ¢¢¢¢                                      ¨¨¨¨                                                       ¢¢¢                                      ¨¨¨                                                                                                ¤¨¨                                                                 ¬                                ¨                                                                                                  ¤¨                                      ù                                                           ¤¤  »                                    ĕ                                                                    ¶                                                            "};
+let worldEx = {};
+function worldHTML(items) {
+  const ex = {};
+  items.forEach(s => (s.ctry || []).forEach(c => (ex[c] = ex[c] || []).push(s.title)));
+  const list = Object.entries(ex).map(([c, a]) => [c, a.length]).sort((a, b) => b[1] - a[1]);
+  if (!list.length) return "";
+  worldEx = ex;
+  const codes = WMAP.codes.split(","), mx = list[0][1], by = {};
+  const lv = n => !n ? 0 : n / mx > .5 ? 4 : n / mx > .2 ? 3 : n / mx > .06 ? 2 : 1;
+  for (let i = 0; i < WMAP.grid.length; i++) {
+    const ch = WMAP.grid.charCodeAt(i); if (ch === 32) continue;
+    const c = codes[(ch >= 93 ? ch - 48 : ch - 47) - 1]; (by[c] = by[c] || []).push(i);
+  }
+  const W = WMAP.W;
+  const dots = Object.entries(by).map(([c, is]) => { const n = ex[c]?.length || 0; return `<g class="wl${lv(n)}"${n ? ` data-cc="${c}"` : ""}>${is.map(i => `<circle cx="${i % W + .5}" cy="${Math.floor(i / W) + .5}" r=".43"/>`).join("")}</g>`; }).join("");
+  return `<div class="panel"><h3>🌍 Deine Filmwelt</h3><svg class="wmap" viewBox="0 0 ${W} ${WMAP.H}">${dots}</svg>
+    <div class="help">Titel aus <b>${list.length}</b> ${list.length === 1 ? "Land" : "Ländern"}: ${list.slice(0, 6).map(([c, n]) => `${flagOf(c)} ${esc(regionName(c))} ${n}`).join(" · ")}</div>
+    <div class="note">Leuchtendes Land antippen zeigt Beispiele.</div></div>`;
+}
+
+// 📈 Karriere-Kurve einer Person: Jahr × Bewertung, Größe = Bekanntheit
+let careerPts = [];
+function careerHTML() {
+  const p = personState.p, map = new Map();
+  [...(p.combined_credits?.cast || []), ...(p.combined_credits?.crew || []).filter(r => r.job === "Director")].forEach(r => {
+    if (r.media_type !== "movie" && r.media_type !== "tv") return;
+    if (!(r.genre_ids || []).length || r.genre_ids.some(g => NOSHOW.has(g)) || SELF.test(r.character || "")) return;
+    const date = r.release_date || r.first_air_date; if (!date || (r.vote_count || 0) < 25 || !r.vote_average) return;
+    const k = keyOf(r.media_type, r.id);
+    if (!map.has(k)) map.set(k, { k, title: r.title || r.name, y: +date.slice(0, 4) + (+date.slice(5, 7) - 1) / 12, year: date.slice(0, 4), v: r.vote_average, c: r.vote_count, role: r.character || (r.job === "Director" ? "Regie" : "") });
+  });
+  const pts = [...map.values()].sort((a, b) => a.y - b.y);
+  if (pts.length < 3) return `<div class="help">Zu wenige bewertete Titel für eine Karriere-Kurve.</div>`;
+  const W = 340, H = 190, L = 24, R = 8, T = 10, B = 20;
+  const y0 = Math.floor(pts[0].y), y1 = Math.max(y0 + 1, Math.ceil(pts[pts.length - 1].y + .01));
+  const vmin = Math.max(0, Math.floor(Math.min(...pts.map(q => q.v)) - .3)), vmax = Math.min(10, Math.ceil(Math.max(...pts.map(q => q.v)) + .2));
+  const X = y => L + (y - y0) / (y1 - y0) * (W - L - R), Y = v => T + (vmax - v) / Math.max(1, vmax - vmin) * (H - T - B);
+  const cmax = Math.max(...pts.map(q => q.c));
+  const trend = [];
+  for (let y = y0; y <= y1; y += .5) { const near = pts.filter(q => Math.abs(q.y - y) <= 2); if (near.length) { const w = near.reduce((a, q) => a + Math.log(q.c), 0); trend.push(`${X(y).toFixed(1)},${Y(near.reduce((a, q) => a + q.v * Math.log(q.c), 0) / w).toFixed(1)}`); } }
+  const peak = pts.filter(q => q.c >= 300).sort((a, b) => b.v - a.v)[0] || [...pts].sort((a, b) => b.v - a.v)[0];
+  const big = [...pts].sort((a, b) => b.c - a.c)[0];
+  const st = [1, 2, 5, 10, 20].find(x => (y1 - y0) / x <= 6) || 20;
+  let grid = "";
+  for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) grid += `<line x1="${X(y).toFixed(1)}" y1="${T}" x2="${X(y).toFixed(1)}" y2="${H - B}" class="cgrid"/><text x="${X(y).toFixed(1)}" y="${H - 6}" text-anchor="middle">${y}</text>`;
+  for (let v = Math.ceil(vmin); v <= vmax; v++) grid += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W - R}" y2="${Y(v).toFixed(1)}" class="cgrid"/><text x="${L - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`;
+  pts.forEach((q, i) => { q.i = i; q.sx = X(q.y); q.sy = Y(q.v); });
+  careerPts = pts;
+  const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
+  const nSeen = pts.filter(q => seen[q.k]).length;
+  return `<div class="career"><svg viewBox="0 0 ${W} ${H}" data-cact="csvg">${grid}<polyline points="${trend.join(" ")}" class="ctrend"/>${dots}</svg>
+    <div class="cleg"><span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span></div>
+    <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ★ ${fmt1(peak.v)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div>
+    <div class="cinfo" id="cInfo">Punkt antippen für Details.</div></div>`;
+}
+
+// ✨ Jahresrückblick als Story
+function yearEvents(year) {
+  const inY = t => new Date(t).getFullYear() === year;
+  const ev = diary.filter(x => inY(x.t));
+  const logged = new Set(diary.filter(x => x.k.startsWith("movie:")).map(x => x.k));
+  Object.values(seen).forEach(s => { const k = keyOf(s.type, s.id); if (s.type === "movie" && s.seenAt && inY(s.seenAt) && !logged.has(k)) ev.push({ t: s.seenAt, k }); });
+  return ev.sort((a, b) => a.t - b.t);
+}
+const storyCount = year => yearEvents(year).length;
+let story = null;
+async function openStory(year) {
+  const ev = yearEvents(year);
+  if (!ev.length) { toast(`Für ${year} gibt es noch keine Sichtungen.`); return; }
+  $("#storyDlg").showModal();
+  $("#sBars").innerHTML = ""; $("#sCard").className = "scard sg0"; $("#sCard").innerHTML = `<div class="se">✨</div><div class="st">Dein Jahr wird gepackt …</div>`;
+  const rec = k => seen[k] || watch[k] || progress[k] || {};
+  const films = ev.filter(x => x.k.startsWith("movie:")), eps = ev.filter(x => x.k.startsWith("tv:"));
+  const filmKeys = [...new Set(films.map(x => x.k))], showKeys = [...new Set(eps.map(x => x.k))], keys = [...filmKeys, ...showKeys];
+  const yItems = keys.map(k => seen[k]).filter(Boolean);
+  await ensureSeenInfo(yItems).catch(() => {});
+  const minutes = films.reduce((a, x) => a + (seen[x.k]?.minutes || 110), 0) + eps.reduce((a, x) => a + (seen[x.k]?.epMin || 45), 0);
+  const hours = Math.round(minutes / 60);
+  const gc = {}; yItems.forEach(s => (s.genreNames || []).forEach(g => (gc[g] = (gc[g] || 0) + 1)));
+  const genres = Object.entries(gc).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  const epBy = {}; eps.forEach(x => (epBy[x.k] = (epBy[x.k] || 0) + 1));
+  const binge = Object.entries(epBy).sort((a, b) => b[1] - a[1])[0];
+  const months = Array(12).fill(0); ev.forEach(x => months[new Date(x.t).getMonth()]++);
+  const topM = months.indexOf(Math.max(...months));
+  const days = [...new Set(ev.map(x => isoD(new Date(x.t))))].sort();
+  let streak = 0, cur = 0, prev = null;
+  days.forEach(d => { const t = new Date(d + "T12:00").getTime(); cur = prev && Math.round((t - prev) / 864e5) === 1 ? cur + 1 : 1; streak = Math.max(streak, cur); prev = t; });
+  const topRated = Object.values(seen).filter(s => s.rating && keys.includes(keyOf(s.type, s.id))).sort((a, b) => b.rating - a.rating || (b.vote || 0) - (a.vote || 0))[0];
+  const casts = await pool(keys.slice(0, 30), 6, k => titleCast(k));
+  const pc = new Map(); casts.forEach(list => new Set((list || []).map(x => x.id)).forEach(id => { const x = list.find(y => y.id === id); const o = pc.get(id) || { ...x, n: 0 }; o.n++; pc.set(id, o); }));
+  const fav = [...pc.values()].sort((a, b) => b.n - a.n)[0];
+  const cc = {}; yItems.forEach(s => (s.ctry || []).forEach(c => (cc[c] = (cc[c] || 0) + 1)));
+  const ctry = Object.entries(cc).sort((a, b) => b[1] - a[1]);
+  const mName = m => new Date(2000, m, 1).toLocaleDateString("de-DE", { month: "long" });
+  const poster = k => { const r = rec(k); return r.poster ? `style="background-image:url('${IMG}w342${esc(r.poster)}')"` : ""; };
+  const num = n => `<span class="cnt" data-to="${n}">0</span>`;
+  const first = ev[0], last = ev[ev.length - 1], dstr = t => new Date(t).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
+  const cards = [
+    `<div class="se">🍿</div><div class="sk">Dein Rückblick</div><div class="st" style="font-size:40px">Dein Jahr ${year}</div><div class="ss">in Filmen &amp; Serien</div><div class="ss" style="opacity:.6;font-size:13px">Rechts tippen = weiter · links = zurück · halten = Pause</div>`,
+    `<div class="sk">Du hast geschaut</div>${films.length ? `<div class="sn">${num(filmKeys.length)}</div><div class="st">${filmKeys.length === 1 ? "Film" : "Filme"}</div>` : ""}${eps.length ? `<div class="sn" style="font-size:56px">${num(eps.length)}</div><div class="st">${eps.length === 1 ? "Folge" : "Folgen"} aus ${plural(showKeys.length, "Serie", "Serien")}</div>` : ""}`,
+    `<div class="se">⏱</div><div class="sk">Das sind ungefähr</div><div class="sn">${num(hours)}</div><div class="st">Stunden</div><div class="ss">${hours >= 24 ? `${fmt1(hours / 24)} Tage am Stück – oder ${Math.max(1, Math.round(hours / 11.4))}× die komplette Herr-der-Ringe-Trilogie in der langen Fassung.` : "Genug für jede Menge Popcorn."}</div>`,
+    genres.length ? `<div class="se">🎭</div><div class="sk">Dein Genre des Jahres</div><div class="st" style="font-size:38px">${esc(genres[0][0])}</div>${genres.length > 1 ? `<div class="slist">${genres.map(([g, n], i) => `${["🥇", "🥈", "🥉"][i]} ${esc(g)} <span style="opacity:.7">· ${n}</span>`).join("<br>")}</div>` : ""}` : "",
+    binge && binge[1] >= 3 ? `<div class="sk">Deine Binge-Serie</div><div class="sp" ${poster(binge[0])}></div><div class="st">${esc(rec(binge[0]).title || "")}</div><div class="ss">${num(binge[1])} Folgen in ${year}</div>` : "",
+    `<div class="sk">Dein stärkster Monat</div><div class="st" style="font-size:40px">${mName(topM)}</div><div class="smonths">${months.map((n, i) => `<div class="${i === topM ? "top" : ""}" style="height:${n / Math.max(...months) * 100}%"><span>${mName(i).slice(0, 1)}</span></div>`).join("")}</div><div class="ss" style="margin-top:18px">${plural(days.length, "Tag", "Tage")} mit Film oder Serie${streak > 1 ? ` · längste Serie: <b>${streak} Tage</b> am Stück` : ""}</div>`,
+    topRated ? `<div class="sk">Dein Highlight</div><div class="sp" ${poster(keyOf(topRated.type, topRated.id))}></div><div class="st">${esc(topRated.title)}</div><div class="ss" style="color:#ffd84d;font-size:24px">${"★".repeat(topRated.rating)}</div>` : "",
+    fav && fav.n >= 2 ? `<div class="sk">Am häufigsten gesehen</div><div class="sp round" ${fav.img ? `style="background-image:url('${IMG}w300${esc(fav.img)}')"` : ""}></div><div class="st">${esc(fav.name)}</div><div class="ss">in ${num(fav.n)} deiner Titel</div>` : "",
+    ctry.length >= 2 ? `<div class="se">🌍</div><div class="sk">Einmal um die Welt</div><div class="sn">${num(ctry.length)}</div><div class="st">Länder</div><div class="flags">${ctry.slice(0, 6).map(([c]) => flagOf(c)).join("")}</div>` : "",
+    `<div class="sk">Angefangen mit</div><div class="st">${esc(rec(first.k).title || "?")}</div><div class="ss">am ${dstr(first.t)}</div><div class="sk" style="margin-top:20px">Zuletzt</div><div class="st">${esc(rec(last.k).title || "?")}</div><div class="ss">am ${dstr(last.t)}</div>`,
+    `<div class="se">🎬</div><div class="st" style="font-size:34px">Danke für ${year}!</div><div class="ss">${filmKeys.length} Filme · ${eps.length} Folgen · ca. ${hours} Std.${genres.length ? `<br>Lieblingsgenre: ${esc(genres[0][0])}` : ""}</div><button class="sbtn" data-share>📤 Teilen</button>`,
+  ].filter(Boolean);
+  const shareText = `Mein Streaming-Jahr ${year}: ${filmKeys.length} Filme, ${eps.length} Folgen, ca. ${hours} Stunden${genres.length ? ` – Lieblingsgenre ${genres[0][0]}` : ""}${topRated ? `, Highlight: ${topRated.title}` : ""}.`;
+  story = { cards, i: 0, shareText };
+  $("#sBars").innerHTML = cards.map(() => "<i><b></b></i>").join("");
+  showStory(0);
+}
+function showStory(i) {
+  if (!story) return;
+  if (i >= story.cards.length) { $("#storyDlg").close(); return; }
+  story.i = Math.max(0, i);
+  const c = $("#sCard");
+  c.className = "scard sg" + (story.i % 10); c.innerHTML = story.cards[story.i];
+  $$("#sBars i").forEach((b, j) => { b.className = j < story.i ? "done" : ""; });
+  const bar = $$("#sBars i")[story.i]; void bar.offsetWidth; bar.className = "cur";
+  c.querySelectorAll(".cnt").forEach(el => {
+    const to = Number(el.dataset.to), t0 = performance.now();
+    const step = t => { const f = Math.min(1, (t - t0) / 900); el.textContent = Math.round(to * (1 - Math.pow(1 - f, 3))).toLocaleString("de-DE"); if (f < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+$("#sBars").addEventListener("animationend", () => story && $("#storyDlg").open && showStory(story.i + 1));
+(() => {
+  let downAt = 0, holdT = null;
+  const box = $("#storyBox");
+  box.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; downAt = Date.now(); holdT = setTimeout(() => box.classList.add("paused"), 180); });
+  box.addEventListener("pointerup", e => {
+    clearTimeout(holdT); box.classList.remove("paused");
+    if (e.target.closest("button") || !downAt || Date.now() - downAt > 350) { downAt = 0; return; }
+    downAt = 0;
+    const r = box.getBoundingClientRect();
+    showStory(story.i + (e.clientX - r.left < r.width * .3 ? -1 : 1));
+  });
+  box.addEventListener("click", async e => {
+    if (!e.target.closest("[data-share]")) return;
+    box.classList.add("paused");
+    try { if (navigator.share) await navigator.share({ text: story.shareText }); else { await navigator.clipboard.writeText(story.shareText); toast("📋 Text kopiert"); } } catch {}
+  });
+})();
+$("#storyDlg").addEventListener("close", () => { story = null; $("#sBars").innerHTML = ""; });
+
 const WHATSNEW = {
+  "3.0": ["✨ Dein Jahr als Story: Statistik → „Dein Jahr“ – Filme, Stunden, Genre, Binge-Serie, Highlight, Lieblingsperson und Länder zum Durchtippen",
+    "🟩 Folgen-Heatmap: bei Serien jede Folge als Kästchen nach Bewertung – sofort sehen, wo die besten Folgen stecken",
+    "🧮 Abo-Optimierer im Abo-Check: welche Dienste deine Merkliste am besten abdecken, plus Abo-Hopping-Plan Monat für Monat",
+    "🎯 Geschmacks-Radar & ⚖️ „Wo du anders bewertest“ als TMDB · 🌍 Weltkarte deiner Filmländer",
+    "📈 Karriere-Kurve bei Personen: alle Titel nach Jahr und Bewertung, gesehene hervorgehoben"],
   "2.9": ["🧟 Kategorie-Vorlagen: Zombie, Apokalypse, Zeitreise, Heist, Isekai & 27 weitere mit einem Tipp – Auswahl antippen nimmt sie wieder raus",
     "📚 Filmreihen: im Titel „Teil der Reihe“ – alle Teile der Reihe nach, mit „n davon gesehen“",
     "▶ Als Nächstes: oben in der Merkliste die nächste Folge jeder angefangenen Serie, direkt abhaken · 📅 Kalender mit Starts & eigenen Terminen, als .ics exportierbar",
