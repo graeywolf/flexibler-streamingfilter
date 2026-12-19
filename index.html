@@ -108,10 +108,11 @@
   #grid.list .lx.facts { font-size: 12px; color: var(--muted); }
   /* Studio-Kacheln */
   .studios { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-  .studio { background: #e9ebf0; color: #111; border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
+  .studio { background: #c3c8d1; color: #111; border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
   .studio img { max-width: 100%; max-height: 48px; object-fit: contain; }
   .studio span { font-size: 12px; font-weight: 600; }
-  .studio.net { background: #dfe6f2; }
+  .studio.net { background: #bcc5d4; }
+  .studios .shead { grid-column: 1 / -1; font-weight: 600; font-size: 14px; margin: 8px 0 0; color: var(--text); }
   .studio.add { background: var(--card); color: var(--muted); border: 1px dashed var(--line); }
   .note { font-size: 12px; color: var(--muted); }
   .note.good { color: var(--good); }
@@ -184,7 +185,9 @@
   .person .ph { width: 100%; aspect-ratio: 2/3; border-radius: 8px; background: #262a34 center/cover no-repeat; display: grid; place-items: center; color: var(--muted); font-size: 28px; }
   .person b { display: block; font-size: 13px; margin-top: 4px; }
   .person span { color: var(--muted); }
-  .phead { display: flex; gap: 14px; margin-bottom: 10px; }
+  .phead { display: flex; gap: 14px; margin-bottom: 10px; align-items: flex-start; }
+  .phead .ph { cursor: zoom-in; }
+  .phead .links { margin-top: 6px; }
   .phead .ph { width: 110px; flex: 0 0 110px; aspect-ratio: 2/3; border-radius: 8px; background: #262a34 center/cover no-repeat; }
   .bio { font-size: 13px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
   .bio.open { -webkit-line-clamp: unset; display: block; }
@@ -338,6 +341,12 @@
   .ovmore { display: block; margin: 0 auto; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 4px 24px 8px; }
   .info h2[data-copy] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   .langpick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  #worthProv { max-width: 46vw; min-width: 0; text-overflow: ellipsis; }
+  .morerow { min-height: 38px; align-items: center; }
+  .morerow #studioSearch { flex: 1; min-width: 0; }
+  #tabMore .mo { transition: opacity .15s; }
+  #tabMore .mo:not(.on) { opacity: .38; }
+  #tabMore .sl { opacity: .35; margin: 0 1px; }
   .ptile { display: flex; flex-direction: column; align-items: center; gap: 3px; }
   input.secret { -webkit-text-security: disc; }
   @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
@@ -365,7 +374,7 @@
 <nav id="nav">
   <div class="tabs" id="tabs">
     <button data-view="discover" data-help="Titel auf deinen Diensten entdecken, filtern und suchen.">Entdecken</button>
-    <button data-view="more" id="tabMore" data-help="Trends, Kino und Studios & Sender – umschalten über die Knöpfe darunter.">🔥 Trends</button>
+    <button data-view="more" id="tabMore" data-help="🔥 Trends · 🎬 Kino · 🏢 Studios & Sender – nochmal antippen schaltet weiter.">🔥 Trends</button>
     <button data-view="people" data-help="Personen: Schauspieler, Regie, Sprecher suchen und ihnen folgen.">👤</button>
     <button data-view="watch" data-help="Gemerkte Titel und Serien, die du gerade schaust.">Merkliste <span class="cnt" id="cntWatch"></span></button>
     <button data-view="seen" data-help="Alles, was du gesehen hast – mit deinen Sternen.">Gesehen <span class="cnt" id="cntSeen"></span></button>
@@ -383,9 +392,6 @@
       <button class="icon" id="searchClose" title="Suche schließen">✕</button>
     </div>
     <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter).">🔍</button>
-    <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
-    <button id="studioBack" hidden>← Studios</button>
-    <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
   </div>
 
@@ -420,8 +426,8 @@
 
   <!-- Trends / Kino / Studios -->
   <div class="ctl" id="ctlMore" hidden>
-    <div class="filters nowrap">
-      <div class="seg" id="moreSeg" style="flex-wrap:nowrap">
+    <div class="filters nowrap morerow">
+      <div class="seg" id="moreSeg" style="flex-wrap:nowrap" hidden>
         <button data-more="trend">🔥 Trends</button>
         <button data-more="kino">🎬 Kino</button>
         <button data-more="studio">🏢 Studios</button>
@@ -430,10 +436,13 @@
         <button data-kino="now">Jetzt</button>
         <button data-kino="soon">Demnächst</button>
       </div>
+      <button id="studioBack" hidden>← Studios</button>
+      <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
+      <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
+      <input id="studioSearch" type="search" placeholder="Studio oder Sender suchen …" hidden>
+      <button class="icon push" id="btnLayoutMore" data-help="Ansicht umschalten: Kacheln oder Liste.">☰</button>
     </div>
-    <div class="searchrow" id="studioSearchRow" hidden>
-      <input id="studioSearch" type="search" placeholder="Weiteres Studio suchen (z. B. Trigger, Bones) …">
-    </div>
+    <div id="studioSearchRow" hidden></div>
   </div>
 
   <!-- Merkliste / Gesehen -->
@@ -448,8 +457,8 @@
 
   <!-- Abo-Check -->
   <div class="ctl" id="ctlWorth" hidden>
-    <div class="filters nowrap">
-      <input id="worthFind" type="search" placeholder="Dienst suchen …" style="width:120px">
+    <div class="filters">
+      <input id="worthFind" type="search" placeholder="Dienst suchen …" style="width:96px">
       <select id="worthProv" title="Dienst"></select>
       <button class="icon" id="worthInfoBtn" title="Was ist das?">ⓘ</button>
       <a class="btnlink" id="worthJW" target="_blank" rel="noopener" style="padding:4px 9px;font-size:13px" data-help="Öffnet die Neuheiten-Seite des Dienstes bei JustWatch – dort steht, was wirklich neu hinzugekommen ist.">Neu dort ↗</a>
@@ -728,7 +737,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.6";
+const VERSION = "2.7";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -747,9 +756,12 @@ const LANG = "de-DE";
 const DEFAULT_PROVIDERS = ["Netflix", "Amazon Prime Video"];
 const MONETIZATION = "flatrate|ads|free"; // im Abo / mit Werbung / gratis – kein Leihen oder Kaufen
 // Studios, die vorgeschlagen werden (werden per Namenssuche bei TMDB aufgelöst)
-const PRESET_STUDIOS = ["Studio Ghibli", "MAPPA", "ufotable", "Kyoto Animation", "Toei Animation", "Madhouse", "Wit Studio",
-  "Pixar", "Walt Disney Animation Studios", "DreamWorks Animation", "A24", "Marvel Studios", "Lucasfilm Ltd.", "Blumhouse Productions"];
-const PRESET_NETWORKS = [49, 213, 174, 88, 67, 4]; // HBO, Netflix, AMC, FX, Showtime, BBC One
+// Feste TMDB-IDs (jeweils der Eintrag mit den meisten Titeln), damit die Suche nicht bei Dubletten landet
+const PRESET_GROUPS = [
+  ["🎌 Anime", [10342, 21444, 5887, 5438, 5542, 3464, 31058, 2849, 529, 50908, 121589, 13113, 3153, 3234, 6689, 99494, 3756]],
+  ["🎬 Film & Animation", [3, 6125, 521, 6704, 2251, 297, 41077, 420, 1, 3172, 923, 174, 33, 694, 47, 96]],
+];
+const PRESET_NETWORKS = [49, 3186, 213, 1024, 2552, 2739, 453, 174, 88, 67, 4, 31, 308]; // HBO, HBO Max, Netflix, Prime Video, Apple TV, Disney+, Hulu, AMC, FX, Showtime, BBC One, ZDF, Das Erste
 // Film-Genre -> passendes Serien-Genre (für Kategorien „Filme & Serien“)
 const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 18, 10751: 10751, 14: 10765, 878: 10765, 9648: 9648, 10752: 10768, 37: 37 };
 
@@ -1361,7 +1373,7 @@ function cardHTML(it, info, extra = "") {
         <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
         ${hint ? `<div class="lx hintl${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
         ${gn ? `<div class="lx gen">${esc(gn)}</div>` : ""}
-        ${factsLine(it) ? `<div class="lx facts">${esc(factsLine(it))}</div>` : ""}
+        ${!extra && factsLine(it) ? `<div class="lx facts">${esc(factsLine(it))}</div>` : ""}
         ${extra}
         <div class="logos">${logos}</div>
       </div>
@@ -1468,6 +1480,7 @@ function loadSearch(reset) {
 // ================= Ansicht: Trends / Kino / Studios =================
 const DCLOSE = `<div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div>`;
 document.addEventListener("click", e => { const b = e.target.closest("[data-dclose]"); if (b) b.closest("dialog")?.close(); });
+const MORE_EMO = { trend: "🔥", kino: "🎬", studio: "🏢" };
 const MORE_LABEL = { trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios" };
 function loadMore(reset) {
   if (state.more === "trend") return loadTrends(reset);
@@ -1493,25 +1506,21 @@ function loadKino(reset) {
     { noProv: true, extra: it => it.date ? `<div class="note">🎬 ${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : "seit " + fmtDate(it.date)}</div>` : "" });
 }
 async function resolveStudios() {
-  const out = [];
-  await Promise.all(PRESET_STUDIOS.map(async name => {
-    if (!studioCache[name]) {
-      try {
-        const r = await tmdb("/search/company", { query: name });
-        const hit = r.results.find(c => c.name.toLowerCase() === name.toLowerCase()) || r.results[0];
-        if (hit) studioCache[name] = { kind: "company", id: hit.id, name: hit.name, logo: hit.logo_path };
-      } catch {}
-    }
+  await Promise.all(PRESET_GROUPS.flatMap(([, ids]) => ids).map(async id => {
+    const k = "co:" + id;
+    if (!studioCache[k]) { try { const c = await tmdb(`/company/${id}`); studioCache[k] = { kind: "company", id, name: c.name, logo: c.logo_path }; } catch {} }
   }));
   await Promise.all(PRESET_NETWORKS.map(async id => {
     const k = "net:" + id;
     if (!studioCache[k]) { try { const n = await tmdb(`/network/${id}`); studioCache[k] = { kind: "network", id, name: n.name, logo: n.logo_path }; } catch {} }
   }));
   store.set("su_studiocache", studioCache);
-  PRESET_STUDIOS.forEach(n => studioCache[n] && out.push(studioCache[n]));
-  studios.forEach(s => out.push(s));
-  PRESET_NETWORKS.forEach(id => studioCache["net:" + id] && out.push(studioCache["net:" + id]));
-  return out;
+  const az = arr => arr.filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
+  const groups = [];
+  if (studios.length) groups.push(["⭐ Deine", az([...studios])]);
+  PRESET_GROUPS.forEach(([label, ids]) => groups.push([label, az(ids.map(id => studioCache["co:" + id]).filter(x => x && !studios.some(s => s.kind === "company" && s.id === x.id)))]));
+  groups.push(["📺 Sender & Streaming", az(PRESET_NETWORKS.map(id => studioCache["net:" + id]))]);
+  return groups;
 }
 function studioTile(s, extraCls = "") {
   return `<div class="studio ${s.kind === "network" ? "net" : ""} ${extraCls}" data-kind="${s.kind}" data-sid="${s.id}" data-name="${esc(s.name)}" data-logo="${esc(s.logo || "")}">
@@ -1521,10 +1530,10 @@ async function showStudios() {
   const run = ++state.run;
   $("#more").hidden = true;
   $("#grid").innerHTML = ""; setStatus("Lade Studios …");
-  const list = await resolveStudios();
+  const groups = await resolveStudios();
   if (run !== state.run) return;
-  $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${list.map(s => studioTile(s)).join("")}</div>`;
-  setStatus("Studio oder Sender antippen – oben kannst du weitere Studios suchen.");
+  $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${groups.filter(([, l]) => l.length).map(([label, l]) => `<div class="shead">${label}</div>` + l.map(s => studioTile(s)).join("")).join("")}</div>`;
+  setStatus("Studio oder Sender antippen. Nicht dabei? Oben suchen – gefundene Studios landen unter ⭐ Deine.");
 }
 let studioTimer;
 $("#studioSearch").addEventListener("input", e => {
@@ -1712,6 +1721,14 @@ function syncWatch(w, info) {
   }
   w.lastMine = now;
 }
+// Beschriftung je Richtung: [normal, umgekehrt] – so steht im Menü, was ⇅ bewirkt
+const SORT_DIR = {
+  pop: ["Beliebteste zuerst", "Unbekannteste zuerst"], new: ["Neueste zuerst", "Älteste zuerst"], release: ["Neueste zuerst", "Älteste zuerst"],
+  vote: ["★ TMDB: beste zuerst", "★ TMDB: schwächste zuerst"], az: ["A–Z", "Z–A"], smart: ["Standard", "Standard umgekehrt"],
+  added: ["Zuletzt gemerkt zuerst", "Zuerst gemerkt zuerst"], next: ["Nächste Folge: bald zuerst", "Nächste Folge: spät zuerst"],
+  date: ["Zuletzt gesehen zuerst", "Zuerst gesehen zuerst"], rating: ["Meine ★: beste zuerst", "Meine ★: schwächste zuerst"],
+};
+const sortLabel = (k, rev, fallback) => SORT_DIR[k] ? SORT_DIR[k][rev ? 1 : 0] : fallback;
 const WATCH_SORTS = { smart: "Standard", added: "zuletzt gemerkt", next: "nächste Folge", release: "Erscheinungsdatum", pop: "Beliebtheit", vote: "★ TMDB", az: "A–Z" };
 const SEEN_SORTS = { date: "zuletzt gesehen", rating: "meine Bewertung", vote: "★ TMDB", release: "Erscheinungsdatum", az: "A–Z" };
 const isAnimeIt = (genres, lang) => (genres || []).includes(16) && lang === "ja";
@@ -1826,13 +1843,15 @@ function fillWorthProviders() {
   const mine = sel.filter(fits);
   const isCh = g => CH.test(g.name);
   const top = notMine.filter(g => !isCh(g)).slice(0, 15);
-  const restAll = notMine.filter(g => !isCh(g) && !top.includes(g)).sort((a, b) => a.name.localeCompare(b.name, "de"));
-  const chans = notMine.filter(isCh).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  // ohne Suche: 15 beliebte + 30 weitere; Channels und Exoten nur über die Suche
+  const restAll = notMine.filter(g => !isCh(g) && !top.includes(g)).slice(0, q ? 999 : 30).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  const chans = q ? notMine.filter(isCh).sort((a, b) => a.name.localeCompare(b.name, "de")) : [];
   if (!state.opts.worthProv || !groupByKey(state.opts.worthProv)) state.opts.worthProv = state.groups.find(g => !sel.includes(g))?.key || null;
   if (q && ![...notMine, ...mine].some(g => g.key === state.opts.worthProv) && (notMine[0] || mine[0])) state.opts.worthProv = (notMine[0] || mine[0]).key;
   const opt = g => `<option value="${esc(g.key)}" ${g.key === state.opts.worthProv ? "selected" : ""}>${esc(g.name)}</option>`;
   const grp = (label, arr) => arr.length ? `<optgroup label="${label}">${arr.map(opt).join("")}</optgroup>` : "";
   $("#worthProv").innerHTML = grp("⭐ Beliebt", top) + grp("Weitere Dienste", restAll) + grp("Amazon- & Apple-Channels", chans)
+    + (q ? "" : `<option disabled>🔍 Mehr (z. B. Channels): links suchen</option>`)
     + (mine.length ? `<optgroup label="Deine Dienste">${mine.map(opt).join("")}</optgroup>` : "")
     || `<option>– nichts gefunden –</option>`;
 }
@@ -2345,8 +2364,9 @@ function renderPerson() {
   if (infos && !all) rows = rows.filter(r => activeOf(r.info).length);
   if (sort === "new") rows.sort((a, b) => (b.it.date || "").localeCompare(a.it.date || ""));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody">
-    <div class="phead"><div class="ph" ${ph(p.profile_path, "w300")}></div>
+    <div class="phead"><div class="ph" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}></div>
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>
+        ${p.imdb_id ? `<div class="links"><a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a><a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a></div>` : ""}
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="filters">
       <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
@@ -2367,6 +2387,7 @@ $("#credDlg").addEventListener("click", e => {
     case "close": $("#credDlg").close(); break;
     case "back": if (!credBack()) $("#credDlg").close(); break;
     case "bio": b.classList.toggle("open"); break;
+    case "pgallery": openPersonGallery(personState.p.id); break;
     case "mine": personState.all = false; renderPerson(); break;
     case "all": personState.all = true; renderPerson(); break;
     case "alltoggle": personState.all = b.checked; renderPerson(); break;
@@ -2385,6 +2406,19 @@ $("#credDlg").addEventListener("click", e => {
 });
 
 // ================= Bildergalerie (Vollbild) =================
+// Fotos einer Person – erst beim Antippen von TMDB geladen
+async function openPersonGallery(pid) {
+  const strip = $("#gStrip");
+  strip.innerHTML = ""; strip.onscroll = null; $("#gCount").textContent = "Lade Fotos …";
+  $("#gallery").showModal();
+  try {
+    const r = await tmdb(`/person/${pid}/images`);
+    const all = (r.profiles || []).map(x => IMG + "h632" + x.file_path);
+    if (!all.length) { $("#gCount").textContent = "Keine Fotos vorhanden"; return; }
+    strip.innerHTML = loopStripHTML(all);
+    setupLoop(strip, $("#gCount"), all.length, 0);
+  } catch (e) { $("#gCount").textContent = errorText(e); }
+}
 async function openGallery(start = 0, postersFirst = false) {
   const [type, id] = detailKey.split(":");
   const strip = $("#gStrip");
@@ -2671,7 +2705,10 @@ function renderNav() {
   const v = state.view;
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
-  $("#typeSeg").hidden = v === "people" || (v === "more" && state.more === "kino");   // Kino = nur Filme
+  $("#typeSeg").hidden = v === "people";
+  // Kino (nur Filme) und Studio-Übersicht brauchen keinen Filme/Serien-Umschalter – Platz bleibt, damit nichts springt
+  $("#typeSeg").style.visibility = (v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio))) ? "hidden" : "";
+  $("#tabMore").innerHTML = ["trend", "kino", "studio"].map(m => `<span class="mo${v === "more" && state.more === m ? " on" : ""}">${MORE_EMO[m]}</span>`).join('<span class="sl">/</span>');
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
   $("#btnSearch").hidden = v !== "discover" || state.searchOpen;
@@ -2718,6 +2755,7 @@ function renderNav() {
     if (m) { state.opts.worthSort = m[0]; state.opts.worthRev = m[1]; saveOpts(); } }
   $("#worthSort").value = state.opts.worthSort || "pop";
   $("#worthRev").classList.toggle("on", !!state.opts.worthRev);
+  $$("#worthSort option").forEach(o => (o.textContent = sortLabel(o.value, !!state.opts.worthRev, o.textContent)));
   const sb = $("#optSeenMode");
   sb.textContent = SEEN_LABEL[state.opts.seenMode];
   sb.className = "cyc" + (state.opts.seenMode === "show" ? " c1" : state.opts.seenMode === "only" ? " c2" : "");
@@ -2725,14 +2763,18 @@ function renderNav() {
   $$("#kinoSeg button").forEach(b => b.classList.toggle("on", b.dataset.kino === state.kino));
   $("#kinoSeg").hidden = state.more !== "kino";
   $("#moreMine").checked = !state.opts.moreMine;
-  $("#studioSearchRow").hidden = !(state.more === "studio" && !state.studio);
+  const stList = state.more === "studio" && !state.studio;
+  $("#studioSearch").hidden = !stList;
+  $("#btnLayoutMore").hidden = stList;
+  $("#btnLayoutMore").textContent = state.opts.layout === "list" ? "▦" : "☰";
   const isLst = v === "watch" || v === "seen";
   $("#ctlList").hidden = !isLst;
   if (isLst) {
     $("#listChips").innerHTML = listChipsHTML();
     const so = v === "watch" ? WATCH_SORTS : SEEN_SORTS, cur = v === "watch" ? state.opts.watchSort : state.opts.listSort;
-    $("#listSort").innerHTML = Object.entries(so).map(([k, l]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${esc(l)}</option>`).join("");
-    $("#listRev").textContent = (v === "watch" ? state.opts.watchRev : state.opts.seenRev) ? "⇅ umgekehrt" : "⇅";
+    const lrev = !!(v === "watch" ? state.opts.watchRev : state.opts.seenRev);
+    $("#listSort").innerHTML = Object.entries(so).map(([k, l]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${esc(sortLabel(k, lrev, l))}</option>`).join("");
+    $("#listRev").textContent = "⇅";
     $("#listRev").classList.toggle("on", !!(v === "watch" ? state.opts.watchRev : state.opts.seenRev));
     $("#btnLayout2").textContent = state.opts.listLayout === "list" ? "▦" : "☰";
   }
@@ -2763,6 +2805,13 @@ function loadView(reset = true) {
 
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.view === "more" && state.view === "more") {   // 🔥/🎬/🏢 nochmal antippen = weiterschalten
+    const order = ["trend", "kino", "studio"];
+    state.more = order[(order.indexOf(state.more) + 1) % 3]; state.studio = null;
+    toast(MORE_LABEL[state.more]);
+  } else if (b.dataset.view === "more" && !localStorage.getItem("su_morehint")) {
+    localStorage.setItem("su_morehint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios"), 600);
+  }
   state.view = b.dataset.view; renderNav(); loadView(true);
 });
 $("#moreSeg").addEventListener("click", e => {
@@ -2817,6 +2866,7 @@ $("#optFsk").addEventListener("click", () => {
   state.opts.fsk = order[(order.indexOf(state.opts.fsk) + 1) % order.length];
   saveOpts(); renderNav(); loadView(true);
 });
+$("#btnLayoutMore").addEventListener("click", () => $("#btnLayout").click());
 $("#btnLayout").addEventListener("click", () => {
   state.opts.layout = state.opts.layout === "list" ? "grid" : "list";
   saveOpts(); renderNav();
@@ -3242,6 +3292,12 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.7": ["🔥/🎬/🏢 ein Reiter: nochmal antippen schaltet zwischen Trends, Kino und Studios – das helle Symbol ist aktiv; keine Extra-Knöpfe mehr, nichts springt",
+          "Kachel/Liste-Umschalter jetzt auch bei Trends, Kino und Studios",
+          "Sortierung sagt, was sie tut: z. B. „★ TMDB: beste zuerst“ – ⇅ macht daraus „schwächste zuerst“",
+          "Studios: viel mehr Auswahl (Anime, Film, Sender) nach Gruppen und A–Z, dunklere Kacheln",
+          "Personen: IMDb-Link, Foto antippen zeigt alle Fotos zum Wischen, Bild verzieht sich nicht mehr",
+          "Abo-Check: kürzere Dienstliste (Channels über die Suche), Zeile passt aufs Handy"],
   "2.6": ["Einheitlicher: überall „🌐 Alle“ statt „Nur meine Dienste“, ← oben in allen Fenstern, Abo-Check sortiert mit ⇅ wie die Merkliste",
           "Doppelte Dienste zusammengefasst (z. B. „HBO Max“ statt zusätzlich „HBO Max Amazon Channel“)",
           "Abo-Check: nur echte Abos (keine Leih-/Kauf-Shops), Beliebte zuerst; Zeitraum & Sterne wie in Entdecken",
@@ -3320,7 +3376,7 @@ function openHelp() {
     <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft – mit Filtern, Merkliste, Folgen-Fortschritt und Hinweisen auf Neues. Alles bleibt in deinem Browser gespeichert.</p>
     ${helpSec("🧭 Die Reiter", ul([
       "<b>Entdecken</b> – Titel auf deinen Diensten filtern, sortieren und suchen",
-      "<b>🔥 Trends</b> – darunter umschalten zu 🎬 Kino und 🏢 Studios &amp; Sender",
+      "<b>🔥/🎬/🏢</b> – Trends, Kino und Studios &amp; Sender; nochmal antippen schaltet weiter (das helle Symbol ist gerade aktiv)",
       "<b>👤</b> – Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen",
       "<b>Merkliste</b> – gemerkte Titel, angefangene Serien und deine eigenen Listen",
       "<b>Gesehen</b> – alles Geschaute mit deinen Sternen, filter- und sortierbar",

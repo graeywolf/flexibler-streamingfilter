@@ -5,6 +5,23 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.7 – Ruhigere Trends, mehr Studios, Personenfotos
+**Trends / Kino / Studios**
+- Der Reiter heißt **🔥/🎬/🏢**. Nochmal antippen schaltet weiter, der aktive Teil ist hell hervorgehoben. Die Extra-Knöpfe darunter sind weg.
+- Beim Umschalten springt nichts mehr: Die Bedienzeile bleibt gleich hoch, und die Kino-Zeile passt in die Breite.
+- **Kachel/Liste-Umschalter** gibt es jetzt auch hier.
+- In der Kino-Liste steht das Datum nur noch einmal.
+- **Studios:** Die Kacheln sind gedämpft statt weiß. Es gibt mehr Studios, gruppiert nach ⭐ Deine, 🎌 Anime, 🎬 Film & Animation und 📺 Sender & Streaming, jeweils A–Z.
+
+**Abo-Check**
+- Die Dienstliste ist schmaler und kürzer: Beliebte Dienste plus eine Auswahl A–Z. Channels findest du über die Suche.
+- Die Sortierung sagt die Richtung dazu, z. B. „★ TMDB: beste zuerst“ / „schwächste zuerst“. Das gilt auch in Merkliste und Gesehen.
+
+**Personen**
+- Das Foto verzerrt nicht mehr, wenn man die Biografie aufklappt.
+- Es gibt Links zu **IMDb** und TMDB.
+- **Foto antippen** öffnet alle Fotos zum Wischen. Sie werden erst beim Antippen von TMDB geladen.
+
 ## v2.6 – Einheitlicher (nach Rundgang mit echten Daten)
 **Fehler behoben**
 - Im Fuß stand immer „v2.0“, jetzt steht dort die echte Version.

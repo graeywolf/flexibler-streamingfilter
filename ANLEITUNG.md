@@ -29,7 +29,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | Reiter | Wofür |
 |---|---|
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
-| **🔥 Trends** | Darunter umschalten zu **🎬 Kino** und **🏢 Studios & Sender** |
+| **🔥/🎬/🏢** | Trends, Kino, Studios & Sender – **nochmal antippen** schaltet weiter (der helle Teil ist aktiv) |
 | **👤** | Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen |
 | **Merkliste** | Gemerkte Titel, eigene Listen, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
@@ -76,6 +76,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
   Ähnlich geschriebene Stichwörter kommen automatisch mit, „+ alle … zusammenfassen“ nimmt verwandte dazu.
 - **Serie weiterschauen:** Serie öffnen → „📺 Fortschritt“ → Folgen antippen. Langes Drücken hakt alles bis dorthin ab.
 - **Lieblingsschauspieler:** 👤 → Person suchen → **☆ Folgen**. Neue Titel auf deinen Diensten erscheinen unter 🔔.
+  Foto antippen zeigt alle Bilder zum Wischen, dazu Links zu IMDb und TMDB.
 - **Lohnt sich WOW?** Abo-Check → „wow“ suchen → ★ 7+. „Neu bei WOW ↗“ zeigt bei JustWatch, was wirklich neu dazugekommen ist.
 - **Keine Idee?** 🎲 → „~45 Min.“ → 3 Vorschläge. Der gelbe Kasten zeigt, welche Dienste und Kategorien aus „Entdecken“ genutzt werden.
 - **Eigene Liste:** Titel öffnen → ☆ → 📂 → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.
