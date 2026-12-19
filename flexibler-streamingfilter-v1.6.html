@@ -213,6 +213,64 @@
   #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #2a2f3b; color: var(--text);
            border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 14px; max-width: 90vw; z-index: 50;
            box-shadow: 0 6px 24px rgba(0,0,0,.4); }
+  /* ===== v1.6: kompakter ===== */
+  header { padding: 10px 12px 2px; }
+  h1 { font-size: 17px; }
+  .hbtns button { padding: 5px 10px; position: relative; }
+  .hbtns .badge { position: absolute; top: -5px; right: -5px; background: var(--bad); color: #fff; font-size: 10px; font-weight: 700;
+                  border-radius: 999px; min-width: 17px; height: 17px; display: grid; place-items: center; padding: 0 4px; }
+  nav { padding: 6px 12px 8px; gap: 6px; }
+  nav button, nav .tog { padding: 4px 9px; font-size: 13px; }
+  nav select, nav input[type=search], nav input[type=date] { padding: 4px 6px; font-size: 13px; }
+  .tabs { max-height: 40px; transition: max-height .2s, opacity .2s, margin .2s; }
+  nav.scrolled .tabs { max-height: 0; opacity: 0; overflow: hidden; margin-bottom: -6px; }
+  .row2 { display: flex; gap: 6px; align-items: center; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .row2 > * { flex: 0 0 auto; }
+  .row2 .seg { flex-wrap: nowrap; }
+  .row2 .provbar { flex: 1 1 auto; min-width: 0; }
+  .provbar img { width: 28px; height: 28px; border-radius: 8px; }
+  .provbar button i { width: 15px; height: 15px; font-size: 10px; }
+  .row2 .searchbox { flex: 1 1 auto; display: flex; gap: 4px; min-width: 0; }
+  .searchbox input { flex: 1; min-width: 0; }
+  button.icon { padding: 4px 8px; }
+  .filters.nowrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .filters.nowrap > * { flex: 0 0 auto; }
+  .filters .push { margin-left: auto; }
+  .row2 #peopleSearch { flex: 1 1 auto; }
+  .chips.emo button { font-size: 17px; padding: 2px 9px; }
+  .pstrip { grid-column: 1 / -1; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .pstrip .person { flex: 0 0 72px; }
+  .pstrip .ph { border-radius: 50%; aspect-ratio: 1; font-size: 22px; }
+  .block { grid-column: 1 / -1; }
+  .block h3 { margin: 4px 0 8px; font-size: 15px; }
+  .block + .block { margin-top: 14px; }
+  /* Fortschritt */
+  .eps { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 8px; }
+  .ep { width: 34px; height: 28px; padding: 0; border-radius: 6px; font-size: 12px; color: var(--muted); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  .ep.w { background: var(--accent); border-color: var(--accent); color: #06121c; font-weight: 600; }
+  .ep.u { border-style: dashed; opacity: .35; cursor: default; }
+  .shead { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+  .progbar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 8px 0 4px; }
+  .progbar div { height: 100%; background: var(--accent); border-radius: 3px; }
+  .badges .b-prog { color: var(--accent); }
+  /* Neuigkeiten */
+  .news { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; font-size: 14px; }
+  .news img { width: 46px; border-radius: 6px; flex: 0 0 46px; align-self: flex-start; }
+  .news.unread b::before { content: "● "; color: var(--accent); }
+  .news .when { font-size: 12px; color: var(--muted); }
+  /* Kategorien-Verwaltung */
+  .catrow { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .catrow span { flex: 1; }
+  .catrow button { padding: 2px 9px; }
+  .togcol { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .emojis { display: flex; flex-wrap: wrap; gap: 4px; }
+  .emojis button { padding: 2px 6px; font-size: 18px; }
+  /* Würfel */
+  #rndResult { grid-template-columns: repeat(3, 1fr); gap: 8px; min-height: 230px; transition: opacity .2s; align-items: start; }
+  #rndResult.busy { opacity: .35; }
+  #rndResult .title { font-size: 12px; }
+  #rndResult .meta { padding: 6px; }
+  #rndResult .logos img { width: 18px; height: 18px; }
   @media (max-width: 520px) {
     .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
     .detail .pthumb { width: 76px; }
@@ -227,36 +285,50 @@
 <header>
   <h1>Flexibler Streamingfilter</h1>
   <div class="hbtns">
-    <button id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
+    <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst.">🔔<span class="badge" id="newsBadge" hidden></span></button>
     <button id="btnRandom" data-help="Zufallsvorschläge aus deiner aktuellen Auswahl – für Abende ohne Plan.">🎲</button>
     <button id="btnSettings" data-help="Schlüssel, Dienste, Sichern & Laden">⚙</button>
   </div>
 </header>
 
-<nav>
+<nav id="nav">
   <div class="tabs" id="tabs">
     <button data-view="discover" data-help="Titel auf deinen Diensten entdecken, filtern und suchen.">Entdecken</button>
     <button data-view="more" id="tabMore" data-help="Trends, Kino und Studios & Sender. Nochmal antippen schaltet weiter.">🔥 Trends</button>
-    <button data-view="watch" data-help="Deine gemerkten Titel – mit aktueller Verfügbarkeit.">Merkliste <span class="cnt" id="cntWatch"></span></button>
+    <button data-view="people" data-help="Personen: Schauspieler, Regie, Sprecher suchen und ihnen folgen.">👤</button>
+    <button data-view="watch" data-help="Gemerkte Titel und Serien, die du gerade schaust.">Merkliste <span class="cnt" id="cntWatch"></span></button>
     <button data-view="seen" data-help="Alles, was du gesehen hast – mit deinen Sternen.">Gesehen <span class="cnt" id="cntSeen"></span></button>
     <button data-view="worth" data-help="Lohnt sich ein Monat bei einem Dienst, den du gerade nicht hast?">Abo-Check</button>
     <button data-view="stats" data-help="Deine Zahlen: geschaute Zeit, Lieblingsgenres, Bewertungen.">Statistik</button>
   </div>
 
-  <div class="seg" id="typeSeg">
-    <button data-type="all">Alles</button>
-    <button data-type="movie">Filme</button>
-    <button data-type="tv">Serien</button>
+  <div class="row2">
+    <div class="seg" id="typeSeg">
+      <button data-type="all">Alle</button><button data-type="movie">Filme</button><button data-type="tv">Serien</button>
+    </div>
+    <div class="provbar" id="provBar" data-help="Deine Dienste: 1× = nur dieser (✓), 2× = diesen ausblenden (⊘), 3× = normal."></div>
+    <div class="searchbox" id="searchBox" hidden>
+      <input id="search" type="search" placeholder="Titel oder Person …" enterkeyhint="search">
+      <button class="icon" id="searchClose" title="Suche schließen">✕</button>
+    </div>
+    <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter).">🔍</button>
+    <label class="tog" id="moreMineWrap" hidden><input type="checkbox" id="moreMine"> Nur meine Dienste</label>
+    <button id="studioBack" hidden>← Studios</button>
+    <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
+    <select id="listSort" hidden>
+      <option value="date">zuletzt gesehen</option>
+      <option value="rating">meine Bewertung</option>
+      <option value="az">A–Z</option>
+    </select>
+    <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
   </div>
 
   <!-- Entdecken -->
   <div class="ctl" id="ctlDiscover">
-    <div class="provbar" id="provBar" data-help="Deine Dienste: 1× = nur dieser (✓), 2× = diesen ausblenden (⊘), 3× = normal."></div>
-    <div class="searchrow">
-      <input id="search" type="search" placeholder="Titel suchen (zeigt alle Anbieter) …" enterkeyhint="search">
+    <div class="filters nowrap">
+      <div class="seg" id="sortSeg" style="flex-wrap:nowrap" data-help="Sortierung. Nochmal antippen dreht die Richtung um."></div>
+      <button class="cyc" id="optSeenMode" data-help="Gesehene: aus = ausblenden, mit = mit anzeigen, nur = nur gesehene."></button>
     </div>
-    <div class="seg" id="sortSeg" data-help="Sortierung. Nochmal antippen dreht die Richtung um."></div>
-    <div class="chips" id="cats"></div>
     <div class="filters">
       <select id="optDays" title="Erschienen in diesem Zeitraum">
         <option value="0">📅 alle</option>
@@ -273,47 +345,35 @@
         <option value="8">★ 8+</option>
       </select>
       <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> Alle Anbieter</label>
-      <button class="cyc" id="optSeenMode" data-help="Gesehene: ausblenden → mit anzeigen → nur gesehene."></button>
+      <button class="icon push" id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
     </div>
+    <div class="chips" id="cats"></div>
   </div>
 
   <!-- Trends / Kino / Studios -->
   <div class="ctl" id="ctlMore" hidden>
-    <div class="seg" id="moreSeg">
-      <button data-more="trend">🔥 Trends</button>
-      <button data-more="kino">🎬 Kino</button>
-      <button data-more="studio">🏢 Studios &amp; Sender</button>
-    </div>
-    <div class="filters">
-      <div class="seg" id="kinoSeg" hidden>
-        <button data-kino="now" class="small">Jetzt im Kino</button>
-        <button data-kino="soon" class="small">Demnächst</button>
+    <div class="filters nowrap">
+      <div class="seg" id="moreSeg" style="flex-wrap:nowrap">
+        <button data-more="trend">🔥 Trends</button>
+        <button data-more="kino">🎬 Kino</button>
+        <button data-more="studio">🏢 Studios</button>
       </div>
-      <label class="tog" id="moreMineWrap"><input type="checkbox" id="moreMine"> Nur meine Dienste</label>
-      <button class="small" id="studioBack" hidden>← alle Studios</button>
+      <div class="seg" id="kinoSeg" style="flex-wrap:nowrap" hidden>
+        <button data-kino="now">Jetzt</button>
+        <button data-kino="soon">Demnächst</button>
+      </div>
     </div>
     <div class="searchrow" id="studioSearchRow" hidden>
       <input id="studioSearch" type="search" placeholder="Weiteres Studio suchen (z. B. Trigger, Bones) …">
     </div>
   </div>
 
-  <!-- Gesehen -->
-  <div class="ctl" id="ctlSeen" hidden>
-    <div class="filters">
-      <select id="listSort">
-        <option value="date">zuletzt gesehen</option>
-        <option value="rating">meine Bewertung</option>
-        <option value="az">A–Z</option>
-      </select>
-    </div>
-  </div>
-
   <!-- Abo-Check -->
   <div class="ctl" id="ctlWorth" hidden>
-    <div class="filters">
-      <input id="worthFind" type="search" placeholder="Dienst suchen …" style="width:130px">
+    <div class="filters nowrap">
+      <input id="worthFind" type="search" placeholder="Dienst suchen …" style="width:120px">
       <select id="worthProv" title="Dienst"></select>
-      <button class="small" id="worthInfoBtn" title="Was ist das?">ⓘ</button>
+      <button class="icon" id="worthInfoBtn" title="Was ist das?">ⓘ</button>
     </div>
     <div class="filters">
       <select id="worthSince">
@@ -350,7 +410,7 @@
 <div id="toast" hidden></div>
 
 <footer>
-  Flexibler Streamingfilter v1.5<br>
+  Flexibler Streamingfilter v1.6<br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a><br>
@@ -389,7 +449,19 @@
     </div>
     <div id="provList" class="provlist"></div>
     <div class="help">Varianten „mit Werbung“ sind zusammengefasst (z. B. Netflix = Netflix + Netflix mit Werbung). „Amazon Video“ ist der Leih-/Kauf-Shop – fürs Prime-Abo „Amazon Prime Video“ anhaken.</div>
-    <h3>4. Sichern &amp; Laden</h3>
+    <h3>4. Kategorien</h3>
+    <label class="tog"><input type="checkbox" id="catEmoji"> Kategorien als Emoji anzeigen</label>
+    <div class="help">Haken = sichtbar, mit ↑ ↓ sortieren. Langes Drücken auf einen Kategorie-Knopf zeigt immer den Namen.</div>
+    <div id="catManage"></div>
+    <div class="row" style="margin-top:6px"><button class="small" id="catRestore">Standard wiederherstellen (eigene bleiben)</button></div>
+    <h3>5. Benachrichtigungen</h3>
+    <div class="help">Wird beim Öffnen der App geprüft (höchstens alle 6 Stunden) und unter 🔔 gesammelt.</div>
+    <div class="togcol">
+      <label class="tog"><input type="checkbox" id="nEp"> Neue Folgen &amp; Staffeln bei Serien, die du schaust oder gemerkt hast</label>
+      <label class="tog"><input type="checkbox" id="nFollow"> Neues von Personen &amp; Studios, denen du folgst</label>
+      <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
+    </div>
+    <h3>6. Sichern &amp; Laden</h3>
     <div class="help">Sichert Merkliste, Gesehen, Bewertungen, eigene Kategorien, Studios und Einstellungen – z. B. für den Umzug auf eine neue Version der Datei.</div>
     <div class="row">
       <button id="bkDownload">⬇ Sicherung herunterladen</button>
@@ -418,15 +490,18 @@
 <dialog id="catDlg">
   <div class="dlg">
     <h2>Neue Kategorie</h2>
-    <div class="help">1. Stichwort suchen und antippen (meist englisch – z. B. „isekai“, „time travel“, „vampire“). Die Zahl zeigt, wie viele Titel es gibt.</div>
+    <div class="help">1. Stichwort suchen und antippen (meist englisch – z. B. „isekai“, „time travel“, „family“). Die Zahl zeigt, wie viele Titel es gibt. Ähnlich geschriebene werden automatisch mitgenommen, deine Auswahl bleibt über mehrere Suchen erhalten.</div>
     <div class="row">
       <input id="kwInput" type="text" placeholder="Stichwort eingeben" enterkeyhint="search">
       <button id="kwSearch">Suchen</button>
     </div>
     <div id="kwResults" class="chips wrap" style="margin-top:6px"></div>
     <div id="kwChosen" class="chips wrap" style="margin-top:6px"></div>
+    <div id="kwNote" class="help"></div>
     <div class="help" style="margin-top:10px">2. Name des Knopfs (wird automatisch ausgefüllt, du kannst ihn ändern):</div>
     <input id="catName" type="text" placeholder="z. B. Isekai" style="width:100%">
+    <div class="help" style="margin-top:8px">Emoji für die Emoji-Ansicht (optional):</div>
+    <div class="row"><input id="catEmojiIn" type="text" placeholder="🧙" style="max-width:70px;flex:0 0 auto"><div class="emojis" id="emojiPick"></div></div>
     <details class="fine" id="catFine">
       <summary>Feinere Auswahl (optional)</summary>
       <div class="help">Gilt für:</div>
@@ -471,12 +546,12 @@
 <dialog id="rndDlg">
   <div class="dlg">
     <h2>🎲 Was schau ich heute?</h2>
-    <div class="help">Wie viel Zeit hast du? Kategorien und Dienste kommen aus „Entdecken“, Gesehenes wird übersprungen.</div>
+    <div class="help">Wie viel Zeit hast du? (Kategorien &amp; Dienste aus „Entdecken“)</div>
     <div class="seg" id="rndTime" style="margin:10px 0">
       <button data-t="20" class="small">~20 Min.</button>
       <button data-t="45" class="small">~45 Min.</button>
-      <button data-t="90" class="small">bis 90 Min.</button>
-      <button data-t="120" class="small">bis 2 Std.</button>
+      <button data-t="90" class="small">≤ 90 Min.</button>
+      <button data-t="120" class="small">≤ 2 Std.</button>
       <button data-t="0" class="small">egal</button>
     </div>
     <div id="rndStatus" class="help"></div>
@@ -498,6 +573,20 @@
   <div class="dlg" id="credBody"></div>
 </dialog>
 
+<!-- Neuigkeiten -->
+<dialog id="newsDlg">
+  <div class="dlg">
+    <h2>🔔 Neuigkeiten</h2>
+    <div class="help" id="newsInfo"></div>
+    <div id="newsList"></div>
+    <div class="actions">
+      <button id="newsCheck">Jetzt prüfen</button>
+      <button id="newsClear">Liste leeren</button>
+      <button id="newsClose" class="on">Schließen</button>
+    </div>
+  </div>
+</dialog>
+
 <!-- Bildergalerie -->
 <dialog id="gallery">
   <div class="strip" id="gStrip"></div>
@@ -513,7 +602,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "1.5";
+const VERSION = "1.6";
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
 const REGION = "DE";
@@ -541,12 +630,12 @@ const state = {
   sort: store.get("su_sort", null),
   gsel: store.get("su_gsel", null),
   psel: store.get("su_psel", {}),          // Dienst-Gruppe -> 1 (nur) / 2 (aus)
-  query: "", run: 0, src: null, loading: false, stalled: false,
+  query: "", pquery: "", searchOpen: false, run: 0, src: null, loading: false, stalled: false,
   more: "trend", kino: "now", studio: null,
   allProviders: [], groups: [],
   selected: store.get("su_providers", null),
   opts: Object.assign({ minVote: 0, days: 0, showAll: false, seenMode: "hide", layout: "grid", moreMine: true,
-                        listSort: "date", worthProv: null, worthSince: "0", worthMin: 7, rndTime: 0 },
+                        listSort: "date", worthProv: null, worthSince: "0", worthMin: 7, rndTime: 0, catEmoji: false },
                       store.get("su_opts", {})),
 };
 (function migrate() {
@@ -561,6 +650,7 @@ const state = {
     if (old && !["popular", "new", "top"].includes(old)) state.gsel[old] = 1;
   }
   if (state.opts.showSeen === true) state.opts.seenMode = "show";
+  state.opts.notify = Object.assign({ ep: true, follow: true, watch: true }, state.opts.notify || {});
   delete state.opts.showSeen;
 })();
 let watch = store.get("su_watch", {});
@@ -572,6 +662,14 @@ store.set("su_customcats", customCats);
 let lastSub = store.get("su_lastsub", {});
 let studios = store.get("su_studios", []);            // selbst hinzugefügte Studios {id, name, logo}
 let studioCache = store.get("su_studiocache", {});    // Name/Netz-ID -> {id, name, logo}
+let progress = store.get("su_progress", {});          // "tv:id" -> { title, poster, eps: {Staffel: [Folgen]}, knownLast }
+let follows = Object.assign({ persons: {}, studios: {} }, store.get("su_follow", {}));
+let news = store.get("su_news", []);
+let hiddenCats = store.get("su_hiddencats", []);
+let catOrder = store.get("su_catorder", []);
+const saveProgress = () => store.set("su_progress", progress);
+const saveFollows = () => store.set("su_follow", follows);
+const saveNews = () => { store.set("su_news", news); updateCounts(); };
 const saveOpts = () => store.set("su_opts", state.opts);
 const saveWatch = () => { store.set("su_watch", watch); updateCounts(); };
 const saveSeen = () => { store.set("su_seen", seen); updateCounts(); };
@@ -646,7 +744,7 @@ document.addEventListener("pointerdown", e => {
 });
 ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
 document.addEventListener("click", e => { if (pressFired) { e.stopPropagation(); e.preventDefault(); pressFired = false; } }, true);
-document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help]")) e.preventDefault(); });
+document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], .ep")) e.preventDefault(); });
 
 // ================= TMDB-Zugriff (mit Warteschlange) =================
 let active = 0; const queue = [];
@@ -820,6 +918,8 @@ const BUILTIN = [
   genreCat("family", "Familie", 10751, 10751),
   genreCat("animation", "Animation", 16, 16),
 ];
+const EMO = { anime: "🎌", fantasy: "🐉", scifi: "🚀", action: "💥", comedy: "😂", crime: "🕵️", thriller: "🔪", horror: "👻", drama: "🎭", doku: "🎥", family: "👨‍👩‍👧", animation: "🎨" };
+BUILTIN.forEach(c => (c.emoji = EMO[c.id]));
 function customToCat(c) {
   // Genres für einen Typ: bei „Filme & Serien“ werden Film-Genres auf Serien-Genres übersetzt
   const gfor = t => {
@@ -831,7 +931,7 @@ function customToCat(c) {
   const kws = (c.keywords || []).map(k => k.id);
   const localMatch = it => { const gs = gfor(it.type) || []; return gs.every(g => it.genres.includes(g)) && (!c.lang || it.lang === c.lang); };
   return {
-    id: c.id, name: c.name, custom: true,
+    id: c.id, name: c.name, custom: true, emoji: c.emoji || "",
     applies: t => (c.type === "all" ? gfor(t) !== null : c.type === t),
     inc: t => ({ genres: gfor(t) || [], keywords: kws, lang: c.lang || "" }),
     exc: () => ({ without_keywords: kws }),
@@ -839,10 +939,14 @@ function customToCat(c) {
     matchInc: it => ((c.genres?.length || c.lang) ? localMatch(it) : true),
   };
 }
-const allCats = () => [...BUILTIN, ...customCats.map(customToCat)];
+function allCats() {
+  const a = [...BUILTIN, ...customCats.map(customToCat)];
+  const pos = (c, i) => { const j = catOrder.indexOf(c.id); return j < 0 ? 1000 + i : j; };
+  return a.map((c, i) => [c, pos(c, i)]).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+}
 const catById = id => allCats().find(c => c.id === id);
 const catName = c => (typeof c.name === "function" ? c.name(state.type) : c.name);
-const visibleCats = () => allCats().filter(c => typesNow().some(t => c.applies(t)));
+const visibleCats = () => allCats().filter(c => !hiddenCats.includes(c.id) && typesNow().some(t => c.applies(t)));
 
 function genreFilter(t) {
   const genres = new Set(), keywords = [], without = new Set(), withoutKw = new Set(), excl = [];
@@ -877,8 +981,8 @@ function genreFilter(t) {
 // ================= Sortierung =================
 const SORTS = {
   pop:    { label: () => "Beliebt", def: "desc", fixed: true },
-  date:   { label: d => (d === "desc" ? "Neueste ↓" : "Älteste ↑"), def: "desc" },
-  rating: { label: d => (d === "desc" ? "Bewertung ↓" : "Bewertung ↑"), def: "desc" },
+  date:   { label: d => (d === "desc" ? "Neu ↓" : "Alt ↑"), def: "desc" },
+  rating: { label: d => (d === "desc" ? "★ ↓" : "★ ↑"), def: "desc" },
   az:     { label: d => (d === "asc" ? "A–Z" : "Z–A"), def: "asc" },
 };
 function sortParams(t) {
@@ -1037,7 +1141,7 @@ function cardHTML(it, info, extra = "") {
       <div class="poster" ${poster}>
         ${it.poster ? "" : `<div class="noimg">${esc(it.title)}</div>`}
         ${it.votes ? `<span class="rating">★ ${it.vote.toFixed(1)}</span>` : ""}
-        <div class="badges">${seen[k] ? '<span class="b-seen" title="Gesehen">✓</span>' : ""}${w ? '<span class="b-watch" title="Auf der Merkliste">★</span>' : ""}</div>
+        <div class="badges">${seen[k] ? '<span class="b-seen" title="Gesehen">✓</span>' : ""}${w ? '<span class="b-watch" title="Auf der Merkliste">★</span>' : ""}${progress[k] ? '<span class="b-prog" title="Am Schauen">▶</span>' : ""}</div>
         ${hint ? `<div class="ribbon${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
       </div>
       <div class="meta">
@@ -1130,6 +1234,14 @@ async function loadSeenOnly() {
 }
 
 function loadSearch(reset) {
+  if (reset) {   // Personen zum Suchbegriff oben als Fotoleiste
+    const run = state.run + 1, q = state.query;
+    tmdb("/search/person", { query: q, language: LANG }).then(r => {
+      if (state.run !== run) return;
+      const ps = r.results.filter(p => p.profile_path).slice(0, 12);
+      if (ps.length) $("#grid").insertAdjacentHTML("afterbegin", `<div class="pstrip">${ps.map(p => personTile({ id: p.id, name: p.name, profile_path: p.profile_path, role: deptName(p.known_for_department) })).join("")}</div>`);
+    }).catch(() => {});
+  }
   return loadPaged(reset,
     () => makeSource([{ key: "multi", path: "/search/multi", params: { query: state.query, language: LANG, region: REGION, include_adult: false },
                         map: rs => rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r)) }], () => 0),
@@ -1231,7 +1343,7 @@ $("#grid").addEventListener("click", e => {
     studios.push(s); store.set("su_studios", studios);
   }
   $("#studioSearch").value = "";
-  state.studio = s; renderNav(); loadView(true);
+  state.studio = s; state.view = "more"; state.more = "studio"; renderNav(); loadView(true);
 }, true);
 
 // ================= Details-Daten =================
@@ -1347,45 +1459,56 @@ async function episodeGroupTable(gid) {
   return `<table>${rows}</table><div class="note">Verfügbarkeit gibt es nur für die Standard-Einteilung.</div>`;
 }
 
-// ================= Ansicht: Merkliste =================
+// ================= Ansicht: Merkliste (+ Weiterschauen) =================
+const gkeys = ids => [...new Set((ids || []).map(id => groupOf(id)?.key).filter(Boolean))];
+function syncWatch(w, info) {
+  if (!info) return;
+  const now = mineOf(info);
+  if (Array.isArray(w.lastMine)) {
+    const nowG = gkeys(now), oldG = gkeys(w.lastMine);
+    const gained = nowG.filter(g => !oldG.includes(g)), lost = oldG.filter(g => !nowG.includes(g));
+    if (gained.length || lost.length) {
+      const nm = l => l.map(g => groupByKey(g)?.name).filter(Boolean).join(", ");
+      w.note = [gained.length && "Neu bei " + nm(gained), lost.length && "Nicht mehr bei " + nm(lost)].filter(Boolean).join(" · ");
+      w.noteGood = gained.length > 0 && !lost.length;
+      w.noteAt = Date.now();
+      if (gained.length && state.opts.notify.watch) addNews({ kind: "watch", type: w.type, id: w.id, title: w.title, poster: w.poster, text: "Jetzt bei " + nm(gained) });
+    }
+  }
+  w.lastMine = now;
+}
 async function loadWatch() {
   const run = ++state.run;
   $("#grid").innerHTML = ""; $("#more").hidden = true;
-  let items = Object.values(watch).filter(w => typesNow().includes(w.type));
-  if (!items.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf „☆ Merken“ tippen."); return; }
+  const entries = Object.values(watch).filter(w => typesNow().includes(w.type)).map(w => ({ w, k: keyOf(w.type, w.id), inWatch: true }));
+  for (const [k, p] of Object.entries(progress)) if (!watch[k] && typesNow().includes(p.type)) entries.push({ w: p, k, inWatch: false });
+  if (!entries.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf „☆ Merken“ tippen – oder bei Serien Folgen abhaken."); return; }
   setStatus("Prüfe aktuelle Verfügbarkeit …");
   try {
-    const res = await Promise.all(items.map(async w => {
-      const [info, d] = await Promise.all([titleProviders(w.type, w.id).catch(() => null), titleDetails(w.type, w.id).catch(() => null)]);
-      return { w, info, d };
+    const res = await Promise.all(entries.map(async x => {
+      const [info, d] = await Promise.all([titleProviders(x.w.type, x.w.id).catch(() => null), titleDetails(x.w.type, x.w.id).catch(() => null)]);
+      return { ...x, info, d, st: d && progress[x.k] ? progressStats(x.k, d) : null };
     }));
     if (run !== state.run) return;
-    for (const { w, info } of res) {
-      if (!info) continue;
-      const now = mineOf(info);
-      if (Array.isArray(w.lastMine)) {
-        const gained = now.filter(id => !w.lastMine.includes(id));
-        const lost = w.lastMine.filter(id => !now.includes(id));
-        if (gained.length || lost.length) {
-          w.note = [gained.length && "Neu bei " + namesOf(gained), lost.length && "Nicht mehr bei " + namesOf(lost)].filter(Boolean).join(" · ");
-          w.noteGood = gained.length > 0 && !lost.length;
-          w.noteAt = Date.now();
-        }
-      }
-      w.lastMine = now;
-    }
+    res.forEach(r => r.inWatch && syncWatch(r.w, r.info));
     saveWatch();
-    res.sort((a, b) => (mineOf(b.info).length > 0) - (mineOf(a.info).length > 0) || (b.w.added || 0) - (a.w.added || 0));
-    $("#grid").innerHTML = res.map(({ w, info, d }) => {
+    const going = r => (r.st && r.st.watched < r.st.aired ? 1 : 0);
+    const rows = res.filter(r => r.inWatch || going(r));
+    rows.sort((a, b) => going(b) - going(a) || (mineOf(b.info).length > 0) - (mineOf(a.info).length > 0)
+      || ((b.w.updated || b.w.added || 0) - (a.w.updated || a.w.added || 0)));
+    $("#grid").innerHTML = rows.map(r => {
+      const { w, info, d, st } = r;
       const it = d ? Object.assign(norm(d, w.type), { type: w.type }) : w;
       const lines = [];
+      if (going(r)) lines.push(`<div class="note good">▶ ${st.next ? `weiter mit S${st.next.s}E${st.next.e} · ` : ""}noch ${st.aired - st.watched} Folgen</div>`);
       if (w.note && !w.noteGood && Date.now() - (w.noteAt || 0) < 14 * 86400000) lines.push(`<div class="note warn">${esc(w.note)}</div>`);
       const up = upcomingText(w.type, d);
       if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
       return cardHTML(it, info, lines.join(""));
     }).join("");
-    const avail = res.filter(r => mineOf(r.info).length).length;
-    setStatus(`${res.length} gemerkt · ${avail} davon gerade auf deinen Diensten`);
+    const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
+    const avail = rows.filter(r => mineOf(r.info).length).length;
+    setStatus(rows.length ? `${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten` : "Alles durchgeschaut – nichts offen.");
   } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
 }
 
@@ -1650,6 +1773,7 @@ function renderDetail(type, d, prov) {
       ${s ? `<div class="sub">Deine Bewertung: ${starsHTML(k, s.rating || 0)}</div>` : ""}
       <p>${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
       <div class="sub">${availability}</div>
+      ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       <div class="links">
@@ -1729,6 +1853,10 @@ $("#detail").addEventListener("click", e => {
   if (star) { rateFromStar(star); return; }
   const rec = e.target.closest("#recBox .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
+  const ep = e.target.closest(".ep");
+  if (ep) { if (epLong) { epLong = false; return; } if (!ep.disabled) toggleEp(Number(ep.dataset.s), Number(ep.dataset.e)); return; }
+  const sall = e.target.closest("[data-sall]");
+  if (sall) { toggleSeason(Number(sall.dataset.sall)); return; }
   const heroImg = e.target.closest("#hStrip img");
   if (heroImg) { openGallery(Number(heroImg.dataset.i)); return; }
   const b = e.target.closest("[data-act]");
@@ -1768,7 +1896,7 @@ function rerenderDetail() {
   if (!(detailCache.has(k) && providerCache.has(k))) return;
   const keep = {
     sum: $("#dSeasons summary")?.textContent, body: $("#dSeasonBody")?.innerHTML, pick: $("#dSeasonPick")?.innerHTML, open: $("#dSeasons")?.open,
-    ratings: $("#dRatings")?.innerHTML, scroll: $("#detailBody").scrollTop,
+    ratings: $("#dRatings")?.innerHTML, scroll: $("#detailBody").scrollTop, prog: $("#dProg")?.open,
   };
   renderDetail(type, detailCache.get(k), providerCache.get(k));
   if (keep.sum && $("#dSeasons")) {
@@ -1776,6 +1904,7 @@ function rerenderDetail() {
     if (keep.pick) loadDetailExtras(type, detailCache.get(k), providerCache.get(k));
   }
   if (keep.ratings) $("#dRatings").innerHTML = keep.ratings;
+  if (keep.prog && $("#dProg")) $("#dProg").open = true;
   $("#detailBody").scrollTop = keep.scroll;
 }
 $("#detail").addEventListener("close", () => {
@@ -1806,6 +1935,8 @@ function rateFromStar(span) {
 // ================= Mitwirkende & Personen =================
 let credStack = [];  // Navigation innerhalb des Fensters (zurück)
 const ph = (path, size = "w185") => (path ? `style="background-image:url('${IMG}${size}${esc(path)}')"` : "");
+const personTile = p => `<div class="person" data-pid="${p.id}"><div class="ph" ${ph(p.profile_path)}>${p.profile_path ? "" : "👤"}</div><b>${esc(p.name)}</b><span>${esc(p.role || "")}${p.eps ? ` · ${p.eps} Folgen` : ""}</span></div>`;
+const deptName = d => ({ Acting: "Schauspiel", Directing: "Regie", Writing: "Drehbuch", Production: "Produktion", Sound: "Musik", Camera: "Kamera", Editing: "Schnitt", Art: "Ausstattung", Creator: "Serienschöpfer" }[d] || d || "");
 async function openCredits() {
   const [type, id] = detailKey.split(":");
   credStack = [];
@@ -1827,7 +1958,6 @@ async function openCredits() {
     crewPick.sort((a, b) => ["Serienschöpfer", "Regie"].indexOf(b.role) - ["Serienschöpfer", "Regie"].indexOf(a.role) || (b.eps || 0) - (a.eps || 0));
     const cast = (c.cast || []).slice(0, 40).map(p => ({ id: p.id, name: p.name, profile_path: p.profile_path,
       role: p.character || (p.roles || []).map(r => r.character).filter(Boolean).slice(0, 2).join(", "), eps: p.total_episode_count }));
-    const personTile = p => `<div class="person" data-pid="${p.id}"><div class="ph" ${ph(p.profile_path)}>${p.profile_path ? "" : "👤"}</div><b>${esc(p.name)}</b><span>${esc(p.role || "")}${p.eps ? ` · ${p.eps} Folgen` : ""}</span></div>`;
     $("#credBody").innerHTML = `<div class="dbody">
       <h2>👥 ${esc(d.title || d.name)}</h2>
       ${crewPick.length ? `<h3>Macher</h3><div class="people">${crewPick.slice(0, 8).map(personTile).join("")}</div>` : ""}
@@ -1838,8 +1968,9 @@ async function openCredits() {
   } catch (e) { $("#credBody").innerHTML = `<div class="dbody"><p>${esc(errorText(e))}</p><div class="actions"><button data-cact="close">Schließen</button></div></div>`; }
 }
 let personState = null;
-async function openPerson(pid) {
-  credStack.push($("#credBody").innerHTML);
+async function openPerson(pid, fresh = false) {
+  if (fresh || !$("#credDlg").open) { credStack = []; if (!$("#credDlg").open) $("#credDlg").showModal(); }
+  else credStack.push($("#credBody").innerHTML);
   $("#credBody").innerHTML = "<div class='dbody'>Lade …</div>";
   $("#credBody").scrollTop = 0;
   try {
@@ -1860,7 +1991,7 @@ async function openPerson(pid) {
 }
 function renderPerson() {
   const { p, items, infos, all, sort } = personState;
-  const meta = [p.known_for_department === "Acting" ? "Schauspiel" : p.known_for_department === "Directing" ? "Regie" : p.known_for_department === "Writing" ? "Drehbuch" : p.known_for_department,
+  const meta = [deptName(p.known_for_department),
     p.birthday && `geb. ${fmtDate(p.birthday)}`, p.place_of_birth].filter(Boolean).join(" · ");
   let rows = items.map((it, i) => ({ it, info: infos ? infos[i] : null }));
   if (infos && !all) rows = rows.filter(r => activeOf(r.info).length);
@@ -1872,6 +2003,7 @@ function renderPerson() {
     <div class="filters">
       <button class="small ${all ? "" : "on"}" data-cact="mine">Auf meinen Diensten</button>
       <button class="small ${all ? "on" : ""}" data-cact="all">Alle Anbieter</button>
+      <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
     </div>
     <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders()))}` : "Prüfe Verfügbarkeit …"}</div>
@@ -1892,6 +2024,16 @@ $("#credDlg").addEventListener("click", e => {
     case "mine": personState.all = false; renderPerson(); break;
     case "all": personState.all = true; renderPerson(); break;
     case "sort": personState.sort = personState.sort === "pop" ? "new" : "pop"; renderPerson(); break;
+    case "follow": {
+      const p = personState.p;
+      if (follows.persons[p.id]) delete follows.persons[p.id];
+      else {
+        const rec = follows.persons[p.id] = { id: p.id, name: p.name, profile_path: p.profile_path, since: Date.now(), base: null };
+        checkPerson(rec).then(saveFollows).catch(() => {});   // Ausgangsstand merken
+        toast(`Du folgst ${p.name} – neue Titel auf deinen Diensten erscheinen unter 🔔.`);
+      }
+      saveFollows(); renderPerson(); break;
+    }
   }
 });
 
@@ -1922,7 +2064,7 @@ document.addEventListener("keydown", e => {
 // ================= Zufall: nur „Wie viel Zeit?“ und 3 Vorschläge =================
 async function rollDice() {
   const status = $("#rndStatus"), out = $("#rndResult");
-  out.innerHTML = ""; status.textContent = "Würfle …";
+  out.classList.add("busy"); status.textContent = "Würfle …";
   const t = state.opts.rndTime;
   const RT = { 20: { tv: [12, 30] }, 45: { tv: [31, 65] }, 90: { movie: [60, 90] }, 120: { movie: [60, 120] } };
   try {
@@ -1956,6 +2098,7 @@ async function rollDice() {
     out.innerHTML = picks.map(p => cardHTML(p.it, p.info)).join("");
     status.textContent = picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
   } catch (e) { status.textContent = errorText(e); }
+  finally { out.classList.remove("busy"); }
 }
 function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
 $("#btnRandom").addEventListener("click", () => {
@@ -1987,24 +2130,52 @@ async function loadCatGenres() {
     $("#catGenres").innerHTML = list.map(g => `<label><input type="checkbox" value="${g.id}">${esc(g.name)}</label>`).join("");
   } catch (e) { $("#catGenres").innerHTML = `<span class="help">${esc(errorText(e))}</span>`; }
 }
+const EMOJI_SUGGEST = ["🎄", "🧙", "⚔️", "🧛", "🧟", "🤖", "👽", "🏰", "🌀", "💘", "🏫", "🐾", "⏳", "🍜", "🚓", "🏴‍☠️"];
+const nrm = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+function lev(a, b) {
+  const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+  for (let j = 1; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[m][n];
+}
+// Ähnlich geschrieben? (family / familie / família)
+function isVariant(a, b) {
+  const x = nrm(a), y = nrm(b);
+  if (x === y) return true;
+  if (x.includes(" ") !== y.includes(" ")) return false;
+  const short = Math.min(x.length, y.length);
+  return short >= 4 && lev(x, y) <= (short >= 6 ? 2 : 1);
+}
+const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
+const firstGrapheme = x => { if (!x) return ""; try { return [...new Intl.Segmenter().segment(x)][0].segment; } catch { return [...x][0]; } };
+let kwLast = [], kwGroup = [];
 function openCatDialog() {
   $("#catType").value = "all"; $("#catFine").open = false;
-  $("#catName").value = ""; catNameTouched = false;
-  $("#kwInput").value = ""; $("#kwResults").innerHTML = ""; $("#catLang").value = "";
-  kwChosen = []; renderKwChosen(); renderExistingCats();
+  $("#catName").value = ""; catNameTouched = false; $("#catEmojiIn").value = "";
+  $("#kwInput").value = ""; $("#kwResults").innerHTML = ""; $("#catLang").value = ""; $("#kwNote").textContent = "";
+  $("#emojiPick").innerHTML = EMOJI_SUGGEST.map(e => `<button type="button" data-emo="${e}">${e}</button>`).join("");
+  kwChosen = []; kwLast = []; kwGroup = []; renderKwChosen(); renderExistingCats();
   $("#catDlg").showModal();
   loadCatGenres();
 }
+$("#emojiPick").addEventListener("click", e => { const b = e.target.closest("[data-emo]"); if (b) $("#catEmojiIn").value = b.dataset.emo; });
 $("#catType").addEventListener("change", loadCatGenres);
 $("#catName").addEventListener("input", () => { catNameTouched = true; });
 function renderExistingCats() {
   $("#catExistingWrap").hidden = !customCats.length;
-  $("#catExisting").innerHTML = customCats.map(c => `<button class="small" data-del="${esc(c.id)}">${esc(c.name)}${c.type === "all" ? "" : ` (${typeName(c.type)})`} ✕</button>`).join("");
+  $("#catExisting").innerHTML = customCats.map(c => `<button class="small" data-del="${esc(c.id)}">${c.emoji ? esc(c.emoji) + " " : ""}${esc(c.name)}${c.type === "all" ? "" : ` (${typeName(c.type)})`} ✕</button>`).join("");
 }
 function renderKwChosen() {
   $("#kwChosen").innerHTML = kwChosen.map(k => `<button class="small on" data-kwdel="${k.id}">${esc(k.name)} ✕</button>`).join("");
-  if (!catNameTouched) $("#catName").value = kwChosen.map(k => k.name.charAt(0).toUpperCase() + k.name.slice(1)).join(" + ");
+  if (!catNameTouched) {
+    const heads = [];
+    for (const k of kwChosen) if (!heads.some(h => isVariant(h, k.name) || nrm(k.name).startsWith(nrm(h).slice(0, 4)))) heads.push(k.name);
+    $("#catName").value = heads.slice(0, 2).map(cap).join(" + ") + (heads.length > 2 ? " …" : "");
+  }
 }
+function markResults() { $$("#kwResults [data-kwadd]").forEach(b => b.classList.toggle("on", kwChosen.some(k => k.id === Number(b.dataset.kwadd)))); }
+function addKw(list) { for (const k of list) if (!kwChosen.some(x => x.id === k.id)) kwChosen.push({ id: k.id, name: k.name }); renderKwChosen(); markResults(); }
 async function searchKeywords() {
   const q = $("#kwInput").value.trim(); if (!q) return;
   const t = $("#catType").value === "tv" ? "tv" : "movie";
@@ -2015,24 +2186,37 @@ async function searchKeywords() {
     if (!list.length) { $("#kwResults").innerHTML = "<span class='help'>Kein Stichwort gefunden – englisch versuchen.</span>"; return; }
     const count = (k, tt) => tmdb("/discover/" + tt, { with_keywords: k.id, include_adult: false }).then(r => r.total_results || 0).catch(() => 0);
     const counts = await Promise.all(list.map(async k => $("#catType").value === "all" ? (await count(k, "movie")) + (await count(k, "tv")) : count(k, t)));
+    const qn = nrm(q);
     const ranked = list.map((k, i) => ({ ...k, n: counts[i] })).filter(k => k.n > 0)
-      .sort((a, b) => (b.name.toLowerCase() === q.toLowerCase()) - (a.name.toLowerCase() === q.toLowerCase()) || b.n - a.n);
+      .sort((a, b) => (nrm(b.name) === qn) - (nrm(a.name) === qn) || b.n - a.n);
+    kwLast = ranked;
+    const stem = qn.slice(0, Math.max(4, qn.length - 2));
+    kwGroup = ranked.filter(k => { const w = nrm(k.name).split(/\s+/)[0]; return w.startsWith(stem) || isVariant(w, qn); });
+    const sum = kwGroup.reduce((a, k) => a + k.n, 0);
     $("#kwResults").innerHTML = ranked.length
-      ? ranked.slice(0, 15).map(k => `<button class="small" data-kwadd="${k.id}" data-name="${esc(k.name)}">+ ${esc(k.name)} <span class="note">(${k.n.toLocaleString("de-DE")})</span></button>`).join("")
+      ? (kwGroup.length >= 2 ? `<button class="small inc" data-kwall="1">+ alle ${kwGroup.length} zu „${esc(q)}“ zusammenfassen <span class="note">(bis ${sum.toLocaleString("de-DE")})</span></button>` : "")
+        + ranked.slice(0, 20).map(k => `<button class="small" data-kwadd="${k.id}">+ ${esc(k.name)} <span class="note">(${k.n.toLocaleString("de-DE")})</span></button>`).join("")
       : "<span class='help'>Diese Stichwörter haben keine Titel – anderes Wort versuchen.</span>";
+    markResults();
   } catch (e) { $("#kwResults").innerHTML = `<span class="help">${esc(errorText(e))}</span>`; }
 }
 $("#kwSearch").addEventListener("click", searchKeywords);
 $("#kwInput").addEventListener("keydown", e => { if (e.key === "Enter") searchKeywords(); });
 $("#kwResults").addEventListener("click", e => {
+  if (e.target.closest("[data-kwall]")) {
+    addKw(kwGroup);
+    $("#kwNote").textContent = `${kwGroup.length} Stichwörter zusammengefasst. Grün = eines davon passt, Rot = keines davon darf vorkommen. Einzelne mit ✕ entfernen.`;
+    return;
+  }
   const b = e.target.closest("[data-kwadd]"); if (!b) return;
-  const id = Number(b.dataset.kwadd);
-  if (!kwChosen.some(k => k.id === id)) kwChosen.push({ id, name: b.dataset.name });
-  renderKwChosen();
+  const k = kwLast.find(x => x.id === Number(b.dataset.kwadd)); if (!k) return;
+  const vars = kwLast.filter(o => o.id !== k.id && isVariant(o.name, k.name) && !kwChosen.some(c => c.id === o.id));
+  addKw([k, ...vars]);
+  $("#kwNote").textContent = vars.length ? `Automatisch dazugenommen (ähnlich geschrieben): ${vars.map(v => v.name).join(", ")} – mit ✕ entfernen.` : "";
 });
 $("#kwChosen").addEventListener("click", e => {
   const b = e.target.closest("[data-kwdel]"); if (!b) return;
-  kwChosen = kwChosen.filter(k => k.id !== Number(b.dataset.kwdel)); renderKwChosen();
+  kwChosen = kwChosen.filter(k => k.id !== Number(b.dataset.kwdel)); renderKwChosen(); markResults();
 });
 $("#catExisting").addEventListener("click", e => {
   const b = e.target.closest("[data-del]"); if (!b) return;
@@ -2049,8 +2233,8 @@ $("#catSave").addEventListener("click", () => {
   if (!genres.length && !kwChosen.length && !lang) { alert("Bitte mindestens ein Stichwort wählen (oder unter „Feinere Auswahl“ ein Genre bzw. eine Sprache)."); return; }
   const list = t === "all" ? genreCache.movie : genreCache[t];
   const gNames = (list || []).filter(g => genres.includes(g.id)).map(g => g.name);
-  const name = $("#catName").value.trim() || [...kwChosen.map(k => k.name), ...gNames].join(" + ") || "Eigene";
-  const c = { id: "c" + Date.now(), name, type: t, genres, keywords: kwChosen, lang };
+  const name = $("#catName").value.trim() || [...kwChosen.map(k => k.name), ...gNames].slice(0, 2).join(" + ") || "Eigene";
+  const c = { id: "c" + Date.now(), name, emoji: firstGrapheme($("#catEmojiIn").value.trim()), type: t, genres, keywords: kwChosen, lang };
   customCats.push(c);
   store.set("su_customcats", customCats);
   state.gsel[c.id] = 1; store.set("su_gsel", state.gsel);
@@ -2058,7 +2242,8 @@ $("#catSave").addEventListener("click", () => {
 });
 
 // ================= Sichern & Laden =================
-const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios"];
+const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
+  "su_progress", "su_follow", "su_news", "su_hiddencats", "su_catorder"];
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -2107,6 +2292,9 @@ function updateCounts() {
   const nw = Object.keys(watch).length, ns = Object.keys(seen).length;
   $("#cntWatch").textContent = nw ? `(${nw})` : "";
   $("#cntSeen").textContent = ns ? `(${ns})` : "";
+  const unread = news.filter(n => !n.read).length;
+  $("#newsBadge").textContent = unread > 99 ? "99+" : unread;
+  $("#newsBadge").hidden = !unread;
 }
 function renderProvBar() {
   const gs = selectedGroups();
@@ -2117,27 +2305,46 @@ function renderProvBar() {
       <img src="${IMG}w92${esc(g.logo)}" alt="${esc(g.name)}"><i>${st === 1 ? "✓" : st === 2 ? "⊘" : ""}</i></button>`;
   }).join("");
 }
-const SEEN_LABEL = { hide: "Gesehene: aus", show: "Gesehene: mit", only: "Gesehene: nur" };
+const SEEN_LABEL = { hide: "👁 aus", show: "👁 mit", only: "👁 nur" };
 function renderNav() {
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === state.view));
+  const v = state.view;
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   $("#tabMore").textContent = MORE_LABEL[state.more];
   $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
-  $("#ctlDiscover").hidden = state.view !== "discover";
-  $("#ctlMore").hidden = state.view !== "more";
-  $("#ctlSeen").hidden = state.view !== "seen";
-  $("#ctlWorth").hidden = state.view !== "worth";
-  $("#grid").hidden = state.view === "stats";
-  $("#stats").hidden = state.view !== "stats";
+  $("#typeSeg").hidden = v === "people";
+  $("#provBar").hidden = v !== "discover" || state.searchOpen;
+  $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
+  $("#btnSearch").hidden = v !== "discover" || state.searchOpen;
+  const studioOpen = v === "more" && state.more === "studio" && !!state.studio;
+  $("#moreMineWrap").hidden = !(v === "more" && (state.more === "trend" || studioOpen));
+  $("#studioBack").hidden = !studioOpen;
+  $("#studioFollow").hidden = !studioOpen;
+  if (studioOpen) {
+    const fol = follows.studios[state.studio.kind + ":" + state.studio.id];
+    $("#studioFollow").textContent = fol ? "⭐ Gefolgt" : "☆ Folgen";
+    $("#studioFollow").classList.toggle("on", !!fol);
+  }
+  $("#listSort").hidden = v !== "seen";
+  $("#peopleSearch").hidden = v !== "people";
+  $("#ctlDiscover").hidden = v !== "discover";
+  $("#ctlMore").hidden = v !== "more";
+  $("#ctlWorth").hidden = v !== "worth";
+  $("#grid").hidden = v === "stats";
+  $("#stats").hidden = v !== "stats";
   $("#grid").classList.toggle("list", state.opts.layout === "list");
   $("#btnLayout").textContent = state.opts.layout === "list" ? "▦" : "☰";
   $("#sortSeg").innerHTML = Object.entries(SORTS).map(([k, s]) => {
     const on = state.sort.key === k && !state.query;
     return `<button data-sort="${k}" class="${on ? "on" : ""}">${s.label(on ? state.sort.dir : s.def)}</button>`;
   }).join("");
-  const hasSel = Object.keys(state.gsel).length > 0;
-  $("#cats").innerHTML = visibleCats()
-    .map(c => { const st = state.gsel[c.id]; return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}" data-help="1× = nur das (grün), 2× = ohne das (rot), 3× = aus. Mehrere grüne müssen alle passen.">${esc(catName(c))}</button>`; })
-    .join("") + (hasSel ? `<button class="add" data-cat="__reset">✕ zurücksetzen</button>` : "") + `<button class="add" data-cat="__add">+ Kategorie</button>`;
+  const hasSel = Object.keys(state.gsel).length > 0, emo = state.opts.catEmoji;
+  $("#cats").classList.toggle("emo", emo);
+  $("#cats").innerHTML = visibleCats().map(c => {
+    const st = state.gsel[c.id], nm = catName(c);
+    return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}" title="${esc(nm)}" data-help="${esc(nm)}: 1× = nur das (grün), 2× = ohne das (rot), 3× = aus. Mehrere grüne müssen alle passen.">${esc(emo && c.emoji ? c.emoji : nm)}</button>`;
+  }).join("")
+    + (hasSel ? `<button class="add" data-cat="__reset" data-help="Kategorie-Auswahl zurücksetzen">✕${emo ? "" : " zurücksetzen"}</button>` : "")
+    + `<button class="add" data-cat="__add" data-help="Eigene Kategorie anlegen">+${emo ? "" : " Kategorie"}</button>`;
   if (state.groups.length) { renderProvBar(); fillWorthProviders(); }
   $("#optMin").value = String(state.opts.minVote);
   $("#optDays").value = String(state.opts.days);
@@ -2148,9 +2355,7 @@ function renderNav() {
   $$("#moreSeg button").forEach(b => b.classList.toggle("on", b.dataset.more === state.more));
   $$("#kinoSeg button").forEach(b => b.classList.toggle("on", b.dataset.kino === state.kino));
   $("#kinoSeg").hidden = state.more !== "kino";
-  $("#moreMineWrap").hidden = state.more === "kino" || (state.more === "studio" && !state.studio);
   $("#moreMine").checked = state.opts.moreMine;
-  $("#studioBack").hidden = !(state.more === "studio" && state.studio);
   $("#studioSearchRow").hidden = !(state.more === "studio" && !state.studio);
   $("#listSort").value = state.opts.listSort;
   $("#worthSince").value = state.opts.worthSince;
@@ -2162,6 +2367,7 @@ function loadView(reset = true) {
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
   if (state.view === "more") return loadMore(reset);
+  if (state.view === "people") return loadPeople();
   if (state.view === "watch") return loadWatch();
   if (state.view === "seen") return loadSeen();
   if (state.view === "worth") return loadWorth(reset);
@@ -2197,7 +2403,7 @@ $("#sortSeg").addEventListener("click", e => {
   if (state.sort.key === k && !state.query) { if (s.fixed) return; state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc"; }
   else state.sort = { key: k, dir: s.def };
   store.set("su_sort", state.sort);
-  state.query = ""; $("#search").value = "";
+  state.query = ""; $("#search").value = ""; state.searchOpen = false;
   renderNav(); loadView(true);
 });
 $("#provBar").addEventListener("click", e => {
@@ -2214,7 +2420,7 @@ $("#cats").addEventListener("click", e => {
   if (id === "__reset") state.gsel = {};
   else { const st = state.gsel[id] || 0; if (st === 2) delete state.gsel[id]; else state.gsel[id] = st + 1; }
   store.set("su_gsel", state.gsel);
-  state.query = ""; $("#search").value = "";
+  state.query = ""; $("#search").value = ""; state.searchOpen = false;
   renderNav(); loadView(true);
 });
 $("#optSeenMode").addEventListener("click", () => {
@@ -2250,6 +2456,8 @@ $("#search").addEventListener("input", e => {
 function gridClick(e) {
   const star = e.target.closest(".stars span");
   if (star) { e.stopPropagation(); rateFromStar(star); dirty = false; return; }
+  const person = e.target.closest(".person");
+  if (person) { openPerson(Number(person.dataset.pid), true); return; }
   const c = e.target.closest(".card");
   if (c) openDetail(c.dataset.type, Number(c.dataset.id));
 }
@@ -2263,6 +2471,324 @@ $("#more").addEventListener("click", () => {
   else if (state.query) loadSearch(false);
   else loadDiscover(false);
 });
+
+// ================= Serien-Fortschritt (Folgen abhaken) =================
+const range = (a, b) => Array.from({ length: Math.max(0, b - a + 1) }, (_, i) => a + i);
+const lastKey = d => (d.last_episode_to_air ? `${d.last_episode_to_air.season_number}:${d.last_episode_to_air.episode_number}` : "");
+// Wie viele Folgen jeder Staffel sind schon erschienen?
+function airedPerSeason(d) {
+  const le = d.last_episode_to_air;
+  let before = 0;
+  return (d.seasons || []).filter(x => x.season_number > 0).map(x => {
+    const n = x.episode_count || 0;
+    let aired = n;
+    if (!le) aired = d.first_air_date && daysUntil(d.first_air_date) <= 0 ? n : 0;
+    else if (x.season_number > le.season_number) aired = 0;
+    else if (x.season_number === le.season_number)   // manche Anime zählen Folgen staffelübergreifend durch
+      aired = le.episode_number > n ? Math.max(0, Math.min(n, le.episode_number - before)) : le.episode_number;
+    before += n;
+    return { s: x.season_number, n, aired, name: x.name };
+  });
+}
+function progressStats(k, d) {
+  const p = progress[k], per = airedPerSeason(d), flat = [];
+  for (const x of per) { const w = new Set(p?.eps?.[x.s] || []); for (let e = 1; e <= x.aired; e++) flat.push({ s: x.s, e, w: w.has(e) }); }
+  let lastW = -1; flat.forEach((f, i) => { if (f.w) lastW = i; });
+  const nx = flat.slice(lastW + 1).find(f => !f.w);
+  return { per, aired: flat.length, watched: flat.filter(f => f.w).length, next: nx ? { s: nx.s, e: nx.e } : null };
+}
+function progressSummary(k, d) {
+  const st = progressStats(k, d);
+  if (!st.aired) return "📺 Fortschritt – noch keine Folgen erschienen";
+  if (!st.watched) return `📺 Fortschritt – ${st.aired} Folgen zum Abhaken`;
+  if (st.watched >= st.aired) return `📺 Alle ${st.aired} Folgen gesehen ✓`;
+  return `📺 ${st.watched}/${st.aired} gesehen · noch ${st.aired - st.watched}${st.next ? ` · weiter mit S${st.next.s}E${st.next.e}` : ""}`;
+}
+function progressHTML(k, d) {
+  const p = progress[k];
+  const rows = airedPerSeason(d).map(x => {
+    const w = new Set(p?.eps?.[x.s] || []);
+    const cnt = [...w].filter(e => e <= x.n).length;
+    const all = x.aired > 0 && range(1, x.aired).every(e => w.has(e));
+    const boxes = range(1, x.n).map(e => {
+      const un = e > x.aired;
+      return `<button class="ep${w.has(e) ? " w" : ""}${un ? " u" : ""}" data-s="${x.s}" data-e="${e}"${un ? ' disabled title="noch nicht erschienen"' : ""}>${e}</button>`;
+    }).join("");
+    return `<div class="shead"><b>${esc(x.name || "Staffel " + x.s)}</b><span class="note">${cnt}/${x.n}</span>
+      ${x.aired ? `<button class="small" data-sall="${x.s}">${all ? "alle ✕" : "alle ✓"}</button>` : ""}</div><div class="eps">${boxes}</div>`;
+  }).join("");
+  const groups = (d.episode_groups?.results || []).length;
+  return rows + `<div class="note">Tippen = Folge abhaken · lange drücken = bis hierhin alles gesehen.${groups ? " Gezählt wird nach der TMDB-Standard-Einteilung." : ""}</div>`;
+}
+function progressDone(k, d, st) {
+  if (!st.aired || st.watched < st.aired) return "";
+  if (["Ended", "Canceled"].includes(d.status))
+    return seen[k] ? `<div class="note good">Komplett gesehen ✓</div>` : `<div class="btnrow"><button class="small" data-act="seen">✓ Ganze Serie als gesehen markieren</button></div>`;
+  return `<div class="note good">Du bist auf dem neuesten Stand – neue Folgen melde ich unter 🔔.</div>`;
+}
+function progressBlock(k, d) {
+  const st = progressStats(k, d);
+  return `<details class="seasons" id="dProg"><summary id="dProgSum">${esc(progressSummary(k, d))}</summary>
+    <div class="progbar"><div id="dProgBar" style="width:${st.aired ? (st.watched / st.aired) * 100 : 0}%"></div></div>
+    <div id="dProgBody">${progressHTML(k, d)}</div><div id="dProgDone">${progressDone(k, d, st)}</div></details>`;
+}
+function refreshProg() {
+  const k = detailKey, d = detailCache.get(k);
+  if (!d || !$("#dProg")) return;
+  const st = progressStats(k, d);
+  $("#dProgSum").textContent = progressSummary(k, d);
+  $("#dProgBar").style.width = (st.aired ? (st.watched / st.aired) * 100 : 0) + "%";
+  $("#dProgBody").innerHTML = progressHTML(k, d);
+  $("#dProgDone").innerHTML = progressDone(k, d, st);
+}
+function ensureProg(k, d) {
+  if (!progress[k]) progress[k] = { ...record(itemCache.get(k)), eps: {}, started: Date.now(), knownLast: lastKey(d) };
+  return progress[k];
+}
+function setSeasonEps(k, s, list) {
+  const p = progress[k];
+  if (list.length) p.eps[s] = [...new Set(list)].sort((a, b) => a - b); else delete p.eps[s];
+  p.updated = Date.now();
+}
+function afterProg(k) {
+  if (progress[k] && !Object.keys(progress[k].eps).length) delete progress[k];
+  saveProgress(); dirty = true; refreshProg();
+}
+function toggleEp(s, e) {
+  const k = detailKey, p = ensureProg(k, detailCache.get(k)), cur = p.eps[s] || [];
+  setSeasonEps(k, s, cur.includes(e) ? cur.filter(x => x !== e) : [...cur, e]);
+  afterProg(k);
+}
+function toggleSeason(s) {
+  const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d);
+  const x = airedPerSeason(d).find(y => y.s === s), cur = p.eps[s] || [];
+  const all = range(1, x.aired).every(e => cur.includes(e));
+  setSeasonEps(k, s, all ? [] : range(1, x.aired));
+  afterProg(k);
+}
+function markUpTo(s, e) {
+  const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d);
+  for (const x of airedPerSeason(d)) {
+    if (x.s < s) setSeasonEps(k, x.s, range(1, x.aired));
+    else if (x.s === s) setSeasonEps(k, x.s, [...(p.eps[x.s] || []), ...range(1, e)]);
+  }
+  afterProg(k);
+  toast(`Bis S${s}E${e} als gesehen markiert`);
+}
+// langes Drücken auf eine Folge = bis hierhin abhaken
+let epTimer = null, epLong = false;
+$("#detail").addEventListener("pointerdown", e => {
+  const b = e.target.closest(".ep");
+  if (!b || b.disabled) return;
+  epLong = false;
+  epTimer = setTimeout(() => { epLong = true; if (navigator.vibrate) navigator.vibrate(20); markUpTo(Number(b.dataset.s), Number(b.dataset.e)); }, 550);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#detail").addEventListener(ev, () => clearTimeout(epTimer)));
+$("#detailBody").addEventListener("scroll", () => clearTimeout(epTimer), { passive: true });
+
+// ================= Personen-Reiter =================
+const knownFor = p => [deptName(p.known_for_department), (p.known_for || []).map(k => k.title || k.name).filter(Boolean)[0]].filter(Boolean).join(" · ");
+async function loadPeople() {
+  const run = ++state.run;
+  $("#more").hidden = true;
+  const q = state.pquery;
+  const fp = Object.values(follows.persons), fs = Object.values(follows.studios);
+  let html = "";
+  if (!q && (fp.length || fs.length)) html += `<div class="block"><h3>⭐ Du folgst</h3>
+    ${fp.length ? `<div class="people">${fp.map(p => personTile({ ...p, role: "" })).join("")}</div>` : ""}
+    ${fs.length ? `<div class="studios" style="margin-top:10px">${fs.map(s => studioTile(s)).join("")}</div>` : ""}</div>`;
+  $("#grid").innerHTML = html;
+  setStatus(q ? `Suche „${q}“ …` : "Lade beliebte Personen …");
+  try {
+    const r = q ? await tmdb("/search/person", { query: q, language: LANG }) : await tmdb("/person/popular", { language: LANG });
+    if (run !== state.run) return;
+    const list = r.results.filter(p => !p.adult);
+    html += `<div class="block"><h3>${q ? "Treffer" : "Gerade beliebt"}</h3>${list.length
+      ? `<div class="people">${list.map(p => personTile({ id: p.id, name: p.name, profile_path: p.profile_path, role: knownFor(p) })).join("")}</div>`
+      : "<div class='help'>Niemand gefunden.</div>"}</div>`;
+    $("#grid").innerHTML = html;
+    setStatus(q ? `${list.length} Personen für „${q}“` : "Person antippen für Infos und Titel – dort kannst du ihr auch folgen.");
+  } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
+}
+let peopleTimer;
+$("#peopleSearch").addEventListener("input", e => {
+  clearTimeout(peopleTimer);
+  peopleTimer = setTimeout(() => { state.pquery = e.target.value.trim(); loadPeople(); }, 450);
+});
+
+// ================= Suche, Studio folgen, Scrollen =================
+$("#btnSearch").addEventListener("click", () => { state.searchOpen = true; renderNav(); $("#search").focus(); });
+$("#searchClose").addEventListener("click", () => {
+  const had = state.query;
+  state.searchOpen = false; state.query = ""; $("#search").value = "";
+  renderNav(); if (had) loadView(true);
+});
+$("#studioFollow").addEventListener("click", () => {
+  const s = state.studio, k = s.kind + ":" + s.id;
+  if (follows.studios[k]) delete follows.studios[k];
+  else {
+    const rec = follows.studios[k] = { kind: s.kind, id: s.id, name: s.name, logo: s.logo, since: Date.now(), base: null };
+    checkStudio(rec).then(saveFollows).catch(() => {});
+    toast(`Du folgst ${s.name} – neue Titel auf deinen Diensten erscheinen unter 🔔.`);
+  }
+  saveFollows(); renderNav();
+});
+// Beim Runterscrollen verschwindet die Reiter-Zeile, beim Hochscrollen kommt sie wieder
+let lastY = 0, navToggled = 0;
+addEventListener("scroll", () => {
+  const y = scrollY, nav = $("#nav"), now = Date.now();
+  if (now - navToggled < 400) { lastY = y; return; }   // Seite springt beim Ein-/Ausblenden kurz – das ignorieren
+  const hidden = nav.classList.contains("scrolled");
+  if (!hidden && y > lastY + 12 && y > 200) { nav.classList.add("scrolled"); navToggled = now; }
+  else if (hidden && (y < lastY - 40 || y < 120)) { nav.classList.remove("scrolled"); navToggled = now; }
+  if (Math.abs(y - lastY) > 12 || y < 120) lastY = y;
+}, { passive: true });
+
+// ================= Neuigkeiten (🔔) =================
+function addNews(n) {
+  const nid = `${n.kind}:${n.type}:${n.id}:${n.text}`;
+  if (news.some(x => x.nid === nid)) return;
+  news.unshift({ ...n, nid, at: Date.now(), read: false });
+  news = news.slice(0, 100);
+  saveNews();
+}
+function renderNews() {
+  const last = Number(localStorage.getItem("su_newscheck") || 0);
+  $("#newsInfo").textContent = (last ? `Zuletzt geprüft: ${new Date(last).toLocaleString("de-DE")}. ` : "")
+    + `Du folgst ${Object.keys(follows.persons).length} Personen und ${Object.keys(follows.studios).length} Studios · ${Object.keys(progress).length} Serien mit Fortschritt.`;
+  $("#newsList").innerHTML = news.length ? news.map(n => `<div class="news${n.read ? "" : " unread"}" data-type="${n.type}" data-id="${n.id}">
+      ${n.poster ? `<img src="${IMG}w92${esc(n.poster)}" alt="">` : ""}
+      <div><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="when">${new Date(n.at).toLocaleDateString("de-DE")}</div></div></div>`).join("")
+    : "<div class='help'>Noch nichts Neues. Folge Personen oder Studios (👤 bzw. 🏢), hake bei Serien Folgen ab oder merke dir Titel – dann melde ich hier, wenn sich etwas tut.</div>";
+}
+$("#btnNews").addEventListener("click", () => {
+  renderNews(); $("#newsDlg").showModal();
+  news.forEach(n => (n.read = true)); saveNews();
+});
+$("#newsClose").addEventListener("click", () => $("#newsDlg").close());
+$("#newsClear").addEventListener("click", () => { news = []; saveNews(); renderNews(); });
+$("#newsCheck").addEventListener("click", async () => {
+  $("#newsCheck").disabled = true; $("#newsCheck").textContent = "Prüfe …";
+  providerCache.clear(); detailCache.clear();
+  await checkNews(true);
+  $("#newsCheck").disabled = false; $("#newsCheck").textContent = "Jetzt prüfen";
+  renderNews(); news.forEach(n => (n.read = true)); saveNews();
+});
+$("#newsList").addEventListener("click", e => {
+  const n = e.target.closest(".news"); if (!n) return;
+  $("#newsDlg").close(); openDetail(n.dataset.type, Number(n.dataset.id));
+});
+const creditOk = r => (r.media_type === "movie" || r.media_type === "tv")
+  && !(r.genre_ids || []).some(g => g === 10767 || g === 10763)
+  && !/^(self|himself|herself)\b/i.test(r.character || "");
+async function checkPerson(p) {
+  const c = await tmdb(`/person/${p.id}/combined_credits`, { language: LANG });
+  const all = [...(c.cast || []), ...(c.crew || [])].filter(creditOk);
+  const keys = [...new Set(all.map(r => keyOf(r.media_type, r.id)))];
+  const recent = [...new Map(all.filter(r => { const dt = r.release_date || r.first_air_date; return !dt || daysUntil(dt) > -3 * 365; })
+    .map(r => [keyOf(r.media_type, r.id), r])).values()].slice(0, 30);
+  const infos = await Promise.all(recent.map(r => titleProviders(r.media_type, r.id).catch(() => null)));
+  const avail = recent.filter((r, i) => mineOf(infos[i]).length).map(r => keyOf(r.media_type, r.id));
+  if (!p.base) { p.base = avail; p.known = keys; return; }   // erster Durchlauf: nur Ausgangsstand merken
+  recent.forEach((r, i) => {
+    const k = keyOf(r.media_type, r.id), it = norm(r);
+    if (avail.includes(k) && !p.base.includes(k))
+      addNews({ kind: "person", type: it.type, id: it.id, title: it.title, poster: it.poster, text: `Neu bei ${namesOf(mineOf(infos[i]))} – mit ${p.name}` });
+    else if (!(p.known || []).includes(k))
+      addNews({ kind: "person", type: it.type, id: it.id, title: it.title, poster: it.poster, text: `Neues Projekt mit ${p.name}${it.date ? " (" + fmtDate(it.date) + ")" : " (angekündigt)"}` });
+  });
+  p.base = [...new Set([...p.base, ...avail])]; p.known = keys;
+}
+async function checkStudio(s) {
+  const found = [];
+  for (const t of s.kind === "network" ? ["tv"] : ["movie", "tv"]) {
+    const r = await tmdb("/discover/" + t, {
+      language: LANG, watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION,
+      sort_by: dateField(t) + ".desc", [dateField(t) + ".lte"]: today(), [s.kind === "network" ? "with_networks" : "with_companies"]: s.id,
+    });
+    found.push(...r.results.slice(0, 20).map(x => norm(x, t)));
+  }
+  const keys = found.map(it => keyOf(it.type, it.id));
+  if (!s.base) { s.base = keys; return; }
+  for (const it of found) if (!s.base.includes(keyOf(it.type, it.id))) {
+    const info = await titleProviders(it.type, it.id).catch(() => null);
+    if (mineOf(info).length) addNews({ kind: "studio", type: it.type, id: it.id, title: it.title, poster: it.poster, text: `Neu bei ${namesOf(mineOf(info))} – von ${s.name}` });
+  }
+  s.base = [...new Set([...s.base, ...keys])];
+}
+async function checkEpisodes() {
+  const keys = new Set([...Object.keys(progress), ...Object.keys(watch)].filter(k => k.startsWith("tv:")));
+  for (const k of keys) {
+    const rec = progress[k] || watch[k], id = Number(k.split(":")[1]);
+    let d; try { d = await titleDetails("tv", id); } catch { continue; }
+    const cur = lastKey(d); if (!cur) continue;
+    if (!rec.knownLast) { rec.knownLast = cur; continue; }
+    if (rec.knownLast === cur) continue;
+    const [os, oe] = rec.knownLast.split(":").map(Number), le = d.last_episode_to_air;
+    rec.knownLast = cur;
+    if (!(le.season_number > os || (le.season_number === os && le.episode_number > oe))) continue;
+    let mine = [];
+    try {
+      const r = await tmdb(`/tv/${id}/season/${le.season_number}/watch/providers`);
+      const de = r.results?.[REGION] || {};
+      mine = [...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(x => x.provider_id).filter(x => state.selected.includes(x));
+    } catch { mine = mineOf(await titleProviders("tv", id).catch(() => null)); }
+    const where = mine.length ? ` – bei ${namesOf(mine)}` : " – noch nicht auf deinen Diensten";
+    const text = le.season_number > os && le.episode_number === 1 ? `Staffel ${le.season_number} ist gestartet${where}` : `Neue Folge S${le.season_number}E${le.episode_number}${where}`;
+    addNews({ kind: "ep", type: "tv", id, title: rec.title, poster: rec.poster, text });
+  }
+  saveProgress(); store.set("su_watch", watch);
+}
+let newsRunning = false;
+async function checkNews(force = false) {
+  const last = Number(localStorage.getItem("su_newscheck") || 0);
+  if (newsRunning || !getKey() || !state.groups.length || (!force && Date.now() - last < 6 * 3600000)) return;
+  newsRunning = true;
+  const n = state.opts.notify;
+  try {
+    if (n.ep) await checkEpisodes();
+    if (n.watch) { await Promise.all(Object.values(watch).map(async w => syncWatch(w, await titleProviders(w.type, w.id).catch(() => null)))); store.set("su_watch", watch); }
+    if (n.follow) {
+      for (const p of Object.values(follows.persons)) await checkPerson(p).catch(() => {});
+      for (const s of Object.values(follows.studios)) await checkStudio(s).catch(() => {});
+      saveFollows();
+    }
+    localStorage.setItem("su_newscheck", String(Date.now()));
+  } finally { newsRunning = false; updateCounts(); }
+}
+
+// ================= Kategorien verwalten & Benachrichtigungen (Einstellungen) =================
+function renderCatManage() {
+  $("#catEmoji").checked = state.opts.catEmoji;
+  const list = allCats();
+  $("#catManage").innerHTML = list.map((c, i) => `<div class="catrow">
+    <input type="checkbox" data-cvis="${esc(c.id)}" ${hiddenCats.includes(c.id) ? "" : "checked"}>
+    <span>${c.emoji ? esc(c.emoji) + " " : ""}${esc(catName(c))}${c.custom ? ' <span class="note">(eigene)</span>' : ""}</span>
+    <button class="small" data-cmove="${i}" data-dir="-1" ${i ? "" : "disabled"}>↑</button>
+    <button class="small" data-cmove="${i}" data-dir="1" ${i < list.length - 1 ? "" : "disabled"}>↓</button></div>`).join("");
+}
+$("#catManage").addEventListener("change", e => {
+  const id = e.target.dataset.cvis; if (!id) return;
+  hiddenCats = e.target.checked ? hiddenCats.filter(x => x !== id) : [...hiddenCats, id];
+  delete state.gsel[id]; store.set("su_gsel", state.gsel);
+  store.set("su_hiddencats", hiddenCats); renderNav();
+});
+$("#catManage").addEventListener("click", e => {
+  const b = e.target.closest("[data-cmove]"); if (!b) return;
+  const order = allCats().map(c => c.id), i = Number(b.dataset.cmove), j = i + Number(b.dataset.dir);
+  [order[i], order[j]] = [order[j], order[i]];
+  catOrder = order; store.set("su_catorder", catOrder);
+  renderCatManage(); renderNav();
+});
+$("#catRestore").addEventListener("click", () => {
+  hiddenCats = hiddenCats.filter(id => !BUILTIN.some(b => b.id === id));
+  catOrder = [];
+  store.set("su_hiddencats", hiddenCats); store.set("su_catorder", catOrder);
+  renderCatManage(); renderNav();
+});
+$("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.checked; saveOpts(); renderNav(); });
+[["#nEp", "ep"], ["#nFollow", "follow"], ["#nWatch", "watch"]].forEach(([sel, key]) =>
+  $(sel).addEventListener("change", e => { state.opts.notify[key] = e.target.checked; saveOpts(); }));
 
 // ================= Einstellungen =================
 let dialogSelection = null;
@@ -2281,6 +2807,8 @@ function renderProviderList() {
 async function openSettings() {
   $("#keyInput").value = getKey();
   $("#omdbInput").value = getOmdb();
+  renderCatManage();
+  $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
   dialogSelection = [...(state.selected || [])];
   $("#settings").showModal();
   await showProvidersInDialog();
@@ -2336,7 +2864,9 @@ $("#settingsSave").addEventListener("click", async () => {
   saveOpts();
   renderNav();
   loadView(true);
+  setTimeout(() => checkNews(), 2500);
 })();
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNews(); });
 </script>
 </body>
 </html>
