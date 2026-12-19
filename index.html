@@ -720,7 +720,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.2";
+const VERSION = "2.3";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2826,7 +2826,7 @@ $("#listChips").addEventListener("click", e => {
       saveWatch(); state.opts.watchFilter = "all";
     } else l.name = v.trim().slice(0, 40);
     saveLists();
-  } else state.opts[key] = id;
+  } else state.opts[key] = (state.opts[key] === id && id !== "all") ? "all" : id;   // nochmal antippen = zurück auf „Alle“
   saveOpts(); renderNav(); loadView(true);
 });
 optChange("#worthProv", t => state.opts.worthProv = t.value);
@@ -3205,6 +3205,7 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.3": ["Merkliste & Gesehen starten immer mit „Alle“; eine Liste oder einen Filter nochmal antippen schaltet zurück auf „Alle“"],
   "2.2": ["📱 App-Knopf unter deinen Diensten (Android): startet Prime Video, Disney+, Crunchyroll, WOW, Joyn, RTL+ oder HBO Max direkt in der App, der Titel wird zum Einfügen in die Suche kopiert",
           "„mehr ▾“ bei der Beschreibung steht jetzt in der Mitte",
           "Fehler behoben: Gesehen an/aus hat IMDb-Wertung und Auszeichnungen doppelt angezeigt",
@@ -3588,6 +3589,7 @@ $("#settingsSave").addEventListener("click", async () => {
 (async function init() {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   applyAccent();
+  state.opts.watchFilter = "all"; state.opts.seenFilter = "all";   // Merkliste & Gesehen starten immer mit „Alle“
   if (!localStorage.getItem("su_since")) localStorage.setItem("su_since", String(Date.now()));
   if (getKey() && state.selected?.length) localStorage.setItem("su_setupdone", "1");
   updateCounts();

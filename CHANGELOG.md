@@ -5,6 +5,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.3 – Filter an/aus
+- **Merkliste & Gesehen** starten immer mit „Alle“.
+- Eine **Liste oder einen Filter nochmal antippen** schaltet zurück auf „Alle“, ohne zurückscrollen.
+
 ## v2.2 – App-Knopf & Fehlerbehebung
 - **📱 App-Knopf** unter den eigenen Diensten im Titel-Fenster, nur auf Android:
   - Startet die installierte App: Prime Video, Disney+, Crunchyroll, WOW, Joyn, RTL+ oder HBO Max.
