@@ -5,6 +5,27 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.1 – Design & Entscheiden
+**Titel-Fenster**
+- **🎨 Posterfarbe:** Das Titel-Fenster übernimmt die Hauptfarbe des Posters für Hintergrund und Knöpfe. Abschalten geht in ⚙ → Farbe & App-Symbol.
+- **🎯 Ensemble-Radar:** Die Besetzung steht auf Ringen um das Poster. Je näher an der Mitte, desto mehr hast du von der Person schon gesehen. Eine Person antippen öffnet sie.
+
+**Merkliste & Gesehen**
+- **🖼 Poster-Wand** (Knopf 🖼): alle Poster als Wand, sortiert nach Jahr (bei vielen Jahren nach Jahrzehnt), Bewertung, Farbe (Regenbogen mit Farbgruppen), Datum oder A–Z. Beim Umsortieren fliegen die Poster an ihren neuen Platz. Zoomen geht mit − / ＋ oder zwei Fingern.
+- **Kategorien im Gesehen-Tab:** Eine Zeile mit deinen Kategorien zeigt z. B. alle gesehenen Horrorfilme. „+ Kategorie“ legt eine neue an, die auch in Entdecken erscheint. Für Stichwort-Kategorien lädt die App die Stichwörter einmalig nach.
+
+**Statistik**
+- **📅 Dein Leben in Filmen:** Ein Zeitstrahl nach Erscheinungsjahr mit Jahrzehnt-Kacheln. Lücken sind gelb markiert. „Lücke füllen“ zeigt die besten Filme dieses Jahrzehnts auf deinen Diensten.
+
+**Entscheiden (🎲)**
+- 🎲 öffnet jetzt ein Menü mit Zufall, Film-Duell und Filmabend.
+- **⚔️ Film-Duell:** Bis zu 16 Titel der Merkliste treten im K.-o.-System gegeneinander an, vom Viertelfinale bis zum Finale. Optional nur Titel auf deinen Diensten. Wenn du dich nicht entscheiden kannst, wählt der Zufall. Am Ende steht ein Sieger mit Konfetti.
+- **🍿 Filmabend:** 2–6 Personen, jede mit Lieblingsgenres (👍), No-Gos (🚫) und optional Lieblingsschauspielern. Die App sucht Titel auf deinen Diensten, die für alle passen, und zeigt bei jedem, warum. Runden lassen sich speichern und sind in der Sicherung enthalten.
+
+**Kleinigkeiten**
+- Das ✕ zum Löschen der Suche ist blau hinterlegt, damit man den Weg zurück sofort sieht.
+- Abo-Check: Der 🧮 Optimierer steht direkt neben „Neu bei …“. Die Sortierzeile passt auch auf schmale Handys mit großer Schrift.
+
 ## v3.0 – Rückblick, Heatmaps, Optimierer
 - **✨ Dein Jahr als Story:** In der Statistik oben steht „Dein Jahr 2026“. Wie bei einer Story tippst du durch die Karten: Filme und Folgen, Stunden, Genre des Jahres, Binge-Serie, stärkster Monat, Highlight, die Person, die du am häufigsten gesehen hast, Länder, erster und letzter Titel. Zum Schluss kommt ein Teilen-Knopf. Rechts tippen blättert weiter, links zurück, Halten pausiert.
 - **🟩 Folgen-Heatmap:** Im Titel-Fenster einer Serie zeigt „Folgen-Heatmap“ jede Folge als farbiges Kästchen nach TMDB-Bewertung, mit Staffel-Schnitt, bester und schwächster Folge. Gesehene Folgen haben einen weißen Rand.

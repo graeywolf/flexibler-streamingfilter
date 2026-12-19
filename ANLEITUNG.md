@@ -55,9 +55,10 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⇅ | Sortierung umkehren |
 | ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
+| 🖼 | Poster-Wand (Merkliste & Gesehen) |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
-| 🎲 | 3 Vorschläge passend zu deiner freien Zeit |
+| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell oder 🍿 Filmabend |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
 | 💬 | Feedback (im Fuß der App) |
@@ -87,6 +88,10 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
 - **Termine im Handy-Kalender:** Merkliste → 📅 → „.ics exportieren“ → Datei mit dem Kalender öffnen.
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
+- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → immer den lieberen Titel antippen, bis ein Sieger feststeht.
+- **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Genres antippen (1× 👍, 2× 🚫) → „Filme finden“.
+- **Welche Horrorfilme habe ich gesehen?** Gesehen → Kategorie „Horror“ antippen.
+- **Poster-Regenbogen:** Gesehen → 🖼 → „🌈 Farbe“.
 - **Lohnt sich die Serie bis zum Ende?** Serie öffnen → „🟩 Folgen-Heatmap“.
 - **Welches Abo als Nächstes?** Abo-Check → „🧮 Optimierer“ → Abo-Hopping-Plan.
 - **Dein Jahresrückblick:** Statistik → „✨ Dein Jahr …“ → durchtippen → am Ende teilen.
