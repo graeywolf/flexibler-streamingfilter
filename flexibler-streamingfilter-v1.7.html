@@ -271,6 +271,17 @@
   #rndResult .title { font-size: 12px; }
   #rndResult .meta { padding: 6px; }
   #rndResult .logos img { width: 18px; height: 18px; }
+  h1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hbtns button { padding: 5px 9px; }
+  .helpsec { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; margin: 6px 0; font-size: 14px; }
+  .helpsec summary { cursor: pointer; font-weight: 600; }
+  .helpsec ul { padding-left: 18px; margin: 6px 0; }
+  .helpsec li { margin: 3px 0; }
+  .symtab { display: grid; grid-template-columns: 34px 1fr; gap: 4px 8px; margin: 6px 0; align-items: baseline; }
+  .symtab b { text-align: center; }
+  .steps { padding-left: 20px; }
+  .steps li { margin: 6px 0; }
+  @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
   @media (max-width: 520px) {
     .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
     .detail .pthumb { width: 76px; }
@@ -285,6 +296,7 @@
 <header>
   <h1>Flexibler Streamingfilter</h1>
   <div class="hbtns">
+    <button id="btnHelp" data-help="Hilfe: Was die App kann und was die Symbole bedeuten.">ⓘ</button>
     <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst.">🔔<span class="badge" id="newsBadge" hidden></span></button>
     <button id="btnRandom" data-help="Zufallsvorschläge aus deiner aktuellen Auswahl – für Abende ohne Plan.">🎲</button>
     <button id="btnSettings" data-help="Schlüssel, Dienste, Sichern & Laden">⚙</button>
@@ -374,15 +386,16 @@
       <input id="worthFind" type="search" placeholder="Dienst suchen …" style="width:120px">
       <select id="worthProv" title="Dienst"></select>
       <button class="icon" id="worthInfoBtn" title="Was ist das?">ⓘ</button>
+      <a class="btnlink" id="worthJW" target="_blank" rel="noopener" style="padding:4px 9px;font-size:13px" data-help="Öffnet die Neuheiten-Seite des Dienstes bei JustWatch – dort steht, was wirklich neu hinzugekommen ist.">Neu dort ↗</a>
     </div>
     <div class="filters">
       <select id="worthSince">
         <option value="0">📅 gesamter Katalog</option>
-        <option value="30">≤ 30 T.</option>
-        <option value="60">≤ 60 T.</option>
-        <option value="90">≤ 90 T.</option>
-        <option value="365">≤ 1 Jahr</option>
-        <option value="last">seit ich ihn zuletzt hatte</option>
+        <option value="30">erschienen ≤ 30 T.</option>
+        <option value="60">erschienen ≤ 60 T.</option>
+        <option value="90">erschienen ≤ 90 T.</option>
+        <option value="365">erschienen ≤ 1 Jahr</option>
+        <option value="last">erschienen seit ich ihn zuletzt hatte</option>
       </select>
       <label class="tog" id="worthLastWrap" hidden>bis <input type="date" id="worthLast"></label>
       <select id="worthMin">
@@ -395,7 +408,8 @@
     <div class="infobox" id="worthInfo" hidden>
       <b>Abo-Check:</b> Wähle einen Dienst, den du gerade <i>nicht</i> hast. Gezeigt wird nur, was es <b>dort gibt, aber nicht auf deinen Diensten</b>,
       was du noch nicht gesehen hast und was die Mindestbewertung erfüllt. So siehst du, ob sich ein Monat Abo lohnt.
-      Der Zeitraum richtet sich nach dem Erscheinungsdatum – wann ein Titel beim Dienst dazukam, kennt TMDB nicht.
+      <br><b>Wichtig zum Zeitraum:</b> Er richtet sich nach dem <i>Erscheinungsdatum</i>, nicht danach, wann ein Titel beim Dienst dazukam – das kennt TMDB nicht.
+      Ein Kinofilm vom Sommer, der gerade erst bei WOW gelandet ist, fällt also aus „≤ 60 T.“ heraus. Was wirklich neu beim Dienst ist, zeigt „Neu dort ↗“ (JustWatch).
     </div>
   </div>
 </nav>
@@ -410,7 +424,7 @@
 <div id="toast" hidden></div>
 
 <footer>
-  Flexibler Streamingfilter v1.6<br>
+  Flexibler Streamingfilter v1.7<br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a><br>
@@ -573,6 +587,11 @@
   <div class="dlg" id="credBody"></div>
 </dialog>
 
+<!-- Hilfe / Willkommen / Was ist neu -->
+<dialog id="helpDlg">
+  <div class="dlg" id="helpBody"></div>
+</dialog>
+
 <!-- Neuigkeiten -->
 <dialog id="newsDlg">
   <div class="dlg">
@@ -602,7 +621,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "1.6";
+const VERSION = "1.7";
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
 const REGION = "DE";
@@ -1567,7 +1586,7 @@ function loadWorth(reset) {
       return { key: t, path: "/discover/" + t, map: rs => rs.map(r => norm(r, t)), params: {
         language: LANG, region: REGION, watch_region: REGION, with_watch_providers: g.ids.join("|"),
         with_watch_monetization_types: MONETIZATION, sort_by: "popularity.desc", include_adult: false,
-        "vote_count.gte": 50, "vote_average.gte": state.opts.worthMin || "",
+        "vote_count.gte": since ? 5 : 50, "vote_average.gte": state.opts.worthMin || "",
         [df + ".gte"]: since || "", [df + ".lte"]: since ? today() : "",
       } };
     }), (a, b) => b.pop - a.pop),
@@ -2339,7 +2358,8 @@ function renderNav() {
   }).join("");
   const hasSel = Object.keys(state.gsel).length > 0, emo = state.opts.catEmoji;
   $("#cats").classList.toggle("emo", emo);
-  $("#cats").innerHTML = visibleCats().map(c => {
+  const rank = c => (state.gsel[c.id] ? 0 : 1);   // aktive (grün/rot) zuerst
+  $("#cats").innerHTML = visibleCats().map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => {
     const st = state.gsel[c.id], nm = catName(c);
     return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}" title="${esc(nm)}" data-help="${esc(nm)}: 1× = nur das (grün), 2× = ohne das (rot), 3× = aus. Mehrere grüne müssen alle passen.">${esc(emo && c.emoji ? c.emoji : nm)}</button>`;
   }).join("")
@@ -2362,6 +2382,15 @@ function renderNav() {
   $("#worthMin").value = String(state.opts.worthMin);
   $("#worthLastWrap").hidden = state.opts.worthSince !== "last";
   $("#worthLast").value = lastSub[state.opts.worthProv] || "";
+  const wg = groupByKey(state.opts.worthProv);
+  $("#worthJW").hidden = !wg;
+  if (wg) { $("#worthJW").href = jwNewUrl(wg.name); $("#worthJW").textContent = `Neu bei ${wg.name} ↗`; }
+}
+// JustWatch-Neuheitenseite eines Dienstes (Adresse aus dem Namen gebildet)
+function jwNewUrl(name) {
+  const slug = name.toLowerCase().replace(/\+/g, " plus").replace(/&/g, "and").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `https://www.justwatch.com/de/Anbieter/${slug}/Neu`;
 }
 function loadView(reset = true) {
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
@@ -2420,6 +2449,7 @@ $("#cats").addEventListener("click", e => {
   if (id === "__reset") state.gsel = {};
   else { const st = state.gsel[id] || 0; if (st === 2) delete state.gsel[id]; else state.gsel[id] = st + 1; }
   store.set("su_gsel", state.gsel);
+  requestAnimationFrame(() => $("#cats").scrollTo({ left: 0, behavior: "smooth" }));
   state.query = ""; $("#search").value = ""; state.searchOpen = false;
   renderNav(); loadView(true);
 });
@@ -2790,6 +2820,98 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 [["#nEp", "ep"], ["#nFollow", "follow"], ["#nWatch", "watch"]].forEach(([sel, key]) =>
   $(sel).addEventListener("change", e => { state.opts.notify[key] = e.target.checked; saveOpts(); }));
 
+// ================= Hilfe, Willkommen, Was ist neu =================
+const WHATSNEW = {
+  "1.7": ["Aktive Kategorien rücken nach links – schnell wieder abwählen ohne Scrollen",
+          "Abo-Check: neue Titel werden nicht mehr fälschlich aussortiert, dazu „Neu bei … ↗“ (JustWatch)",
+          "ⓘ oben: Hilfe mit allen Symbolen und Beispielen",
+          "Begrüßung für neue Nutzer und dieser Hinweis bei Updates"],
+  "1.6": ["Kompaktere Oberfläche: 🔍 in der Logo-Zeile, Reiter verschwinden beim Runterscrollen",
+          "👤 Personen suchen und folgen, Studios folgen",
+          "📺 Folgen abhaken mit „weiter mit S2E5“",
+          "🔔 Neuigkeiten: neue Folgen, neue Titel von Personen & Studios",
+          "Kategorien ausblenden, sortieren und als Emoji anzeigen"],
+  "1.5": ["👥 Mitwirkende mit Fotos und Personen-Seiten",
+          "🔥 Trends, 🎬 Kino, 🏢 Studios & Sender", "Kachel- oder Listenansicht, Endlos-Scrollen",
+          "Netflix & „Netflix mit Werbung“ zusammengefasst"],
+};
+const helpSec = (title, body, open = false) => `<details class="helpsec"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`;
+const ul = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
+function newsListHTML(fromVer) {
+  const vers = Object.keys(WHATSNEW).filter(v => !fromVer || Number(v) > Number(fromVer)).sort((a, b) => Number(b) - Number(a));
+  return vers.map(v => `<b>v${v}</b>${ul(WHATSNEW[v])}`).join("");
+}
+function openHelp() {
+  $("#helpBody").innerHTML = `
+    <h2>ⓘ So funktioniert's</h2>
+    <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft – mit Filtern, Merkliste, Folgen-Fortschritt und Hinweisen auf Neues. Alles bleibt in deinem Browser gespeichert.</p>
+    ${helpSec("🧭 Die Reiter", ul([
+      "<b>Entdecken</b> – Titel auf deinen Diensten filtern, sortieren und suchen",
+      "<b>🔥 Trends</b> – nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios &amp; Sender",
+      "<b>👤</b> – Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen",
+      "<b>Merkliste</b> – gemerkte Titel und Serien, die du gerade schaust",
+      "<b>Gesehen</b> – alles Geschaute mit deinen Sternen",
+      "<b>Abo-Check</b> – lohnt sich ein Monat bei einem Dienst, den du nicht hast?",
+      "<b>Statistik</b> – geschaute Zeit, Lieblingsgenres, Bewertungen"]), true)}
+    ${helpSec("🔣 Symbole", `<div class="symtab">
+      <b>🔍</b><span>Titel oder Person suchen</span>
+      <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
+      <b>🟩 🟥</b><span>Kategorie: 1× grün = nur das, 2× rot = ohne das, 3× aus</span>
+      <b>👁</b><span>Gesehene: aus (ausblenden) · mit · nur gesehene</span>
+      <b>☰ ▦</b><span>Liste oder Kacheln</span>
+      <b>📅 ★</b><span>Zeitraum und Mindestbewertung</span>
+      <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen</span>
+      <b>🔔</b><span>Neuigkeiten (neue Folgen, Neues von Personen &amp; Studios)</span>
+      <b>🎲</b><span>3 Vorschläge passend zu deiner freien Zeit</span>
+      <b>⚙</b><span>Schlüssel, Dienste, Kategorien, Benachrichtigungen, Sichern</span>
+    </div>`)}
+    ${helpSec("💡 Beispiele", ul([
+      "<b>Anime-Abend:</b> Kategorie „Anime“ grün, Sortierung „★ ↓“",
+      "<b>Was ist neu?</b> 📅 „≤ 30 T.“ und „Neu ↓“",
+      "<b>Ohne Horror:</b> „Horror“ zweimal antippen (rot)",
+      "<b>Eigene Kategorie:</b> „+ Kategorie“ → Stichwort suchen, z. B. „isekai“ oder „time travel“",
+      "<b>Serie weiterschauen:</b> Serie öffnen → „📺 Fortschritt“ → Folgen antippen; lange drücken hakt alles bis dahin ab",
+      "<b>Lieblingsschauspieler:</b> 👤 → Person suchen → ☆ Folgen"]))}
+    ${helpSec("✋ Tipps", ul([
+      "<b>Lange drücken</b> auf einen Knopf erklärt ihn",
+      "Beim Runterscrollen verschwinden die Reiter – kurz hochwischen holt sie zurück",
+      "„Sichern &amp; Laden“ (⚙) nimmt deine Listen zu einer neuen Version der Datei mit",
+      "Grau/abgedunkelt = läuft nicht auf deinen Diensten"]))}
+    ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null))}
+    <div class="actions"><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button><button class="on" data-hclose="1">Schließen</button></div>`;
+  if (!$("#helpDlg").open) $("#helpDlg").showModal();
+}
+function showWelcome() {
+  $("#helpBody").innerHTML = `
+    <h2>👋 Willkommen!</h2>
+    <p>Hier siehst du auf einen Blick, was auf <b>deinen</b> Streamingdiensten läuft – ohne dich durch fünf Apps zu klicken.</p>
+    <ol class="steps">
+      <li><b>Kostenlosen TMDB-Schlüssel</b> holen und eintragen (Anleitung im nächsten Fenster, dauert ca. 5 Minuten).</li>
+      <li><b>Deine Dienste</b> anhaken, z. B. Netflix und Prime Video.</li>
+      <li><b>Loslegen:</b> Kategorien antippen, merken, Folgen abhaken.</li>
+    </ol>
+    <p class="help">Tipp: <b>Lange drücken</b> auf einen Knopf erklärt ihn. Alle Symbole findest du jederzeit unter <b>ⓘ</b> oben.</p>
+    <div class="actions"><button class="on" id="welcomeGo">Los geht's</button></div>`;
+  if (!$("#helpDlg").open) $("#helpDlg").showModal();
+}
+function showWhatsNew(fromVer) {
+  const list = newsListHTML(fromVer) || newsListHTML(null);
+  $("#helpBody").innerHTML = `
+    <h2>🆕 Neu in Version ${VERSION}</h2>
+    ${fromVer ? `<p class="help">Du hattest zuletzt v${esc(fromVer)}. Das ist seitdem dazugekommen:</p>` : `<p class="help">Das ist neu:</p>`}
+    ${list}
+    <p class="help">Alle Symbole und Beispiele findest du unter <b>ⓘ</b> oben.</p>
+    <div class="actions"><button class="small" id="whatsHelp">Zur Hilfe</button><button class="on" data-hclose="1">Alles klar</button></div>`;
+  if (!$("#helpDlg").open) $("#helpDlg").showModal();
+}
+$("#btnHelp").addEventListener("click", openHelp);
+$("#helpDlg").addEventListener("click", e => {
+  if (e.target.id === "helpDlg" || e.target.closest("[data-hclose]")) { $("#helpDlg").close(); return; }
+  if (e.target.closest("#welcomeGo")) { $("#helpDlg").close(); openSettings(); return; }
+  if (e.target.closest("#helpWelcome")) { showWelcome(); return; }
+  if (e.target.closest("#whatsHelp")) openHelp();
+});
+
 // ================= Einstellungen =================
 let dialogSelection = null;
 function renderProviderList() {
@@ -2859,7 +2981,10 @@ $("#settingsSave").addEventListener("click", async () => {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   updateCounts();
   renderNav();
-  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); openSettings(); return; }
+  const lastVer = localStorage.getItem("su_lastver");
+  localStorage.setItem("su_lastver", VERSION);
+  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }
+  if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
   try { await Promise.all([loadAllProviders(), loadGenres().catch(() => {})]); } catch (e) { setStatus(errorText(e), true); return; }
   saveOpts();
   renderNav();

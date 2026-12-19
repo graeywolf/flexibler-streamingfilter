@@ -1,0 +1,80 @@
+# Changelog – Flexibler Streamingfilter
+
+Eine persönliche Streaming-Übersicht für Deutschland als **eine einzige HTML-Datei**.
+Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten Tomatoes über OMDb.
+
+---
+
+## v1.7 – Hilfe & Feinschliff
+- **Aktive Kategorien rücken nach links:** Grüne und rote Knöpfe stehen vorne, so lassen sie sich ohne Scrollen wieder abwählen.
+- **Abo-Check repariert:** Mit Zeitraum brauchen Titel jetzt nur noch wenige TMDB-Bewertungen. Vorher fielen ganz neue Titel komplett raus, z. B. „bei WOW nichts in 60 Tagen“.
+- Der Zeitraum heißt jetzt ehrlich **„erschienen ≤ …“**, denn TMDB kennt nur das Erscheinungsdatum, nicht das Datum, an dem ein Titel beim Dienst dazukam.
+- **„Neu bei … ↗“** öffnet die Neuheiten-Seite des Dienstes bei JustWatch.
+- **ⓘ-Hilfe** oben: Reiter, Symbole, Beispiele, Tipps und „Was ist neu“.
+- **Begrüßung** beim allerersten Start (3 Schritte) und einmaliger **„Neu in Version …“**-Hinweis nach einem Update.
+
+## v1.6 – Kompakter, Folgen-Fortschritt, Personen
+- **Kompaktere Oberfläche:**
+  - 🔍 klappt in der Logo-Zeile auf.
+  - Sortierung und 👁 teilen sich eine Zeile.
+  - Die Reiterzeile verschwindet beim Runterscrollen.
+- **👤 Personen-Reiter:** Suche und beliebte Personen. Die Titelsuche zeigt passende Personen als Fotoleiste.
+- **Folgen:** Personen und Studios kann man jetzt folgen.
+- **📺 Folgen abhaken:** Kästchen pro Folge. Langes Drücken hakt alles bis zu dieser Folge ab, dazu gibt es „weiter mit S2E5“.
+- **Merkliste:** Zeigt zusätzlich alle angefangenen Serien.
+- **🔔 Neuigkeiten:** Neue Folgen und Staffeln, neue Titel von gefolgten Personen und Studios, Merkliste-Titel neu auf deinen Diensten. Was gemeldet wird, stellst du in ⚙ ein.
+- **Kategorien verwalten:** Ausblenden, sortieren, „Standard wiederherstellen“ (eigene bleiben), Emoji-Ansicht.
+- **Stichwörter zusammenfassen:** Ähnlich geschriebene kommen automatisch mit (family / familie / família). Mit „+ alle zusammenfassen“ kommen auch verwandte Stichwörter dazu.
+- **Würfel:** 3 Vorschläge nebeneinander, das Fenster springt nicht mehr.
+
+## v1.5 – Mitwirkende, Trends, Kino, Studios
+- **👥 Mitwirkende:** Besetzung und Macher mit Fotos. Personen-Seite mit Lebenslauf und Titeln (auf meinen Diensten oder alle).
+- **Neuer Reiter 🔥 Trends → 🎬 Kino → 🏢 Studios & Sender:** Logo-Kacheln. Weitere Studios lassen sich suchen.
+- **Episodengruppen:** Alternative Staffel-Einteilungen in der Staffel-Tabelle.
+- **Gesehene:** aus / mit / nur.
+- **Kachel- oder Listenansicht, Endlos-Scrollen.**
+- **Klarere Statuszeile:** Ausgeblendete Titel stehen nach Grund aufgeteilt da (gesehen / nur Leihen-Kaufen / nicht auf deinen Diensten).
+- **Abo-Check:** Hat ein Suchfeld für den Dienst.
+- **Bilder im Kreis wischen:** Titelbild und Galerie.
+- **Würfel:** Nur noch „Wie viel Zeit hast du?“ und 3 Vorschläge.
+- **„Netflix“ und „Netflix mit Werbung“** (usw.) sind zu einem Dienst zusammengefasst.
+- **Kino-Texte:** „Wieder im Kino ab …“, „Kinostart ab …“, „Digital ab …“.
+- **Neues Kategorie-Fenster:** Stichwort zuerst, Name automatisch, „Feinere Auswahl“ eingeklappt, Standard „Filme & Serien“.
+- **Kürzere Filter-Beschriftungen:** „★ 7+“, „≤ 90 T.“.
+
+## v1.4 – Sortierung & Übersicht
+- **Eine Sortier-Zeile** (Beliebt / Neueste / Bewertung / A–Z). Nochmal antippen dreht die Richtung um.
+- **Richtig sortiert über alle Seiten hinweg**, auch wenn Filme und Serien gemischt sind.
+- **Logo-Leiste der eigenen Dienste:** ✓ nur dieser / ⊘ ausblenden.
+- **Großes Titelbild** zum Wischen.
+- **Hinweise auf dem Poster:** „Neue Staffel“, „Digital in X T.“.
+- **Staffel-Tabelle** mit Verfügbarkeit pro Staffel.
+- **Abo-Check** mit Erklärung (ⓘ).
+- **Neue Funktionen:** 🎲 Zufallsvorschlag, 📊 Statistik, langes Drücken erklärt Knöpfe.
+- **Stichwörter** nach Anzahl der Titel sortiert.
+
+## v1.3 – Sichern, Direktlinks, Bewertungen
+- **Sichern & Laden:** JSON-Datei oder Text, optional mit Schlüsseln. CSV-Export von Gesehen und Merkliste.
+- **Ansicht „Alles“:** Filme und Serien zusammen.
+- **Kategorien mit drei Zuständen:** grün = nur das, rot = ohne das.
+- **Direktlinks** zum Titel beim Anbieter (über Wikidata), sonst Suchlinks.
+- **Staffeln & Folgen** im Titel-Fenster.
+- **IMDb, Rotten Tomatoes und Metacritic** über OMDb (optionaler Schlüssel).
+- **Bildergalerie** im Vollbild, **ähnliche Titel** auf meinen Diensten, Link zu MyAnimeList bei Anime.
+
+## v1.2 – Name & Version
+- Datei heißt jetzt `flexibler-streamingfilter-v1.2.html`, die Version steht im Fuß.
+
+## v1.1 – Erster großer Ausbau
+- **Doppelprüfung:** Jeder Titel wird einzeln geprüft, ob er wirklich im Abo läuft (nicht nur Leihen/Kaufen).
+- **Titelsuche, Sortierung, Trailer** (YouTube-App auf Android).
+- **Merkliste** mit Hinweis „Neu bei / Nicht mehr bei …“, **„Erscheint in X Tagen“**.
+- **Gesehen** mit eigenen Sternen.
+- **Eigene Kategorien** per Stichwort, „Alle Anbieter“-Schalter.
+- Erste Version von **„Lohnt sich“** (später Abo-Check).
+
+## v1.0 – Start (`index.html`)
+- **Web-App in einer HTML-Datei:** TMDB-Schlüssel eintragen, eigene Dienste wählen (Region Deutschland).
+- **Filme und Serien** auf den eigenen Diensten entdecken, mit Kategorien wie Anime, Fantasy und Krimi.
+- **Titel-Fenster** mit Beschreibung und Verfügbarkeit.
+- Schlüssel und Daten liegen nur im Browser (localStorage), nicht in der Datei.
