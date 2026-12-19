@@ -2,7 +2,9 @@
 
 Eine persönliche Streaming-Übersicht für Deutschland: Sie zeigt, **was auf deinen eigenen Streamingdiensten läuft**, mit Filtern, die man wirklich braucht.
 
-Die ganze App ist **eine einzige HTML-Datei**. Herunterladen, im Browser öffnen, fertig: keine Installation, kein Server.
+**👉 App öffnen: [graeywolf.github.io/flexibler-streamingfilter](https://graeywolf.github.io/flexibler-streamingfilter/)**
+
+Die ganze App ist **eine einzige HTML-Datei**. Sie läuft im Browser, lässt sich mit eigenem Symbol auf den Startbildschirm legen (Android, iPhone, PC) und bekommt Updates automatisch.
 Merkliste, Gesehen, Bewertungen und Schlüssel bleiben nur im eigenen Browser.
 
 ## Funktionen
@@ -15,7 +17,7 @@ Merkliste, Gesehen, Bewertungen und Schlüssel bleiben nur im eigenen Browser.
 - 📊 Statistik, Sichern & Laden, CSV-Export
 
 ## Loslegen
-1. Die aktuelle Datei `flexibler-streamingfilter-vX.Y.html` herunterladen und im Browser öffnen.
+1. **[Die App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/)** und optional über das Browser-Menü „App installieren“ bzw. „Zum Home-Bildschirm“ wählen. Alternativ `index.html` herunterladen und lokal öffnen.
 2. Einen kostenlosen [TMDB-API-Schlüssel](https://www.themoviedb.org/settings/api) eintragen und die eigenen Dienste anhaken.
 
 Details stehen in der **[Anleitung](ANLEITUNG.md)**, alle Änderungen im **[Changelog](CHANGELOG.md)**.

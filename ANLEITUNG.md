@@ -7,7 +7,11 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 
 ## 1. Einrichten (ca. 5 Minuten)
 
-1. **Datei öffnen:** `flexibler-streamingfilter-vX.Y.html` im Browser öffnen (auf dem Handy z. B. über die Dateien-App mit Chrome).
+1. **App öffnen:** [graeywolf.github.io/flexibler-streamingfilter](https://graeywolf.github.io/flexibler-streamingfilter/)
+   - **Android (Chrome):** Menü ⋮ → „App installieren“ / „Zum Startbildschirm hinzufügen“
+   - **iPhone/iPad (Safari):** Teilen-Symbol □↑ → „Zum Home-Bildschirm“
+   - **PC (Chrome/Edge):** Installieren-Symbol in der Adressleiste
+   - Alternativ: `index.html` herunterladen und lokal im Browser öffnen.
 2. **TMDB-Schlüssel holen** (kostenlos):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
@@ -79,11 +83,12 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 
 ---
 
-## 6. Auf eine neue Version umziehen
+## 6. Updates & Umzug
 
-- **Am einfachsten:** Die neue Datei unter **dem gleichen Namen und am gleichen Ort** speichern wie die alte. Dann bleiben alle Daten erhalten.
-- **Sonst:** In der alten Version ⚙ → „Sicherung herunterladen“ wählen und in der neuen ⚙ → „Sicherung laden“.
-- Nach einem Update zeigt die App einmal **„Neu in Version …“**.
+- **Web-App (empfohlen):** Updates kommen automatisch. Liegt eine neue Version bereit, erscheint oben „🆕 Neue Version da – antippen zum Neuladen“. Danach zeigt die App einmal **„Neu in Version …“**.
+- **Von der HTML-Datei zur Web-App:** Beide haben getrennte Speicher. In der Datei ⚙ → „Sicherung herunterladen“ wählen, in der Web-App ⚙ → „Sicherung laden“.
+- **HTML-Datei:** Die neue Datei unter dem gleichen Namen und am gleichen Ort speichern, sonst über Sichern & Laden umziehen.
+- **iPhone:** Safari löscht Daten von Websites, die 7 Tage nicht geöffnet wurden. Als App auf dem Home-Bildschirm passiert das nicht.
 
 ---
 
@@ -92,5 +97,6 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Wann ein Titel zu einem Dienst dazukam**, weiß TMDB nicht. Zeiträume beziehen sich deshalb aufs Erscheinungsdatum.
 - **Ablaufdaten** („nur noch bis …“) gibt es in den Daten nicht.
 - **Verfügbarkeit gibt es nur pro Staffel.** Einzelne Folgen kennt keine Quelle. Die Staffel-Einteilung von TMDB weicht bei Anime manchmal ab.
-- **Echte Handy-Benachrichtigungen** bei geschlossener App gehen mit einer lokal geöffneten Datei nicht. 🔔 sammelt alles beim nächsten Öffnen.
+- **Echte Handy-Benachrichtigungen** bei geschlossener App bräuchten einen eigenen Server. 🔔 sammelt alles beim nächsten Öffnen.
+- **Daten liegen im Browser (localStorage).** Website-Daten löschen heißt Daten weg, deshalb ab und zu ⚙ → Sichern.
 - **Direktlinks** zum Titel beim Anbieter gibt es nur, wenn Wikidata sie kennt. Sonst führt der Link zur Suche des Anbieters.

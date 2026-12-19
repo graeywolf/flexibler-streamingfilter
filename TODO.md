@@ -1,13 +1,13 @@
 # TODO / Notizen
 
 ## Wenn das Repository öffentlich wird
-- [ ] Repository auf **öffentlich** stellen. Vorher geprüft: keine Schlüssel und keine E-Mail-Adressen in der Geschichte.
-- [ ] **GitHub Pages** einschalten (Branch `main`). Danach:
-  - [ ] Eine `index.html` anlegen, die auf die aktuelle Version zeigt, oder die App selbst als `index.html` ausliefern
-  - [ ] Ein Web-App-Manifest und ein App-Symbol ergänzen (Startbildschirm, Vollbild)
-  - [ ] Trailer direkt in der App prüfen (funktioniert nur über https)
-  - [ ] Optional: Benachrichtigungen, solange die App offen oder im Hintergrund ist
-- [ ] **`.github/FUNDING.yml`** für den GitHub-Sponsor-Knopf anlegen (Ko-fi, Buy Me a Coffee, PayPal)
+- [x] Repository auf **öffentlich** gestellt. Vorher geprüft: keine Schlüssel und keine E-Mail-Adressen in der Geschichte.
+- [x] **GitHub Pages** eingeschaltet (Branch `main`, root)
+  - [x] Die App als `index.html` ausliefern, alte Versionen in `archiv/`
+  - [x] Web-App-Manifest, App-Symbol, Service Worker (offline, Update-Hinweis)
+  - [ ] Auf dem Handy testen: installieren, Trailer in der App, Update-Hinweis
+- [ ] Am PC: In den GitHub-E-Mail-Einstellungen „Keep my email addresses private“ und „Block command line pushes that expose my email“ aktivieren
+- [ ] **`.github/FUNDING.yml`** für den GitHub-Sponsor-Knopf anlegen, sobald die echten Links feststehen (Ko-fi, Buy Me a Coffee, PayPal)
 - [ ] **Impressum** prüfen, sobald die App öffentlich mit Unterstützen-Knopf angeboten wird
 - [ ] Daten-Umzug: Lokale Datei und Pages-Adresse haben getrennte Speicher, deshalb einmal ⚙ → Sichern & Laden
 

@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v1.8 – Web-App
+- **Läuft unter fester Adresse** über GitHub Pages: https://graeywolf.github.io/flexibler-streamingfilter/
+- Die App heißt jetzt `index.html`, alte Versionen liegen im Ordner `archiv/`.
+- **Startbildschirm-App:** Manifest und App-Symbol (Trichter mit Play-Zeichen), Vollbild ohne Browserleiste.
+- **Offline startbar** über einen Service Worker. Updates werden immer zuerst aus dem Netz geholt.
+- **Hinweis „Neue Version da – neu laden“**, wenn auf dem Server eine neuere Version liegt.
+- **ⓘ-Hilfe:** Neuer Abschnitt „📲 Als App auf den Startbildschirm“ für Android, iPhone und PC, mit dem 7-Tage-Hinweis für Safari.
+- **Begrüßung:** Hinweis, wie man Daten aus der HTML-Datei-Version mitnimmt.
+- **Trailer** laufen über die Web-Adresse direkt in der App.
+- Die HTML-Datei funktioniert weiterhin auch lokal.
+
 ## v1.7.1 – Unterstützen
 - **☕ „Unterstützen“** im Fuß der App und im ⓘ-Fenster: Ko-fi, Buy Me a Coffee und PayPal. Die Links stehen oben in der Datei in `SUPPORT_LINKS` und sind noch leer, die Knöpfe zeigen deshalb „noch nicht eingerichtet“.
 - Der Browser wird gebeten, die gespeicherten Daten dauerhaft zu behalten (`navigator.storage.persist`).
