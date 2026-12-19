@@ -5,10 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v1.9 – Neues App-Symbol
+- **Flicken-Monster:** Vier Dienst-Kacheln fallen in einen Trichter, unten kommt ein fröhliches, zusammengenähtes Monster heraus. Dunkler Hintergrund mit feiner weißer Kontur.
+- Neue Symbol-Dateien in allen Größen (192, 512, maskable 512, Apple 180).
+- Bereits installierte Apps: Android tauscht das Symbol meist von selbst aus, das kann ein paar Tage dauern. Sonst neu installieren (vorher sichern).
+- Die Zeichen auf den Flicken sind eigene, vereinfachte Zeichnungen, keine Original-Logos.
+
 ## v1.8 – Web-App
 - **Läuft unter fester Adresse** über GitHub Pages: https://graeywolf.github.io/flexibler-streamingfilter/
 - Die App heißt jetzt `index.html`, alte Versionen liegen im Ordner `archiv/`.
-- **Startbildschirm-App:** Manifest und App-Symbol (Trichter mit Play-Zeichen), Vollbild ohne Browserleiste.
+- **Startbildschirm-App:** Manifest und App-Symbol (damals: Trichter mit Play-Zeichen), Vollbild ohne Browserleiste.
 - **Offline startbar** über einen Service Worker. Updates werden immer zuerst aus dem Netz geholt.
 - **Hinweis „Neue Version da – neu laden“**, wenn auf dem Server eine neuere Version liegt.
 - **ⓘ-Hilfe:** Neuer Abschnitt „📲 Als App auf den Startbildschirm“ für Android, iPhone und PC, mit dem 7-Tage-Hinweis für Safari.
