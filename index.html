@@ -50,6 +50,8 @@
          border: 1px solid var(--line); border-radius: 999px; padding: 5px 10px; cursor: pointer; user-select: none; }
   .tog:has(input:checked) { color: var(--text); border-color: var(--accent); }
   button.cyc { font-size: 13px; padding: 5px 10px; color: var(--muted); }
+  #optFsk { min-width: 4.9em; padding: 5px 6px; }
+  #ctlDiscover .filters select { padding-left: 6px; padding-right: 6px; }
   button.cyc.c1 { color: var(--text); border-color: var(--accent); }
   button.cyc.c2 { color: var(--good); border-color: var(--good); }
   .searchrow { display: flex; gap: 6px; }
@@ -108,10 +110,10 @@
   #grid.list .lx.facts { font-size: 12px; color: var(--muted); }
   /* Studio-Kacheln */
   .studios { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-  .studio { background: #c3c8d1; color: #111; border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
-  .studio img { max-width: 100%; max-height: 48px; object-fit: contain; }
+  .studio { background: #1d2b4a; color: #e6ebf5; border: 1px solid #2c3d63; border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
+  .studio img { max-width: 100%; max-height: 48px; object-fit: contain; filter: brightness(0) invert(1); opacity: .92; }
   .studio span { font-size: 12px; font-weight: 600; }
-  .studio.net { background: #bcc5d4; }
+  .studio.net { background: #172a3f; }
   .studios .shead { grid-column: 1 / -1; font-weight: 600; font-size: 14px; margin: 8px 0 0; color: var(--text); }
   .studio.add { background: var(--card); color: var(--muted); border: 1px dashed var(--line); }
   .note { font-size: 12px; color: var(--muted); }
@@ -437,6 +439,7 @@
         <button data-kino="soon">Demnächst</button>
       </div>
       <button id="studioBack" hidden>← Studios</button>
+      <button id="studioPin" hidden data-help="Anpinnen: Das Studio steht dann oben in der Studio-Übersicht.">📌</button>
       <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
       <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
       <input id="studioSearch" type="search" placeholder="Studio oder Sender suchen …" hidden>
@@ -568,6 +571,10 @@
       <div class="help">Zeigt nur Titel, deren <b>Originalsprache</b> angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ist die Kategorie „Anime“ grün, kommt Japanisch automatisch dazu.</div>
       <div class="langpick" id="langPick"></div>
       <label class="tog"><input type="checkbox" id="langPopular"> 🌍 Bekannte Titel in anderen Sprachen trotzdem zeigen <span class="note">(z. B. Squid Game – die gibt es meist auf Deutsch)</span></label>
+    </details>
+    <details class="sset" id="secKino"><summary>🎟 Mein Kino <span class="note" id="kinoCount"></span></summary>
+      <div class="help">Name deines Kinos mit Ort, z. B. „CinemaxX Stuttgart“. Bei Filmen im Kino erscheint dann ein Knopf, der Spielzeiten &amp; Tickets dort sucht.</div>
+      <input id="kinoName" type="text" placeholder="z. B. CinemaxX Stuttgart" autocomplete="off" style="width:100%">
     </details>
     <details class="sset" id="secNotify"><summary>🔔 Benachrichtigungen</summary>
       <div class="help">Wird beim Öffnen der App geprüft (höchstens alle 6 Stunden) und unter 🔔 gesammelt.</div>
@@ -737,7 +744,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.7";
+const VERSION = "2.8";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -811,7 +818,9 @@ let customCats = store.get("su_customcats", []);
 customCats.forEach(c => { if (!c.genres?.length && !c.lang && c.type !== "all") c.type = "all"; });
 store.set("su_customcats", customCats);
 let lastSub = store.get("su_lastsub", {});
-let studios = store.get("su_studios", []);            // selbst hinzugefügte Studios {id, name, logo}
+let studios = store.get("su_studios", []);            // angepinnte Studios {kind, id, name, logo}
+if (!localStorage.getItem("su_pinmig")) { studios = []; store.set("su_studios", studios); localStorage.setItem("su_pinmig", "1"); }   // früher automatisch gemerkt → leeren
+studios.forEach(x => { if (!x.kind) x.kind = "company"; });
 let studioCache = store.get("su_studiocache", {});    // Name/Netz-ID -> {id, name, logo}
 let progress = store.get("su_progress", {});          // "tv:id" -> { title, poster, eps: {Staffel: [Folgen]}, knownLast }
 let follows = Object.assign({ persons: {}, studios: {} }, store.get("su_follow", {}));
@@ -907,9 +916,28 @@ document.addEventListener("close", () => {
   // per Knopf geschlossen: den eigenen Verlaufseintrag wieder entfernen, sobald kein Fenster mehr offen ist
   setTimeout(() => { if (dlgEntry && !openDialogs().length) { dlgEntry = false; ignorePop++; history.back(); } }, 0);
 }, true);
-addEventListener("popstate", () => {
+// Reiter-Weg: jeder Wechsel (Reiter, Trends/Kino/Studios, Studio) bekommt einen Verlaufseintrag
+let navCur = null, navRestoring = false;
+function navTrack() {
+  const cur = { view: state.view, more: state.more, studio: state.studio };
+  const same = navCur && navCur.view === cur.view && navCur.more === cur.more && (navCur.studio?.id ?? null) === (cur.studio?.id ?? null);
+  try {
+    if (!navCur) history.replaceState({ sfNav: cur }, "");
+    else if (!same && !navRestoring && !dlgEntry) history.pushState({ sfNav: cur }, "");
+  } catch {}
+  navCur = cur;
+}
+addEventListener("popstate", e => {
   if (ignorePop) { ignorePop--; return; }
-  if (!dlgEntry) return;
+  if (!dlgEntry) {
+    const n = e.state?.sfNav;
+    if (!n || openDialogs().length) return;
+    navRestoring = true;
+    state.view = n.view; state.more = n.more; state.studio = n.studio || null;
+    renderNav(); loadView(true);
+    navRestoring = false;
+    return;
+  }
   dlgEntry = false;
   const d = topDialog(); if (!d) return;
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
@@ -1517,9 +1545,12 @@ async function resolveStudios() {
   store.set("su_studiocache", studioCache);
   const az = arr => arr.filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
   const groups = [];
-  if (studios.length) groups.push(["⭐ Deine", az([...studios])]);
-  PRESET_GROUPS.forEach(([label, ids]) => groups.push([label, az(ids.map(id => studioCache["co:" + id]).filter(x => x && !studios.some(s => s.kind === "company" && s.id === x.id)))]));
-  groups.push(["📺 Sender & Streaming", az(PRESET_NETWORKS.map(id => studioCache["net:" + id]))]);
+  const top = [...studios];
+  Object.values(follows.studios).forEach(f => { if (!top.some(x => x.kind === f.kind && x.id === f.id)) top.push({ kind: f.kind, id: f.id, name: f.name, logo: f.logo }); });
+  const notTop = x => x && !top.some(t => t.kind === x.kind && t.id === x.id);
+  if (top.length) groups.push(["📌 Angepinnt & gefolgt", az(top)]);
+  PRESET_GROUPS.forEach(([label, ids]) => groups.push([label, az(ids.map(id => studioCache["co:" + id]).filter(notTop))]));
+  groups.push(["📺 Sender & Streaming", az(PRESET_NETWORKS.map(id => studioCache["net:" + id]).filter(notTop))]);
   return groups;
 }
 function studioTile(s, extraCls = "") {
@@ -1533,7 +1564,7 @@ async function showStudios() {
   const groups = await resolveStudios();
   if (run !== state.run) return;
   $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${groups.filter(([, l]) => l.length).map(([label, l]) => `<div class="shead">${label}</div>` + l.map(s => studioTile(s)).join("")).join("")}</div>`;
-  setStatus("Studio oder Sender antippen. Nicht dabei? Oben suchen – gefundene Studios landen unter ⭐ Deine.");
+  setStatus("Studio oder Sender antippen. Nicht dabei? Oben suchen. Mit 📌 holst du ein Studio nach oben.");
 }
 let studioTimer;
 $("#studioSearch").addEventListener("input", e => {
@@ -1546,7 +1577,7 @@ $("#studioSearch").addEventListener("input", e => {
       const r = await tmdb("/search/company", { query: q });
       if (run !== state.run) return;
       $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${r.results.slice(0, 20).map(c => studioTile({ kind: "company", id: c.id, name: c.name, logo: c.logo_path }, "found")).join("") || "<div class='help'>Nichts gefunden.</div>"}</div>`;
-      setStatus(`Treffer für „${q}“ – antippen öffnet das Studio und merkt es dir.`);
+      setStatus(`Treffer für „${q}“ – antippen öffnet das Studio, 📌 behält es oben.`);
     } catch (err) { setStatus(errorText(err), true); }
   }, 450);
 });
@@ -1566,9 +1597,6 @@ $("#grid").addEventListener("click", e => {
   const t = e.target.closest(".studio"); if (!t) return;
   e.stopPropagation();
   const s = { kind: t.dataset.kind, id: Number(t.dataset.sid), name: t.dataset.name, logo: t.dataset.logo || null };
-  if (t.classList.contains("found") && !studios.some(x => x.id === s.id) && !Object.values(studioCache).some(x => x.kind === "company" && x.id === s.id)) {
-    studios.push(s); store.set("su_studios", studios);
-  }
   $("#studioSearch").value = "";
   state.studio = s; state.view = "more"; state.more = "studio"; renderNav(); loadView(true);
 }, true);
@@ -1585,6 +1613,20 @@ async function titleDetails(type, id) {
   });
   detailCache.set(k, d);
   return d;
+}
+// Film läuft (bald) im Kino in DE? → Knopf „Mein Kino“
+function cinemaNow(type, d) {
+  if (type !== "movie" || !d) return false;
+  if (state.view === "more" && state.more === "kino") return true;
+  const de = d.release_dates?.results?.find(r => r.iso_3166_1 === REGION);
+  return (de?.release_dates || []).some(x => (x.type === 2 || x.type === 3) && x.release_date && daysUntil(x.release_date.slice(0, 10)) > -120 && daysUntil(x.release_date.slice(0, 10)) < 60);
+}
+function kinoLinkHTML(type, d) {
+  if (!cinemaNow(type, d)) return "";
+  const title = d.title || "", k = state.opts.kino;
+  if (!k) return `<div class="sub"><button class="btnlink" data-act="kinoset" style="font-size:13px">🎟 Mein Kino eintragen</button> <span class="note">für Spielzeiten &amp; Tickets</span></div>`;
+  const q = encodeURIComponent(`${title} ${k} Spielzeiten`);
+  return `<div class="sub"><a class="btnlink" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener" data-copy="${esc(title)}" data-help="Sucht Spielzeiten &amp; Tickets in deinem Kino. Lange drücken kopiert den Titel.">🎟 ${esc(k)} ↗</a></div>`;
 }
 function upcomingText(type, d) {
   if (!d) return "";
@@ -2101,6 +2143,7 @@ function renderDetail(type, d, prov) {
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
       <div class="sub">${availability}</div>
       <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
+      ${kinoLinkHTML(type, d)}
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="links">
@@ -2209,6 +2252,7 @@ $("#detail").addEventListener("click", e => {
     case "gallery": openGallery(0, true); break;
     case "recs": b.disabled = true; showRecs(); break;
     case "credits": openCredits(); break;
+    case "kinoset": { openSettings("#secKino"); break; }
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -2434,6 +2478,11 @@ async function openGallery(start = 0, postersFirst = false) {
   } catch (e) { $("#gCount").textContent = errorText(e); }
 }
 $("#gClose").addEventListener("click", () => $("#gallery").close());
+$("#gStrip").addEventListener("click", e => {
+  if (!e.target.closest("img")) return;
+  const r = $("#gStrip").getBoundingClientRect();
+  (e.clientX - r.left > r.width / 2 ? $("#gNext") : $("#gPrev")).click();
+});
 $("#gPrev").addEventListener("click", () => $("#gStrip").scrollBy({ left: -$("#gStrip").clientWidth, behavior: "smooth" }));
 $("#gNext").addEventListener("click", () => $("#gStrip").scrollBy({ left: $("#gStrip").clientWidth, behavior: "smooth" }));
 document.addEventListener("keydown", e => {
@@ -2702,6 +2751,7 @@ function renderProvBar() {
 }
 const SEEN_LABEL = { hide: "👁 aus", show: "👁 mit", only: "👁 nur" };
 function renderNav() {
+  navTrack();
   const v = state.view;
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
@@ -2716,7 +2766,10 @@ function renderNav() {
   $("#moreMineWrap").hidden = !(v === "more" && (state.more === "trend" || studioOpen));
   $("#studioBack").hidden = !studioOpen;
   $("#studioFollow").hidden = !studioOpen;
+  $("#studioPin").hidden = !studioOpen;
   if (studioOpen) {
+    const pin = studios.some(x => x.kind === state.studio.kind && x.id === state.studio.id);
+    $("#studioPin").classList.toggle("on", pin); $("#studioPin").title = pin ? "Angepinnt" : "Anpinnen";
     const fol = follows.studios[state.studio.kind + ":" + state.studio.id];
     $("#studioFollow").textContent = fol ? "⭐ Gefolgt" : "☆ Folgen";
     $("#studioFollow").classList.toggle("on", !!fol);
@@ -3097,6 +3150,12 @@ $("#searchClose").addEventListener("click", () => {
   state.searchOpen = false; state.query = ""; $("#search").value = "";
   renderNav(); if (had) loadView(true);
 });
+$("#studioPin").addEventListener("click", () => {
+  const s = state.studio, i = studios.findIndex(x => x.kind === s.kind && x.id === s.id);
+  if (i >= 0) { studios.splice(i, 1); toast(`📌 ${s.name} nicht mehr angepinnt`); }
+  else { studios.push({ kind: s.kind, id: s.id, name: s.name, logo: s.logo }); toast(`📌 ${s.name} steht jetzt oben bei den Studios`); }
+  store.set("su_studios", studios); renderNav();
+});
 $("#studioFollow").addEventListener("click", () => {
   const s = state.studio, k = s.kind + ":" + s.id;
   if (follows.studios[k]) delete follows.studios[k];
@@ -3292,6 +3351,11 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.8": ["📌 Studios anpinnen statt automatisch merken: Nur angepinnte (und gefolgte) Studios stehen oben, gesuchte bleiben nicht mehr hängen",
+    "🎟 Mein Kino: in ⚙ dein Kino eintragen – bei Kinofilmen sucht ein Knopf Spielzeiten & Tickets dort",
+    "← Zurück geht deinen Weg durch die Reiter zurück, statt die App zu schließen",
+    "🖼 Personenfotos: rechts/links antippen blättert weiter, Wischen geht weiterhin",
+    "Studios dunkelblau mit hellen Logos · Info: alles eingeklappt außer „Was ist neu“ · FSK-Knopf verschiebt die Zeile nicht mehr"],
   "2.7": ["🔥/🎬/🏢 ein Reiter: nochmal antippen schaltet zwischen Trends, Kino und Studios – das helle Symbol ist aktiv; keine Extra-Knöpfe mehr, nichts springt",
           "Kachel/Liste-Umschalter jetzt auch bei Trends, Kino und Studios",
           "Sortierung sagt, was sie tut: z. B. „★ TMDB: beste zuerst“ – ⇅ macht daraus „schwächste zuerst“",
@@ -3381,7 +3445,7 @@ function openHelp() {
       "<b>Merkliste</b> – gemerkte Titel, angefangene Serien und deine eigenen Listen",
       "<b>Gesehen</b> – alles Geschaute mit deinen Sternen, filter- und sortierbar",
       "<b>Abo-Check</b> – lohnt sich ein Monat bei einem Dienst, den du nicht hast?",
-      "<b>Statistik</b> – geschaute Zeit, Lieblingsgenres, Bewertungen"]), true)}
+      "<b>Statistik</b> – geschaute Zeit, Lieblingsgenres, Bewertungen"]))}
     ${helpSec("🔣 Symbole", `<div class="symtab">
       <b>🔍</b><span>Titel oder Person suchen</span>
       <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
@@ -3416,7 +3480,7 @@ function openHelp() {
       "„Sichern &amp; Laden“ (⚙) nimmt deine Listen mit – z. B. auf ein neues Handy",
       "Grau/abgedunkelt = läuft nicht auf deinen Diensten"]))}
     ${helpSec("📲 Als App auf den Startbildschirm", installHelpHTML())}
-    ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null))}
+    ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null), true)}
     ${helpSec("🔒 Deine Daten", `<p>Alles liegt nur in diesem Browser auf diesem Gerät – nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Details und letzte Sicherung: ⚙ → „🔒 Deine Daten“.</p>`)}
     <div class="actions"><button class="small" id="helpFeedback">💬 Feedback</button><button class="small" id="helpSupport">☕ Unterstützen</button><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button></div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
@@ -3617,6 +3681,7 @@ async function openSettings(section) {
   $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
   $("#omdbInput").value = getOmdb();
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs();
+  $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
   $("#nBackup").checked = state.opts.notify.backup;
   dialogSelection = [...(state.selected || [])];
@@ -3648,6 +3713,7 @@ $("#langPick").addEventListener("change", e => {
   e.target.checked ? L.add(c) : L.delete(c);
   state.opts.langs = LANGS.filter(x => L.has(x)); saveOpts(); langDirty = true; renderLangs();
 });
+$("#kinoName").addEventListener("input", e => { state.opts.kino = e.target.value.trim(); saveOpts(); $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : ""; });
 $("#langPopular").addEventListener("change", e => { state.opts.langPopular = e.target.checked; saveOpts(); langDirty = true; });
 $("#settings").addEventListener("close", () => { if (langDirty) { langDirty = false; loadView(true); } });
 $("#nBackup").addEventListener("change", e => { state.opts.notify.backup = e.target.checked; saveOpts(); });

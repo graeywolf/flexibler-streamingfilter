@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.8 – Anpinnen, Mein Kino, Zurück-Weg
+- **📌 Studios anpinnen:** Oben stehen nur noch Studios, die du angepinnt hast oder denen du folgst. Gesuchte oder einmal besuchte Studios bleiben nicht mehr automatisch hängen. Die alte automatische Liste wurde einmalig geleert.
+- **🎟 Mein Kino:** In ⚙ trägst du dein Kino ein, z. B. „CinemaxX Stuttgart“. Bei Filmen, die gerade oder bald im Kino laufen, sucht ein Knopf im Titel-Fenster Spielzeiten und Tickets dort.
+- **← Zurück geht deinen Weg zurück:** Über Reiter, Trends/Kino/Studios und ein geöffnetes Studio, bis du wieder bei Entdecken bist. Die App schließt sich erst danach.
+- **Personenfotos:** Rechts oder links antippen blättert weiter. Wischen geht weiterhin.
+- Die Studio-Kacheln sind dunkelblau, die Logos hell.
+- Unter ⓘ ist alles eingeklappt, nur „Was ist neu“ ist offen.
+- Der FSK-Knopf hat eine feste Breite, die Zeile verschiebt sich nicht mehr.
+
 ## v2.7 – Ruhigere Trends, mehr Studios, Personenfotos
 **Trends / Kino / Studios**
 - Der Reiter heißt **🔥/🎬/🏢**. Nochmal antippen schaltet weiter, der aktive Teil ist hell hervorgehoben. Die Extra-Knöpfe darunter sind weg.
