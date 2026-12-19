@@ -89,7 +89,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Termine im Handy-Kalender:** Merkliste → 📅 → „.ics exportieren“ → Datei mit dem Kalender öffnen.
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
 - **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → immer den lieberen Titel antippen, bis ein Sieger feststeht.
-- **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Genres antippen (1× 👍, 2× 🚫) → „Filme finden“.
+- **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
 - **Welche Horrorfilme habe ich gesehen?** Gesehen → Kategorie „Horror“ antippen.
 - **Poster-Regenbogen:** Gesehen → 🖼 → „🌈 Farbe“.
 - **Lohnt sich die Serie bis zum Ende?** Serie öffnen → „🟩 Folgen-Heatmap“.

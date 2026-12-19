@@ -527,6 +527,8 @@
   .ngroups { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .nwhy { font-size: 11.5px; line-height: 1.35; margin-top: 3px; color: var(--muted); } .nwhy b { color: var(--good); font-weight: 600; }
   .nres h3 { font-size: 15px; margin: 14px 0 6px; }
+  .ngen button.add { border-style: dashed; color: var(--accent); border-color: var(--accent); }
+  .nmode { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
   #nightBody input:not([type=checkbox]) { background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; font: inherit; }
   #nightBody input:not([type=checkbox]):focus { outline: none; border-color: var(--accent); }
   /* v3.0 */
@@ -1123,7 +1125,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.1";
+const VERSION = "3.1.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4980,48 +4982,68 @@ function duelWinner(x) {
 }
 $("#duelDlg").addEventListener("close", () => { duel = null; });
 
-// 🍿 Filmabend: mehrere Leute, Lieblingsgenres + No-Gos (+ optional Lieblingsschauspieler) → Schnittmenge
+// 🍿 Filmabend: mehrere Leute, Lieblings-Kategorien + No-Gos (+ optional Lieblingsschauspieler) → Schnittmenge
+// Nutzt die App-Kategorien (inkl. eigener & Stichwort-Kategorien). Serien haben bei TMDB kein Horror-Genre → Stichwort „horror“.
+const NIGHT_TV_KW = { horror: [315058, 325319] };
 let nightGroups = store.get("su_night", []);
-let night = null;
-const newNightPerson = n => ({ name: `Person ${n}`, like: [], no: [], actors: [] });
+let night = null, nightRun = 0, nightSt = null;
+const newNightPerson = n => ({ name: `Person ${n}`, like: [], no: [], actors: [], mode: "any" });
+function nightCat(id, type) {
+  const c = catById(id); if (!c) return null;
+  if (type === "tv" && NIGHT_TV_KW[id]) return { ...c, applies: () => true, inc: () => ({ genres: [], keywords: NIGHT_TV_KW[id] }), exc: () => ({ without_keywords: NIGHT_TV_KW[id] }) };
+  return c.applies(type) ? c : null;
+}
+const nightCats = type => allCats().filter(c => !hiddenCats.includes(c.id) && nightCat(c.id, type));
 async function openNight() {
   $("#nightDlg").showModal();
-  $("#nightBody").innerHTML = `<div class="help">Lade Genres …</div>`;
-  await loadGenres().catch(() => {});
+  $("#nightBody").innerHTML = `<div class="help">Lade …</div>`;
   const g = nightGroups[0];
-  night = g ? JSON.parse(JSON.stringify(g)) : { id: "g" + Date.now(), name: "Filmabend", type: "movie", long: false, people: [newNightPerson(1), newNightPerson(2)] };
+  night = g ? JSON.parse(JSON.stringify(g)) : { id: "g" + Date.now(), name: "Filmabend", type: "movie", people: [newNightPerson(1), newNightPerson(2)] };
+  night.people.forEach(p => { p.like = (p.like || []).filter(id => catById(id)); p.no = (p.no || []).filter(id => catById(id)); p.mode = p.mode || "any"; });
   renderNight();
 }
-function renderNight(results = "") {
-  const gl = genreCache[night.type] || [];
+function renderNight(results) {
+  const cats = nightCats(night.type), emo = c => (c.emoji ? c.emoji + " " : "");
+  const old = $("#nRes")?.innerHTML || "";
   $("#nightBody").innerHTML = `
     ${nightGroups.length ? `<div class="ngroups">${nightGroups.map(g => `<button class="small ${g.id === night.id ? "on" : ""}" data-ng="${g.id}">👥 ${esc(g.name)}</button>`).join("")}<button class="small" data-ng="new">＋ Neue Runde</button></div>` : ""}
-    <div class="help">Pro Person: Genre 1× antippen = 👍 mag ich · 2× = 🚫 No-Go · 3× = egal. Lieblingsschauspieler sind optional und geben einen Bonus.</div>
+    <div class="help">Pro Person: Kategorie 1× antippen = 👍 mag ich · 2× = 🚫 No-Go · 3× = egal. Schauspieler sind optional.</div>
     <div class="nopts"><input id="nName" value="${esc(night.name)}" style="flex:1;min-width:120px" placeholder="Name der Runde">
-      <div class="seg">${[["movie", "Film"], ["tv", "Serie"]].map(([k, l]) => `<button class="small ${night.type === k ? "on" : ""}" data-nt="${k}">${l}</button>`).join("")}</div>
-      ${night.type === "movie" ? `<label class="tog"><input type="checkbox" id="nShort" ${night.short ? "checked" : ""}> ≤ 2 Std.</label>` : ""}</div>
-    ${night.people.map((p, i) => `<div class="nperson" data-pi="${i}">
+      <div class="seg">${[["movie", "Film"], ["tv", "Serie"]].map(([k, l]) => `<button class="small ${night.type === k ? "on" : ""}" data-nt="${k}">${l}</button>`).join("")}</div></div>
+    <div class="nopts">${night.type === "movie" ? `<label class="tog"><input type="checkbox" id="nShort" ${night.short ? "checked" : ""}> ≤ 2 Std.</label>` : ""}
+      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌐 auch außerhalb meiner Dienste</label></div>
+    ${night.people.map((p, i) => {
+      const n = p.like.length + p.actors.length;
+      return `<div class="nperson" data-pi="${i}">
       <div class="nh"><input data-pname value="${esc(p.name)}" placeholder="Name">${night.people.length > 2 ? `<button class="icon" data-prm title="Entfernen">✕</button>` : ""}</div>
-      <div class="ngen">${gl.map(g => `<button class="${p.like.includes(g.name) ? "lk" : p.no.includes(g.name) ? "no" : ""}" data-gn="${esc(g.name)}">${p.like.includes(g.name) ? "👍 " : p.no.includes(g.name) ? "🚫 " : ""}${esc(g.name)}</button>`).join("")}</div>
-      <div class="nact">⭐ ${p.actors.map((a, j) => `<span class="chip" data-arm="${j}" title="Entfernen">${esc(a.name)} ✕</span>`).join("")}${p.actors.length < 2 ? `<input data-asearch placeholder="Schauspieler (optional)">` : ""}</div>
-      <div class="nsugg" data-asugg></div></div>`).join("")}
-    <div class="actions" style="justify-content:space-between">${night.people.length < 6 ? `<button class="small" data-padd>＋ Person</button>` : "<span></span>"}<button class="on" data-nfind>🍿 Filme finden</button></div>
-    <div class="nres" id="nRes">${results}</div>`;
+      <div class="ngen">${cats.map(c => { const st = p.like.includes(c.id) ? "lk" : p.no.includes(c.id) ? "no" : ""; return `<button class="${st}" data-gn="${esc(c.id)}">${st === "lk" ? "👍 " : st === "no" ? "🚫 " : emo(c)}${esc(catName(c))}</button>`; }).join("")}<button class="add" data-ncat title="Eigene Kategorie anlegen, z. B. Zombie oder Zeitreise">＋ Kategorie</button></div>
+      <div class="nact">⭐ ${p.actors.map((a, j) => `<span class="chip" data-arm="${j}" title="Entfernen">${esc(a.name)} ✕</span>`).join("")}${p.actors.length < 3 ? `<input data-asearch placeholder="Schauspieler (optional)">` : ""}</div>
+      <div class="nsugg" data-asugg></div>
+      ${n >= 2 ? `<div class="nmode"><span>${esc(p.name || "Person")} mag …</span><div class="seg"><button class="small ${p.mode !== "all" ? "on" : ""}" data-nm="any">eins davon reicht</button><button class="small ${p.mode === "all" ? "on" : ""}" data-nm="all">alles zusammen</button></div></div>` : ""}
+      </div>`; }).join("")}
+    <div class="actions" style="justify-content:space-between">${night.people.length < 6 ? `<button class="small" data-padd>＋ Person</button>` : "<span></span>"}<button class="on" data-nfind>🍿 Titel finden</button></div>
+    <div class="nres" id="nRes">${results ?? old}</div>`;
 }
 $("#nightBody").addEventListener("click", async e => {
   const t = e.target, pe = t.closest("[data-pi]"), p = pe ? night.people[Number(pe.dataset.pi)] : null;
-  if (t.closest("[data-ng]")) { const id = t.closest("[data-ng]").dataset.ng; night = id === "new" ? { id: "g" + Date.now(), name: "Neue Runde", type: "movie", people: [newNightPerson(1), newNightPerson(2)] } : JSON.parse(JSON.stringify(nightGroups.find(g => g.id === id))); renderNight(); return; }
-  if (t.closest("[data-nt]")) { night.type = t.closest("[data-nt]").dataset.nt; renderNight(); return; }
+  const keepScroll = fn => { const d = $("#nightDlg .dlg"), y = d.scrollTop; fn(); d.scrollTop = y; };
+  if (t.closest("[data-ng]")) { const id = t.closest("[data-ng]").dataset.ng; night = id === "new" ? { id: "g" + Date.now(), name: "Neue Runde", type: "movie", people: [newNightPerson(1), newNightPerson(2)] } : JSON.parse(JSON.stringify(nightGroups.find(g => g.id === id))); renderNight(""); return; }
+  if (t.closest("[data-nt]")) { nightSt = null; night.type = t.closest("[data-nt]").dataset.nt; keepScroll(() => renderNight("")); return; }
+  if (t.closest("[data-ncat]")) { openCatDialog(); return; }
+  if (t.closest("[data-nm]") && p) { p.mode = t.closest("[data-nm]").dataset.nm; keepScroll(() => renderNight()); return; }
   if (t.closest("[data-gn]") && p) {
-    const g = t.closest("[data-gn]").dataset.gn;
+    const g = t.closest("[data-gn]").dataset.gn, before = p.like.length + p.actors.length;
     if (p.like.includes(g)) { p.like = p.like.filter(x => x !== g); p.no.push(g); } else if (p.no.includes(g)) p.no = p.no.filter(x => x !== g); else p.like.push(g);
-    const b = t.closest("[data-gn]"); b.className = p.like.includes(g) ? "lk" : p.no.includes(g) ? "no" : ""; b.textContent = (p.like.includes(g) ? "👍 " : p.no.includes(g) ? "🚫 " : "") + g; return;
+    if ((before >= 2) !== (p.like.length + p.actors.length >= 2)) { keepScroll(() => renderNight()); return; }
+    const c = catById(g), b = t.closest("[data-gn]"); b.className = p.like.includes(g) ? "lk" : p.no.includes(g) ? "no" : "";
+    b.textContent = (p.like.includes(g) ? "👍 " : p.no.includes(g) ? "🚫 " : c?.emoji ? c.emoji + " " : "") + catName(c); return;
   }
-  if (t.closest("[data-prm]") && p) { night.people.splice(Number(pe.dataset.pi), 1); renderNight(); return; }
-  if (t.closest("[data-padd]")) { night.people.push(newNightPerson(night.people.length + 1)); renderNight(); return; }
-  if (t.closest("[data-arm]") && p) { p.actors.splice(Number(t.closest("[data-arm]").dataset.arm), 1); renderNight(); return; }
-  if (t.closest("[data-apick]") && p) { const b = t.closest("[data-apick]"); p.actors.push({ id: Number(b.dataset.apick), name: b.dataset.an }); renderNight(); return; }
-  if (t.closest("[data-nfind]")) { findNight(); return; }
+  if (t.closest("[data-prm]") && p) { night.people.splice(Number(pe.dataset.pi), 1); keepScroll(() => renderNight()); return; }
+  if (t.closest("[data-padd]")) { night.people.push(newNightPerson(night.people.length + 1)); keepScroll(() => renderNight()); return; }
+  if (t.closest("[data-arm]") && p) { p.actors.splice(Number(t.closest("[data-arm]").dataset.arm), 1); keepScroll(() => renderNight()); return; }
+  if (t.closest("[data-apick]") && p) { const b = t.closest("[data-apick]"); p.actors.push({ id: Number(b.dataset.apick), name: b.dataset.an }); keepScroll(() => renderNight()); return; }
+  if (t.closest("[data-nfind]")) { findNight(false); return; }
+  if (t.closest("[data-nmore]")) { findNight(true); return; }
   const card = t.closest(".card"); if (card) openDetail(card.dataset.type, Number(card.dataset.id));
 });
 let nightSearchT = null;
@@ -5036,46 +5058,92 @@ $("#nightBody").addEventListener("input", e => {
       box.innerHTML = r.results.filter(x => x.known_for_department === "Acting").slice(0, 5).map(x => `<button class="small" data-apick="${x.id}" data-an="${esc(x.name)}">${esc(x.name)}</button>`).join(""); }, 300);
   }
 });
-$("#nightBody").addEventListener("change", e => { if (e.target.id === "nShort") night.short = e.target.checked; });
-async function findNight() {
+$("#nightBody").addEventListener("change", e => { nightSt = null; if (e.target.id === "nShort") night.short = e.target.checked; if (e.target.id === "nAll") night.all = e.target.checked; });
+// neue Kategorie aus dem Kategorie-Dialog sofort im Filmabend anzeigen
+$("#catDlg").addEventListener("close", () => { if ($("#nightDlg").open && night) renderNight(); });
+
+// Parameter für mehrere Kategorien zugleich (UND): Genres zusammen, Stichwörter je Kategorie „oder“, Kategorien „und“
+function nightParams(cs, type) {
+  const g = new Set(), kw = []; let lang = "";
+  cs.forEach(c => { const f = c.inc(type); (f.genres || []).forEach(x => g.add(x)); if (f.keywords?.length) kw.push(f.keywords.join("|")); if (f.lang && !lang) lang = f.lang; });
+  return { with_genres: [...g].join(","), with_keywords: kw.join(","), with_original_language: lang };
+}
+async function findNight(more) {
+  const type = night.type;
   const people = night.people.filter(p => p.like.length || p.actors.length);
-  if (people.length < 2) { toast("Mindestens 2 Personen brauchen ein Lieblingsgenre oder einen Schauspieler."); return; }
-  // Runde merken (neueste zuerst)
+  if (people.length < 2) { toast("Mindestens 2 Personen brauchen eine Lieblings-Kategorie oder einen Schauspieler."); return; }
   nightGroups = [night, ...nightGroups.filter(g => g.id !== night.id)].slice(0, 8).map(g => JSON.parse(JSON.stringify(g))); store.set("su_night", nightGroups);
-  $("#nRes").innerHTML = `<div class="help">Suche die Schnittmenge …</div>`;
-  const type = night.type, gl = genreCache[type] || [], gid = n => gl.find(g => g.name === n)?.id;
-  const noIds = [...new Set(night.people.flatMap(p => p.no).map(gid).filter(Boolean))];
-  const likeIds = [...new Set(people.flatMap(p => p.like).map(gid).filter(Boolean))];
-  const base = { language: LANG, watch_region: REGION, with_watch_providers: activeProviders().join("|"), with_watch_monetization_types: MONETIZATION, include_adult: false,
-    without_genres: noIds.join(","), "vote_count.gte": 150, sort_by: "popularity.desc", ...(type === "movie" && night.short ? { "with_runtime.lte": 120 } : {}) };
+  const run = ++nightRun;
+  if (!more || !nightSt) nightSt = { page: 1, cand: new Map(), sets: {}, actor: new Map() };
+  else nightSt.page += 2;
+  const st = nightSt, P = st.page;
+  $("#nRes").innerHTML = `<div class="help">${more ? "Suche weitere …" : "Suche die Schnittmenge …"}</div>`;
+  const C = id => nightCat(id, type);
+  const noCats = [...new Set(night.people.flatMap(p => p.no))].map(C).filter(Boolean);
+  const noG = new Set(), noK = new Set();
+  noCats.forEach(c => { const f = c.exc(type); (f.without_genres || []).forEach(x => noG.add(x)); (f.without_keywords || []).forEach(x => noK.add(x)); });
+  const base = { language: LANG, watch_region: REGION, include_adult: false, "vote_count.gte": 80, sort_by: "popularity.desc",
+    without_genres: [...noG].join(","), without_keywords: [...noK].join("|"),
+    ...(night.all ? {} : { with_watch_providers: activeProviders().join("|"), with_watch_monetization_types: MONETIZATION }),
+    ...(type === "movie" && night.short ? { "with_runtime.lte": 120 } : {}) };
+  // Optionen je Person: „eins davon“ = jede Kategorie einzeln, „alles zusammen“ = alle Kategorien gemeinsam
+  const opts = people.map(p => { const cs = p.like.map(C).filter(Boolean); return !cs.length ? [] : p.mode === "all" ? [cs] : cs.map(c => [c]); });
+  const queries = [];
+  opts.forEach(o => o.forEach(cs => queries.push(cs)));
+  // Kreuz-Kombinationen: je Person eine Option, alle zusammen → findet echte Schnittmengen (z. B. Horror + Anime)
+  const withOpts = opts.filter(o => o.length);
+  let combos = [[]];
+  withOpts.forEach(o => { combos = combos.flatMap(c => o.map(x => [...c, ...x])); combos = combos.slice(0, 24); });
+  if (withOpts.length >= 2) combos.forEach(cs => queries.push([...new Map(cs.map(c => [c.id, c])).values()]));
+  const add = (r, cs) => r.forEach(x => { if (seen[keyOf(type, x.id)]) return; if (!st.cand.has(x.id)) st.cand.set(x.id, x); cs.forEach(c => (st.sets[c.id] = st.sets[c.id] || new Set()).add(x.id)); });
   try {
-    const byGenre = likeIds.length ? (await Promise.all([1, 2, 3].map(pg => tmdb("/discover/" + type, { ...base, with_genres: likeIds.join("|"), page: pg })))).flatMap(r => r.results) : [];
-    const actorHits = new Map();   // Titel-ID → [Personen-Namen mit Lieblingsschauspieler]
-    const actorRes = type === "movie" ? await Promise.all(people.flatMap(p => p.actors.map(async a => {
-      const r = await tmdb("/discover/movie", { ...base, "vote_count.gte": 50, with_cast: a.id }).catch(() => ({ results: [] }));
-      r.results.forEach(x => { const l = actorHits.get(x.id) || []; l.push({ p: p.name, a: a.name }); actorHits.set(x.id, l); }); return r.results; }))) : [];
-    const cand = new Map(); [...byGenre, ...actorRes.flat()].forEach(x => { if (!seen[keyOf(type, x.id)] && !cand.has(x.id)) cand.set(x.id, x); });
-    const scored = [...cand.values()].map(x => {
+    await pool(queries, 6, async cs => {
+      const rs = await Promise.all([P, P + 1].map(pg => tmdb("/discover/" + type, { ...base, ...nightParams(cs, type), page: pg }).catch(() => ({ results: [] }))));
+      add(rs.flatMap(r => r.results || []), cs);
+    });
+    if (!more) await pool(people.flatMap(p => p.actors.map(a => ({ p, a }))), 4, async ({ p, a }) => {
+      let list;
+      if (type === "movie") list = (await Promise.all([1, 2].map(pg => tmdb("/discover/movie", { ...base, "vote_count.gte": 30, with_cast: a.id, page: pg }).catch(() => ({ results: [] }))))).flatMap(r => r.results || []);
+      else list = ((await tmdb(`/person/${a.id}/tv_credits`, { language: LANG }).catch(() => ({ cast: [] }))).cast || [])
+        .filter(x => (x.genre_ids || []).length && !(x.genre_ids || []).some(g => NOSHOW.has(g) || noG.has(g)) && (x.episode_count || 0) >= 2).sort((x, y) => (y.vote_count || 0) - (x.vote_count || 0)).slice(0, 25);
+      add(list, []);
+      list.forEach(x => { const l = st.actor.get(x.id) || []; if (!l.some(h => h.p === p.name && h.a === a.name)) l.push({ p: p.name, a: a.name }); st.actor.set(x.id, l); });
+    });
+    if (run !== nightRun) return;
+    const local = (c, x) => { const f = c.inc(type); return !(f.keywords || []).length && (f.genres || []).every(g => (x.genre_ids || []).includes(g)) && (!f.lang || x.original_language === f.lang); };
+    const hit = (c, x) => st.sets[c.id]?.has(x.id) || local(c, x);
+    const scored = [...st.cand.values()].filter(x => !noCats.some(c => local(c, x))).map(x => {
       const why = people.map(p => {
-        const g = p.like.find(n => (x.genre_ids || []).includes(gid(n)));
-        const a = (actorHits.get(x.id) || []).find(h => h.p === p.name);
-        return { p: p.name, ok: !!(g || a), txt: a ? `⭐ ${a.a}` : g || "" };
+        const cs = p.like.map(C).filter(Boolean), acts = (st.actor.get(x.id) || []).filter(h => h.p === p.name);
+        const cHits = cs.filter(c => hit(c, x)), aOk = p.actors.length ? acts.length : 0;
+        const ok = p.mode === "all" ? cHits.length === cs.length && aOk === p.actors.length : cHits.length > 0 || aOk > 0;
+        return { p: p.name, ok, txt: [...cHits.map(c => catName(c)), ...acts.map(h => "⭐ " + h.a)].join(" + ") };
       });
       const n = why.filter(w => w.ok).length;
-      return { x, why, n, score: n * 10 + (actorHits.get(x.id)?.length || 0) * 3 + (x.vote_average || 0) * .6 + Math.log10(1 + (x.vote_count || 0)) };
+      return { x, why, n, score: n * 10 + (st.actor.get(x.id)?.length || 0) * 2 + (x.vote_average || 0) * .6 + Math.log10(1 + (x.vote_count || 0)) };
     }).filter(r => r.n >= Math.max(2, people.length - 1)).sort((a, b) => b.score - a.score);
-    const all = scored.filter(r => r.n === people.length).slice(0, 12), most = scored.filter(r => r.n < people.length).slice(0, 6);
-    const its = [...all, ...most].map(r => ({ r, it: norm(r.x, type) }));
-    const infos = await Promise.all(its.map(({ it }) => titleProviders(type, it.id).catch(() => null)));
-    const card = (o, i) => cardHTML(o.it, infos[i], `<div class="nwhy">${o.r.why.map(w => w.ok ? `${esc(w.p)}: <b>${esc(w.txt)} ✓</b>` : `${esc(w.p)}: –`).join(" · ")}</div>`);
-    $("#nRes").innerHTML = !its.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger oder mehr Lieblingsgenres?</div>`
-      : `${all.length ? `<h3>✓ Passt für alle ${people.length}</h3><div class="grid mini">${its.slice(0, all.length).map(card).join("")}</div>` : `<div class="help">Nichts passt für wirklich alle – aber fast:</div>`}
-         ${most.length ? `<h3>Passt für ${people.length - 1} von ${people.length}</h3><div class="grid mini">${its.slice(all.length).map((o, i) => card(o, i + all.length)).join("")}</div>` : ""}`;
-    $("#nRes").scrollIntoView({ behavior: "smooth", block: "start" });
-  } catch (e) { $("#nRes").innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
+    const allR = scored.filter(r => r.n === people.length), mostR = scored.filter(r => r.n < people.length);
+    const items = [...allR, ...mostR].map(r => ({ r, it: norm(r.x, type) }));
+    const infos = await pool(items, 8, ({ it }) => titleProviders(type, it.id));
+    if (run !== nightRun) return;
+    // Titel aus Schauspieler-Listen (Serien) ggf. nachträglich auf deine Dienste prüfen
+    const keep = items.map((o, i) => ({ ...o, info: infos[i] })).filter(o => night.all || mineOf(o.info).length);
+    const A = keep.filter(o => o.r.n === people.length), M = keep.filter(o => o.r.n < people.length);
+    const noNew = more && keep.length <= (st.shown || 0); st.shown = keep.length;
+    if (noNew) toast("Keine weiteren Treffer – das sind alle, die TMDB dafür kennt.");
+    const card = o => cardHTML(o.it, o.info, `<div class="nwhy">${o.r.why.map(w => w.ok ? `${esc(w.p)}: <b>${esc(w.txt)} ✓</b>` : `${esc(w.p)}: –`).join(" · ")}</div>`);
+    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌐 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
+      : `${A.length ? `<h3>✓ Passt für alle ${people.length} <span class="note">(${A.length})</span></h3><div class="grid mini">${A.map(card).join("")}</div>` : `<div class="help">Nichts passt für wirklich alle – aber fast:</div>`}
+         ${M.length ? `<h3>Passt für ${people.length - 1} von ${people.length} <span class="note">(${M.length})</span></h3><div class="grid mini">${M.map(card).join("")}</div>` : ""}
+         ${noNew ? `<div class="help" style="text-align:center;margin-top:10px">Das sind alle Treffer.</div>` : `<button class="small" data-nmore style="width:100%;margin-top:10px">⬇ Mehr suchen</button>`}`);
+    if (!more) $("#nRes").scrollIntoView({ behavior: "smooth", block: "start" });
+  } catch (e) { if (run === nightRun) $("#nRes").innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 
 const WHATSNEW = {
+  "3.1.1": ["🍿 Filmabend: deine Kategorien statt fester Genres – mit „＋ Kategorie“, und 👻 Horror gibt es jetzt auch bei Serien",
+    "Pro Person wählbar: „eins davon reicht“ oder „alles zusammen“ (z. B. Fantasy UND Anime)",
+    "🌐 Schalter für Titel außerhalb deiner Dienste · alle Treffer statt nur ein paar, mit „⬇ Mehr suchen“"],
   "3.1": ["🎨 Titel-Fenster in der Farbe des Posters (in ⚙ → Farbe abschaltbar) · 🎯 Ensemble-Radar: Wen aus der Besetzung kennst du schon?",
     "🖼 Poster-Wand in Merkliste & Gesehen: sortiert nach Jahr, Bewertung oder als Farb-Regenbogen, mit zwei Fingern zoomen",
     "📅 Dein Leben in Filmen: Zeitstrahl nach Erscheinungsjahr – und ein Knopf, der Lücken mit Klassikern füllt",

@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.1.1 – Filmabend überarbeitet
+- **Kategorien statt fester Genres:** Der Filmabend nutzt jetzt deine App-Kategorien (die gleichen wie in Entdecken), für Film und Serie gleich. „＋ Kategorie“ legt direkt eine neue an.
+- **👻 Horror auch bei Serien:** TMDB kennt für Serien kein Horror-, Thriller- oder Romance-Genre. Horror läuft bei Serien deshalb über Stichwörter (horror, j-horror).
+- **„eins davon reicht“ / „alles zusammen“:** Wählt jemand mehr als eine Sache (Kategorien oder Schauspieler), legt man pro Person fest, ob ein Treffer reicht oder alles passen muss. Beispiel: Heino will Fantasy UND Anime, Heike Horror → Horror-Fantasy-Anime.
+- **🌐 auch außerhalb meiner Dienste:** zeigt auch Titel, die du nicht im Abo hast, mit dem Hinweis, wo sie laufen.
+- **Alle Treffer:** keine Begrenzung mehr. „Passt für alle“ zuerst, dann „Passt für n−1“. „⬇ Mehr suchen“ lädt weitere Seiten, bis TMDB nichts mehr hat.
+- Bis zu 3 Schauspieler pro Person.
+
+---
+
 ## v3.1 – Design & Entscheiden
 **Titel-Fenster**
 - **🎨 Posterfarbe:** Das Titel-Fenster übernimmt die Hauptfarbe des Posters für Hintergrund und Knöpfe. Abschalten geht in ⚙ → Farbe & App-Symbol.
