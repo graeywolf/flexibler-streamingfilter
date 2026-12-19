@@ -324,6 +324,17 @@
   .datainfo ul { padding-left: 18px; margin: 6px 0; font-size: 13px; }
   .datainfo li { margin: 4px 0; }
   .genrelist label:has(input:checked) { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  /* v2.1 */
+  button, a.btnlink, .tog, nav, .chips, .provlinks a, .ep, .card .poster { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .hero { aspect-ratio: 2.4/1; }
+  .dacts { display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 10px 0 4px; flex-wrap: wrap; }
+  .dacts button, .dacts a.btnlink { min-width: 44px; height: 40px; padding: 0 10px; font-size: 18px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+  .dacts .cnt { font-size: 12px; }
+  .dacts .tr { font-size: 15px; font-weight: 600; background: var(--accent); color: #000; border-color: transparent; text-decoration: none; }
+  .ovtext { margin: 6px 0 0; }
+  .ovtext.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .ovmore { font-size: 13px; color: var(--accent); background: none; border: 0; padding: 2px 0 6px; }
+  input.secret { -webkit-text-security: disc; }
   @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
   @media (max-width: 520px) {
     .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
@@ -499,7 +510,7 @@
       <div class="keysaved" id="keySaved" hidden>✅ Gespeichert <code id="keyMask"></code> <button class="small" id="keyChange">Ändern</button></div>
       <div id="keyEdit">
         <div class="row">
-          <input id="keyInput" type="password" placeholder="API-Schlüssel oder Lesezugriffs-Token einfügen" autocomplete="off">
+          <input id="keyInput" class="secret" type="text" placeholder="API-Schlüssel oder Lesezugriffs-Token einfügen" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
           <button id="keyToggle" title="Anzeigen/Verbergen">👁</button>
         </div>
         <div class="help">
@@ -516,7 +527,7 @@
       <div class="keysaved" id="omdbSaved" hidden>✅ Gespeichert <code id="omdbMask"></code> <button class="small" id="omdbChange">Ändern</button></div>
       <div id="omdbEdit">
         <div class="row">
-          <input id="omdbInput" type="password" placeholder="OMDb-Schlüssel (optional)" autocomplete="off">
+          <input id="omdbInput" class="secret" type="text" placeholder="OMDb-Schlüssel (optional)" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore>
         </div>
         <div class="help">
           Für IMDb-, Rotten-Tomatoes- und Metacritic-Werte und Auszeichnungen. Kostenlos auf
@@ -707,7 +718,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.0";
+const VERSION = "2.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1002,7 +1013,7 @@ function pkey(name) {
 }
 const SEARCH_URL = {
   netflix: q => `https://www.netflix.com/search?q=${q}`,
-  prime: q => `https://www.amazon.de/s?k=${q}&i=instant-video`,
+  prime: q => `https://www.primevideo.com/-/de/search/ref=atv_nb_sug?ie=UTF8&phrase=${q}`,
   disney: q => `https://www.disneyplus.com/search?q=${q}`,
   crunchyroll: q => `https://www.crunchyroll.com/search?q=${q}`,
   appletv: q => `https://tv.apple.com/de/search?term=${q}`,
@@ -1037,9 +1048,18 @@ async function deepLinks(type, id) {
   deepCache.set(k, out);
   return out;
 }
-function providerLink(pid, title, deep) {
+// Android: Prime-Video-Links direkt an die Prime-Video-App geben (sonst öffnet sich nur ein Browser-Fenster)
+const isAndroid = /Android/i.test(navigator.userAgent);
+const APP_PKG = { prime: "com.amazon.avod.thirdpartyclient" };
+function appIntent(key, url) {
+  if (!isAndroid || !APP_PKG[key] || !/^https:\/\//.test(url)) return url;
+  return `intent://${url.slice(8)}#Intent;scheme=https;package=${APP_PKG[key]};S.browser_fallback_url=${encodeURIComponent(url)};end`;
+}
+function providerLink(pid, title, deep, watchPage) {
   const key = pkey(provName(pid));
-  if (deep && deep[key]) return { url: deep[key], deep: true };
+  if (deep && deep[key]) return { url: appIntent(key, deep[key]), deep: true };
+  // TMDB-Seite „Wo ansehen“: von dort führt JustWatch mit einem Tipp zum richtigen Titel beim Anbieter
+  if (watchPage) return { url: watchPage, jw: true };
   const q = encodeURIComponent(title);
   if (SEARCH_URL[key]) return { url: SEARCH_URL[key](q), deep: false };
   return { url: justWatchSearch(title), deep: false };
@@ -1656,7 +1676,7 @@ function listChipsHTML() {
   const chip = (id, label, help = "") => `<button data-lf="${esc(id)}" class="${f === id ? "inc" : ""}"${help ? ` data-help="${esc(help)}"` : ""}>${esc(label)}</button>`;
   if (v === "watch") return chip("all", "Alle") + chip("going", "▶ Angefangen", "Serien, bei denen du Folgen abgehakt hast")
     + chip("new", "🆕 Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "🎌 Anime")
-    + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über „📂 Listen“ befüllen")).join("")
+    + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über 📂 befüllen")).join("")
     + (lists.some(l => l.id === f) ? `<button class="add" data-lf="__edit" data-help="Diese Liste umbenennen oder löschen">✎</button>` : "")
     + `<button class="add" data-lf="__new" data-help="Eigene Liste anlegen, z. B. „🎄 Weihnachten“">＋ Liste</button>`;
   return chip("all", "Alle") + chip("rated", "★ bewertet") + chip("top", "★ 4+", "Deine Lieblinge: 4 oder 5 Sterne")
@@ -1667,7 +1687,7 @@ async function loadWatch() {
   $("#grid").innerHTML = ""; $("#more").hidden = true;
   const entries = Object.values(watch).filter(w => typesNow().includes(w.type)).map(w => ({ w, k: keyOf(w.type, w.id), inWatch: true }));
   for (const [k, p] of Object.entries(progress)) if (!watch[k] && typesNow().includes(p.type)) entries.push({ w: p, k, inWatch: false });
-  if (!entries.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf „☆ Merken“ tippen – oder bei Serien Folgen abhaken."); return; }
+  if (!entries.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
   setStatus("Prüfe aktuelle Verfügbarkeit …");
   try {
     const res = await Promise.all(entries.map(async x => {
@@ -1713,7 +1733,7 @@ async function loadWatch() {
     const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
     const avail = rows.filter(r => mineOf(r.info).length).length;
     const lname = lists.find(l => l.id === state.opts.watchFilter)?.name;
-    if (!rows.length) setStatus(lname ? `In „${lname}“ ist noch nichts – im Titel auf „📂 Listen“ tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
+    if (!rows.length) setStatus(lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
     else setStatus(`${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten`);
   } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
 }
@@ -1723,7 +1743,7 @@ async function loadSeen() {
   const run = ++state.run;
   $("#more").hidden = true;
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length) { $("#grid").innerHTML = ""; setStatus("Noch nichts als gesehen markiert. In einem Titel auf „✓ Gesehen“ tippen."); return; }
+  if (!items.length) { $("#grid").innerHTML = ""; setStatus("Noch nichts als gesehen markiert. In einem Titel auf 👁 tippen."); return; }
   const total = items.length;
   if (["vote", "release"].includes(state.opts.listSort) || state.opts.seenFilter === "anime") {
     if (items.some(s => s.genreIds === undefined || s.minutes === undefined)) setStatus("Lade Infos …");
@@ -1926,10 +1946,12 @@ function provLinksHTML(d, prov, deep) {
   const title = d.title || d.name || "";
   const one = (pid, cls) => {
     const g = groupOf(pid); if (!g) return "";
-    const l = providerLink(pid, title, deep);
-    return `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${l.deep ? "Direkt zum Titel" : "Suche beim Anbieter"}">
+    const l = providerLink(pid, title, deep, prov.link);
+    const lbl = l.deep ? "direkt" : l.jw ? "JustWatch" : "Suche";
+    const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
+    return `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}">
       <img src="${IMG}w92${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
-      <span class="${l.deep ? "deep" : "note"}">${l.deep ? "direkt" : "Suche"}</span></a>`;
+      <span class="${l.deep ? "deep" : "note"}">${lbl}</span></a>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
@@ -1976,8 +1998,8 @@ function renderDetail(type, d, prov) {
 
   let trailerBtn = "";
   if (trailer) trailerBtn = canEmbed
-    ? `<button data-act="trailer" data-yt="${esc(trailer.key)}">▶ Trailer</button>`
-    : `<a class="btnlink" href="${esc(youtubeHref(trailer.key))}" target="_blank" rel="noopener">▶ Trailer</a>`;
+    ? `<button class="tr" data-act="trailer" data-yt="${esc(trailer.key)}">▶ Trailer</button>`
+    : `<a class="btnlink tr" href="${esc(youtubeHref(trailer.key))}" target="_blank" rel="noopener">▶ Trailer</a>`;
 
   $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div>
     <div class="dbody">
@@ -1992,30 +2014,32 @@ function renderDetail(type, d, prov) {
         </div>
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
-      <div class="btnrow">
-        <button data-act="watch" class="${watch[k] ? "on" : ""}">${watch[k] ? "★ Gemerkt" : "☆ Merken"}</button>
-        ${watch[k] ? `<button data-act="lists" id="dListBtn" data-help="Diesen Titel eigenen Listen zuordnen">📂 Listen${watch[k].lists?.length ? ` (${watch[k].lists.length})` : ""}</button>` : ""}
-        <button data-act="seen" class="${s ? "on" : ""}">${s ? "✓ Gesehen" : "✓ Gesehen?"}</button>
+      <div class="dacts">
+        <button data-act="credits" title="Mitwirkende" data-help="Mitwirkende: Schauspiel, Regie, Sprecher">👥</button>
+        ${watch[k] ? `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen">📂${watch[k].lists?.length ? `<span class="cnt">${watch[k].lists.length}</span>` : ""}</button>` : ""}
+        <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)">👁</button>
+        <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen">${watch[k] ? "★" : "☆"}</button>
         ${trailerBtn}
-        <button data-act="credits">👥 Mitwirkende</button>
       </div>
+      <div id="trailerBox"></div>
       <div id="listBox"></div>
       ${s ? `<div class="sub">Deine Bewertung: ${starsHTML(k, s.rating || 0)}</div>` : ""}
-      <p>${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
+      <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
+      <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
       <div class="sub">${availability}</div>
+      <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
-      <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       <div class="links">
         <a href="https://www.themoviedb.org/${type}/${d.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>
         <a href="${esc(justWatchSearch(title))}" target="_blank" rel="noopener" title="Bei JustWatch suchen">JustWatch</a>
         ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}
         ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(title)}" target="_blank" rel="noopener" title="Bei MyAnimeList suchen">MAL</a>` : ""}
       </div>
-      <div id="trailerBox"></div>
       ${(d.recommendations?.results || []).length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
     </div>`;
   renderHero(heroPaths);
+  const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) $("#dOvMore").hidden = false;
 }
 
 function loadDetailExtras(type, d, prov) {
@@ -2096,12 +2120,13 @@ $("#detail").addEventListener("click", e => {
     case "gallery": openGallery(0, true); break;
     case "recs": b.disabled = true; showRecs(); break;
     case "credits": openCredits(); break;
+    case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "watch":
       if (watch[k]) delete watch[k];
       else watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
-      saveWatch(); dirty = true; rerenderDetail(); break;
+      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); rerenderDetail(); break;
     case "seen":
       if (seen[k]) delete seen[k];
       else {
@@ -2109,7 +2134,7 @@ $("#detail").addEventListener("click", e => {
         seen[k] = { ...record(it), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(it.type, d) : {}) };
         delete watch[k]; saveWatch();
       }
-      saveSeen(); dirty = true; rerenderDetail(); break;
+      saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); rerenderDetail(); break;
     case "trailer": {
       const box = $("#trailerBox");
       if (box.innerHTML) { box.innerHTML = ""; break; }
@@ -2128,7 +2153,7 @@ function renderListBox(k) {
 }
 function updateListBtn(k) {
   const b = $("#dListBtn"), n = watch[k]?.lists?.length || 0;
-  if (b) b.textContent = "📂 Listen" + (n ? ` (${n})` : "");
+  if (b) b.innerHTML = "📂" + (n ? `<span class="cnt">${n}</span>` : "");
 }
 $("#detail").addEventListener("change", e => {
   const id = e.target.dataset?.lid; if (!id) return;
@@ -2757,7 +2782,7 @@ function newListPrompt() {
 $("#listChips").addEventListener("click", e => {
   const b = e.target.closest("[data-lf]"); if (!b) return;
   const id = b.dataset.lf, key = state.view === "watch" ? "watchFilter" : "seenFilter";
-  if (id === "__new") { const l = newListPrompt(); if (!l) return; state.opts.watchFilter = l.id; toast(`Liste „${l.name}“ angelegt – im Titel über „📂 Listen“ befüllen.`); }
+  if (id === "__new") { const l = newListPrompt(); if (!l) return; state.opts.watchFilter = l.id; toast(`Liste „${l.name}“ angelegt – im Titel über 📂 befüllen.`); }
   else if (id === "__edit") {
     const l = lists.find(x => x.id === state.opts.watchFilter); if (!l) return;
     const v = prompt("Liste umbenennen – leer lassen zum Löschen:", l.name);
@@ -3148,6 +3173,12 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.1": ["Titel-Fenster kompakter: Knöpfe 👥 📂 👁 ☆ in einer Zeile, ▶ Trailer ganz rechts (gut für den Daumen)",
+          "Beschreibung zeigt 3 Zeilen, „mehr ▾“ klappt den Rest auf; Bild oben flacher – Dienste & Folgen ohne Scrollen",
+          "Dienst-Knöpfe: „direkt“ wenn bekannt, sonst „JustWatch“ → Liste „Wo ansehen“, dort aufs Logo tippen öffnet den Titel beim Anbieter (statt unsicherer Suche)",
+          "Prime Video: kein Amazon-Shop mehr; auf Android öffnen direkte Links die Prime-Video-App",
+          "Langes Drücken auf Knöpfe markiert keinen Text mehr",
+          "Schlüsselfeld löst nicht mehr „Passwort speichern?“ aus"],
   "2.0": ["📂 Merkliste mit eigenen Listen (z. B. „Mit Freunden“), Filtern (Angefangen, Neu & bald, Anime) und Sortierung",
           "☰ Kompakte Liste für Merkliste und Gesehen – kleines Bild, Titel, „Neue Folge …“ bleibt sichtbar",
           "Gesehen: filtern (bewertet, ★ 4+, Anime) und nach deiner Bewertung, ★ TMDB, Datum oder A–Z sortieren",
@@ -3219,7 +3250,8 @@ function openHelp() {
       <b>📅 ★</b><span>Zeitraum und Mindestbewertung</span>
       <b>FSK</b><span>Altersfreigabe durchschalten: ≤0 · ≤6 · ≤12 · ≤16 (nur Filme)</span>
       <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
-      <b>📂</b><span>im Titel: zu eigenen Merklisten hinzufügen</span>
+      <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
+      <b>direkt / JustWatch</b><span>unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort, „JustWatch“ zeigt erst die Liste „Wo ansehen“ – dort aufs Logo tippen</span>
       <b>⇅</b><span>Sortier-Richtung umdrehen (Merkliste, Gesehen)</span>
       <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen</span>
       <b>🔔</b><span>Neuigkeiten (neue Folgen, Neues von Personen &amp; Studios)</span>
@@ -3233,7 +3265,7 @@ function openHelp() {
       "<b>Eigene Kategorie:</b> „+ Kategorie“ → Stichwort suchen, z. B. „isekai“ oder „time travel“",
       "<b>Serie weiterschauen:</b> Serie öffnen → „📺 Fortschritt“ → Folgen antippen; lange drücken hakt alles bis dahin ab",
       "<b>Lieblingsschauspieler:</b> 👤 → Person suchen → ☆ Folgen",
-      "<b>Eigene Liste:</b> Merkliste → „＋ Liste“ → im Titel „📂 Listen“ antippen",
+      "<b>Eigene Liste:</b> Merkliste → „＋ Liste“ → im Titel 📂 antippen",
       "<b>Familienabend:</b> FSK-Knopf auf „≤6“, Kategorie „Familie“ grün"]))}
     ${helpSec("✋ Tipps", ul([
       "<b>Lange drücken</b> auf einen Knopf erklärt ihn",
@@ -3440,7 +3472,7 @@ function renderDataInfo() {
   }).catch(() => {});
 }
 async function openSettings(section) {
-  $("#keyInput").value = getKey(); $("#keyInput").type = "password";
+  $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
   $("#omdbInput").value = getOmdb();
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo();
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
@@ -3477,7 +3509,7 @@ async function showProvidersInDialog() {
 }
 $("#btnSettings").addEventListener("click", () => openSettings());
 $("#settingsClose").addEventListener("click", () => $("#settings").close());
-$("#keyToggle").addEventListener("click", () => { const i = $("#keyInput"); i.type = i.type === "password" ? "text" : "password"; });
+$("#keyToggle").addEventListener("click", () => { $("#keyInput").classList.toggle("secret"); });
 $("#provFilter").addEventListener("input", renderProviderList);
 $("#provList").addEventListener("change", e => {
   const g = groupByKey(e.target.value); if (!g) return;

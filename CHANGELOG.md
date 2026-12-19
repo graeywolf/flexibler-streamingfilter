@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.1 – Titel-Fenster kompakt, bessere Dienst-Links
+- **Knöpfe in einer Zeile rechts:** 👥 Mitwirkende · 📂 Listen · 👁 Gesehen · ☆ Merken · **▶ Trailer ganz rechts**. Der Trailer erscheint direkt darunter.
+- **Beschreibung auf 3 Zeilen** gekürzt, „mehr ▾“ klappt sie auf. Das **Bild oben ist flacher**, die Dienste stehen direkt unter der Beschreibung. So sind Dienste, Fortschritt und Staffeln meist ohne Scrollen zu sehen.
+- **Dienst-Knöpfe:**
+  - „direkt“, wenn Wikidata den Link kennt.
+  - Sonst „JustWatch“: Das öffnet die TMDB-Liste „Wo ansehen“, dort führt ein Tipp aufs Logo über JustWatch zum richtigen Titel beim Anbieter, meist in dessen App.
+  - Das ersetzt die Suchlinks, die z. B. bei WOW, Sky oder HBO Max nur bei der JustWatch-Suche landeten.
+- **Prime Video:**
+  - Kein Link mehr in den Amazon-Shop (dort erschien „kaufen“).
+  - Auf Android öffnen direkte Links die Prime-Video-App, ohne App die Webseite.
+- **Langes Drücken** auf Knöpfe markiert keinen Text mehr.
+- **Schlüsselfelder** sind keine Passwortfelder mehr, dadurch fragt Chrome nicht mehr „Passwort speichern?“. Der Schlüssel bleibt trotzdem verdeckt.
+
 ## v2.0 – Großes Aufräumen
 **Bedienung**
 - **← Zurück-Pfeil** oben im Titel-Fenster bleibt beim Scrollen sichtbar. „Schließen“ unten ist weg.

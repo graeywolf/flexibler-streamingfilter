@@ -49,7 +49,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 📅 / ★ | Zeitraum (Erscheinungsdatum) und Mindestbewertung (bis ★ 9+) |
 | FSK | Altersfreigabe für Filme: aus → ≤ 0 → ≤ 6 → ≤ 12 → ≤ 16 |
 | 🌐 Alle | Auch Titel zeigen, die nicht auf deinen Diensten laufen |
-| 📂 | Titel in eigene Listen einsortieren (im Titel-Fenster) |
+| 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
+| direkt / JustWatch | Unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort. „JustWatch“ zeigt erst die Liste „Wo ansehen“, dort aufs Logo tippen |
 | ⇅ | Sortierung umkehren |
 | ← | Fenster schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
@@ -76,7 +77,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Lieblingsschauspieler:** 👤 → Person suchen → **☆ Folgen**. Neue Titel auf deinen Diensten erscheinen unter 🔔.
 - **Lohnt sich WOW?** Abo-Check → „wow“ suchen → ★ 7+. „Neu bei WOW ↗“ zeigt bei JustWatch, was wirklich neu dazugekommen ist.
 - **Keine Idee?** 🎲 → „~45 Min.“ → 3 Vorschläge. Der gelbe Kasten zeigt, welche Dienste und Kategorien aus „Entdecken“ genutzt werden.
-- **Eigene Liste:** Titel öffnen → ★ Merken → 📂 Listen → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.
+- **Eigene Liste:** Titel öffnen → ☆ → 📂 → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.
 - **Kinderabend:** Filme, FSK ≤ 6.
 
 ---
@@ -121,4 +122,5 @@ Alle Bereiche lassen sich auf- und zuklappen.
 - **Verfügbarkeit gibt es nur pro Staffel.** Einzelne Folgen kennt keine Quelle. Die Staffel-Einteilung von TMDB weicht bei Anime manchmal ab.
 - **Echte Handy-Benachrichtigungen** bei geschlossener App bräuchten einen eigenen Server. 🔔 sammelt alles beim nächsten Öffnen.
 - **Daten liegen im Browser (localStorage).** Website-Daten löschen heißt Daten weg, deshalb ab und zu ⚙ → Sichern.
+- **Ob sich die Anbieter-App öffnet**, entscheidet das Handy. Klappt es nicht, öffnet sich die Webseite des Anbieters.
 - **Direktlinks** zum Titel beim Anbieter gibt es nur, wenn Wikidata sie kennt. Sonst führt der Link zur Suche des Anbieters.
