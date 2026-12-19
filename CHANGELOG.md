@@ -5,6 +5,24 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.6 – Einheitlicher (nach Rundgang mit echten Daten)
+**Fehler behoben**
+- Im Fuß stand immer „v2.0“, jetzt steht dort die echte Version.
+- „1 Serien“, „1 Personen“ heißen jetzt richtig „1 Serie“, „1 Person“.
+- Kino zeigt keinen Filme/Serien-Umschalter mehr (Kino = Filme).
+- Abo-Check-Dienstliste ohne Leih- und Kauf-Shops (Amazon Video, Sky Store, Videobuster …) und ohne JustWatch-eigene Angebote. Geordnet: ⭐ Beliebt, weitere Dienste A–Z, Amazon- & Apple-Channels.
+- Lange Wörter in Titeln brechen um, statt abgeschnitten zu werden.
+
+**Einheitlicher**
+- **„🌐 Alle“** überall gleich: in Entdecken, Trends, Studios und bei Personen. Vorher gab es „Nur meine Dienste“ (umgekehrt) und zwei Knöpfe.
+- **Abo-Check sortiert wie Merkliste & Gesehen:** Auswahlmenü (Beliebtheit, Erscheinungsdatum, ★ TMDB, A–Z) plus ⇅.
+- **← oben links in allen Fenstern** (Einstellungen, Würfel, Neuigkeiten, Hilfe). Unten bleiben nur Aktionen wie „Speichern“ oder „Nochmal“.
+- **Doppelte Dienste zusammengefasst:** „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ dabei ist (auch RTL+, Apple TV, Crunchyroll …).
+- **Zeitraum & Sterne im Abo-Check wie in Entdecken:** „📅 alle / ≤ 30 T. …“ und auch ★ 5+.
+- **🔥 Trends** heißt immer gleich, Kino und Studios schaltet man über die Knöpfe darunter.
+- Unter Dienst-Logos steht nur noch **„direkt“**, wenn es einen Direktlink gibt.
+- Englische Biografien bei Personen sind mit „(englisch)“ gekennzeichnet.
+
 ## v2.5 – Sprachfilter & Titel kopieren
 - **🗣 Sprachfilter** in ⚙:
   - Zeigt nur Titel, deren Originalsprache angehakt ist. Standard: Deutsch und Englisch, weitere Sprachen zum Anhaken.

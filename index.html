@@ -90,7 +90,7 @@
             padding: 16px 7px 6px; font-size: 12px; font-weight: 600; color: var(--warn); }
   .ribbon.good { color: var(--good); }
   .meta { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 0; }
-  .title { font-weight: 600; font-size: 14px; line-height: 1.25; }
+  .title { font-weight: 600; font-size: 14px; line-height: 1.25; overflow-wrap: break-word; }
   .year { color: var(--muted); font-weight: 400; }
   .logos { display: flex; gap: 4px; flex-wrap: wrap; margin-top: auto; align-items: center; }
   .logos img { width: 22px; height: 22px; border-radius: 5px; }
@@ -293,6 +293,8 @@
   .dback { position: absolute; top: 8px; left: 8px; width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 20px; line-height: 1;
            background: rgba(18,20,25,.8); border-color: rgba(255,255,255,.28); backdrop-filter: blur(4px); }
   #detailBody > .dtop + .dbody, #credBody .dbody { padding-top: 58px; }
+  .dtop.inl .dback { top: -6px; left: -6px; }
+  .dtop.inl + h2 { padding-left: 46px; min-height: 30px; display: flex; align-items: center; gap: 6px; }
   details.seasons summary .progbar { margin: 6px 0 2px; }
   .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .links a { margin: 0; padding: 3px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; text-decoration: none; }
@@ -363,7 +365,7 @@
 <nav id="nav">
   <div class="tabs" id="tabs">
     <button data-view="discover" data-help="Titel auf deinen Diensten entdecken, filtern und suchen.">Entdecken</button>
-    <button data-view="more" id="tabMore" data-help="Trends, Kino und Studios & Sender. Nochmal antippen schaltet weiter.">🔥 Trends</button>
+    <button data-view="more" id="tabMore" data-help="Trends, Kino und Studios & Sender – umschalten über die Knöpfe darunter.">🔥 Trends</button>
     <button data-view="people" data-help="Personen: Schauspieler, Regie, Sprecher suchen und ihnen folgen.">👤</button>
     <button data-view="watch" data-help="Gemerkte Titel und Serien, die du gerade schaust.">Merkliste <span class="cnt" id="cntWatch"></span></button>
     <button data-view="seen" data-help="Alles, was du gesehen hast – mit deinen Sternen.">Gesehen <span class="cnt" id="cntSeen"></span></button>
@@ -381,7 +383,7 @@
       <button class="icon" id="searchClose" title="Suche schließen">✕</button>
     </div>
     <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter).">🔍</button>
-    <label class="tog" id="moreMineWrap" hidden><input type="checkbox" id="moreMine"> Nur meine Dienste</label>
+    <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
     <button id="studioBack" hidden>← Studios</button>
     <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
@@ -452,31 +454,31 @@
       <button class="icon" id="worthInfoBtn" title="Was ist das?">ⓘ</button>
       <a class="btnlink" id="worthJW" target="_blank" rel="noopener" style="padding:4px 9px;font-size:13px" data-help="Öffnet die Neuheiten-Seite des Dienstes bei JustWatch – dort steht, was wirklich neu hinzugekommen ist.">Neu dort ↗</a>
     </div>
-    <div class="filters">
-      <select id="worthSince">
-        <option value="0">📅 gesamter Katalog</option>
-        <option value="30">erschienen ≤ 30 T.</option>
-        <option value="60">erschienen ≤ 60 T.</option>
-        <option value="90">erschienen ≤ 90 T.</option>
-        <option value="365">erschienen ≤ 1 Jahr</option>
-        <option value="last">erschienen seit ich ihn zuletzt hatte</option>
+    <div class="filters nowrap">
+      <select id="worthSince" data-help="Zeitraum nach Erscheinungsdatum">
+        <option value="0">📅 alle</option>
+        <option value="30">≤ 30 T.</option>
+        <option value="60">≤ 60 T.</option>
+        <option value="90">≤ 90 T.</option>
+        <option value="365">≤ 1 Jahr</option>
+        <option value="last">seit ich ihn hatte</option>
       </select>
       <label class="tog" id="worthLastWrap" hidden>bis <input type="date" id="worthLast"></label>
       <select id="worthMin">
         <option value="0">★ alle</option>
+        <option value="5">★ 5+</option>
         <option value="6">★ 6+</option>
         <option value="7">★ 7+</option>
         <option value="8">★ 8+</option>
         <option value="9">★ 9+</option>
       </select>
       <select id="worthSort" title="Sortierung">
-        <option value="pop">Beliebt</option>
-        <option value="new">Neu ↓</option>
-        <option value="old">Alt ↑</option>
-        <option value="rdesc">★ ↓</option>
-        <option value="rasc">★ ↑</option>
+        <option value="pop">Beliebtheit</option>
+        <option value="new">Erscheinungsdatum</option>
+        <option value="vote">★ TMDB</option>
         <option value="az">A–Z</option>
       </select>
+      <button class="icon" id="worthRev" data-help="Sortier-Richtung umdrehen">⇅</button>
     </div>
     <div class="infobox" id="worthInfo" hidden>
       <b>Abo-Check:</b> Wähle einen Dienst, den du gerade <i>nicht</i> hast. Gezeigt wird nur, was es <b>dort gibt, aber nicht auf deinen Diensten</b>,
@@ -498,7 +500,7 @@
 <div id="updBar" hidden>🆕 Neue Version da – antippen zum Neuladen</div>
 
 <footer>
-  Flexibler Streamingfilter v2.0 · <a href="#" id="footFeedback">💬 Feedback</a> · <a href="#" id="footSupport">☕ Unterstützen</a><br>
+  Flexibler Streamingfilter <span id="footVer"></span> · <a href="#" id="footFeedback">💬 Feedback</a> · <a href="#" id="footSupport">☕ Unterstützen</a><br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a><br>
@@ -508,7 +510,7 @@
 <!-- Einstellungen -->
 <dialog id="settings">
   <div class="dlg">
-    <h2>Einstellungen</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Einstellungen</h2>
     <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel</summary>
       <div class="keysaved" id="keySaved" hidden>✅ Gespeichert <code id="keyMask"></code> <button class="small" id="keyChange">Ändern</button></div>
       <div id="keyEdit">
@@ -598,7 +600,7 @@
       </div>
     </details>
     <div class="actions">
-      <button id="settingsClose">Schließen</button>
+      <button id="settingsClose" hidden>Schließen</button>
       <button id="settingsSave" class="on">Speichern</button>
     </div>
   </div>
@@ -663,7 +665,7 @@
 <!-- Zufall -->
 <dialog id="rndDlg">
   <div class="dlg">
-    <h2>🎲 Was schau ich heute?</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎲 Was schau ich heute?</h2>
     <div class="rndfrom" id="rndFrom"></div>
     <div class="help">Wie viel Zeit hast du?</div>
     <div class="seg" id="rndTime" style="margin:10px 0">
@@ -676,7 +678,7 @@
     <div id="rndStatus" class="help"></div>
     <div id="rndResult" class="grid mini"></div>
     <div class="actions">
-      <button id="rndClose">Schließen</button>
+      <button id="rndClose" hidden>Schließen</button>
       <button id="rndGo" class="on">🎲 Nochmal</button>
     </div>
   </div>
@@ -700,13 +702,13 @@
 <!-- Neuigkeiten -->
 <dialog id="newsDlg">
   <div class="dlg">
-    <h2>🔔 Neuigkeiten</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🔔 Neuigkeiten</h2>
     <div class="help" id="newsInfo"></div>
     <div id="newsList"></div>
     <div class="actions">
       <button id="newsCheck">Jetzt prüfen</button>
       <button id="newsClear">Liste leeren</button>
-      <button id="newsClose" class="on">Schließen</button>
+      <button id="newsClose" class="on" hidden>Schließen</button>
     </div>
   </div>
 </dialog>
@@ -726,7 +728,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.5";
+const VERSION = "2.6";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -871,6 +873,7 @@ function norm(r, type) {
     overview: r.overview || "",
   };
 }
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const record = it => ({ type: it.type, id: it.id, title: it.title, year: it.year, poster: it.poster });
 const itemCache = new Map();
 
@@ -976,7 +979,14 @@ const groupOf = id => state.groups.find(g => g.ids.includes(id));
 const groupByKey = k => state.groups.find(g => g.key === k);
 const provName = id => groupOf(id)?.name || "?";
 const namesOf = ids => [...new Set(ids.map(provName))].join(", ");
-const uniqGroups = ids => { const seenG = new Set(); return ids.filter(id => { const g = groupOf(id)?.key; if (!g || seenG.has(g)) return false; seenG.add(g); return true; }); };
+// „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ schon dabei ist
+const CH = /\s+(amazon|apple tv)\s+channel$/i;
+const uniqGroups = ids => {
+  const seenG = new Set();
+  const list = ids.filter(id => { const g = groupOf(id)?.key; if (!g || seenG.has(g)) return false; seenG.add(g); return true; });
+  const mains = list.map(id => groupOf(id).name).filter(n => !CH.test(n)).map(n => n.toLowerCase());
+  return list.filter(id => { const n = groupOf(id).name; if (!CH.test(n)) return true; const b = n.replace(CH, "").toLowerCase(); return !mains.some(m => b.startsWith(m)); });
+};
 const selectedGroups = () => state.groups.filter(g => g.ids.some(id => state.selected.includes(id)));
 const logoImg = (id, cls = "") => {
   const g = groupOf(id);
@@ -1456,6 +1466,8 @@ function loadSearch(reset) {
 }
 
 // ================= Ansicht: Trends / Kino / Studios =================
+const DCLOSE = `<div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-dclose]"); if (b) b.closest("dialog")?.close(); });
 const MORE_LABEL = { trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios" };
 function loadMore(reset) {
   if (state.more === "trend") return loadTrends(reset);
@@ -1804,16 +1816,23 @@ async function loadSeen() {
 }
 
 // ================= Ansicht: Abo-Check =================
+// Leih-/Kauf-Shops und JustWatch-eigene Angebote sind kein Abo – im Abo-Check weglassen
+const SHOP = /\bstore\b|^amazon video$|justwatch|videobuster|videoload|verleihshop|rakuten tv|maxdome|kino on demand|meinvod|popcorntimes|^youtube$|^amazon prime video free$/i;
 function fillWorthProviders() {
   const q = $("#worthFind").value.trim().toLowerCase();
   const sel = selectedGroups();
   const fits = g => !q || g.name.toLowerCase().includes(q);
-  const notMine = state.groups.filter(g => !sel.includes(g) && fits(g));
+  const notMine = state.groups.filter(g => !sel.includes(g) && fits(g) && !SHOP.test(g.name));
   const mine = sel.filter(fits);
+  const isCh = g => CH.test(g.name);
+  const top = notMine.filter(g => !isCh(g)).slice(0, 15);
+  const restAll = notMine.filter(g => !isCh(g) && !top.includes(g)).sort((a, b) => a.name.localeCompare(b.name, "de"));
+  const chans = notMine.filter(isCh).sort((a, b) => a.name.localeCompare(b.name, "de"));
   if (!state.opts.worthProv || !groupByKey(state.opts.worthProv)) state.opts.worthProv = state.groups.find(g => !sel.includes(g))?.key || null;
   if (q && ![...notMine, ...mine].some(g => g.key === state.opts.worthProv) && (notMine[0] || mine[0])) state.opts.worthProv = (notMine[0] || mine[0]).key;
   const opt = g => `<option value="${esc(g.key)}" ${g.key === state.opts.worthProv ? "selected" : ""}>${esc(g.name)}</option>`;
-  $("#worthProv").innerHTML = (notMine.length ? `<optgroup label="Nicht ausgewählt">${notMine.map(opt).join("")}</optgroup>` : "")
+  const grp = (label, arr) => arr.length ? `<optgroup label="${label}">${arr.map(opt).join("")}</optgroup>` : "";
+  $("#worthProv").innerHTML = grp("⭐ Beliebt", top) + grp("Weitere Dienste", restAll) + grp("Amazon- & Apple-Channels", chans)
     + (mine.length ? `<optgroup label="Deine Dienste">${mine.map(opt).join("")}</optgroup>` : "")
     || `<option>– nichts gefunden –</option>`;
 }
@@ -1833,11 +1852,13 @@ function loadWorth(reset) {
   }
   const since = worthSinceDate();
   const isMineAlready = selectedGroups().includes(g);
-  const ws = state.opts.worthSort || "pop", byRating = ws === "rdesc" || ws === "rasc";
-  const sortBy = t => ({ new: dateField(t) + ".desc", old: dateField(t) + ".asc", rdesc: "vote_average.desc", rasc: "vote_average.asc",
-                         az: (t === "movie" ? "title" : "name") + ".asc" }[ws] || "popularity.desc");
-  const wcmp = { new: (a, b) => (b.date || "").localeCompare(a.date || ""), old: (a, b) => (a.date || "").localeCompare(b.date || ""),
-                 rdesc: (a, b) => b.vote - a.vote, rasc: (a, b) => a.vote - b.vote, az: (a, b) => a.title.localeCompare(b.title, "de") }[ws] || ((a, b) => b.pop - a.pop);
+  const ws = state.opts.worthSort || "pop", rev = !!state.opts.worthRev, byRating = ws === "vote";
+  const asc = ws === "az" ? !rev : rev;   // A–Z normal aufsteigend, alles andere absteigend
+  const dir = asc ? ".asc" : ".desc";
+  const sortBy = t => ({ new: dateField(t), vote: "vote_average", az: t === "movie" ? "title" : "name" }[ws] || "popularity") + dir;
+  const base = { new: (a, b) => (a.date || "").localeCompare(b.date || ""), vote: (a, b) => a.vote - b.vote,
+                 az: (a, b) => a.title.localeCompare(b.title, "de") }[ws] || ((a, b) => a.pop - b.pop);
+  const wcmp = asc ? base : (a, b) => base(b, a);
   return loadPaged(reset,
     () => makeSource(typesNow().map(t => {
       const df = dateField(t);
@@ -1981,11 +2002,10 @@ function provLinksHTML(d, prov, deep) {
   const one = (pid, cls) => {
     const g = groupOf(pid); if (!g) return "";
     const l = providerLink(pid, title, deep, prov.link);
-    const lbl = l.deep ? "direkt" : l.jw ? "JustWatch" : "Suche";
     const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
     return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}" data-copy="${esc(title)}">
       <img src="${IMG}w92${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
-      <span class="${l.deep ? "deep" : "note"}">${lbl}</span></a></div>`;
+      ${l.deep ? `<span class="deep">direkt</span>` : ""}</a></div>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
@@ -2303,7 +2323,7 @@ async function openPerson(pid, fresh = false) {
   $("#credBody").scrollTop = 0;
   try {
     let p = await tmdb(`/person/${pid}`, { language: LANG, append_to_response: "combined_credits" });
-    if (!p.biography) { try { const en = await tmdb(`/person/${pid}`, { language: "en-US" }); p.biography = en.biography; } catch {} }
+    if (!p.biography) { try { const en = await tmdb(`/person/${pid}`, { language: "en-US" }); p.biography = en.biography ? en.biography + " (englisch)" : ""; } catch {} }
     const all = [...(p.combined_credits?.cast || []), ...(p.combined_credits?.crew || [])]
       .filter(r => r.media_type === "movie" || r.media_type === "tv")
       .filter(r => !(r.genre_ids || []).some(g => g === 10767 || g === 10763))          // Talkshows & Nachrichten weglassen
@@ -2329,8 +2349,7 @@ function renderPerson() {
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="filters">
-      <button class="small ${all ? "" : "on"}" data-cact="mine">Auf meinen Diensten</button>
-      <button class="small ${all ? "on" : ""}" data-cact="all">Alle Anbieter</button>
+      <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
     </div>
@@ -2350,6 +2369,7 @@ $("#credDlg").addEventListener("click", e => {
     case "bio": b.classList.toggle("open"); break;
     case "mine": personState.all = false; renderPerson(); break;
     case "all": personState.all = true; renderPerson(); break;
+    case "alltoggle": personState.all = b.checked; renderPerson(); break;
     case "sort": personState.sort = personState.sort === "pop" ? "new" : "pop"; renderPerson(); break;
     case "follow": {
       const p = personState.p;
@@ -2650,9 +2670,8 @@ const SEEN_LABEL = { hide: "👁 aus", show: "👁 mit", only: "👁 nur" };
 function renderNav() {
   const v = state.view;
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
-  $("#tabMore").textContent = MORE_LABEL[state.more];
   $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
-  $("#typeSeg").hidden = v === "people";
+  $("#typeSeg").hidden = v === "people" || (v === "more" && state.more === "kino");   // Kino = nur Filme
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
   $("#btnSearch").hidden = v !== "discover" || state.searchOpen;
@@ -2695,14 +2714,17 @@ function renderNav() {
   const fb = $("#optFsk");
   fb.textContent = state.opts.fsk == null ? "FSK" : "FSK ≤" + state.opts.fsk;
   fb.className = "cyc" + (state.opts.fsk != null ? " c1" : "");
+  { const m = { old: ["new", true], rdesc: ["vote", false], rasc: ["vote", true] }[state.opts.worthSort];   // alte Werte umstellen
+    if (m) { state.opts.worthSort = m[0]; state.opts.worthRev = m[1]; saveOpts(); } }
   $("#worthSort").value = state.opts.worthSort || "pop";
+  $("#worthRev").classList.toggle("on", !!state.opts.worthRev);
   const sb = $("#optSeenMode");
   sb.textContent = SEEN_LABEL[state.opts.seenMode];
   sb.className = "cyc" + (state.opts.seenMode === "show" ? " c1" : state.opts.seenMode === "only" ? " c2" : "");
   $$("#moreSeg button").forEach(b => b.classList.toggle("on", b.dataset.more === state.more));
   $$("#kinoSeg button").forEach(b => b.classList.toggle("on", b.dataset.kino === state.kino));
   $("#kinoSeg").hidden = state.more !== "kino";
-  $("#moreMine").checked = state.opts.moreMine;
+  $("#moreMine").checked = !state.opts.moreMine;
   $("#studioSearchRow").hidden = !(state.more === "studio" && !state.studio);
   const isLst = v === "watch" || v === "seen";
   $("#ctlList").hidden = !isLst;
@@ -2741,10 +2763,6 @@ function loadView(reset = true) {
 
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.view === "more" && state.view === "more") {   // Trends-Tab nochmal antippen = weiterschalten
-    const order = ["trend", "kino", "studio"];
-    state.more = order[(order.indexOf(state.more) + 1) % 3]; state.studio = null;
-  }
   state.view = b.dataset.view; renderNav(); loadView(true);
 });
 $("#moreSeg").addEventListener("click", e => {
@@ -2755,7 +2773,7 @@ $("#kinoSeg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   state.kino = b.dataset.kino; renderNav(); loadView(true);
 });
-$("#moreMine").addEventListener("change", e => { state.opts.moreMine = e.target.checked; saveOpts(); loadView(true); });
+$("#moreMine").addEventListener("change", e => { state.opts.moreMine = !e.target.checked; saveOpts(); loadView(true); });
 $("#studioBack").addEventListener("click", () => { state.studio = null; renderNav(); loadView(true); });
 $("#typeSeg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -2851,6 +2869,7 @@ optChange("#worthProv", t => state.opts.worthProv = t.value);
 optChange("#worthSince", t => state.opts.worthSince = t.value);
 optChange("#worthMin", t => state.opts.worthMin = Number(t.value));
 optChange("#worthSort", t => state.opts.worthSort = t.value);
+$("#worthRev").addEventListener("click", () => { state.opts.worthRev = !state.opts.worthRev; saveOpts(); renderNav(); loadView(true); });
 optChange("#worthLast", t => { lastSub[state.opts.worthProv] = t.value; store.set("su_lastsub", lastSub); });
 
 let searchTimer;
@@ -3060,7 +3079,7 @@ function addNews(n) {
 function renderNews() {
   const last = Number(localStorage.getItem("su_newscheck") || 0);
   $("#newsInfo").textContent = (last ? `Zuletzt geprüft: ${new Date(last).toLocaleString("de-DE")}. ` : "")
-    + `Du folgst ${Object.keys(follows.persons).length} Personen und ${Object.keys(follows.studios).length} Studios · ${Object.keys(progress).length} Serien mit Fortschritt.`;
+    + `Du folgst ${plural(Object.keys(follows.persons).length, "Person", "Personen")} und ${plural(Object.keys(follows.studios).length, "Studio", "Studios")} · ${plural(Object.keys(progress).length, "Serie", "Serien")} mit Fortschritt.`;
   $("#newsList").innerHTML = news.length ? news.map(n => `<div class="news${n.read ? "" : " unread"}" data-kind="${esc(n.kind)}" data-type="${esc(n.type)}" data-id="${n.id}">
       ${n.poster ? `<img src="${IMG}w92${esc(n.poster)}" alt="">` : ""}
       <div><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="when">${new Date(n.at).toLocaleDateString("de-DE")}</div></div></div>`).join("")
@@ -3223,6 +3242,12 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.6": ["Einheitlicher: überall „🌐 Alle“ statt „Nur meine Dienste“, ← oben in allen Fenstern, Abo-Check sortiert mit ⇅ wie die Merkliste",
+          "Doppelte Dienste zusammengefasst (z. B. „HBO Max“ statt zusätzlich „HBO Max Amazon Channel“)",
+          "Abo-Check: nur echte Abos (keine Leih-/Kauf-Shops), Beliebte zuerst; Zeitraum & Sterne wie in Entdecken",
+          "🔥 Trends-Reiter heißt immer gleich, Kino & Studios über die Knöpfe darunter; Kino ohne Filme/Serien-Umschalter",
+          "Unter Dienst-Logos nur noch „direkt“, wenn es einen Direktlink gibt",
+          "Fehler behoben: Versionsnummer im Fuß, „1 Serien“, abgeschnittene lange Titel; englische Biografien gekennzeichnet"],
   "2.5": ["🗣 Sprachfilter in ⚙: Standard Deutsch & Englisch, weitere Sprachen zum Anhaken; bekannte Titel in anderen Sprachen (z. B. Squid Game) bleiben auf Wunsch",
           "📋 Titel oder Dienst-Logo im Titel-Fenster lange drücken kopiert den Titel – beim Anbieter in die Suche einfügen",
           "Listenansicht schlanker: Bewertung wieder auf dem Bild, daneben nur „🆕 seit …“ oder „erscheint …“",
@@ -3290,12 +3315,12 @@ function newsListHTML(fromVer) {
   return vers.map(v => `<b>v${v}</b>${ul(WHATSNEW[v])}`).join("");
 }
 function openHelp() {
-  $("#helpBody").innerHTML = `
+  $("#helpBody").innerHTML = DCLOSE + `
     <h2>ⓘ So funktioniert's</h2>
     <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft – mit Filtern, Merkliste, Folgen-Fortschritt und Hinweisen auf Neues. Alles bleibt in deinem Browser gespeichert.</p>
     ${helpSec("🧭 Die Reiter", ul([
       "<b>Entdecken</b> – Titel auf deinen Diensten filtern, sortieren und suchen",
-      "<b>🔥 Trends</b> – nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios &amp; Sender",
+      "<b>🔥 Trends</b> – darunter umschalten zu 🎬 Kino und 🏢 Studios &amp; Sender",
       "<b>👤</b> – Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen",
       "<b>Merkliste</b> – gemerkte Titel, angefangene Serien und deine eigenen Listen",
       "<b>Gesehen</b> – alles Geschaute mit deinen Sternen, filter- und sortierbar",
@@ -3337,11 +3362,11 @@ function openHelp() {
     ${helpSec("📲 Als App auf den Startbildschirm", installHelpHTML())}
     ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null))}
     ${helpSec("🔒 Deine Daten", `<p>Alles liegt nur in diesem Browser auf diesem Gerät – nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Details und letzte Sicherung: ⚙ → „🔒 Deine Daten“.</p>`)}
-    <div class="actions"><button class="small" id="helpFeedback">💬 Feedback</button><button class="small" id="helpSupport">☕ Unterstützen</button><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button><button class="on" data-hclose="1">Schließen</button></div>`;
+    <div class="actions"><button class="small" id="helpFeedback">💬 Feedback</button><button class="small" id="helpSupport">☕ Unterstützen</button><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button></div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 function showWelcome() {
-  $("#helpBody").innerHTML = `
+  $("#helpBody").innerHTML = DCLOSE + `
     <h2>👋 Willkommen!</h2>
     <p>Hier siehst du auf einen Blick, was auf <b>deinen</b> Streamingdiensten läuft – ohne dich durch fünf Apps zu klicken.</p>
     <ol class="steps">
@@ -3358,7 +3383,7 @@ function showWelcome() {
 }
 function showWhatsNew(fromVer) {
   const list = newsListHTML(fromVer) || newsListHTML(null);
-  $("#helpBody").innerHTML = `
+  $("#helpBody").innerHTML = DCLOSE + `
     <h2>🆕 Neu in Version ${VERSION}</h2>
     ${fromVer ? `<p class="help">Du hattest zuletzt v${esc(fromVer)}. Das ist seitdem dazugekommen:</p>` : `<p class="help">Das ist neu:</p>`}
     ${list}
@@ -3382,12 +3407,12 @@ function openSupport() {
   const item = (key, label, icon) => SUPPORT_LINKS[key]
     ? `<a class="btnlink" href="${esc(SUPPORT_LINKS[key])}" target="_blank" rel="noopener">${icon} ${label}</a>`
     : `<button disabled title="noch nicht eingerichtet">${icon} ${label} <span class="note">(noch nicht eingerichtet)</span></button>`;
-  $("#helpBody").innerHTML = `
+  $("#helpBody").innerHTML = DCLOSE + `
     <h2>☕ Unterstützen</h2>
     <p>Dir gefällt der Flexible Streamingfilter? Die App ist und bleibt kostenlos. Wenn du magst, kannst du mir einen Kaffee spendieren – freiwillig und ohne Gegenleistung.</p>
     <div class="togcol">${item("kofi", "Ko-fi", "☕")}${item("bmac", "Buy Me a Coffee", "🍵")}${item("paypal", "PayPal", "💶")}</div>
     <p class="help">Danke! Weitersagen hilft genauso.</p>
-    <div class="actions"><button class="on" data-hclose="1">Schließen</button></div>`;
+    `;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 $("#footSupport").addEventListener("click", e => { e.preventDefault(); openSupport(); });
@@ -3396,7 +3421,7 @@ function openFeedback() {
   const item = (key, label, sub) => FEEDBACK_LINKS[key]
     ? `<a class="btnlink" href="${esc(FEEDBACK_LINKS[key])}" target="_blank" rel="noopener">${label}</a><span class="note">${sub}</span>`
     : `<button disabled title="noch nicht eingerichtet">${label} <span class="note">(noch nicht eingerichtet)</span></button><span class="note">${sub}</span>`;
-  $("#helpBody").innerHTML = `
+  $("#helpBody").innerHTML = DCLOSE + `
     <h2>💬 Feedback</h2>
     <p>Was gefällt dir, was fehlt, was nervt? Ich freue mich über jede Rückmeldung.</p>
     <div class="togcol">
@@ -3404,12 +3429,12 @@ function openFeedback() {
       ${item("board", "💡 Ideen-Board", "öffentlich mit GitHub-Konto – andere sehen deine Idee und können 👍 geben")}
     </div>
     <p class="help">Gesendet wird nur, was du selbst einträgst. Hilfreich: deine Version (v${VERSION}) und dein Gerät.</p>
-    <div class="actions"><button class="on" data-hclose="1">Schließen</button></div>`;
+    `;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 $("#footFeedback").addEventListener("click", e => { e.preventDefault(); openFeedback(); });
 function showInstallStep() {
-  $("#helpBody").innerHTML = `
+  $("#helpBody").innerHTML = DCLOSE + `
     <h2>✅ Fertig eingerichtet!</h2>
     <p><b>Letzter Schritt:</b> Leg dir den Streamingfilter als App auf den Startbildschirm – dann startet er wie eine richtige App, im Vollbild und mit eigenem Symbol.</p>
     ${installHelpHTML()}
@@ -3522,7 +3547,7 @@ function renderDataInfo() {
   const last = Number(localStorage.getItem("su_lastbackup") || 0);
   const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
   $("#dataInfo").innerHTML = `<ul>
-      <li><b>Was gespeichert ist:</b> ${nW} gemerkt, ${nS} gesehen (mit deinen Sternen), ${nP} Serien mit Fortschritt, eigene Kategorien &amp; Listen, Einstellungen und deine Schlüssel.</li>
+      <li><b>Was gespeichert ist:</b> ${nW} gemerkt, ${nS} gesehen (mit deinen Sternen), ${plural(nP, "Serie", "Serien")} mit Fortschritt, eigene Kategorien &amp; Listen, Einstellungen und deine Schlüssel.</li>
       <li><b>Wo:</b> nur hier – in diesem Browser auf diesem Gerät. Nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Die App fragt TMDB (und ggf. Wikidata, OMDb) nach Filmdaten; deine Listen werden dabei nicht hochgeladen.</li>
       <li><b>Was sie löschen kann:</b> „Browserdaten/Website-Daten löschen“, die App deinstallieren (je nach Gerät), ein anderer Browser oder ein neues Handy. Am iPhone löscht Safari Website-Daten nach 7 Tagen ohne Besuch – als App auf dem Home-Bildschirm nicht.</li>
     </ul>
@@ -3627,6 +3652,7 @@ $("#settingsSave").addEventListener("click", async () => {
 (async function init() {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   applyAccent();
+  $("#footVer").textContent = "v" + VERSION;
   state.opts.watchFilter = "all"; state.opts.seenFilter = "all";   // Merkliste & Gesehen starten immer mit „Alle“
   if (!localStorage.getItem("su_since")) localStorage.setItem("su_since", String(Date.now()));
   if (getKey() && state.selected?.length) localStorage.setItem("su_setupdone", "1");

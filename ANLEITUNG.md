@@ -29,7 +29,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | Reiter | Wofür |
 |---|---|
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
-| **🔥 Trends** | Nochmal antippen schaltet zu **🎬 Kino** und **🏢 Studios & Sender** weiter |
+| **🔥 Trends** | Darunter umschalten zu **🎬 Kino** und **🏢 Studios & Sender** |
 | **👤** | Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen |
 | **Merkliste** | Gemerkte Titel, eigene Listen, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
@@ -53,7 +53,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 📋 | Im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel |
 | direkt / JustWatch | Unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort. „JustWatch“ zeigt erst die Liste „Wo ansehen“, dort aufs Logo tippen |
 | ⇅ | Sortierung umkehren |
-| ← | Fenster schließen. Die Zurück-Geste des Handys macht dasselbe |
+| ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
