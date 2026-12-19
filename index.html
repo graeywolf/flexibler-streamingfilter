@@ -51,7 +51,17 @@
   .tog:has(input:checked) { color: var(--text); border-color: var(--accent); }
   button.cyc { font-size: 13px; padding: 5px 10px; color: var(--muted); }
   #optFsk { min-width: 4.9em; padding: 5px 6px; }
-  #ctlDiscover .filters select { padding-left: 6px; padding-right: 6px; }
+  /* Filterzeile in Entdecken: nie umbrechen – Auswahlfelder schrumpfen, ☰ bleibt rechts */
+  .filters.frow { flex-wrap: nowrap; }
+  .filters.frow > * { flex: 0 1 auto; min-width: 0; }
+  .filters.frow select { -webkit-appearance: none; appearance: none; padding: 6px 16px 6px 7px; text-overflow: ellipsis;
+    background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%239aa3b2'/%3E%3C/svg%3E") no-repeat right 6px center; }
+  .filters.frow .tog { white-space: nowrap; padding-left: 9px; padding-right: 9px; }
+  .filters.frow .tog input { display: none; }
+  .filters.frow #optDays { flex-shrink: 4; }
+  .filters.frow .tog:has(input:checked) { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 600; }
+  .filters.frow #optFsk, .filters.frow #btnLayout, .filters.frow .tog { flex-shrink: 0; }
+  @media (max-width: 400px) { .filters.frow .tog { font-size: 12px; gap: 3px; } #optFsk { min-width: 4.4em; } }
   button.cyc.c1 { color: var(--text); border-color: var(--accent); }
   button.cyc.c2 { color: var(--good); border-color: var(--good); }
   .searchrow { display: flex; gap: 6px; }
@@ -403,7 +413,7 @@
       <div class="seg" id="sortSeg" style="flex-wrap:nowrap" data-help="Sortierung. Nochmal antippen dreht die Richtung um."></div>
       <button class="cyc" id="optSeenMode" data-help="Gesehene: aus = ausblenden, mit = mit anzeigen, nur = nur gesehene."></button>
     </div>
-    <div class="filters">
+    <div class="filters frow">
       <select id="optDays" title="Erschienen in diesem Zeitraum">
         <option value="0">📅 alle</option>
         <option value="30">≤ 30 T.</option>
@@ -744,7 +754,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.8";
+const VERSION = "2.8.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3351,6 +3361,7 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.8.1": ["Entdecken: Filterzeile bricht auch bei großer Schrift nicht mehr um – „🌐 Alle“ ist jetzt ein Knopf, der blau leuchtet, wenn er an ist"],
   "2.8": ["📌 Studios anpinnen statt automatisch merken: Nur angepinnte (und gefolgte) Studios stehen oben, gesuchte bleiben nicht mehr hängen",
     "🎟 Mein Kino: in ⚙ dein Kino eintragen – bei Kinofilmen sucht ein Knopf Spielzeiten & Tickets dort",
     "← Zurück geht deinen Weg durch die Reiter zurück, statt die App zu schließen",

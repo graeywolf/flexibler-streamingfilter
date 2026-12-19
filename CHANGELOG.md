@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.8.1 – Filterzeile passt immer
+- Die Filterzeile in Entdecken bricht auch auf schmalen Handys und bei großer Schrift nicht mehr um. ☰ bleibt rechts, die Auswahlfelder werden schmaler.
+- **🌐 Alle** ist jetzt ein Knopf ohne Kästchen. Ist er an, leuchtet er blau.
+- Das Beispiel-Kino in den Einstellungen ist jetzt „CinemaxX Stuttgart“.
+
 ## v2.8 – Anpinnen, Mein Kino, Zurück-Weg
 - **📌 Studios anpinnen:** Oben stehen nur noch Studios, die du angepinnt hast oder denen du folgst. Gesuchte oder einmal besuchte Studios bleiben nicht mehr automatisch hängen. Die alte automatische Liste wurde einmalig geleert.
 - **🎟 Mein Kino:** In ⚙ trägst du dein Kino ein, z. B. „CinemaxX Stuttgart“. Bei Filmen, die gerade oder bald im Kino laufen, sucht ein Knopf im Titel-Fenster Spielzeiten und Tickets dort.
