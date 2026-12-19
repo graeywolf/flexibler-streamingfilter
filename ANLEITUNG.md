@@ -15,8 +15,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 2. **TMDB-Schlüssel holen** (kostenlos):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
-   - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „1. TMDB-Schlüssel“ einfügen → **Speichern**.
-3. **Deine Dienste anhaken** (⚙ → „3. Meine Dienste“) → **Speichern**.
+   - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Speichern**.
+3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“) → **Speichern**.
+   Danach kommt der Hinweis „Letzter Schritt: als App installieren“. Wer ein anderes App-Symbol möchte (Dunkel, Gelb, Weiß), wählt es **vorher** unter ⚙ → „🎨 Farbe & App-Symbol“.
 4. Optional: einen **OMDb-Schlüssel** für IMDb, Rotten Tomatoes und Auszeichnungen ([omdbapi.com](https://www.omdbapi.com/apikey.aspx), „FREE“).
 
 > Prime-Abo = „Amazon Prime Video“. „Amazon Video“ ist nur der Leih- und Kauf-Shop.
@@ -30,8 +31,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
 | **🔥 Trends** | Nochmal antippen schaltet zu **🎬 Kino** und **🏢 Studios & Sender** weiter |
 | **👤** | Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen |
-| **Merkliste** | Gemerkte Titel und Serien, die du gerade schaust („▶ weiter mit S2E5“) |
-| **Gesehen** | Alles Geschaute mit deinen Sternen |
+| **Merkliste** | Gemerkte Titel, eigene Listen, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
+| **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? |
 | **Statistik** | Geschaute Zeit, Lieblingsgenres, Bewertungen |
 
@@ -45,13 +46,19 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | Dienst-Logo ✓ / ⊘ | 1× nur dieser Dienst · 2× diesen ausblenden · 3× normal |
 | Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne) |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
-| 📅 / ★ | Zeitraum (Erscheinungsdatum) und Mindestbewertung |
+| 📅 / ★ | Zeitraum (Erscheinungsdatum) und Mindestbewertung (bis ★ 9+) |
+| FSK | Altersfreigabe für Filme: aus → ≤ 0 → ≤ 6 → ≤ 12 → ≤ 16 |
+| 🌐 Alle | Auch Titel zeigen, die nicht auf deinen Diensten laufen |
+| 📂 | Titel in eigene Listen einsortieren (im Titel-Fenster) |
+| ⇅ | Sortierung umkehren |
+| ← | Fenster schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
 | 🎲 | 3 Vorschläge passend zu deiner freien Zeit |
 | ⓘ | Hilfe in der App |
-| ⚙ | Schlüssel, Dienste, Kategorien, Benachrichtigungen, Sichern |
+| ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
+| 💬 | Feedback (im Fuß der App) |
 
 **Abgedunkelt** heißt: Der Titel läuft nicht auf deinen Diensten.
 **Lange drücken** auf einen Knopf zeigt eine Erklärung.
@@ -68,18 +75,24 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Serie weiterschauen:** Serie öffnen → „📺 Fortschritt“ → Folgen antippen. Langes Drücken hakt alles bis dorthin ab.
 - **Lieblingsschauspieler:** 👤 → Person suchen → **☆ Folgen**. Neue Titel auf deinen Diensten erscheinen unter 🔔.
 - **Lohnt sich WOW?** Abo-Check → „wow“ suchen → ★ 7+. „Neu bei WOW ↗“ zeigt bei JustWatch, was wirklich neu dazugekommen ist.
-- **Keine Idee?** 🎲 → „~45 Min.“ → 3 Vorschläge.
+- **Keine Idee?** 🎲 → „~45 Min.“ → 3 Vorschläge. Der gelbe Kasten zeigt, welche Dienste und Kategorien aus „Entdecken“ genutzt werden.
+- **Eigene Liste:** Titel öffnen → ★ Merken → 📂 Listen → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.
+- **Kinderabend:** Filme, FSK ≤ 6.
 
 ---
 
 ## 5. Einstellungen (⚙)
 
-1. **TMDB-Schlüssel:** Pflicht.
-2. **OMDb-Schlüssel:** Optional, für IMDb, Rotten Tomatoes und Auszeichnungen.
-3. **Meine Dienste:** Varianten „mit Werbung“ sind zusammengefasst.
-4. **Kategorien:** Ausblenden, sortieren, Emoji-Ansicht. „Standard wiederherstellen“ holt nur ausgeblendete Standard-Kategorien zurück, eigene bleiben.
-5. **Benachrichtigungen:** Was unter 🔔 gemeldet wird. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
-6. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export.
+Alle Bereiche lassen sich auf- und zuklappen.
+
+1. **🔑 TMDB-Schlüssel:** Pflicht. Nach dem Speichern steht dort nur „✅ Gespeichert ••••1234“, zum Ändern auf „Ändern“ tippen.
+2. **OMDb-Schlüssel:** Optional, für IMDb, Rotten Tomatoes und Auszeichnungen. Gratis sind 1000 Abfragen am Tag. Ergebnisse merkt sich die App 7 Tage, beim Limit pausiert sie bis zum nächsten Tag.
+3. **📺 Meine Dienste:** Oben deine Dienste, dann früher gewählte, beliebte, Amazon-Channels und der Rest. Mit Suchfeld. Varianten „mit Werbung“ sind zusammengefasst.
+4. **Kategorien:** Ausblenden, sortieren, Emoji ändern (aufs Emoji tippen), auch bei eigenen Kategorien. „Standard wiederherstellen“ holt nur ausgeblendete Standard-Kategorien zurück, eigene bleiben.
+5. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
+6. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
+7. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
+8. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export.
 
 ---
 
@@ -92,9 +105,18 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 
 ---
 
-## 7. Grenzen (ehrlich gesagt)
+## 7. Deine Daten
+
+- Alles (Merkliste, Gesehen, Sterne, Listen, Einstellungen, Schlüssel) liegt **nur in deinem Browser** auf deinem Gerät.
+- Nichts davon landet bei GitHub oder beim Entwickler. Die App fragt TMDB (und ggf. OMDb) mit **deinem** Schlüssel direkt an.
+- Website-Daten löschen oder Browser wechseln heißt: Daten weg. Deshalb ab und zu ⚙ → Sichern. 🔔 erinnert nach 30 Tagen.
+
+---
+
+## 8. Grenzen (ehrlich gesagt)
 
 - **Wann ein Titel zu einem Dienst dazukam**, weiß TMDB nicht. Zeiträume beziehen sich deshalb aufs Erscheinungsdatum.
+- **FSK bei Serien** lässt sich bei TMDB nicht filtern, der FSK-Knopf gilt deshalb nur für Filme.
 - **Ablaufdaten** („nur noch bis …“) gibt es in den Daten nicht.
 - **Verfügbarkeit gibt es nur pro Staffel.** Einzelne Folgen kennt keine Quelle. Die Staffel-Einteilung von TMDB weicht bei Anime manchmal ab.
 - **Echte Handy-Benachrichtigungen** bei geschlossener App bräuchten einen eigenen Server. 🔔 sammelt alles beim nächsten Öffnen.

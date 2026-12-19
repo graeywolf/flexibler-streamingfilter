@@ -14,6 +14,13 @@
 ## Unterstützen-Knopf
 - [ ] Eigene Links in `SUPPORT_LINKS` oben in der HTML-Datei eintragen (Ko-fi, Buy Me a Coffee, PayPal) und nicht benötigte leer lassen
 
+## Feedback-Knopf
+- [ ] Anonymes Formular anlegen (z. B. Tally oder Google Formulare) und den Link in `FEEDBACK_LINKS.form` eintragen
+- [ ] Im Repository **Discussions** einschalten (Settings → General → Features) und den Link in `FEEDBACK_LINKS.board` eintragen
+
+## Für spätere Apps unter graeywolf.github.io
+- [ ] Alle Apps unter `graeywolf.github.io` teilen sich **einen** Browser-Speicher. Jede neue App braucht deshalb ein eigenes Präfix für localStorage (diese hier nutzt `su_`), z. B. `xy_`.
+
 ## Grundsätze
 - Jeder Nutzer holt sich seinen **eigenen TMDB-Schlüssel**, kein geteilter Schlüssel.
 - Keine Schlüssel und keine persönlichen Daten in Dateien oder Commits.

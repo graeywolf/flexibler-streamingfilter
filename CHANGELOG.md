@@ -5,6 +5,40 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.0 – Großes Aufräumen
+**Bedienung**
+- **← Zurück-Pfeil** oben im Titel-Fenster bleibt beim Scrollen sichtbar. „Schließen“ unten ist weg.
+- **Zurück-Geste/-Taste (Android)** schließt das oberste Fenster, statt die App zu verlassen. Bei „Mitwirkende“ geht sie eine Ebene zurück.
+- **📺 Fortschritt** zeigt den Balken auch eingeklappt.
+- **Kürzere Links:** „▶ YouTube“, dazu TMDB, JustWatch, IMDb und MAL als kleine Knöpfe.
+
+**Filter**
+- **FSK-Knopf:** aus → ≤ 0 → ≤ 6 → ≤ 12 → ≤ 16. Gilt nur für Filme, weil TMDB bei Serien keine deutsche Altersfreigabe filtern kann.
+- „Alle Anbieter“ heißt jetzt **🌐 Alle**, neu ist **★ 9+**.
+- **Abo-Check** lässt sich sortieren (Beliebt, ★, Neu, A–Z).
+- **🎲 Was schau ich heute** zeigt oben gut sichtbar, welche Dienste und Kategorien aus „Entdecken“ übernommen werden, mit „ändern“.
+
+**Merkliste & Gesehen**
+- **Mehrere Listen:** automatische Filter (▶ Angefangen, 🆕 Neu & bald, 🎌 Anime) und eigene Listen („＋ Liste“, im Titel-Fenster „📂 Listen“). Ist eine eigene Liste gewählt, lässt sie sich über ✎ umbenennen oder löschen.
+- **Sortieren** (Standard, zuletzt gemerkt, nächste Folge, Erscheinen, Beliebtheit, ★, A–Z) mit ⇅ umkehren.
+- **Kompakte Liste** mit kleinem Bild, „Neue Folge“ und „nächste Folge in X Tagen“ bleiben sichtbar.
+- **Gesehen:** Filter (bewertet, ★ 4+, unbewertet, Anime) und Sortierung auch nach deinen Sternen.
+
+**Einstellungen**
+- **Aufklappbare Bereiche.** Beim ersten Start sind Schlüssel und Dienste offen.
+- **Schlüssel geschützt:** „✅ Gespeichert ••••1234“ mit „Ändern“, kein versehentliches Antippen mehr.
+- **Dienste sortiert:** Deine Dienste, früher gewählte, beliebte, Amazon-Channels, Rest, dazu ein Suchfeld.
+- **Emoji für alle Kategorien**, auch eigene.
+- **🎨 Farbe & App-Symbol:** sechs Akzentfarben, App-Symbol Dunkel, Gelb oder Weiß. Das Symbol am besten vor dem Installieren wählen.
+- **🔒 Deine Daten:** Was wo gespeichert ist, letzte Sicherung.
+- **💾 Sicherungs-Erinnerung** unter 🔔 nach 30 Tagen ohne Sicherung, abschaltbar.
+
+**Sonstiges**
+- Nach der ersten Einrichtung: **„✅ Fertig! Letzter Schritt: als App installieren“**.
+- **💬 Feedback** im Fuß und im ⓘ-Fenster (Formular und Forum, Links noch nicht eingerichtet).
+- **OMDb:** Ergebnisse werden 7 Tage gemerkt. Ist das Tageslimit (1000) erreicht, fragt die App bis zum nächsten Tag nicht mehr nach und meldet das einmal.
+- „Was ist neu“ in der ⓘ-Hilfe reicht jetzt bis v1.0 zurück.
+
 ## v1.9 – Neues App-Symbol
 - **Flicken-Monster:** Vier Dienst-Kacheln fallen in einen Trichter, unten kommt ein fröhliches, zusammengenähtes Monster heraus. Dunkler Hintergrund mit feiner weißer Kontur.
 - Neue Symbol-Dateien in allen Größen (192, 512, maskable 512, Apple 180).

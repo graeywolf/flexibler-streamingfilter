@@ -14,7 +14,9 @@ Merkliste, Gesehen, Bewertungen und Schlüssel bleiben nur im eigenen Browser.
 - 🔥 Trends, 🎬 Kino, 🏢 Studios & Sender
 - 💡 Abo-Check: Lohnt sich ein Monat bei einem Dienst, den ich nicht habe?
 - 🎲 „Wie viel Zeit hast du?“ liefert 3 Vorschläge
-- 📊 Statistik, Sichern & Laden, CSV-Export
+- 📂 Merkliste mit eigenen Listen, Sortierung und kompakter Listenansicht
+- 🔞 FSK-Filter für Filme, 🎨 Akzentfarbe und App-Symbol wählbar
+- 📊 Statistik, Sichern & Laden (mit Erinnerung), CSV-Export
 
 ## Loslegen
 1. **[Die App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/)** und optional über das Browser-Menü „App installieren“ bzw. „Zum Home-Bildschirm“ wählen. Alternativ `index.html` herunterladen und lokal öffnen.
