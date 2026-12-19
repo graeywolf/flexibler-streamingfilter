@@ -50,6 +50,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | FSK | Altersfreigabe für Filme: aus → ≤ 0 → ≤ 6 → ≤ 12 → ≤ 16 |
 | 🌐 Alle | Auch Titel zeigen, die nicht auf deinen Diensten laufen |
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
+| 📱 App | Unter deinem Dienst im Titel (Android): öffnet die App des Dienstes, der Titel ist zum Einfügen in die Suche kopiert |
 | direkt / JustWatch | Unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort. „JustWatch“ zeigt erst die Liste „Wo ansehen“, dort aufs Logo tippen |
 | ⇅ | Sortierung umkehren |
 | ← | Fenster schließen. Die Zurück-Geste des Handys macht dasselbe |
@@ -122,5 +123,5 @@ Alle Bereiche lassen sich auf- und zuklappen.
 - **Verfügbarkeit gibt es nur pro Staffel.** Einzelne Folgen kennt keine Quelle. Die Staffel-Einteilung von TMDB weicht bei Anime manchmal ab.
 - **Echte Handy-Benachrichtigungen** bei geschlossener App bräuchten einen eigenen Server. 🔔 sammelt alles beim nächsten Öffnen.
 - **Daten liegen im Browser (localStorage).** Website-Daten löschen heißt Daten weg, deshalb ab und zu ⚙ → Sichern.
-- **Ob sich die Anbieter-App öffnet**, entscheidet das Handy. Klappt es nicht, öffnet sich die Webseite des Anbieters.
+- **Ob sich bei einem Link die Anbieter-App öffnet**, entscheidet der Anbieter. Netflix macht das, Prime Video und andere öffnen oft nur die Webseite. Dafür gibt es auf Android den Knopf **📱 App**.
 - **Direktlinks** zum Titel beim Anbieter gibt es nur, wenn Wikidata sie kennt. Sonst führt der Link zur Suche des Anbieters.

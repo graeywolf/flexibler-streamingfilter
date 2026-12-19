@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.2 – App-Knopf & Fehlerbehebung
+- **📱 App-Knopf** unter den eigenen Diensten im Titel-Fenster, nur auf Android:
+  - Startet die installierte App: Prime Video, Disney+, Crunchyroll, WOW, Joyn, RTL+ oder HBO Max.
+  - Der Titel wird vorher kopiert, in der App einfach bei Suche einfügen.
+  - Ohne App öffnet sich die Webseite.
+  - Hintergrund: Viele Anbieter öffnen Links, auch die von JustWatch, nur im Browser statt in ihrer App. Netflix ist die Ausnahme.
+- **„mehr ▾“** bei der Beschreibung steht in der Mitte, gut erreichbar für beide Hände.
+- **Fehler behoben:** Gesehen an- und wieder abwählen hat IMDb-Wertung und Auszeichnungen jedes Mal doppelt angehängt.
+- **Auszeichnungen** auf Deutsch und nicht mehr abgeschnitten, z. B. „🏆 59 Emmys · 395 Preise · 649 Nominierungen“.
+- Direkte Prime-Links sind wieder normale Links, der Android-App-Link aus v2.1 hat nicht funktioniert.
+
 ## v2.1 – Titel-Fenster kompakt, bessere Dienst-Links
 - **Knöpfe in einer Zeile rechts:** 👥 Mitwirkende · 📂 Listen · 👁 Gesehen · ☆ Merken · **▶ Trailer ganz rechts**. Der Trailer erscheint direkt darunter.
 - **Beschreibung auf 3 Zeilen** gekürzt, „mehr ▾“ klappt sie auf. Das **Bild oben ist flacher**, die Dienste stehen direkt unter der Beschreibung. So sind Dienste, Fortschritt und Staffeln meist ohne Scrollen zu sehen.

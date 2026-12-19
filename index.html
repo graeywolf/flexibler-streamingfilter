@@ -333,7 +333,9 @@
   .dacts .tr { font-size: 15px; font-weight: 600; background: var(--accent); color: #000; border-color: transparent; text-decoration: none; }
   .ovtext { margin: 6px 0 0; }
   .ovtext.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .ovmore { font-size: 13px; color: var(--accent); background: none; border: 0; padding: 2px 0 6px; }
+  .ovmore { display: block; margin: 0 auto; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 4px 24px 8px; }
+  .ptile { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .ptile .appbtn { font-size: 11px; padding: 2px 8px; border-radius: 999px; }
   input.secret { -webkit-text-security: disc; }
   @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
   @media (max-width: 520px) {
@@ -718,7 +720,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.1";
+const VERSION = "2.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1008,6 +1010,7 @@ function pkey(name) {
   if (/joyn/.test(s)) return "joyn";
   if (/rtl/.test(s)) return "rtl";
   if (/\bwow\b/.test(s)) return "wow";
+  if (/hbo|^max$/.test(s)) return "hbo";
   if (/youtube/.test(s)) return "youtube";
   return s;
 }
@@ -1048,16 +1051,19 @@ async function deepLinks(type, id) {
   deepCache.set(k, out);
   return out;
 }
-// Android: Prime-Video-Links direkt an die Prime-Video-App geben (sonst öffnet sich nur ein Browser-Fenster)
+// Android: Viele Anbieter öffnen Links nur im Browser statt in ihrer App.
+// „📱 App“ startet deshalb die installierte App selbst und kopiert vorher den Titel für deren Suche.
 const isAndroid = /Android/i.test(navigator.userAgent);
-const APP_PKG = { prime: "com.amazon.avod.thirdpartyclient" };
-function appIntent(key, url) {
-  if (!isAndroid || !APP_PKG[key] || !/^https:\/\//.test(url)) return url;
-  return `intent://${url.slice(8)}#Intent;scheme=https;package=${APP_PKG[key]};S.browser_fallback_url=${encodeURIComponent(url)};end`;
+const APP_PKG = {
+  prime: "com.amazon.avod.thirdpartyclient", disney: "com.disney.disneyplus", crunchyroll: "com.crunchyroll.crunchyroid",
+  wow: "de.sky.online", joyn: "de.prosiebensat1digital.seventv", rtl: "de.cbc.vp2gen", hbo: "com.wbd.stream",
+};
+function appLaunchURL(key, fallback) {
+  return `intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${APP_PKG[key]};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
 }
 function providerLink(pid, title, deep, watchPage) {
   const key = pkey(provName(pid));
-  if (deep && deep[key]) return { url: appIntent(key, deep[key]), deep: true };
+  if (deep && deep[key]) return { url: deep[key], deep: true };
   // TMDB-Seite „Wo ansehen“: von dort führt JustWatch mit einem Tipp zum richtigen Titel beim Anbieter
   if (watchPage) return { url: watchPage, jw: true };
   const q = encodeURIComponent(title);
@@ -1949,9 +1955,12 @@ function provLinksHTML(d, prov, deep) {
     const l = providerLink(pid, title, deep, prov.link);
     const lbl = l.deep ? "direkt" : l.jw ? "JustWatch" : "Suche";
     const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
-    return `<a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}">
+    const key = pkey(provName(pid));
+    const app = isAndroid && APP_PKG[key] && cls === "mine"
+      ? `<button class="appbtn" data-act="app" data-app="${esc(key)}" data-fb="${esc(l.url)}" data-help="Öffnet die ${esc(g.name)}-App. Der Titel wird kopiert – in der App bei Suche einfügen.">📱 App</button>` : "";
+    return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}">
       <img src="${IMG}w92${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
-      <span class="${l.deep ? "deep" : "note"}">${lbl}</span></a>`;
+      <span class="${l.deep ? "deep" : "note"}">${lbl}</span></a>${app}</div>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
@@ -2042,6 +2051,20 @@ function renderDetail(type, d, prov) {
   const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) $("#dOvMore").hidden = false;
 }
 
+// „Won 3 Oscars. 59 wins & 120 nominations total“ → „3 Oscars · 59 Preise · 120 Nominierungen“
+function awardsDE(a) {
+  const out = [];
+  const big = a.match(/(Won|Nominated for) (\d+) (Oscars?|Primetime Emmys?|Golden Globes?|BAFTA Film Awards?)/i);
+  if (big) {
+    const n = big[2], what = big[3].replace(/Primetime /i, "").replace(/ Film Awards?/i, "").replace(/s$/i, "").replace(/Emmy/i, "Emmy").replace(/Award/i, "");
+    const name = what + (n === "1" ? "" : "s");
+    out.push(/won/i.test(big[1]) ? `${n} ${name}` : `${n} ${name}-Nominierung${n === "1" ? "" : "en"}`);
+  }
+  const w = a.match(/(\d+) wins?/i), nm = a.match(/(\d+) nominations?/i);
+  if (w) out.push(`${w[1]} Preis${w[1] === "1" ? "" : "e"}`);
+  if (nm) out.push(`${nm[1]} Nominierung${nm[1] === "1" ? "" : "en"}`);
+  return out.length ? out.join(" · ") : a;
+}
 function loadDetailExtras(type, d, prov) {
   const k = keyOf(type, d.id);
   const still = () => detailKey === k && $("#dProvLinks");
@@ -2056,9 +2079,11 @@ function loadDetailExtras(type, d, prov) {
     if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span>IMDb ★ ${esc(o.imdbRating)} <span class="note">(${esc(o.imdbVotes)})</span></span>`);
     if (r("Rotten Tomatoes")) parts.push(`<span>🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
     if (r("Metacritic")) parts.push(`<span>Metacritic ${esc(r("Metacritic"))}</span>`);
-    if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span title="${esc(o.Awards)}">🏆 ${esc(o.Awards.length > 40 ? o.Awards.slice(0, 40) + "…" : o.Awards)}</span>`);
-    $("#dRatings").insertAdjacentHTML("beforeend", parts.join(""));
-  }).catch(e => { if (still() && e.message !== "LIMIT" && !/not found/i.test(e.message)) $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn">IMDb: ${esc(e.message)}</span>`); });
+    if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span title="${esc(o.Awards)}">🏆 ${esc(awardsDE(o.Awards))}</span>`);
+    $$("#dRatings .omdbp").forEach(x => x.remove());
+    const tpl = document.createElement("template"); tpl.innerHTML = parts.join("");
+    [...tpl.content.children].forEach(x => { x.classList.add("omdbp"); $("#dRatings").appendChild(x); });
+  }).catch(e => { if (still() && e.message !== "LIMIT" && !/not found/i.test(e.message)) { $$("#dRatings .omdbp").forEach(x => x.remove()); $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn omdbp">IMDb: ${esc(e.message)}</span>`); } });
   if (type === "tv") {
     Promise.all([seasonTable(d.id, d, prov), omdbP.catch(() => null)]).then(([tab, o]) => {
       if (!still() || !$("#dSeasons")) return;
@@ -2120,6 +2145,13 @@ $("#detail").addEventListener("click", e => {
     case "gallery": openGallery(0, true); break;
     case "recs": b.disabled = true; showRecs(); break;
     case "credits": openCredits(); break;
+    case "app": {
+      const t = detailCache.get(k); const name = t ? (t.title || t.name || "") : "";
+      const go = () => { location.href = appLaunchURL(b.dataset.app, b.dataset.fb); };
+      if (name && navigator.clipboard) navigator.clipboard.writeText(name).then(() => { toast(`„${name}“ kopiert – in der App bei Suche einfügen`); go(); }, go);
+      else go();
+      break;
+    }
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -3173,6 +3205,10 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.2": ["📱 App-Knopf unter deinen Diensten (Android): startet Prime Video, Disney+, Crunchyroll, WOW, Joyn, RTL+ oder HBO Max direkt in der App, der Titel wird zum Einfügen in die Suche kopiert",
+          "„mehr ▾“ bei der Beschreibung steht jetzt in der Mitte",
+          "Fehler behoben: Gesehen an/aus hat IMDb-Wertung und Auszeichnungen doppelt angezeigt",
+          "Auszeichnungen auf Deutsch und vollständig, z. B. „59 Emmys · 395 Preise · 649 Nominierungen“"],
   "2.1": ["Titel-Fenster kompakter: Knöpfe 👥 📂 👁 ☆ in einer Zeile, ▶ Trailer ganz rechts (gut für den Daumen)",
           "Beschreibung zeigt 3 Zeilen, „mehr ▾“ klappt den Rest auf; Bild oben flacher – Dienste & Folgen ohne Scrollen",
           "Dienst-Knöpfe: „direkt“ wenn bekannt, sonst „JustWatch“ → Liste „Wo ansehen“, dort aufs Logo tippen öffnet den Titel beim Anbieter (statt unsicherer Suche)",
@@ -3251,6 +3287,7 @@ function openHelp() {
       <b>FSK</b><span>Altersfreigabe durchschalten: ≤0 · ≤6 · ≤12 · ≤16 (nur Filme)</span>
       <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
       <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
+      <b>📱 App</b><span>unter deinem Dienst im Titel (Android): öffnet die App des Dienstes, der Titel liegt zum Einfügen in der Zwischenablage</span>
       <b>direkt / JustWatch</b><span>unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort, „JustWatch“ zeigt erst die Liste „Wo ansehen“ – dort aufs Logo tippen</span>
       <b>⇅</b><span>Sortier-Richtung umdrehen (Merkliste, Gesehen)</span>
       <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen</span>
