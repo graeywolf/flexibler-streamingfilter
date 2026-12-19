@@ -105,7 +105,8 @@
   #grid.list .meta { gap: 3px; }
   .lx.gen { font-size: 12px; color: var(--muted); }
   .lx.ov { font-size: 12px; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  #grid.list .lx.ov { display: -webkit-box; }
+  #grid.list .lx.facts { font-size: 12px; color: var(--muted); }
+  #grid.list.compact .poster .rating { display: none; }
   /* Studio-Kacheln */
   .studios { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .studio { background: #e9ebf0; color: #111; border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
@@ -720,7 +721,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.3";
+const VERSION = "2.4";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1295,6 +1296,20 @@ function genreNamesOf(it) {
   const list = genreCache[it.type] || [];
   return it.genres.map(id => list.find(g => g.id === id)?.name).filter(Boolean).slice(0, 3).join(", ");
 }
+// Kurzinfos für die Listenansicht: „★ 7.8 (12.345) · Japanisch · seit 12.03.2024“
+let langNames = null;
+try { langNames = new Intl.DisplayNames(["de"], { type: "language" }); } catch {}
+function factsLine(it) {
+  const out = [];
+  if (it.votes) out.push(`★ ${it.vote.toFixed(1)} (${it.votes.toLocaleString("de-DE")})`);
+  if (it.lang && it.lang !== "de") { let n = it.lang; try { n = langNames?.of(it.lang) || n; } catch {} out.push(n); }
+  if (it.date) {
+    const d = new Date(it.date), days = Math.round((d - Date.now()) / 86400000);
+    const ds = d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
+    if (days > 0) out.push(`erscheint ${ds}`); else if (days > -30) out.push(`🆕 seit ${ds}`);
+  }
+  return out.join(" · ");
+}
 function cardHTML(it, info, extra = "") {
   const k = keyOf(it.type, it.id);
   itemCache.set(k, it);
@@ -1323,7 +1338,7 @@ function cardHTML(it, info, extra = "") {
         <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
         ${hint ? `<div class="lx hintl${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
         ${gn ? `<div class="lx gen">${esc(gn)}</div>` : ""}
-        ${it.overview ? `<div class="lx ov">${esc(it.overview)}</div>` : ""}
+        ${factsLine(it) ? `<div class="lx facts">${esc(factsLine(it))}</div>` : ""}
         ${extra}
         <div class="logos">${logos}</div>
       </div>
@@ -2655,7 +2670,7 @@ function renderNav() {
   $("#stats").hidden = v !== "stats";
   const lstView = v === "watch" || v === "seen";
   $("#grid").classList.toggle("list", lstView ? state.opts.listLayout === "list" : state.opts.layout === "list");
-  $("#grid").classList.toggle("compact", lstView && state.opts.listLayout === "list");
+  $("#grid").classList.toggle("compact", $("#grid").classList.contains("list"));   // Liste überall kompakt wie in der Merkliste
   $("#btnLayout").textContent = state.opts.layout === "list" ? "▦" : "☰";
   $("#sortSeg").innerHTML = Object.entries(SORTS).map(([k, s]) => {
     const on = state.sort.key === k && !state.query;
@@ -3205,6 +3220,7 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.4": ["Listenansicht (☰) in Entdecken & Co. so kompakt wie in der Merkliste: statt angeschnittener Beschreibung kurze Infos – Bewertung, Sprache, 🆕 bei ganz neuen"],
   "2.3": ["Merkliste & Gesehen starten immer mit „Alle“; eine Liste oder einen Filter nochmal antippen schaltet zurück auf „Alle“"],
   "2.2": ["📱 App-Knopf unter deinen Diensten (Android): startet Prime Video, Disney+, Crunchyroll, WOW, Joyn, RTL+ oder HBO Max direkt in der App, der Titel wird zum Einfügen in die Suche kopiert",
           "„mehr ▾“ bei der Beschreibung steht jetzt in der Mitte",

@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.4 – Listenansicht überall kompakt
+- Die **Listenansicht (☰)** in Entdecken, Trends, Kino und Abo-Check sieht jetzt aus wie in der Merkliste: kleines Bild, mehr Titel auf einen Blick.
+- Statt der auf 2 Zeilen abgeschnittenen Beschreibung stehen dort **kurze Infos**: ★ Bewertung (Stimmen) · Originalsprache (außer Deutsch) · bei Titeln der letzten 30 Tage „🆕 seit …“, bei kommenden „erscheint …“.
+- Die ganze Beschreibung steht weiter im Titel-Fenster.
+
 ## v2.3 – Filter an/aus
 - **Merkliste & Gesehen** starten immer mit „Alle“.
 - Eine **Liste oder einen Filter nochmal antippen** schaltet zurück auf „Alle“, ohne zurückscrollen.
