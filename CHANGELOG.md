@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v2.5 – Sprachfilter & Titel kopieren
+- **🗣 Sprachfilter** in ⚙:
+  - Zeigt nur Titel, deren Originalsprache angehakt ist. Standard: Deutsch und Englisch, weitere Sprachen zum Anhaken.
+  - **🌍 Bekannte Titel in anderen Sprachen trotzdem zeigen** (standardmäßig an, ab 500 TMDB-Bewertungen), z. B. Squid Game oder Haus des Geldes. Die gibt es fast immer auch auf Deutsch.
+  - Ist die Kategorie „Anime“ grün, kommt Japanisch automatisch dazu.
+  - Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲, nicht für die Suche und Studios.
+  - TMDB kennt keine Synchronfassungen, deshalb gilt der Filter nach Originalsprache.
+- **📋 Titel kopieren:** Im Titel-Fenster Titel oder Dienst-Logo lange drücken. Dann beim Anbieter in die Suche einfügen.
+- **Listenansicht schlanker:** Die Bewertung steht wieder auf dem Bild, daneben nur noch „🆕 seit …“ oder „erscheint …“. Die Originalsprache ist raus.
+- **📱 App-Knopf entfernt:** Chrome lässt Webseiten Apps nur über deren Web-Links starten, und die öffnen bei Prime & Co. nur den Browser.
+
 ## v2.4 – Listenansicht überall kompakt
 - Die **Listenansicht (☰)** in Entdecken, Trends, Kino und Abo-Check sieht jetzt aus wie in der Merkliste: kleines Bild, mehr Titel auf einen Blick.
 - Statt der auf 2 Zeilen abgeschnittenen Beschreibung stehen dort **kurze Infos**: ★ Bewertung (Stimmen) · Originalsprache (außer Deutsch) · bei Titeln der letzten 30 Tage „🆕 seit …“, bei kommenden „erscheint …“.

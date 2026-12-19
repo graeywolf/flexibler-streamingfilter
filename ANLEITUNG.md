@@ -50,7 +50,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | FSK | Altersfreigabe für Filme: aus → ≤ 0 → ≤ 6 → ≤ 12 → ≤ 16 |
 | 🌐 Alle | Auch Titel zeigen, die nicht auf deinen Diensten laufen |
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
-| 📱 App | Unter deinem Dienst im Titel (Android): öffnet die App des Dienstes, der Titel ist zum Einfügen in die Suche kopiert |
+| 📋 | Im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel |
 | direkt / JustWatch | Unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort. „JustWatch“ zeigt erst die Liste „Wo ansehen“, dort aufs Logo tippen |
 | ⇅ | Sortierung umkehren |
 | ← | Fenster schließen. Die Zurück-Geste des Handys macht dasselbe |
@@ -91,10 +91,11 @@ Alle Bereiche lassen sich auf- und zuklappen.
 2. **OMDb-Schlüssel:** Optional, für IMDb, Rotten Tomatoes und Auszeichnungen. Gratis sind 1000 Abfragen am Tag. Ergebnisse merkt sich die App 7 Tage, beim Limit pausiert sie bis zum nächsten Tag.
 3. **📺 Meine Dienste:** Oben deine Dienste, dann früher gewählte, beliebte, Amazon-Channels und der Rest. Mit Suchfeld. Varianten „mit Werbung“ sind zusammengefasst.
 4. **Kategorien:** Ausblenden, sortieren, Emoji ändern (aufs Emoji tippen), auch bei eigenen Kategorien. „Standard wiederherstellen“ holt nur ausgeblendete Standard-Kategorien zurück, eigene bleiben.
-5. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
-6. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
-7. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
-8. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export.
+5. **🗣 Sprachen:** Nur Titel mit angehakter Originalsprache, Standard Deutsch und Englisch. „🌍 Bekannte Titel trotzdem zeigen“ lässt große Titel durch, die es meist auch auf Deutsch gibt. Bei grüner Kategorie „Anime“ zählt Japanisch automatisch dazu.
+6. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
+7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
+8. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
+9. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export.
 
 ---
 
@@ -123,5 +124,5 @@ Alle Bereiche lassen sich auf- und zuklappen.
 - **Verfügbarkeit gibt es nur pro Staffel.** Einzelne Folgen kennt keine Quelle. Die Staffel-Einteilung von TMDB weicht bei Anime manchmal ab.
 - **Echte Handy-Benachrichtigungen** bei geschlossener App bräuchten einen eigenen Server. 🔔 sammelt alles beim nächsten Öffnen.
 - **Daten liegen im Browser (localStorage).** Website-Daten löschen heißt Daten weg, deshalb ab und zu ⚙ → Sichern.
-- **Ob sich bei einem Link die Anbieter-App öffnet**, entscheidet der Anbieter. Netflix macht das, Prime Video und andere öffnen oft nur die Webseite. Dafür gibt es auf Android den Knopf **📱 App**.
+- **Ob sich bei einem Link die Anbieter-App öffnet**, entscheidet der Anbieter. Netflix macht das, Prime Video und andere öffnen oft nur die Webseite. Tipp: Titel oder Logo lange drücken kopiert den Titel, dann in der App bei Suche einfügen.
 - **Direktlinks** zum Titel beim Anbieter gibt es nur, wenn Wikidata sie kennt. Sonst führt der Link zur Suche des Anbieters.

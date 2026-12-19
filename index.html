@@ -106,7 +106,6 @@
   .lx.gen { font-size: 12px; color: var(--muted); }
   .lx.ov { font-size: 12px; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   #grid.list .lx.facts { font-size: 12px; color: var(--muted); }
-  #grid.list.compact .poster .rating { display: none; }
   /* Studio-Kacheln */
   .studios { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
   .studio { background: #e9ebf0; color: #111; border-radius: 10px; padding: 10px; cursor: pointer; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 96px; }
@@ -335,8 +334,9 @@
   .ovtext { margin: 6px 0 0; }
   .ovtext.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .ovmore { display: block; margin: 0 auto; font-size: 13px; color: var(--accent); background: none; border: 0; padding: 4px 24px 8px; }
+  .info h2[data-copy] { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .langpick { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
   .ptile { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .ptile .appbtn { font-size: 11px; padding: 2px 8px; border-radius: 999px; }
   input.secret { -webkit-text-security: disc; }
   @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
   @media (max-width: 520px) {
@@ -553,6 +553,11 @@
       <div id="catManage"></div>
       <div class="row" style="margin-top:6px"><button class="small" id="catRestore">Standard wiederherstellen (eigene bleiben)</button></div>
     </details>
+    <details class="sset" id="secLang"><summary>🗣 Sprachen <span class="note" id="langCount"></span></summary>
+      <div class="help">Zeigt nur Titel, deren <b>Originalsprache</b> angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ist die Kategorie „Anime“ grün, kommt Japanisch automatisch dazu.</div>
+      <div class="langpick" id="langPick"></div>
+      <label class="tog"><input type="checkbox" id="langPopular"> 🌍 Bekannte Titel in anderen Sprachen trotzdem zeigen <span class="note">(z. B. Squid Game – die gibt es meist auf Deutsch)</span></label>
+    </details>
     <details class="sset" id="secNotify"><summary>🔔 Benachrichtigungen</summary>
       <div class="help">Wird beim Öffnen der App geprüft (höchstens alle 6 Stunden) und unter 🔔 gesammelt.</div>
       <div class="togcol">
@@ -721,7 +726,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "2.4";
+const VERSION = "2.5";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -764,7 +769,7 @@ const state = {
   more: "trend", kino: "now", studio: null,
   allProviders: [], groups: [],
   selected: store.get("su_providers", null),
-  opts: Object.assign({ minVote: 0, days: 0, showAll: false, seenMode: "hide", layout: "grid", moreMine: true,
+  opts: Object.assign({ langs: ["de", "en"], langPopular: true, minVote: 0, days: 0, showAll: false, seenMode: "hide", layout: "grid", moreMine: true,
                         listSort: "date", worthProv: null, worthSince: "0", worthMin: 7, rndTime: 0, catEmoji: false,
                         fsk: null, worthSort: "pop", watchFilter: "all", seenFilter: "all", watchSort: "smart", watchRev: false, seenRev: false,
                         listLayout: "grid", accent: "blue", icon: "dark" },
@@ -903,11 +908,16 @@ document.addEventListener("pointerdown", e => {
   const el = e.target.closest("[data-help]");
   if (!el) return;
   pressFired = false;
-  pressTimer = setTimeout(() => { pressFired = true; toast(el.dataset.help); }, 550);
+  pressTimer = setTimeout(() => {
+    pressFired = true;
+    const t = el.dataset.copy;
+    if (t != null && navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(`📋 „${t}“ kopiert – beim Anbieter in die Suche einfügen`), () => toast(el.dataset.help));
+    else toast(el.dataset.help);
+  }, 550);
 });
 ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
 document.addEventListener("click", e => { if (pressFired) { e.stopPropagation(); e.preventDefault(); pressFired = false; } }, true);
-document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], .ep")) e.preventDefault(); });
+document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], [data-copy], .ep")) e.preventDefault(); });
 
 // ================= TMDB-Zugriff (mit Warteschlange) =================
 let active = 0; const queue = [];
@@ -1051,16 +1061,6 @@ async function deepLinks(type, id) {
   } catch { /* Wikidata nicht erreichbar – dann Suchlinks */ }
   deepCache.set(k, out);
   return out;
-}
-// Android: Viele Anbieter öffnen Links nur im Browser statt in ihrer App.
-// „📱 App“ startet deshalb die installierte App selbst und kopiert vorher den Titel für deren Suche.
-const isAndroid = /Android/i.test(navigator.userAgent);
-const APP_PKG = {
-  prime: "com.amazon.avod.thirdpartyclient", disney: "com.disney.disneyplus", crunchyroll: "com.crunchyroll.crunchyroid",
-  wow: "de.sky.online", joyn: "de.prosiebensat1digital.seventv", rtl: "de.cbc.vp2gen", hbo: "com.wbd.stream",
-};
-function appLaunchURL(key, fallback) {
-  return `intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=${APP_PKG[key]};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
 }
 function providerLink(pid, title, deep, watchPage) {
   const key = pkey(provName(pid));
@@ -1227,8 +1227,9 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
       const infos = opts.noProv ? items.map(() => null) : await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
       if (run !== state.run) return;
       const rows = [];
+      const lf = langOn();
       items.forEach((it, i) => {
-        const r = keep({ it, info: infos[i] });
+        const r = (lf && langOut(it)) ? "lang" : keep({ it, info: infos[i] });
         if (r === true) rows.push({ it, info: infos[i] });
         else state.reasons[r || "other"] = (state.reasons[r || "other"] || 0) + 1;
       });
@@ -1247,6 +1248,7 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
 function reasonsText() {
   const r = state.reasons || {}, parts = [];
   if (r.seen) parts.push(`${r.seen} schon gesehen`);
+  if (r.lang) parts.push(`${r.lang} in anderen Sprachen`);
   if (r.rb) parts.push(`${r.rb} bei deinen Diensten nur Leihen/Kaufen`);
   if (r.notmine) parts.push(`${r.notmine} nicht auf deinen Diensten`);
   if (r.other) parts.push(`${r.other} passen nicht`);
@@ -1296,13 +1298,11 @@ function genreNamesOf(it) {
   const list = genreCache[it.type] || [];
   return it.genres.map(id => list.find(g => g.id === id)?.name).filter(Boolean).slice(0, 3).join(", ");
 }
-// Kurzinfos für die Listenansicht: „★ 7.8 (12.345) · Japanisch · seit 12.03.2024“
+// Kurzinfo für die Listenansicht: „🆕 seit 12.12.2026“ oder „erscheint 03.01.2027“
 let langNames = null;
 try { langNames = new Intl.DisplayNames(["de"], { type: "language" }); } catch {}
 function factsLine(it) {
   const out = [];
-  if (it.votes) out.push(`★ ${it.vote.toFixed(1)} (${it.votes.toLocaleString("de-DE")})`);
-  if (it.lang && it.lang !== "de") { let n = it.lang; try { n = langNames?.of(it.lang) || n; } catch {} out.push(n); }
   if (it.date) {
     const d = new Date(it.date), days = Math.round((d - Date.now()) / 86400000);
     const ds = d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
@@ -1310,6 +1310,19 @@ function factsLine(it) {
   }
   return out.join(" · ");
 }
+// Sprachfilter nach Originalsprache (TMDB kennt keine Synchronfassungen).
+// Bekannte Titel (viele Bewertungen) bleiben auf Wunsch trotzdem – die gibt es fast immer auch auf Deutsch.
+const LANGS = ["de", "en", "ja", "ko", "es", "fr", "it", "da", "sv", "no", "tr", "zh", "hi", "pt"];
+const POPULAR_VOTES = 500;
+function langOut(it) {
+  const L = state.opts.langs || [];
+  if (!L.length || !it.lang || L.includes(it.lang)) return false;
+  if (it.lang === "ja" && state.gsel?.anime === 1) return false;   // Kategorie „Anime“ grün = Japanisch erwünscht
+  if (state.opts.langPopular && (it.votes || 0) >= POPULAR_VOTES) return false;
+  return true;
+}
+const langOn = () => !state.query && !(state.view === "more" && state.more === "studio");
+function langName(c) { try { return langNames?.of(c) || c; } catch { return c; } }
 function cardHTML(it, info, extra = "") {
   const k = keyOf(it.type, it.id);
   itemCache.set(k, it);
@@ -1970,12 +1983,9 @@ function provLinksHTML(d, prov, deep) {
     const l = providerLink(pid, title, deep, prov.link);
     const lbl = l.deep ? "direkt" : l.jw ? "JustWatch" : "Suche";
     const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
-    const key = pkey(provName(pid));
-    const app = isAndroid && APP_PKG[key] && cls === "mine"
-      ? `<button class="appbtn" data-act="app" data-app="${esc(key)}" data-fb="${esc(l.url)}" data-help="Öffnet die ${esc(g.name)}-App. Der Titel wird kopiert – in der App bei Suche einfügen.">📱 App</button>` : "";
-    return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}">
+    return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}" data-copy="${esc(title)}">
       <img src="${IMG}w92${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
-      <span class="${l.deep ? "deep" : "note"}">${lbl}</span></a>${app}</div>`;
+      <span class="${l.deep ? "deep" : "note"}">${lbl}</span></a></div>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
@@ -2030,7 +2040,7 @@ function renderDetail(type, d, prov) {
       <div class="detail">
         ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}w185${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
         <div class="info">
-          <h2>${esc(title)} <span class="year">${esc(it.year)}</span></h2>
+          <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${esc([genres, extra, fsk].filter(Boolean).join(" · "))}</div>
           <div class="ratings" id="dRatings">
             <span title="TMDB">TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} <span class="note">(${(d.vote_count || 0).toLocaleString("de-DE")})</span></span>
@@ -2160,13 +2170,6 @@ $("#detail").addEventListener("click", e => {
     case "gallery": openGallery(0, true); break;
     case "recs": b.disabled = true; showRecs(); break;
     case "credits": openCredits(); break;
-    case "app": {
-      const t = detailCache.get(k); const name = t ? (t.title || t.name || "") : "";
-      const go = () => { location.href = appLaunchURL(b.dataset.app, b.dataset.fb); };
-      if (name && navigator.clipboard) navigator.clipboard.writeText(name).then(() => { toast(`„${name}“ kopiert – in der App bei Suche einfügen`); go(); }, go);
-      else go();
-      break;
-    }
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -2412,7 +2415,7 @@ async function rollDice() {
       const pages = Math.min(first.total_pages || 1, 15);
       const page = 1 + Math.floor(Math.random() * pages);
       const data = page === 1 ? first : await tmdb(s.path, { ...s.params, page });
-      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)));
+      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !langOut(it));
       for (const it of cands.slice(0, 8)) {
         if (picks.length >= 3) break;
         const info = await titleProviders(it.type, it.id).catch(() => null);
@@ -3220,6 +3223,10 @@ $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.
 
 // ================= Hilfe, Willkommen, Was ist neu =================
 const WHATSNEW = {
+  "2.5": ["🗣 Sprachfilter in ⚙: Standard Deutsch & Englisch, weitere Sprachen zum Anhaken; bekannte Titel in anderen Sprachen (z. B. Squid Game) bleiben auf Wunsch",
+          "📋 Titel oder Dienst-Logo im Titel-Fenster lange drücken kopiert den Titel – beim Anbieter in die Suche einfügen",
+          "Listenansicht schlanker: Bewertung wieder auf dem Bild, daneben nur „🆕 seit …“ oder „erscheint …“",
+          "📱 App-Knopf wieder entfernt – Android lässt Webseiten Apps so nicht starten"],
   "2.4": ["Listenansicht (☰) in Entdecken & Co. so kompakt wie in der Merkliste: statt angeschnittener Beschreibung kurze Infos – Bewertung, Sprache, 🆕 bei ganz neuen"],
   "2.3": ["Merkliste & Gesehen starten immer mit „Alle“; eine Liste oder einen Filter nochmal antippen schaltet zurück auf „Alle“"],
   "2.2": ["📱 App-Knopf unter deinen Diensten (Android): startet Prime Video, Disney+, Crunchyroll, WOW, Joyn, RTL+ oder HBO Max direkt in der App, der Titel wird zum Einfügen in die Suche kopiert",
@@ -3304,7 +3311,7 @@ function openHelp() {
       <b>FSK</b><span>Altersfreigabe durchschalten: ≤0 · ≤6 · ≤12 · ≤16 (nur Filme)</span>
       <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
       <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
-      <b>📱 App</b><span>unter deinem Dienst im Titel (Android): öffnet die App des Dienstes, der Titel liegt zum Einfügen in der Zwischenablage</span>
+      <b>📋</b><span>im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel</span>
       <b>direkt / JustWatch</b><span>unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort, „JustWatch“ zeigt erst die Liste „Wo ansehen“ – dort aufs Logo tippen</span>
       <b>⇅</b><span>Sortier-Richtung umdrehen (Merkliste, Gesehen)</span>
       <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen</span>
@@ -3528,7 +3535,7 @@ function renderDataInfo() {
 async function openSettings(section) {
   $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
   $("#omdbInput").value = getOmdb();
-  renderKeyState(); renderCatManage(); renderLook(); renderDataInfo();
+  renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs();
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
   $("#nBackup").checked = state.opts.notify.backup;
   dialogSelection = [...(state.selected || [])];
@@ -3547,6 +3554,21 @@ $("#keyChange").addEventListener("click", () => { $("#keySaved").hidden = true; 
 $("#omdbChange").addEventListener("click", () => { $("#omdbSaved").hidden = true; $("#omdbEdit").hidden = false; $("#omdbInput").focus(); });
 $("#accentPick").addEventListener("click", e => { const b = e.target.closest("[data-accent]"); if (!b) return; state.opts.accent = b.dataset.accent; saveOpts(); applyAccent(); renderLook(); });
 $("#iconPick").addEventListener("click", e => { const b = e.target.closest("[data-icon]"); if (!b) return; state.opts.icon = b.dataset.icon; saveOpts(); applyIconChoice(); renderLook(); toast(isStandalone() ? "Gewählt. Auf dem Startbildschirm erst nach Neuinstallation (vorher sichern)." : "Gewählt – beim Installieren bekommt die App dieses Symbol."); });
+let langDirty = false;
+function renderLangs() {
+  const L = state.opts.langs || [];
+  $("#langPick").innerHTML = LANGS.map(c => `<label class="tog"><input type="checkbox" data-lang="${c}" ${L.includes(c) ? "checked" : ""}> ${esc(langName(c))}</label>`).join("");
+  $("#langPopular").checked = !!state.opts.langPopular;
+  $("#langCount").textContent = L.length ? L.map(langName).join(", ") : "alle";
+}
+$("#langPick").addEventListener("change", e => {
+  const c = e.target.dataset.lang; if (!c) return;
+  const L = new Set(state.opts.langs || []);
+  e.target.checked ? L.add(c) : L.delete(c);
+  state.opts.langs = LANGS.filter(x => L.has(x)); saveOpts(); langDirty = true; renderLangs();
+});
+$("#langPopular").addEventListener("change", e => { state.opts.langPopular = e.target.checked; saveOpts(); langDirty = true; });
+$("#settings").addEventListener("close", () => { if (langDirty) { langDirty = false; loadView(true); } });
 $("#nBackup").addEventListener("change", e => { state.opts.notify.backup = e.target.checked; saveOpts(); });
 $("#dataInfo").addEventListener("click", e => { if (e.target.closest("#dataBackup")) { $("#bkDownload").click(); setTimeout(renderDataInfo, 300); } });
 async function showProvidersInDialog() {
