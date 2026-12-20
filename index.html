@@ -662,6 +662,14 @@
   #qaPaste.rv > .help, #qaPaste.rv > .btnrow, #qaPaste.rv > #qaText { display: none; }
   #qaPaste.rv #qaReview { margin-top: 0; }
   .qarvhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; background: var(--card); z-index: 1; padding-bottom: 4px; }
+  .qasn { width: 46px; height: 46px; flex: 0 0 auto; font-size: 20px; padding: 0; border-radius: 50%; }
+  .qasn.on { background: #2e7d4f; border-color: #2e7d4f; }
+  .qamode { flex: 0 0 auto; min-width: 46px; height: 40px; padding: 0 8px; font-size: 18px; border-radius: 10px; }
+  .qamode.s { background: #2e7d4f; border-color: #2e7d4f; }
+  .qarvbulk { display: flex; gap: 6px; flex-wrap: wrap; }
+  .qatake .tog { display: flex; margin-bottom: 6px; font-size: 13px; }
+  #epAskDlg .dlg { max-width: 420px; }
+  #epAskDlg .actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
   .qatake { position: sticky; bottom: 0; background: var(--card); padding: 8px 0 2px; }
   .ideas details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
   .ideas summary { cursor: pointer; font-weight: 600; }
@@ -1198,6 +1206,10 @@
         <label class="tog"><input type="checkbox" id="nBackup"> Erinnerung ans Sichern, wenn die letzte Sicherung über 30 Tage her ist</label>
       </div>
     </details>
+    <details class="sset" id="secSeen"><summary>👁 Gesehen &amp; Fortschritt</summary>
+      <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
+      <div class="help">Hakt auf Wunsch alle bisher erschienenen Folgen im 📺 Fortschritt ab. Kommt später eine neue Staffel, siehst du das dann unter ▶ Weiterschauen und in 🔔. Diese Folgen zählen nicht im Tagebuch als heute geschaut.</div>
+    </details>
     <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
       <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
       <div class="accents" id="accentPick"></div>
@@ -1493,6 +1505,15 @@
     </div>
   </div>
 </dialog>
+<dialog id="epAskDlg">
+  <div class="dlg">
+    <h2>👁 Alles gesehen?</h2>
+    <div id="epAskText"></div>
+    <label class="tog" style="margin:8px 0 2px"><input type="checkbox" id="epAskOff"> Nicht mehr fragen</label>
+    <div class="note" style="margin-bottom:10px">Wieder einschaltbar: ⚙ → 👁 Gesehen &amp; Fortschritt</div>
+    <div class="actions"><button id="epAskNo">✕ Nur als gesehen</button><button id="epAskYes" class="on">✓ Alle Folgen abhaken</button></div>
+  </div>
+</dialog>
 <dialog id="dangerDlg">
   <div class="dlg">
     <h2><span class="bang">!</span><span id="dangerTitle"></span></h2>
@@ -1537,7 +1558,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.6.1";
+const VERSION = "3.7";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3395,6 +3416,7 @@ $("#detail").addEventListener("click", e => {
         delete watch[k]; saveWatch();
       }
       saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); refreshActs(k); animIc("seen", "a-blink");
+      if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
       if (seen[k]) seenMilestone(); break;
     case "trailer": {
       const box = $("#trailerBox");
@@ -3444,6 +3466,38 @@ function renderGmix() {
          <div class="collrow">${gmix.items.map(x => `<div class="collitem">${cardHTML(x.it, x.info)}</div>`).join("")}</div>
          ${gmix.page < gmix.pages && gmix.page < 25 ? `<div class="btnrow"><button class="small" data-act="gmixmore"${gmix.busy ? " disabled" : ""}>Mehr laden</button></div>` : ""}`}
   </div>`;
+}
+// 👁 Serie als gesehen: auf Wunsch alle bisher erschienenen Folgen abhaken (ohne Tagebuch-Einträge von heute, ohne Konfetti)
+function markAllAired(k, d) {
+  if (!d) return 0;
+  if (!progress[k]) progress[k] = { ...record(itemCache.get(k) || Object.assign(norm(d, "tv"), { type: "tv" })), eps: {}, started: Date.now(), knownLast: lastKey(d) };
+  let n = 0;
+  for (const x of airedPerSeason(d)) if (x.aired) { progress[k].eps[x.s] = range(1, x.aired); n += x.aired; }
+  if (!n) { if (!Object.keys(progress[k].eps).length) delete progress[k]; return 0; }
+  progress[k].updated = Date.now(); progress[k].cele = progressStats(k, d).aired;
+  saveProgress(); return n;
+}
+function askAllEps(k, d) {
+  if (state.opts.askEps === false || !d || k.split(":")[0] !== "tv") return;
+  const st = progressStats(k, d); if (!st.aired || st.watched >= st.aired) return;
+  const seasons = airedPerSeason(d).filter(x => x.aired).length, running = !["Ended", "Canceled"].includes(d.status);
+  $("#epAskText").innerHTML = `<p><b>${esc(d.name || "")}</b>: ${plural(seasons, "Staffel", "Staffeln")} · <b>${st.aired} Folgen</b> bisher erschienen${st.watched ? ` · ${st.watched} schon abgehakt` : ""}.</p>
+    <p class="help">„Alle abhaken“ trägt sie im 📺 Fortschritt ein.${running ? " Die Serie läuft noch – neue Folgen siehst du dann unter ▶ Weiterschauen und in 🔔." : ""}</p>`;
+  $("#epAskOff").checked = false;
+  const dlg = $("#epAskDlg");
+  const done = yes => {
+    if ($("#epAskOff").checked) { state.opts.askEps = false; saveOpts(); toast("Frage ich nicht mehr – in ⚙ → 👁 wieder einschaltbar"); }
+    dlg.close();
+    if (yes) { const n = markAllAired(k, d); dirty = true; if (detailKey === k) refreshProg(); QA.dirty = true; if (n && !$("#epAskOff").checked) toast(`📺 ${n} Folgen abgehakt`); }
+  };
+  $("#epAskYes").onclick = () => done(true); $("#epAskNo").onclick = () => done(false);
+  dlg.showModal();
+}
+function markSeenQuick(it, d) {
+  const k = keyOf(it.type, it.id);
+  if (!seen[k]) seen[k] = { ...record(it), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(it.type, d) : {}) };
+  delete watch[k]; QA.dirty = true;
+  if (!d) titleDetails(it.type, it.id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(it.type, dd)); saveSeen(); } }).catch(() => {});
 }
 // ＋ Schnell merken: suchen/sprechen und direkt merken · Liste einfügen (KI-Antwort, CSV, abgetippt) mit Prüfliste
 const QA = { dirty: false, seq: 0, res: [], review: [], timer: null };
@@ -3521,10 +3575,21 @@ function qaRowHTML(it, i) {
   return `<div class="qai" data-qi="${i}" data-type="${it.type}" data-id="${it.id}">
     ${it.poster ? `<img src="${IMG + imgSz("w92") + esc(it.poster)}" alt="" loading="lazy">` : `<div class="noimg"></div>`}
     <div class="qat"><b>${esc(it.title)}</b><span class="note">${[it.year, it.type === "tv" ? "Serie" : "Film"].filter(Boolean).join(" · ")}</span><div class="qprov note"></div></div>
+    <button class="qasn${seen[k] ? " on" : ""}" data-qs="${esc(k)}" title="Gesehen">👁</button>
     <button class="qast${qaIn(k) ? " on" : ""}" data-qk="${esc(k)}" title="Merken">${qaIn(k) ? "★" : "☆"}</button></div>`;
 }
-function qaMarkStars() { $$("#qaRes .qast").forEach(b => { const on = qaIn(b.dataset.qk); b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; }); }
+function qaMarkStars() { $$("#qaRes .qast").forEach(b => { const on = qaIn(b.dataset.qk); b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; }); $$("#qaRes .qasn").forEach(b => b.classList.toggle("on", !!seen[b.dataset.qs])); }
 $("#qaRes").addEventListener("click", e => {
+  const sn = e.target.closest(".qasn");
+  if (sn) {
+    const k = sn.dataset.qs, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
+    if (seen[k]) { delete seen[k]; QA.dirty = true; saveSeen(); toast("Nicht mehr als gesehen markiert", sn); qaMarkStars(); return; }
+    markSeenQuick(it); saveSeen(); saveWatch(); qaMarkStars(); buzz(10);
+    toast(`👁 Gesehen${it.type === "movie" ? "" : ""} – nicht mehr auf der Merkliste`, sn);
+    if (fx("bounce") && !isRM()) sn.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], { duration: 350 });
+    if (it.type === "tv" && state.opts.askEps !== false) titleDetails("tv", it.id, true).then(d => askAllEps(k, d)).catch(() => {});
+    return;
+  }
   const st = e.target.closest(".qast");
   if (st) {
     const k = st.dataset.qk, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
@@ -3604,38 +3669,51 @@ async function qaParse() {
       + (x.year && c.year === x.year ? 3 : x.year && Math.abs(Number(c.year) - Number(x.year)) === 1 ? 1 : 0) + Math.min(1, (c.pop || 0) / 50);
     cands.sort((a, b) => score(b) - score(a));
     const best = cands[0], sure = !!best && !x.unsure && (qaNormT(best.title) === nq || qaNormT(best.orig) === nq) && (!x.year || best.year === x.year);
-    return { ...x, cands, pick: 0, on: !!best && (sure || cands.length === 1), sure };
+    return { ...x, cands, pick: 0, on: !!best && (sure || cands.length === 1), sure, mode: "w" };
   }));
   if (seq !== QA.seq) return;
   qaRenderReview();
 }
 function qaRenderReview() {
   const R = QA.review, found = R.filter(r => r.cands.length), n = R.filter(r => r.on && r.cands.length).length, lname = lists.find(l => l.id === qaTarget())?.name;
+  const nS = R.filter(r => r.on && r.cands.length && r.mode === "s").length, nW = n - nS;
+  const tvS = R.some(r => r.on && r.mode === "s" && r.cands[r.pick]?.type === "tv");
   $("#qaPaste").classList.add("rv");
-  $("#qaReview").innerHTML = `<div class="qarvhead"><button class="small" data-qedit>✎ Liste bearbeiten</button></div><div class="help">${R.length} Zeilen · ${found.length} gefunden · ${found.filter(r => r.sure).length} sicher${found.length - found.filter(r => r.sure).length ? ` · <b>${found.length - found.filter(r => r.sure).length} bitte prüfen</b>` : ""}${R.length - found.length ? ` · ${R.length - found.length} nicht gefunden` : ""}</div>
+  $("#qaReview").innerHTML = `<div class="qarvhead"><button class="small" data-qedit>✎ Liste bearbeiten</button><span class="qarvbulk"><button class="small" data-qall="w" title="Alle angehakten merken">alle ☆</button><button class="small" data-qall="s" title="Alle angehakten als gesehen">alle 👁</button></span></div><div class="help">${R.length} Zeilen · ${found.length} gefunden · ${found.filter(r => r.sure).length} sicher${found.length - found.filter(r => r.sure).length ? ` · <b>${found.length - found.filter(r => r.sure).length} bitte prüfen</b>` : ""}${R.length - found.length ? ` · ${R.length - found.length} nicht gefunden` : ""}</div>
     ${R.map((r, i) => { const c = r.cands[r.pick]; if (!c) return `<div class="qai nf"><div class="noimg"></div><div class="qat">❓ <b>${esc(r.raw)}</b><span class="note">nicht gefunden – im Suchen-Reiter anders probieren</span></div></div>`;
       const k = keyOf(c.type, c.id);
       return `<label class="qai"><input type="checkbox" data-ri="${i}"${r.on ? " checked" : ""}>
+        <button class="qamode ${r.mode}" data-rm="${i}" title="Merken oder als gesehen übernehmen">${r.mode === "s" ? "👁" : "☆"}</button>
         ${c.poster ? `<img src="${IMG + imgSz("w92") + esc(c.poster)}" alt="" loading="lazy">` : `<div class="noimg"></div>`}
-        <div class="qat"><b>${esc(c.title)}</b><span class="note">${[c.year, c.type === "tv" ? "Serie" : "Film", watch[k] ? "★ schon gemerkt" : ""].filter(Boolean).join(" · ")}</span>
+        <div class="qat"><b>${esc(c.title)}</b><span class="note">${[c.year, c.type === "tv" ? "Serie" : "Film", seen[k] ? "👁 schon gesehen" : watch[k] ? "★ schon gemerkt" : ""].filter(Boolean).join(" · ")}</span>
         <div class="note">${r.sure ? "✓" : "⚠"} eingefügt: „${esc(r.raw)}“${r.unsure ? " (KI war unsicher)" : ""}</div>
         ${r.cands.length > 1 ? `<select data-rs="${i}">${r.cands.map((x, j) => `<option value="${j}"${j === r.pick ? " selected" : ""}>${esc(x.title)}${x.year ? " (" + x.year + ")" : ""} · ${x.type === "tv" ? "Serie" : "Film"}</option>`).join("")}</select>` : ""}</div></label>`; }).join("")}
-    <div class="qatake"><button class="on" id="qaTake"${n ? "" : " disabled"}>★ ${n} übernehmen${lname ? ` · in „${esc(lname)}“` : ""}</button></div>`;
+    <div class="qatake">${tvS ? `<label class="tog"><input type="checkbox" id="qaAllEps"${state.opts.askEps !== false ? " checked" : ""}> 📺 Bei gesehenen Serien alle erschienenen Folgen abhaken</label>` : ""}
+      <button class="on" id="qaTake"${n ? "" : " disabled"}>✓ ${n} übernehmen${nW ? ` · ★ ${nW}${lname ? ` in „${esc(lname)}“` : ""}` : ""}${nS ? ` · 👁 ${nS}` : ""}</button></div>`;
 }
 $("#qaReview").addEventListener("change", e => {
   const ri = e.target.dataset.ri, rs = e.target.dataset.rs;
+  if (e.target.id === "qaAllEps") return;
   if (ri != null) QA.review[ri].on = e.target.checked;
   if (rs != null) { QA.review[rs].pick = Number(e.target.value); QA.review[rs].on = true; QA.review[rs].sure = true; }
   const sc = $("#qaReview").scrollTop; qaRenderReview(); $("#qaReview").scrollTop = sc;
 });
 $("#qaReview").addEventListener("click", e => {
   if (e.target.closest("select")) { e.preventDefault(); return; }
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { e.preventDefault(); const r = QA.review[rm.dataset.rm]; r.mode = r.mode === "s" ? "w" : "s"; r.on = true; const sc = $("#qaReview").scrollTop; qaRenderReview(); $("#qaReview").scrollTop = sc; buzz(6); return; }
+  const qall = e.target.closest("[data-qall]");
+  if (qall) { QA.review.forEach(r => { if (r.on) r.mode = qall.dataset.qall; }); const sc = $("#qaReview").scrollTop; qaRenderReview(); $("#qaReview").scrollTop = sc; return; }
   if (e.target.closest("[data-qedit]")) { $("#qaPaste").classList.remove("rv"); $("#qaReview").innerHTML = ""; QA.review = []; $("#qaText").focus(); return; }
   if (e.target.id !== "qaTake") return;
-  const take = QA.review.filter(r => r.on && r.cands[r.pick]);
-  take.forEach(r => qaMerk(r.cands[r.pick])); saveWatch();
+  const take = QA.review.filter(r => r.on && r.cands[r.pick]), allEps = !!$("#qaAllEps")?.checked;
+  const tw = take.filter(r => r.mode !== "s"), ts = take.filter(r => r.mode === "s");
+  tw.forEach(r => qaMerk(r.cands[r.pick]));
+  ts.forEach(r => { const it = r.cands[r.pick]; markSeenQuick(it);
+    if (allEps && it.type === "tv") titleDetails("tv", it.id).then(d => { markAllAired(keyOf("tv", it.id), d); }).catch(() => {}); });
+  saveWatch(); saveSeen();
   const lname = lists.find(l => l.id === qaTarget())?.name;
-  toast(`★ ${take.length} gemerkt${lname ? ` in „${lname}“` : ""}`); buzz(20);
+  toast([tw.length && `★ ${tw.length} gemerkt${lname ? ` in „${lname}“` : ""}`, ts.length && `👁 ${ts.length} als gesehen`].filter(Boolean).join(" · ")); buzz(20);
   if (fx("confetti") && !isRM() && take.length >= 5 && typeof confetti === "function") try { confetti(); } catch {}
   QA.review = []; $("#qaPaste").classList.remove("rv"); $("#qaReview").innerHTML = `<div class="help">✓ ${take.length} Titel übernommen. Du kannst die nächste Liste einfügen oder das Fenster schließen.</div>`; $("#qaText").value = "";
 });
@@ -5701,6 +5779,7 @@ async function tintDetail(k, path) {
   const d = $("#detail"); d.style.setProperty("--pc", c); d.style.setProperty("--accent", c); d.classList.add("pc");
 }
 $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; saveOpts(); applyMotion(); renderFxSub(); refreshFxViews(); });
+$("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
 $("#optMood").addEventListener("change", e => { state.opts.moodFilter = e.target.checked; if (!e.target.checked) state.opts.wMood = ""; saveOpts(); renderNav(); if (state.view === "watch") loadView(true); });
 $("#optHaptics").addEventListener("change", e => { state.opts.haptics = e.target.checked; saveOpts(); if (e.target.checked) buzz(30); });
 $("#optSaver").addEventListener("change", e => { state.opts.imgSaver = e.target.value; saveOpts(); toast(saverOn() ? "📶 Kleinere Bilder sind jetzt aktiv" : "Bilder wieder in voller Größe"); });
@@ -7521,6 +7600,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.7": ["👁 Schnell merken: neben ☆ jetzt auch 👁 – schon Geschautes landet direkt bei Gesehen statt auf der Merkliste",
+    "📋 Liste einfügen: je Titel ☆ merken oder 👁 gesehen umschalten, oben „alle ☆“ / „alle 👁“",
+    "📺 Serie als gesehen markiert? Die App fragt kurz, ob alle erschienenen Folgen abgehakt werden sollen – abschaltbar unter ⚙ → 👁 Gesehen & Fortschritt"],
   "3.6.1": ["📋 Liste einfügen: Nach „Titel suchen“ hat die Prüfliste das ganze Fenster – „✎ Liste bearbeiten“ holt das Textfeld zurück"],
   "3.6": ["＋ Titel in der Merkliste: Schnell merken – Titel sprechen 🎤 oder tippen, ☆ merkt direkt, aufs Bild tippen öffnet den Titel, ✕ für den nächsten",
     "📂 „Landet in“: alles Gemerkte kommt zusätzlich in eine Liste, z. B. „Von Disney Plus“ (wird mit einem Tipp angelegt)",
@@ -7932,6 +8014,7 @@ function renderLook() {
   $("#optFx").checked = state.opts.fx !== false; renderFxSub(); renderGcols();
   $("#optHaptics").checked = state.opts.haptics !== false;
   $("#optMood").checked = !!state.opts.moodFilter;
+  $("#optAskEps").checked = state.opts.askEps !== false;
   $("#optReduceMotion").checked = isRM();
   $("#optSaver").value = state.opts.imgSaver || "auto";
   $("#optHero").value = String(heroMax()); $("#optHeroScenes").checked = state.opts.heroScenes !== false;

@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.7 – Gesehenes gleich richtig einsortieren
+- **👁 im Schnell-Merken-Fenster:** Jeder Treffer hat neben ☆ ein 👁. Damit kommt der Titel zu **Gesehen** und nicht auf die Merkliste; war er gemerkt, fliegt er dort raus. Nochmal antippen nimmt das Gesehen zurück.
+- **📋 Prüfliste:** Je Zeile schaltet ein Knopf zwischen ☆ merken und 👁 gesehen um, oben „alle ☆“ und „alle 👁“. Der Übernehmen-Knopf zeigt die Aufteilung, z. B. „✓ 20 übernehmen · ★ 15 in ‚Von Netflix‘ · 👁 5“. Bei gesehenen Serien hakt ein Schalter auf Wunsch gleich alle erschienenen Folgen ab.
+- **„Alles gesehen?“ bei Serien:** Markierst du eine Serie als gesehen (im Titel oder mit 👁 beim Schnell-Merken), fragt ein kleines Fenster: „Friends: 10 Staffeln · 228 Folgen bisher erschienen“. **✓ Alle Folgen abhaken** trägt sie im 📺 Fortschritt ein, **✕ Nur als gesehen** macht es wie bisher. Bei Filmen und bei schon komplett abgehakten Serien kommt keine Frage. Läuft die Serie noch, erscheinen neue Folgen später unter ▶ Weiterschauen und in 🔔.
+  - Abgehakte Folgen zählen **nicht** im Tagebuch als heute geschaut, die Statistik bleibt sauber. Kein Konfetti.
+  - **Abschaltbar:** „Nicht mehr fragen“ direkt im Fenster oder neu unter ⚙ → **👁 Gesehen & Fortschritt**.
+
+---
+
 ## v3.6.1 – Mehr Platz für die Prüfliste
 - **📋 Liste einfügen:** Nach „Titel suchen“ klappen Erklärung, Knöpfe und Textfeld weg, die Prüfliste nutzt das ganze Fenster (gemessen: 571 statt etwa 150 Pixel Höhe auf einem Pixel 7). „✎ Liste bearbeiten“ holt das Textfeld mit dem eingefügten Text zurück.
 
