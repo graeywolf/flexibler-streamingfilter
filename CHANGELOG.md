@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.8.1 – Sprachfilter standardmäßig aus
+- **🗣 Sprachfilter aus:** Bisher fielen Titel in anderen Originalsprachen als Deutsch/Englisch raus, wenn sie bei TMDB unter 500 Bewertungen hatten – damit verschwanden fast alle J- und K-Dramen. Jetzt ist der Filter standardmäßig **aus**, alle Sprachen werden gezeigt.
+- **Einschaltbar** unter ⚙ → 🗣 Sprachen. Neu: „Andere Sprachen trotzdem zeigen ab … Bewertungen“ mit nie / 50 / 100 / 200 / 500, Standard 100.
+- **Kategorien mit eigener Originalsprache** (z. B. eine eigene „J-Drama“ = Drama + Japanisch) zeigen ihre Sprache immer, auch bei eingeschaltetem Filter – wie bisher schon „Anime“.
+
+---
+
 ## v3.8 – Aufräumen, Suchen, mehr über Personen
 - **🔧 Werkzeug in Merkliste und Gesehen:** Ein Tipp auf 🔧 (rechts neben Alle · Filme · Serien) blendet an jedem Titel ein 👁 ein, in Kacheln und Liste. 👁 schiebt den Titel zu Gesehen, nochmal tippen macht es rückgängig. In Gesehen ist es ein ☆, das den Titel zurück auf die Merkliste holt. Nochmal 🔧 = fertig, dann verschwinden die Knöpfe wieder. Gedacht zum schnellen Aufräumen nach einem großen Import.
 - **🔍 Suche in Merkliste und Gesehen:** Das Feld neben Alle · Filme · Serien durchsucht nur die gerade offene Liste, mit Trefferzahl.

@@ -1225,9 +1225,14 @@
       <div class="row" style="margin-top:6px"><button class="small" id="catRestore">Standard wiederherstellen (eigene bleiben)</button></div>
     </details>
     <details class="sset" id="secLang"><summary>🗣 Sprachen <span class="note" id="langCount"></span></summary>
-      <div data-ex="set" class="help">Zeigt nur Titel, deren <b>Originalsprache</b> angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ist die Kategorie „Anime“ grün, kommt Japanisch automatisch dazu.</div>
-      <div class="langpick" id="langPick"></div>
-      <label class="tog"><input type="checkbox" id="langPopular"> 🌍 Bekannte Titel in anderen Sprachen trotzdem zeigen <span class="note">(z. B. Squid Game – die gibt es meist auf Deutsch)</span></label>
+      <label class="tog"><input type="checkbox" id="langOn"> 🗣 Nach Originalsprache filtern</label>
+      <div data-ex="set" class="help">Aus = alle Sprachen werden gezeigt. An = nur Titel, deren <b>Originalsprache</b> unten angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ausnahmen: Ist die Kategorie „Anime“ grün, ist Japanisch erlaubt. Das gilt für jede Kategorie mit eigener Originalsprache – z. B. eine eigene „J-Drama“ (Genre Drama + Originalsprache Japanisch).</div>
+      <div id="langBody" class="exsub">
+        <div class="langpick" id="langPick"></div>
+        <label class="tog" style="flex-wrap:wrap">🌍 Andere Sprachen trotzdem zeigen ab
+          <select id="langMin"><option value="0">nie</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="500">500</option></select> Bewertungen bei TMDB</label>
+        <div data-ex="set" class="note">Bekannte Titel gibt es fast immer auch auf Deutsch. TMDB hat aber wenige Bewertungen – viele gute Serien liegen unter 500.</div>
+      </div>
     </details>
     <details class="sset" id="secKino"><summary>🎟 Mein Kino <span class="note" id="kinoCount"></span></summary>
       <div data-ex="set" class="help">Name deines Kinos mit Ort, z. B. „CinemaxX Stuttgart“. Bei Filmen im Kino erscheint dann ein Knopf, der Spielzeiten &amp; Tickets dort sucht.</div>
@@ -1607,7 +1612,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.8";
+const VERSION = "3.8.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2278,10 +2283,14 @@ function factsLine(it) {
 const LANGS = ["de", "en", "ja", "ko", "es", "fr", "it", "da", "sv", "no", "tr", "zh", "hi", "pt"];
 const POPULAR_VOTES = 500;
 function langOut(it) {
+  if (!state.opts.langFilter) return false;
   const L = state.opts.langs || [];
   if (!L.length || !it.lang || L.includes(it.lang)) return false;
   if (it.lang === "ja" && state.gsel?.anime === 1) return false;   // Kategorie „Anime“ grün = Japanisch erwünscht
-  if (state.opts.langPopular && (it.votes || 0) >= POPULAR_VOTES) return false;
+  // grüne Kategorie mit eigener Originalsprache (z. B. „J-Drama“) = diese Sprache erwünscht
+  for (const [id, v] of Object.entries(state.gsel || {})) { if (v !== 1) continue; const c = catById(id); try { if (c && c.inc(it.type)?.lang === it.lang) return false; } catch {} }
+  const min = Number(state.opts.langMinVotes ?? 100);
+  if (min > 0 && (it.votes || 0) >= min) return false;
   return true;
 }
 const langOn = () => !state.query && !(state.view === "more" && state.more === "studio");
@@ -7838,6 +7847,8 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.8.1": ["🗣 Sprachfilter ist jetzt standardmäßig aus – alle Originalsprachen werden gezeigt. Einschalten und Grenze für bekannte Titel (Standard 100 Bewertungen) unter ⚙ → 🗣 Sprachen",
+    "🎌 Kategorien mit eigener Originalsprache (z. B. J-Drama) zeigen ihre Sprache immer – wie bisher Anime"],
   "3.8": ["🔧 Merkliste & Gesehen: Werkzeug oben rechts – dann hat jeder Titel ein 👁 (bzw. ☆) zum schnellen Umsortieren · daneben 🔍 Suche nur in der Liste",
     "📋 Prüfliste: aufs Bild tippen öffnet den Titel mit Trailer & Staffeln · 🏷 Serienstatus farbig: läuft weiter, ✓ abgeschlossen, abgesetzt :/",
     "✓ Letzte Folge einer abgeschlossenen Serie abgehakt → landet automatisch bei Gesehen · 👤 Personen: Rolle und „3 von 16 Folgen“ · ⊞ alle Fotos als Raster",
@@ -8314,8 +8325,10 @@ let langDirty = false;
 function renderLangs() {
   const L = state.opts.langs || [];
   $("#langPick").innerHTML = LANGS.map(c => `<label class="tog"><input type="checkbox" data-lang="${c}" ${L.includes(c) ? "checked" : ""}> ${esc(langName(c))}</label>`).join("");
-  $("#langPopular").checked = !!state.opts.langPopular;
-  $("#langCount").textContent = L.length ? L.map(langName).join(", ") : "alle";
+  $("#langOn").checked = !!state.opts.langFilter;
+  $("#langBody").classList.toggle("off", !state.opts.langFilter);
+  $("#langMin").value = String(state.opts.langMinVotes ?? 100);
+  $("#langCount").textContent = !state.opts.langFilter ? "aus – alle Sprachen" : L.length ? L.map(langName).join(", ") : "alle";
 }
 $("#langPick").addEventListener("change", e => {
   const c = e.target.dataset.lang; if (!c) return;
@@ -8324,7 +8337,8 @@ $("#langPick").addEventListener("change", e => {
   state.opts.langs = LANGS.filter(x => L.has(x)); saveOpts(); langDirty = true; renderLangs();
 });
 $("#kinoName").addEventListener("input", e => { state.opts.kino = e.target.value.trim(); saveOpts(); $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : ""; });
-$("#langPopular").addEventListener("change", e => { state.opts.langPopular = e.target.checked; saveOpts(); langDirty = true; });
+$("#langOn").addEventListener("change", e => { state.opts.langFilter = e.target.checked; saveOpts(); langDirty = true; renderLangs(); });
+$("#langMin").addEventListener("change", e => { state.opts.langMinVotes = Number(e.target.value); saveOpts(); langDirty = true; });
 $("#settings").addEventListener("close", () => { if (langDirty) { langDirty = false; loadView(true); } });
 $("#nPush").addEventListener("change", async e => {
   if (e.target.checked) {
