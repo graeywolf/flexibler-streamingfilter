@@ -180,7 +180,7 @@
   .detail .ratings::-webkit-scrollbar { display: none; }
   .detail .ratings.ovf { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
   .detail .ratings > span { flex: 0 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 13px; line-height: 20px; }
-  .detail .ratings > span.rsk { width: 54px; border-color: transparent; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
+  .detail .ratings > span.rsk { width: 54px; height: 26px; box-sizing: border-box; border-color: transparent; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
   .btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
   .links a { display: inline-block; color: var(--accent); margin-right: 14px; margin-top: 6px; }
   .upcoming { background: rgba(242,193,78,.1); border: 1px solid rgba(242,193,78,.35); color: var(--warn);
@@ -1412,7 +1412,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.4.3";
+const VERSION = "3.4.4";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1733,23 +1733,14 @@ function titleProviders(type, id, prio = false) {
   if (providerCache.has(k)) return Promise.resolve(providerCache.get(k));
   return once("p" + k, () => titleProviders1(type, id, k, prio));
 }
-async function titleProviders1(type, id, k, prio) {
-  const hit = await dataGet("p" + k);
-  if (hit?.v?.ids) {
-    providerCache.set(k, hit.v);
-    if (Date.now() - hit.t > 12 * 3600000)
-      titleProviders0(type, id, k, false).then(() => { if (detailKey === k && $("#detail").open) rerenderDetail(); }).catch(() => {});
-    return hit.v;
-  }
-  return titleProviders0(type, id, k, prio);
-}
+function titleProviders1(type, id, k, prio) { return titleProviders0(type, id, k, prio); }
 async function titleProviders0(type, id, k, prio) {
   const data = await tmdb(`/${type}/${id}/watch/providers`, {}, prio);
   const de = data.results?.[REGION] || {};
   const ids = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
   const rb = [...new Set([...(de.rent || []), ...(de.buy || [])].map(p => p.provider_id))];
   const result = { ids, rb, link: de.link };
-  providerCache.set(k, result); dataPut("p" + k, result);
+  providerCache.set(k, result);
   return result;
 }
 const mineOf = info => (info ? info.ids.filter(id => state.selected.includes(id)) : []);
@@ -2313,14 +2304,28 @@ $("#grid").addEventListener("click", e => {
 // ================= Details-Daten =================
 const detailCache = new Map();
 const inflight = new Map();
-const DATA_CACHE = "sf-daten-v1";
-async function dataGet(key) {
-  if (!window.caches) return null;
-  try { const r = await (await caches.open(DATA_CACHE)).match("./_daten/" + key); return r ? await r.json() : null; } catch { return null; }
+// 💾 Zuletzt geöffnete Titel (max. 40) – synchron lesbar, hält nie eine Anfrage auf
+if (window.caches) caches.delete("sf-daten-v1").catch(() => {});   // Speicher aus 3.4.2/3.4.3 war am Handy zu langsam → weg
+const RECENT_MAX = 40;
+let recent = (() => { try { return JSON.parse(localStorage.getItem("su_recent") || "{}"); } catch { return {}; } })();
+let recentT = null;
+function recentSave() {
+  clearTimeout(recentT);
+  recentT = setTimeout(() => {
+    const ks = Object.keys(recent).sort((a, b) => recent[b].t - recent[a].t);
+    ks.slice(RECENT_MAX).forEach(k => delete recent[k]);
+    for (let n = RECENT_MAX; n > 5; n = Math.floor(n / 2)) {
+      try { localStorage.setItem("su_recent", JSON.stringify(recent)); return; }
+      catch { Object.keys(recent).sort((a, b) => recent[b].t - recent[a].t).slice(Math.floor(n / 2)).forEach(k => delete recent[k]); }
+    }
+  }, 1500);
 }
-function dataPut(key, v) {
-  if (!window.caches) return;
-  caches.open(DATA_CACHE).then(c => c.put("./_daten/" + key, new Response(JSON.stringify({ t: Date.now(), v }), { headers: { "content-type": "application/json" } }))).catch(() => {});
+function recentPut(k, d, p) {
+  const sd = { ...d, seasons: (d.seasons || []).map(({ overview, ...x }) => x) };
+  if (sd.videos?.results) sd.videos = { results: sd.videos.results.slice(0, 6) };
+  delete sd.recommendations;
+  recent[k] = { t: Date.now(), d: sd, p };
+  recentSave();
 }
 // Riesige Listen (alle Länder) vor dem Speichern kürzen
 function slimDetails(d) {
@@ -2341,15 +2346,8 @@ const fetchDetails = (type, id, prio) => tmdb(`/${type}/${id}`, {
   include_video_language: "de,en,null",
 }, prio).then(slimDetails);
 async function titleDetails0(type, id, k, prio) {
-  const hit = await dataGet("d" + k);
-  if (hit?.v?.id) {
-    detailCache.set(k, hit.v);
-    if (Date.now() - hit.t > 12 * 3600000)   // älter als 12 Std. → leise auffrischen
-      fetchDetails(type, id, false).then(d => { const old = detailCache.get(k); if (old?.recommendations) d.recommendations = old.recommendations; detailCache.set(k, d); dataPut("d" + k, d); if (detailKey === k && $("#detail").open) rerenderDetail(); }).catch(() => {});
-    return hit.v;
-  }
   const d = await fetchDetails(type, id, prio);
-  detailCache.set(k, d); dataPut("d" + k, d);
+  detailCache.set(k, d);
   return d;
 }
 // Film läuft (bald) im Kino in DE? → Knopf „Mein Kino“
@@ -2864,8 +2862,20 @@ let detailKey = null;
 // Alles, was das Titel-Fenster braucht, sofort und gleichzeitig anstoßen (Daten, Dienste, Banner, Posterfarbe)
 const preImgs = new Set();
 function preImg(url) { if (!url || preImgs.has(url)) return; preImgs.add(url); const i = new Image(); i.fetchPriority = "high"; i.decoding = "async"; i.src = url; }
+function useRecent(k) {
+  const r = recent[k]; if (!r || detailCache.has(k)) return false;
+  detailCache.set(k, r.d); if (r.p && !providerCache.has(k)) providerCache.set(k, r.p);
+  const [type, id] = k.split(":");
+  if (Date.now() - r.t > 6 * 3600000) {   // älter als 6 Std. → leise auffrischen, danach neu zeichnen
+    detailCache.delete(k); providerCache.delete(k);
+    Promise.all([titleDetails(type, Number(id), true), titleProviders(type, Number(id), true)]).then(([d, p]) => { recentPut(k, d, p); if (detailKey === k && $("#detail").open) rerenderDetail(); }).catch(() => {});
+    detailCache.set(k, r.d); if (r.p) providerCache.set(k, r.p);
+  }
+  return true;
+}
 function detailPre(type, id) {
   const k = keyOf(type, id), it = itemCache.get(k);
+  useRecent(k);
   titleDetails(type, id, true).catch(() => {}); titleProviders(type, id, true).catch(() => {});
   const back = it?.backdrop || detailCache.get(k)?.backdrop_path;
   if (back && heroMax()) preImg(IMG + imgSz("w780") + back);
@@ -2907,6 +2917,7 @@ async function openDetail(type, id) {
   try {
     const [d, prov] = await Promise.all([titleDetails(type, id, true), titleProviders(type, id, true)]);
     if (detailKey !== keyOf(type, id)) return;
+    recentPut(keyOf(type, id), d, prov);
     if (!d.overview && !d._en) {   // deutsche Beschreibung fehlt → englische nachladen, ohne das Fenster aufzuhalten
       d._en = 1;
       tmdb(`/${type}/${id}`, { language: "en-US" }).then(en => { if (en.overview) { d.overview = en.overview + " (englisch)"; if (detailKey === keyOf(type, id)) rerenderDetail(); } }).catch(() => {});
@@ -6672,10 +6683,10 @@ async function renderImgUse() {
   let est = null; try { est = await navigator.storage?.estimate?.(); } catch {}
   const net = saverOn() ? "📶 kleinere Bilder sind gerade <b>aktiv</b>" : "Bilder gerade in voller Größe";
   el.innerHTML = `${net}<br>Deine Listen &amp; Einstellungen: <b>${kb(ls)}</b>${est?.usage != null ? ` · App-Speicher gesamt: <b>${kb(est.usage)}</b>` : ""}<br>
-    <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten. Titeldaten (Beschreibung, Dienste) merkt sich die App ebenfalls und frischt sie nach 12 Stunden im Hintergrund auf.</span>`;
+    <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten. Die letzten 40 geöffneten Titel merkt sich die App und frischt sie nach 6 Stunden im Hintergrund auf.</span>`;
 }
 $("#imgCacheClear").addEventListener("click", async () => {
-  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("streamingfilter-") || k.startsWith("sf-daten")).map(k => caches.delete(k))); } catch {}
+  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("streamingfilter-") || k.startsWith("sf-daten")).map(k => caches.delete(k))); recent = {}; localStorage.removeItem("su_recent"); } catch {}
   toast("🧹 Aufgeräumt – die App lädt sich beim nächsten Start frisch"); renderImgUse();
 });
 
@@ -6995,6 +7006,8 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.4.4": ["🐢→⚡ Bremse aus 3.4.2 entfernt: Der Titeldaten-Speicher hat am Handy jede Anfrage aufgehalten – jetzt lädt wieder alles direkt",
+    "💾 Die letzten 40 geöffneten Titel kommen trotzdem sofort aus einem kleinen, schnellen Speicher"],
   "3.4.3": ["⭐ Bewertungen (TMDB, IMDb, Rotten Tomatoes, Metacritic, Oscars) haben einen festen Platz – nichts rutscht mehr nach unten, wenn sie nachladen",
     "🔢 Kompakter: „TMDB ★ 8.6“, „MC 74“, „🏆 4 Oscars“ – lange drücken zeigt Stimmenzahl und alle Preise"],
   "3.4.2": ["📐 Titel-Fenster hat sofort seine volle Größe – Text und Knöpfe erscheinen an ihrem Platz, nichts verrutscht mehr",

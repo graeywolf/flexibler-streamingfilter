@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.4.4 – Bremse entfernt
+- **Fehler aus 3.4.2 behoben:** Der neue Titeldaten-Speicher (Cache Storage) wurde vor **jeder** Anfrage befragt, auch für jede Kachel der Startseite, und hat jede Antwort gespeichert. Am Handy sind diese Speicherzugriffe langsam, und Lesen muss warten, bis alle Schreibvorgänge durch sind. Dadurch lud alles länger. Der Speicher ist entfernt, sein Inhalt wird beim Start gelöscht.
+- **Ersatz:** Die letzten 40 im Titel-Fenster geöffneten Titel liegen in einem kleinen Speicher, der sofort lesbar ist, ohne Warten (etwa 7–13 KB je Titel). Ist ein Eintrag älter als 6 Stunden, wird er sofort gezeigt und im Hintergrund aufgefrischt. Alle anderen Anfragen gehen wieder direkt ins Netz, wie in 3.4.1.
+- Gemessen in der Handy-Simulation (CPU 4× langsamer, Mobilnetz): erstes Öffnen wie 3.4.1, Wiederöffnen nach Neustart 0,04–0,09 s.
+- Platzhalter der Bewertungszeile sind wieder Kästchen statt dünner Striche.
+
+---
+
 ## v3.4.3 – Fester Platz für Bewertungen
 - **⭐ Bewertungszeile mit fester Höhe:** IMDb, Rotten Tomatoes, Metacritic und Preise kommen von OMDb nach den übrigen Daten. Bisher wuchs die Zeile dann von 1 auf bis zu 5 Zeilen (gemessen 24 → 133 Pixel), und alles darunter rutschte etwa 100 Pixel nach unten. Jetzt ist der Platz von Anfang an reserviert: 1 Zeile ohne IMDb-Schlüssel, 2 Zeilen mit. Platzhalter zeigen, wo die Werte erscheinen. Gemessen bewegen sich Knöpfe und Text beim Nachladen nicht mehr.
 - **Kompakte Kästchen:** „TMDB ★ 8.6“, „IMDb ★ 8.4“, „🍅 87%“, „MC 74“, „🏆 4 Oscars“. Stimmenzahlen und die vollständige Preisliste gibt es beim langen Drücken.
@@ -15,7 +23,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ## v3.4.2 – Nichts verrutscht, Titel aus dem Speicher
 - **📐 Feste Fenstergröße:** Das Titel-Fenster hat von Anfang an seine volle Höhe. Bis die Daten da sind, steht ein Platzhalter-Gerüst in genau der Form des fertigen Fensters da (Knöpfe, Textzeilen, Dienste). Gemessen bleiben die Knöpfe beim Füllen auf den Pixel an ihrer Stelle. Vorher wuchs das Fenster von etwa 310 auf 755 Pixel.
 - Der Balken „Nächste Folge“ steht jetzt unter den Knöpfen, damit er sie bei Serien nicht nach unten schiebt.
-- **💾 Titeldaten im Speicher:** Beschreibung und Dienste eines schon geöffneten Titels merkt sich die App, auch über einen Neustart hinweg. Nach 12 Stunden frischt sie sie im Hintergrund auf. Wiederholtes Öffnen: Infos nach 0,03 statt 0,3 s. Riesige Listen (Altersfreigaben aller Länder, alle Videos) werden vorher gekürzt. „App-Speicher aufräumen“ leert auch diesen Speicher.
+- **💾 Titeldaten im Speicher** (in 3.4.4 ersetzt, weil er am Handy bremste): Beschreibung und Dienste eines schon geöffneten Titels merkt sich die App, auch über einen Neustart hinweg. Nach 12 Stunden frischt sie sie im Hintergrund auf. Wiederholtes Öffnen: Infos nach 0,03 statt 0,3 s. Riesige Listen (Altersfreigaben aller Länder, alle Videos) werden vorher gekürzt. „App-Speicher aufräumen“ leert auch diesen Speicher.
 - **⚡ Kleinere Anfrage:** „Ähnliche Titel“ hängt nicht mehr an der Hauptanfrage (die ist jetzt etwa 3-mal kleiner) und lädt erst beim Antippen.
 - **Vorrang:** Anfragen fürs Titel-Fenster überholen andere Ladevorgänge, z. B. wenn die Liste gerade nachlädt. Die Verbindung zu TMDB wird schon beim Start aufgebaut.
 - **🖼 Poster antippen** zeigt nur noch dieses eine Poster groß. Durchwischen geht weiter über das Banner und bei Personenfotos.
