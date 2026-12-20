@@ -615,6 +615,11 @@
   .gch.off { background: transparent; border-color: var(--line); color: var(--muted); text-decoration: line-through; }
   .fx-bounce .gch { transition: background .2s, transform .15s; } .fx-bounce .gch:active { transform: scale(.92); }
   #homeNext .nextbar { margin: 2px 0 6px; }
+  #toast.at { bottom: auto; transform: none; width: max-content; max-width: min(300px, calc(100vw - 16px)); box-sizing: border-box; overflow: visible; }
+  #toast.at::after { content: ""; position: absolute; left: var(--ax, 50%); bottom: -7px; width: 12px; height: 12px; margin-left: -6px; background: #2a2f3b;
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); }
+  #toast.at.below::after { bottom: auto; top: -7px; transform: rotate(225deg); }
+  .wsel { flex: 0 0 auto; }
   .stg { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin-top: 8px; font-size: 13px; }
   .stg .bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 4px; }
   .stg .bar i { display: block; height: 100%; background: var(--accent); }
@@ -1001,6 +1006,10 @@
     <div class="filters nowrap">
       <select id="listSort" title="Sortierung"></select>
       <button class="icon" id="listRev" data-help="Sortier-Richtung umdrehen"></button>
+      <select id="wTime" class="wsel" title="Wie viel Zeit hast du?" data-help="⏱ Wie viel Zeit hast du? Filme nach Länge, Serien nach Folgenlänge.">
+        <option value="0">⏱ Zeit</option><option value="30">≤ 30 Min.</option><option value="60">≤ 60 Min.</option><option value="90">≤ 90 Min.</option><option value="120">≤ 2 Std.</option><option value="150">≤ 2½ Std.</option></select>
+      <select id="wMood" class="wsel" title="Worauf hast du Lust?" data-help="🎭 Stimmung: zeigt nur Titel mit passenden Genres.">
+        <option value="">🎭 Stimmung</option><option value="light">😄 Leicht</option><option value="tense">😱 Spannend</option><option value="scary">👻 Gruselig</option><option value="fantasy">🚀 Fantastisch</option><option value="deep">🤔 Nachdenklich</option><option value="love">❤️ Romantisch</option></select>
       <button class="icon push" id="btnGalaxy" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut.">🪐</button>
       <button class="icon" id="btnWall" data-help="Poster-Wand an/aus: alle Poster als große Wand direkt hier – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen. Bleibt eingeschaltet, bis du wieder tippst.">🖼</button>
       <button class="icon" id="btnLayout2" data-help="Ansicht umschalten: Kacheln oder kompakte Liste (kleines Bild, Titel, Infos) – gut zum Durchscrollen.">☰</button>
@@ -1450,7 +1459,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.5";
+const VERSION = "3.5.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1603,10 +1612,22 @@ function download(filename, text, mime) {
 let toastTimer;
 const toastTop = !!HTMLElement.prototype.showPopover;
 if (!toastTop) document.getElementById("toast").hidden = true;
-function toast(text) {
+function toast(text, at) {
   const t = $("#toast"); t.textContent = text;
+  t.classList.remove("at", "below"); t.style.left = t.style.top = ""; t.style.removeProperty("--ax");
   // als Popover liegt die Meldung in der obersten Ebene – auch über offenen Fenstern. Neu öffnen = wieder ganz nach vorn.
   if (toastTop) { try { t.hidePopover(); } catch {} try { t.showPopover(); } catch {} } else t.hidden = false;
+  // beim langen Drücken: als Sprechblase direkt über (oder unter) der gedrückten Stelle
+  const r = at?.getBoundingClientRect?.();
+  if (r && r.width) {
+    t.classList.add("at");
+    const tw = t.offsetWidth, th = t.offsetHeight, cx = r.left + r.width / 2;
+    const left = Math.max(8, Math.min(innerWidth - tw - 8, cx - tw / 2));
+    let top = r.top - th - 12;
+    if (top < 8) { top = r.bottom + 12; t.classList.add("below"); }
+    t.style.left = left + "px"; t.style.top = top + "px";
+    t.style.setProperty("--ax", Math.max(14, Math.min(tw - 14, cx - left)) + "px");
+  }
   clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (toastTop) { try { t.hidePopover(); } catch {} } else t.hidden = true; }, 3500);
 }
 
@@ -1684,8 +1705,8 @@ document.addEventListener("pointerdown", e => {
   pressTimer = setTimeout(() => {
     pressFired = true;
     const t = el.dataset.copy;
-    if (t != null && navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(`📋 „${t}“ kopiert – beim Anbieter in die Suche einfügen`), () => toast(el.dataset.help));
-    else toast(el.dataset.help);
+    if (t != null && navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(`📋 „${t}“ kopiert – beim Anbieter in die Suche einfügen`, el), () => toast(el.dataset.help, el));
+    else toast(el.dataset.help, el);
   }, 550);
 });
 ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
@@ -2542,6 +2563,7 @@ function syncWatch(w, info) {
       w.noteGood = gained.length > 0 && !lost.length;
       w.noteAt = Date.now();
       if (gained.length && state.opts.notify.watch) addNews({ kind: "watch", type: w.type, id: w.id, title: w.title, poster: w.poster, text: "Jetzt bei " + nm(gained) });
+      if (lost.length && state.opts.notify.watch) addNews({ kind: "watch", type: w.type, id: w.id, title: w.title, poster: w.poster, text: `⚠ Nicht mehr bei ${nm(lost)}${nowG.length ? " – noch bei " + nm(nowG) : " – auf keinem deiner Dienste mehr"}` });
     }
   }
   w.lastMine = now;
@@ -2558,12 +2580,34 @@ const WATCH_SORTS = { smart: "Standard", added: "zuletzt gemerkt", next: "nächs
 const SEEN_SORTS = { date: "zuletzt gesehen", rating: "meine Bewertung", vote: "★ TMDB", release: "Erscheinungsdatum", az: "A–Z" };
 const isAnimeIt = (genres, lang) => (genres || []).includes(16) && lang === "ja";
 const nextDays = d => { const ne = d?.next_episode_to_air; const n = ne?.air_date ? daysUntil(ne.air_date) : -1; return n >= 0 ? n : 1e6; };
+const goneNote = w => w.note && !w.noteGood && /Nicht mehr bei/.test(w.note) && Date.now() - (w.noteAt || 0) < 30 * 86400000;
+// ⏱ Zeit & 🎭 Stimmung für die Merkliste
+// Serien: TMDB-Angabe fehlt oft, die letzte Folge ist manchmal eine Doppelfolge → Median der letzten Staffel (einmal geholt, gemerkt)
+const epRt = store.get("su_eprt", {});
+async function runtimeOf(type, d) {
+  if (!d) return 0;
+  if (type === "movie") return d.runtime || 0;
+  if (d.episode_run_time?.length) return d.episode_run_time[0];
+  if (epRt[d.id]) return epRt[d.id];
+  const sn = d.last_episode_to_air?.season_number || d.number_of_seasons;
+  if (sn) try {
+    const se = await tmdb(`/tv/${d.id}/season/${sn}`, { language: LANG });
+    const xs = (se.episodes || []).map(e => e.runtime).filter(Boolean).sort((a, b) => a - b);
+    if (xs.length) { epRt[d.id] = xs[xs.length >> 1]; store.set("su_eprt", epRt); return epRt[d.id]; }
+  } catch {}
+  return d.last_episode_to_air?.runtime || 0;
+}
+const MOODS = {
+  light: ["😄 Leicht", [35, 16, 10751, 10762]], tense: ["😱 Spannend", [53, 80, 28, 9648, 10759, 10752]], scary: ["👻 Gruselig", [27]],
+  fantasy: ["🚀 Fantastisch", [878, 14, 12, 10765]], deep: ["🤔 Nachdenklich", [18, 99, 36, 10768]], love: ["❤️ Romantisch", [10749, 10766]],
+};
 function listChipsHTML() {
   const v = state.view;
   const f = v === "watch" ? state.opts.watchFilter : state.opts.seenFilter;
   const chip = (id, label, help = "") => `<button data-lf="${esc(id)}" class="${f === id ? "inc" : ""}"${help ? ` data-help="${esc(help)}"` : ""}>${esc(label)}</button>`;
   if (v === "watch") return chip("all", "Alle") + chip("going", "▶ Angefangen", "Serien, bei denen du Folgen abgehakt hast")
     + chip("new", "🆕 Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "🎌 Anime")
+    + (Object.values(watch).some(goneNote) || f === "gone" ? chip("gone", "⚠ Weg", "Gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben") : "")
     + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über 📂 befüllen")).join("")
     + (lists.some(l => l.id === f) ? `<button class="add" data-lf="__edit" data-help="Diese Liste umbenennen oder löschen">✎</button>` : "")
     + `<button class="add" data-lf="__new" data-help="Eigene Liste anlegen, z. B. „🎄 Weihnachten“">＋ Liste</button>`
@@ -2592,13 +2636,16 @@ async function loadWatch() {
     rows.forEach(r => { r.it = r.d ? Object.assign(norm(r.d, r.w.type), { type: r.w.type }) : r.w; });
     const total = rows.length;
     const f = state.opts.watchFilter;
-    if (f !== "all" && !["going", "new", "anime"].includes(f) && !lists.some(l => l.id === f)) state.opts.watchFilter = "all";
+    if (f !== "all" && !["going", "new", "anime", "gone"].includes(f) && !lists.some(l => l.id === f)) state.opts.watchFilter = "all";
     const FILTERS = {
       all: () => true, going: r => going(r), new: r => !!posterHint(r.w.type, r.d),
-      anime: r => isAnimeIt(r.it.genres, r.it.lang ?? r.d?.original_language),
+      anime: r => isAnimeIt(r.it.genres, r.it.lang ?? r.d?.original_language), gone: r => r.inWatch && goneNote(r.w),
     };
     const fil = FILTERS[state.opts.watchFilter] || (r => r.inWatch && (watch[r.k]?.lists || []).includes(state.opts.watchFilter));
     rows = rows.filter(fil);
+    const wt = Number(state.opts.wTime || 0), wm = MOODS[state.opts.wMood];
+    if (wt) { const rts = await Promise.all(rows.map(r => runtimeOf(r.w.type, r.d))); if (run !== state.run) return; rows = rows.filter((r, i) => rts[i] > 0 && rts[i] <= wt); }
+    if (wm) rows = rows.filter(r => (r.d?.genres || []).some(g => wm[1].includes(g.id)));
     const SORTF = {
       smart: (a, b) => going(b) - going(a) || (mineOf(b.info).length > 0) - (mineOf(a.info).length > 0)
         || ((b.w.updated || b.w.added || 0) - (a.w.updated || a.w.added || 0)),
@@ -2635,8 +2682,9 @@ async function loadWatch() {
     const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
     const avail = rows.filter(r => mineOf(r.info).length).length;
     const lname = lists.find(l => l.id === state.opts.watchFilter)?.name;
-    if (!rows.length) setStatus(lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
-    else setStatus(`${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten`);
+    const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
+    if (!rows.length) setStatus(ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
+    else setStatus(`${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten`);
   } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
 }
 
@@ -3136,7 +3184,7 @@ async function showCollection() {
 const shortNum = n => { n = Number(String(n || 0).replace(/[^\d]/g, "")); return n >= 1e6 ? fmt1(n / 1e6) + " Mio." : n >= 1000 ? Math.round(n / 1000) + " Tsd." : String(n); };
 function omdbParts(o) {
   const r = name => o.Ratings?.find(x => x.Source === name)?.Value, parts = [];
-  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(o.imdbVotes)} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
+  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(String(o.imdbVotes || "").replace(/,/g, "."))} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
   if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
   if (r("Metacritic")) { const m = parseInt(r("Metacritic"), 10); parts.push(`<span class="omdbp mcp" data-help="Metacritic: ${m} von 100 Punkten im Schnitt der Kritiken">${`<b class="rb mc ${m >= 61 ? "g" : m >= 40 ? "y" : "r"}">${m}</b>`}</span>`); }
   if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span class="omdbp" title="${esc(o.Awards)}" data-help="${esc(awardsDE(o.Awards))}">🏆 ${esc(awardsDE(o.Awards).split(" · ")[0])}</span>`);
@@ -4147,6 +4195,8 @@ function renderNav() {
   }
   if (isLst) {
     $("#listChips").innerHTML = listChipsHTML();
+    $("#wTime").hidden = $("#wMood").hidden = v !== "watch";
+    $("#wTime").value = String(state.opts.wTime || 0); $("#wMood").value = state.opts.wMood || "";
     const so = v === "watch" ? WATCH_SORTS : SEEN_SORTS, cur = v === "watch" ? state.opts.watchSort : state.opts.listSort;
     const lrev = !!(v === "watch" ? state.opts.watchRev : state.opts.seenRev);
     $("#listSort").innerHTML = Object.entries(so).map(([k, l]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${esc(sortLabel(k, lrev, l))}</option>`).join("");
@@ -4293,6 +4343,8 @@ $("#listChips").addEventListener("click", e => {
   } else state.opts[key] = (state.opts[key] === id && id !== "all") ? "all" : id;   // nochmal antippen = zurück auf „Alle“
   saveOpts(); renderNav(); loadView(true);
 });
+optChange("#wTime", t => state.opts.wTime = Number(t.value));
+optChange("#wMood", t => state.opts.wMood = t.value);
 optChange("#worthProv", t => state.opts.worthProv = t.value);
 optChange("#worthSince", t => state.opts.worthSince = t.value);
 optChange("#worthMin", t => state.opts.worthMin = Number(t.value));
@@ -6830,7 +6882,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
     ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit", "su_eprt"], null, ""],
     ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
   ];
   const used = new Set(G.flatMap(g => g[1]));
@@ -7172,6 +7224,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.5.1": ["⏱ Merkliste: Wie viel Zeit hast du? Filme nach Länge, Serien nach Folgenlänge (≤ 30 Min. bis ≤ 2½ Std.)",
+    "🎭 Merkliste nach Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch",
+    "⚠ Verlässt ein gemerkter Titel einen deiner Dienste, kommt eine Meldung in 🔔 – und in der Merkliste der Filter „⚠ Weg“",
+    "💬 Erklärungen beim langen Drücken erscheinen als Sprechblase direkt über der Stelle"],
   "3.5": ["🎭 Genres im Titel antippen: Titel mit derselben Genre-Mischung auf deinen Diensten – grüne Genres antippen lässt sie weg (mehr Treffer)",
     "▶ Weiterschauen oben in Entdecken: nächste Folge jeder angefangenen Serie, eingeklappt bis du sie öffnest",
     "🔍 Speicher genau anschauen (⚙ → 📶 Daten & Bilder): was die App wo speichert",
@@ -7680,7 +7736,7 @@ $("#settingsSave").addEventListener("click", async () => {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   applyAccent();
   $("#footVer").textContent = "v" + VERSION;
-  state.opts.watchFilter = "all"; state.opts.seenFilter = "all";   // Merkliste & Gesehen starten immer mit „Alle“
+  state.opts.watchFilter = "all"; state.opts.seenFilter = "all"; state.opts.wTime = 0; state.opts.wMood = "";   // Merkliste & Gesehen starten immer mit „Alle“
   if (!localStorage.getItem("su_since")) localStorage.setItem("su_since", String(Date.now()));
   if (getKey() && state.selected?.length) localStorage.setItem("su_setupdone", "1");
   updateCounts();

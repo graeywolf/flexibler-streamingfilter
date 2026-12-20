@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.5.1 – Zeit & Stimmung in der Merkliste, Meldung bei „Weg“
+- **⏱ Zeit:** In der Merkliste neben der Sortierung: ≤ 30 Min., ≤ 60, ≤ 90, ≤ 2 Std., ≤ 2½ Std. Filme zählen mit ihrer Länge, Serien mit der Länge einer Folge. TMDB nennt die Folgenlänge oft nicht, und die letzte Folge ist manchmal eine Doppelfolge (Friends: 48 statt 22–30 Minuten). Dann nimmt die App den Mittelwert der letzten Staffel, holt ihn einmal und merkt ihn sich.
+- **🎭 Stimmung:** leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch, über die Genres des Titels. Beide Filter starten bei jedem App-Start wieder auf „alle“.
+- **⚠ Wenn ein gemerkter Titel einen Dienst verlässt:** Die tägliche Prüfung im Hintergrund schreibt jetzt auch dann eine Meldung in 🔔, mit „noch bei …“ oder „auf keinem deiner Dienste mehr“. In der Merkliste gibt es dann den Filter „⚠ Weg“ (letzte 30 Tage). Vorher ankündigen geht leider nicht: TMDB kennt keine Ablaufdaten.
+- **💬 Sprechblase:** Erklärungen beim langen Drücken erscheinen direkt über der gedrückten Stelle, mit Pfeil, statt unten am Rand. Ist oben kein Platz, erscheinen sie darunter. Stimmenzahlen mit deutschen Tausenderpunkten.
+
+---
+
 ## v3.5 – Genre-Mischung, Weiterschauen, Speicher-Check
 - **🎭 Genre-Mischung:** Im Titel-Fenster sind die Genres antippbar (gepunktet unterstrichen). Darunter klappt eine Leiste auf mit Titeln, die **alle** diese Genres haben und auf deinen Diensten laufen, beliebteste zuerst. Die Genres stehen dort als grüne Knöpfe: einen antippen lässt ihn weg (mehr Treffer), nochmal antippen nimmt ihn wieder dazu. „Mehr laden“ holt weitere 20.
 - **▶ Weiterschauen in Entdecken:** Oben auf der Startseite steht die nächste Folge jeder angefangenen Serie, mit ✓ zum Abhaken. Eingeklappt, bis du sie öffnest. Die App merkt sich, ob sie offen ist.
