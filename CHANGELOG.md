@@ -5,6 +5,20 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.8 – Aufräumen, Suchen, mehr über Personen
+- **🔧 Werkzeug in Merkliste und Gesehen:** Ein Tipp auf 🔧 (rechts neben Alle · Filme · Serien) blendet an jedem Titel ein 👁 ein, in Kacheln und Liste. 👁 schiebt den Titel zu Gesehen, nochmal tippen macht es rückgängig. In Gesehen ist es ein ☆, das den Titel zurück auf die Merkliste holt. Nochmal 🔧 = fertig, dann verschwinden die Knöpfe wieder. Gedacht zum schnellen Aufräumen nach einem großen Import.
+- **🔍 Suche in Merkliste und Gesehen:** Das Feld neben Alle · Filme · Serien durchsucht nur die gerade offene Liste, mit Trefferzahl.
+- **📋 Prüfliste:** Aufs Bild tippen öffnet den Titel über der Liste – Trailer, Staffeln, Beschreibung. Schließen führt zurück an dieselbe Stelle, die Haken bleiben.
+- **🏷 Serienstatus farbig:** ● läuft weiter (türkis), ✓ abgeschlossen (gold), abgesetzt :/ (rot), in Planung (grau).
+- **✓ Fertig geschaut → Gesehen:** Ist eine Serie abgeschlossen oder abgesetzt und du hakst die letzte Folge ab, landet sie automatisch bei Gesehen. 👁 im Titel holt sie zurück auf die Merkliste. Abschaltbar unter ⚙ → 👁 Gesehen & Fortschritt.
+- **👤 Personen:** Unter jedem Titel steht die Rolle („als Din Djarin“, bei Leuten hinter der Kamera „Regie“, „Drehbuch“ …) und bei Serien „7 von 73 Folgen“ – so siehst du, ob es eine Hauptrolle oder ein Gastauftritt war.
+- **👁 Kennst du aus:** zeigt die Rolle dazu, z. B. „Pedro Pascal · Narcos als Javier Peña“. Auch im Ensemble-Radar beim langen Drücken.
+- **⊞ Bilder als Raster:** In der Bildergalerie (Personenfotos und Titelbilder) zeigt „⊞ Alle“ alle Bilder auf einen Blick, auch mit zwei Fingern zusammenziehen. Antippen springt zum Bild.
+- **💬 Erklärtexte abschaltbar:** ⚙ → 💬 Erklärtexte. Ein Hauptschalter und vier Bereiche: Titel- & Personenfenster · Merkliste, Gesehen & Schnell merken · Grafiken & Extras · Einstellungen. Meldungen wie „4 Titel gefunden“ bleiben.
+- **🔭 Ideen & Grenzen:** neuer Eintrag „Direktlinks in die App jedes Dienstes“ – warum das (noch) nicht geht.
+
+---
+
 ## v3.7 – Gesehenes gleich richtig einsortieren
 - **👁 im Schnell-Merken-Fenster:** Jeder Treffer hat neben ☆ ein 👁. Damit kommt der Titel zu **Gesehen** und nicht auf die Merkliste; war er gemerkt, fliegt er dort raus. Nochmal antippen nimmt das Gesehen zurück.
 - **📋 Prüfliste:** Je Zeile schaltet ein Knopf zwischen ☆ merken und 👁 gesehen um, oben „alle ☆“ und „alle 👁“. Der Übernehmen-Knopf zeigt die Aufteilung, z. B. „✓ 20 übernehmen · ★ 15 in ‚Von Netflix‘ · 👁 5“. Bei gesehenen Serien hakt ein Schalter auf Wunsch gleich alle erschienenen Folgen ab.

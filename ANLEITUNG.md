@@ -55,6 +55,11 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ＋ Titel | In der Merkliste: Schnell merken. 🎤 sprechen oder tippen, ☆ merkt direkt, „Landet in“ wählt eine Liste (z. B. „Von Disney Plus“). Reiter „📋 Liste einfügen“: Prompt für eine KI kopieren, Antwort oder CSV einfügen, prüfen, übernehmen |
 | 👁 im Schnell-Merken-Fenster | Schon geschaut: kommt zu Gesehen statt auf die Merkliste. In der Prüfliste je Zeile ☆ oder 👁 umschalten |
 | „Alles gesehen?“ | Beim Markieren einer Serie als gesehen: alle erschienenen Folgen abhaken (zählen nicht im Tagebuch als heute geschaut). Abschaltbar: ⚙ → 👁 Gesehen & Fortschritt |
+| 🔍 neben Alle/Filme/Serien | In Merkliste und Gesehen: sucht nur in dieser Liste |
+| 🔧 | Bearbeiten: an jedem Titel ein 👁 (Merkliste → Gesehen) bzw. ☆ (Gesehen → Merkliste). Nochmal antippen = rückgängig, nochmal 🔧 = fertig |
+| ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
+| ⊞ Alle | In der Bildergalerie: alle Bilder als Raster (oder mit zwei Fingern zusammenziehen) |
+| 💬 Erklärtexte | ⚙ → kleine Anleitungstexte je Bereich ausblenden |
 | ⏱ Zeit / 🎭 Stimmung | In der Merkliste: nur Titel, die in die Zeit passen (Serien: Folgenlänge) oder zur Stimmung passen. 🎭 einschalten unter ⚙ → 🎨 |
 | ⚠ Weg | In der Merkliste: gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben |
 | ▶ Weiterschauen | Oben in Entdecken: nächste Folge jeder angefangenen Serie, antippen klappt auf, ✓ hakt ab |
