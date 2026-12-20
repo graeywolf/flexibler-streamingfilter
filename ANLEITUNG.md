@@ -61,7 +61,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
-| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend oder 🧭 Stimmungs-Kompass |
+| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
 | 💬 | Feedback (im Fuß der App) |
@@ -116,14 +116,16 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 Alle Bereiche lassen sich auf- und zuklappen.
 
 1. **🔑 TMDB-Schlüssel:** Pflicht. Nach dem Speichern steht dort nur „✅ Gespeichert ••••1234“, zum Ändern auf „Ändern“ tippen.
+   - **🔄 TMDB-Konto abgleichen (optional):** „Mit TMDB-Konto verbinden“ öffnet TMDB. Dort anmelden und „Genehmigen“ tippen, dann zurück in die App. Kommt die App nicht von selbst zurück, „✅ Ich habe genehmigt“ tippen. Danach gleicht sie Merkliste und Sterne ab. Einzeln abschaltbar, „Trennen“ beendet den Abgleich, deine Listen bleiben an beiden Orten.
 2. **OMDb-Schlüssel:** Optional, für IMDb, Rotten Tomatoes und Auszeichnungen. Gratis sind 1000 Abfragen am Tag. Ergebnisse merkt sich die App 7 Tage, beim Limit pausiert sie bis zum nächsten Tag.
 3. **📺 Meine Dienste:** Oben deine Dienste, dann früher gewählte, beliebte, Amazon-Channels und der Rest. Mit Suchfeld. Varianten „mit Werbung“ sind zusammengefasst.
 4. **Kategorien:** Ausblenden, sortieren, Emoji ändern (aufs Emoji tippen), auch bei eigenen Kategorien. „Standard wiederherstellen“ holt nur ausgeblendete Standard-Kategorien zurück, eigene bleiben.
 5. **🗣 Sprachen:** Nur Titel mit angehakter Originalsprache, Standard Deutsch und Englisch. „🌍 Bekannte Titel trotzdem zeigen“ lässt große Titel durch, die es meist auch auf Deutsch gibt. Bei grüner Kategorie „Anime“ zählt Japanisch automatisch dazu.
 6. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
-7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu: Titel-Fenster in Posterfarbe, ✨ Lebendiges Design (Hauptschalter für alle Effekte, darunter jeder Effekt einzeln), 🌈 Genre-Farben ansehen & ändern, 📳 Vibration, 📶 Kleinere Bilder (automatisch bei mobilen Daten) und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
-8. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
-9. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
+7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu: Titel-Fenster in Posterfarbe, ✨ Lebendiges Design (Hauptschalter für alle Effekte, darunter jeder Effekt einzeln), 🌈 Genre-Farben ansehen & ändern, 📳 Vibration und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
+8. **📶 Daten & Bilder:** Kleinere Bilder (automatisch bei mobilen Daten), wie viele Titelbilder oben im Titel-Fenster (aus bis alle), unterschiedliche Szenen statt doppelter Plakate, Speicheranzeige und „App-Speicher aufräumen“.
+9. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
+10. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
 
 ---
 
@@ -140,6 +142,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 
 - Alles (Merkliste, Gesehen, Sterne, Listen, Einstellungen, Schlüssel) liegt **nur in deinem Browser** auf deinem Gerät.
 - Nichts davon landet bei GitHub oder beim Entwickler. Die App fragt TMDB (und ggf. OMDb) mit **deinem** Schlüssel direkt an.
+- Ausnahme, nur wenn du es einschaltest: Beim 🔄 TMDB-Konto-Abgleich gehen Merkliste und Sterne an **dein** TMDB-Konto.
 - Website-Daten löschen oder Browser wechseln heißt: Daten weg. Deshalb ab und zu ⚙ → Sichern. 🔔 erinnert nach 30 Tagen.
 
 ---

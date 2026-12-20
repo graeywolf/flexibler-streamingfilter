@@ -162,7 +162,9 @@
   .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
   /* Detailfenster */
   #detail .dlg, #credDlg .dlg { padding: 0; }
-  .hero { position: relative; aspect-ratio: 16/9; background: #000; cursor: zoom-in; }
+  .hero { position: relative; aspect-ratio: 16/9; background: #000; cursor: zoom-in; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -30px; background: var(--ph, none) center/cover; filter: blur(22px) brightness(.55) saturate(1.2); }
+  .hstrip { position: relative; }
   .hstrip, #gallery .strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; height: 100%; scrollbar-width: none; }
   .hstrip img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: center; }
   .hero .hcount { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.65); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
@@ -576,6 +578,19 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v3.2 lebendige Grafik */
+  .decide button[data-dec="wheel"] { background: linear-gradient(120deg, #7a1f5c, #d08a1e); border: 0; } .decide button[data-dec="wheel"] small { color: #ffffffcc; }
+  .wheelbox { position: relative; max-width: 380px; margin: 14px auto 8px; aspect-ratio: 1; }
+  .wheelbox svg.wh { width: 100%; height: 100%; display: block; transition: transform 4.8s cubic-bezier(.12,.72,.08,1); filter: drop-shadow(0 8px 24px #0008); }
+  .rm .wheelbox svg.wh { transition-duration: .7s; }
+  .wheelbox .wpin { position: absolute; left: 50%; top: -6px; translate: -50% 0; width: 0; height: 0; border: 14px solid transparent; border-top: 26px solid var(--accent); border-bottom: 0; filter: drop-shadow(0 2px 4px #000a); z-index: 2; transform-origin: 50% 0; }
+  .wheelbox .wpin.tick { animation: wtick .12s ease-out; }
+  @keyframes wtick { 50% { rotate: -14deg; } }
+  .wheelbox .whub { position: absolute; inset: 42%; border-radius: 50%; background: var(--card, #1b1f2a); border: 3px solid var(--accent); display: grid; place-items: center; font-size: 26px; cursor: pointer; z-index: 2; box-shadow: 0 0 18px #0009; }
+  .wheelbox .whub:active { scale: .92; }
+  .wres { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+  .wres .card { width: 120px; flex: 0 0 auto; }
+  .wres .wtxt { flex: 1; }
+  .wres .wtxt b { font-size: 18px; display: block; margin-bottom: 4px; }
   .decide button[data-dec="comp"] { background: linear-gradient(120deg, #1d4e89, #c06c2b); border: 0; } .decide button[data-dec="comp"] small { color: #ffffffcc; }
   .compass { position: relative; aspect-ratio: 1; max-width: 420px; margin: 10px auto 6px; border-radius: 22px; overflow: hidden; touch-action: none; cursor: crosshair; border: 1px solid var(--line);
     background: radial-gradient(circle at 0% 100%, rgba(91,210,138,.55), transparent 58%), radial-gradient(circle at 0% 0%, rgba(255,159,74,.55), transparent 58%), radial-gradient(circle at 100% 100%, rgba(110,120,255,.55), transparent 58%), radial-gradient(circle at 100% 0%, rgba(229,83,75,.6), transparent 58%), #1a1e28; }
@@ -1031,6 +1046,9 @@
         </div>
       </div>
     </details>
+    <details class="sset" id="secSync"><summary>🔄 TMDB-Konto abgleichen <span class="note" id="syncHead">(optional)</span></summary>
+      <div id="syncBody"></div>
+    </details>
     <details class="sset" id="secOmdb"><summary>🍅 IMDb &amp; Rotten Tomatoes <span class="note">(optional)</span></summary>
       <div class="keysaved" id="omdbSaved" hidden>✅ Gespeichert <code id="omdbMask"></code> <button class="small" id="omdbChange">Ändern</button></div>
       <div id="omdbEdit">
@@ -1085,12 +1103,19 @@
       <div class="fxsub" id="fxSub"></div>
       <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
       <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
-      <label class="tog" data-help="Lädt kleinere Bilder – spart mobile Daten und lädt schneller. „Automatisch“ greift bei mobilen Daten und im Datensparmodus des Handys.">📶 Kleinere Bilder <select id="optSaver"><option value="auto">automatisch bei mobilen Daten</option><option value="on">immer</option><option value="off">nie</option></select></label>
       <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
       <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
       <div class="iconpick" id="iconPick"></div>
       <div class="help">Erst wählen, dann installieren – das Handy übernimmt das Symbol beim Installieren. Im Browser-Tab wechselt es sofort.
         Ist die App schon installiert, bleibt dort meist das alte Symbol: sichern → App deinstallieren → hier wählen → neu installieren.</div>
+    </details>
+    <details class="sset" id="secImg"><summary>📶 Daten &amp; Bilder</summary>
+      <div class="help">Wie viele Bilder die App lädt – wichtig bei mobilen Daten.</div>
+      <label class="tog" data-help="Lädt kleinere Bilder – spart mobile Daten und lädt schneller. „Automatisch“ greift bei mobilen Daten und im Datensparmodus des Handys.">📶 Kleinere Bilder <select id="optSaver"><option value="auto">automatisch bei mobilen Daten</option><option value="on">immer</option><option value="off">nie</option></select></label>
+      <label class="tog" data-help="Die großen Bilder oben im Titel-Fenster. Mehr Bilder = mehr Daten, aber erst beim Wischen geladen.">🖼 Titelbilder oben <select id="optHero"><option value="0">aus</option><option value="1">nur eins</option><option value="3">bis zu 3</option><option value="5">bis zu 5</option><option value="15">alle (bis 15)</option></select></label>
+      <label class="tog" data-help="TMDB hat oft dasselbe Plakat-Motiv mehrfach – einmal ohne Schrift, einmal mit deutschem und englischem Titel. An = solche Doppelungen weglassen, echte Szenenbilder zuerst."><input type="checkbox" id="optHeroScenes"> 🎬 Unterschiedliche Szenen statt Doppelungen</label>
+      <div class="help" id="imgUse" style="margin-top:8px"></div>
+      <div class="row"><button class="small" id="imgCacheClear" data-help="Löscht nur die gespeicherte App-Datei (nicht deine Listen). Die App lädt sie beim nächsten Start frisch.">🧹 App-Speicher aufräumen</button></div>
     </details>
     <details class="sset" id="secData"><summary>🔒 Deine Daten</summary>
       <div class="datainfo" id="dataInfo"></div>
@@ -1232,6 +1257,7 @@
       <button data-dec="rnd"><span>🎲</span><b>Zufall</b><small>3 Vorschläge passend zu deiner Zeit</small></button>
       <button data-dec="duel"><span>⚔️</span><b>Film-Duell</b><small>Merkliste im K.-o.-System – am Ende steht ein Sieger</small></button>
       <button data-dec="night"><span>🍿</span><b>Filmabend</b><small>Mehrere Leute, ein Film: findet die Schnittmenge</small></button>
+      <button data-dec="wheel"><span>🎡</span><b>Filmabend-Rad</b><small>Merkliste aufs Glücksrad – wo es stehen bleibt, wird geschaut</small></button>
       <button data-dec="comp"><span>🧭</span><b>Stimmungs-Kompass</b><small>Leicht oder schwer, ruhig oder spannend? Tipp auf deine Laune</small></button>
     </div>
   </div>
@@ -1246,6 +1272,12 @@
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🍿 Filmabend</h2>
     <div id="nightBody"></div>
+  </div>
+</dialog>
+<dialog id="wheelDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎡 Filmabend-Rad</h2>
+    <div id="wheelBody"></div>
   </div>
 </dialog>
 <dialog id="compDlg">
@@ -1369,7 +1401,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.3.2";
+const VERSION = "3.4";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1384,6 +1416,13 @@ const FEEDBACK_LINKS = {
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
 // 📶 Kleinere Bilder bei mobilen Daten (oder immer/nie, je nach Einstellung)
+const heroMax = () => Number(state.opts.heroMax ?? 5);
+function heroList(imgs, d) {
+  const n = heroMax(); if (!n) return [];
+  const list = imgs ? (state.opts.heroScenes !== false ? imgs.scenes || imgs.backdrops : imgs.backdrops) : [];
+  const main = d.backdrop_path ? [d.backdrop_path] : [];
+  return [...main, ...(list || []).filter(p => p !== d.backdrop_path)].slice(0, n);
+}
 function saverOn() {
   const m = state.opts.imgSaver || "auto"; if (m !== "auto") return m === "on";
   const c = navigator.connection; return !!c && (c.saveData || c.type === "cellular" || /2g|3g/.test(c.effectiveType || ""));
@@ -1467,8 +1506,8 @@ const saveProgress = () => store.set("su_progress", progress);
 const saveFollows = () => store.set("su_follow", follows);
 const saveNews = () => { store.set("su_news", news); updateCounts(); };
 const saveOpts = () => store.set("su_opts", state.opts);
-const saveWatch = () => { store.set("su_watch", watch); updateCounts(); };
-const saveSeen = () => { store.set("su_seen", seen); updateCounts(); };
+const saveWatch = () => { store.set("su_watch", watch); updateCounts(); syncSoon(); };
+const saveSeen = () => { store.set("su_seen", seen); updateCounts(); syncSoon(); };
 
 // ================= Hilfsfunktionen =================
 const $ = s => document.querySelector(s);
@@ -2335,7 +2374,11 @@ async function titleImages(type, id) {
   const k = keyOf(type, id);
   if (imagesCache.has(k)) return imagesCache.get(k);
   const r = await tmdb(`/${type}/${id}/images`, { include_image_language: "de,en,null" });
-  const res = { backdrops: (r.backdrops || []).slice(0, 15).map(i => i.file_path), posters: (r.posters || []).slice(0, 8).map(i => i.file_path) };
+  const all = r.backdrops || [];
+  // ohne Schrift = meist echte Szenenbilder; mit Schrift = oft dasselbe Motiv pro Sprache → davon nur eins (deutsch bevorzugt)
+  const plain = all.filter(i => !i.iso_639_1), txt = all.filter(i => i.iso_639_1).sort((a, b) => (b.iso_639_1 === "de") - (a.iso_639_1 === "de"));
+  const scenes = [...plain, ...txt.slice(0, 1)];
+  const res = { backdrops: all.slice(0, 15).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 15).map(i => i.file_path), posters: (r.posters || []).slice(0, 8).map(i => i.file_path) };
   imagesCache.set(k, res);
   return res;
 }
@@ -2819,7 +2862,13 @@ function renderHero(paths) {
     else $("#detailBody").insertAdjacentHTML("afterbegin", `<div class="hero" id="dHero"></div>`);
     hero = $("#dHero");
   }
-  hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + imgSz("w780") + p), "", true)}</div><span class="hcount" id="hCount"></span>${ambientHTML(detailCache.get(detailKey))}`;
+  const oldImg = hero.querySelector('#hStrip img[data-i="0"][src]');
+  const d0 = detailCache.get(detailKey);
+  // unscharfes Poster (meist schon im Speicher von der Kachel) als Platzhalter → nie schwarz
+  if (d0?.poster_path) hero.style.setProperty("--ph", `url("${IMG}${imgSz("w342")}${d0.poster_path}")`);
+  hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + imgSz("w780") + p), 'decoding="async"', true)}</div><span class="hcount" id="hCount"></span>${ambientHTML(d0)}`;
+  const imgs = hero.querySelectorAll("#hStrip img"), first = imgs[imgs.length > 1 ? 1 : 0];
+  if (first) { first.fetchPriority = "high"; if (oldImg && oldImg.src === first.src) { oldImg.dataset.i = "0"; first.replaceWith(oldImg); } }
   setupLoop($("#hStrip"), $("#hCount"), paths.length);
   const st = $("#hStrip"); let x0 = null;
   const loadRest = () => st.querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
@@ -2851,7 +2900,7 @@ function renderDetail(type, d, prov) {
   const s = seen[k];
   const title = d.title || d.name || "";
   const imgs = imagesCache.get(k);
-  const heroPaths = imgs?.backdrops?.length ? imgs.backdrops : (d.backdrop_path ? [d.backdrop_path] : []);
+  const heroPaths = heroList(imgs, d);
 
   let availability;
   if (!prov.ids.length) availability = `<span class="note warn">Derzeit bei keinem Dienst im Abo.</span>`;
@@ -2947,7 +2996,7 @@ function loadDetailExtras(type, d, prov) {
   const k = keyOf(type, d.id);
   const still = () => detailKey === k && $("#dProvLinks");
   loadKnown(k).catch(() => {});
-  if (!imagesCache.has(k)) titleImages(type, d.id).then(imgs => { if (still() && imgs.backdrops.length > 1) renderHero(imgs.backdrops); }).catch(() => {});
+  if (!imagesCache.has(k) && heroMax() > 1) titleImages(type, d.id).then(imgs => { const p = heroList(imgs, d); if (still() && p.length > 1) renderHero(p); }).catch(() => {});
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
   const omdbP = (getOmdb() && imdb) ? omdbData(imdb) : Promise.resolve(null);
@@ -3554,6 +3603,7 @@ function restoreBackup(text) {
   const count = s => { try { return Object.keys(JSON.parse(s || "{}")).length; } catch { return 0; } };
   if (!confirm(`Sicherung vom ${new Date(obj.exported).toLocaleString("de-DE")} laden?\n${count(obj.data.su_watch)} gemerkt, ${count(obj.data.su_seen)} gesehen.\nDeine aktuellen Listen werden dabei ersetzt.`)) return;
   for (const [k, v] of Object.entries(obj.data)) if (k.startsWith("su_") && typeof v === "string") localStorage.setItem(k, v);
+  localStorage.removeItem("su_tmdbSync");
   location.reload();
 }
 $("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); localStorage.setItem("su_lastbackup", String(Date.now())); });
@@ -5231,7 +5281,7 @@ async function fillGap(d) {
 $("#decideDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-dec]"); if (!b) return;
   $("#decideDlg").close();
-  ({ rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass })[b.dataset.dec]();
+  ({ rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel })[b.dataset.dec]();
 });
 
 // ⚔️ Film-Duell: K.-o.-Runden mit der Merkliste
@@ -6494,7 +6544,343 @@ $("#studioDlg").addEventListener("click", e => {
 });
 $("#studioDlg").addEventListener("close", () => { stdS = null; $("#stdGrid").innerHTML = ""; });
 
+// 📶 Daten & Bilder
+$("#optHero").addEventListener("change", e => { state.opts.heroMax = Number(e.target.value); saveOpts(); toast(heroMax() ? `🖼 Bis zu ${heroMax()} Titelbild${heroMax() > 1 ? "er" : ""}` : "🖼 Titelbilder aus – spart am meisten Daten"); });
+$("#optHeroScenes").addEventListener("change", e => { state.opts.heroScenes = e.target.checked; saveOpts(); });
+const kb = n => n > 1048576 ? fmt1(n / 1048576) + " MB" : Math.round(n / 1024) + " KB";
+async function renderImgUse() {
+  const el = $("#imgUse"); if (!el) return;
+  let ls = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("su_")) ls += (k.length + (localStorage.getItem(k) || "").length) * 2; }
+  let est = null; try { est = await navigator.storage?.estimate?.(); } catch {}
+  const net = saverOn() ? "📶 kleinere Bilder sind gerade <b>aktiv</b>" : "Bilder gerade in voller Größe";
+  el.innerHTML = `${net}<br>Deine Listen &amp; Einstellungen: <b>${kb(ls)}</b>${est?.usage != null ? ` · App-Speicher gesamt: <b>${kb(est.usage)}</b>` : ""}<br>
+    <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten.</span>`;
+}
+$("#imgCacheClear").addEventListener("click", async () => {
+  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("streamingfilter-")).map(k => caches.delete(k))); } catch {}
+  toast("🧹 Aufgeräumt – die App lädt sich beim nächsten Start frisch"); renderImgUse();
+});
+
+// ================= 🔄 TMDB-Konto abgleichen (optional) =================
+// Anmeldung: TMDB-Ticket → du genehmigst bei TMDB → Sitzung. Sitzung bleibt nur in diesem Browser (nicht in Sicherungen).
+// Merkliste ↔ TMDB-Watchlist, Sterne ↔ TMDB-Bewertung (★ × 2). Abgleich in 3 Richtungen über den letzten gemeinsamen Stand.
+const syncAcct = () => store.get("su_tmdbAcct", null);
+let syncState = store.get("su_tmdbSync", {});   // { w: [keys], r: {key: stars}, last, optW, optR }
+const saveSyncState = () => store.set("su_tmdbSync", syncState);
+const syncOptW = () => syncState.optW !== false, syncOptR = () => syncState.optR !== false;
+let syncBusy = false, syncMsg = "", syncTimer = null;
+async function tmdbW(method, path, body, params = {}) {
+  const key = getKey(); if (!key) throw new Error("NOKEY");
+  const url = new URL(API + path);
+  const headers = { accept: "application/json", "content-type": "application/json;charset=utf-8" };
+  if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; else url.searchParams.set("api_key", key);
+  for (const [k, v] of Object.entries(params)) if (v != null && v !== "") url.searchParams.set(k, v);
+  return schedule(async () => {
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(url, { method, headers, body: body ? JSON.stringify(body) : undefined });
+      if (res.status === 429 && attempt < 3) { await new Promise(r => setTimeout(r, 1500)); continue; }
+      const j = await res.json().catch(() => ({}));
+      if (res.status === 401 && path.startsWith("/account")) throw new Error("SESSION");
+      if (!res.ok && !(res.status === 404 && method === "DELETE")) throw new Error(j.status_message || "HTTP " + res.status);
+      return j;
+    }
+  });
+}
+const syncSid = () => ({ session_id: syncAcct()?.sid });
+async function syncConnect() {
+  try {
+    const r = await tmdbW("GET", "/authentication/token/new");
+    store.set("su_tmdbReq", { token: r.request_token, t: Date.now() });
+    const back = location.origin + location.pathname + "?tmdbauth=1";
+    window.open(`https://www.themoviedb.org/authenticate/${r.request_token}?redirect_to=${encodeURIComponent(back)}`, "_blank", "noopener");
+    renderSync();
+  } catch (e) { toast("TMDB-Anmeldung ging nicht: " + errorText(e)); }
+}
+async function syncFinish(token, quiet = false) {
+  try {
+    const r = await tmdbW("POST", "/authentication/session/new", { request_token: token });
+    if (!r.session_id) throw new Error("nicht genehmigt");
+    const a = await tmdbW("GET", "/account", null, { session_id: r.session_id });
+    store.set("su_tmdbAcct", { sid: r.session_id, id: a.id, name: a.username || a.name || "TMDB", at: Date.now() });
+    localStorage.removeItem("su_tmdbReq");
+    syncState = { optW: syncOptW(), optR: syncOptR() }; saveSyncState();   // erster Abgleich: nur zusammenführen
+    toast(`🔄 Mit TMDB verbunden als ${syncAcct().name} – gleiche ab …`);
+    renderSync(); syncNow();
+    return true;
+  } catch (e) {
+    if (!quiet) toast("Noch nicht genehmigt – bitte bei TMDB auf „Genehmigen“ tippen.");
+    return false;
+  }
+}
+async function syncDisconnect() {
+  if (!confirm("Verbindung zu deinem TMDB-Konto trennen?\nDeine Listen bleiben hier und bei TMDB erhalten – sie werden nur nicht mehr abgeglichen.")) return;
+  const a = syncAcct();
+  if (a) tmdbW("DELETE", "/authentication/session", { session_id: a.sid }).catch(() => {});
+  localStorage.removeItem("su_tmdbAcct"); localStorage.removeItem("su_tmdbReq");
+  syncState = {}; saveSyncState(); syncMsg = "";
+  toast("Verbindung getrennt"); renderSync();
+}
+async function syncPages(path) {
+  const a = syncAcct(), out = [];
+  for (let page = 1; page <= 50; page++) {
+    const r = await tmdbW("GET", `/account/${a.id}${path}`, null, { ...syncSid(), page, language: LANG });
+    out.push(...(r.results || []));
+    if (page >= (r.total_pages || 1)) break;
+  }
+  return out;
+}
+const syncStars = v => Math.max(1, Math.min(5, Math.round(v / 2)));
+const syncItem = (r, type) => { const it = norm(r, type); return { ...record(it), genreIds: it.genres, lang: it.lang, vote: it.vote, votes: it.votes, date: it.date }; };
+const syncWatchSet = (type, id, on) => tmdbW("POST", `/account/${syncAcct().id}/watchlist`, { media_type: type, media_id: id, watchlist: on }, syncSid());
+const syncRateSet = (type, id, stars) => stars ? tmdbW("POST", `/${type}/${id}/rating`, { value: stars * 2 }, syncSid()) : tmdbW("DELETE", `/${type}/${id}/rating`, null, syncSid());
+const localRated = () => Object.fromEntries(Object.entries(seen).filter(([, s]) => s.rating > 0).map(([k, s]) => [k, s.rating]));
+// Voller Abgleich (beim Verbinden, beim Start alle 15 Min., per Knopf)
+async function syncNow(manual = false) {
+  if (!syncAcct() || syncBusy) return;
+  syncBusy = true; syncMsg = "⏳ Gleiche ab …"; renderSync();
+  const st = { addL: 0, delL: 0, addR: 0, delR: 0, rate: 0 };
+  try {
+    if (syncOptW()) {
+      const remote = new Map();
+      for (const type of ["movie", "tv"]) for (const r of await syncPages(`/watchlist/${type === "movie" ? "movies" : "tv"}`)) remote.set(keyOf(type, r.id), syncItem(r, type));
+      const base = syncState.w ? new Set(syncState.w) : null, local = new Set(Object.keys(watch));
+      const toDelLocal = [...local].filter(k => !remote.has(k) && base?.has(k));
+      if (toDelLocal.length > 10 && toDelLocal.length > local.size / 2 && !confirm(`Bei TMDB fehlen ${toDelLocal.length} Titel deiner Merkliste. Hier auch entfernen?\n(Abbrechen = bei TMDB wieder hinzufügen)`)) toDelLocal.length = 0;
+      for (const [k, it] of remote) if (!local.has(k)) {
+        if (base?.has(k)) { await syncWatchSet(it.type, it.id, false); st.delR++; }   // hier entfernt → dort auch
+        else if (!seen[k]) { watch[k] = { ...it, added: Date.now() }; st.addL++; }
+      }
+      for (const k of local) if (!remote.has(k)) {
+        if (toDelLocal.includes(k)) { delete watch[k]; st.delL++; }
+        else if (!base?.has(k) || !toDelLocal.length) { const [t, id] = k.split(":"); await syncWatchSet(t, Number(id), true); st.addR++; }
+      }
+      syncState.w = Object.keys(watch);
+      store.set("su_watch", watch);
+    }
+    if (syncOptR()) {
+      const remote = new Map();
+      for (const type of ["movie", "tv"]) for (const r of await syncPages(`/rated/${type === "movie" ? "movies" : "tv"}`))
+        remote.set(keyOf(type, r.id), { stars: syncStars(r.rating ?? r.account_rating?.value ?? 0), item: syncItem(r, type), at: Date.parse(r.account_rating?.created_at || "") || Date.now() });
+      const base = syncState.r || null, local = localRated();
+      for (const [k, x] of remote) {
+        const l = local[k];
+        if (l) {
+          if (l === x.stars) continue;
+          if (base && base[k] === l) { seen[k].rating = x.stars; st.rate++; }         // dort geändert
+          else { const [t, id] = k.split(":"); await syncRateSet(t, Number(id), l); st.rate++; }   // hier geändert
+        } else if (base && base[k]) { const [t, id] = k.split(":"); await syncRateSet(t, Number(id), 0); st.delR++; }   // hier Sterne entfernt
+        else {
+          if (seen[k]) seen[k].rating = x.stars;
+          else { seen[k] = { ...x.item, seenAt: x.at, rating: x.stars }; delete watch[k]; }
+          st.addL++;
+        }
+      }
+      for (const [k, l] of Object.entries(local)) if (!remote.has(k)) {
+        if (base && base[k]) { seen[k].rating = 0; st.delL++; }   // dort entfernt
+        else { const [t, id] = k.split(":"); await syncRateSet(t, Number(id), l); st.addR++; }
+      }
+      syncState.r = localRated();
+      store.set("su_seen", seen); store.set("su_watch", watch);
+      if (syncOptW()) syncState.w = Object.keys(watch);
+    }
+    syncState.last = Date.now(); saveSyncState();
+    const n = st.addL + st.delL + st.addR + st.delR + st.rate;
+    syncMsg = n ? `✅ Abgeglichen: ${[st.addL && `${st.addL} neu von TMDB`, st.addR && `${st.addR} zu TMDB`, st.delL && `${st.delL} hier entfernt`, st.delR && `${st.delR} bei TMDB entfernt`, st.rate && `${st.rate} Sterne angepasst`].filter(Boolean).join(", ")}` : "✅ Alles gleich";
+    if (n || manual) toast("🔄 " + syncMsg.replace("✅ ", ""));
+    if (n) { updateCounts(); if (["watch", "seen"].includes(state.view)) loadView(true); }
+  } catch (e) {
+    syncMsg = e.message === "SESSION" ? "⚠️ Die TMDB-Anmeldung ist abgelaufen – bitte neu verbinden." : "⚠️ Abgleich fehlgeschlagen: " + errorText(e);
+    if (e.message === "SESSION") localStorage.removeItem("su_tmdbAcct");
+    if (manual) toast(syncMsg);
+  } finally { syncBusy = false; renderSync(); }
+}
+// Nach jeder Änderung: nur die Unterschiede zum letzten Stand hochschicken (keine großen Downloads)
+function syncSoon() {
+  if (!syncAcct() || !syncState.last) return;
+  clearTimeout(syncTimer); syncTimer = setTimeout(syncPush, 2500);
+}
+async function syncPush() {
+  if (syncBusy) { syncSoon(); return; }
+  syncBusy = true;
+  try {
+    if (syncOptW() && syncState.w) {
+      const base = new Set(syncState.w), local = new Set(Object.keys(watch));
+      for (const k of local) if (!base.has(k)) { const [t, id] = k.split(":"); await syncWatchSet(t, Number(id), true); base.add(k); }
+      for (const k of base) if (!local.has(k)) { const [t, id] = k.split(":"); await syncWatchSet(t, Number(id), false); base.delete(k); }
+      syncState.w = [...base];
+    }
+    if (syncOptR() && syncState.r) {
+      const base = syncState.r, local = localRated();
+      for (const [k, l] of Object.entries(local)) if (base[k] !== l) { const [t, id] = k.split(":"); await syncRateSet(t, Number(id), l); base[k] = l; }
+      for (const k of Object.keys(base)) if (!local[k]) { const [t, id] = k.split(":"); await syncRateSet(t, Number(id), 0); delete base[k]; }
+    }
+    saveSyncState(); syncMsg = "✅ Änderungen an TMDB geschickt";
+  } catch (e) {
+    syncMsg = e.message === "SESSION" ? "⚠️ Die TMDB-Anmeldung ist abgelaufen – bitte neu verbinden." : "⚠️ Konnte nicht an TMDB schicken – nächster Versuch beim Abgleich";
+    if (e.message === "SESSION") localStorage.removeItem("su_tmdbAcct");
+  } finally { syncBusy = false; renderSync(); }
+}
+const agoTxt = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : m < 1440 ? `vor ${Math.round(m / 60)} Std.` : `vor ${Math.round(m / 1440)} Tagen`; };
+function renderSync() {
+  const el = $("#syncBody"); if (!el) return;
+  const a = syncAcct(), req = store.get("su_tmdbReq", null);
+  $("#syncHead").textContent = a ? `✅ ${a.name}` : "(optional)";
+  if (a) {
+    el.innerHTML = `<div class="help">✅ Verbunden mit <b>${esc(a.name)}</b>${syncState.last ? ` · abgeglichen ${agoTxt(syncState.last)}` : ""}</div>
+      <label class="tog"><input type="checkbox" data-syo="optW" ${syncOptW() ? "checked" : ""}> 📌 Merkliste ↔ TMDB-Watchlist</label>
+      <label class="tog"><input type="checkbox" data-syo="optR" ${syncOptR() ? "checked" : ""}> ⭐ Sterne ↔ TMDB-Bewertungen (★★★★ = 8/10)</label>
+      <div class="help" id="syncMsg">${esc(syncMsg)}</div>
+      <div class="row"><button class="small on" data-sy="now" ${syncBusy ? "disabled" : ""}>🔄 Jetzt abgleichen</button><button class="small" data-sy="off">Trennen</button></div>
+      <div class="help">Änderungen hier gehen nach ein paar Sekunden zu TMDB. Was du bei TMDB (Website/App) änderst, holt die App beim Start oder per Knopf.
+        „Gesehen“ ohne Sterne kennt TMDB nicht – das bleibt nur hier.</div>`;
+  } else if (req && Date.now() - req.t < 3600000) {
+    el.innerHTML = `<div class="help">Bei TMDB hat sich ein Fenster geöffnet: dort anmelden und <b>„Genehmigen“</b> tippen. Danach hierher zurück.</div>
+      <div class="row"><button class="small on" data-sy="done">✅ Ich habe genehmigt</button><button class="small" data-sy="again">Fenster nochmal öffnen</button><button class="small" data-sy="cancel">Abbrechen</button></div>`;
+  } else {
+    el.innerHTML = `<div class="help">Gleicht deine <b>Merkliste</b> und deine <b>Sterne</b> mit deinem TMDB-Konto ab – dann hast du sie auch am PC, in anderen Apps mit TMDB-Anbindung und als Sicherung bei TMDB.
+      <b>Ganz freiwillig:</b> ohne Verbindung funktioniert alles wie bisher.</div>
+      <ul class="help"><li>Du meldest dich direkt bei TMDB an – die App sieht dein Passwort nie.</li>
+        <li>Die Anmeldung bleibt nur in diesem Browser und kommt nicht in Sicherungsdateien.</li>
+        <li>Beim ersten Mal wird nur zusammengeführt, nichts gelöscht.</li></ul>
+      <div class="row"><button class="small on" data-sy="connect" ${getKey() ? "" : "disabled"}>🔗 Mit TMDB-Konto verbinden</button></div>
+      ${getKey() ? "" : `<div class="note">Erst oben den TMDB-Schlüssel eintragen.</div>`}`;
+  }
+}
+$("#syncBody").addEventListener("click", e => {
+  const b = e.target.closest("[data-sy]"); if (!b) return;
+  const req = store.get("su_tmdbReq", null);
+  ({ connect: syncConnect, now: () => syncNow(true), off: syncDisconnect,
+     done: () => req && syncFinish(req.token),
+     again: () => req && window.open(`https://www.themoviedb.org/authenticate/${req.token}?redirect_to=${encodeURIComponent(location.origin + location.pathname + "?tmdbauth=1")}`, "_blank", "noopener"),
+     cancel: () => { localStorage.removeItem("su_tmdbReq"); renderSync(); } })[b.dataset.sy]?.();
+});
+$("#syncBody").addEventListener("change", e => {
+  const c = e.target.closest("[data-syo]"); if (!c) return;
+  syncState[c.dataset.syo] = c.checked;
+  if (c.checked) { if (c.dataset.syo === "optW") delete syncState.w; else delete syncState.r; }   // neu dazu → erst zusammenführen
+  saveSyncState(); if (c.checked) syncNow(true);
+});
+// Rückkehr von TMDB (eigener Tab oder die App selbst) & automatischer Abgleich
+(function syncBoot() {
+  const q = new URLSearchParams(location.search);
+  if (q.has("request_token")) {
+    const tok = q.get("request_token"), ok = q.get("approved") === "true";
+    history.replaceState(null, "", location.pathname);
+    if (ok) syncFinish(tok).then(done => { if (done) toast("🔄 Verbunden! Du kannst dieses Fenster schließen und zur App zurück."); });
+    else { localStorage.removeItem("su_tmdbReq"); toast("TMDB-Verbindung abgelehnt – alles bleibt wie es war."); }
+  }
+  const auto = () => { if (syncAcct() && getKey() && Date.now() - (syncState.last || 0) > 15 * 60000) syncNow(); };
+  setTimeout(auto, 4000);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    syncState = store.get("su_tmdbSync", {});   // evtl. in anderem Tab verbunden
+    const req = store.get("su_tmdbReq", null);
+    if (!syncAcct() && req && Date.now() - req.t < 3600000) syncFinish(req.token, true);
+    else auto();
+    renderSync();
+  });
+  renderSync();
+})();
+
+// ================= 🎡 Filmabend-Rad =================
+let wheel = null;   // { all, items, rot, spinning }
+const wheelOpts = () => ({ type: "all", mine: true, n: 8, ...(state.opts.wheel || {}) });
+async function openWheel() {
+  $("#wheelDlg").showModal();
+  const body = $("#wheelBody");
+  const all = Object.values(watch).filter(w => !seen[keyOf(w.type, w.id)]);
+  if (all.length < 2) { body.innerHTML = `<p class="help">Fürs Rad brauchst du mindestens 2 Titel auf der Merkliste.</p>`; return; }
+  body.innerHTML = `<div class="help">Prüfe, was auf deinen Diensten läuft …</div>`;
+  const infos = await pool(all, 8, w => titleProviders(w.type, w.id).catch(() => null));
+  wheel = { all: all.map((w, i) => ({ w, info: infos[i] })), items: [], rot: 0, spinning: false };
+  wheelShuffle();
+}
+function wheelPool() {
+  const o = wheelOpts();
+  return wheel.all.filter(x => (o.type === "all" || x.w.type === o.type) && (!o.mine || mineOf(x.info).length)).map(x => x.w);
+}
+function wheelShuffle() {
+  const p = wheelPool(), o = wheelOpts();
+  for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+  wheel.items = p.slice(0, o.n); wheel.res = null;
+  renderWheel();
+}
+function wheelSVG(items) {
+  const n = items.length, R = 98, seg = 360 / n, P = a => [Math.sin(a * Math.PI / 180), -Math.cos(a * Math.PI / 180)];
+  const ps = Math.min(30, 2 * Math.PI * 76 / n * 0.55), PR = 76;
+  let defs = "", body = "";
+  items.forEach((w, i) => {
+    const a0 = i * seg, a1 = a0 + seg, [x0, y0] = P(a0), [x1, y1] = P(a1), mid = a0 + seg / 2, [mx, my] = P(mid);
+    const col = genreCol((w.genreIds || [])[0]) || `hsl(${Math.round(i * 360 / n + 20)} 55% 40%)`;
+    body += `<path d="M0 0L${(x0 * R).toFixed(2)} ${(y0 * R).toFixed(2)}A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${(x1 * R).toFixed(2)} ${(y1 * R).toFixed(2)}Z" fill="${col}" fill-opacity="${i % 2 ? .78 : .95}" stroke="#0007" stroke-width=".6"/>`;
+    const cx = mx * PR, cy = my * PR;
+    if (w.poster) {
+      defs += `<clipPath id="wc${i}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(ps / 2).toFixed(1)}"/></clipPath>`;
+      body += `<image href="${IMG}${imgSz("w92")}${esc(w.poster)}" x="${(cx - ps / 2).toFixed(1)}" y="${(cy - ps * 0.75).toFixed(1)}" width="${ps.toFixed(1)}" height="${(ps * 1.5).toFixed(1)}" clip-path="url(#wc${i})" preserveAspectRatio="xMidYMid slice"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(ps / 2).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
+    }
+    const max = n > 10 ? 11 : 13, t = w.title.length > max ? w.title.slice(0, max - 1) + "…" : w.title, fs = n > 10 ? 4.6 : 5.2;
+    const flip = mid > 180, rx = PR - ps / 2 - 2;   // linke Hälfte: Schrift drehen, damit sie nicht auf dem Kopf steht
+    body += `<text transform="rotate(${flip ? mid + 90 : mid - 90}) translate(${flip ? -rx : rx} 0)" text-anchor="${flip ? "start" : "end"}" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="#fff" style="paint-order:stroke" stroke="#0009" stroke-width="1.4">${esc(t)}</text>`;
+  });
+  return `<svg class="wh" id="whSvg" viewBox="-100 -100 200 200" style="transform:rotate(${wheel.rot}deg)"><defs>${defs}</defs><circle r="99.5" fill="#0006"/>${body}<circle r="99" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>`;
+}
+function renderWheel() {
+  const o = wheelOpts(), n = wheelPool().length;
+  $("#wheelBody").innerHTML = `
+    <div class="nopts"><div class="seg" id="whType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small ${o.type === k ? "on" : ""}" data-wt="${k}">${l}</button>`).join("")}</div>
+      <div class="seg">${[6, 8, 12].map(k => `<button class="small ${o.n === k ? "on" : ""}" data-wn="${k}">${k} Felder</button>`).join("")}</div></div>
+    <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur auf meinen Diensten</label>
+    ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's! 🔀 mischt neu." : `Zu wenige Titel (${n}) – Filter lockern.`}</p><div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">🔀 Neu mischen</button></div>` : `
+    <div class="wheelbox"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
+    <div class="help" style="text-align:center">${n > wheel.items.length ? `${wheel.items.length} von ${n} Titeln ausgelost · ` : ""}Mitte antippen zum Drehen</div>
+    <div id="whRes"></div>
+    <div class="actions" style="justify-content:space-between"><button class="small" data-wa="mix">🔀 Neu mischen</button><button class="on" data-wa="spin">🎡 Drehen</button></div>`}`;
+  if (wheel.res) wheelShowRes();
+}
+function wheelSpin() {
+  if (wheel.spinning || wheel.items.length < 2) return;
+  const n = wheel.items.length, seg = 360 / n, i = Math.floor(Math.random() * n);
+  const target = (360 - (i + 0.5) * seg + (Math.random() - 0.5) * seg * 0.7 + 3600) % 360;
+  const cur = ((wheel.rot % 360) + 360) % 360;
+  wheel.rot += (isRM() ? 360 : 360 * 6) + ((target - cur + 360) % 360);
+  wheel.spinning = true; wheel.res = null; $("#whRes").innerHTML = "";
+  const svg = $("#whSvg"), pin = $("#whPin");
+  svg.style.transform = `rotate(${wheel.rot}deg)`;
+  let last = -1;
+  const tick = () => {
+    if (!wheel.spinning) return;
+    const m = getComputedStyle(svg).transform; let ang = 0;
+    if (m && m !== "none") { const v = m.match(/matrix\(([^)]+)\)/)[1].split(",").map(Number); ang = Math.atan2(v[1], v[0]) * 180 / Math.PI; }
+    const idx = Math.floor((((-ang) % 360 + 360) % 360) / seg);
+    if (idx !== last) { last = idx; buzz(5); pin.classList.remove("tick"); void pin.offsetWidth; pin.classList.add("tick"); }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+  svg.addEventListener("transitionend", () => { wheel.spinning = false; wheel.res = wheel.items[i]; buzz([30, 40, 60]); wheelShowRes(); if (fx("confetti") && !isRM()) confetti(["🍿", "🎬", "⭐", "🎉"], 24); }, { once: true });
+}
+function wheelShowRes() {
+  const w = wheel.res; if (!w) return;
+  $("#whRes").innerHTML = `<div class="wres">${cardHTML({ ...w, genres: w.genreIds || [] })}<div class="wtxt"><b>🍿 Heute: ${esc(w.title)}</b>
+    <span class="note">Antippen für Details & wo es läuft.</span>
+    <div class="row" style="margin-top:8px"><button class="small" data-wa="out">❌ Raus damit & nochmal</button></div></div></div>`;
+}
+$("#wheelBody").addEventListener("click", e => {
+  const t = e.target;
+  const wt = t.closest("[data-wt]"); if (wt) { state.opts.wheel = { ...wheelOpts(), type: wt.dataset.wt }; saveOpts(); wheelShuffle(); return; }
+  const wn = t.closest("[data-wn]"); if (wn) { state.opts.wheel = { ...wheelOpts(), n: Number(wn.dataset.wn) }; saveOpts(); wheelShuffle(); return; }
+  if (t.closest("#whSpin") || t.closest('[data-wa="spin"]')) { wheelSpin(); return; }
+  if (t.closest('[data-wa="mix"]')) { if (!wheel.spinning) wheelShuffle(); return; }
+  if (t.closest('[data-wa="out"]')) { const r = wheel.res; wheel.items = wheel.items.filter(x => x !== r); wheel.res = null; renderWheel(); if (wheel.items.length >= 2) setTimeout(wheelSpin, 250); else if (wheel.items.length === 1) { wheel.res = wheel.items[0]; renderWheel(); } return; }
+  const card = t.closest(".card"); if (card) openDetail(card.dataset.type, Number(card.dataset.id));
+});
+$("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
+
 const WHATSNEW = {
+  "3.4": ["🔄 Neu & freiwillig: Merkliste und Sterne mit deinem TMDB-Konto abgleichen (⚙ → TMDB-Konto abgleichen)",
+    "🎡 Filmabend-Rad im 🎲-Menü: Merkliste aufs Glücksrad, drehen, schauen",
+    "📶 Neuer Bereich ⚙ → Daten & Bilder: wie viele Titelbilder oben (aus, 1, 3, 5, alle) und unterschiedliche Szenen statt doppelter Plakate",
+    "🖼 Banner im Titel-Fenster bleibt nicht mehr schwarz: unscharfes Poster als Platzhalter, und das erste Bild wird nicht mehr gegen ein anderes getauscht"],
   "3.3.2": ["🖍 Genres im Titel-Fenster stehen in ihrer Genre-Farbe (in ⚙ → Farbe abschaltbar)",
     "👁 „Kennst du aus …“ ist eingeklappt – antippen, das Auge blinzelt und klappt auf",
     "📶 Kleinere Bilder bei mobilen Daten: Poster laden mit einem Drittel der Datenmenge (⚙ → Farbe: automatisch, immer oder nie)",
@@ -6795,7 +7181,16 @@ if (isWeb) {
       if (m && cmpVer(m[1], VERSION) > 0) { $("#updBar").textContent = `🆕 Version ${m[1]} ist da – antippen zum Neuladen`; $("#updBar").hidden = false; }
     } catch {}
   }
-  $("#updBar").addEventListener("click", () => location.reload());
+  // neue Fassung erst frisch in den App-Speicher legen, dann neu laden (sonst zeigt der Speicher evtl. noch die alte)
+  $("#updBar").addEventListener("click", async () => {
+    $("#updBar").textContent = "⏳ Lade neue Version …";
+    try {
+      const res = await fetch("./index.html", { cache: "reload" });
+      if (res.ok && window.caches) { const ks = (await caches.keys()).filter(k => k.startsWith("streamingfilter-")); for (const k of ks) { const c = await caches.open(k); await c.put("./index.html", res.clone()); await c.put("./", res.clone()); } }
+      await navigator.serviceWorker?.getRegistration?.().then(r => r?.update()).catch(() => {});
+    } catch {}
+    location.reload();
+  });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
   setTimeout(checkUpdate, 5000);
 }
@@ -6845,6 +7240,8 @@ function renderLook() {
   $("#optHaptics").checked = state.opts.haptics !== false;
   $("#optReduceMotion").checked = isRM();
   $("#optSaver").value = state.opts.imgSaver || "auto";
+  $("#optHero").value = String(heroMax()); $("#optHeroScenes").checked = state.opts.heroScenes !== false;
+  renderImgUse();
   $("#accentPick").innerHTML = Object.entries(ACCENTS).map(([k, [c, n]]) =>
     `<button data-accent="${k}" class="${state.opts.accent === k ? "on" : ""}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join("");
   $("#iconPick").innerHTML = Object.entries(ICONS).map(([k, n]) =>
@@ -6856,7 +7253,7 @@ function renderDataInfo() {
   const days = last ? Math.floor((Date.now() - last) / 86400000) : null;
   $("#dataInfo").innerHTML = `<ul>
       <li><b>Was gespeichert ist:</b> ${nW} gemerkt, ${nS} gesehen (mit deinen Sternen), ${plural(nP, "Serie", "Serien")} mit Fortschritt, eigene Kategorien &amp; Listen, Einstellungen und deine Schlüssel.</li>
-      <li><b>Wo:</b> nur hier – in diesem Browser auf diesem Gerät. Nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Die App fragt TMDB (und ggf. Wikidata, OMDb) nach Filmdaten; deine Listen werden dabei nicht hochgeladen.</li>
+      <li><b>Wo:</b> nur hier – in diesem Browser auf diesem Gerät. Nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Die App fragt TMDB (und ggf. Wikidata, OMDb) nach Filmdaten; deine Listen werden dabei nicht hochgeladen${syncAcct() ? ` – <b>außer</b> Merkliste und Sterne, die du mit deinem TMDB-Konto <b>${esc(syncAcct().name)}</b> abgleichst (🔄 oben)` : ""}.</li>
       <li><b>Was sie löschen kann:</b> „Browserdaten/Website-Daten löschen“, die App deinstallieren (je nach Gerät), ein anderer Browser oder ein neues Handy. Am iPhone löscht Safari Website-Daten nach 7 Tagen ohne Besuch – als App auf dem Home-Bildschirm nicht.</li>
     </ul>
     <p class="help">Letzte Sicherung: <b>${days === null ? "noch nie" : days === 0 ? "heute" : `vor ${days} Tag${days === 1 ? "" : "en"}`}</b>${days === null || days > 30 ? " – am besten jetzt sichern" : ""} · Dauerhafter Speicher: <b id="persistState">…</b></p>

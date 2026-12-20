@@ -5,6 +5,23 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.4 – TMDB-Konto, Filmabend-Rad & Daten-Einstellungen
+- **🔄 TMDB-Konto abgleichen (optional, ⚙):** Merkliste ↔ TMDB-Watchlist und Sterne ↔ TMDB-Bewertungen (★ × 2, also ★★★★ = 8/10).
+  - Anmeldung direkt bei TMDB („Genehmigen“), die App sieht kein Passwort. Die Sitzung bleibt nur im Browser und kommt nicht in Sicherungsdateien.
+  - Erster Abgleich führt nur zusammen und löscht nichts. Danach gleicht die App in beide Richtungen ab, über den letzten gemeinsamen Stand: Was hier entfernt wird, verschwindet auch bei TMDB, und umgekehrt.
+  - Änderungen in der App gehen nach ein paar Sekunden zu TMDB. Änderungen bei TMDB holt die App beim Start (höchstens alle 15 Minuten) oder per „Jetzt abgleichen“.
+  - Schutz: Fehlen bei TMDB plötzlich mehr als die Hälfte der Merkliste, fragt die App erst nach. Nach dem Laden einer Sicherung wird wieder nur zusammengeführt.
+  - Ohne Verbindung funktioniert alles wie bisher.
+- **🎡 Filmabend-Rad** (🎲-Menü): 6, 8 oder 12 Titel der Merkliste auf einem Glücksrad mit Postern und Genre-Farben. Filter Filme/Serien und „nur auf meinen Diensten“. Der Zeiger tickt (mit Vibration), am Ende gibt es Konfetti. „Raus damit & nochmal“ wirft den Titel raus und dreht neu.
+- **📶 Neuer Bereich ⚙ → Daten & Bilder:**
+  - „Kleinere Bilder“ ist von „Farbe“ hierher umgezogen.
+  - **🖼 Titelbilder oben:** aus, nur eins, bis zu 3, bis zu 5 (Standard) oder alle. Bei „aus“ oder „nur eins“ lädt die App die Bilderliste gar nicht erst.
+  - **🎬 Unterschiedliche Szenen:** TMDB hat oft dasselbe Plakat mehrfach (ohne Schrift, mit deutschem und englischem Titel). Davon kommt nur noch eins, echte Szenenbilder zuerst.
+  - Anzeige, wie viel Speicher Listen und App belegen, und „App-Speicher aufräumen“.
+- **🖼 Banner nicht mehr schwarz:** Bis das große Bild da ist, steht das unscharfe Poster dahinter (meist schon im Speicher). Das erste Bild wird nicht mehr durch ein anderes ersetzt, sobald die Bilderliste kommt. Vorher musste dann ein zweites großes Bild laden.
+
+---
+
 ## v3.3.2 – Farbige Genres & Datensparen
 - **🖍 Genres im Titel-Fenster farbig:** Unter dem Titel stehen die Genres in derselben Farbe wie ihr Streifen am Poster. Eigener Schalter unter ✨ Lebendiges Design.
 - **👁 „Kennst du aus …“ eingeklappt:** Zeigt nur noch, wie viele Leute du kennst. Antippen klappt auf, das Auge blinzelt und schaut sich um.
