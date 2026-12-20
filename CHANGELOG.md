@@ -5,6 +5,21 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.3 – Mehr Leben
+- **👁 Kennst du aus …:** Unter den Knöpfen im Titel-Fenster steht, aus welchen deiner gesehenen (oder angefangenen) Titel du Leute aus der Besetzung kennst. Antippen öffnet die Person.
+- **✨ Karriere-Kurve 2.0:** Pro Jahr leuchtet der beste noch nicht gesehene Titel golden auf, darunter stehen bis zu 8 davon als Knöpfe zum Öffnen.
+- **🟩 Folgen-Heatmap im Fortschritt:** Die Kästchen im 📺 Fortschritt sind nach der TMDB-Bewertung der Folge gefärbt, in der Posterfarbe: hell = stark, dunkel bis schwarz = schwach. Die Skala passt sich der Serie an, die Legende darüber zeigt die Werte. Gesehen = weißer Rand mit ✓. Mit „Farben aus“ abschaltbar.
+- **🌈 Genre-DNA:** Ein dünner Farbstreifen unten am Poster zeigt die Genres (z. B. Sci-Fi türkis, Horror dunkelrot, Komödie gelb).
+- **Bewegung:** Knöpfe und Karten federn beim Tippen, das Poster fliegt beim Öffnen ins Titel-Fenster, aktive Knöpfe glühen leicht in der Akzentfarbe, beim Laden schimmern Platzhalter-Karten, die Reiter-Markierung gleitet zum neuen Reiter, Zahlen in der Statistik zählen hoch, Fenster gleiten sanft auf.
+- **🎉 Konfetti:** wenn eine Serie komplett gesehen oder aufgeholt ist, und bei Meilensteinen (10, 25, 50, 100, 250, 500 … gesehene Titel).
+- **🕯 Genre-Ambiente** (⚙ → Farbe, Standard an): dezente Effekte im Bild oben im Titel-Fenster. Horror: Nebel, Flackern, Spinnennetz. Sci-Fi: Sterne, Scanlines. Fantasy: Goldfunkeln. Western: Sepia und Staub. Krimi: Filmkorn und Jalousie-Schatten. Romanze: rosa Lichtpunkte. Anime: Speedlines. Komödie: hüpfende Punkte und extra federnde Knöpfe.
+- **📳 Vibration** (⚙ → Farbe, Standard an, nur Android): kurzes Antippen-Feedback und leichte Ticks an Reglern (Serien-Netz-Staffelregler, Stimmungs-Kompass beim Ziehen).
+- **🐢 Bewegung reduzieren** (⚙ → Farbe): schaltet Animationen, Konfetti und Ambiente ab. Ohne eigene Wahl folgt die App der Systemeinstellung.
+- **Behoben:** „Titel öffnen“ im Entdeckungspfad und im Sonnensystem öffnete nichts, wenn das Titel- oder Personen-Fenster schon im Hintergrund offen war.
+- **Sonnensystem & Pfad:** Gruppen-Monde stoßen sich auf große Entfernung ab, Titel verschiedener Gruppen halten mehr Abstand. Im Pfad stößt sich der goldene Hauptweg ab, die Zweige verschiedener Schritte hängen nicht mehr ineinander.
+
+---
+
 ## v3.2 – Netze & Welten
 Alle neuen Ansichten teilen sich eine „lebendige“ Grafik: Knoten lassen sich ziehen und schwingen zurück, mit einem Finger verschiebst du die Ansicht, mit zwei zoomst du, ⤢ holt alles ins Bild. Ruht alles, pausiert die Grafik und schont so den Akku.
 

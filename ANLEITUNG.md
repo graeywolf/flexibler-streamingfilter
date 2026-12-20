@@ -121,7 +121,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 4. **Kategorien:** Ausblenden, sortieren, Emoji ändern (aufs Emoji tippen), auch bei eigenen Kategorien. „Standard wiederherstellen“ holt nur ausgeblendete Standard-Kategorien zurück, eigene bleiben.
 5. **🗣 Sprachen:** Nur Titel mit angehakter Originalsprache, Standard Deutsch und Englisch. „🌍 Bekannte Titel trotzdem zeigen“ lässt große Titel durch, die es meist auch auf Deutsch gibt. Bei grüner Kategorie „Anime“ zählt Japanisch automatisch dazu.
 6. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
-7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
+7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu Schalter für Titel-Fenster in Posterfarbe, 🕯 Genre-Ambiente, 📳 Vibration und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
 8. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
 9. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
 

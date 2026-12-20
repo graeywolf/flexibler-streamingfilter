@@ -470,6 +470,101 @@
   .enspop .x { position: absolute; right: 8px; top: 8px; }
   .sprow i.noimg { display: block; width: 64px; height: 96px; border-radius: 6px; background: #2a303d; }
 
+  /* v3.3 A */
+  .known { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 8px; font-size: 12px; }
+  .known:empty { display: none; }
+  .known .kh { color: var(--muted); }
+  .known .kp { padding: 3px 9px; border-radius: 999px; font-size: 12px; text-align: left; line-height: 1.25; }
+  .known .kp span { color: var(--muted); font-size: 11px; }
+  circle.chl { fill: #ffe9a0; fill-opacity: 1; stroke: #ffd54a; stroke-width: 1.5; filter: drop-shadow(0 0 3px #ffd54a); animation: chlp 1.9s ease-in-out infinite; }
+  @keyframes chlp { 50% { stroke-width: 5; stroke-opacity: .25; } }
+  .cleg i.chl { background: #ffe9a0; box-shadow: 0 0 5px #ffd54a; }
+  .chls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0 2px; font-size: 12px; }
+  .chls .small { border-color: #ffd54a88; }
+  .chls .small span { color: var(--muted); }
+  .ep.hx { background: color-mix(in srgb, #fff var(--w), color-mix(in srgb, var(--accent) var(--h), #07080b)); border-color: transparent; color: #ffffffb0; position: relative; }
+  .ep.hx.lt { color: #0a0b0ecc; }
+  .ep.hx.nr { background: transparent; border: 1px dashed #ffffff40; }
+  .ep.hx.w { box-shadow: inset 0 0 0 2px #fff; font-weight: 700; }
+  .ep.hx.w::after { content: "✓"; position: absolute; top: -5px; right: -4px; font-size: 9px; line-height: 13px; width: 13px; height: 13px; border-radius: 50%; background: #fff; color: #0a0b0e; font-weight: 700; }
+  .hxleg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin: 2px 0 6px; }
+  .hxleg .ep { width: 30px; height: 20px; font-size: 10px; pointer-events: none; font-style: normal; display: inline-grid; place-items: center; }
+  .hxleg .small { margin-left: auto; }
+  .dna { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; z-index: 2; }
+  .dna i { flex: 1; }
+  /* v3.3 B Bewegung */
+  button, a.btnlink { transition: scale .45s cubic-bezier(.34,1.9,.5,1), background-color .2s, border-color .2s, box-shadow .3s; }
+  button:active:not(:disabled), a.btnlink:active { scale: .92; transition-duration: .07s; }
+  .card { transition: scale .45s cubic-bezier(.34,1.7,.5,1), box-shadow .3s; }
+  .card:active { scale: .965; transition-duration: .1s; box-shadow: 0 0 0 1px var(--accent), 0 0 24px -6px var(--accent); }
+  button.on { box-shadow: 0 0 14px -3px color-mix(in srgb, var(--accent) 80%, transparent); }
+  #detail.pc .pthumb { box-shadow: 0 8px 30px -6px var(--accent); }
+  .progbar div, .impbar div { box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent); }
+  dialog[open]:not(#spaceDlg):not(#storyDlg) { animation: dlgin .34s cubic-bezier(.3,1.35,.5,1); }
+  @keyframes dlgin { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  .flyp { position: absolute; z-index: 50; transform-origin: 0 0; background: #262a34 center/cover no-repeat; pointer-events: none; box-shadow: 0 14px 40px #000b; border-radius: 10px; }
+  #detail.flying { overflow: visible; }
+  .skel { background: var(--card); border-radius: 10px; overflow: hidden; pointer-events: none; }
+  .skel .sp { aspect-ratio: 2/3; }
+  .skel .sm { padding: 10px; display: grid; gap: 7px; } .skel .sm i { height: 11px; border-radius: 6px; } .skel .sm i + i { width: 55%; }
+  .skel .sp, .skel .sm i { background: linear-gradient(100deg, #232733 30%, #343a48 50%, #232733 70%) 0 0 / 300% 100%; animation: shim 1.3s linear infinite; }
+  @keyframes shim { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+  #grid.list .skel { display: flex; } #grid.list .skel .sp { width: 78px; flex: 0 0 78px; min-height: 117px; aspect-ratio: auto; } #grid.list .skel .sm { flex: 1; }
+  .cfx { position: fixed; inset: 0; z-index: 99; }
+  .tabs { position: relative; }
+  .tabs button { position: relative; z-index: 1; }
+  .tabs.gl button.on { background: transparent; border-color: transparent; box-shadow: none; }
+  .tglide { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; opacity: 0;
+    box-shadow: 0 0 16px -4px var(--accent); transition: left .5s cubic-bezier(.34,1.45,.55,1), width .5s cubic-bezier(.34,1.45,.55,1), opacity .2s; }
+  .rm *:not(.sbars *), .rm *:not(.sbars *)::before, .rm *:not(.sbars *)::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
+  /* v3.3 C Genre-Ambiente */
+  .ambfx { display: none; }
+  .hero .hcount { z-index: 3; }
+  .amb .ambfx { display: block; position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+  .ambfx i { position: absolute; display: block; font-style: normal; }
+  .ambfx .lay { position: absolute; inset: 0; }
+  /* Horror: Nebel, Flackern, Spinnennetz */
+  .a-horror .fog { inset: -20% -60%; background: radial-gradient(40% 30% at 30% 80%, #c8ccd455, transparent 70%), radial-gradient(35% 25% at 70% 90%, #b8bcc644, transparent 70%), radial-gradient(30% 22% at 50% 60%, #9aa0aa33, transparent 70%); filter: blur(8px); animation: fogd 18s ease-in-out infinite alternate; }
+  .a-horror .fog.f2 { animation-duration: 26s; animation-direction: alternate-reverse; opacity: .7; }
+  @keyframes fogd { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+  .a-horror .flk { background: #000; opacity: 0; animation: flk 7s steps(1) infinite; }
+  @keyframes flk { 0%, 61%, 64%, 66%, 100% { opacity: 0; } 62% { opacity: .55; } 65% { opacity: .35; } 89% { opacity: .2; } 90% { opacity: 0; } }
+  .a-horror .web { right: 0; top: 0; width: 34%; max-width: 170px; opacity: .45; }
+  .a-horror .vig { background: radial-gradient(ellipse at center, transparent 45%, #000a 100%); }
+  /* Sci-Fi: Sterne, Scanlines */
+  .a-scifi i.st { width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 4px #9ff; animation: twk 3s ease-in-out infinite; }
+  @keyframes twk { 50% { opacity: .15; transform: scale(.6); } }
+  .a-scifi .scan { background: repeating-linear-gradient(0deg, #0000 0 2px, #7ff3ff12 2px 3px); animation: scan 8s linear infinite; }
+  @keyframes scan { to { background-position: 0 60px; } }
+  .a-scifi .sweep { background: linear-gradient(180deg, transparent 0, #7ff3ff1c 48%, #7ff3ff30 50%, transparent 52%); background-size: 100% 300%; animation: sweep 6s linear infinite; }
+  @keyframes sweep { from { background-position: 0 100%; } to { background-position: 0 0; } }
+  /* Fantasy: Goldfunkeln */
+  .a-fantasy i.sp { width: 10px; height: 10px; background: radial-gradient(circle, #fff6c8 0 18%, #ffd54a 30%, transparent 62%); filter: drop-shadow(0 0 4px #ffd54a); animation: spk 3.2s ease-in-out infinite; opacity: 0; }
+  .a-fantasy i.sp::before { content: ""; position: absolute; inset: -6px 4px; background: linear-gradient(#0000, #fff3b0, #0000); width: 2px; }
+  @keyframes spk { 0%, 100% { opacity: 0; transform: translateY(6px) scale(.4) rotate(0); } 45% { opacity: 1; transform: translateY(-6px) scale(1) rotate(45deg); } 70% { opacity: .2; } }
+  .a-fantasy .glow { background: radial-gradient(60% 50% at 50% 110%, #ffcf5a2a, transparent 70%); }
+  /* Western: Sepia, Staub */
+  .a-western .sep { backdrop-filter: sepia(.65) saturate(1.1) contrast(1.05); -webkit-backdrop-filter: sepia(.65); background: radial-gradient(ellipse at center, transparent 50%, #2a1606aa 100%); }
+  .a-western i.du { width: 3px; height: 3px; border-radius: 50%; background: #e8c99a; opacity: .6; animation: dust 9s linear infinite; }
+  @keyframes dust { from { transform: translate(-30px, 0); opacity: 0; } 15% { opacity: .7; } to { transform: translate(260px, -40px); opacity: 0; } }
+  /* Krimi: Körnung, Jalousie */
+  .a-crime .grain { inset: -50%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); opacity: .22; mix-blend-mode: overlay; animation: grain .9s steps(4) infinite; }
+  @keyframes grain { 25% { transform: translate(-5%, 3%); } 50% { transform: translate(4%, -6%); } 75% { transform: translate(-3%, 5%); } }
+  .a-crime .blinds { background: repeating-linear-gradient(-28deg, #0000 0 18px, #0008 18px 34px); mix-blend-mode: multiply; animation: blinds 14s ease-in-out infinite alternate; }
+  @keyframes blinds { to { background-position: 60px 0; } }
+  .a-crime .vig { background: linear-gradient(90deg, #000a, transparent 30%, transparent 70%, #000a); }
+  /* Romanze: rosa Bokeh */
+  .a-romance i.bk { border-radius: 50%; background: radial-gradient(circle, #ff9ec7aa, #ff6fa833 60%, transparent 70%); filter: blur(2px); animation: bok 10s ease-in-out infinite; }
+  @keyframes bok { 0% { transform: translateY(20px) scale(.8); opacity: 0; } 30% { opacity: .9; } 100% { transform: translateY(-70px) scale(1.15); opacity: 0; } }
+  .a-romance .tint { background: linear-gradient(180deg, #ff7aa81a, #ff7aa833); mix-blend-mode: screen; }
+  /* Anime: Speedlines */
+  .a-anime .speed { inset: -30%; background: repeating-conic-gradient(from 0deg, #fff0 0 3deg, #ffffff38 3.4deg, #fff0 4deg 9deg); -webkit-mask: radial-gradient(circle, transparent 28%, #000 62%); mask: radial-gradient(circle, transparent 28%, #000 62%); animation: speed 1.4s steps(3) infinite; }
+  @keyframes speed { 33% { transform: rotate(2deg) scale(1.03); } 66% { transform: rotate(-1.5deg) scale(.98); } }
+  /* Komödie: hüpfende Punkte, extra federnd */
+  .a-comedy i.cd { width: 9px; height: 9px; border-radius: 50%; animation: hop 1.6s cubic-bezier(.3,1.8,.5,1) infinite; opacity: .8; }
+  @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-22px); } }
+  .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
+  .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v3.2 lebendige Grafik */
   .decide button[data-dec="comp"] { background: linear-gradient(120deg, #1d4e89, #c06c2b); border: 0; } .decide button[data-dec="comp"] small { color: #ffffffcc; }
   .compass { position: relative; aspect-ratio: 1; max-width: 420px; margin: 10px auto 6px; border-radius: 22px; overflow: hidden; touch-action: none; cursor: crosshair; border: 1px solid var(--line);
@@ -973,6 +1068,9 @@
       <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
       <div class="accents" id="accentPick"></div>
       <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
+      <label class="tog" data-help="Gruselnebel bei Horror, Sterne bei Sci-Fi, Goldfunkeln bei Fantasy … dezent im Bild oben im Titel-Fenster"><input type="checkbox" id="optAmbient"> 🕯 Genre-Ambiente im Titel-Fenster</label>
+      <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
+      <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
       <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
       <div class="iconpick" id="iconPick"></div>
       <div class="help">Erst wählen, dann installieren – das Handy übernimmt das Symbol beim Installieren. Im Browser-Tab wechselt es sofort.
@@ -1256,7 +1354,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.2";
+const VERSION = "3.3";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1420,6 +1518,7 @@ const dlgOrder = [];
 let dlgEntry = false, ignorePop = 0;
 const openDialogs = () => $$("dialog").filter(d => d.open);
 const topDialog = () => { for (let i = dlgOrder.length - 1; i >= 0; i--) if (dlgOrder[i].open) return dlgOrder[i]; return openDialogs().pop() || null; };
+function raiseDlg(d) { if (d.open && topDialog() !== d) d.close(); if (!d.open) d.showModal(); }
 function ensureDlgEntry() { if (!dlgEntry) { try { history.pushState({ sfDlg: 1 }, ""); dlgEntry = true; } catch {} } }
 const origShowModal = HTMLDialogElement.prototype.showModal;
 HTMLDialogElement.prototype.showModal = function () {
@@ -1777,7 +1876,7 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
   const run = reset ? ++state.run : state.run;
   if (reset) {
     state.shown = 0; state.reasons = {}; state.keys = new Set(); state.stalled = false;
-    $("#grid").innerHTML = ""; state.src = makeSrc();
+    $("#grid").innerHTML = skelHTML(); state.src = makeSrc();
   }
   const src = state.src;
   state.loading = true;
@@ -1800,6 +1899,7 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
         else state.reasons[r || "other"] = (state.reasons[r || "other"] || 0) + 1;
       });
       state.shown += rows.length;
+      $$("#grid .skel").forEach(x => x.remove());
       $("#grid").insertAdjacentHTML("beforeend", rows.map(r => cardHTML(r.it, r.info, opts.extra ? opts.extra(r.it) : "")).join(""));
       added += rows.length;
       if (added >= 10 || src.exhausted() || ++tries >= 5) break;
@@ -1809,7 +1909,7 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
     $("#more").hidden = src.exhausted();
     $("#more").textContent = state.stalled ? "Weiter suchen" : "Weitere laden";
   } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
-  finally { if (run === state.run) { state.loading = false; setTimeout(autoLoad, 50); } }
+  finally { if (run === state.run) { $$("#grid .skel").forEach(x => x.remove()); state.loading = false; setTimeout(autoLoad, 50); } }
 }
 function reasonsText() {
   const r = state.reasons || {}, parts = [];
@@ -1912,6 +2012,7 @@ function cardHTML(it, info, extra = "") {
         ${it.votes ? `<span class="rating">★ ${it.vote.toFixed(1)}</span>` : ""}
         <div class="badges">${seen[k] ? '<span class="b-seen" title="Gesehen">✓</span>' : ""}${w ? '<span class="b-watch" title="Auf der Merkliste">★</span>' : ""}${progress[k] ? '<span class="b-prog" title="Am Schauen">▶</span>' : ""}</div>
         ${hint ? `<div class="ribbon${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
+        ${dnaHTML(it)}
       </div>
       <div class="meta">
         <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
@@ -2637,7 +2738,7 @@ async function openDetail(type, id) {
   detailKey = keyOf(type, id);
   resetPosterTint();
   $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
-  if (!$("#detail").open) $("#detail").showModal();
+  raiseDlg($("#detail"));
   $("#detailBody").scrollTop = 0;
   try {
     const [d, prov] = await Promise.all([titleDetails(type, id), titleProviders(type, id)]);
@@ -2646,6 +2747,7 @@ async function openDetail(type, id) {
       try { const en = await tmdb(`/${type}/${id}`, { language: "en-US" }); d.overview = en.overview ? en.overview + " (englisch)" : ""; } catch {}
     }
     renderDetail(type, d, prov);
+    flyRun(keyOf(type, id));
     tintDetail(keyOf(type, id), d.poster_path);
     loadDetailExtras(type, d, prov);
   } catch (e) {
@@ -2687,12 +2789,13 @@ function renderHero(paths) {
     else $("#detailBody").insertAdjacentHTML("afterbegin", `<div class="hero" id="dHero"></div>`);
     hero = $("#dHero");
   }
-  hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + "w780" + p))}</div><span class="hcount" id="hCount"></span>`;
+  hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + "w780" + p))}</div><span class="hcount" id="hCount"></span>${ambientHTML(detailCache.get(detailKey))}`;
   setupLoop($("#hStrip"), $("#hCount"), paths.length);
 }
 
 function renderDetail(type, d, prov) {
   const k = keyOf(type, d.id);
+  const ak = ambientKind(d); $("#detail").className = $("#detail").className.replace(/\bk-\w+/g, "").trim(); if (ak) $("#detail").classList.add("k-" + ak);
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
@@ -2755,6 +2858,7 @@ function renderDetail(type, d, prov) {
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll">📚 Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
       <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
+      <div class="known" id="dKnown">${knownCache.get(k) || ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="links">
@@ -2767,6 +2871,7 @@ function renderDetail(type, d, prov) {
     </div>`;
   renderHero(heroPaths);
   const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) $("#dOvMore").hidden = false;
+  const dp = $("#dProg"); if (dp) dp.addEventListener("toggle", () => { if (dp.open) heatForProg(k, d); });
 }
 
 // 📚 Filmreihe: alle Teile in Erscheinungsreihenfolge, gesehene mit ✓, der aktuelle markiert
@@ -2805,6 +2910,7 @@ function awardsDE(a) {
 function loadDetailExtras(type, d, prov) {
   const k = keyOf(type, d.id);
   const still = () => detailKey === k && $("#dProvLinks");
+  loadKnown(k).catch(() => {});
   if (!imagesCache.has(k)) titleImages(type, d.id).then(imgs => { if (still() && imgs.backdrops.length > 1) renderHero(imgs.backdrops); }).catch(() => {});
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
@@ -2889,6 +2995,8 @@ $("#detail").addEventListener("click", e => {
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
+    case "kperson": openPerson(Number(b.dataset.pid), true); break;
+    case "ephx": state.opts.epHeat = state.opts.epHeat === false; saveOpts(); refreshProg(); if (state.opts.epHeat) heatForProg(k, detailCache.get(k)); break;
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -2904,7 +3012,8 @@ $("#detail").addEventListener("click", e => {
         if (it.type === "movie") logDiary(k);
         delete watch[k]; saveWatch();
       }
-      saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); rerenderDetail(); break;
+      saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); rerenderDetail();
+      if (seen[k]) seenMilestone(); break;
     case "trailer": {
       const box = $("#trailerBox");
       if (box.innerHTML) { box.innerHTML = ""; break; }
@@ -3017,7 +3126,7 @@ function credBack() {
 }
 let personState = null;
 async function openPerson(pid, fresh = false) {
-  if (fresh || !$("#credDlg").open) { credStack = []; if (!$("#credDlg").open) $("#credDlg").showModal(); }
+  if (fresh || !$("#credDlg").open || topDialog() !== $("#credDlg")) { credStack = []; raiseDlg($("#credDlg")); }
   else credStack.push($("#credBody").innerHTML);
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
   $("#credBody").scrollTop = 0;
@@ -3897,7 +4006,7 @@ function gridClick(e) {
   const person = e.target.closest(".person");
   if (person) { openPerson(Number(person.dataset.pid), true); return; }
   const c = e.target.closest(".card");
-  if (c) openDetail(c.dataset.type, Number(c.dataset.id));
+  if (c) { flyPrep(c); openDetail(c.dataset.type, Number(c.dataset.id)); }
 }
 $("#grid").addEventListener("click", gridClick);
 $("#stats").addEventListener("click", gridClick);
@@ -3944,19 +4053,33 @@ function progressSummary(k, d) {
 }
 function progressHTML(k, d) {
   const p = progress[k];
+  const hm = state.opts.epHeat !== false ? epHeatCache.get(Number(k.split(":")[1])) : null;
+  const hsc = hm ? heatScale(hm) : null;
   const rows = airedPerSeason(d).map(x => {
+    const hs = hm?.find(z => z.n === x.s);
     const w = new Set(p?.eps?.[x.s] || []);
     const cnt = [...w].filter(e => e <= x.n).length;
     const all = x.aired > 0 && range(1, x.aired).every(e => w.has(e));
     const boxes = range(1, x.n).map(e => {
       const un = e > x.aired;
-      return `<button class="ep${w.has(e) ? " w" : ""}${un ? " u" : ""}" data-s="${x.s}" data-e="${e}"${un ? ' disabled title="noch nicht erschienen"' : ""}>${e}</button>`;
+      let hx = "", st = "";
+      if (hm && !un) {
+        const r = hs?.eps.find(z => z.e === e);
+        if (r && r.c >= 3 && r.v) { const hv = heatVars(r.v, hsc); hx = " hx" + (hv.lt ? " lt" : ""); st = ` style="${hv.style}"`; }
+        else hx = " hx nr";
+      }
+      return `<button class="ep${w.has(e) ? " w" : ""}${un ? " u" : ""}${hx}"${st} data-s="${x.s}" data-e="${e}"${un ? ' disabled title="noch nicht erschienen"' : ""}>${e}</button>`;
     }).join("");
     return `<div class="shead"><b>${esc(x.name || "Staffel " + x.s)}</b><span class="note">${cnt}/${x.n}</span>
       ${x.aired ? `<button class="small" data-sall="${x.s}">${all ? "alle ✕" : "alle ✓"}</button>` : ""}</div><div class="eps">${boxes}</div>`;
   }).join("");
   const groups = (d.episode_groups?.results || []).length;
-  return rows + `<div class="note">Tippen = Folge abhaken · lange drücken = bis hierhin alles gesehen.${groups ? " Gezählt wird nach der TMDB-Standard-Einteilung." : ""}</div>`;
+  const sw = v => { const hv = heatVars(v, hsc); return `<i class="ep hx${hv.lt ? " lt" : ""}" style="${hv.style}">${fmt1(v)}</i>`; };
+  const leg = state.opts.epHeat === false
+    ? `<div class="hxleg"><button class="small" data-act="ephx">🟩 Folgen nach Bewertung färben</button></div>`
+    : hm ? `<div class="hxleg">★ ${[0, .25, .5, .75, 1].map(f => sw(Math.round((hsc.lo + f * (hsc.hi - hsc.lo)) * 10) / 10)).join("")} <span>schwach → stark · ✓ = gesehen</span><button class="small" data-act="ephx">Farben aus</button></div>`
+    : `<div class="hxleg">Lade Folgen-Bewertungen …</div>`;
+  return leg + rows + `<div class="note">Tippen = Folge abhaken · lange drücken = bis hierhin alles gesehen.${groups ? " Gezählt wird nach der TMDB-Standard-Einteilung." : ""}</div>`;
 }
 function progressDone(k, d, st) {
   if (!st.aired || st.watched < st.aired) return "";
@@ -3992,6 +4115,14 @@ function setSeasonEps(k, s, list) {
 }
 function afterProg(k) {
   if (progress[k] && !Object.keys(progress[k].eps).length) delete progress[k];
+  const d = detailCache.get(k);
+  if (progress[k] && d) {
+    const st = progressStats(k, d);
+    if (st.aired >= 3 && st.watched >= st.aired && progress[k].cele !== st.aired) {
+      progress[k].cele = st.aired;
+      setTimeout(() => { confetti(["🎉", "📺", "✨", "🍿", "⭐"]); toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
+    }
+  }
   saveProgress(); dirty = true; refreshProg();
 }
 function toggleEp(s, e) {
@@ -4021,7 +4152,7 @@ $("#detail").addEventListener("pointerdown", e => {
   const b = e.target.closest(".ep");
   if (!b || b.disabled) return;
   epLong = false;
-  epTimer = setTimeout(() => { epLong = true; if (navigator.vibrate) navigator.vibrate(20); markUpTo(Number(b.dataset.s), Number(b.dataset.e)); }, 550);
+  epTimer = setTimeout(() => { epLong = true; buzz(25); markUpTo(Number(b.dataset.s), Number(b.dataset.e)); }, 550);
 });
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#detail").addEventListener(ev, () => clearTimeout(epTimer)));
 $("#detailBody").addEventListener("scroll", () => clearTimeout(epTimer), { passive: true });
@@ -4572,22 +4703,51 @@ const flagOf = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch
 
 // 🟩 Folgen-Heatmap: Staffeln × Folgen, gefärbt nach Bewertung
 const epHeatCache = new Map();
+const epHeatWait = new Map();
+async function loadEpSeasons(id, d) {
+  if (epHeatCache.has(id)) return epHeatCache.get(id);
+  if (epHeatWait.has(id)) return epHeatWait.get(id);
+  const job = (async () => {
+    const nums = (d.seasons || []).filter(x => x.season_number > 0 && x.episode_count).map(x => x.season_number).slice(0, 60);
+    const chunks = []; for (let i = 0; i < nums.length; i += 20) chunks.push(nums.slice(i, i + 20));
+    const res = await Promise.all(chunks.map(c => tmdb(`/tv/${id}`, { language: LANG, append_to_response: c.map(n => "season/" + n).join(",") })));
+    const seasons = nums.map(n => {
+      const sd = res.map(r => r["season/" + n]).find(Boolean);
+      return sd ? { n, eps: (sd.episodes || []).map(e => ({ e: e.episode_number, name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date })) } : null;
+    }).filter(x => x && x.eps.length);
+    epHeatCache.set(id, seasons);
+    return seasons;
+  })();
+  epHeatWait.set(id, job);
+  try { return await job; } finally { epHeatWait.delete(id); }
+}
+// Folgen-Bewertung → Farbe: schwarz (schwach) → Posterfarbe → hell (sehr gut)
+// Skala pro Serie: von knapp unter den schwächsten bis zu den besten Folgen (min. 2 Punkte Spanne)
+function heatScale(seasons) {
+  const vs = seasons.flatMap(x => x.eps.filter(e => e.c >= 3 && e.v).map(e => e.v)).sort((a, b) => a - b);
+  if (!vs.length) return { lo: 5.5, hi: 9.2 };
+  const q = f => vs[Math.min(vs.length - 1, Math.floor(f * vs.length))];
+  let lo = Math.max(4, q(.05) - .2), hi = Math.min(10, q(.97) + .05);
+  if (hi - lo < 2) { const m = (hi + lo) / 2; lo = Math.max(4, m - 1); hi = Math.min(10, lo + 2); }
+  return { lo, hi };
+}
+function heatVars(v, sc = { lo: 5.5, hi: 9.2 }) {
+  const t = Math.max(0, Math.min(1, (v - sc.lo) / (sc.hi - sc.lo)));
+  const h = Math.round(Math.min(1, t / .6) * 100), w = Math.round(Math.max(0, (t - .6) / .4) * 48);
+  return { style: `--h:${h}%;--w:${w}%`, lt: t > .45 };
+}
+function heatForProg(k, d) {
+  if (state.opts.epHeat === false || !d) return;
+  const id = Number(k.split(":")[1]);
+  if (epHeatCache.has(id)) return;
+  loadEpSeasons(id, d).then(() => { if (detailKey === k) refreshProg(); }).catch(() => {});
+}
 async function openEpHeat(id, d) {
   $("#epDlg").showModal();
   $("#epTitle").textContent = d?.name || "Folgen-Heatmap";
   const body = $("#epBody"); body.innerHTML = `<div class="help">Lade alle Folgen …</div>`;
   try {
-    let seasons = epHeatCache.get(id);
-    if (!seasons) {
-      const nums = (d.seasons || []).filter(x => x.season_number > 0 && x.episode_count).map(x => x.season_number).slice(0, 60);
-      const chunks = []; for (let i = 0; i < nums.length; i += 20) chunks.push(nums.slice(i, i + 20));
-      const res = await Promise.all(chunks.map(c => tmdb(`/tv/${id}`, { language: LANG, append_to_response: c.map(n => "season/" + n).join(",") })));
-      seasons = nums.map(n => {
-        const sd = res.map(r => r["season/" + n]).find(Boolean);
-        return sd ? { n, eps: (sd.episodes || []).map(e => ({ e: e.episode_number, name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date })) } : null;
-      }).filter(x => x && x.eps.length);
-      epHeatCache.set(id, seasons);
-    }
+    const seasons = await loadEpSeasons(id, d);
     renderEpHeat(id, seasons);
   } catch (e) { body.innerHTML = `<p>${esc(errorText(e))}</p>`; }
 }
@@ -4741,11 +4901,15 @@ function careerHTML() {
   for (let v = Math.ceil(vmin); v <= vmax; v++) grid += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W - R}" y2="${Y(v).toFixed(1)}" class="cgrid"/><text x="${L - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`;
   pts.forEach((q, i) => { q.i = i; q.sx = X(q.y); q.sy = Y(q.v); });
   careerPts = pts;
-  const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
+  const byY = {}, sc = q => q.v * Math.log(q.c);
+  pts.filter(q => !seen[q.k] && !progress[q.k] && q.v >= 7 && q.c >= Math.max(100, cmax * .03)).forEach(q => { if (!byY[q.year] || sc(byY[q.year]) < sc(q)) byY[q.year] = q; });
+  const hls = Object.values(byY).sort((a, b) => sc(b) - sc(a)).slice(0, 8), hlSet = new Set(hls);
+  const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : hlSet.has(q) ? "chl" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
   const nSeen = pts.filter(q => seen[q.k]).length;
   return `<div class="career"><svg viewBox="0 0 ${W} ${H}" data-cact="csvg">${grid}<polyline points="${trend.join(" ")}" class="ctrend"/>${dots}</svg>
-    <div class="cleg"><span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span></div>
+    <div class="cleg"><span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span>${hls.length ? `<span><i class="chl"></i>ungesehenes Highlight</span>` : ""}<span>größer = bekannter · gelb = Trend</span></div>
     <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ★ ${fmt1(peak.v)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div>
+    ${hls.length ? `<div class="chls">✨ Noch nicht gesehen: ${[...hls].sort((a, b) => a.y - b.y).map(q => `<button class="small" data-cact="copen" data-k="${q.k}">${esc(q.title)} <span>${q.year} · ★ ${fmt1(q.v)}</span></button>`).join("")}</div>` : ""}
     <div class="cinfo" id="cInfo">Punkt antippen für Details.</div></div>`;
 }
 
@@ -4883,6 +5047,9 @@ async function tintDetail(k, path) {
   if (!c || detailKey !== k) return;
   const d = $("#detail"); d.style.setProperty("--pc", c); d.style.setProperty("--accent", c); d.classList.add("pc");
 }
+$("#optAmbient").addEventListener("change", e => { state.opts.ambient = e.target.checked; saveOpts(); applyMotion(); });
+$("#optHaptics").addEventListener("change", e => { state.opts.haptics = e.target.checked; saveOpts(); if (e.target.checked) buzz(30); });
+$("#optReduceMotion").addEventListener("change", e => { state.opts.reduceMotion = e.target.checked; saveOpts(); applyMotion(); });
 $("#optPosterColor").addEventListener("change", e => { state.opts.posterColor = e.target.checked; saveOpts(); if (!e.target.checked) resetPosterTint(); else if (detailKey && $("#detail").open) tintDetail(detailKey, detailCache.get(detailKey)?.poster_path); });
 
 // 🎯 Ensemble-Radar: Besetzung auf Ringen – innen = von der Person schon viel gesehen
@@ -4927,7 +5094,7 @@ async function openEnsemble(k, d) {
   svgEl.onclick = ev => { if (longDone) { longDone = false; return; } const g = ev.target.closest("[data-pid]"); if (g) { $("#ensDlg").close(); openPerson(Number(g.dataset.pid), true); } };
   function ensWhy(p) {
     if (!p) return;
-    navigator.vibrate?.(15);
+    buzz(15);
     let pop = body.querySelector(".enspop"); if (!pop) { pop = document.createElement("div"); pop.className = "enspop"; body.appendChild(pop); }
     const hits = [...p.hits].sort((a, b) => (b.year || "").localeCompare(a.year || ""));
     pop.innerHTML = `<button class="small x" data-ex>✕</button><b>${esc(p.name)}</b>
@@ -5364,10 +5531,12 @@ function spPhys(dt) {
     for (const n of N) { const g = n.g ?? G; n.fx = -n.x * g * n.m; n.fy = -n.y * g * n.m * GY; }
     for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
       const a = N[i], b = N[j]; let dx = a.x - b.x, dy = a.y - b.y; let d2 = dx * dx + dy * dy;
-      if (d2 > 90000) continue;
+      if (a.far && b.far && d2 > .01) { const d = Math.sqrt(d2), f = 1500 * a.far * b.far / Math.max(d, 80); a.fx += f * dx / d; a.fy += f * dy / d; b.fx -= f * dx / d; b.fy -= f * dy / d; }
+      const other = a.grp && b.grp && a.grp !== b.grp;
+      if (d2 > (other ? 220000 : 90000)) continue;
       if (d2 < .01) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = .5; }
-      const d = Math.sqrt(d2), min = a.r + b.r + (SP.o.pad ?? 8);
-      let f = REP * 260 * a.q * b.q / Math.max(d2, 400) * (a.r + b.r) / 20;
+      const d = Math.sqrt(d2), min = a.r + b.r + (SP.o.pad ?? 8) + (other ? 14 : 0);
+      let f = REP * 260 * a.q * b.q / Math.max(d2, 400) * (a.r + b.r) / 20 * (other ? 3.5 : 1);
       if (d < min) f += (min - d) * .9;
       a.fx += f * dx / d; a.fy += f * dy / d; b.fx -= f * dx / d; b.fy -= f * dy / d;
     }
@@ -5585,6 +5754,7 @@ async function solarGroup(g, first) {
   }
   [...SP.nodes].filter(n => n.moon).forEach(spDel);
   spClearLinks();
+  SP.nodes.forEach(n => { n.grp = null; });
   { const cnt = {}; solar.titles.forEach(t => (t.genres || []).forEach(x => (cnt[x] = (cnt[x] || 0) + 1))); solar.domG = new Set(Object.keys(cnt).filter(x => cnt[x] > solar.titles.length * .6).map(Number)); }
   const sun = SP.byId.get("sun"), titles = solar.titles;
   const len = t => 70 + (9 - Math.max(4, Math.min(9, t.vote || 5))) * 34;
@@ -5600,9 +5770,9 @@ async function solarGroup(g, first) {
     order.forEach(([key, list], i) => {
       const a = (i / order.length) * 6.283 - 1.57, col = MOON_COL[i % MOON_COL.length];
       const moon = spNode({ id: "moon:" + key, x: Math.cos(a) * 220, y: Math.sin(a) * 300, r: 15, q: 5, cls: "moon", html: `<div class="spf" style="background:${col}"></div><span class="spl ml">${esc(key)} <small>${list.length}</small></span>` });
-      moon.moon = true; moon.el.style.setProperty("--mc", col);
-      spLink(sun, moon, { len: 170 + Math.sqrt(list.length) * 34, k: .02, cls: "mlink", w: 2.5 });
-      list.forEach(t => { const n = SP.byId.get(t.k); n.el.style.setProperty("--mc", col); spLink(moon, n, { len: len(t) * .55 + n.r + 14, k: .02, cls: "thread" }); });
+      moon.moon = true; moon.far = 1; moon.el.style.setProperty("--mc", col);
+      spLink(sun, moon, { len: 210 + Math.sqrt(list.length) * 42, k: .016, cls: "mlink", w: 2.5 });
+      list.forEach(t => { const n = SP.byId.get(t.k); n.grp = key; n.el.style.setProperty("--mc", col); spLink(moon, n, { len: len(t) * .45 + n.r + 12, k: .026, cls: "thread" }); });
     });
   }
   SP.nodes.forEach(n => { if (!n.moon && n.id !== "sun") n.el.classList.toggle("grp", g !== "none"); n.vx += (Math.random() - .5) * 6; n.vy += (Math.random() - .5) * 6; });
@@ -5980,6 +6150,7 @@ function pathLinks() {
   const head = P.trail[P.trail.length - 1];
   SP.nodes.forEach(m => { m.el.classList.toggle("trail", onTrail.has(m)); m.el.classList.toggle("head", m === head); m.el.classList.toggle("side", !onTrail.has(m) && m.parent !== head); m.fixed = false; });
   P.trail.forEach((m, i) => { if (i < P.trail.length - 1) m.g = .004; });
+  SP.nodes.forEach(m => { const t = onTrail.has(m); m.far = t ? 1 : 0; m.grp = t ? null : m.parent?.id; });
   $("#spFoot").innerHTML = `<div class="crumbs">${P.trail.map((m, i) => `<button data-spa="crumb" data-i="${i}" class="${i === P.trail.length - 1 ? "on" : ""}">${esc(m.kind === "t" ? m.t.title : m.p.name)}</button>`).join("<span>›</span>")}</div>
     <div class="btnrow"><button class="small on" data-spa="popen">${head.kind === "t" ? "🎬 Titel öffnen" : "👤 Person öffnen"} ›</button>${P.trail.length > 1 ? `<button class="small" data-spa="crumb" data-i="0">↺ zum Anfang</button>` : ""}</div>`;
   const c = $("#spFoot .crumbs"); c.scrollLeft = c.scrollWidth;
@@ -6032,6 +6203,7 @@ function compPoint(e) {
   const f = $("#compField").getBoundingClientRect();
   const x = Math.max(-1, Math.min(1, ((e.clientX - f.left) / f.width) * 2 - 1)), y = Math.max(-1, Math.min(1, 1 - ((e.clientY - f.top) / f.height) * 2));
   comp.pt = [x, y];
+  const cell = Math.round(x * 6) + "," + Math.round(y * 6); if (cell !== comp.cell) { comp.cell = cell; buzz(7); }
   const m = $("#compMark"); m.hidden = false; m.style.left = (x + 1) * 50 + "%"; m.style.top = (1 - y) * 50 + "%";
   const q = MOOD_Q.reduce((b, q) => (Math.hypot(q[2] - x, q[3] - y) < Math.hypot(b[2] - x, b[3] - y) ? q : b));
   $("#compHint").textContent = `${q[0]} eher ${q[1]} · ${x < -.3 ? "leicht" : x > .3 ? "schwer" : "mittel"} & ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "ausgewogen"}`;
@@ -6076,7 +6248,162 @@ function drawCompRes() {
   });
 })();
 
+// ===== v3.3: Kennst du aus … =====
+const knownCache = new Map();
+async function loadKnown(k) {
+  if (knownCache.has(k)) return;
+  const mineK = x => (seen[x] || progress[x]) && x !== k;
+  if (Object.keys(seen).length + Object.keys(progress).length < 2) return;
+  const cast = [], ids = new Set();
+  (await titleCast(k)).forEach(p => { if (!ids.has(p.id) && cast.length < 10) { ids.add(p.id); cast.push(p); } });
+  const res = await pool(cast, 4, async p => {
+    const m = await personWorks(p.id);
+    const hits = [...m.values()].filter(x => mineK(x.k)).sort((a, b) => b.pop - a.pop);
+    return hits.length ? { p, hits } : null;
+  });
+  const list = res.filter(Boolean).slice(0, 5);
+  const html = list.length ? `<span class="kh">👁 Kennst du aus</span>` + list.map(x => `<button class="kp" data-act="kperson" data-pid="${x.p.id}"><b>${esc(x.p.name)}</b> <span>${esc(x.hits.slice(0, 2).map(h => h.title).join(", "))}${x.hits.length > 2 ? ` +${x.hits.length - 2}` : ""}</span></button>`).join("") : "";
+  knownCache.set(k, html);
+  if (detailKey === k && $("#dKnown")) $("#dKnown").innerHTML = html;
+}
+
+// ===== v3.3: Genre-DNA auf den Postern =====
+const DNA_COL = { 28: "#ff4d3a", 12: "#ff9f1c", 16: "#3fd0ff", 35: "#ffe04a", 80: "#7b61ff", 99: "#9aa5b1", 18: "#4f8cff", 10751: "#7ee081",
+  14: "#d16bff", 36: "#c49a6c", 27: "#c3142f", 10402: "#ff6fb5", 9648: "#5a4fcf", 10749: "#ff7aa8", 878: "#22e3c4", 10770: "#8b93a3",
+  53: "#e8590c", 10752: "#7c8c45", 37: "#d08c3c", 10759: "#ff6a2b", 10762: "#9be15d", 10763: "#9aa5b1", 10764: "#f4a3c0",
+  10765: "#2fd6d0", 10766: "#ff9ec7", 10767: "#b0b8c4", 10768: "#7c8c45" };
+function dnaHTML(it) {
+  const g = (it.genres || []).filter(id => DNA_COL[id]).slice(0, 4);
+  if (!g.length) return "";
+  return `<div class="dna">${g.map(id => `<i style="background:${DNA_COL[id]}"></i>`).join("")}</div>`;
+}
+
+// ===== v3.3: Bewegung, Haptik, Konfetti, Poster-Flug, Gleiter, Zählen =====
+const sysRM = matchMedia("(prefers-reduced-motion: reduce)");
+const isRM = () => state.opts.reduceMotion ?? sysRM.matches;
+function applyMotion() {
+  const rm = isRM();
+  document.documentElement.classList.toggle("rm", rm);
+  document.documentElement.classList.toggle("amb", state.opts.ambient !== false && !rm);
+}
+sysRM.addEventListener?.("change", applyMotion);
+applyMotion();
+function buzz(p) { if (state.opts.haptics !== false && navigator.vibrate) try { navigator.vibrate(p); } catch {} }
+document.addEventListener("click", e => { if (e.target.closest("button:not(:disabled), .card, a.btnlink, .ptile a, label.tog, [data-spa], [data-pid], .drow, .nx")) buzz(10); }, true);
+const rangeLast = new WeakMap();
+document.addEventListener("input", e => { const t = e.target; if (t.type === "range" && rangeLast.get(t) !== t.value) { rangeLast.set(t, t.value); buzz(7); } }, true);
+
+function confetti(emo = ["🎉", "⭐", "🍿", "✨", "🎬"], n = 36) {
+  if (isRM()) return;
+  const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
+  const el = document.createElement("div"); el.className = "confetti cfx";
+  el.innerHTML = Array.from({ length: n }, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * .7).toFixed(2)}s;font-size:${14 + Math.floor(Math.random() * 14)}px">${emo[i % emo.length]}</i>`).join("");
+  host.appendChild(el); setTimeout(() => el.remove(), 3800); buzz([15, 70, 15]);
+}
+const MILESTONES = [10, 25, 50, 100, 250, 500, 750, 1000, 1500, 2000];
+function seenMilestone() {
+  const n = Object.keys(seen).length;
+  if (!MILESTONES.includes(n)) return;
+  setTimeout(() => { confetti(["🎉", "🏆", "⭐", "✨", "🍿"]); toast(`🏆 Meilenstein: ${n} Titel gesehen!`); }, 200);
+}
+
+let flyFrom = null;
+function flyPrep(card) {
+  flyFrom = null;
+  if (isRM()) return;
+  const po = card.querySelector(".poster"), bg = po && getComputedStyle(po).backgroundImage;
+  if (!po || !bg || bg === "none") return;
+  flyFrom = { r: po.getBoundingClientRect(), bg, t: Date.now(), k: keyOf(card.dataset.type, card.dataset.id) };
+}
+function flyRun(k) {
+  const f = flyFrom; flyFrom = null;
+  if (!f || f.k !== k || Date.now() - f.t > 4000) return;
+  const th = $("#detailBody .pthumb"), dlg = $("#detail"); if (!th) return;
+  const to = th.getBoundingClientRect(), dr = dlg.getBoundingClientRect();
+  if (!to.width || !f.r.width) return;
+  const el = document.createElement("div"); el.className = "flyp";
+  el.style.cssText = `left:${f.r.left - dr.left - 1}px;top:${f.r.top - dr.top - 1}px;width:${f.r.width}px;height:${f.r.height}px;background-image:${f.bg}`;
+  dlg.classList.add("flying"); dlg.appendChild(el); th.style.opacity = 0;
+  const sx = to.width / f.r.width, sy = to.height / f.r.height;
+  const a = el.animate([
+    { transform: "none", borderRadius: "10px", opacity: 1 },
+    { transform: `translate(${to.left - f.r.left}px,${to.top - f.r.top}px) scale(${sx},${sy})`, borderRadius: `${(8 / sx).toFixed(1)}px`, opacity: 1 }
+  ], { duration: 460, easing: "cubic-bezier(.2,.85,.25,1.06)" });
+  const done = () => { el.remove(); th.style.opacity = ""; dlg.classList.remove("flying"); };
+  a.onfinish = done; a.oncancel = done;
+}
+
+const skelHTML = () => isRM() ? "" : Array.from({ length: 6 }, () => `<div class="skel"><div class="sp"></div><div class="sm"><i></i><i></i></div></div>`).join("");
+
+function glide() {
+  const t = $("#tabs"); if (!t) return;
+  let g = t.querySelector(".tglide");
+  if (!g) { g = document.createElement("span"); g.className = "tglide"; t.prepend(g); t.classList.add("gl"); }
+  const b = t.querySelector("button.on");
+  if (!b) { g.style.opacity = 0; return; }
+  Object.assign(g.style, { opacity: 1, left: b.offsetLeft + "px", top: b.offsetTop + "px", width: b.offsetWidth + "px", height: b.offsetHeight + "px" });
+}
+new MutationObserver(glide).observe($("#tabs"), { subtree: true, attributes: true, attributeFilter: ["class"], childList: true, characterData: true });
+addEventListener("resize", glide);
+document.fonts?.ready?.then(glide);
+glide();
+
+function countUp(root) {
+  if (isRM() || !root) return;
+  root.querySelectorAll(".tile .v:not([data-cu])").forEach(el => {
+    el.dataset.cu = 1;
+    if (el.children.length) return;
+    const m = el.textContent.match(/^(\D*?)(\d[\d.]*)(,\d+)?(.*)$/s); if (!m) return;
+    const n = Number(m[2].replace(/\./g, "")), dec = m[3] ? m[3].length - 1 : 0, full = n + (dec ? Number("0." + m[3].slice(1)) : 0);
+    if (!(full >= 2)) return;
+    const t0 = performance.now(), D = 900;
+    const step = now => {
+      const p = Math.min(1, (now - t0) / D), v = full * (1 - Math.pow(1 - p, 3));
+      el.textContent = m[1] + (dec ? v.toFixed(dec).replace(".", ",") : Math.round(v).toLocaleString("de-DE")) + (m[4] || "");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+}
+new MutationObserver(() => countUp($("#stats"))).observe($("#stats"), { childList: true });
+
+// ===== v3.3: Genre-Ambiente im Titel-Fenster =====
+function ambientKind(d) {
+  if (!d) return "";
+  const g = new Set((d.genres || []).map(x => x.id));
+  if (g.has(27)) return "horror";
+  if (d.original_language === "ja" && g.has(16)) return "anime";
+  if (g.has(878) || g.has(10765)) return "scifi";
+  if (g.has(14)) return "fantasy";
+  if (g.has(37)) return "western";
+  if (g.has(80)) return "crime";
+  if (g.has(10749)) return "romance";
+  if (g.has(35)) return "comedy";
+  return "";
+}
+function ambientHTML(d) {
+  const k = ambientKind(d); if (!k) return "";
+  const R = (a, b) => (a + Math.random() * (b - a)).toFixed(1);
+  const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  let h = "";
+  if (k === "horror") h = `<div class="lay fog"></div><div class="lay fog f2"></div><div class="lay vig"></div><div class="lay flk"></div>
+    <svg class="web" viewBox="0 0 100 100" style="position:absolute" fill="none" stroke="#fff" stroke-width=".7"><path d="M100 0 L40 60 M100 0 L60 75 M100 0 L20 30 M100 0 L80 90 M100 0 L5 8"/><path d="M78 0 Q82 14 100 18 M58 0 Q66 30 100 38 M36 0 Q48 46 100 60 M16 0 Q32 62 100 84"/></svg>`;
+  else if (k === "scifi") h = many(26, () => `<i class="st" style="left:${R(0, 100)}%;top:${R(0, 100)}%;animation-delay:${R(0, 3)}s;animation-duration:${R(2, 4.5)}s"></i>`) + `<div class="lay scan"></div><div class="lay sweep"></div>`;
+  else if (k === "fantasy") h = `<div class="lay glow"></div>` + many(14, () => `<i class="sp" style="left:${R(3, 95)}%;top:${R(10, 90)}%;animation-delay:${R(0, 3.2)}s;animation-duration:${R(2.4, 4)}s"></i>`);
+  else if (k === "western") h = `<div class="lay sep"></div>` + many(16, () => `<i class="du" style="left:${R(-5, 70)}%;top:${R(20, 95)}%;animation-delay:${R(0, 9)}s;animation-duration:${R(6, 11)}s"></i>`);
+  else if (k === "crime") h = `<div class="lay blinds"></div><div class="lay vig"></div><div class="lay grain"></div>`;
+  else if (k === "romance") h = `<div class="lay tint"></div>` + many(10, () => { const z = R(16, 46); return `<i class="bk" style="width:${z}px;height:${z}px;left:${R(0, 92)}%;top:${R(30, 95)}%;animation-delay:${R(0, 10)}s;animation-duration:${R(8, 13)}s"></i>`; });
+  else if (k === "anime") h = `<div class="lay speed"></div>`;
+  else if (k === "comedy") h = many(7, i => `<i class="cd" style="left:${6 + i * 13}%;bottom:8px;background:${["#ffe04a", "#ff6fb5", "#3fd0ff", "#7ee081"][i % 4]};animation-delay:${(i * .17).toFixed(2)}s"></i>`);
+  return `<div class="ambfx a-${k}" aria-hidden="true">${h}</div>`;
+}
+
 const WHATSNEW = {
+  "3.3": ["✨ Mehr Leben: federnde Knöpfe, Poster fliegen ins Titel-Fenster, Glühen, schimmernde Platzhalter, Konfetti bei fertigen Serien & Meilensteinen",
+    "🕯 Genre-Ambiente: Nebel bei Horror, Sterne bei Sci-Fi, Goldfunkeln bei Fantasy, Jalousien bei Krimi … · 📳 Vibration & 🐢 Bewegung reduzieren in ⚙ → Farbe",
+    "🟩 Fortschritt zeigt die Folgen-Bewertung als Farbe: hell = stark, dunkel = schwach",
+    "👁 „Kennst du aus …“ im Titel-Fenster · ✨ ungesehene Highlights in der Karriere-Kurve · 🌈 Genre-Streifen auf jedem Poster",
+    "🔧 „Öffnen“ in Pfad & Sonnensystem klappt jetzt immer, Gruppen stoßen sich deutlicher ab"],
   "3.2": ["🌞 Sonnensystem für Studios & Personen: Titel an Fäden, gruppierbar nach Genre, Jahrzehnt, Regie … – zum Anfassen und Schleudern",
     "🕸 Serien-Netz mit Staffel-Regler: Wer spielt mit wem, und wie wächst die Serie? · 🪐 Serien-Galaxie in der Merkliste",
     "🌌 Titel-Universum in der Statistik: deine Titel, verbunden über gemeinsame Leute, mit ✨ Tipps · 🧵 Entdeckungspfad im Titel- und Personen-Fenster",
@@ -6409,6 +6736,9 @@ function applyAccent() { document.documentElement.style.setProperty("--accent", 
 const ICONS = { dark: "Dunkel", yellow: "Gelb", white: "Weiß" };
 function renderLook() {
   $("#optPosterColor").checked = state.opts.posterColor !== false;
+  $("#optAmbient").checked = state.opts.ambient !== false;
+  $("#optHaptics").checked = state.opts.haptics !== false;
+  $("#optReduceMotion").checked = isRM();
   $("#accentPick").innerHTML = Object.entries(ACCENTS).map(([k, [c, n]]) =>
     `<button data-accent="${k}" class="${state.opts.accent === k ? "on" : ""}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join("");
   $("#iconPick").innerHTML = Object.entries(ICONS).map(([k, n]) =>
