@@ -474,11 +474,18 @@
   .known { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 8px; font-size: 12px; }
   .known:empty { display: none; }
   .known .kh { color: var(--muted); }
+  .known .kh b { color: var(--text); }
+  .known .kar { display: inline-block; transition: rotate .25s; } .known.open .kar { rotate: 180deg; }
+  .known .kl { display: none; width: 100%; flex-wrap: wrap; gap: 6px; } .known.open .kl { display: flex; animation: kin .3s ease-out; }
+  @keyframes kin { from { opacity: 0; transform: translateY(-4px); } }
+  .known .eye { display: inline-block; font-style: normal; }
+  .known .eye.blink { animation: blink .7s ease-in-out; }
+  @keyframes blink { 0%, 100% { transform: none; } 18% { transform: scaleY(.1); } 36% { transform: none; } 60% { transform: translateX(-2px); } 80% { transform: translateX(2px); } }
   .known .kp { padding: 3px 9px; border-radius: 999px; font-size: 12px; text-align: left; line-height: 1.25; }
   .known .kp span { color: var(--muted); font-size: 11px; }
   .dna { display: none; } .fx-dna .dna { display: flex; } .dna { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; z-index: 2; }
   .dna i { flex: 1; }
-  .fx-gtext .lx.gen span { color: var(--gc); }
+  .fx-gtext .lx.gen span, .fx-dgen .sub .dg { color: color-mix(in srgb, var(--gc) 82%, #fff); }
   .nextbar .nxh { cursor: pointer; user-select: none; -webkit-user-select: none; }
   .nextbar .tri { display: inline-block; font-style: normal; rotate: 90deg; transition: rotate .25s; margin-right: 4px; }
   .nextbar.closed .tri { rotate: 0deg; } .nextbar.closed .nxrow { display: none; }
@@ -1078,6 +1085,7 @@
       <div class="fxsub" id="fxSub"></div>
       <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
       <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
+      <label class="tog" data-help="Lädt kleinere Bilder – spart mobile Daten und lädt schneller. „Automatisch“ greift bei mobilen Daten und im Datensparmodus des Handys.">📶 Kleinere Bilder <select id="optSaver"><option value="auto">automatisch bei mobilen Daten</option><option value="on">immer</option><option value="off">nie</option></select></label>
       <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
       <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
       <div class="iconpick" id="iconPick"></div>
@@ -1361,7 +1369,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.3.1";
+const VERSION = "3.3.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1375,6 +1383,14 @@ const FEEDBACK_LINKS = {
 };
 const API = "https://api.themoviedb.org/3";
 const IMG = "https://image.tmdb.org/t/p/";
+// 📶 Kleinere Bilder bei mobilen Daten (oder immer/nie, je nach Einstellung)
+function saverOn() {
+  const m = state.opts.imgSaver || "auto"; if (m !== "auto") return m === "on";
+  const c = navigator.connection; return !!c && (c.saveData || c.type === "cellular" || /2g|3g/.test(c.effectiveType || ""));
+}
+const SAVER_MAP = { w342: "w185", w185: "w154", w300: "w185", w780: "w300", w1280: "w780" };
+const imgSz = (sz, small) => !saverOn() ? sz : small && (sz === "w185" || sz === "w154") ? "w92" : SAVER_MAP[sz] || sz;
+// Version für die Update-Prüfung steht zusätzlich in version.json (wenige Bytes statt der ganzen App)
 const REGION = "DE";
 const LANG = "de-DE";
 const DEFAULT_PROVIDERS = ["Netflix", "Amazon Prime Video"];
@@ -1652,7 +1668,7 @@ const uniqGroups = (ids, ctx = ids) => {
 const selectedGroups = () => state.groups.filter(g => g.ids.some(id => state.selected.includes(id)));
 const logoImg = (id, cls = "") => {
   const g = groupOf(id);
-  return g ? `<img src="${IMG}w92${esc(g.logo)}" alt="${esc(g.name)}" title="${esc(g.name)}"${cls ? ` class="${cls}"` : ""}>` : "";
+  return g ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="${esc(g.name)}" title="${esc(g.name)}"${cls ? ` class="${cls}"` : ""}>` : "";
 };
 function activeProviders() {
   const gs = selectedGroups();
@@ -2006,7 +2022,7 @@ function cardHTML(it, info, extra = "") {
   const mine = uniqGroups(mineOf(info));
   const dim = info && mine.length === 0;
   const others = info ? uniqGroups(info.ids.filter(id => !state.selected.includes(id)), info.ids) : [];
-  const poster = it.poster ? `style="background-image:url('${IMG}w342${esc(it.poster)}')"` : "";
+  const poster = it.poster ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(it.poster)}')"` : "";
   let logos = mine.map(id => logoImg(id)).join("");
   if (dim) logos = others.length
     ? `<span class="note warn">nur bei ${esc(namesOf(others.slice(0, 2)))}${others.length > 2 ? " …" : ""}</span>`
@@ -2183,7 +2199,7 @@ async function resolveStudios() {
 }
 function studioTile(s, extraCls = "") {
   return `<div class="studio ${s.kind === "network" ? "net" : ""} ${extraCls}" data-kind="${s.kind}" data-sid="${s.id}" data-name="${esc(s.name)}" data-logo="${esc(s.logo || "")}">
-    ${s.logo ? `<img src="${IMG}w300${esc(s.logo)}" alt="">` : ""}<span>${esc(s.name)}${s.kind === "network" ? " (Sender)" : ""}</span></div>`;
+    ${s.logo ? `<img src="${IMG}${imgSz("w300")}${esc(s.logo)}" alt="">` : ""}<span>${esc(s.name)}${s.kind === "network" ? " (Sender)" : ""}</span></div>`;
 }
 async function showStudios() {
   const run = ++state.run;
@@ -2462,11 +2478,11 @@ async function loadWatch() {
     const soon = state.opts.watchFilter === "all" ? res.filter(r => r.w.type === "tv" && r.d?.next_episode_to_air?.air_date && nextDays(r.d) <= 14 && !nextRows.includes(r)) : [];
     const nxHTML = (nextRows.length || soon.length) ? `<div class="nextbar${state.opts.nxClosed ? " closed" : ""}" style="grid-column:1/-1"><h3 class="nxh" data-nxt><i class="tri">▶</i> Als Nächstes <span class="note">${nextRows.length + soon.length}</span></h3><div class="nxrow">
       ${nextRows.map(r => `<div class="nx" data-type="tv" data-id="${r.w.id}">
-        <div class="nxp" style="background-image:url('${r.it.poster ? IMG + "w185" + esc(r.it.poster) : ""}')"></div>
+        <div class="nxp" style="background-image:url('${r.it.poster ? IMG + imgSz("w185") + esc(r.it.poster) : ""}')"></div>
         <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${r.st.next.s} · F${r.st.next.e}</div>
         <button class="nxok" data-nx="${esc(r.k)}|${r.st.next.s}|${r.st.next.e}" title="Folge als gesehen abhaken">✓ gesehen</button></div>`).join("")}
       ${soon.map(r => { const ne = r.d.next_episode_to_air, n = nextDays(r.d); return `<div class="nx soon" data-type="tv" data-id="${r.w.id}">
-        <div class="nxp" style="background-image:url('${r.it.poster ? IMG + "w185" + esc(r.it.poster) : ""}')"></div>
+        <div class="nxp" style="background-image:url('${r.it.poster ? IMG + imgSz("w185") + esc(r.it.poster) : ""}')"></div>
         <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${ne.season_number} · F${ne.episode_number}</div>
         <div class="nxwhen">📅 ${n === 0 ? "heute" : n === 1 ? "morgen" : "in " + n + " T."}</div></div>`; }).join("")}
     </div></div>` : "";
@@ -2722,11 +2738,11 @@ document.addEventListener("click", e => {
 
 // ================= Bilder im Kreis wischen =================
 // Streifen enthält [letztes, …alle…, erstes]; am Rand wird unsichtbar zurückgesprungen.
-function loopStripHTML(urls, imgAttrs = "") {
+function loopStripHTML(urls, imgAttrs = "", defer = false) {
   if (urls.length < 2) return urls.map((u, i) => `<img src="${esc(u)}" data-i="${i}" alt="" ${imgAttrs}>`).join("");
   const n = urls.length;
   const list = [urls[n - 1], ...urls, urls[0]];
-  return list.map((u, j) => `<img src="${esc(u)}" data-i="${(j - 1 + n) % n}" alt="" ${j > 2 && j < n ? 'loading="lazy"' : ""} ${imgAttrs}>`).join("");
+  return list.map((u, j) => `<img ${defer && j !== 1 ? "data-src" : "src"}="${esc(u)}" data-i="${(j - 1 + n) % n}" alt="" ${!defer && j > 2 && j < n ? 'loading="lazy"' : ""} ${imgAttrs}>`).join("");
 }
 function setupLoop(strip, countEl, n, start = 0, suffix = " · wischen") {
   const w = () => strip.clientWidth;
@@ -2789,7 +2805,7 @@ function provLinksHTML(d, prov, deep) {
     const l = providerLink(pid, title, deep, prov.link);
     const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
     return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}" data-copy="${esc(title)}">
-      <img src="${IMG}w92${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
+      <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
       ${l.deep ? `<span class="lk deep">▶ direkt</span>` : l.jw ? `<span class="lk jw">Liste</span>` : `<span class="lk srch">Suche</span>`}</a></div>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
@@ -2803,11 +2819,14 @@ function renderHero(paths) {
     else $("#detailBody").insertAdjacentHTML("afterbegin", `<div class="hero" id="dHero"></div>`);
     hero = $("#dHero");
   }
-  hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + "w780" + p))}</div><span class="hcount" id="hCount"></span>${ambientHTML(detailCache.get(detailKey))}`;
+  hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + imgSz("w780") + p), "", true)}</div><span class="hcount" id="hCount"></span>${ambientHTML(detailCache.get(detailKey))}`;
   setupLoop($("#hStrip"), $("#hCount"), paths.length);
   const st = $("#hStrip"); let x0 = null;
+  const loadRest = () => st.querySelectorAll("img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
   setTimeout(() => { x0 = st.scrollLeft; }, 80);
-  st.addEventListener("scroll", () => { if (x0 != null) hero.classList.toggle("moved", Math.abs(st.scrollLeft - x0) > 30); }, { passive: true });
+  st.addEventListener("pointerdown", loadRest, { once: true, passive: true });
+  st.addEventListener("touchstart", loadRest, { once: true, passive: true });
+  st.addEventListener("scroll", () => { if (x0 == null) return; const m = Math.abs(st.scrollLeft - x0) > 30; if (m) loadRest(); hero.classList.toggle("moved", m); }, { passive: true });
 }
 
 function renderDetail(type, d, prov) {
@@ -2847,10 +2866,10 @@ function renderDetail(type, d, prov) {
   $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div>
     <div class="dbody">
       <div class="detail">
-        ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}w185${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
+        ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w185")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
         <div class="info">
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
-          <div class="sub">${esc([genres, extra, fsk].filter(Boolean).join(" · "))}</div>
+          <div class="sub">${[(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", "), esc(extra), esc(fsk)].filter(Boolean).join(" · ")}</div>
           <div class="ratings" id="dRatings">
             <span title="TMDB">TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} <span class="note">(${(d.vote_count || 0).toLocaleString("de-DE")})</span></span>
           </div>
@@ -3013,6 +3032,7 @@ $("#detail").addEventListener("click", e => {
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
+    case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -3248,7 +3268,7 @@ async function openGallery(start = 0, postersFirst = false) {
   $("#gallery").showModal();
   try {
     const imgs = await titleImages(type, id);
-    const back = imgs.backdrops.map(p => IMG + "w1280" + p), post = imgs.posters.map(p => IMG + "w780" + p);
+    const back = imgs.backdrops.map(p => IMG + imgSz("w1280") + p), post = imgs.posters.map(p => IMG + imgSz("w780") + p);
     const all = postersFirst ? [...post, ...back] : [...back, ...post];
     if (!all.length) { $("#gCount").textContent = "Keine Bilder vorhanden"; return; }
     strip.innerHTML = loopStripHTML(all);
@@ -3750,7 +3770,7 @@ function renderProvBar() {
   $("#provBar").innerHTML = gs.map(g => {
     const st = state.psel[g.key];
     return `<button data-gkey="${esc(g.key)}" class="${st === 1 ? "p-inc" : st === 2 ? "p-exc" : ""}" title="${esc(g.name)}">
-      <img src="${IMG}w92${esc(g.logo)}" alt="${esc(g.name)}"><i>${st === 1 ? "✓" : st === 2 ? "⊘" : ""}</i></button>`;
+      <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="${esc(g.name)}"><i>${st === 1 ? "✓" : st === 2 ? "⊘" : ""}</i></button>`;
   }).join("");
 }
 const SEEN_LABEL = { hide: "👁 aus", show: "👁 mit", only: "👁 nur" };
@@ -4325,7 +4345,7 @@ function drawNet() {
   });
   nodes.forEach(n => {
     const r = n.fav ? 26 : 18, gold = duo && (duo.a === n || duo.b === n);
-    svg.push(`<g class="node" data-pid="${n.id}">${n.img ? `<image href="${IMG}w185${esc(n.img)}" x="${(n.x - r).toFixed(1)}" y="${(n.y - r).toFixed(1)}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#nc${n.id})" ${n.fav ? "" : 'style="filter:grayscale(1);opacity:.6"'}/>` : `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}" fill="#333"/>`}
+    svg.push(`<g class="node" data-pid="${n.id}">${n.img ? `<image href="${IMG}${imgSz("w185")}${esc(n.img)}" x="${(n.x - r).toFixed(1)}" y="${(n.y - r).toFixed(1)}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#nc${n.id})" ${n.fav ? "" : 'style="filter:grayscale(1);opacity:.6"'}/>` : `<circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}" fill="#333"/>`}
       <circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${r}" fill="none" stroke="${gold ? "#f5c542" : n.fav ? "#4fb3ff" : "#556"}" stroke-width="${gold ? 4 : n.fav ? 2.5 : 1.5}"/>
       ${gold ? `<text x="${n.x.toFixed(1)}" y="${(n.y - r - 3).toFixed(1)}" text-anchor="middle" font-size="16">👑</text>` : ""}
       <text class="lbl${n.fav ? "" : " g"}" x="${n.x.toFixed(1)}" y="${(n.y + r + 12).toFixed(1)}">${esc(n.name)}</text></g>`);
@@ -4342,7 +4362,7 @@ $("#netSvg").addEventListener("click", e => {
   const titles = [...ed.titles].sort((a, b) => (b.year || "").localeCompare(a.year || ""));
   pop.innerHTML = `<button class="small x" data-npx>✕</button><h4>${ed === netData.duo ? "👑 " : ""}${esc(ed.a.name)} &amp; ${esc(ed.b.name)}</h4>
     <div class="note">${plural(titles.length, "gemeinsamer Titel", "gemeinsame Titel")}</div>
-    ${titles.map(t => `<div class="pt" data-k="${esc(t.k)}">${t.poster ? `<img src="${IMG}w92${esc(t.poster)}" alt="">` : `<span class="ph"></span>`}<span><b>${esc(t.title)}</b> <span class="note">${esc(t.year || "")} · ${t.type === "tv" ? "Serie" : "Film"}</span></span></div>`).join("")}`;
+    ${titles.map(t => `<div class="pt" data-k="${esc(t.k)}">${t.poster ? `<img src="${IMG}${imgSz("w92")}${esc(t.poster)}" alt="">` : `<span class="ph"></span>`}<span><b>${esc(t.title)}</b> <span class="note">${esc(t.year || "")} · ${t.type === "tv" ? "Serie" : "Film"}</span></span></div>`).join("")}`;
   pop.hidden = false; pop.style.animation = "none"; void pop.offsetWidth; pop.style.animation = "";
 });
 $("#netPop").addEventListener("click", e => {
@@ -4365,7 +4385,7 @@ const hopTimers = {};
   const q = e.target.value.trim(); if (q.length < 2) { $("#hopSug" + X).innerHTML = ""; return; }
   hopTimers[X] = setTimeout(async () => {
     const r = await tmdb("/search/person", { query: q, language: LANG }).catch(() => ({ results: [] }));
-    $("#hopSug" + X).innerHTML = r.results.filter(p => !p.adult).slice(0, 5).map(p => `<div data-hs="${X}" data-id="${p.id}" data-name="${esc(p.name)}" data-img="${esc(p.profile_path || "")}">${p.profile_path ? `<img src="${IMG}w92${esc(p.profile_path)}" alt="">` : "👤"}${esc(p.name)}</div>`).join("");
+    $("#hopSug" + X).innerHTML = r.results.filter(p => !p.adult).slice(0, 5).map(p => `<div data-hs="${X}" data-id="${p.id}" data-name="${esc(p.name)}" data-img="${esc(p.profile_path || "")}">${p.profile_path ? `<img src="${IMG}${imgSz("w92")}${esc(p.profile_path)}" alt="">` : "👤"}${esc(p.name)}</div>`).join("");
   }, 350);
 }));
 $("#hopDlg").addEventListener("click", e => {
@@ -4423,8 +4443,8 @@ $("#hopGo").addEventListener("click", async () => {
     if (!path) { out.innerHTML = "<div class='hopres'>Mehr als 3 Schritte 🌌</div><div class='help' style='text-align:center'>Die beiden bewegen sich in ganz anderen Welten.</div>"; return; }
     const steps = (path.length - 1) / 2;
     out.innerHTML = `<div class="hopres">${steps === 1 ? "🎯 1 Schritt!" : `🔗 ${steps} Schritte`}</div><div class="hopchain">${path.map((x, i) => i % 2 === 0
-      ? `<div class="hp" style="animation-delay:${i * .25}s" data-hpid="${x.id}"><div class="ph" style="background-image:url('${x.img ? IMG + "w185" + esc(x.img) : ""}')"></div><b>${esc(x.name)}</b></div>`
-      : `<div class="ht" style="animation-delay:${i * .25}s" data-htk="${esc(x.k)}">↓ ${x.poster ? `<img src="${IMG}w92${esc(x.poster)}" alt="">` : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> ↓</div>`).join("")}</div>`;
+      ? `<div class="hp" style="animation-delay:${i * .25}s" data-hpid="${x.id}"><div class="ph" style="background-image:url('${x.img ? IMG + imgSz("w185") + esc(x.img) : ""}')"></div><b>${esc(x.name)}</b></div>`
+      : `<div class="ht" style="animation-delay:${i * .25}s" data-htk="${esc(x.k)}">↓ ${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> ↓</div>`).join("")}</div>`;
   } catch (e) { out.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 });
 
@@ -4481,13 +4501,13 @@ function renderCalendar(auto) {
     const d = new Date(start); d.setDate(start.getDate() + i); const ds = isoD(d);
     if (i >= 35 && d.getMonth() !== m) break;
     const ev = all.filter(e => e.date === ds);
-    html += `<div class="day${d.getMonth() !== m ? " out" : ""}${ds === today ? " today" : ""}">${d.getDate()}<div class="dots">${ev.slice(0, 4).map(e => e.auto && e.poster ? `<i style="background-image:url('${IMG}w92${esc(e.poster)}')"></i>` : `<i class="man"></i>`).join("")}</div></div>`;
+    html += `<div class="day${d.getMonth() !== m ? " out" : ""}${ds === today ? " today" : ""}">${d.getDate()}<div class="dots">${ev.slice(0, 4).map(e => e.auto && e.poster ? `<i style="background-image:url('${IMG}${imgSz("w92")}${esc(e.poster)}')"></i>` : `<i class="man"></i>`).join("")}</div></div>`;
   }
   $("#calGrid").innerHTML = html;
   const inMonth = all.filter(e => e.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`));
   $("#calList").innerHTML = inMonth.length ? inMonth.map(e => `<div class="ce" data-k="${esc(e.k || "")}">
       <span class="cd">${new Date(e.date).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}</span>
-      ${e.poster ? `<img src="${IMG}w92${esc(e.poster)}" alt="">` : `<span class="ph"></span>`}
+      ${e.poster ? `<img src="${IMG}${imgSz("w92")}${esc(e.poster)}" alt="">` : `<span class="ph"></span>`}
       <span><b>${esc(e.title || "")}</b><br><span class="note">${esc(e.note || "")}${e.auto ? "" : " · eigener Termin"}</span></span>
       ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`).join("")
     : "<div class='help'>Keine Termine in diesem Monat. Eigene Termine: im Titel auf 📅 tippen.</div>";
@@ -4525,7 +4545,7 @@ function addNews(n) {
   news = news.slice(0, 100);
   saveNews();
   if (state.opts.notify.push && typeof Notification !== "undefined" && Notification.permission === "granted") {
-    const opts = { body: n.text, icon: n.poster ? IMG + "w185" + n.poster : "icon-192.png", tag: nid };
+    const opts = { body: n.text, icon: n.poster ? IMG + imgSz("w185") + n.poster : "icon-192.png", tag: nid };
     navigator.serviceWorker?.ready.then(r => r.showNotification(n.title || "Streamingfilter", opts)).catch(() => { try { new Notification(n.title || "Streamingfilter", opts); } catch {} });
   }
 }
@@ -4534,7 +4554,7 @@ function renderNews() {
   $("#newsInfo").textContent = (last ? `Zuletzt geprüft: ${new Date(last).toLocaleString("de-DE")}. ` : "")
     + `Du folgst ${plural(Object.keys(follows.persons).length, "Person", "Personen")} und ${plural(Object.keys(follows.studios).length, "Studio", "Studios")} · ${plural(Object.keys(progress).length, "Serie", "Serien")} mit Fortschritt.`;
   $("#newsList").innerHTML = news.length ? news.map(n => `<div class="news${n.read ? "" : " unread"}" data-kind="${esc(n.kind)}" data-type="${esc(n.type)}" data-id="${n.id}">
-      ${n.poster ? `<img src="${IMG}w92${esc(n.poster)}" alt="">` : ""}
+      ${n.poster ? `<img src="${IMG}${imgSz("w92")}${esc(n.poster)}" alt="">` : ""}
       <div><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="when">${new Date(n.at).toLocaleDateString("de-DE")}</div></div></div>`).join("")
     : "<div class='help'>Noch nichts Neues. Folge Personen oder Studios (👤 bzw. 🏢), hake bei Serien Folgen ab oder merke dir Titel – dann melde ich hier, wenn sich etwas tut.</div>";
 }
@@ -4791,7 +4811,7 @@ async function openOpti() {
     if (!bg) break;
     const got = [...cover.get(bg)].filter(i => left.has(i)); got.forEach(i => left.delete(i)); plan.push({ g: bg, items: got.map(i => items[i]) });
   }
-  const logo = g => g.logo ? `<img src="${IMG}w92${esc(g.logo)}" alt="">` : "";
+  const logo = g => g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : "";
   body.innerHTML = `
     <div class="optnow"><div class="ring" style="--p:${pct(nowN)}"><b>${pct(nowN)}%</b></div><div>Mit deinen jetzigen Diensten kannst du <b>${nowN} von ${T}</b> gemerkten Titeln im Abo schauen.${none.length ? `<div class="note">${plural(none.length, "Titel gibt", "Titel gibt")} es gerade bei keinem Abo-Dienst – nur Leihen/Kaufen oder Kino.</div>` : ""}</div></div>
     <h3>🏆 Beste Kombi</h3>
@@ -4932,7 +4952,7 @@ async function openStory(year) {
   const cc = {}; yItems.forEach(s => (s.ctry || []).forEach(c => (cc[c] = (cc[c] || 0) + 1)));
   const ctry = Object.entries(cc).sort((a, b) => b[1] - a[1]);
   const mName = m => new Date(2000, m, 1).toLocaleDateString("de-DE", { month: "long" });
-  const poster = k => { const r = rec(k); return r.poster ? `style="background-image:url('${IMG}w342${esc(r.poster)}')"` : ""; };
+  const poster = k => { const r = rec(k); return r.poster ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(r.poster)}')"` : ""; };
   const num = n => `<span class="cnt" data-to="${n}">0</span>`;
   const first = ev[0], last = ev[ev.length - 1], dstr = t => new Date(t).toLocaleDateString("de-DE", { day: "numeric", month: "long" });
   const cards = [
@@ -4943,7 +4963,7 @@ async function openStory(year) {
     binge && binge[1] >= 3 ? `<div class="sk">Deine Binge-Serie</div><div class="sp" ${poster(binge[0])}></div><div class="st">${esc(rec(binge[0]).title || "")}</div><div class="ss">${num(binge[1])} Folgen in ${year}</div>` : "",
     `<div class="sk">Dein stärkster Monat</div><div class="st" style="font-size:40px">${mName(topM)}</div><div class="smonths">${months.map((n, i) => `<div class="${i === topM ? "top" : ""}" style="height:${n / Math.max(...months) * 100}%"><span>${mName(i).slice(0, 1)}</span></div>`).join("")}</div><div class="ss" style="margin-top:18px">${plural(days.length, "Tag", "Tage")} mit Film oder Serie${streak > 1 ? ` · längste Serie: <b>${streak} Tage</b> am Stück` : ""}</div>`,
     topRated ? `<div class="sk">Dein Highlight</div><div class="sp" ${poster(keyOf(topRated.type, topRated.id))}></div><div class="st">${esc(topRated.title)}</div><div class="ss" style="color:#ffd84d;font-size:24px">${"★".repeat(topRated.rating)}</div>` : "",
-    fav && fav.n >= 2 ? `<div class="sk">Am häufigsten gesehen</div><div class="sp round" ${fav.img ? `style="background-image:url('${IMG}w300${esc(fav.img)}')"` : ""}></div><div class="st">${esc(fav.name)}</div><div class="ss">in ${num(fav.n)} deiner Titel</div>` : "",
+    fav && fav.n >= 2 ? `<div class="sk">Am häufigsten gesehen</div><div class="sp round" ${fav.img ? `style="background-image:url('${IMG}${imgSz("w300")}${esc(fav.img)}')"` : ""}></div><div class="st">${esc(fav.name)}</div><div class="ss">in ${num(fav.n)} deiner Titel</div>` : "",
     ctry.length >= 2 ? `<div class="se">🌍</div><div class="sk">Einmal um die Welt</div><div class="sn">${num(ctry.length)}</div><div class="st">Länder</div><div class="flags">${ctry.slice(0, 6).map(([c]) => flagOf(c)).join("")}</div>` : "",
     `<div class="sk">Angefangen mit</div><div class="st">${esc(rec(first.k).title || "?")}</div><div class="ss">am ${dstr(first.t)}</div><div class="sk" style="margin-top:20px">Zuletzt</div><div class="st">${esc(rec(last.k).title || "?")}</div><div class="ss">am ${dstr(last.t)}</div>`,
     `<div class="se">🎬</div><div class="st" style="font-size:34px">Danke für ${year}!</div><div class="ss">${filmKeys.length} Filme · ${eps.length} Folgen · ca. ${hours} Std.${genres.length ? `<br>Lieblingsgenre: ${esc(genres[0][0])}` : ""}</div><button class="sbtn" data-share>📤 Teilen</button>`,
@@ -5018,7 +5038,7 @@ function posterColor(path) {
       } catch { res(null); }
     };
     img.onerror = () => res(null);
-    img.src = IMG + "w92" + path;
+    img.src = IMG + imgSz("w92") + path;
   });
 }
 function resetPosterTint() { const d = $("#detail"); d.classList.remove("pc"); d.style.removeProperty("--pc"); d.style.removeProperty("--accent"); }
@@ -5030,6 +5050,7 @@ async function tintDetail(k, path) {
 }
 $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; saveOpts(); applyMotion(); renderFxSub(); refreshFxViews(); });
 $("#optHaptics").addEventListener("change", e => { state.opts.haptics = e.target.checked; saveOpts(); if (e.target.checked) buzz(30); });
+$("#optSaver").addEventListener("change", e => { state.opts.imgSaver = e.target.value; saveOpts(); toast(saverOn() ? "📶 Kleinere Bilder sind jetzt aktiv" : "Bilder wieder in voller Größe"); });
 $("#optReduceMotion").addEventListener("change", e => { state.opts.reduceMotion = e.target.checked; saveOpts(); applyMotion(); });
 $("#optPosterColor").addEventListener("change", e => { state.opts.posterColor = e.target.checked; saveOpts(); if (!e.target.checked) resetPosterTint(); else if (detailKey && $("#detail").open) tintDetail(detailKey, detailCache.get(detailKey)?.poster_path); });
 
@@ -5053,12 +5074,12 @@ async function openEnsemble(k, d) {
     const a = -Math.PI / 2 + (j / list.length) * 2 * Math.PI + ri * .45, x = C + Math.cos(a) * R[ri], y = C + Math.sin(a) * R[ri];
     const name = p.name.split(" ").filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0] || p.name;
     nodes += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="pop person${p.n ? 1 : 0}" style="animation-delay:${(.15 + ri * .18 + j * .03).toFixed(2)}s" data-pid="${p.id}">
-      <circle r="17" class="eface"/>${p.img ? `<image href="${IMG}w92${esc(p.img)}" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : `<text class="ename" y="4">${esc(p.name[0])}</text>`}
+      <circle r="17" class="eface"/>${p.img ? `<image href="${IMG}${imgSz("w92")}${esc(p.img)}" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : `<text class="ename" y="4">${esc(p.name[0])}</text>`}
       <circle r="17" fill="none" stroke="${ri === 0 ? "var(--accent)" : "var(--line)"}" stroke-width="${ri === 0 ? 2.5 : 1}"/>
       ${p.n ? `<circle cx="13" cy="-12" r="7" class="ebad"/><text x="13" y="-9" class="ecnt">${p.n > 99 ? "99" : p.n}</text>` : ""}
       <text y="29" class="ename">${esc(name)}</text></g></g>`;
   }));
-  const poster = d?.poster_path ? `<image href="${IMG}w185${esc(d.poster_path)}" x="${C - 30}" y="${C - 45}" width="60" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensPclip)"/>` : `<circle cx="${C}" cy="${C}" r="30" class="eface"/>`;
+  const poster = d?.poster_path ? `<image href="${IMG}${imgSz("w185")}${esc(d.poster_path)}" x="${C - 30}" y="${C - 45}" width="60" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensPclip)"/>` : `<circle cx="${C}" cy="${C}" r="30" class="eface"/>`;
   const known = people.filter(p => p.n), top = people[0];
   body.innerHTML = `<div class="ens"><svg viewBox="0 0 444 444">
     <defs><clipPath id="ensClip"><circle r="17"/></clipPath><clipPath id="ensPclip"><rect x="${C - 30}" y="${C - 45}" width="60" height="90" rx="8"/></clipPath></defs>
@@ -5080,7 +5101,7 @@ async function openEnsemble(k, d) {
     const hits = [...p.hits].sort((a, b) => (b.year || "").localeCompare(a.year || ""));
     pop.innerHTML = `<button class="small x" data-ex>✕</button><b>${esc(p.name)}</b>
       <div class="note">${hits.length ? `Kennst du aus ${plural(hits.length, "Titel", "Titeln")}:` : "Von dieser Person hast du noch nichts gesehen."}</div>
-      ${hits.length ? `<div class="sprow">${hits.map(h => `<span data-ek="${h.k}">${h.poster ? `<img src="${IMG}w92${esc(h.poster)}" alt="">` : `<i class="noimg"></i>`}<small>${esc(h.title)}</small><small class="note">${esc(h.year || "")}</small></span>`).join("")}</div>` : ""}
+      ${hits.length ? `<div class="sprow">${hits.map(h => `<span data-ek="${h.k}">${h.poster ? `<img src="${IMG}${imgSz("w92")}${esc(h.poster)}" alt="">` : `<i class="noimg"></i>`}<small>${esc(h.title)}</small><small class="note">${esc(h.year || "")}</small></span>`).join("")}</div>` : ""}
       <div class="btnrow"><button class="small on" data-ep="${p.id}">Person öffnen ›</button></div>`;
     pop.style.animation = "none"; void pop.offsetWidth; pop.style.animation = "";
     pop.onclick = e => {
@@ -5140,7 +5161,7 @@ async function renderWall(flip = true) {
     const s = sepOf(x);
     if (s && s !== last) { html += `<div class="wsep">${sort === "color" ? `<i style="background:${HUE_COL[s] || "#888"}"></i>` : ""}${esc(s)}<small>${counts[s]}</small></div>`; last = s; }
     const d = flip ? "" : ` style="animation-delay:${Math.min(i, 60) * 12}ms"`;
-    html += x.poster ? `<img class="wp" loading="lazy" alt="${esc(x.title)}" src="${IMG}w185${esc(x.poster)}" data-k="${x.k}"${d}>` : `<div class="wp noimg" data-k="${x.k}"${d}>${esc(x.title)}</div>`;
+    html += x.poster ? `<img class="wp" loading="lazy" alt="${esc(x.title)}" src="${IMG}${imgSz("w185")}${esc(x.poster)}" data-k="${x.k}"${d}>` : `<div class="wp noimg" data-k="${x.k}"${d}>${esc(x.title)}</div>`;
   });
   g.innerHTML = html;
   if (before) g.querySelectorAll(".wp").forEach(el => {
@@ -5257,9 +5278,9 @@ async function renderDuel() {
     const run = x.w.type === "movie" ? (dd?.runtime ? `${dd.runtime} Min.` : "") : (dd?.number_of_seasons ? plural(dd.number_of_seasons, "Staffel", "Staffeln") : "");
     const gen = (dd?.genres || []).slice(0, 2).map(g => g.name).join(", ");
     const provs = uniqGroups(mineOf(x.info)).slice(0, 3);
-    return `<div class="dc" data-side="${side}"><div class="dp" style="background-image:url('${IMG}w342${esc(x.w.poster || dd?.poster_path || "")}')"></div>
+    return `<div class="dc" data-side="${side}"><div class="dp" style="background-image:url('${IMG}${imgSz("w342")}${esc(x.w.poster || dd?.poster_path || "")}')"></div>
       <div class="dt">${esc(x.w.title)}</div><div class="dm">${esc([x.w.year || (dd?.release_date || dd?.first_air_date || "").slice(0, 4), run].filter(Boolean).join(" · "))}${dd?.vote_average ? ` · ★ ${fmt1(dd.vote_average)}` : ""}<br>${esc(gen)}</div>
-      <div class="dprov">${provs.map(g => g.logo ? `<img src="${IMG}w92${esc(g.logo)}" alt="" title="${esc(g.name)}">` : "").join("")}</div></div>`;
+      <div class="dprov">${provs.map(g => g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="" title="${esc(g.name)}">` : "").join("")}</div></div>`;
   };
   body.innerHTML = `<div class="duelhead"><b>${rn}</b>Duell ${Math.floor(d.i / 2) + 1} von ${Math.floor(n / 2)}</div>
     <div class="duel">${card(a, da, 0)}<div class="vs">VS</div>${card(b, db, 1)}</div>
@@ -5281,7 +5302,7 @@ function duelWinner(x) {
   const k = keyOf(x.w.type, x.w.id), beat = duel.path.filter(p => p.win === x.w.title).map(p => p.lose);
   const conf = Array.from({ length: 26 }, (_, i) => `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * .8).toFixed(2)}s">${["🎉", "⭐", "🍿", "✨", "🎬"][i % 5]}</i>`).join("");
   $("#duelBody").innerHTML = `<div class="duelwin"><div class="confetti">${conf}</div><div class="trophy">🏆</div><div class="sk" style="color:var(--muted);letter-spacing:.1em;font-size:12px">HEUTE SCHAUST DU</div>
-    <div class="dp" style="background-image:url('${IMG}w342${esc(x.w.poster || "")}')"></div><h3>${esc(x.w.title)}</h3>
+    <div class="dp" style="background-image:url('${IMG}${imgSz("w342")}${esc(x.w.poster || "")}')"></div><h3>${esc(x.w.title)}</h3>
     <div class="duelpath">${beat.length ? `hat ${beat.map(esc).join(", ")} geschlagen` : ""}</div>
     <div class="actions" style="justify-content:center"><button class="small" data-dw="again">🔁 Nochmal</button><button class="on" data-dw="open">▶ Ansehen</button></div></div>`;
   $("#duelBody").style.position = "relative";
@@ -5641,11 +5662,11 @@ $("#spaceDlg").addEventListener("click", e => {
 window.addEventListener("resize", () => { if (!$("#spaceDlg").open) return; const r = $("#spStage").getBoundingClientRect(); SP.W = r.width; SP.H = r.height; spCam(); });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && $("#spaceDlg").open) spKick(); });
 // kleine Bausteine
-const spImg = (path, size = "w185") => path ? `<img src="${IMG}${size}${esc(path)}" alt="" loading="lazy" draggable="false">` : "";
-const spTitleHTML = (t, label = true) => `<div class="spf">${spImg(t.poster) || `<span class="spi">${esc((t.title || "?")[0])}</span>`}</div>${seen[t.k] ? '<b class="spb ok">✓</b>' : watch[t.k] ? '<b class="spb st">★</b>' : ""}${label ? `<span class="spl">${esc(t.title)}</span>` : ""}`;
+const spImg = (path, size = "w154") => path ? `<img src="${IMG}${imgSz(size, true)}${esc(path)}" alt="" loading="lazy" draggable="false">` : "";
+const spTitleHTML = (t, label = true, size) => `<div class="spf">${spImg(t.poster, size) || `<span class="spi">${esc((t.title || "?")[0])}</span>`}</div>${seen[t.k] ? '<b class="spb ok">✓</b>' : watch[t.k] ? '<b class="spb st">★</b>' : ""}${label ? `<span class="spl">${esc(t.title)}</span>` : ""}`;
 const spTitleCls = t => `t${seen[t.k] ? " seen" : ""}${watch[t.k] ? " wl" : ""}`;
 function spTitlePop(t, extra = "") {
-  spPop(`<div class="spp">${t.poster ? `<img src="${IMG}w185${esc(t.poster)}" alt="">` : ""}<div><b>${esc(t.title)}</b>
+  spPop(`<div class="spp">${t.poster ? `<img src="${IMG}${imgSz("w185")}${esc(t.poster)}" alt="">` : ""}<div><b>${esc(t.title)}</b>
     <div class="note">${[t.year, t.type === "tv" ? "Serie" : "Film", t.vote ? "★ " + t.vote.toFixed(1) : "", t.votes ? t.votes.toLocaleString("de-DE") + " Stimmen" : ""].filter(Boolean).join(" · ")}</div>
     <div class="note">${seen[t.k] ? "👁 gesehen" : watch[t.k] ? "★ auf deiner Merkliste" : ""}${t.mine === true ? `${seen[t.k] || watch[t.k] ? " · " : ""}▶ auf deinen Diensten` : ""}</div>${extra}
     <div class="btnrow"><button class="small on" data-spa="open" data-k="${t.k}">Öffnen ›</button></div></div></div>`);
@@ -5708,7 +5729,7 @@ function solarBuild() {
   }
   titles.forEach((t, i) => {
     const a = i * 2.39996, d = 120 + i * 4;
-    const n = spNode({ id: t.k, x: Math.cos(a) * d, y: Math.sin(a) * d, r: 11 + 19 * Math.sqrt(t.votes / maxV), cls: spTitleCls(t) + (t.mine ? " mine" : ""), html: spTitleHTML(t, t.votes / maxV > (titles.length > 50 ? .3 : .18) || titles.length < 20) });
+    const n = spNode({ id: t.k, x: Math.cos(a) * d, y: Math.sin(a) * d, r: 11 + 19 * Math.sqrt(t.votes / maxV), cls: spTitleCls(t) + (t.mine ? " mine" : ""), html: spTitleHTML(t, t.votes / maxV > (titles.length > 50 ? .3 : .18) || titles.length < 20, 11 + 19 * Math.sqrt(t.votes / maxV) < 20 ? "w92" : "w154") });
     n.t = t;
   });
   solarChips();
@@ -5765,7 +5786,7 @@ async function solarGroup(g, first) {
 function solarTap(n) {
   if (n.id === "sun") { n.el.classList.remove("boing"); void n.el.offsetWidth; n.el.classList.add("boing"); SP.nodes.forEach(m => { if (m !== n) { const d = Math.hypot(m.x, m.y) || 1; m.vx += m.x / d * 14; m.vy += m.y / d * 14; } }); spKick(); return; }
   if (n.moon) { const key = n.id.slice(5), list = solar.titles.filter(t => SP.links.some(l => l.a === n && l.b.t === t));
-    spPop(`<b>${esc(key)}</b> <span class="note">${plural(list.length, "Titel", "Titel")} · ${list.filter(t => seen[t.k]).length} gesehen</span><div class="sprow">${list.slice(0, 30).map(t => `<span data-spa="open" data-k="${t.k}">${t.poster ? `<img src="${IMG}w92${esc(t.poster)}" alt="">` : ""}<small>${esc(t.title)}</small></span>`).join("")}</div>`); return; }
+    spPop(`<b>${esc(key)}</b> <span class="note">${plural(list.length, "Titel", "Titel")} · ${list.filter(t => seen[t.k]).length} gesehen</span><div class="sprow">${list.slice(0, 30).map(t => `<span data-spa="open" data-k="${t.k}">${t.poster ? `<img src="${IMG}${imgSz("w92")}${esc(t.poster)}" alt="">` : ""}<small>${esc(t.title)}</small></span>`).join("")}</div>`); return; }
   if (n.t) spTitlePop(n.t, n.t.char ? `<div class="note">als ${esc(n.t.char)}</div>` : n.t.role && n.t.role !== "Schauspiel" ? `<div class="note">${esc(n.t.role)}</div>` : "");
 }
 function solarAct(a, b) {
@@ -5871,7 +5892,7 @@ function snetTap(n) {
   const p = n.pp; if (!p) return;
   const s = snet, eps = n.cnt || [], seasons = [...new Set(eps.map(k => Math.floor(k / 1000)))];
   const kn = p.known || [];
-  spPop(`<div class="spp">${p.img ? `<img src="${IMG}w185${esc(p.img)}" alt="">` : ""}<div><b>${esc(p.name)}</b>${p.char ? `<div class="note">als <b>${esc(p.char)}</b></div>` : ""}
+  spPop(`<div class="spp">${p.img ? `<img src="${IMG}${imgSz("w185")}${esc(p.img)}" alt="">` : ""}<div><b>${esc(p.name)}</b>${p.char ? `<div class="note">als <b>${esc(p.char)}</b></div>` : ""}
     <div class="note">${plural(eps.length, "Folge", "Folgen")} bis Staffel ${s.upTo} · Staffel ${ranges(seasons)}${eps.length ? ` · erste Folge ${epName(eps[0])}` : ""}</div>
     <div class="note">${[...p.regS].length ? "⭐ Hauptbesetzung in Staffel " + ranges([...p.regS].sort((a, b) => a - b)) : "Gastrolle"}</div>
     ${kn.length ? `<div class="note">👁 kennst du aus: ${kn.slice(0, 5).map(x => esc(x.title)).join(" · ")}${kn.length > 5 ? " …" : ""}</div>` : ""}
@@ -5946,7 +5967,7 @@ function galTap(n) {
   const r = n.g0;
   if (!r) { n.el.classList.remove("boing"); void n.el.offsetWidth; n.el.classList.add("boing"); return; }
   const days = Math.round((Date.now() - r.last) / 86400000);
-  spPop(`<div class="spp">${r.poster ? `<img src="${IMG}w185${esc(r.poster)}" alt="">` : ""}<div><b>${esc(r.title)}</b>
+  spPop(`<div class="spp">${r.poster ? `<img src="${IMG}${imgSz("w185")}${esc(r.poster)}" alt="">` : ""}<div><b>${esc(r.title)}</b>
     <div class="note">${r.st.watched}/${r.st.aired} Folgen · ${Math.round(r.st.watched / r.st.aired * 100)}%${r.st.next ? ` · weiter mit <b>S${r.st.next.s}E${r.st.next.e}</b>` : ""}</div>
     <div class="note">zuletzt ${days < 1 ? "heute" : days < 2 ? "gestern" : `vor ${days} Tagen`} geschaut${["Ended", "Canceled"].includes(r.status) ? " · abgeschlossen" : ""}</div>
     <div class="btnrow"><button class="small on" data-spa="open" data-k="${r.k}">Weiterschauen ›</button></div></div></div>`);
@@ -6215,7 +6236,7 @@ function drawCompRes() {
   const c = comp;
   // Punkte im Feld: leicht gestreut, damit gleiche Genre-Mischungen nicht aufeinander liegen
   $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
-    return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}w92${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
+    return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
   $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
 }
 (() => {
@@ -6249,7 +6270,7 @@ async function loadKnown(k) {
     return hits.length ? { p, hits } : null;
   });
   const list = res.filter(Boolean).slice(0, 5);
-  const html = list.length ? `<span class="kh">👁 Kennst du aus</span>` + list.map(x => `<button class="kp" data-act="kperson" data-pid="${x.p.id}"><b>${esc(x.p.name)}</b> <span>${esc(x.hits.slice(0, 2).map(h => h.title).join(", "))}${x.hits.length > 2 ? ` +${x.hits.length - 2}` : ""}</span></button>`).join("") : "";
+  const html = list.length ? `<button class="kh small" data-act="known"><i class="eye">👁</i> Kennst du aus … <b>${list.length}</b> <span class="kar">▾</span></button><div class="kl">` + list.map(x => `<button class="kp" data-act="kperson" data-pid="${x.p.id}"><b>${esc(x.p.name)}</b> <span>${esc(x.hits.slice(0, 2).map(h => h.title).join(", "))}${x.hits.length > 2 ? ` +${x.hits.length - 2}` : ""}</span></button>`).join("") + `</div>` : "";
   knownCache.set(k, html);
   if (detailKey === k && $("#dKnown")) $("#dKnown").innerHTML = html;
 }
@@ -6271,6 +6292,7 @@ const isRM = () => state.opts.reduceMotion ?? sysRM.matches;
 const FX = [
   ["dna", "🌈 Genre-Streifen unten am Poster", true],
   ["gtext", "🖍 Genre-Namen auf den Karten in Genre-Farbe", true],
+  ["dgen", "🖍 Genres im Titel-Fenster in Genre-Farbe", true],
   ["known", "👁 „Kennst du aus …“ im Titel-Fenster", true],
   ["bounce", "🫧 Federnde Knöpfe, Glühen, sanft öffnende Fenster", true],
   ["glide", "🧭 Gleitende Reiter-Markierung & hochzählende Zahlen", true],
@@ -6284,7 +6306,7 @@ function applyMotion() {
   const rm = isRM(), h = document.documentElement;
   h.classList.toggle("rm", rm);
   h.classList.toggle("amb", fx("ambient") && !rm);
-  ["bounce", "glide", "dna", "gtext"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (n === "dna" || n === "gtext" || !rm)));
+  ["bounce", "glide", "dna", "gtext", "dgen"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (["dna", "gtext", "dgen"].includes(n) || !rm)));
 }
 function renderFxSub() {
   const box = $("#fxSub"); if (!box) return;
@@ -6429,7 +6451,7 @@ function stdTools() {
 }
 function openStudioDlg(s) {
   stdS = { s, page: 0, mine: state.opts.moreMine !== false, run: (stdS?.run || 0) + 1, keys: new Set() };
-  $("#stdTitle").innerHTML = `${s.logo ? `<img src="${IMG}w185${esc(s.logo)}" alt="">` : ""}${esc(s.name)}`;
+  $("#stdTitle").innerHTML = `${s.logo ? `<img src="${IMG}${imgSz("w185")}${esc(s.logo)}" alt="">` : ""}${esc(s.name)}`;
   stdTools();
   $("#stdGrid").innerHTML = skelHTML(); $("#stdStatus").textContent = ""; $("#stdMore").hidden = true;
   raiseDlg($("#studioDlg")); $(".stdbody").scrollTop = 0;
@@ -6473,6 +6495,10 @@ $("#studioDlg").addEventListener("click", e => {
 $("#studioDlg").addEventListener("close", () => { stdS = null; $("#stdGrid").innerHTML = ""; });
 
 const WHATSNEW = {
+  "3.3.2": ["🖍 Genres im Titel-Fenster stehen in ihrer Genre-Farbe (in ⚙ → Farbe abschaltbar)",
+    "👁 „Kennst du aus …“ ist eingeklappt – antippen, das Auge blinzelt und klappt auf",
+    "📶 Kleinere Bilder bei mobilen Daten: Poster laden mit einem Drittel der Datenmenge (⚙ → Farbe: automatisch, immer oder nie)",
+    "⚡ Schneller: App startet aus dem Speicher, Update-Prüfung lädt nur noch ein paar Bytes, Titelbilder erst beim Wischen"],
   "3.3.1": ["⚙ → Farbe: ✨ ein Hauptschalter für alle Effekte (aus = schlichtes Design) und jeder Effekt einzeln · 🌈 Genre-Farben selbst wählen",
     "✈️ Poster-Flug und 🕯 Ambiente sind jetzt standardmäßig aus, das Ambiente erscheint nur noch auf dem ersten Bild · Titel-Fenster öffnet schneller",
     "📺 Fortschritt wieder wie früher (Bewertungs-Farben bleiben in 🟩 Folgen-Heatmap) · Karriere-Kurve wieder ohne Zusatz-Liste",
@@ -6764,8 +6790,8 @@ if (isWeb) {
     if (Date.now() - lastUpdCheck < 10 * 60000) return;
     lastUpdCheck = Date.now();
     try {
-      const txt = await (await fetch("./index.html?u=" + Date.now(), { cache: "no-store" })).text();
-      const m = txt.match(/const VERSION = "([\d.]+)"/);
+      const j = await (await fetch("./version.json?u=" + Date.now(), { cache: "no-store" })).json();
+      const m = j?.version ? [0, j.version] : null;
       if (m && cmpVer(m[1], VERSION) > 0) { $("#updBar").textContent = `🆕 Version ${m[1]} ist da – antippen zum Neuladen`; $("#updBar").hidden = false; }
     } catch {}
   }
@@ -6795,7 +6821,7 @@ function renderProviderList() {
   const row = g => `
       <label class="prov">
         <input type="checkbox" value="${esc(g.key)}" ${g.ids.some(id => chosen.has(id)) ? "checked" : ""}>
-        <img src="${IMG}w92${esc(g.logo)}" alt="" loading="lazy">
+        <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="" loading="lazy">
         <span>${esc(g.name)}${g.ids.length > 1 ? ' <span class="note">(+ mit Werbung)</span>' : ""}</span>
       </label>`;
   $("#provList").innerHTML = provSnap.map(([title, gs]) => {
@@ -6818,6 +6844,7 @@ function renderLook() {
   $("#optFx").checked = state.opts.fx !== false; renderFxSub(); renderGcols();
   $("#optHaptics").checked = state.opts.haptics !== false;
   $("#optReduceMotion").checked = isRM();
+  $("#optSaver").value = state.opts.imgSaver || "auto";
   $("#accentPick").innerHTML = Object.entries(ACCENTS).map(([k, [c, n]]) =>
     `<button data-accent="${k}" class="${state.opts.accent === k ? "on" : ""}" style="background:${c}" title="${n}" aria-label="${n}"></button>`).join("");
   $("#iconPick").innerHTML = Object.entries(ICONS).map(([k, n]) =>

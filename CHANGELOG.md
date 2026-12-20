@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.3.2 – Farbige Genres & Datensparen
+- **🖍 Genres im Titel-Fenster farbig:** Unter dem Titel stehen die Genres in derselben Farbe wie ihr Streifen am Poster. Eigener Schalter unter ✨ Lebendiges Design.
+- **👁 „Kennst du aus …“ eingeklappt:** Zeigt nur noch, wie viele Leute du kennst. Antippen klappt auf, das Auge blinzelt und schaut sich um.
+- **📶 Kleinere Bilder** (⚙ → 🎨 Farbe, Standard „automatisch bei mobilen Daten“): Poster auf Karten in w185 statt w342 (ca. 11 statt 37 KB), Bilder im Sonnensystem, Pfad usw. in w92 (ca. 4 KB), Titelbilder oben in w300 statt w780. Greift automatisch bei mobilen Daten und im Datensparmodus des Handys, oder immer bzw. nie.
+- **⚡ Weniger Daten, schneller Start** (gemessen mit simuliertem 3G/4G):
+  - Die App startet sofort aus dem Speicher des Handys und holt eine neue Fassung im Hintergrund (vorher bei jedem Start ~150 KB aus dem Netz, bevor etwas zu sehen war).
+  - Die Update-Prüfung liest nur noch die kleine Datei `version.json` statt der ganzen App (~150 KB weniger pro Start und Rückkehr in die App). Alte, angesammelte Kopien im App-Speicher werden aufgeräumt.
+  - Titelbilder oben im Titel-Fenster: nur das erste wird sofort geladen, die anderen erst beim Wischen (~110 KB weniger pro geöffnetem Titel).
+  - Sonnensystem, Pfad & Co.: kleine Kreise laden die kleinste Bildgröße.
+
+---
+
 ## v3.3.1 – Feinschliff nach Feedback
 - **✨ Effekte einzeln schaltbar** (⚙ → 🎨 Farbe & App-Symbol): Der Hauptschalter „Lebendiges Design“ schaltet alles ab, was mit v3.3 an Effekten dazukam (schlichtes Design wie vorher). Darunter lässt sich jeder Effekt einzeln an- und abschalten: Genre-Streifen, Genre-Namen in Farbe, „Kennst du aus …“, federnde Knöpfe/Glühen, Reiter-Gleiter/Zählen, Platzhalter, Konfetti, Poster-Flug, Genre-Ambiente.
 - **Standardmäßig aus:** ✈️ Poster-Flug und 🕯 Genre-Ambiente. Das Ambiente erscheint nur noch auf dem ersten Bild und verschwindet, sobald du durch die Bilder wischst.
