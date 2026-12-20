@@ -5,6 +5,24 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.3.1 – Feinschliff nach Feedback
+- **✨ Effekte einzeln schaltbar** (⚙ → 🎨 Farbe & App-Symbol): Der Hauptschalter „Lebendiges Design“ schaltet alles ab, was mit v3.3 an Effekten dazukam (schlichtes Design wie vorher). Darunter lässt sich jeder Effekt einzeln an- und abschalten: Genre-Streifen, Genre-Namen in Farbe, „Kennst du aus …“, federnde Knöpfe/Glühen, Reiter-Gleiter/Zählen, Platzhalter, Konfetti, Poster-Flug, Genre-Ambiente.
+- **Standardmäßig aus:** ✈️ Poster-Flug und 🕯 Genre-Ambiente. Das Ambiente erscheint nur noch auf dem ersten Bild und verschwindet, sobald du durch die Bilder wischst.
+- **🌈 Genre-Farben:** Genre-Namen auf den Karten (Listenansicht) stehen in der Farbe ihres Streifens. Unter „Genre-Farben ansehen & ändern“ steht, welche Farbe zu welchem Genre gehört, und jede Farbe lässt sich ändern.
+- **Schneller:** Fenster gleiten kürzer auf (0,2 s), „Kennst du aus …“ lädt erst nach den wichtigen Daten und mit weniger Abfragen.
+- **📺 Fortschritt wieder getrennt:** Folgen abhaken sieht wieder aus wie vor v3.3. Die Bewertungs-Farben gibt es weiterhin in „🟩 Folgen-Heatmap“.
+- **Karriere-Kurve:** Die Liste „Noch nicht gesehen“ und die goldenen Punkte sind wieder raus.
+- **🖼 Poster-Wand direkt in der Seite** statt im eigenen Fenster. Sie bleibt eingeschaltet (getrennt für Merkliste und Gesehen), bis du wieder auf 🖼 tippst.
+- **▶ Als Nächstes zuklappbar:** Antippen klappt die Leiste zu (das Dreieck dreht sich), die App merkt es sich.
+- **🪐 Serien-Galaxie** zeigt nur die Serien des gerade gewählten Merkliste-Filters (z. B. 🎌 Anime oder eine eigene Liste).
+- **🏢 Gefolgte Studios im Personen-Reiter** öffnen sich als eigenes Fenster mit Titeln, 🌞 Sonnensystem, Folgen, Anpinnen und 🌐 Alle. Zurück führt wieder zu den Personen.
+- **Behoben:** Studios wie Ghibli zeigten mit strengem Sprachfilter nichts, weil ihre Titel japanisch sind. Der Sprachfilter gilt in Studios jetzt nicht mehr.
+- **Sonnensystem:** Der Knopf für die Titelzahl heißt jetzt „🔢 40 Titel · auf 80 erweitern“ bzw. „zurück auf 40“ und ist von den Gruppen abgesetzt.
+- **Anbieter-Links:** Unter jedem Logo steht, was passiert: „▶ direkt“ (grün unterstrichen, öffnet den Titel in der App), „Suche“ (wellig, sucht beim Anbieter) oder „Liste“ (gepunktet, JustWatch-Übersicht). Mit Legende darunter.
+- **Entdeckungspfad:** Die Zeile unten erklärt jetzt ✓, ★ und den Rand (= läuft auf deinen Diensten).
+
+---
+
 ## v3.3 – Mehr Leben
 - **👁 Kennst du aus …:** Unter den Knöpfen im Titel-Fenster steht, aus welchen deiner gesehenen (oder angefangenen) Titel du Leute aus der Besetzung kennst. Antippen öffnet die Person.
 - **✨ Karriere-Kurve 2.0:** Pro Jahr leuchtet der beste noch nicht gesehene Titel golden auf, darunter stehen bis zu 8 davon als Knöpfe zum Öffnen.

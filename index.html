@@ -476,32 +476,35 @@
   .known .kh { color: var(--muted); }
   .known .kp { padding: 3px 9px; border-radius: 999px; font-size: 12px; text-align: left; line-height: 1.25; }
   .known .kp span { color: var(--muted); font-size: 11px; }
-  circle.chl { fill: #ffe9a0; fill-opacity: 1; stroke: #ffd54a; stroke-width: 1.5; filter: drop-shadow(0 0 3px #ffd54a); animation: chlp 1.9s ease-in-out infinite; }
-  @keyframes chlp { 50% { stroke-width: 5; stroke-opacity: .25; } }
-  .cleg i.chl { background: #ffe9a0; box-shadow: 0 0 5px #ffd54a; }
-  .chls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0 2px; font-size: 12px; }
-  .chls .small { border-color: #ffd54a88; }
-  .chls .small span { color: var(--muted); }
-  .ep.hx { background: color-mix(in srgb, #fff var(--w), color-mix(in srgb, var(--accent) var(--h), #07080b)); border-color: transparent; color: #ffffffb0; position: relative; }
-  .ep.hx.lt { color: #0a0b0ecc; }
-  .ep.hx.nr { background: transparent; border: 1px dashed #ffffff40; }
-  .ep.hx.w { box-shadow: inset 0 0 0 2px #fff; font-weight: 700; }
-  .ep.hx.w::after { content: "✓"; position: absolute; top: -5px; right: -4px; font-size: 9px; line-height: 13px; width: 13px; height: 13px; border-radius: 50%; background: #fff; color: #0a0b0e; font-weight: 700; }
-  .hxleg { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); margin: 2px 0 6px; }
-  .hxleg .ep { width: 30px; height: 20px; font-size: 10px; pointer-events: none; font-style: normal; display: inline-grid; place-items: center; }
-  .hxleg .small { margin-left: auto; }
-  .dna { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; z-index: 2; }
+  .dna { display: none; } .fx-dna .dna { display: flex; } .dna { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; display: flex; z-index: 2; }
   .dna i { flex: 1; }
+  .fx-gtext .lx.gen span { color: var(--gc); }
+  .nextbar .nxh { cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .nextbar .tri { display: inline-block; font-style: normal; rotate: 90deg; transition: rotate .25s; margin-right: 4px; }
+  .nextbar.closed .tri { rotate: 0deg; } .nextbar.closed .nxrow { display: none; }
+  .hero.moved .ambfx { opacity: 0; transition: opacity .4s; }
+  .wallin .wgrid { overflow: visible; padding: 3px 0 30px; } .wallin .wsort { padding: 0 0 8px; } .wallin .wbar { display: flex; align-items: center; gap: 8px; } .wallin .wbar .wsort { flex: 1; min-width: 0; } .wallin .wz { display: flex; gap: 6px; flex: none; padding-bottom: 8px; }
+  .provlinks .lk { font-size: 10px; text-decoration-thickness: 1.5px; text-underline-offset: 2px; color: var(--muted); }
+  .provlinks .lk.deep { color: var(--good); text-decoration: underline solid var(--good); }
+  .provlinks .lk.jw { text-decoration: underline dotted; }
+  .provlinks .lk.srch { text-decoration: underline wavy; }
+  .provleg { font-size: 11px; color: var(--muted); margin: -2px 0 6px; }
+  .provleg b { font-weight: 500; text-underline-offset: 2px; text-decoration-thickness: 1.5px; }
+  .fxsub { margin: 4px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--line); display: grid; gap: 2px; }
+  .fxsub.off { opacity: .45; pointer-events: none; }
+  .gcols { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; margin-top: 8px; }
+  .gcols label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .gcols input[type=color] { width: 30px; height: 24px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: none; }
   /* v3.3 B Bewegung */
-  button, a.btnlink { transition: scale .45s cubic-bezier(.34,1.9,.5,1), background-color .2s, border-color .2s, box-shadow .3s; }
-  button:active:not(:disabled), a.btnlink:active { scale: .92; transition-duration: .07s; }
-  .card { transition: scale .45s cubic-bezier(.34,1.7,.5,1), box-shadow .3s; }
-  .card:active { scale: .965; transition-duration: .1s; box-shadow: 0 0 0 1px var(--accent), 0 0 24px -6px var(--accent); }
-  button.on { box-shadow: 0 0 14px -3px color-mix(in srgb, var(--accent) 80%, transparent); }
-  #detail.pc .pthumb { box-shadow: 0 8px 30px -6px var(--accent); }
-  .progbar div, .impbar div { box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent); }
-  dialog[open]:not(#spaceDlg):not(#storyDlg) { animation: dlgin .34s cubic-bezier(.3,1.35,.5,1); }
-  @keyframes dlgin { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+  .fx-bounce button, .fx-bounce a.btnlink { transition: scale .45s cubic-bezier(.34,1.9,.5,1), background-color .2s, border-color .2s, box-shadow .3s; }
+  .fx-bounce button:active:not(:disabled), .fx-bounce a.btnlink:active { scale: .92; transition-duration: .07s; }
+  .fx-bounce .card { transition: scale .45s cubic-bezier(.34,1.7,.5,1), box-shadow .3s; }
+  .fx-bounce .card:active { scale: .965; transition-duration: .1s; box-shadow: 0 0 0 1px var(--accent), 0 0 24px -6px var(--accent); }
+  .fx-bounce button.on { box-shadow: 0 0 14px -3px color-mix(in srgb, var(--accent) 80%, transparent); }
+  .fx-bounce #detail.pc .pthumb { box-shadow: 0 8px 30px -6px var(--accent); }
+  .fx-bounce .progbar div, .fx-bounce .impbar div { box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 70%, transparent); }
+  .fx-bounce dialog[open]:not(#spaceDlg):not(#storyDlg) { animation: dlgin .2s ease-out; }
+  @keyframes dlgin { from { opacity: 0; transform: translateY(10px); } }
   .flyp { position: absolute; z-index: 50; transform-origin: 0 0; background: #262a34 center/cover no-repeat; pointer-events: none; box-shadow: 0 14px 40px #000b; border-radius: 10px; }
   #detail.flying { overflow: visible; }
   .skel { background: var(--card); border-radius: 10px; overflow: hidden; pointer-events: none; }
@@ -513,8 +516,8 @@
   .cfx { position: fixed; inset: 0; z-index: 99; }
   .tabs { position: relative; }
   .tabs button { position: relative; z-index: 1; }
-  .tabs.gl button.on { background: transparent; border-color: transparent; box-shadow: none; }
-  .tglide { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; opacity: 0;
+  .fx-glide .tabs.gl button.on { background: transparent; border-color: transparent; box-shadow: none; }
+  .tglide { display: none; } .fx-glide .tglide { display: block; } .tglide { position: absolute; z-index: 0; left: 0; top: 0; border-radius: 8px; background: var(--accent); pointer-events: none; opacity: 0;
     box-shadow: 0 0 16px -4px var(--accent); transition: left .5s cubic-bezier(.34,1.45,.55,1), width .5s cubic-bezier(.34,1.45,.55,1), opacity .2s; }
   .rm *:not(.sbars *), .rm *:not(.sbars *)::before, .rm *:not(.sbars *)::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .001s !important; scroll-behavior: auto !important; }
   /* v3.3 C Genre-Ambiente */
@@ -673,8 +676,11 @@
   .sprow { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 4px; }
   .sprow span { flex: none; width: 64px; text-align: center; cursor: pointer; } .sprow img { width: 64px; border-radius: 6px; display: block; } .sprow small { font-size: 10px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .enssum .note { display: block; margin-top: 4px; }
-  #wallDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
   .wall { height: 100%; display: flex; flex-direction: column; }
+  #spChips .capb { border-style: dashed; margin-left: 8px; }
+  #studioDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
+  .stdbody { flex: 1; overflow-y: auto; padding: 4px 12px 30px; } .stdbody #stdMore { display: block; margin: 12px auto; }
+  #stdTitle img { height: 22px; max-width: 90px; object-fit: contain; vertical-align: middle; margin-right: 6px; background: #fff; border-radius: 4px; padding: 2px 4px; }
   .wtop { display: flex; align-items: center; gap: 10px; padding: 10px 12px 4px; }
   .wtop h2 { flex: 1; margin: 0; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wtop .wz { display: flex; gap: 6px; }
@@ -928,7 +934,7 @@
       <select id="listSort" title="Sortierung"></select>
       <button class="icon" id="listRev" data-help="Sortier-Richtung umdrehen"></button>
       <button class="icon push" id="btnGalaxy" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut.">🪐</button>
-      <button class="icon" id="btnWall" data-help="Poster-Wand: alle Poster als große Wand – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen.">🖼</button>
+      <button class="icon" id="btnWall" data-help="Poster-Wand an/aus: alle Poster als große Wand direkt hier – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen. Bleibt eingeschaltet, bis du wieder tippst.">🖼</button>
       <button class="icon" id="btnLayout2" data-help="Ansicht umschalten: Kacheln oder kompakte Liste (kleines Bild, Titel, Infos) – gut zum Durchscrollen.">☰</button>
     </div>
   </div>
@@ -1068,7 +1074,9 @@
       <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
       <div class="accents" id="accentPick"></div>
       <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
-      <label class="tog" data-help="Gruselnebel bei Horror, Sterne bei Sci-Fi, Goldfunkeln bei Fantasy … dezent im Bild oben im Titel-Fenster"><input type="checkbox" id="optAmbient"> 🕯 Genre-Ambiente im Titel-Fenster</label>
+      <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
+      <div class="fxsub" id="fxSub"></div>
+      <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
       <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
       <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
       <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
@@ -1238,12 +1246,11 @@
     <div id="compBody"></div>
   </div>
 </dialog>
-<dialog id="wallDlg">
+<dialog id="studioDlg">
   <div class="wall">
-    <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="wallTitle">🖼 Poster-Wand</h2>
-      <span class="wz"><button class="icon" data-wz="1" title="Kleiner">−</button><button class="icon" data-wz="-1" title="Größer">＋</button></span></div>
-    <div class="wsort chips" id="wallSort"></div>
-    <div class="wgrid" id="wallGrid"></div>
+    <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="stdTitle"></h2><span class="wz" id="stdTools"></span></div>
+    <div class="wsort chips" id="stdChips"></div>
+    <div class="stdbody"><div class="grid" id="stdGrid"></div><div class="help" id="stdStatus"></div><button id="stdMore" hidden>Weitere laden</button></div>
   </div>
 </dialog>
 <dialog id="spaceDlg">
@@ -1354,7 +1361,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.3";
+const VERSION = "3.3.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1892,7 +1899,7 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
       const infos = opts.noProv ? items.map(() => null) : await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
       if (run !== state.run) return;
       const rows = [];
-      const lf = langOn();
+      const lf = !opts.noLang && langOn();
       items.forEach((it, i) => {
         const r = (lf && langOut(it)) ? "lang" : keep({ it, info: infos[i] });
         if (r === true) rows.push({ it, info: infos[i] });
@@ -1960,6 +1967,10 @@ function posterHint(type, d) {
   const dig = (de?.release_dates || []).filter(r => r.type === 4).map(r => r.release_date.slice(0, 10)).find(x => { const n = daysUntil(x); return n >= 0 && n <= 45; });
   return dig ? { text: `Digital in ${daysUntil(dig)} T.` } : null;
 }
+function genreSpans(it) {
+  const list = genreCache[it.type] || [];
+  return it.genres.map(id => { const n = list.find(g => g.id === id)?.name; return n ? `<span style="--gc:${genreCol(id) || "inherit"}">${esc(n)}</span>` : ""; }).filter(Boolean).slice(0, 3).join(", ");
+}
 function genreNamesOf(it) {
   const list = genreCache[it.type] || [];
   return it.genres.map(id => list.find(g => g.id === id)?.name).filter(Boolean).slice(0, 3).join(", ");
@@ -2017,7 +2028,7 @@ function cardHTML(it, info, extra = "") {
       <div class="meta">
         <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
         ${hint ? `<div class="lx hintl${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
-        ${gn ? `<div class="lx gen">${esc(gn)}</div>` : ""}
+        ${gn ? `<div class="lx gen">${genreSpans(it)}</div>` : ""}
         ${!extra && factsLine(it) ? `<div class="lx facts">${esc(factsLine(it))}</div>` : ""}
         ${extra}
         <div class="logos">${logos}</div>
@@ -2208,12 +2219,13 @@ function loadStudioTitles(reset) {
       ...(mine ? { watch_region: REGION, with_watch_providers: provIds.join("|"), with_watch_monetization_types: MONETIZATION } : {}),
     } })), (a, b) => b.pop - a.pop),
     ({ it, info }) => (!mine || activeOf(info).length ? true : whyNot(it, info, provIds)),
-    () => setStatus(`${s.name} · ${mine ? "nur auf " + namesOf(provIds) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`));
+    () => setStatus(`${s.name} · ${mine ? "nur auf " + namesOf(provIds) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
 }
 $("#grid").addEventListener("click", e => {
   const t = e.target.closest(".studio"); if (!t) return;
   e.stopPropagation();
   const s = { kind: t.dataset.kind, id: Number(t.dataset.sid), name: t.dataset.name, logo: t.dataset.logo || null };
+  if (state.view === "people") { openStudioDlg(s); return; }
   $("#studioSearch").value = "";
   state.studio = s; state.view = "more"; state.more = "studio"; renderNav(); loadView(true);
 }, true);
@@ -2407,6 +2419,7 @@ function listChipsHTML() {
     + chip("unrated", "unbewertet") + chip("anime", "🎌 Anime");
 }
 async function loadWatch() {
+  if (wallOn("watch")) { ++state.run; $("#more").hidden = true; return openWall(); }
   const run = ++state.run;
   $("#grid").innerHTML = ""; $("#more").hidden = true;
   const entries = Object.values(watch).filter(w => typesNow().includes(w.type)).map(w => ({ w, k: keyOf(w.type, w.id), inWatch: true }));
@@ -2447,7 +2460,7 @@ async function loadWatch() {
     rows.sort((a, b) => rev * cmp(a, b));
     const nextRows = state.opts.watchFilter === "all" ? res.filter(r => going(r) && r.st?.next).sort((a, b) => (b.w.updated || 0) - (a.w.updated || 0)) : [];
     const soon = state.opts.watchFilter === "all" ? res.filter(r => r.w.type === "tv" && r.d?.next_episode_to_air?.air_date && nextDays(r.d) <= 14 && !nextRows.includes(r)) : [];
-    const nxHTML = (nextRows.length || soon.length) ? `<div class="nextbar" style="grid-column:1/-1"><h3>▶ Als Nächstes</h3><div class="nxrow">
+    const nxHTML = (nextRows.length || soon.length) ? `<div class="nextbar${state.opts.nxClosed ? " closed" : ""}" style="grid-column:1/-1"><h3 class="nxh" data-nxt><i class="tri">▶</i> Als Nächstes <span class="note">${nextRows.length + soon.length}</span></h3><div class="nxrow">
       ${nextRows.map(r => `<div class="nx" data-type="tv" data-id="${r.w.id}">
         <div class="nxp" style="background-image:url('${r.it.poster ? IMG + "w185" + esc(r.it.poster) : ""}')"></div>
         <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${r.st.next.s} · F${r.st.next.e}</div>
@@ -2476,6 +2489,7 @@ async function loadWatch() {
 
 // ================= Ansicht: Gesehen =================
 async function loadSeen() {
+  if (wallOn("seen")) { ++state.run; $("#more").hidden = true; return openWall(); }
   const run = ++state.run;
   $("#more").hidden = true;
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
@@ -2776,7 +2790,7 @@ function provLinksHTML(d, prov, deep) {
     const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
     return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}" data-copy="${esc(title)}">
       <img src="${IMG}w92${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
-      ${l.deep ? `<span class="deep">direkt</span>` : ""}</a></div>`;
+      ${l.deep ? `<span class="lk deep">▶ direkt</span>` : l.jw ? `<span class="lk jw">Liste</span>` : `<span class="lk srch">Suche</span>`}</a></div>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
@@ -2791,6 +2805,9 @@ function renderHero(paths) {
   }
   hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + "w780" + p))}</div><span class="hcount" id="hCount"></span>${ambientHTML(detailCache.get(detailKey))}`;
   setupLoop($("#hStrip"), $("#hCount"), paths.length);
+  const st = $("#hStrip"); let x0 = null;
+  setTimeout(() => { x0 = st.scrollLeft; }, 80);
+  st.addEventListener("scroll", () => { if (x0 != null) hero.classList.toggle("moved", Math.abs(st.scrollLeft - x0) > 30); }, { passive: true });
 }
 
 function renderDetail(type, d, prov) {
@@ -2855,10 +2872,11 @@ function renderDetail(type, d, prov) {
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
       <div class="sub">${availability}</div>
       <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
+      ${prov.ids.length ? `<div class="provleg"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App · <b class="lk srch">Suche</b> = sucht beim Anbieter · <b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll">📚 Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
       <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
-      <div class="known" id="dKnown">${knownCache.get(k) || ""}</div>
+      <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="links">
@@ -2871,7 +2889,6 @@ function renderDetail(type, d, prov) {
     </div>`;
   renderHero(heroPaths);
   const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) $("#dOvMore").hidden = false;
-  const dp = $("#dProg"); if (dp) dp.addEventListener("toggle", () => { if (dp.open) heatForProg(k, d); });
 }
 
 // 📚 Filmreihe: alle Teile in Erscheinungsreihenfolge, gesehene mit ✓, der aktuelle markiert
@@ -2996,7 +3013,6 @@ $("#detail").addEventListener("click", e => {
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
-    case "ephx": state.opts.epHeat = state.opts.epHeat === false; saveOpts(); refreshProg(); if (state.opts.epHeat) heatForProg(k, detailCache.get(k)); break;
     case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
     case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
@@ -3814,6 +3830,7 @@ function renderNav() {
   $("#seenCats").hidden = v !== "seen";
   $("#btnGalaxy").hidden = v !== "watch" || state.type === "movie";
   $("#btnWall").classList.toggle("push", $("#btnGalaxy").hidden);
+  $("#btnWall").classList.toggle("on", wallOn());
   if (v === "seen") {
     const sc = state.opts.seenCat, emo = state.opts.catEmoji;
     $("#seenCats").innerHTML = visibleCats().filter(c => c.id !== "anime").sort((a, b) => (b.id === sc) - (a.id === sc)).map(c => { const nm = catName(c); return `<button data-sc="${esc(c.id)}" class="${sc === c.id ? "inc" : ""}" title="${esc(nm)}">${esc(emo && c.emoji ? c.emoji + " " + nm : nm)}</button>`; }).join("")
@@ -3979,6 +3996,8 @@ $("#search").addEventListener("input", e => {
   searchTimer = setTimeout(() => { state.query = e.target.value.trim(); renderNav(); loadView(true); }, 450);
 });
 function gridClick(e) {
+  const nxt = e.target.closest("[data-nxt]");
+  if (nxt) { const bar = nxt.closest(".nextbar"); state.opts.nxClosed = bar.classList.toggle("closed"); saveOpts(); return; }
   const sb = e.target.closest("[data-story]");
   if (sb) { openStory(Number(sb.dataset.story)); return; }
   const cc = e.target.closest("[data-cc]");
@@ -4053,33 +4072,19 @@ function progressSummary(k, d) {
 }
 function progressHTML(k, d) {
   const p = progress[k];
-  const hm = state.opts.epHeat !== false ? epHeatCache.get(Number(k.split(":")[1])) : null;
-  const hsc = hm ? heatScale(hm) : null;
   const rows = airedPerSeason(d).map(x => {
-    const hs = hm?.find(z => z.n === x.s);
     const w = new Set(p?.eps?.[x.s] || []);
     const cnt = [...w].filter(e => e <= x.n).length;
     const all = x.aired > 0 && range(1, x.aired).every(e => w.has(e));
     const boxes = range(1, x.n).map(e => {
       const un = e > x.aired;
-      let hx = "", st = "";
-      if (hm && !un) {
-        const r = hs?.eps.find(z => z.e === e);
-        if (r && r.c >= 3 && r.v) { const hv = heatVars(r.v, hsc); hx = " hx" + (hv.lt ? " lt" : ""); st = ` style="${hv.style}"`; }
-        else hx = " hx nr";
-      }
-      return `<button class="ep${w.has(e) ? " w" : ""}${un ? " u" : ""}${hx}"${st} data-s="${x.s}" data-e="${e}"${un ? ' disabled title="noch nicht erschienen"' : ""}>${e}</button>`;
+      return `<button class="ep${w.has(e) ? " w" : ""}${un ? " u" : ""}" data-s="${x.s}" data-e="${e}"${un ? ' disabled title="noch nicht erschienen"' : ""}>${e}</button>`;
     }).join("");
     return `<div class="shead"><b>${esc(x.name || "Staffel " + x.s)}</b><span class="note">${cnt}/${x.n}</span>
       ${x.aired ? `<button class="small" data-sall="${x.s}">${all ? "alle ✕" : "alle ✓"}</button>` : ""}</div><div class="eps">${boxes}</div>`;
   }).join("");
   const groups = (d.episode_groups?.results || []).length;
-  const sw = v => { const hv = heatVars(v, hsc); return `<i class="ep hx${hv.lt ? " lt" : ""}" style="${hv.style}">${fmt1(v)}</i>`; };
-  const leg = state.opts.epHeat === false
-    ? `<div class="hxleg"><button class="small" data-act="ephx">🟩 Folgen nach Bewertung färben</button></div>`
-    : hm ? `<div class="hxleg">★ ${[0, .25, .5, .75, 1].map(f => sw(Math.round((hsc.lo + f * (hsc.hi - hsc.lo)) * 10) / 10)).join("")} <span>schwach → stark · ✓ = gesehen</span><button class="small" data-act="ephx">Farben aus</button></div>`
-    : `<div class="hxleg">Lade Folgen-Bewertungen …</div>`;
-  return leg + rows + `<div class="note">Tippen = Folge abhaken · lange drücken = bis hierhin alles gesehen.${groups ? " Gezählt wird nach der TMDB-Standard-Einteilung." : ""}</div>`;
+  return rows + `<div class="note">Tippen = Folge abhaken · lange drücken = bis hierhin alles gesehen.${groups ? " Gezählt wird nach der TMDB-Standard-Einteilung." : ""}</div>`;
 }
 function progressDone(k, d, st) {
   if (!st.aired || st.watched < st.aired) return "";
@@ -4722,26 +4727,6 @@ async function loadEpSeasons(id, d) {
   try { return await job; } finally { epHeatWait.delete(id); }
 }
 // Folgen-Bewertung → Farbe: schwarz (schwach) → Posterfarbe → hell (sehr gut)
-// Skala pro Serie: von knapp unter den schwächsten bis zu den besten Folgen (min. 2 Punkte Spanne)
-function heatScale(seasons) {
-  const vs = seasons.flatMap(x => x.eps.filter(e => e.c >= 3 && e.v).map(e => e.v)).sort((a, b) => a - b);
-  if (!vs.length) return { lo: 5.5, hi: 9.2 };
-  const q = f => vs[Math.min(vs.length - 1, Math.floor(f * vs.length))];
-  let lo = Math.max(4, q(.05) - .2), hi = Math.min(10, q(.97) + .05);
-  if (hi - lo < 2) { const m = (hi + lo) / 2; lo = Math.max(4, m - 1); hi = Math.min(10, lo + 2); }
-  return { lo, hi };
-}
-function heatVars(v, sc = { lo: 5.5, hi: 9.2 }) {
-  const t = Math.max(0, Math.min(1, (v - sc.lo) / (sc.hi - sc.lo)));
-  const h = Math.round(Math.min(1, t / .6) * 100), w = Math.round(Math.max(0, (t - .6) / .4) * 48);
-  return { style: `--h:${h}%;--w:${w}%`, lt: t > .45 };
-}
-function heatForProg(k, d) {
-  if (state.opts.epHeat === false || !d) return;
-  const id = Number(k.split(":")[1]);
-  if (epHeatCache.has(id)) return;
-  loadEpSeasons(id, d).then(() => { if (detailKey === k) refreshProg(); }).catch(() => {});
-}
 async function openEpHeat(id, d) {
   $("#epDlg").showModal();
   $("#epTitle").textContent = d?.name || "Folgen-Heatmap";
@@ -4901,15 +4886,11 @@ function careerHTML() {
   for (let v = Math.ceil(vmin); v <= vmax; v++) grid += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W - R}" y2="${Y(v).toFixed(1)}" class="cgrid"/><text x="${L - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`;
   pts.forEach((q, i) => { q.i = i; q.sx = X(q.y); q.sy = Y(q.v); });
   careerPts = pts;
-  const byY = {}, sc = q => q.v * Math.log(q.c);
-  pts.filter(q => !seen[q.k] && !progress[q.k] && q.v >= 7 && q.c >= Math.max(100, cmax * .03)).forEach(q => { if (!byY[q.year] || sc(byY[q.year]) < sc(q)) byY[q.year] = q; });
-  const hls = Object.values(byY).sort((a, b) => sc(b) - sc(a)).slice(0, 8), hlSet = new Set(hls);
-  const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : hlSet.has(q) ? "chl" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
+  const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
   const nSeen = pts.filter(q => seen[q.k]).length;
   return `<div class="career"><svg viewBox="0 0 ${W} ${H}" data-cact="csvg">${grid}<polyline points="${trend.join(" ")}" class="ctrend"/>${dots}</svg>
-    <div class="cleg"><span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span>${hls.length ? `<span><i class="chl"></i>ungesehenes Highlight</span>` : ""}<span>größer = bekannter · gelb = Trend</span></div>
+    <div class="cleg"><span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span></div>
     <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ★ ${fmt1(peak.v)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div>
-    ${hls.length ? `<div class="chls">✨ Noch nicht gesehen: ${[...hls].sort((a, b) => a.y - b.y).map(q => `<button class="small" data-cact="copen" data-k="${q.k}">${esc(q.title)} <span>${q.year} · ★ ${fmt1(q.v)}</span></button>`).join("")}</div>` : ""}
     <div class="cinfo" id="cInfo">Punkt antippen für Details.</div></div>`;
 }
 
@@ -5047,7 +5028,7 @@ async function tintDetail(k, path) {
   if (!c || detailKey !== k) return;
   const d = $("#detail"); d.style.setProperty("--pc", c); d.style.setProperty("--accent", c); d.classList.add("pc");
 }
-$("#optAmbient").addEventListener("change", e => { state.opts.ambient = e.target.checked; saveOpts(); applyMotion(); });
+$("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; saveOpts(); applyMotion(); renderFxSub(); refreshFxViews(); });
 $("#optHaptics").addEventListener("change", e => { state.opts.haptics = e.target.checked; saveOpts(); if (e.target.checked) buzz(30); });
 $("#optReduceMotion").addEventListener("change", e => { state.opts.reduceMotion = e.target.checked; saveOpts(); applyMotion(); });
 $("#optPosterColor").addEventListener("change", e => { state.opts.posterColor = e.target.checked; saveOpts(); if (!e.target.checked) resetPosterTint(); else if (detailKey && $("#detail").open) tintDetail(detailKey, detailCache.get(detailKey)?.poster_path); });
@@ -5121,11 +5102,11 @@ function openWall() {
   const src = v === "seen" ? Object.values(seen) : [...Object.values(watch), ...Object.entries(progress).filter(([k]) => !watch[k]).map(([, p]) => p)];
   const items = src.filter(x => typesNow().includes(x.type)).map(x => ({ k: keyOf(x.type, x.id), type: x.type, id: x.id, title: x.title, poster: x.poster,
     year: (x.date || "").slice(0, 4) || String(x.year || "").slice(0, 4) || "", rating: seen[keyOf(x.type, x.id)]?.rating || 0, at: x.seenAt || x.added || x.started || 0 }));
-  if (!items.length) { toast("Hier ist noch nichts für die Wand."); return; }
+  if (!items.length) { $("#grid").innerHTML = ""; setStatus("Hier ist noch nichts für die Wand."); return; }
   wall = { v, items, sort: state.opts.wallSort && (v === "seen" || state.opts.wallSort !== "seen") ? state.opts.wallSort : "year", cols: state.opts.wallCols || 4 };
   if (v !== "seen" && wall.sort === "rating") wall.sort = "year";
-  $("#wallTitle").textContent = `🖼 ${v === "seen" ? "Gesehen" : "Merkliste"} · ${items.length}`;
-  $("#wallDlg").showModal();
+  $("#grid").innerHTML = `<div class="wallin" style="grid-column:1/-1"><div class="wbar"><div class="wsort chips" id="wallSort"></div><span class="wz"><button class="icon" data-wz="1" title="Kleiner">−</button><button class="icon" data-wz="-1" title="Größer">＋</button></span></div><div class="wgrid" id="wallGrid"></div></div>`;
+  setStatus(`🖼 Poster-Wand · ${plural(items.length, "Titel", "Titel")} · mit zwei Fingern zoomen · 🖼 oben schaltet zurück zur Liste`);
   renderWall(false);
 }
 function wallSortChips() {
@@ -5170,21 +5151,21 @@ async function renderWall(flip = true) {
     el.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sc})` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
   });
 }
-$("#btnWall").addEventListener("click", openWall);
-$("#wallSort").addEventListener("click", e => { const b = e.target.closest("[data-ws]"); if (!b || !wall) return; wall.sort = b.dataset.ws; state.opts.wallSort = wall.sort; saveOpts(); $("#wallGrid").scrollTop = 0; renderWall(true); });
+const wallOn = (v = state.view) => (v === "watch" || v === "seen") && !!state.opts["wallIn_" + v];
+$("#btnWall").addEventListener("click", () => { const key = "wallIn_" + state.view; state.opts[key] = !state.opts[key]; saveOpts(); $("#btnWall").classList.toggle("on", wallOn()); loadView(true); });
+$("#grid").addEventListener("click", e => { const b = e.target.closest("[data-ws]"); if (!b || !wall) return; wall.sort = b.dataset.ws; state.opts.wallSort = wall.sort; saveOpts(); renderWall(true); });
 const wallZoom = d => { if (!wall) return; const c = Math.min(9, Math.max(2, wall.cols + d)); if (c === wall.cols) return; wall.cols = c; state.opts.wallCols = c; saveOpts(); renderWall(true); };
-$("#wallDlg").addEventListener("click", e => {
+$("#grid").addEventListener("click", e => {
   const z = e.target.closest("[data-wz]"); if (z) { wallZoom(Number(z.dataset.wz)); return; }
   const p = e.target.closest(".wp"); if (p) { const [t, id] = p.dataset.k.split(":"); openDetail(t, Number(id)); }
 });
 (() => {   // Zwei-Finger-Zoom
-  const g = $("#wallGrid"); let d0 = 0;
+  const g = $("#grid"); let d0 = 0;
   const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-  g.addEventListener("touchstart", e => { if (e.touches.length === 2) d0 = dist(e.touches); }, { passive: true });
+  g.addEventListener("touchstart", e => { if (e.touches.length === 2 && e.target.closest(".wgrid")) d0 = dist(e.touches); }, { passive: true });
   g.addEventListener("touchmove", e => { if (e.touches.length !== 2 || !d0) return; e.preventDefault(); const r = dist(e.touches) / d0; if (r > 1.3) { wallZoom(-1); d0 = dist(e.touches); } else if (r < .77) { wallZoom(1); d0 = dist(e.touches); } }, { passive: false });
   g.addEventListener("touchend", () => { d0 = 0; });
 })();
-$("#wallDlg").addEventListener("close", () => { wall = null; $("#wallGrid").innerHTML = ""; });
 
 // 📅 Zeitstrahl: aus welchen Jahren stammt, was du gesehen hast? Lücken füllen mit Klassikern
 function timelineHTML(items) {
@@ -5714,7 +5695,7 @@ async function openSolar(src) {
 function solarChips() {
   const keys = Object.keys(SOLAR_GROUPS).filter(g => g !== (solar.src.kind === "person" ? "dir" : "role"));
   $("#spChips").innerHTML = keys.map(g => `<button class="${solar.group === g ? "on" : ""}" data-spa="sg" data-g="${g}">${SOLAR_GROUPS[g]}</button>`).join("")
-    + (solar.all.length > 40 ? `<button data-spa="cap">${solar.cap === 40 ? `＋ alle ${Math.min(80, solar.all.length)}` : "nur Top 40"}</button>` : "");
+    + (solar.all.length > 40 ? `<button class="capb" data-spa="cap" title="Wie viele Titel im Sonnensystem hängen">${solar.cap === 40 ? `🔢 40 Titel · auf ${Math.min(80, solar.all.length)} erweitern` : `🔢 ${Math.min(80, solar.all.length)} Titel · zurück auf 40`}</button>` : "");
   $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
 }
 function solarBuild() {
@@ -5922,9 +5903,13 @@ async function openGalaxy() {
   if (!keys.length) { $("#spStatus").textContent = "Noch keine angefangene Serie – hake im Titel-Fenster einer Serie Folgen ab, dann kreist sie hier."; return; }
   $("#spStatus").textContent = "Rechne Fortschritt …";
   const last = {}; for (const x of diary) if (x.k && x.s != null && keys.includes(x.k)) last[x.k] = Math.max(last[x.k] || 0, x.t);
-  const rows = await pool(keys, 4, async k => { try { const d = await titleDetails("tv", Number(k.slice(3))); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status }; } catch { return null; } });
+  const rows = await pool(keys, 4, async k => { try { const d = await titleDetails("tv", Number(k.slice(3))); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status, d }; } catch { return null; } });
   if (galaxy !== me) return;
-  galaxy.list = rows.filter(r => r && r.st.aired);
+  const f = state.view === "watch" ? state.opts.watchFilter : "all";
+  const okF = r => f === "all" || f === "going" ? true : f === "anime" ? isAnimeIt((r.d.genres || []).map(g => g.id), r.d.original_language) : f === "new" ? !!posterHint("tv", r.d) : (watch[r.k]?.lists || []).includes(f);
+  galaxy.list = rows.filter(r => r && r.st.aired && okF(r));
+  galaxy.fname = f === "all" ? "" : f === "anime" ? "🎌 Anime" : f === "going" ? "Angefangen" : f === "new" ? "Neu & bald" : lists.find(l => l.id === f)?.name || "";
+  if (galaxy.fname) $("#spTitle").textContent = `🪐 Serien-Galaxie · ${galaxy.fname}`;
   galBuild();
 }
 const GAL_R = d => 90 + 230 * Math.min(1, Math.log1p(Math.max(0, d)) / Math.log1p(400));
@@ -6101,7 +6086,7 @@ function pathPersonNode(p, x, y, parent) {
 async function openPath(start) {
   const me = path = { trail: [], busy: false };
   spOpen("🧵 Entdeckungspfad", { mode: "path", grav: .0015, rep: 1.3, pad: 10, onTap: pathTap, onLong: pathOpen, onAct: pathAct, onClose: () => { if (path === me) path = null; } });
-  $("#spStatus").innerHTML = "Antippen klappt auf: Titel → Personen → Titel … · lange drücken öffnet · ganz unten springst du zurück";
+  $("#spStatus").innerHTML = `Antippen klappt auf: Titel → Personen → Titel … · lange drücken öffnet · <b class="ok">✓</b> gesehen · <b class="st">★</b> gemerkt · <span class="mine-l">Rand</span> = auf deinen Diensten`;
   const n = start.kind === "p" ? pathPersonNode(start, 0, 0) : pathTitleNode(start, 0, 0);
   n.fixed = false; await pathStep(n);
 }
@@ -6251,11 +6236,13 @@ function drawCompRes() {
 // ===== v3.3: Kennst du aus … =====
 const knownCache = new Map();
 async function loadKnown(k) {
-  if (knownCache.has(k)) return;
+  if (knownCache.has(k) || !fx("known")) return;
+  await new Promise(r => setTimeout(r, 900));   // erst die wichtigen Daten laden lassen
+  if (detailKey !== k) return;
   const mineK = x => (seen[x] || progress[x]) && x !== k;
   if (Object.keys(seen).length + Object.keys(progress).length < 2) return;
   const cast = [], ids = new Set();
-  (await titleCast(k)).forEach(p => { if (!ids.has(p.id) && cast.length < 10) { ids.add(p.id); cast.push(p); } });
+  (await titleCast(k)).forEach(p => { if (!ids.has(p.id) && cast.length < 8) { ids.add(p.id); cast.push(p); } });
   const res = await pool(cast, 4, async p => {
     const m = await personWorks(p.id);
     const hits = [...m.values()].filter(x => mineK(x.k)).sort((a, b) => b.pop - a.pop);
@@ -6275,17 +6262,51 @@ const DNA_COL = { 28: "#ff4d3a", 12: "#ff9f1c", 16: "#3fd0ff", 35: "#ffe04a", 80
 function dnaHTML(it) {
   const g = (it.genres || []).filter(id => DNA_COL[id]).slice(0, 4);
   if (!g.length) return "";
-  return `<div class="dna">${g.map(id => `<i style="background:${DNA_COL[id]}"></i>`).join("")}</div>`;
+  return `<div class="dna">${g.map(id => `<i style="background:${genreCol(id)}"></i>`).join("")}</div>`;
 }
 
 // ===== v3.3: Bewegung, Haptik, Konfetti, Poster-Flug, Gleiter, Zählen =====
 const sysRM = matchMedia("(prefers-reduced-motion: reduce)");
 const isRM = () => state.opts.reduceMotion ?? sysRM.matches;
+const FX = [
+  ["dna", "🌈 Genre-Streifen unten am Poster", true],
+  ["gtext", "🖍 Genre-Namen auf den Karten in Genre-Farbe", true],
+  ["known", "👁 „Kennst du aus …“ im Titel-Fenster", true],
+  ["bounce", "🫧 Federnde Knöpfe, Glühen, sanft öffnende Fenster", true],
+  ["glide", "🧭 Gleitende Reiter-Markierung & hochzählende Zahlen", true],
+  ["shimmer", "⏳ Schimmernde Platzhalter beim Laden", true],
+  ["confetti", "🎉 Konfetti bei fertigen Serien & Meilensteinen", true],
+  ["fly", "✈️ Poster fliegt ins Titel-Fenster", false],
+  ["ambient", "🕯 Genre-Ambiente im ersten Bild (Nebel, Sterne …)", false],
+];
+const fx = n => state.opts.fx !== false && (state.opts["fx_" + n] ?? FX.find(f => f[0] === n)[2]);
 function applyMotion() {
-  const rm = isRM();
-  document.documentElement.classList.toggle("rm", rm);
-  document.documentElement.classList.toggle("amb", state.opts.ambient !== false && !rm);
+  const rm = isRM(), h = document.documentElement;
+  h.classList.toggle("rm", rm);
+  h.classList.toggle("amb", fx("ambient") && !rm);
+  ["bounce", "glide", "dna", "gtext"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (n === "dna" || n === "gtext" || !rm)));
 }
+function renderFxSub() {
+  const box = $("#fxSub"); if (!box) return;
+  box.classList.toggle("off", state.opts.fx === false);
+  box.innerHTML = FX.map(([n, l]) => `<label class="tog"><input type="checkbox" data-fx="${n}" ${state.opts["fx_" + n] ?? FX.find(f => f[0] === n)[2] ? "checked" : ""}> ${l}</label>`).join("");
+}
+function refreshFxViews() { if (["watch", "seen", "discover", "more", "worth"].includes(state.view)) loadView(true); glide(); }
+document.addEventListener("change", e => {
+  const n = e.target.dataset?.fx; if (!n) return;
+  state.opts["fx_" + n] = e.target.checked; saveOpts(); applyMotion();
+  if (n === "gtext") refreshFxViews(); if (n === "glide") glide();
+});
+const genreCol = id => state.opts.genreCol?.[id] || DNA_COL[id];
+function renderGcols() {
+  const box = $("#gcols"); if (!box) return;
+  const all = new Map(); ["movie", "tv"].forEach(t => (genreCache[t] || []).forEach(g => { if (DNA_COL[g.id] && !all.has(g.id)) all.set(g.id, g.name); }));
+  box.innerHTML = [...all].sort((a, b) => a[1].localeCompare(b[1], "de")).map(([id, name]) => `<label><input type="color" data-gc="${id}" value="${genreCol(id)}"> ${esc(name)}</label>`).join("") || `<div class="help">Genres werden geladen …</div>`;
+}
+document.addEventListener("change", e => {
+  const id = e.target.dataset?.gc; if (!id) return;
+  state.opts.genreCol = { ...(state.opts.genreCol || {}), [id]: e.target.value }; saveOpts(); refreshFxViews();
+});
 sysRM.addEventListener?.("change", applyMotion);
 applyMotion();
 function buzz(p) { if (state.opts.haptics !== false && navigator.vibrate) try { navigator.vibrate(p); } catch {} }
@@ -6294,7 +6315,7 @@ const rangeLast = new WeakMap();
 document.addEventListener("input", e => { const t = e.target; if (t.type === "range" && rangeLast.get(t) !== t.value) { rangeLast.set(t, t.value); buzz(7); } }, true);
 
 function confetti(emo = ["🎉", "⭐", "🍿", "✨", "🎬"], n = 36) {
-  if (isRM()) return;
+  if (isRM() || !fx("confetti")) return;
   const host = [...document.querySelectorAll("dialog[open]")].pop() || document.body;
   const el = document.createElement("div"); el.className = "confetti cfx";
   el.innerHTML = Array.from({ length: n }, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;animation-delay:${(Math.random() * .7).toFixed(2)}s;font-size:${14 + Math.floor(Math.random() * 14)}px">${emo[i % emo.length]}</i>`).join("");
@@ -6310,7 +6331,7 @@ function seenMilestone() {
 let flyFrom = null;
 function flyPrep(card) {
   flyFrom = null;
-  if (isRM()) return;
+  if (isRM() || !fx("fly")) return;
   const po = card.querySelector(".poster"), bg = po && getComputedStyle(po).backgroundImage;
   if (!po || !bg || bg === "none") return;
   flyFrom = { r: po.getBoundingClientRect(), bg, t: Date.now(), k: keyOf(card.dataset.type, card.dataset.id) };
@@ -6333,10 +6354,10 @@ function flyRun(k) {
   a.onfinish = done; a.oncancel = done;
 }
 
-const skelHTML = () => isRM() ? "" : Array.from({ length: 6 }, () => `<div class="skel"><div class="sp"></div><div class="sm"><i></i><i></i></div></div>`).join("");
+const skelHTML = () => isRM() || !fx("shimmer") ? "" : Array.from({ length: 6 }, () => `<div class="skel"><div class="sp"></div><div class="sm"><i></i><i></i></div></div>`).join("");
 
 function glide() {
-  const t = $("#tabs"); if (!t) return;
+  const t = $("#tabs"); if (!t || !fx("glide")) return;
   let g = t.querySelector(".tglide");
   if (!g) { g = document.createElement("span"); g.className = "tglide"; t.prepend(g); t.classList.add("gl"); }
   const b = t.querySelector("button.on");
@@ -6349,7 +6370,7 @@ document.fonts?.ready?.then(glide);
 glide();
 
 function countUp(root) {
-  if (isRM() || !root) return;
+  if (isRM() || !fx("glide") || !root) return;
   root.querySelectorAll(".tile .v:not([data-cu])").forEach(el => {
     el.dataset.cu = 1;
     if (el.children.length) return;
@@ -6398,7 +6419,65 @@ function ambientHTML(d) {
   return `<div class="ambfx a-${k}" aria-hidden="true">${h}</div>`;
 }
 
+// ===== v3.3.1: Studio als eigenes Fenster (aus dem Personen-Reiter) =====
+let stdS = null;
+function stdTools() {
+  const S = stdS; if (!S) return;
+  const s = S.s, pin = studios.some(x => x.kind === s.kind && x.id === s.id), fol = follows.studios[s.kind + ":" + s.id];
+  $("#stdTools").innerHTML = `<button class="icon" data-std="solar" title="Sonnensystem">🌞</button><button class="icon ${pin ? "on" : ""}" data-std="pin" title="Anpinnen">📌</button>`;
+  $("#stdChips").innerHTML = `<button class="small ${fol ? "on" : ""}" data-std="follow">${fol ? "⭐ Gefolgt" : "☆ Folgen"}</button><button class="small ${S.mine ? "" : "on"}" data-std="mine">🌐 Alle</button>`;
+}
+function openStudioDlg(s) {
+  stdS = { s, page: 0, mine: state.opts.moreMine !== false, run: (stdS?.run || 0) + 1, keys: new Set() };
+  $("#stdTitle").innerHTML = `${s.logo ? `<img src="${IMG}w185${esc(s.logo)}" alt="">` : ""}${esc(s.name)}`;
+  stdTools();
+  $("#stdGrid").innerHTML = skelHTML(); $("#stdStatus").textContent = ""; $("#stdMore").hidden = true;
+  raiseDlg($("#studioDlg")); $(".stdbody").scrollTop = 0;
+  stdMore();
+}
+async function stdMore() {
+  const S = stdS; if (!S) return;
+  const run = S.run, s = S.s, provIds = activeProviders(), types = s.kind === "network" ? ["tv"] : typesNow();
+  S.page++; $("#stdMore").hidden = true; $("#stdStatus").textContent = "Lade …";
+  try {
+    const res = await Promise.all(types.map(t => tmdb("/discover/" + t, { language: LANG, include_adult: false, sort_by: "popularity.desc", "vote_count.gte": 5, page: S.page,
+      [s.kind === "network" ? "with_networks" : "with_companies"]: s.id,
+      ...(S.mine ? { watch_region: REGION, with_watch_providers: provIds.join("|"), with_watch_monetization_types: MONETIZATION } : {}) }).then(r => ({ t, r }))));
+    if (stdS !== S || S.run !== run) return;
+    const items = res.flatMap(({ t, r }) => (r.results || []).map(x => norm(x, t))).filter(it => !S.keys.has(keyOf(it.type, it.id))).sort((a, b) => b.pop - a.pop);
+    items.forEach(it => S.keys.add(keyOf(it.type, it.id)));
+    const infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
+    if (stdS !== S || S.run !== run) return;
+    $$("#stdGrid .skel").forEach(x => x.remove());
+    $("#stdGrid").insertAdjacentHTML("beforeend", items.map((it, i) => cardHTML(it, infos[i])).join(""));
+    const more = res.some(({ r }) => r.page < r.total_pages);
+    $("#stdMore").hidden = !more;
+    $("#stdStatus").textContent = S.keys.size ? `${S.keys.size} Titel · ${S.mine ? "nur auf deinen Diensten" : "alle Anbieter"}` : (S.mine ? "Auf deinen Diensten gerade nichts – tipp auf 🌐 Alle." : "Keine Titel gefunden.");
+  } catch (e) { $("#stdStatus").textContent = errorText(e); }
+}
+$("#stdMore").addEventListener("click", stdMore);
+$("#studioDlg").addEventListener("click", e => {
+  const c = e.target.closest(".card"); if (c) { flyPrep(c); openDetail(c.dataset.type, Number(c.dataset.id)); return; }
+  const b = e.target.closest("[data-std]"); if (!b || !stdS) return;
+  const s = stdS.s, k = s.kind + ":" + s.id;
+  if (b.dataset.std === "solar") openSolar({ kind: s.kind, id: s.id, name: s.name, img: s.logo });
+  if (b.dataset.std === "pin") { const i = studios.findIndex(x => x.kind === s.kind && x.id === s.id); if (i >= 0) studios.splice(i, 1); else studios.push({ kind: s.kind, id: s.id, name: s.name, logo: s.logo }); store.set("su_studios", studios); toast(i >= 0 ? `📌 ${s.name} nicht mehr angepinnt` : `📌 ${s.name} steht jetzt oben bei den Studios`); }
+  if (b.dataset.std === "follow") {
+    if (follows.studios[k]) delete follows.studios[k];
+    else { const rec = follows.studios[k] = { kind: s.kind, id: s.id, name: s.name, logo: s.logo, since: Date.now(), base: null }; checkStudio(rec).then(saveFollows).catch(() => {}); toast(`Du folgst ${s.name} – neue Titel auf deinen Diensten erscheinen unter 🔔.`); }
+    saveFollows(); if (state.view === "people") loadPeople();
+  }
+  if (b.dataset.std === "mine") { stdS.mine = !stdS.mine; stdS.page = 0; stdS.keys = new Set(); stdS.run++; $("#stdGrid").innerHTML = skelHTML(); stdMore(); }
+  stdTools();
+});
+$("#studioDlg").addEventListener("close", () => { stdS = null; $("#stdGrid").innerHTML = ""; });
+
 const WHATSNEW = {
+  "3.3.1": ["⚙ → Farbe: ✨ ein Hauptschalter für alle Effekte (aus = schlichtes Design) und jeder Effekt einzeln · 🌈 Genre-Farben selbst wählen",
+    "✈️ Poster-Flug und 🕯 Ambiente sind jetzt standardmäßig aus, das Ambiente erscheint nur noch auf dem ersten Bild · Titel-Fenster öffnet schneller",
+    "📺 Fortschritt wieder wie früher (Bewertungs-Farben bleiben in 🟩 Folgen-Heatmap) · Karriere-Kurve wieder ohne Zusatz-Liste",
+    "🖼 Poster-Wand direkt in Merkliste & Gesehen, bleibt eingeschaltet · ▶ Als Nächstes zuklappbar · 🪐 Galaxie beachtet den Merkliste-Filter",
+    "🏢 Gefolgte Studios öffnen sich im Personen-Reiter als eigenes Fenster · Studios ignorieren den Sprachfilter · Links zeigen ▶ direkt / Suche / Liste"],
   "3.3": ["✨ Mehr Leben: federnde Knöpfe, Poster fliegen ins Titel-Fenster, Glühen, schimmernde Platzhalter, Konfetti bei fertigen Serien & Meilensteinen",
     "🕯 Genre-Ambiente: Nebel bei Horror, Sterne bei Sci-Fi, Goldfunkeln bei Fantasy, Jalousien bei Krimi … · 📳 Vibration & 🐢 Bewegung reduzieren in ⚙ → Farbe",
     "🟩 Fortschritt zeigt die Folgen-Bewertung als Farbe: hell = stark, dunkel = schwach",
@@ -6736,7 +6815,7 @@ function applyAccent() { document.documentElement.style.setProperty("--accent", 
 const ICONS = { dark: "Dunkel", yellow: "Gelb", white: "Weiß" };
 function renderLook() {
   $("#optPosterColor").checked = state.opts.posterColor !== false;
-  $("#optAmbient").checked = state.opts.ambient !== false;
+  $("#optFx").checked = state.opts.fx !== false; renderFxSub(); renderGcols();
   $("#optHaptics").checked = state.opts.haptics !== false;
   $("#optReduceMotion").checked = isRM();
   $("#accentPick").innerHTML = Object.entries(ACCENTS).map(([k, [c, n]]) =>
