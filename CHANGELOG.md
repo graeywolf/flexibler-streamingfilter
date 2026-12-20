@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.6 – Schnell merken, Sprache & Liste einfügen
+- **＋ Titel** steht in der Merkliste ganz vorne und öffnet das Fenster **Schnell merken**. Die Merkliste bleibt dahinter.
+  - **Suchen & Sprechen:** Titel tippen oder 🎤 antippen und sprechen. Der 🎤-Knopf der App nutzt die Spracherkennung des Browsers; Chrome schickt die Aufnahme dafür an Google. Alternativ geht das Mikrofon der Tastatur. Exakte und bekannte Treffer stehen oben, jeder mit „▶ bei dir auf …“ oder „nicht bei dir · …“.
+  - **☆ am Treffer** merkt sofort. **Aufs Bild tippen** öffnet den Titel (z. B. Folgen abhaken), ← führt zurück ins Fenster, Suche und Treffer bleiben stehen. **✕** leert das Feld für den nächsten Titel.
+  - **Landet in:** Alles Gemerkte kommt zusätzlich in eine Liste. „＋ Von Netflix / Von Disney Plus …“ legt sie mit einem Tipp an, für jeden deiner Dienste. Das gilt auch, wenn du im geöffneten Titel auf ☆ tippst.
+  - **📋 Liste einfügen:** „Prompt kopieren“ gibt einen fertigen Text für eine KI deiner Wahl: Titel von Screenshots ablesen, ein Titel pro Zeile, „Titel (Jahr)“, „?“ bei Unsicherheit. Die Antwort, eine abgetippte Liste oder eine CSV-Datei mit Titel-Spalte einfügen → „Titel suchen“. Die **Prüfliste** zeigt jeden Treffer mit Bild; sichere sind angehakt, bei unsicheren gibt es eine Auswahl anderer Treffer. Nummerierungen, Aufzählungszeichen und Doppelungen werden entfernt, aus Netflix-Verlaufszeilen wie „Serie: Staffel 1: Folge 2“ wird die Serie. Bis zu 200 Zeilen.
+- **🔭 Ideen & Grenzen** unter ⓘ: Was noch kommen könnte und wo der Haken ist, zum Aufklappen. Zum Start: Merkliste direkt aus den Diensten übernehmen (DSGVO-Export), Fotos direkt in der App auswerten, „Läuft bald aus“ vorher ankündigen, Dienste mit/ohne Werbung.
+
+---
+
 ## v3.5.2 – Feinschliff nach dem ersten Test
 - **💬 Sprechblase** schließt, sobald man woanders hintippt oder scrollt (sonst nach 6 Sekunden).
 - **Knopfleiste im Titel:** Jeder Symbolknopf hat eine feste Breite, die Zeile bricht nie um. Vorher kam beim Merken der Knopf 📂 dazu, und ▶ Trailer rutschte in eine zweite Zeile. Auf schmalen Handys (360 Pixel) werden die Knöpfe etwas schmaler, damit „▶ Trailer“ ganz lesbar bleibt. Gemessen bei 360 und 412 Pixel Breite: immer eine Zeile.

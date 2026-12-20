@@ -637,6 +637,33 @@
   #dangerDlg ul { margin: 6px 0 10px 18px; padding: 0; font-size: 14px; }
   #dangerDlg .actions { display: flex; gap: 8px; justify-content: flex-end; }
   #dangerOk { background: #e5302b; color: #fff; border-color: #e5302b; }
+  /* v3.6 Schnell merken */
+  #qaDlg .dlg { height: 90dvh; display: flex; flex-direction: column; }
+  .qatabs { display: flex; gap: 6px; margin: 4px 0 8px; } .qatabs button { flex: 1; font-size: 14px; }
+  .qalist { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+  .qalist select { flex: 1; min-width: 0; font-size: 14px; }
+  .qarow { display: flex; gap: 6px; } .qarow input { flex: 1; min-width: 0; font-size: 16px; }
+  .qarow .icon { width: 44px; height: 44px; padding: 0; font-size: 20px; flex: 0 0 auto; }
+  #qaMic.rec { background: #e5302b; border-color: #e5302b; animation: micp 1s ease-in-out infinite; }
+  @keyframes micp { 50% { box-shadow: 0 0 0 8px rgba(229, 48, 43, .25); } }
+  #qaSearch, #qaPaste { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #qaRes, #qaReview { flex: 1; overflow-y: auto; margin-top: 8px; }
+  .qai { display: flex; align-items: center; gap: 10px; padding: 6px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .qai img, .qai .noimg { width: 46px; height: 69px; border-radius: 6px; object-fit: cover; background: #222; flex: 0 0 auto; }
+  .qai .qat { flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; }
+  .qai .qat b { display: block; }
+  .qai .qprov { font-size: 12px; } .qai .qprov.mine { color: var(--good, #5fd38d); }
+  .qast { width: 46px; height: 46px; flex: 0 0 auto; font-size: 22px; padding: 0; border-radius: 50%; }
+  .qast.on { background: var(--accent); color: #000; border-color: transparent; }
+  .qai input[type=checkbox] { width: 22px; height: 22px; flex: 0 0 auto; }
+  .qai select { max-width: 100%; font-size: 12px; margin-top: 3px; }
+  .qai.nf { opacity: .6; cursor: default; }
+  #qaText { width: 100%; box-sizing: border-box; font-size: 14px; margin-top: 6px; }
+  .qatake { position: sticky; bottom: 0; background: var(--card); padding: 8px 0 2px; }
+  .ideas details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
+  .ideas summary { cursor: pointer; font-weight: 600; }
+  .ideas .st { font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 4px; }
+  .ideas p { margin: 6px 0; font-size: 14px; }
   .stg { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin-top: 8px; font-size: 13px; }
   .stg .bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 4px; }
   .stg .bar i { display: block; height: 100%; background: var(--accent); }
@@ -1440,6 +1467,29 @@
     <div class="actions"><button id="calIcs" data-help="Kalenderdatei herunterladen – das Handy übernimmt die Termine in den eigenen Kalender">⬇ In Handy-Kalender (.ics)</button></div>
   </div>
 </dialog>
+<dialog id="qaDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>＋ Schnell merken</h2>
+    <div class="qatabs"><button data-qt="search" class="on">🔍 Suchen &amp; Sprechen</button><button data-qt="paste">📋 Liste einfügen</button></div>
+    <label class="qalist" data-help="Alles, was du hier merkst, landet zusätzlich in dieser Liste – z. B. „Von Disney+“, damit du später weißt, woher es kam.">Landet in: <select id="qaList"></select></label>
+    <div id="qaSearch">
+      <div class="qarow">
+        <input type="search" id="qaQ" placeholder="Titel sagen oder tippen …" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+        <button id="qaMic" class="icon" title="Sprechen" data-help="🎤 Spracheingabe der App: nutzt die Spracherkennung von Google (die Aufnahme geht dorthin). Alternative: das Mikrofon auf deiner Tastatur.">🎤</button>
+        <button id="qaX" class="icon" title="Feld leeren" data-help="Feld leeren – für den nächsten Titel">✕</button>
+      </div>
+      <div class="note" id="qaHint">🎤 hier = Spracherkennung der App (über Google) · oder das Mikrofon deiner Tastatur. ☆ merkt direkt, aufs Bild tippen öffnet den Titel.</div>
+      <div id="qaRes"></div>
+    </div>
+    <div id="qaPaste" hidden>
+      <div class="help">Für Listen aus <b>Fotos oder Screenshots</b> (z. B. „Meine Liste“ bei Disney+): <b>①</b> Prompt kopieren · <b>②</b> mit den Bildern in eine KI deiner Wahl geben · <b>③</b> Antwort hier einfügen. Geht auch mit einer abgetippten Liste oder einer CSV-Datei.</div>
+      <div class="btnrow"><button class="small" id="qaPrompt">📋 Prompt kopieren</button><button class="small" id="qaFileBtn">📄 Datei laden (CSV/TXT)</button><input type="file" id="qaFile" accept=".csv,.txt,.tsv,text/*" hidden></div>
+      <textarea id="qaText" rows="5" placeholder="Ein Titel pro Zeile, z. B.&#10;Loki (2021)&#10;Das Ende der Welt"></textarea>
+      <div class="btnrow"><button id="qaParse" class="on">🔍 Titel suchen</button></div>
+      <div id="qaReview"></div>
+    </div>
+  </div>
+</dialog>
 <dialog id="dangerDlg">
   <div class="dlg">
     <h2><span class="bang">!</span><span id="dangerTitle"></span></h2>
@@ -1484,7 +1534,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.5.2";
+const VERSION = "3.6";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2634,7 +2684,7 @@ function listChipsHTML() {
   const v = state.view;
   const f = v === "watch" ? state.opts.watchFilter : state.opts.seenFilter;
   const chip = (id, label, help = "") => `<button data-lf="${esc(id)}" class="${f === id ? "inc" : ""}"${help ? ` data-help="${esc(help)}"` : ""}>${esc(label)}</button>`;
-  if (v === "watch") return chip("all", "Alle") + chip("going", "▶ Angefangen", "Serien, bei denen du Folgen abgehakt hast")
+  if (v === "watch") return `<button class="add qa" data-lf="__qa" data-help="Schnell merken: Titel sprechen oder tippen und direkt merken – auch ganze Listen aus Screenshots einfügen">＋ Titel</button>` + chip("all", "Alle") + chip("going", "▶ Angefangen", "Serien, bei denen du Folgen abgehakt hast")
     + chip("new", "🆕 Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "🎌 Anime")
     + (Object.values(watch).some(goneNote) || f === "gone" ? chip("gone", "⚠ Weg", "Gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben") : "")
     + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über 📂 befüllen")).join("")
@@ -3331,7 +3381,7 @@ $("#detail").addEventListener("click", e => {
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "watch":
       if (watch[k]) delete watch[k];
-      else watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
+      else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
       saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); refreshActs(k); if (watch[k]) animIc("watch", "a-star"); break;
     case "seen":
       if (seen[k]) delete seen[k];
@@ -3392,6 +3442,198 @@ function renderGmix() {
          ${gmix.page < gmix.pages && gmix.page < 25 ? `<div class="btnrow"><button class="small" data-act="gmixmore"${gmix.busy ? " disabled" : ""}>Mehr laden</button></div>` : ""}`}
   </div>`;
 }
+// ＋ Schnell merken: suchen/sprechen und direkt merken · Liste einfügen (KI-Antwort, CSV, abgetippt) mit Prüfliste
+const QA = { dirty: false, seq: 0, res: [], review: [], timer: null };
+const QA_PROMPT = `Auf den angehängten Bildern siehst du eine Merkliste aus einer Streaming-App (Filme und Serien).
+Lies ALLE Titel ab – auch die, die nur als Schriftzug oder Logo auf dem Bild stehen.
+Antworte NUR mit einer Liste: ein Titel pro Zeile, im Format
+Titel (Jahr)
+Lass das Jahr weg, wenn du es nicht sicher weißt. Keine Nummerierung, keine Erklärungen, keine Doppelungen.
+Nimm den Titel so, wie er auf dem Bild steht (deutsch oder englisch).
+Wenn du dir bei einem Titel unsicher bist, schreib ein ? dahinter.`;
+function qaListOptions() {
+  const cur = state.opts.qaList || "";
+  const used = new Set(lists.map(l => l.name));
+  const svc = (typeof selectedGroups === "function" ? selectedGroups() : []).map(g => "Von " + g.name).filter(n => !used.has(n));
+  $("#qaList").innerHTML = `<option value="">nur Merkliste</option>`
+    + (lists.length ? `<optgroup label="Deine Listen">${lists.map(l => `<option value="${esc(l.id)}"${l.id === cur ? " selected" : ""}>📂 ${esc(l.name)}</option>`).join("")}</optgroup>` : "")
+    + (svc.length ? `<optgroup label="Neue Liste anlegen">${svc.map(n => `<option value="new:${esc(n)}">＋ ${esc(n)}</option>`).join("")}</optgroup>` : "")
+    + `<option value="__new">＋ eigene neue Liste …</option>`;
+  if (!lists.some(l => l.id === cur)) $("#qaList").value = "";
+}
+$("#qaList").addEventListener("change", e => {
+  const v = e.target.value;
+  if (v === "__new") { const l = newListPrompt(); state.opts.qaList = l ? l.id : ""; }
+  else if (v.startsWith("new:")) { const l = { id: "l" + Date.now(), name: v.slice(4) }; lists.push(l); saveLists(); state.opts.qaList = l.id; toast(`📂 Liste „${l.name}“ angelegt`, e.target); }
+  else state.opts.qaList = v;
+  saveOpts(); qaListOptions(); QA.dirty = true; qaMarkStars();
+});
+function openQuickAdd() {
+  qaListOptions(); qaTab("search");
+  $("#qaDlg").showModal();
+  if (!$("#qaQ").value) setTimeout(() => $("#qaQ").focus(), 60);
+}
+function qaTab(t) {
+  $$("#qaDlg [data-qt]").forEach(b => b.classList.toggle("on", b.dataset.qt === t));
+  $("#qaSearch").hidden = t !== "search"; $("#qaPaste").hidden = t !== "paste";
+}
+$("#qaDlg").addEventListener("click", e => { const b = e.target.closest("[data-qt]"); if (b) qaTab(b.dataset.qt); });
+$("#qaDlg").addEventListener("close", () => {
+  if (QA.rec) try { QA.rec.stop(); } catch {}
+  if (QA.dirty) { QA.dirty = false; updateCounts?.(); if (state.view === "watch") loadView(true); }
+});
+const qaTarget = () => lists.some(l => l.id === state.opts.qaList) ? state.opts.qaList : "";
+const qaIn = k => !!watch[k] && (!qaTarget() || (watch[k].lists || []).includes(qaTarget()));
+function qaMerk(it) {
+  const k = keyOf(it.type, it.id), lid = qaTarget();
+  if (!watch[k]) {
+    watch[k] = { ...record(it), added: Date.now() };
+    titleProviders(it.type, it.id).then(p => { if (watch[k] && !Array.isArray(watch[k].lastMine)) { watch[k].lastMine = mineOf(p); saveWatch(); } }).catch(() => {});
+  }
+  if (lid) watch[k].lists = [...new Set([...(watch[k].lists || []), lid])];
+  QA.dirty = true;
+}
+async function qaSearch(q) {
+  q = q.trim(); const seq = ++QA.seq;
+  if (q.length < 2) { $("#qaRes").innerHTML = ""; return; }
+  $("#qaRes").innerHTML = '<div class="help">Suche …</div>';
+  try {
+    const r = await tmdb("/search/multi", { query: q, language: LANG, region: REGION, include_adult: false }, true);
+    if (seq !== QA.seq) return;
+    const nq = qaNormT(q), sc = it => (qaNormT(it.title) === nq || qaNormT(it.orig) === nq ? 3 : qaNormT(it.title).startsWith(nq) ? 1.5 : 0) + Math.min(2, Math.log10(1 + (it.pop || 0)));
+    QA.res = (r.results || []).filter(x => x.media_type === "movie" || x.media_type === "tv").slice(0, 20).map(x => ({ ...norm(x, x.media_type), orig: x.original_title || x.original_name || "" }))
+      .map((it, i) => ({ it, s: sc(it) - i * 0.05 })).sort((a, b) => b.s - a.s).map(x => x.it).slice(0, 15);
+    if (!QA.res.length) { $("#qaRes").innerHTML = `<div class="help">Nichts gefunden zu „${esc(q)}“ – anders sprechen oder ein Stück tippen.</div>`; return; }
+    $("#qaRes").innerHTML = QA.res.map((it, i) => qaRowHTML(it, i)).join("");
+    QA.res.slice(0, 10).forEach((it, i) => titleProviders(it.type, it.id).then(p => {
+      if (seq !== QA.seq) return; const el = $(`#qaRes [data-qi="${i}"] .qprov`); if (!el) return;
+      const mine = uniqGroups(mineOf(p)), all = uniqGroups(p.ids, p.ids);
+      el.className = "qprov" + (mine.length ? " mine" : " note");
+      el.textContent = mine.length ? "▶ " + namesOf(mine) : all.length ? "nicht bei dir · " + namesOf(all.slice(0, 3)) : "gerade bei keinem Dienst im Abo";
+    }).catch(() => {}));
+  } catch (e) { if (seq === QA.seq) $("#qaRes").innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
+}
+function qaRowHTML(it, i) {
+  const k = keyOf(it.type, it.id);
+  return `<div class="qai" data-qi="${i}" data-type="${it.type}" data-id="${it.id}">
+    ${it.poster ? `<img src="${IMG + imgSz("w92") + esc(it.poster)}" alt="" loading="lazy">` : `<div class="noimg"></div>`}
+    <div class="qat"><b>${esc(it.title)}</b><span class="note">${[it.year, it.type === "tv" ? "Serie" : "Film"].filter(Boolean).join(" · ")}</span><div class="qprov note"></div></div>
+    <button class="qast${qaIn(k) ? " on" : ""}" data-qk="${esc(k)}" title="Merken">${qaIn(k) ? "★" : "☆"}</button></div>`;
+}
+function qaMarkStars() { $$("#qaRes .qast").forEach(b => { const on = qaIn(b.dataset.qk); b.classList.toggle("on", on); b.textContent = on ? "★" : "☆"; }); }
+$("#qaRes").addEventListener("click", e => {
+  const st = e.target.closest(".qast");
+  if (st) {
+    const k = st.dataset.qk, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
+    const lname = lists.find(l => l.id === qaTarget())?.name;
+    if (qaIn(k)) { if (qaTarget()) watch[k].lists = (watch[k].lists || []).filter(x => x !== qaTarget()); else delete watch[k]; QA.dirty = true; toast(qaTarget() ? `Aus „${lname}“ genommen` : "Von der Merkliste genommen", st); }
+    else { qaMerk(it); toast(`★ Gemerkt${lname ? ` · in „${lname}“` : ""}`, st); buzz(10); }
+    saveWatch(); qaMarkStars();
+    if (qaIn(k) && fx("bounce") && !isRM()) { st.classList.remove("pop"); void st.offsetWidth; st.animate([{ transform: "scale(.6) rotate(-90deg)" }, { transform: "scale(1.25) rotate(10deg)" }, { transform: "none" }], { duration: 450, easing: "ease-out" }); }
+    return;
+  }
+  const row = e.target.closest(".qai");
+  if (row) openDetail(row.dataset.type, Number(row.dataset.id));
+});
+$("#qaQ").addEventListener("input", e => { clearTimeout(QA.timer); QA.timer = setTimeout(() => qaSearch(e.target.value), 380); });
+$("#qaQ").addEventListener("keydown", e => { if (e.key === "Enter") { clearTimeout(QA.timer); qaSearch(e.target.value); e.target.blur(); } });
+$("#qaX").addEventListener("click", () => { $("#qaQ").value = ""; $("#qaRes").innerHTML = ""; ++QA.seq; $("#qaQ").focus(); });
+$("#detail").addEventListener("close", () => { if ($("#qaDlg").open) { qaMarkStars(); QA.dirty = true; } });
+// 🎤 Spracherkennung des Browsers (Chrome: über Google). Ohne Unterstützung: Hinweis aufs Tastatur-Mikrofon.
+$("#qaMic").addEventListener("click", () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, b = $("#qaMic");
+  if (!SR) { toast("Dein Browser kann das nicht – nimm das 🎤 auf deiner Tastatur", b); $("#qaQ").focus(); return; }
+  if (QA.rec) { try { QA.rec.stop(); } catch {} return; }
+  const r = QA.rec = new SR(); r.lang = "de-DE"; r.interimResults = true; r.maxAlternatives = 1; r.continuous = false;
+  b.classList.add("rec"); buzz(15); $("#qaQ").value = ""; $("#qaQ").placeholder = "Ich höre zu …";
+  r.onresult = e => { $("#qaQ").value = [...e.results].map(x => x[0].transcript).join(" ").trim(); };
+  r.onerror = e => toast(e.error === "not-allowed" || e.error === "service-not-allowed" ? "🎤 Mikrofon nicht erlaubt – im Browser für diese Seite freigeben" : e.error === "no-speech" ? "Nichts gehört – nochmal 🎤 antippen" : e.error === "network" ? "Spracherkennung braucht Internet" : "Sprache nicht erkannt – nochmal versuchen", b);
+  r.onend = () => { QA.rec = null; b.classList.remove("rec"); $("#qaQ").placeholder = "Titel sagen oder tippen …"; const v = $("#qaQ").value.trim(); if (v) qaSearch(v); };
+  try { r.start(); } catch { QA.rec = null; b.classList.remove("rec"); }
+});
+// 📋 Liste einfügen
+$("#qaPrompt").addEventListener("click", e => {
+  const b = e.currentTarget;
+  (navigator.clipboard?.writeText(QA_PROMPT) || Promise.reject()).then(() => toast("📋 Prompt kopiert – jetzt mit den Bildern in deine KI einfügen", b), () => { $("#qaText").value = QA_PROMPT; $("#qaText").select(); toast("Kopieren ging nicht – der Prompt steht im Feld, bitte selbst kopieren", b); });
+});
+$("#qaFileBtn").addEventListener("click", () => $("#qaFile").click());
+$("#qaFile").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; $("#qaText").value = (await f.text()).slice(0, 300000); e.target.value = ""; qaParse(); });
+$("#qaParse").addEventListener("click", () => qaParse());
+const qaSplitCsv = (l, d) => { const out = []; let cur = "", q = false; for (const ch of l) { if (ch === '"') q = !q; else if (ch === d && !q) { out.push(cur); cur = ""; } else cur += ch; } out.push(cur); return out.map(x => x.trim()); };
+function qaLines(txt) {
+  let lines = txt.replace(/^\uFEFF/, "").split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const first = lines[0] || "";
+  const delim = [";", ",", "\t"].find(d => qaSplitCsv(first, d).length > 1 && qaSplitCsv(first, d).some(h => /^(title|titel|name|title name)$/i.test(h)));
+  if (delim) {
+    const head = qaSplitCsv(first, delim).map(h => h.toLowerCase());
+    let ti = head.findIndex(h => /title|titel/.test(h)); if (ti < 0) ti = head.findIndex(h => /name/.test(h));
+    const yi = head.findIndex(h => /^(year|jahr)$/.test(h));
+    lines = lines.slice(1).map(l => { const c = qaSplitCsv(l, delim); return (c[ti] || "") + (yi >= 0 && /^\d{4}$/.test(c[yi] || "") ? ` (${c[yi]})` : ""); });
+  }
+  const seen = new Set(), out = [];
+  for (let l of lines) {
+    l = l.replace(/^\s*(?:[-*•–·]|\d+[.)])\s*/, "").replace(/^["„“]|["“”]$/g, "").replace(/\*\*/g, "").trim();
+    const unsure = /\?\s*$/.test(l); l = l.replace(/\s*\?+\s*$/, "");
+    l = l.replace(/:\s*(Staffel|Season|Teil|Part|Folge|Episode|Kapitel|Limited Series|Miniserie)\b.*$/i, "").trim();   // Netflix-Verlauf: „Serie: Staffel 1: Folge“
+    const m = l.match(/^(.*?)\s*[\(\[]\s*((?:19|20)\d\d)\s*[\)\]]\s*$/) || l.match(/^(.*?)\s+[–-]\s+((?:19|20)\d\d)\s*$/);
+    const q = (m ? m[1] : l).trim(); if (q.length < 2) continue;
+    const key = q.toLowerCase(); if (seen.has(key)) continue; seen.add(key);
+    out.push({ raw: l, q, year: m ? m[2] : "", unsure });
+    if (out.length >= 200) break;
+  }
+  return out;
+}
+const qaNormT = t => (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "und").replace(/[^a-z0-9]+/g, " ").trim();
+async function qaParse() {
+  const items = qaLines($("#qaText").value), box = $("#qaReview"), seq = ++QA.seq;
+  if (!items.length) { box.innerHTML = '<div class="help">Keine Titel gefunden – ein Titel pro Zeile einfügen.</div>'; return; }
+  box.innerHTML = `<div class="help">Suche ${items.length} Titel …</div>`;
+  let done = 0;
+  QA.review = await Promise.all(items.map(async x => {
+    let cands = [];
+    try {
+      const r = await tmdb("/search/multi", { query: x.q, language: LANG, region: REGION, include_adult: false });
+      cands = (r.results || []).filter(c => c.media_type === "movie" || c.media_type === "tv").slice(0, 6).map(c => ({ ...norm(c, c.media_type), orig: c.original_title || c.original_name || "" }));
+    } catch {}
+    if (seq === QA.seq && ++done % 5 === 0) box.innerHTML = `<div class="help">Suche … ${done} / ${items.length}</div>`;
+    const nq = qaNormT(x.q);
+    const score = c => (qaNormT(c.title) === nq || qaNormT(c.orig) === nq ? 4 : qaNormT(c.title).startsWith(nq) ? 1 : 0)
+      + (x.year && c.year === x.year ? 3 : x.year && Math.abs(Number(c.year) - Number(x.year)) === 1 ? 1 : 0) + Math.min(1, (c.pop || 0) / 50);
+    cands.sort((a, b) => score(b) - score(a));
+    const best = cands[0], sure = !!best && !x.unsure && (qaNormT(best.title) === nq || qaNormT(best.orig) === nq) && (!x.year || best.year === x.year);
+    return { ...x, cands, pick: 0, on: !!best && (sure || cands.length === 1), sure };
+  }));
+  if (seq !== QA.seq) return;
+  qaRenderReview();
+}
+function qaRenderReview() {
+  const R = QA.review, found = R.filter(r => r.cands.length), n = R.filter(r => r.on && r.cands.length).length, lname = lists.find(l => l.id === qaTarget())?.name;
+  $("#qaReview").innerHTML = `<div class="help">${R.length} Zeilen · ${found.length} gefunden · ${found.filter(r => r.sure).length} sicher${found.length - found.filter(r => r.sure).length ? ` · <b>${found.length - found.filter(r => r.sure).length} bitte prüfen</b>` : ""}${R.length - found.length ? ` · ${R.length - found.length} nicht gefunden` : ""}</div>
+    ${R.map((r, i) => { const c = r.cands[r.pick]; if (!c) return `<div class="qai nf"><div class="noimg"></div><div class="qat">❓ <b>${esc(r.raw)}</b><span class="note">nicht gefunden – im Suchen-Reiter anders probieren</span></div></div>`;
+      const k = keyOf(c.type, c.id);
+      return `<label class="qai"><input type="checkbox" data-ri="${i}"${r.on ? " checked" : ""}>
+        ${c.poster ? `<img src="${IMG + imgSz("w92") + esc(c.poster)}" alt="" loading="lazy">` : `<div class="noimg"></div>`}
+        <div class="qat"><b>${esc(c.title)}</b><span class="note">${[c.year, c.type === "tv" ? "Serie" : "Film", watch[k] ? "★ schon gemerkt" : ""].filter(Boolean).join(" · ")}</span>
+        <div class="note">${r.sure ? "✓" : "⚠"} eingefügt: „${esc(r.raw)}“${r.unsure ? " (KI war unsicher)" : ""}</div>
+        ${r.cands.length > 1 ? `<select data-rs="${i}">${r.cands.map((x, j) => `<option value="${j}"${j === r.pick ? " selected" : ""}>${esc(x.title)}${x.year ? " (" + x.year + ")" : ""} · ${x.type === "tv" ? "Serie" : "Film"}</option>`).join("")}</select>` : ""}</div></label>`; }).join("")}
+    <div class="qatake"><button class="on" id="qaTake"${n ? "" : " disabled"}>★ ${n} übernehmen${lname ? ` · in „${esc(lname)}“` : ""}</button></div>`;
+}
+$("#qaReview").addEventListener("change", e => {
+  const ri = e.target.dataset.ri, rs = e.target.dataset.rs;
+  if (ri != null) QA.review[ri].on = e.target.checked;
+  if (rs != null) { QA.review[rs].pick = Number(e.target.value); QA.review[rs].on = true; QA.review[rs].sure = true; }
+  const sc = $("#qaReview").scrollTop; qaRenderReview(); $("#qaReview").scrollTop = sc;
+});
+$("#qaReview").addEventListener("click", e => {
+  if (e.target.closest("select")) { e.preventDefault(); return; }
+  if (e.target.id !== "qaTake") return;
+  const take = QA.review.filter(r => r.on && r.cands[r.pick]);
+  take.forEach(r => qaMerk(r.cands[r.pick])); saveWatch();
+  const lname = lists.find(l => l.id === qaTarget())?.name;
+  toast(`★ ${take.length} gemerkt${lname ? ` in „${lname}“` : ""}`); buzz(20);
+  if (fx("confetti") && !isRM() && take.length >= 5 && typeof confetti === "function") try { confetti(); } catch {}
+  QA.review = []; $("#qaReview").innerHTML = `<div class="help">✓ ${take.length} Titel übernommen. Du kannst die nächste Liste einfügen oder das Fenster schließen.</div>`; $("#qaText").value = "";
+});
 // ❗ Rückfrage vor Löschen: rot umrandet, „Abbrechen“ ist vorausgewählt
 function askDanger(title, html, ok) {
   return new Promise(res => {
@@ -4368,6 +4610,7 @@ $("#listChips").addEventListener("click", e => {
   const b = e.target.closest("[data-lf]"); if (!b) return;
   const id = b.dataset.lf, key = state.view === "watch" ? "watchFilter" : "seenFilter";
   if (id === "__cal") { openCalendar(); return; }
+  if (id === "__qa") { openQuickAdd(); return; }
   if (id === "__new") { const l = newListPrompt(); if (!l) return; state.opts.watchFilter = l.id; toast(`Liste „${l.name}“ angelegt – im Titel über 📂 befüllen.`); }
   else if (id === "__edit") {
     const l = lists.find(x => x.id === state.opts.watchFilter); if (!l) return;
@@ -7273,6 +7516,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.6": ["＋ Titel in der Merkliste: Schnell merken – Titel sprechen 🎤 oder tippen, ☆ merkt direkt, aufs Bild tippen öffnet den Titel, ✕ für den nächsten",
+    "📂 „Landet in“: alles Gemerkte kommt zusätzlich in eine Liste, z. B. „Von Disney Plus“ (wird mit einem Tipp angelegt)",
+    "📋 Liste einfügen: Prompt kopieren → mit Screenshots in eine KI deiner Wahl → Antwort einfügen → Prüfliste → übernehmen. Auch CSV-Dateien",
+    "🔭 Neu unter ⓘ: Ideen & Grenzen – was noch kommen könnte und wo der Haken ist"],
   "3.5.2": ["💬 Sprechblase verschwindet, sobald du woanders hintippst oder scrollst",
     "★ und die anderen Knöpfe im Titel haben feste Plätze – ▶ Trailer rutscht nicht mehr in eine zweite Zeile",
     "Merkliste: Sortierung & ⏱ Zeit schmaler, alle Knöpfe in einer Zeile ohne Wischen · 🎭 Stimmung nur noch, wenn du sie in ⚙ → 🎨 einschaltest",
@@ -7423,6 +7670,23 @@ function newsListHTML(fromVer) {
   const vers = Object.keys(WHATSNEW).filter(v => !fromVer || cmpVer(v, fromVer) > 0).sort((a, b) => cmpVer(b, a));
   return vers.map(v => `<b>v${v}</b>${ul(WHATSNEW[v])}`).join("");
 }
+// 🔭 Ideen & Grenzen: was noch kommen könnte – und wo der Haken ist. Antippen klappt die Erklärung auf.
+const IDEAS = [
+  ["📦", "Merkliste direkt aus Netflix, Prime Video & Disney+ übernehmen", "⏸ zurückgestellt",
+    "Die Dienste geben deine Merkliste nur über eine Datenschutz-Anfrage (DSGVO) heraus. <b>Netflix</b> hat „My List“ in seinem Daten-Paket, <b>Amazon</b> eine Watchlist im Export, bei <b>Disney+</b> ist das Format unbekannt.",
+    "⚡ Haken: Die Anfrage dauert Tage bis Wochen, jeder Dienst liefert ein anderes Format, und es muss erst einmal jemand ausprobieren. Bis dahin: Screenshots + „＋ Titel“ → „📋 Liste einfügen“, CSV-Dateien mit einer Titel-Spalte gehen schon."],
+  ["📷", "Foto oder Video vom Fernseher direkt in der App auswerten", "⚡ Haken",
+    "Die App müsste die Titel selbst auf Bildern erkennen. Bei Streamingdiensten stehen sie aber meist als Schriftzug oder Logo im Bild.",
+    "⚡ Haken: Einfache Texterkennung im Browser liest solche Schriftzüge schlecht, eine richtige KI bräuchte einen eigenen Schlüssel und kostet Geld. Darum der Umweg über „📋 Prompt kopieren“ und eine KI deiner Wahl."],
+  ["⏳", "„Läuft bald aus“ vorher ankündigen", "⚡ Haken",
+    "Schön wäre: „Verlässt Netflix am 31.“ – bevor es weg ist.",
+    "⚡ Haken: TMDB kennt keine Ablaufdaten, nur JustWatch – und da kommt die App aus dem Browser nicht heran. Machbar ist nur die Meldung, sobald ein gemerkter Titel weg ist (seit 3.5.1 in 🔔)."],
+  ["📺", "Dienste mit und ohne Werbung unterscheiden", "💭 Idee",
+    "Z. B. „nur Titel, die ich ohne Werbung schauen kann“, weil Disney+ bei dir werbefrei ist, Netflix und Prime aber nicht.",
+    "⚡ Haken: Ob dein Abo Werbung hat, weiß nur der Dienst. Man müsste es je Dienst selbst einstellen – machbar, aber nur sinnvoll, wenn sich deine Abos so unterscheiden."],
+];
+const ideasHTML = () => `<div class="ideas"><p class="help">Was noch kommen könnte – und warum es (noch) nicht drin ist. Antippen zeigt mehr.</p>${IDEAS.map(([ic, t, st, why, hk]) =>
+  `<details><summary>${ic} ${t} <span class="st">${st}</span></summary><p>${why}</p><p>${hk}</p></details>`).join("")}</div>`;
 function openHelp() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>ⓘ So funktioniert's</h2>
@@ -7462,6 +7726,7 @@ function openHelp() {
       "<b>Mehr von der Sorte:</b> im Titel auf die Genres tippen (z. B. „Fantasy, Science-Fiction, Action“) → Titel mit derselben Mischung. Ein grünes Genre antippen lässt es weg, wenn es zu wenige Treffer sind",
       "<b>Lieblingsschauspieler:</b> 👤 → Person suchen → ☆ Folgen",
       "<b>Eigene Liste:</b> Merkliste → „＋ Liste“ → im Titel 📂 antippen",
+      "<b>Merkliste eines Dienstes retten:</b> Merkliste → „＋ Titel“ → „Landet in: ＋ Von Disney Plus“ → Titel sprechen und ☆ antippen – oder Screenshots machen und über „📋 Liste einfügen“ mit einer KI übernehmen",
       "<b>Familienabend:</b> FSK-Knopf auf „≤6“, Kategorie „Familie“ grün"]))}
     ${helpSec("✋ Tipps", ul([
       "<b>Lange drücken</b> auf einen Knopf erklärt ihn",
@@ -7471,6 +7736,7 @@ function openHelp() {
       "Grau/abgedunkelt = läuft nicht auf deinen Diensten"]))}
     ${helpSec("📲 Als App auf den Startbildschirm", installHelpHTML())}
     ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null), true)}
+    ${helpSec("🔭 Ideen &amp; Grenzen", ideasHTML())}
     ${helpSec("🔒 Deine Daten", `<p>Alles liegt nur in diesem Browser auf diesem Gerät – nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Details und letzte Sicherung: ⚙ → „🔒 Deine Daten“.</p>`)}
     <div class="actions"><button class="small" id="helpFeedback">💬 Feedback</button><button class="small" id="helpSupport">☕ Unterstützen</button><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button></div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
