@@ -584,6 +584,41 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v3.2 lebendige Grafik */
+  /* v3.5: Meldung immer ganz vorne (oberste Ebene, auch über Fenstern) */
+  #toast[popover] { top: auto; right: auto; left: 50%; bottom: 24px; margin: 0; inset-block-start: auto; inset-inline-end: auto; }
+  /* v3.5: Antippbares nie als Text markieren */
+  [data-help], [data-act], [data-copy], [data-view], [data-dec], [data-nxt], [data-nx], .detail .ratings, .dg, summary, label.tog, .card, .nx, .gk {
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  .ovtext.can { cursor: pointer; }
+  /* v3.5: Bewertungs-Zeichen */
+  .detail .ratings .rb { display: inline-block; font-style: normal; font-weight: 800; font-size: 11px; line-height: 15px; padding: 0 4px; border-radius: 3px; margin-right: 4px; vertical-align: 1px; letter-spacing: -.2px; }
+  .rb.imdb { background: #f5c518; color: #000; }
+  .rb.tmdb { background: linear-gradient(90deg, #90cea1, #01b4e4); color: #0d253f; }
+  .detail .ratings > span.mcp { padding: 2px 3px; }
+  .detail .ratings .rb.mc { margin: 0; min-width: 24px; text-align: center; font-size: 12px; line-height: 20px; padding: 0 3px; color: #fff; }
+  .rb.mc.g { background: #00a651; } .rb.mc.y { background: #ffcc33; color: #000 !important; } .rb.mc.r { background: #e5302b; }
+  /* v3.5: kleine Knopf-Animationen (nur wo sich etwas im Fenster öffnet oder umschaltet) */
+  .ic { display: inline-block; font-style: normal; }
+  .fx-bounce .ic.a-blink { animation: blink .7s ease-in-out; }
+  .fx-bounce .ic.a-star { animation: astar .6s cubic-bezier(.3, 1.6, .5, 1); }
+  .fx-bounce .ic.a-fold { animation: afold .55s ease; transform-origin: 50% 90%; }
+  .fx-bounce .ic.a-play { animation: aplay .45s ease; }
+  .fx-bounce .ic.a-cal { animation: acal .6s ease; transform-origin: 50% 20%; }
+  @keyframes astar { 0% { transform: scale(.5) rotate(-90deg); } 60% { transform: scale(1.35) rotate(12deg); } 100% { transform: none; } }
+  @keyframes afold { 35% { transform: perspective(60px) rotateX(40deg) scaleY(.85); } 70% { transform: perspective(60px) rotateX(-10deg); } }
+  @keyframes aplay { 35% { transform: translateX(5px) scale(1.2); } 70% { transform: translateX(-1px); } }
+  @keyframes acal { 20% { transform: rotate(-14deg); } 45% { transform: rotate(11deg); } 70% { transform: rotate(-5deg); } }
+  .gmixb { cursor: pointer; text-decoration: underline dotted color-mix(in srgb, currentColor 45%, transparent); text-underline-offset: 3px; }
+  .gmix { margin: 8px 0 4px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--card) 70%, transparent); }
+  .gchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .gch { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #1f6f3a; border: 1px solid #2ea35a; color: #e9fff0; }
+  .gch.off { background: transparent; border-color: var(--line); color: var(--muted); text-decoration: line-through; }
+  .fx-bounce .gch { transition: background .2s, transform .15s; } .fx-bounce .gch:active { transform: scale(.92); }
+  #homeNext .nextbar { margin: 2px 0 6px; }
+  .stg { display: grid; grid-template-columns: 1fr auto; gap: 3px 10px; margin-top: 8px; font-size: 13px; }
+  .stg .bar { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--line); overflow: hidden; margin-bottom: 4px; }
+  .stg .bar i { display: block; height: 100%; background: var(--accent); }
+  .stg h4 { grid-column: 1 / -1; margin: 8px 0 2px; font-size: 13px; }
   #detail .dlg { height: 90vh; height: 90dvh; max-height: 90dvh; }   /* feste Größe: Inhalt erscheint darin, nichts springt */
   .dsk .dacts button { opacity: .35; }
   .dskel.tiles { display: flex; gap: 14px; margin-top: 12px; } .dskel.tiles i { width: 56px; height: 56px; border-radius: 12px; margin: 0; }
@@ -1019,13 +1054,14 @@
 </nav>
 
 <main>
+  <div id="homeNext"></div>
   <div id="status"></div>
   <div id="grid" class="grid"></div>
   <div id="stats" class="stats" hidden></div>
   <button id="more" hidden>Weitere laden</button>
 </main>
 
-<div id="toast" hidden></div>
+<div id="toast" popover="manual"></div>
 <div id="updBar" hidden>🆕 Neue Version da – antippen zum Neuladen</div>
 
 <footer>
@@ -1126,7 +1162,9 @@
       <label class="tog" data-help="Die großen Bilder oben im Titel-Fenster. Mehr Bilder = mehr Daten, aber erst beim Wischen geladen.">🖼 Titelbilder oben <select id="optHero"><option value="0">aus</option><option value="1">nur eins</option><option value="3">bis zu 3</option><option value="5">bis zu 5</option><option value="15">alle (bis 15)</option></select></label>
       <label class="tog" data-help="TMDB hat oft dasselbe Plakat-Motiv mehrfach – einmal ohne Schrift, einmal mit deutschem und englischem Titel. An = solche Doppelungen weglassen, echte Szenenbilder zuerst."><input type="checkbox" id="optHeroScenes"> 🎬 Unterschiedliche Szenen statt Doppelungen</label>
       <div class="help" id="imgUse" style="margin-top:8px"></div>
-      <div class="row"><button class="small" id="imgCacheClear" data-help="Löscht die gespeicherte App-Datei und die zwischengespeicherten Titeldaten – nicht deine Listen. Beides wird bei Bedarf frisch geladen.">🧹 App-Speicher aufräumen</button></div>
+      <div id="stReport"></div>
+      <div class="row"><button class="small" id="stCheck" data-help="Zeigt genau, was die App wo speichert und wie viel Platz es braucht.">🔍 Speicher genau anschauen</button>
+        <button class="small" id="imgCacheClear" data-help="Löscht die gespeicherte App-Datei und die zwischengespeicherten Titeldaten – nicht deine Listen. Beides wird bei Bedarf frisch geladen.">🧹 App-Speicher aufräumen</button></div>
     </details>
     <details class="sset" id="secData"><summary>🔒 Deine Daten</summary>
       <div class="datainfo" id="dataInfo"></div>
@@ -1412,7 +1450,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.4.4";
+const VERSION = "3.5";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1563,9 +1601,13 @@ function download(filename, text, mime) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 let toastTimer;
+const toastTop = !!HTMLElement.prototype.showPopover;
+if (!toastTop) document.getElementById("toast").hidden = true;
 function toast(text) {
-  const t = $("#toast"); t.textContent = text; t.hidden = false;
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.hidden = true), 3500);
+  const t = $("#toast"); t.textContent = text;
+  // als Popover liegt die Meldung in der obersten Ebene – auch über offenen Fenstern. Neu öffnen = wieder ganz nach vorn.
+  if (toastTop) { try { t.hidePopover(); } catch {} try { t.showPopover(); } catch {} } else t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (toastTop) { try { t.hidePopover(); } catch {} } else t.hidden = true; }, 3500);
 }
 
 function norm(r, type) {
@@ -3012,7 +3054,7 @@ function renderDetail(type, d, prov) {
 
   let trailerBtn = "";
   if (trailer) trailerBtn = canEmbed
-    ? `<button class="tr" data-act="trailer" data-yt="${esc(trailer.key)}">▶ Trailer</button>`
+    ? `<button class="tr" data-act="trailer" data-yt="${esc(trailer.key)}"><i class="ic">▶</i> Trailer</button>`
     : `<a class="btnlink tr" href="${esc(youtubeHref(trailer.key))}" target="_blank" rel="noopener">▶ Trailer</a>`;
 
   const keepHero = $("#dHero"); if (keepHero) keepHero.remove();
@@ -3023,9 +3065,9 @@ function renderDetail(type, d, prov) {
         ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
         <div class="info">
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
-          <div class="sub">${[(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", "), esc(extra), esc(fsk)].filter(Boolean).join(" · ")}</div>
+          <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), esc(fsk)].filter(Boolean).join(" · ")}</div>
           <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
-            <span title="${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen" data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen">TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
+            <span data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
               const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
               if (omdbCache.has(im)) return omdbParts(omdbCache.get(im));
               return localStorage.getItem("su_omdblimit") === utcDay() ? "" : `<span class="rsk omdbp"></span><span class="rsk omdbp"></span><span class="rsk omdbp"></span>`;
@@ -3035,23 +3077,24 @@ function renderDetail(type, d, prov) {
       </div>
       <div class="dacts">
         <button data-act="credits" title="Mitwirkende" data-help="Mitwirkende: Schauspiel, Regie, Sprecher">👥</button>
-        ${watch[k] ? `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen">📂${watch[k].lists?.length ? `<span class="cnt">${watch[k].lists.length}</span>` : ""}</button>` : ""}
-        <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen">📅</button>
-        <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)">👁</button>
-        <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen">${watch[k] ? "★" : "☆"}</button>
+        ${watch[k] ? `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen"><i class="ic">📂</i>${watch[k].lists?.length ? `<span class="cnt">${watch[k].lists.length}</span>` : ""}</button>` : ""}
+        <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen"><i class="ic">📅</i></button>
+        <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)"><i class="ic">👁</i></button>
+        <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen"><i class="ic">${watch[k] ? "★" : "☆"}</i></button>
         ${trailerBtn}
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
       <div id="trailerBox"></div>
       <div id="listBox"></div>
-      ${s ? `<div class="sub">Deine Bewertung: ${starsHTML(k, s.rating || 0)}</div>` : ""}
+      <div id="gmixBox"></div>
+      <div class="sub" id="dMyRate"${s ? "" : " hidden"}>${s ? `Deine Bewertung: ${starsHTML(k, s.rating || 0)}` : ""}</div>
       <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
       <div class="sub">${availability}</div>
       <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       ${prov.ids.length ? `<div class="provleg"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App · <b class="lk srch">Suche</b> = sucht beim Anbieter · <b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</div>` : ""}
       ${kinoLinkHTML(type, d)}
-      ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll">📚 Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
+      ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
       <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
       <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
@@ -3067,7 +3110,7 @@ function renderDetail(type, d, prov) {
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
   const nt = $("#detailBody .pthumb"); if (nt && keepThumb && keepThumb.src === nt.src) { keepThumb.title = nt.title; nt.replaceWith(keepThumb); }
   renderHero(heroPaths);
-  const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) $("#dOvMore").hidden = false;
+  const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) { $("#dOvMore").hidden = false; ov.classList.add("can"); }
 }
 
 // 📚 Filmreihe: alle Teile in Erscheinungsreihenfolge, gesehene mit ✓, der aktuelle markiert
@@ -3093,9 +3136,9 @@ async function showCollection() {
 const shortNum = n => { n = Number(String(n || 0).replace(/[^\d]/g, "")); return n >= 1e6 ? fmt1(n / 1e6) + " Mio." : n >= 1000 ? Math.round(n / 1000) + " Tsd." : String(n); };
 function omdbParts(o) {
   const r = name => o.Ratings?.find(x => x.Source === name)?.Value, parts = [];
-  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" title="${esc(o.imdbVotes)} Stimmen" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(o.imdbVotes)} Stimmen">IMDb ★ ${esc(o.imdbRating)}</span>`);
-  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: Anteil positiver Kritiken">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
-  if (r("Metacritic")) parts.push(`<span class="omdbp" data-help="Metacritic: Durchschnitt der Kritiken">MC ${esc(r("Metacritic").replace("/100", ""))}</span>`);
+  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(o.imdbVotes)} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
+  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
+  if (r("Metacritic")) { const m = parseInt(r("Metacritic"), 10); parts.push(`<span class="omdbp mcp" data-help="Metacritic: ${m} von 100 Punkten im Schnitt der Kritiken">${`<b class="rb mc ${m >= 61 ? "g" : m >= 40 ? "y" : "r"}">${m}</b>`}</span>`); }
   if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span class="omdbp" title="${esc(o.Awards)}" data-help="${esc(awardsDE(o.Awards))}">🏆 ${esc(awardsDE(o.Awards).split(" · ")[0])}</span>`);
   return parts.join("");
 }
@@ -3176,7 +3219,7 @@ $("#detail").addEventListener("click", e => {
   if (e.target.id === "detail") { $("#detail").close(); return; }
   const star = e.target.closest(".stars span");
   if (star) { rateFromStar(star); return; }
-  const rec = e.target.closest("#recBox .card, #collBox .card");
+  const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
   const ep = e.target.closest(".ep");
   if (ep) { if (epLong) { epLong = false; return; } if (!ep.disabled) toggleEp(Number(ep.dataset.s), Number(ep.dataset.e)); return; }
@@ -3184,6 +3227,9 @@ $("#detail").addEventListener("click", e => {
   if (sall) { toggleSeason(Number(sall.dataset.sall)); return; }
   const heroImg = e.target.closest("#hStrip img");
   if (heroImg) { openGallery(Number(heroImg.dataset.i)); return; }
+  if (e.target.closest("#dOv.can") && !String(getSelection())) { ovToggle(); return; }
+  const gm = e.target.closest("[data-gm]");
+  if (gm) { const id = Number(gm.dataset.gm); gmix.off.has(id) ? gmix.off.delete(id) : gmix.off.add(id); buzz(6); loadGmix(1); return; }
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const k = detailKey, it = itemCache.get(k);
@@ -3191,7 +3237,7 @@ $("#detail").addEventListener("click", e => {
     case "close": $("#detail").close(); break;
     case "gallery": openPosterBig(); break;
     case "recs": b.disabled = true; showRecs(); break;
-    case "coll": { const box = $("#collBox"); if (box.innerHTML) { box.innerHTML = ""; break; } showCollection(); break; }
+    case "coll": { animIc("coll", "a-fold"); const box = $("#collBox"); if (box.innerHTML) { box.innerHTML = ""; break; } showCollection(); break; }
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
@@ -3201,13 +3247,15 @@ $("#detail").addEventListener("click", e => {
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
-    case "ovmore": { const o = $("#dOv"); const open = o.classList.toggle("clamp"); b.textContent = open ? "mehr ▾" : "weniger ▴"; break; }
-    case "lists": if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
+    case "ovmore": ovToggle(); break;
+    case "gmix": { const box = $("#gmixBox"); if (box.innerHTML) { box.innerHTML = ""; break; } loadGmix(1, true); break; }
+    case "gmixmore": b.disabled = true; loadGmix(gmix.page + 1); break;
+    case "lists": animIc("lists", "a-fold"); if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "watch":
       if (watch[k]) delete watch[k];
       else watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
-      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); rerenderDetail(); break;
+      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); refreshActs(k); if (watch[k]) animIc("watch", "a-star"); break;
     case "seen":
       if (seen[k]) delete seen[k];
       else {
@@ -3216,11 +3264,12 @@ $("#detail").addEventListener("click", e => {
         if (it.type === "movie") logDiary(k);
         delete watch[k]; saveWatch();
       }
-      saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); rerenderDetail();
+      saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); refreshActs(k); animIc("seen", "a-blink");
       if (seen[k]) seenMilestone(); break;
     case "trailer": {
       const box = $("#trailerBox");
       if (box.innerHTML) { box.innerHTML = ""; break; }
+      animIc("trailer", "a-play");
       const key = b.dataset.yt;
       box.innerHTML = `<div class="trailer"><iframe src="https://www.youtube-nocookie.com/embed/${esc(key)}?autoplay=1&playsinline=1&rel=0"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
@@ -3229,6 +3278,67 @@ $("#detail").addEventListener("click", e => {
     }
   }
 });
+// 🎭 Genre-Mischung: Titel, die alle (noch angehakten) Genres dieses Titels haben – auf deinen Diensten
+const gmix = { k: null, off: new Set(), items: [], page: 0, pages: 0, total: 0, seq: 0, busy: false };
+async function loadGmix(page, scroll) {
+  const k = detailKey, [type] = k.split(":"), d = detailCache.get(k); if (!d) return;
+  if (gmix.k !== k) Object.assign(gmix, { k, all: (d.genres || []).map(g => ({ id: g.id, name: g.name })), off: new Set(), items: [], page: 0 });
+  const seq = ++gmix.seq;
+  if (page === 1) { gmix.items = []; gmix.page = 0; gmix.total = 0; gmix.pages = 0; }
+  const on = gmix.all.filter(g => !gmix.off.has(g.id));
+  gmix.busy = !!on.length; renderGmix();
+  if (scroll) $("#gmixBox").scrollIntoView({ block: "nearest", behavior: isRM() ? "auto" : "smooth" });
+  if (!on.length) return;
+  const prov = activeProviders().length ? activeProviders() : state.selected;
+  try {
+    const r = await tmdb(`/discover/${type}`, { language: LANG, watch_region: REGION, with_watch_providers: prov.join("|"), with_watch_monetization_types: MONETIZATION,
+      with_genres: on.map(g => g.id).join(","), sort_by: "popularity.desc", "vote_count.gte": type === "movie" ? 50 : 20, include_adult: false, page }, true);
+    const items = (r.results || []).map(x => norm(x, type)).filter(it => keyOf(it.type, it.id) !== k);
+    const infos = await Promise.all(items.map(it => titleProviders(it.type, it.id, true).catch(() => null)));
+    if (seq !== gmix.seq || detailKey !== k) return;
+    gmix.items.push(...items.map((it, i) => ({ it, info: infos[i] })));
+    gmix.page = page; gmix.pages = r.total_pages || 0; gmix.total = r.total_results || 0;
+  } catch (e) { if (seq === gmix.seq) gmix.err = errorText(e); }
+  if (seq !== gmix.seq) return;
+  gmix.busy = false; renderGmix(); gmix.err = null;
+}
+function renderGmix() {
+  const box = $("#gmixBox"); if (!box || gmix.k !== detailKey) return;
+  const on = gmix.all.filter(g => !gmix.off.has(g.id));
+  box.innerHTML = `<div class="gmix"><div class="help">🎭 <b>Gleiche Genre-Mischung</b> auf deinen Diensten · Genre antippen = weglassen (mehr Treffer)</div>
+    <div class="gchips">${gmix.all.map(g => `<button class="gch${gmix.off.has(g.id) ? " off" : ""}" data-gm="${g.id}">${gmix.off.has(g.id) ? "" : "✓ "}${esc(g.name)}</button>`).join("")}</div>
+    ${!on.length ? '<div class="help">Mindestens ein Genre anlassen.</div>'
+      : gmix.err ? `<div class="help">${esc(gmix.err)}</div>`
+      : gmix.busy && !gmix.items.length ? '<div class="help">Suche …</div>'
+      : `<div class="help">${gmix.total ? `${gmix.total.toLocaleString("de-DE")} Treffer${on.length < gmix.all.length ? ` ohne ${gmix.all.filter(g => gmix.off.has(g.id)).map(g => g.name).join(", ")}` : ""}` : "Nichts gefunden – ein Genre weglassen?"}</div>
+         <div class="collrow">${gmix.items.map(x => `<div class="collitem">${cardHTML(x.it, x.info)}</div>`).join("")}</div>
+         ${gmix.page < gmix.pages && gmix.page < 25 ? `<div class="btnrow"><button class="small" data-act="gmixmore"${gmix.busy ? " disabled" : ""}>Mehr laden</button></div>` : ""}`}
+  </div>`;
+}
+function ovToggle() {
+  const o = $("#dOv"), b = $("#dOvMore"); if (!o || !b) return;
+  const closed = o.classList.toggle("clamp"); b.textContent = closed ? "mehr ▾" : "weniger ▴";
+}
+function animIc(act, cls) {
+  if (!fx("bounce") || isRM()) return;
+  const i = $(`#detailBody [data-act="${act}"] .ic`); if (!i) return;
+  i.classList.remove(cls); void i.offsetWidth; i.classList.add(cls);
+  i.addEventListener("animationend", () => i.classList.remove(cls), { once: true });
+}
+// Nur Knöpfe & eigene Bewertung neu zeichnen – Trailer, Listen, Reihe & Beschreibung bleiben, wie sie sind
+function refreshActs(k) {
+  const box = $("#detailBody .dacts"); if (!box || detailKey !== k) return;
+  const w = watch[k], sn = seen[k];
+  const on = (act, v) => box.querySelector(`[data-act="${act}"]`)?.classList.toggle("on", !!v);
+  on("seen", sn); on("watch", w); on("caladd", calEntries.some(c => c.k === k));
+  const wi = box.querySelector('[data-act="watch"] .ic'); if (wi) wi.textContent = w ? "★" : "☆";
+  const lb = $("#dListBtn");
+  if (w && !lb) box.querySelector('[data-act="credits"]')?.insertAdjacentHTML("afterend", `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen"></button>`);
+  if (!w && lb) { lb.remove(); $("#listBox").innerHTML = ""; }
+  updateListBtn(k);
+  const r = $("#dMyRate");
+  if (r) { r.hidden = !sn; r.innerHTML = sn ? `Deine Bewertung: ${starsHTML(k, sn.rating || 0)}` : ""; }
+}
 function renderListBox(k) {
   const w = watch[k]; if (!w) return;
   $("#listBox").innerHTML = `<div class="listpick">${lists.map(l => `<label class="tog"><input type="checkbox" data-lid="${esc(l.id)}" ${(w.lists || []).includes(l.id) ? "checked" : ""}> ${esc(l.name)}</label>`).join("")}
@@ -3236,7 +3346,7 @@ function renderListBox(k) {
 }
 function updateListBtn(k) {
   const b = $("#dListBtn"), n = watch[k]?.lists?.length || 0;
-  if (b) b.innerHTML = "📂" + (n ? `<span class="cnt">${n}</span>` : "");
+  if (b) b.innerHTML = '<i class="ic">📂</i>' + (n ? `<span class="cnt">${n}</span>` : "");
 }
 $("#detail").addEventListener("change", e => {
   const id = e.target.dataset?.lid; if (!id) return;
@@ -3252,6 +3362,7 @@ function rerenderDetail() {
   const keep = {
     sum: $("#dSeasons summary")?.textContent, body: $("#dSeasonBody")?.innerHTML, pick: $("#dSeasonPick")?.innerHTML, open: $("#dSeasons")?.open,
     ratings: $("#dRatings")?.innerHTML, scroll: $("#detailBody").scrollTop, prog: $("#dProg")?.open,
+    ov: $("#dOv") && !$("#dOv").classList.contains("clamp"), gm: !!$("#gmixBox")?.innerHTML,
   };
   renderDetail(type, detailCache.get(k), providerCache.get(k));
   if (keep.sum && $("#dSeasons")) {
@@ -3260,6 +3371,8 @@ function rerenderDetail() {
   }
   if (keep.ratings) $("#dRatings").innerHTML = keep.ratings;
   if (keep.prog && $("#dProg")) $("#dProg").open = true;
+  if (keep.ov && !$("#dOvMore")?.hidden) ovToggle();
+  if (keep.gm) renderGmix();
   $("#detailBody").scrollTop = keep.scroll;
 }
 $("#detail").addEventListener("close", () => {
@@ -4057,6 +4170,7 @@ function jwNewUrl(name) {
 }
 function loadView(reset = true) {
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
+  if (reset) renderHomeNext();
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
   if (state.view === "more") return loadMore(reset);
   if (state.view === "people") return loadPeople();
@@ -4191,9 +4305,27 @@ $("#search").addEventListener("input", e => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => { state.query = e.target.value.trim(); renderNav(); loadView(true); }, 450);
 });
+// ▶ Weiterschauen: die nächste Folge jeder angefangenen Serie – oben auf der Startseite, eingeklappt bis man sie öffnet
+let homeNextRun = 0;
+async function renderHomeNext() {
+  const box = $("#homeNext"); if (!box) return;
+  const run = ++homeNextRun;
+  const ent = Object.entries(progress).filter(([, p]) => p.type === "tv");
+  if (state.view !== "discover" || state.query || !ent.length) { box.innerHTML = ""; return; }
+  const res = await Promise.all(ent.map(async ([k, p]) => { const d = await titleDetails("tv", p.id).catch(() => null); return { k, p, d, st: d ? progressStats(k, d) : null }; }));
+  if (run !== homeNextRun || state.view !== "discover" || state.query) return;
+  const rows = res.filter(r => r.st?.next && r.st.watched < r.st.aired).sort((a, b) => (b.p.updated || 0) - (a.p.updated || 0));
+  if (!rows.length) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="nextbar${state.opts.nxHomeOpen ? "" : " closed"}" data-home><h3 class="nxh" data-nxt><i class="tri">▶</i> Weiterschauen <span class="note">${rows.length}</span></h3><div class="nxrow">
+    ${rows.map(r => `<div class="nx" data-type="tv" data-id="${r.p.id}">
+      <div class="nxp" style="background-image:url('${r.d.poster_path ? IMG + imgSz("w185") + esc(r.d.poster_path) : ""}')"></div>
+      <div class="nxt">${esc(r.d.name || r.p.title || "")}</div><div class="nxe">S${r.st.next.s} · F${r.st.next.e} <span class="note">· noch ${r.st.aired - r.st.watched}</span></div>
+      <button class="nxok" data-nx="${esc(r.k)}|${r.st.next.s}|${r.st.next.e}" title="Folge als gesehen abhaken">✓ gesehen</button></div>`).join("")}
+  </div></div>`;
+}
 function gridClick(e) {
   const nxt = e.target.closest("[data-nxt]");
-  if (nxt) { const bar = nxt.closest(".nextbar"); state.opts.nxClosed = bar.classList.toggle("closed"); saveOpts(); return; }
+  if (nxt) { const bar = nxt.closest(".nextbar"), closed = bar.classList.toggle("closed"); if (bar.hasAttribute("data-home")) state.opts.nxHomeOpen = !closed; else state.opts.nxClosed = closed; saveOpts(); return; }
   const sb = e.target.closest("[data-story]");
   if (sb) { openStory(Number(sb.dataset.story)); return; }
   const cc = e.target.closest("[data-cc]");
@@ -4212,7 +4344,7 @@ function gridClick(e) {
     const [k, ss, ee] = nxok.dataset.nx.split("|"), sN = Number(ss), eN = Number(ee);
     if (!progress[k]) return;
     setSeasonEps(k, sN, [...(progress[k].eps[sN] || []), eN]); saveProgress();
-    toast(`✓ S${sN}E${eN} abgehakt`); loadWatch(); return;
+    toast(`✓ S${sN}E${eN} abgehakt`); if (state.view === "watch") loadWatch(); else renderHomeNext(); return;
   }
   const nx = e.target.closest(".nx");
   if (nx) { openDetail(nx.dataset.type, Number(nx.dataset.id)); return; }
@@ -4224,6 +4356,7 @@ function gridClick(e) {
   if (c) { flyPrep(c); openDetail(c.dataset.type, Number(c.dataset.id)); }
 }
 $("#grid").addEventListener("click", gridClick);
+$("#homeNext").addEventListener("click", gridClick);
 $("#stats").addEventListener("click", gridClick);
 $("#more").addEventListener("click", () => {
   if (state.loading) return;
@@ -4637,7 +4770,7 @@ $("#calAddSave").addEventListener("click", () => {
   const k = detailKey, it = itemCache.get(k) || {}, date = $("#calAddDate").value; if (!date) return;
   calEntries.push({ id: "e" + Date.now(), date, k, title: it.title, poster: it.poster, note: $("#calAddNote").value.trim() });
   store.set("su_cal", calEntries); $("#calAddDlg").close();
-  toast(`📅 ${it.title} am ${fmtDate(date)} eingetragen`); rerenderDetail();
+  toast(`📅 ${it.title} am ${fmtDate(date)} eingetragen`); if (detailKey === k) { refreshActs(k); animIc("caladd", "a-cal"); }
 });
 async function calAutoEntries() {
   if (state.opts.calAuto === false) return [];
@@ -6685,9 +6818,42 @@ async function renderImgUse() {
   el.innerHTML = `${net}<br>Deine Listen &amp; Einstellungen: <b>${kb(ls)}</b>${est?.usage != null ? ` · App-Speicher gesamt: <b>${kb(est.usage)}</b>` : ""}<br>
     <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten. Die letzten 40 geöffneten Titel merkt sich die App und frischt sie nach 6 Stunden im Hintergrund auf.</span>`;
 }
+// 🔍 Speicher-Check: was liegt wo, wie groß?
+async function storageReport() {
+  const box = $("#stReport"); box.innerHTML = '<div class="help">Rechne …</div>';
+  const size = k => { const v = localStorage.getItem(k); return v == null ? 0 : (k.length + v.length) * 2; };
+  const cnt = k => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.keys(v).length : null; } catch { return null; } };
+  const G = [
+    ["⭐ Merkliste & eigene Listen", ["su_watch", "su_lists"], "su_watch", "Titel"],
+    ["👁 Gesehen, Sterne & Tagebuch", ["su_seen", "su_diary"], "su_seen", "Titel"],
+    ["📺 Serien-Fortschritt", ["su_progress"], "su_progress", "Serien"],
+    ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
+    ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
+    ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit"], null, ""],
+    ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
+  ];
+  const used = new Set(G.flatMap(g => g[1]));
+  const all = []; for (let i = 0; i < localStorage.length; i++) all.push(localStorage.key(i));
+  const rest = all.filter(k => k.startsWith("su_") && !used.has(k));
+  const rows = [...G.map(([n, ks, c, u]) => ({ n, b: ks.reduce((a, k) => a + size(k), 0), c: c ? cnt(c) : null, u })), { n: "⚙ Einstellungen, Schlüssel & Kleinkram", b: rest.reduce((a, k) => a + size(k), 0) }].filter(r => r.b);
+  const lsTot = rows.reduce((a, r) => a + r.b, 0), LIM = 5 * 1024 * 1024;
+  let cache = []; try { for (const ck of await caches.keys()) { const c = await caches.open(ck), reqs = await c.keys(); let b = 0; for (const rq of reqs) { const r = await c.match(rq); try { b += (await r.clone().blob()).size; } catch {} } cache.push({ n: ck, f: reqs.length, b }); } } catch {}
+  let est = null; try { est = await navigator.storage?.estimate?.(); } catch {}
+  const max = Math.max(1, ...rows.map(r => r.b));
+  box.innerHTML = `<div class="stg">
+    <h4>📦 Browser-Speicher (deine Daten) · ${kb(lsTot)} von ca. 5 MB</h4><div class="bar"><i style="width:${Math.min(100, lsTot / LIM * 100).toFixed(1)}%"></i></div>
+    ${rows.map(r => `<span>${esc(r.n)}${r.c != null ? ` <span class="note">· ${r.c} ${r.u}</span>` : ""}</span><b>${r.b < 1024 ? "< 1 KB" : kb(r.b)}</b><div class="bar"><i style="width:${(r.b / max * 100).toFixed(1)}%"></i></div>`).join("")}
+    <h4>📲 App-Dateien für den Offline-Start</h4>
+    ${cache.length ? cache.map(c => `<span>${esc(c.n)} <span class="note">· ${c.f} Dateien</span></span><b>${kb(c.b)}</b>`).join("") : `<span class="note">keine</span><span></span>`}
+    <h4>🖼 Bilder</h4><span class="note" style="grid-column:1/-1">Poster & Titelbilder speichert der Browser selbst zwischen und räumt sie auch selbst auf. Die genaue Größe gibt er nicht heraus.</span>
+    ${est?.usage != null ? `<h4>Σ Insgesamt laut Browser</h4><span>${kb(est.usage)} belegt</span><b>${est.quota ? "frei: " + (est.quota > 1e9 ? (est.quota / 1e9).toFixed(1).replace(".", ",") + " GB" : kb(est.quota)) : ""}</b>` : ""}
+  </div>`;
+}
+$("#stCheck").addEventListener("click", () => storageReport().catch(e => ($("#stReport").innerHTML = `<div class="help">${esc(e.message)}</div>`)));
 $("#imgCacheClear").addEventListener("click", async () => {
   try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("streamingfilter-") || k.startsWith("sf-daten")).map(k => caches.delete(k))); recent = {}; localStorage.removeItem("su_recent"); } catch {}
-  toast("🧹 Aufgeräumt – die App lädt sich beim nächsten Start frisch"); renderImgUse();
+  toast("🧹 Aufgeräumt – die App lädt sich beim nächsten Start frisch"); renderImgUse(); if ($("#stReport").innerHTML) storageReport();
 });
 
 // ================= 🔄 TMDB-Konto abgleichen (optional) =================
@@ -7006,6 +7172,12 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.5": ["🎭 Genres im Titel antippen: Titel mit derselben Genre-Mischung auf deinen Diensten – grüne Genres antippen lässt sie weg (mehr Treffer)",
+    "▶ Weiterschauen oben in Entdecken: nächste Folge jeder angefangenen Serie, eingeklappt bis du sie öffnest",
+    "🔍 Speicher genau anschauen (⚙ → 📶 Daten & Bilder): was die App wo speichert",
+    "Bewertungen mit Zeichen: TMDB, IMDb, 🍅 und farbiges Metacritic-Kästchen",
+    "Beschreibung antippen klappt sie auf und zu · kleine Animationen bei 👁 ★ 📂 📅 ▶ 📚",
+    "Fehler behoben: Erklärungen beim langen Drücken lagen hinter dem Fenster · Text wurde beim Antippen markiert · 👁 oder ★ schloss den Trailer"],
   "3.4.4": ["🐢→⚡ Bremse aus 3.4.2 entfernt: Der Titeldaten-Speicher hat am Handy jede Anfrage aufgehalten – jetzt lädt wieder alles direkt",
     "💾 Die letzten 40 geöffneten Titel kommen trotzdem sofort aus einem kleinen, schnellen Speicher"],
   "3.4.3": ["⭐ Bewertungen (TMDB, IMDb, Rotten Tomatoes, Metacritic, Oscars) haben einen festen Platz – nichts rutscht mehr nach unten, wenn sie nachladen",
@@ -7176,7 +7348,8 @@ function openHelp() {
       "<b>Was ist neu?</b> 📅 „≤ 30 T.“ und „Neu ↓“",
       "<b>Ohne Horror:</b> „Horror“ zweimal antippen (rot)",
       "<b>Eigene Kategorie:</b> „+ Kategorie“ → Stichwort suchen, z. B. „isekai“ oder „time travel“",
-      "<b>Serie weiterschauen:</b> Serie öffnen → „📺 Fortschritt“ → Folgen antippen; lange drücken hakt alles bis dahin ab",
+      "<b>Serie weiterschauen:</b> Serie öffnen → „📺 Fortschritt“ → Folgen antippen; lange drücken hakt alles bis dahin ab. Oben in Entdecken steht dann „▶ Weiterschauen“ mit der nächsten Folge",
+      "<b>Mehr von der Sorte:</b> im Titel auf die Genres tippen (z. B. „Fantasy, Science-Fiction, Action“) → Titel mit derselben Mischung. Ein grünes Genre antippen lässt es weg, wenn es zu wenige Treffer sind",
       "<b>Lieblingsschauspieler:</b> 👤 → Person suchen → ☆ Folgen",
       "<b>Eigene Liste:</b> Merkliste → „＋ Liste“ → im Titel 📂 antippen",
       "<b>Familienabend:</b> FSK-Knopf auf „≤6“, Kategorie „Familie“ grün"]))}

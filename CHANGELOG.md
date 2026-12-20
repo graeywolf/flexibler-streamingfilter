@@ -5,6 +5,20 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.5 – Genre-Mischung, Weiterschauen, Speicher-Check
+- **🎭 Genre-Mischung:** Im Titel-Fenster sind die Genres antippbar (gepunktet unterstrichen). Darunter klappt eine Leiste auf mit Titeln, die **alle** diese Genres haben und auf deinen Diensten laufen, beliebteste zuerst. Die Genres stehen dort als grüne Knöpfe: einen antippen lässt ihn weg (mehr Treffer), nochmal antippen nimmt ihn wieder dazu. „Mehr laden“ holt weitere 20.
+- **▶ Weiterschauen in Entdecken:** Oben auf der Startseite steht die nächste Folge jeder angefangenen Serie, mit ✓ zum Abhaken. Eingeklappt, bis du sie öffnest. Die App merkt sich, ob sie offen ist.
+- **🔍 Speicher genau anschauen** (⚙ → 📶 Daten & Bilder): Wie viel Platz Merkliste, Gesehen, Fortschritt, Kalender, zuletzt geöffnete Titel und Zwischenspeicher im Browser brauchen (Grenze ca. 5 MB), dazu die App-Dateien für den Offline-Start und die Gesamtbelegung laut Browser. Bilder verwaltet der Browser selbst, ihre Größe gibt er nicht heraus.
+- **Bewertungen mit Zeichen:** TMDB- und IMDb-Kästchen in deren Farben, 🍅 für Rotten Tomatoes, Metacritic als farbiges Kästchen (grün ab 61, gelb 40–60, rot darunter).
+- **Beschreibung antippen** klappt sie auf und zu; „mehr ▾“ bleibt als Hinweis.
+- **Kleine Animationen** nur bei Knöpfen, die im Fenster etwas umschalten oder aufklappen: 👁 blinzelt, ★ dreht sich, 📂 und 📚 klappen auf, ▶ stupst nach vorn, 📅 wackelt nach dem Eintragen. Aus mit „Bewegung reduzieren“ oder „Federnde Knöpfe“.
+- **Fehler behoben:**
+  - Erklärungen beim langen Drücken (z. B. Stimmenzahl bei IMDb) lagen hinter dem Titel-Fenster. Sie liegen jetzt in der obersten Ebene, immer ganz vorn.
+  - Langes Drücken auf Bewertungen, Genres, Karten und andere antippbare Stellen markiert keinen Text mehr.
+  - 👁 oder ★ bei offenem Trailer schloss den Trailer. Jetzt werden nur noch die Knöpfe und die eigene Bewertung neu gezeichnet; Trailer, Listen, Reihe und Beschreibung bleiben, wie sie sind.
+
+---
+
 ## v3.4.4 – Bremse entfernt
 - **Fehler aus 3.4.2 behoben:** Der neue Titeldaten-Speicher (Cache Storage) wurde vor **jeder** Anfrage befragt, auch für jede Kachel der Startseite, und hat jede Antwort gespeichert. Am Handy sind diese Speicherzugriffe langsam, und Lesen muss warten, bis alle Schreibvorgänge durch sind. Dadurch lud alles länger. Der Speicher ist entfernt, sein Inhalt wird beim Start gelöscht.
 - **Ersatz:** Die letzten 40 im Titel-Fenster geöffneten Titel liegen in einem kleinen Speicher, der sofort lesbar ist, ohne Warten (etwa 7–13 KB je Titel). Ist ein Eintrag älter als 6 Stunden, wird er sofort gezeigt und im Hintergrund aufgefrischt. Alle anderen Anfragen gehen wieder direkt ins Netz, wie in 3.4.1.
