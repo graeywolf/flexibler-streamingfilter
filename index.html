@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org">
 <meta name="theme-color" content="#121419">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -578,8 +580,10 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v3.2 lebendige Grafik */
+  #detail .dlg { height: 90vh; height: 90dvh; max-height: 90dvh; }   /* feste Größe: Inhalt erscheint darin, nichts springt */
+  .dsk .dacts button { opacity: .35; }
+  .dskel.tiles { display: flex; gap: 14px; margin-top: 12px; } .dskel.tiles i { width: 56px; height: 56px; border-radius: 12px; margin: 0; }
   .dskel i { display: block; height: 12px; border-radius: 6px; margin: 10px 0; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
-  .dskel i:nth-child(1) { width: 70%; } .dskel i:nth-child(2) { width: 45%; } .dskel i:nth-child(3) { width: 85%; height: 30px; }
   @keyframes dshim { to { background-position: -200% 0; } }
   .decide button[data-dec="wheel"] { background: linear-gradient(120deg, #7a1f5c, #d08a1e); border: 0; } .decide button[data-dec="wheel"] small { color: #ffffffcc; }
   .wheelbox { position: relative; max-width: 380px; margin: 14px auto 8px; aspect-ratio: 1; }
@@ -1118,7 +1122,7 @@
       <label class="tog" data-help="Die großen Bilder oben im Titel-Fenster. Mehr Bilder = mehr Daten, aber erst beim Wischen geladen.">🖼 Titelbilder oben <select id="optHero"><option value="0">aus</option><option value="1">nur eins</option><option value="3">bis zu 3</option><option value="5">bis zu 5</option><option value="15">alle (bis 15)</option></select></label>
       <label class="tog" data-help="TMDB hat oft dasselbe Plakat-Motiv mehrfach – einmal ohne Schrift, einmal mit deutschem und englischem Titel. An = solche Doppelungen weglassen, echte Szenenbilder zuerst."><input type="checkbox" id="optHeroScenes"> 🎬 Unterschiedliche Szenen statt Doppelungen</label>
       <div class="help" id="imgUse" style="margin-top:8px"></div>
-      <div class="row"><button class="small" id="imgCacheClear" data-help="Löscht nur die gespeicherte App-Datei (nicht deine Listen). Die App lädt sie beim nächsten Start frisch.">🧹 App-Speicher aufräumen</button></div>
+      <div class="row"><button class="small" id="imgCacheClear" data-help="Löscht die gespeicherte App-Datei und die zwischengespeicherten Titeldaten – nicht deine Listen. Beides wird bei Bedarf frisch geladen.">🧹 App-Speicher aufräumen</button></div>
     </details>
     <details class="sset" id="secData"><summary>🔒 Deine Daten</summary>
       <div class="datainfo" id="dataInfo"></div>
@@ -1404,7 +1408,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.4.1";
+const VERSION = "3.4.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1644,14 +1648,15 @@ document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help
 
 // ================= TMDB-Zugriff (mit Warteschlange) =================
 let active = 0; const queue = [];
-function schedule(fn) { return new Promise((res, rej) => { queue.push({ fn, res, rej }); pump(); }); }
+function schedule(fn, prio = false) { return new Promise((res, rej) => { const j = { fn, res, rej, prio }; prio ? queue.unshift(j) : queue.push(j); pump(); }); }
 function pump() {
-  while (active < 8 && queue.length) {
+  while (queue.length && (active < 8 || (queue[0].prio && active < 14))) {   // Titel-Fenster darf vordrängeln
+
     const { fn, res, rej } = queue.shift(); active++;
     fn().then(res, rej).finally(() => { active--; pump(); });
   }
 }
-async function tmdb(path, params = {}) {
+async function tmdb(path, params = {}, prio = false) {
   const key = getKey();
   if (!key) throw new Error("NOKEY");
   const url = new URL(API + path);
@@ -1666,7 +1671,7 @@ async function tmdb(path, params = {}) {
       if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     }
-  });
+  }, prio);
 }
 
 // ================= Dienste (Varianten „mit Werbung“ zusammengefasst) =================
@@ -1719,18 +1724,28 @@ function activeProviders() {
 }
 
 const providerCache = new Map();
-function titleProviders(type, id) {
+function titleProviders(type, id, prio = false) {
   const k = keyOf(type, id);
   if (providerCache.has(k)) return Promise.resolve(providerCache.get(k));
-  return once("p" + k, () => titleProviders0(type, id, k));
+  return once("p" + k, () => titleProviders1(type, id, k, prio));
 }
-async function titleProviders0(type, id, k) {
-  const data = await tmdb(`/${type}/${id}/watch/providers`);
+async function titleProviders1(type, id, k, prio) {
+  const hit = await dataGet("p" + k);
+  if (hit?.v?.ids) {
+    providerCache.set(k, hit.v);
+    if (Date.now() - hit.t > 12 * 3600000)
+      titleProviders0(type, id, k, false).then(() => { if (detailKey === k && $("#detail").open) rerenderDetail(); }).catch(() => {});
+    return hit.v;
+  }
+  return titleProviders0(type, id, k, prio);
+}
+async function titleProviders0(type, id, k, prio) {
+  const data = await tmdb(`/${type}/${id}/watch/providers`, {}, prio);
   const de = data.results?.[REGION] || {};
   const ids = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
   const rb = [...new Set([...(de.rent || []), ...(de.buy || [])].map(p => p.provider_id))];
   const result = { ids, rb, link: de.link };
-  providerCache.set(k, result);
+  providerCache.set(k, result); dataPut("p" + k, result);
   return result;
 }
 const mineOf = info => (info ? info.ids.filter(id => state.selected.includes(id)) : []);
@@ -2294,19 +2309,43 @@ $("#grid").addEventListener("click", e => {
 // ================= Details-Daten =================
 const detailCache = new Map();
 const inflight = new Map();
+const DATA_CACHE = "sf-daten-v1";
+async function dataGet(key) {
+  if (!window.caches) return null;
+  try { const r = await (await caches.open(DATA_CACHE)).match("./_daten/" + key); return r ? await r.json() : null; } catch { return null; }
+}
+function dataPut(key, v) {
+  if (!window.caches) return;
+  caches.open(DATA_CACHE).then(c => c.put("./_daten/" + key, new Response(JSON.stringify({ t: Date.now(), v }), { headers: { "content-type": "application/json" } }))).catch(() => {});
+}
+// Riesige Listen (alle Länder) vor dem Speichern kürzen
+function slimDetails(d) {
+  if (d.release_dates?.results) d.release_dates.results = d.release_dates.results.filter(r => r.iso_3166_1 === REGION || r.iso_3166_1 === "US");
+  if (d.content_ratings?.results) d.content_ratings.results = d.content_ratings.results.filter(r => r.iso_3166_1 === REGION || r.iso_3166_1 === "US");
+  if (d.videos?.results) d.videos.results = d.videos.results.filter(v => v.site === "YouTube").slice(0, 12);
+  return d;
+}
 const once = (key, fn) => { if (inflight.has(key)) return inflight.get(key); const p = fn().finally(() => inflight.delete(key)); inflight.set(key, p); return p; };
-function titleDetails(type, id) {
+function titleDetails(type, id, prio = false) {
   const k = keyOf(type, id);
   if (detailCache.has(k)) return Promise.resolve(detailCache.get(k));
-  return once("d" + k, () => titleDetails0(type, id, k));
+  return once("d" + k, () => titleDetails0(type, id, k, prio));
 }
-async function titleDetails0(type, id, k) {
-  const d = await tmdb(`/${type}/${id}`, {
-    language: LANG,
-    append_to_response: type === "movie" ? "external_ids,release_dates,videos,recommendations" : "external_ids,content_ratings,videos,recommendations,episode_groups",
-    include_video_language: "de,en,null",
-  });
-  detailCache.set(k, d);
+const fetchDetails = (type, id, prio) => tmdb(`/${type}/${id}`, {
+  language: LANG,
+  append_to_response: type === "movie" ? "external_ids,release_dates,videos" : "external_ids,content_ratings,videos,episode_groups",
+  include_video_language: "de,en,null",
+}, prio).then(slimDetails);
+async function titleDetails0(type, id, k, prio) {
+  const hit = await dataGet("d" + k);
+  if (hit?.v?.id) {
+    detailCache.set(k, hit.v);
+    if (Date.now() - hit.t > 12 * 3600000)   // älter als 12 Std. → leise auffrischen
+      fetchDetails(type, id, false).then(d => { const old = detailCache.get(k); if (old?.recommendations) d.recommendations = old.recommendations; detailCache.set(k, d); dataPut("d" + k, d); if (detailKey === k && $("#detail").open) rerenderDetail(); }).catch(() => {});
+    return hit.v;
+  }
+  const d = await fetchDetails(type, id, prio);
+  detailCache.set(k, d); dataPut("d" + k, d);
   return d;
 }
 // Film läuft (bald) im Kino in DE? → Knopf „Mein Kino“
@@ -2823,7 +2862,7 @@ const preImgs = new Set();
 function preImg(url) { if (!url || preImgs.has(url)) return; preImgs.add(url); const i = new Image(); i.fetchPriority = "high"; i.decoding = "async"; i.src = url; }
 function detailPre(type, id) {
   const k = keyOf(type, id), it = itemCache.get(k);
-  titleDetails(type, id).catch(() => {}); titleProviders(type, id).catch(() => {});
+  titleDetails(type, id, true).catch(() => {}); titleProviders(type, id, true).catch(() => {});
   const back = it?.backdrop || detailCache.get(k)?.backdrop_path;
   if (back && heroMax()) preImg(IMG + imgSz("w780") + back);
   const po = it?.poster || detailCache.get(k)?.poster_path;
@@ -2841,9 +2880,14 @@ function detailSkel(k) {
   const it = itemCache.get(k) || detailCache.get(k) && norm(detailCache.get(k), k.split(":")[0]);
   const top = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div>`;
   if (!it) return top + `<div class='dbody'>Lade …</div>`;
-  return top + `<div class="dbody"><div class="detail">
+  const bt = ["👥", "📅", "👁", "☆"].map(e => `<button disabled>${e}</button>`).join("");
+  return top + `<div class="dbody dsk"><div class="detail">
       ${it.poster ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(it.poster)}" alt="">` : ""}
-      <div class="info"><h2>${esc(it.title)} <span class="year">${esc(it.year || "")}</span></h2><div class="dskel"><i></i><i></i><i></i></div></div></div></div>`;
+      <div class="info"><h2>${esc(it.title)} <span class="year">${esc(it.year || "")}</span></h2>
+        <div class="dskel"><i style="width:75%"></i><i style="width:40%;height:26px;border-radius:999px"></i></div></div></div>
+      <div class="dacts">${bt}<button disabled class="tr">▶ Trailer</button></div>
+      <div class="dskel"><i style="width:96%"></i><i style="width:92%"></i><i style="width:60%"></i><i style="width:70%;margin-top:22px"></i></div>
+      <div class="dskel tiles"><i></i><i></i><i></i></div></div>`;
 }
 async function openDetail(type, id) {
   detailKey = keyOf(type, id);
@@ -2857,7 +2901,7 @@ async function openDetail(type, id) {
   raiseDlg($("#detail"));
   $("#detailBody").scrollTop = 0;
   try {
-    const [d, prov] = await Promise.all([titleDetails(type, id), titleProviders(type, id)]);
+    const [d, prov] = await Promise.all([titleDetails(type, id, true), titleProviders(type, id, true)]);
     if (detailKey !== keyOf(type, id)) return;
     if (!d.overview && !d._en) {   // deutsche Beschreibung fehlt → englische nachladen, ohne das Fenster aufzuhalten
       d._en = 1;
@@ -2970,7 +3014,6 @@ function renderDetail(type, d, prov) {
           </div>
         </div>
       </div>
-      ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
       <div class="dacts">
         <button data-act="credits" title="Mitwirkende" data-help="Mitwirkende: Schauspiel, Regie, Sprecher">👥</button>
         ${watch[k] ? `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen">📂${watch[k].lists?.length ? `<span class="cnt">${watch[k].lists.length}</span>` : ""}</button>` : ""}
@@ -2979,6 +3022,7 @@ function renderDetail(type, d, prov) {
         <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen">${watch[k] ? "★" : "☆"}</button>
         ${trailerBtn}
       </div>
+      ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
       <div id="trailerBox"></div>
       <div id="listBox"></div>
       ${s ? `<div class="sub">Deine Bewertung: ${starsHTML(k, s.rating || 0)}</div>` : ""}
@@ -2999,7 +3043,7 @@ function renderDetail(type, d, prov) {
         ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}
         ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(title)}" target="_blank" rel="noopener" title="Bei MyAnimeList suchen">MAL</a>` : ""}
       </div>
-      ${(d.recommendations?.results || []).length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
+      ${!d.recommendations || d.recommendations.results?.length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
     </div>`;
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
   const nt = $("#detailBody .pthumb"); if (nt && keepThumb && keepThumb.src === nt.src) { keepThumb.title = nt.title; nt.replaceWith(keepThumb); }
@@ -3090,6 +3134,9 @@ async function showRecs() {
   const k = detailKey, [type] = k.split(":");
   const d = detailCache.get(k);
   const box = $("#recBox");
+  box.innerHTML = "<div class='help'>Suche ähnliche Titel …</div>";
+  if (!d.recommendations) { try { d.recommendations = await tmdb(`/${type}/${d.id}/recommendations`, { language: LANG }, true); } catch { d.recommendations = { results: [] }; } }
+  if (detailKey !== k) return;
   box.innerHTML = "<div class='help'>Prüfe Verfügbarkeit …</div>";
   const recs = (d.recommendations?.results || []).slice(0, 20).map(r => norm(r, type));
   const infos = await Promise.all(recs.map(it => titleProviders(it.type, it.id).catch(() => null)));
@@ -3118,7 +3165,7 @@ $("#detail").addEventListener("click", e => {
   const k = detailKey, it = itemCache.get(k);
   switch (b.dataset.act) {
     case "close": $("#detail").close(); break;
-    case "gallery": openGallery(0, true); break;
+    case "gallery": openPosterBig(); break;
     case "recs": b.disabled = true; showRecs(); break;
     case "coll": { const box = $("#collBox"); if (box.innerHTML) { box.innerHTML = ""; break; } showCollection(); break; }
     case "credits": openCredits(); break;
@@ -3357,6 +3404,13 @@ async function openPersonGallery(pid) {
     strip.innerHTML = loopStripHTML(all);
     setupLoop(strip, $("#gCount"), all.length, 0);
   } catch (e) { $("#gCount").textContent = errorText(e); }
+}
+function openPosterBig() {
+  const d = detailCache.get(detailKey), p = d?.poster_path || itemCache.get(detailKey)?.poster; if (!p) return;
+  const strip = $("#gStrip"); strip.onscroll = null;
+  strip.innerHTML = `<img src="${IMG}${imgSz("w780")}${esc(p)}" data-i="0" alt="">`;
+  $("#gCount").textContent = "";
+  $("#gallery").showModal();
 }
 async function openGallery(start = 0, postersFirst = false) {
   const [type, id] = detailKey.split(":");
@@ -6605,10 +6659,10 @@ async function renderImgUse() {
   let est = null; try { est = await navigator.storage?.estimate?.(); } catch {}
   const net = saverOn() ? "📶 kleinere Bilder sind gerade <b>aktiv</b>" : "Bilder gerade in voller Größe";
   el.innerHTML = `${net}<br>Deine Listen &amp; Einstellungen: <b>${kb(ls)}</b>${est?.usage != null ? ` · App-Speicher gesamt: <b>${kb(est.usage)}</b>` : ""}<br>
-    <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten.</span>`;
+    <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten. Titeldaten (Beschreibung, Dienste) merkt sich die App ebenfalls und frischt sie nach 12 Stunden im Hintergrund auf.</span>`;
 }
 $("#imgCacheClear").addEventListener("click", async () => {
-  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("streamingfilter-")).map(k => caches.delete(k))); } catch {}
+  try { const ks = await caches.keys(); await Promise.all(ks.filter(k => k.startsWith("streamingfilter-") || k.startsWith("sf-daten")).map(k => caches.delete(k))); } catch {}
   toast("🧹 Aufgeräumt – die App lädt sich beim nächsten Start frisch"); renderImgUse();
 });
 
@@ -6928,6 +6982,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.4.2": ["📐 Titel-Fenster hat sofort seine volle Größe – Text und Knöpfe erscheinen an ihrem Platz, nichts verrutscht mehr",
+    "💾 Schon geöffnete Titel kommen aus dem Speicher – auch nach einem Neustart sofort da",
+    "⚡ Kleinere Anfragen: „Ähnliche Titel“ lädt erst beim Antippen; das Titel-Fenster hat Vorrang vor anderen Ladevorgängen",
+    "🖼 Poster antippen zeigt nur noch dieses Poster groß (durchwischen geht weiter über das Banner und bei Personen)"],
   "3.4.1": ["⚡ Titel-Fenster öffnet sofort: Titel und Poster stehen direkt da, Banner, Farbe und Infos laden gleichzeitig statt nacheinander – bei mobilen Daten etwa doppelt so schnell"],
   "3.4": ["🔄 Neu & freiwillig: Merkliste und Sterne mit deinem TMDB-Konto abgleichen (⚙ → TMDB-Konto abgleichen)",
     "🎡 Filmabend-Rad im 🎲-Menü: Merkliste aufs Glücksrad, drehen, schauen",

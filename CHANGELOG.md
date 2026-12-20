@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.4.2 – Nichts verrutscht, Titel aus dem Speicher
+- **📐 Feste Fenstergröße:** Das Titel-Fenster hat von Anfang an seine volle Höhe. Bis die Daten da sind, steht ein Platzhalter-Gerüst in genau der Form des fertigen Fensters da (Knöpfe, Textzeilen, Dienste). Gemessen bleiben die Knöpfe beim Füllen auf den Pixel an ihrer Stelle. Vorher wuchs das Fenster von etwa 310 auf 755 Pixel.
+- Der Balken „Nächste Folge“ steht jetzt unter den Knöpfen, damit er sie bei Serien nicht nach unten schiebt.
+- **💾 Titeldaten im Speicher:** Beschreibung und Dienste eines schon geöffneten Titels merkt sich die App, auch über einen Neustart hinweg. Nach 12 Stunden frischt sie sie im Hintergrund auf. Wiederholtes Öffnen: Infos nach 0,03 statt 0,3 s. Riesige Listen (Altersfreigaben aller Länder, alle Videos) werden vorher gekürzt. „App-Speicher aufräumen“ leert auch diesen Speicher.
+- **⚡ Kleinere Anfrage:** „Ähnliche Titel“ hängt nicht mehr an der Hauptanfrage (die ist jetzt etwa 3-mal kleiner) und lädt erst beim Antippen.
+- **Vorrang:** Anfragen fürs Titel-Fenster überholen andere Ladevorgänge, z. B. wenn die Liste gerade nachlädt. Die Verbindung zu TMDB wird schon beim Start aufgebaut.
+- **🖼 Poster antippen** zeigt nur noch dieses eine Poster groß. Durchwischen geht weiter über das Banner und bei Personenfotos.
+- Service Worker (v6) behält den Titeldaten-Speicher bei Updates.
+
+---
+
 ## v3.4.1 – Titel-Fenster öffnet sofort
 Vorher lud das Titel-Fenster in Stufen: erst „Lade …“, dann Text, dann Banner, dann Poster, dann der Farbschein. Jede Stufe wartete auf die vorige, bei mobilen Daten sah man das deutlich.
 - **Sofort-Ansicht:** Titel, Jahr und Poster kommen direkt aus der Liste. Das Poster lädt jetzt in Kachelgröße und liegt damit schon im Speicher.
