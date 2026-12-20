@@ -659,6 +659,9 @@
   .qai select { max-width: 100%; font-size: 12px; margin-top: 3px; }
   .qai.nf { opacity: .6; cursor: default; }
   #qaText { width: 100%; box-sizing: border-box; font-size: 14px; margin-top: 6px; }
+  #qaPaste.rv > .help, #qaPaste.rv > .btnrow, #qaPaste.rv > #qaText { display: none; }
+  #qaPaste.rv #qaReview { margin-top: 0; }
+  .qarvhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: sticky; top: 0; background: var(--card); z-index: 1; padding-bottom: 4px; }
   .qatake { position: sticky; bottom: 0; background: var(--card); padding: 8px 0 2px; }
   .ideas details { border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin: 6px 0; }
   .ideas summary { cursor: pointer; font-weight: 600; }
@@ -1534,7 +1537,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.6";
+const VERSION = "3.6.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3608,7 +3611,8 @@ async function qaParse() {
 }
 function qaRenderReview() {
   const R = QA.review, found = R.filter(r => r.cands.length), n = R.filter(r => r.on && r.cands.length).length, lname = lists.find(l => l.id === qaTarget())?.name;
-  $("#qaReview").innerHTML = `<div class="help">${R.length} Zeilen · ${found.length} gefunden · ${found.filter(r => r.sure).length} sicher${found.length - found.filter(r => r.sure).length ? ` · <b>${found.length - found.filter(r => r.sure).length} bitte prüfen</b>` : ""}${R.length - found.length ? ` · ${R.length - found.length} nicht gefunden` : ""}</div>
+  $("#qaPaste").classList.add("rv");
+  $("#qaReview").innerHTML = `<div class="qarvhead"><button class="small" data-qedit>✎ Liste bearbeiten</button></div><div class="help">${R.length} Zeilen · ${found.length} gefunden · ${found.filter(r => r.sure).length} sicher${found.length - found.filter(r => r.sure).length ? ` · <b>${found.length - found.filter(r => r.sure).length} bitte prüfen</b>` : ""}${R.length - found.length ? ` · ${R.length - found.length} nicht gefunden` : ""}</div>
     ${R.map((r, i) => { const c = r.cands[r.pick]; if (!c) return `<div class="qai nf"><div class="noimg"></div><div class="qat">❓ <b>${esc(r.raw)}</b><span class="note">nicht gefunden – im Suchen-Reiter anders probieren</span></div></div>`;
       const k = keyOf(c.type, c.id);
       return `<label class="qai"><input type="checkbox" data-ri="${i}"${r.on ? " checked" : ""}>
@@ -3626,13 +3630,14 @@ $("#qaReview").addEventListener("change", e => {
 });
 $("#qaReview").addEventListener("click", e => {
   if (e.target.closest("select")) { e.preventDefault(); return; }
+  if (e.target.closest("[data-qedit]")) { $("#qaPaste").classList.remove("rv"); $("#qaReview").innerHTML = ""; QA.review = []; $("#qaText").focus(); return; }
   if (e.target.id !== "qaTake") return;
   const take = QA.review.filter(r => r.on && r.cands[r.pick]);
   take.forEach(r => qaMerk(r.cands[r.pick])); saveWatch();
   const lname = lists.find(l => l.id === qaTarget())?.name;
   toast(`★ ${take.length} gemerkt${lname ? ` in „${lname}“` : ""}`); buzz(20);
   if (fx("confetti") && !isRM() && take.length >= 5 && typeof confetti === "function") try { confetti(); } catch {}
-  QA.review = []; $("#qaReview").innerHTML = `<div class="help">✓ ${take.length} Titel übernommen. Du kannst die nächste Liste einfügen oder das Fenster schließen.</div>`; $("#qaText").value = "";
+  QA.review = []; $("#qaPaste").classList.remove("rv"); $("#qaReview").innerHTML = `<div class="help">✓ ${take.length} Titel übernommen. Du kannst die nächste Liste einfügen oder das Fenster schließen.</div>`; $("#qaText").value = "";
 });
 // ❗ Rückfrage vor Löschen: rot umrandet, „Abbrechen“ ist vorausgewählt
 function askDanger(title, html, ok) {
@@ -7516,6 +7521,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.6.1": ["📋 Liste einfügen: Nach „Titel suchen“ hat die Prüfliste das ganze Fenster – „✎ Liste bearbeiten“ holt das Textfeld zurück"],
   "3.6": ["＋ Titel in der Merkliste: Schnell merken – Titel sprechen 🎤 oder tippen, ☆ merkt direkt, aufs Bild tippen öffnet den Titel, ✕ für den nächsten",
     "📂 „Landet in“: alles Gemerkte kommt zusätzlich in eine Liste, z. B. „Von Disney Plus“ (wird mit einem Tipp angelegt)",
     "📋 Liste einfügen: Prompt kopieren → mit Screenshots in eine KI deiner Wahl → Antwort einfügen → Prüfliste → übernehmen. Auch CSV-Dateien",

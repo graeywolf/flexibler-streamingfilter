@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.6.1 – Mehr Platz für die Prüfliste
+- **📋 Liste einfügen:** Nach „Titel suchen“ klappen Erklärung, Knöpfe und Textfeld weg, die Prüfliste nutzt das ganze Fenster (gemessen: 571 statt etwa 150 Pixel Höhe auf einem Pixel 7). „✎ Liste bearbeiten“ holt das Textfeld mit dem eingefügten Text zurück.
+
+---
+
 ## v3.6 – Schnell merken, Sprache & Liste einfügen
 - **＋ Titel** steht in der Merkliste ganz vorne und öffnet das Fenster **Schnell merken**. Die Merkliste bleibt dahinter.
   - **Suchen & Sprechen:** Titel tippen oder 🎤 antippen und sprechen. Der 🎤-Knopf der App nutzt die Spracherkennung des Browsers; Chrome schickt die Aufnahme dafür an Google. Alternativ geht das Mikrofon der Tastatur. Exakte und bekannte Treffer stehen oben, jeder mit „▶ bei dir auf …“ oder „nicht bei dir · …“.
