@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.5.2 – Feinschliff nach dem ersten Test
+- **💬 Sprechblase** schließt, sobald man woanders hintippt oder scrollt (sonst nach 6 Sekunden).
+- **Knopfleiste im Titel:** Jeder Symbolknopf hat eine feste Breite, die Zeile bricht nie um. Vorher kam beim Merken der Knopf 📂 dazu, und ▶ Trailer rutschte in eine zweite Zeile. Auf schmalen Handys (360 Pixel) werden die Knöpfe etwas schmaler, damit „▶ Trailer“ ganz lesbar bleibt. Gemessen bei 360 und 412 Pixel Breite: immer eine Zeile.
+- **Merkliste:** Sortierung mit kurzen Namen („Gemerkt“, „Neue Folge“, „Beliebt“ …), die Richtung steht beim langen Drücken. Sortierung und ⏱ Zeit sind schmaler, alle Knöpfe passen hochkant in eine Zeile, ohne Wischen. 🎭 Stimmung ist ab jetzt aus und lässt sich in ⚙ → 🎨 Farbe & App-Symbol einschalten; dann rutschen die Symbolknöpfe in eine zweite Zeile, statt die Felder abzuschneiden.
+- **🧹 App-Speicher aufräumen** fragt vorher in einem rot umrandeten Fenster nach und sagt genau, was gelöscht wird (App-Datei für den Offline-Start, zuletzt geöffnete Titel) und was nicht (Merkliste, Gesehen, Sterne, Fortschritt, Listen, Kalender, Einstellungen, Schlüssel). „Abbrechen“ ist vorausgewählt.
+- **🔍 Speicher genau anschauen** ist jetzt ein Auf-/Zu-Knopf („▴ Speicher-Übersicht zuklappen“). Die 5-MB-Angabe ist erklärt: Der Browser gibt jeder Webseite bzw. Web-App etwa 5 MB für solche Daten, das ist nicht der Speicher des Handys.
+- Auswahlfelder (Sortierung, Zeitraum …) werden beim langen Drücken nicht mehr als Text markiert.
+
+---
+
 ## v3.5.1 – Zeit & Stimmung in der Merkliste, Meldung bei „Weg“
 - **⏱ Zeit:** In der Merkliste neben der Sortierung: ≤ 30 Min., ≤ 60, ≤ 90, ≤ 2 Std., ≤ 2½ Std. Filme zählen mit ihrer Länge, Serien mit der Länge einer Folge. TMDB nennt die Folgenlänge oft nicht, und die letzte Folge ist manchmal eine Doppelfolge (Friends: 48 statt 22–30 Minuten). Dann nimmt die App den Mittelwert der letzten Staffel, holt ihn einmal und merkt ihn sich.
 - **🎭 Stimmung:** leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch, über die Genres des Titels. Beide Filter starten bei jedem App-Start wieder auf „alle“.

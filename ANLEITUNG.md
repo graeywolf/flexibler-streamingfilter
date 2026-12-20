@@ -52,7 +52,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
 | 📋 | Im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel |
 | Genres im Titel (gepunktet unterstrichen) | Antippen: Titel mit derselben Genre-Mischung auf deinen Diensten. Grüne Genres antippen = weglassen |
-| ⏱ Zeit / 🎭 Stimmung | In der Merkliste: nur Titel, die in die Zeit passen (Serien: Folgenlänge) oder zur Stimmung passen |
+| ⏱ Zeit / 🎭 Stimmung | In der Merkliste: nur Titel, die in die Zeit passen (Serien: Folgenlänge) oder zur Stimmung passen. 🎭 einschalten unter ⚙ → 🎨 |
 | ⚠ Weg | In der Merkliste: gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben |
 | ▶ Weiterschauen | Oben in Entdecken: nächste Folge jeder angefangenen Serie, antippen klappt auf, ✓ hakt ab |
 | direkt / JustWatch | Unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort. „JustWatch“ zeigt erst die Liste „Wo ansehen“, dort aufs Logo tippen |
