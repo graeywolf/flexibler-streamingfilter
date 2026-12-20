@@ -578,6 +578,9 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v3.2 lebendige Grafik */
+  .dskel i { display: block; height: 12px; border-radius: 6px; margin: 10px 0; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
+  .dskel i:nth-child(1) { width: 70%; } .dskel i:nth-child(2) { width: 45%; } .dskel i:nth-child(3) { width: 85%; height: 30px; }
+  @keyframes dshim { to { background-position: -200% 0; } }
   .decide button[data-dec="wheel"] { background: linear-gradient(120deg, #7a1f5c, #d08a1e); border: 0; } .decide button[data-dec="wheel"] small { color: #ffffffcc; }
   .wheelbox { position: relative; max-width: 380px; margin: 14px auto 8px; aspect-ratio: 1; }
   .wheelbox svg.wh { width: 100%; height: 100%; display: block; transition: transform 4.8s cubic-bezier(.12,.72,.08,1); filter: drop-shadow(0 8px 24px #0008); }
@@ -1401,7 +1404,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.4";
+const VERSION = "3.4.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1561,7 +1564,7 @@ function norm(r, type) {
   return {
     type: r.media_type || type, id: r.id, title: r.title || r.name || "",
     date: r.release_date || r.first_air_date || "",
-    year: (r.release_date || r.first_air_date || "").slice(0, 4), poster: r.poster_path || null,
+    year: (r.release_date || r.first_air_date || "").slice(0, 4), poster: r.poster_path || null, backdrop: r.backdrop_path || null,
     vote: r.vote_average || 0, votes: r.vote_count || 0, pop: r.popularity || 0,
     lang: r.original_language, genres: r.genre_ids || (r.genres || []).map(g => g.id),
     overview: r.overview || "",
@@ -1716,9 +1719,12 @@ function activeProviders() {
 }
 
 const providerCache = new Map();
-async function titleProviders(type, id) {
+function titleProviders(type, id) {
   const k = keyOf(type, id);
-  if (providerCache.has(k)) return providerCache.get(k);
+  if (providerCache.has(k)) return Promise.resolve(providerCache.get(k));
+  return once("p" + k, () => titleProviders0(type, id, k));
+}
+async function titleProviders0(type, id, k) {
   const data = await tmdb(`/${type}/${id}/watch/providers`);
   const de = data.results?.[REGION] || {};
   const ids = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
@@ -2287,9 +2293,14 @@ $("#grid").addEventListener("click", e => {
 
 // ================= Details-Daten =================
 const detailCache = new Map();
-async function titleDetails(type, id) {
+const inflight = new Map();
+const once = (key, fn) => { if (inflight.has(key)) return inflight.get(key); const p = fn().finally(() => inflight.delete(key)); inflight.set(key, p); return p; };
+function titleDetails(type, id) {
   const k = keyOf(type, id);
-  if (detailCache.has(k)) return detailCache.get(k);
+  if (detailCache.has(k)) return Promise.resolve(detailCache.get(k));
+  return once("d" + k, () => titleDetails0(type, id, k));
+}
+async function titleDetails0(type, id, k) {
   const d = await tmdb(`/${type}/${id}`, {
     language: LANG,
     append_to_response: type === "movie" ? "external_ids,release_dates,videos,recommendations" : "external_ids,content_ratings,videos,recommendations,episode_groups",
@@ -2807,17 +2818,50 @@ function setupLoop(strip, countEl, n, start = 0, suffix = " · wischen") {
 
 // ================= Detailfenster =================
 let detailKey = null;
+// Alles, was das Titel-Fenster braucht, sofort und gleichzeitig anstoßen (Daten, Dienste, Banner, Posterfarbe)
+const preImgs = new Set();
+function preImg(url) { if (!url || preImgs.has(url)) return; preImgs.add(url); const i = new Image(); i.fetchPriority = "high"; i.decoding = "async"; i.src = url; }
+function detailPre(type, id) {
+  const k = keyOf(type, id), it = itemCache.get(k);
+  titleDetails(type, id).catch(() => {}); titleProviders(type, id).catch(() => {});
+  const back = it?.backdrop || detailCache.get(k)?.backdrop_path;
+  if (back && heroMax()) preImg(IMG + imgSz("w780") + back);
+  const po = it?.poster || detailCache.get(k)?.poster_path;
+  if (po && state.opts.posterColor !== false) posterColor(po).catch(() => {});
+}
+// schon beim Aufsetzen des Fingers vorladen (nicht beim Scrollen: dann kommt pointercancel)
+let preT = null;
+document.addEventListener("pointerdown", e => {
+  const c = e.target.closest(".card[data-type][data-id]"); if (!c) return;
+  clearTimeout(preT); preT = setTimeout(() => detailPre(c.dataset.type, Number(c.dataset.id)), 60);
+}, { passive: true, capture: true });
+["pointercancel", "pointermove"].forEach(ev => document.addEventListener(ev, e => { if (ev === "pointercancel" || Math.abs(e.movementY) + Math.abs(e.movementX) > 6) clearTimeout(preT); }, { passive: true, capture: true }));
+// Sofort-Ansicht aus den Listendaten: Banner, Poster (schon im Speicher), Titel – Rest füllt sich
+function detailSkel(k) {
+  const it = itemCache.get(k) || detailCache.get(k) && norm(detailCache.get(k), k.split(":")[0]);
+  const top = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div>`;
+  if (!it) return top + `<div class='dbody'>Lade …</div>`;
+  return top + `<div class="dbody"><div class="detail">
+      ${it.poster ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(it.poster)}" alt="">` : ""}
+      <div class="info"><h2>${esc(it.title)} <span class="year">${esc(it.year || "")}</span></h2><div class="dskel"><i></i><i></i><i></i></div></div></div></div>`;
+}
 async function openDetail(type, id) {
   detailKey = keyOf(type, id);
   resetPosterTint();
-  $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
+  detailPre(type, id);
+  const k0 = keyOf(type, id), it0 = itemCache.get(k0);
+  if (it0?.poster) tintDetail(k0, it0.poster);   // Posterfarbe läuft parallel zu den Daten (oft schon bekannt → sofort)
+  $("#detailBody").innerHTML = detailSkel(k0);
+  const back0 = it0?.backdrop || detailCache.get(k0)?.backdrop_path;
+  if (back0 && heroMax()) renderHero([back0]);
   raiseDlg($("#detail"));
   $("#detailBody").scrollTop = 0;
   try {
     const [d, prov] = await Promise.all([titleDetails(type, id), titleProviders(type, id)]);
     if (detailKey !== keyOf(type, id)) return;
-    if (!d.overview) {
-      try { const en = await tmdb(`/${type}/${id}`, { language: "en-US" }); d.overview = en.overview ? en.overview + " (englisch)" : ""; } catch {}
+    if (!d.overview && !d._en) {   // deutsche Beschreibung fehlt → englische nachladen, ohne das Fenster aufzuhalten
+      d._en = 1;
+      tmdb(`/${type}/${id}`, { language: "en-US" }).then(en => { if (en.overview) { d.overview = en.overview + " (englisch)"; if (detailKey === keyOf(type, id)) rerenderDetail(); } }).catch(() => {});
     }
     renderDetail(type, d, prov);
     flyRun(keyOf(type, id));
@@ -2863,7 +2907,7 @@ function renderHero(paths) {
     hero = $("#dHero");
   }
   const oldImg = hero.querySelector('#hStrip img[data-i="0"][src]');
-  const d0 = detailCache.get(detailKey);
+  const d0 = detailCache.get(detailKey) || (itemCache.get(detailKey) && { poster_path: itemCache.get(detailKey).poster, genres: [] });
   // unscharfes Poster (meist schon im Speicher von der Kachel) als Platzhalter → nie schwarz
   if (d0?.poster_path) hero.style.setProperty("--ph", `url("${IMG}${imgSz("w342")}${d0.poster_path}")`);
   hero.innerHTML = `<div class="hstrip" id="hStrip">${loopStripHTML(paths.map(p => IMG + imgSz("w780") + p), 'decoding="async"', true)}</div><span class="hcount" id="hCount"></span>${ambientHTML(d0)}`;
@@ -2912,10 +2956,12 @@ function renderDetail(type, d, prov) {
     ? `<button class="tr" data-act="trailer" data-yt="${esc(trailer.key)}">▶ Trailer</button>`
     : `<a class="btnlink tr" href="${esc(youtubeHref(trailer.key))}" target="_blank" rel="noopener">▶ Trailer</a>`;
 
+  const keepHero = $("#dHero"); if (keepHero) keepHero.remove();
+  const keepThumb = $("#detailBody .pthumb");
   $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div>
     <div class="dbody">
       <div class="detail">
-        ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w185")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
+        ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
         <div class="info">
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", "), esc(extra), esc(fsk)].filter(Boolean).join(" · ")}</div>
@@ -2955,6 +3001,8 @@ function renderDetail(type, d, prov) {
       </div>
       ${(d.recommendations?.results || []).length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
     </div>`;
+  if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
+  const nt = $("#detailBody .pthumb"); if (nt && keepThumb && keepThumb.src === nt.src) { keepThumb.title = nt.title; nt.replaceWith(keepThumb); }
   renderHero(heroPaths);
   const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) $("#dOvMore").hidden = false;
 }
@@ -5068,6 +5116,9 @@ function hsl2hex(h, s, l) { const f = n => { const k = (n + h * 12) % 12, a = s 
 function posterColor(path) {
   if (!path) return Promise.resolve(null);
   if (path in pcol) return Promise.resolve(pcol[path]);
+  return once("c" + path, () => posterColor0(path));
+}
+function posterColor0(path) {
   return new Promise(res => {
     const img = new Image(); img.crossOrigin = "anonymous"; img.decoding = "async";
     img.onload = () => {
@@ -6877,6 +6928,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.4.1": ["⚡ Titel-Fenster öffnet sofort: Titel und Poster stehen direkt da, Banner, Farbe und Infos laden gleichzeitig statt nacheinander – bei mobilen Daten etwa doppelt so schnell"],
   "3.4": ["🔄 Neu & freiwillig: Merkliste und Sterne mit deinem TMDB-Konto abgleichen (⚙ → TMDB-Konto abgleichen)",
     "🎡 Filmabend-Rad im 🎲-Menü: Merkliste aufs Glücksrad, drehen, schauen",
     "📶 Neuer Bereich ⚙ → Daten & Bilder: wie viele Titelbilder oben (aus, 1, 3, 5, alle) und unterschiedliche Szenen statt doppelter Plakate",

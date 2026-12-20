@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.4.1 – Titel-Fenster öffnet sofort
+Vorher lud das Titel-Fenster in Stufen: erst „Lade …“, dann Text, dann Banner, dann Poster, dann der Farbschein. Jede Stufe wartete auf die vorige, bei mobilen Daten sah man das deutlich.
+- **Sofort-Ansicht:** Titel, Jahr und Poster kommen direkt aus der Liste. Das Poster lädt jetzt in Kachelgröße und liegt damit schon im Speicher.
+- **Alles gleichzeitig:** Beim Antippen starten Daten, Dienste, Bannerbild und Posterfarbe parallel. Vorher kamen Bild und Farbe erst nach den Daten.
+- **Vorladen beim Aufsetzen des Fingers:** Die Anfragen starten schon, bevor der Finger losgelassen wird. Beim Scrollen passiert das nicht.
+- Banner und Poster bleiben beim Füllen des Fensters stehen und werden nicht neu aufgebaut.
+- Fehlt die deutsche Beschreibung, wird die englische nachgeladen, ohne das Fenster aufzuhalten.
+- Gleichzeitige doppelte Anfragen an TMDB werden zusammengelegt.
+- Gemessen (Klick bis sichtbar) bei simuliertem 4G: Titel und Poster 0,26 s → sofort, Banner 0,46 s → 0,20 s, Farbschein 0,57 s → 0,19 s. Bei 3G: Banner 0,94 s → 0,43 s, Farbschein 1,57 s → 0,37 s.
+
+---
+
 ## v3.4 – TMDB-Konto, Filmabend-Rad & Daten-Einstellungen
 - **🔄 TMDB-Konto abgleichen (optional, ⚙):** Merkliste ↔ TMDB-Watchlist und Sterne ↔ TMDB-Bewertungen (★ × 2, also ★★★★ = 8/10).
   - Anmeldung direkt bei TMDB („Genehmigen“), die App sieht kein Passwort. Die Sitzung bleibt nur im Browser und kommt nicht in Sicherungsdateien.
