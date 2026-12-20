@@ -588,6 +588,12 @@
   .cgh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
   .cgh b { font-size: 15px; }
   .cgh .note { font-size: 12px; }
+  .cgh[data-cfold] { cursor: pointer; user-select: none; }
+  .cgh .cfa { display: inline-block; width: 14px; color: var(--muted); transition: transform .15s; }
+  .cgrp.fold .cfa { transform: rotate(-90deg); }
+  .cgrp.fold .cgrid { display: none; }
+  .cgrp.fold .cgh { margin-bottom: 0; }
+  #cQ { flex: 1 1 100%; min-width: 0; }
   .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 10px; }
   .ccard { position: relative; border-radius: 11px; padding: 4px 4px 6px; background: #1b1e26; border: 2px solid #3a3f4b; cursor: pointer; font-size: 11px; text-align: center; overflow: hidden; }
   .ccard .cim { position: relative; aspect-ratio: 3/4; border-radius: 7px; background: #262a34 center 22%/cover no-repeat; display: grid; place-items: center; font-size: 30px; color: var(--muted); overflow: hidden; }
@@ -1675,7 +1681,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.0";
+const VERSION = "4.0.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4109,7 +4115,7 @@ async function cardCheck(show) {
         toast(txt); buzz?.(20);
       }
     }
-    if (state.view === "people" && state.pcards && !$("#cardDlg").open) renderCards();
+    if (state.view === "people" && state.pcards && !$("#cardDlg").open) { if ($("#cList")) renderCardList(); else renderCards(); }
   } finally {
     cardBusy = false;
     if (cardAgain) { cardAgain = false; cardSoon(); }
@@ -4138,36 +4144,56 @@ function cardMissing(pid, have) {
   for (const x of v.v) { const ch = (x[1] || "").toLowerCase(); if (got.has(x[0]) || chars.has(ch)) continue; chars.add(ch); out.push(x); }
   return out.slice(0, Math.max(0, 8 - have.length));
 }
+var cardQ = "";
+const cardNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+const cardFolded = key => !cardQ && !!(cardOpt.closed || {})[key];
+function cardMatch(c, q) { return !q || cardNorm(c.char + " " + c.name + " " + c.e.t).includes(q); }
 function cardGroupHTML(pid, cards, cnt) {
   const rank = cardRank(pid, cnt[pid] || 0), miss = cardMissing(pid, cards), onlyMiss = cardOpt.miss;
   const tot = miss ? cards.length + miss.length : 0;
-  const tiles = (onlyMiss ? "" : cards.map(c => cardTile(c, rank)).join("")) + (miss ? miss.map(cardMissTile).join("") : "");
-  return `<div class="cgh"><b>${esc(cards[0].name)}</b><span class="rk r${rank}">${CARD_RANK[rank]}</span>
+  const q = cardNorm(cardQ), pm = !q || cardNorm(cards[0].name).includes(q);
+  const missV = miss && !pm ? miss.filter(v => cardNorm(v[1] + " " + v[2]).includes(q)) : miss;
+  const tiles = (onlyMiss ? "" : cards.map(c => cardTile(c, rank)).join("")) + (missV ? missV.map(cardMissTile).join("") : "");
+  return `<div class="cgh" data-cfold="p${pid}"><span class="cfa">▾</span><b>${esc(cards[0].name)}</b><span class="rk r${rank}">${CARD_RANK[rank]}</span>
     <span class="note">${plural(cnt[pid] || 0, "Titel", "Titel")} gesehen · ${miss ? `${cards.length} von ${tot} Rollen` : "Rollen werden geladen …"}</span></div>
     <div class="cgrid">${tiles || (onlyMiss && miss ? `<div class="note">Alle Rollen gesammelt ✓</div>` : "")}</div>`;
 }
 function loadCards() { ++state.run; $("#more").hidden = true; renderCards(); if (cardKnown === null || cardSources().some(k => cardStale(k, cardIdx[k]))) cardCheck(true).catch(() => {}); }
 function renderCards() {
-  const g = $("#grid"); if (cardIO) cardIO.disconnect();
-  const list = cardList(), cnt = cardCounts(), so = cardOpt.sort;
+  const g = $("#grid"), so = cardOpt.sort, grouped = so === "person" || so === "title" || cardOpt.miss;
   const SORT = { person: "Nach Person", title: "Nach Titel", rare: "Seltenheit", new: "Neueste" };
-  let html = `<div class="cbar"><div class="seg">${Object.entries(SORT).map(([k, l]) => `<button data-csort="${k}" class="${so === k && !cardOpt.miss ? "on" : ""}">${l}</button>`).join("")}
-    <button data-cmiss class="${cardOpt.miss ? "on" : ""}">? Nur fehlende</button></div></div>
-    <div class="help" data-ex="list">Karten entstehen von selbst aus den Hauptrollen deiner gesehenen Titel. Je mehr Titel du mit jemandem gesehen hast, desto seltener die Karte (Bronze 3, Silber 8, Gold 15). ✨ Holo gibt es, wenn du eine Serie komplett oder eine ganze Filmreihe gesehen hast. Karte antippen = groß, nochmal = umdrehen.</div>`;
+  g.innerHTML = `<div class="block"><div class="cbar"><div class="seg">${Object.entries(SORT).map(([k, l]) => `<button data-csort="${k}" class="${so === k && !cardOpt.miss ? "on" : ""}">${l}</button>`).join("")}
+    <button data-cmiss class="${cardOpt.miss ? "on" : ""}">? Nur fehlende</button>${grouped ? `<button data-cfoldall id="cFoldAll"></button>` : ""}</div>
+    <input id="cQ" type="search" placeholder="🔍 Figur, Person oder Titel suchen …" enterkeyhint="search" value="${esc(cardQ)}"></div>
+    <div class="help" data-ex="list">Karten entstehen von selbst aus den Hauptrollen deiner gesehenen Titel. Je mehr Titel du mit jemandem gesehen hast, desto seltener die Karte (Bronze 3, Silber 8, Gold 15). ✨ Holo gibt es, wenn du eine Serie komplett oder eine ganze Filmreihe gesehen hast. Karte antippen = groß, nochmal = umdrehen. Namen antippen = Gruppe zu- oder aufklappen.</div>
+    <div id="cList"></div></div>`;
+  $("#cQ").addEventListener("input", e => { cardQ = e.target.value; renderCardList(); });
+  renderCardList();
+}
+function cardFoldBtn() {
+  const b = $("#cFoldAll"); if (!b) return;
+  const grps = [...document.querySelectorAll("#cList .cgrp")], anyOpen = grps.some(x => !x.classList.contains("fold"));
+  b.textContent = anyOpen ? "▸ Alle zu" : "▾ Alle auf"; b.disabled = !!cardQ || !grps.length;
+}
+function renderCardList() {
+  const g = $("#cList"); if (!g) return; if (cardIO) cardIO.disconnect();
+  const all = cardList(), cnt = cardCounts(), so = cardOpt.sort, q = cardNorm(cardQ);
+  const list = q ? all.filter(c => cardMatch(c, q)) : all;
+  let html = "";
   cardShown = [];
   if (!list.length) {
-    g.innerHTML = `<div class="block">` + html + `<div class="help">Noch keine Karten. Markiere Titel als 👁 gesehen oder hake Folgen ab – dann tauchen hier die Hauptrollen auf.</div></div>`;
-    setStatus(cardBusy ? "🃏 Lese deine Titel …" : "🃏 Noch keine Karten"); return;
+    g.innerHTML = q && all.length ? `<div class="help">Keine Karte zu „${esc(cardQ)}“.</div>` : `<div class="help">Noch keine Karten. Markiere Titel als 👁 gesehen oder hake Folgen ab – dann tauchen hier die Hauptrollen auf.</div>`;
+    setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy ? "🃏 Lese deine Titel …" : "🃏 Noch keine Karten"); cardFoldBtn(); return;
   }
   const byPid = new Map(); for (const c of list) { if (!byPid.has(c.pid)) byPid.set(c.pid, []); byPid.get(c.pid).push(c); }
   if (so === "person" || cardOpt.miss) {
     const pids = [...byPid.keys()].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || byPid.get(b).length - byPid.get(a).length || byPid.get(a)[0].name.localeCompare(byPid.get(b)[0].name));
-    for (const p of pids) { const cs = byPid.get(p).sort((a, b) => b.ts - a.ts); cardShown.push(...cs); html += `<div class="cgrp" data-cpid="${p}">${cardGroupHTML(p, cs, cnt)}</div>`; }
+    for (const p of pids) { const cs = byPid.get(p).sort((a, b) => b.ts - a.ts); cardShown.push(...cs); html += `<div class="cgrp${cardFolded("p" + p) ? " fold" : ""}" data-cpid="${p}">${cardGroupHTML(p, cs, cnt)}</div>`; }
   } else if (so === "title") {
     const byK = new Map(); for (const c of list) { if (!byK.has(c.k)) byK.set(c.k, []); byK.get(c.k).push(c); }
     for (const [k, cs] of [...byK.entries()].sort((a, b) => b[1][0].ts - a[1][0].ts)) {
       cardShown.push(...cs);
-      html += `<div class="cgh"><b>${esc(cs[0].e.t)}</b><span class="note">${cs[0].e.y || ""}</span>${cs[0].holo ? `<span class="rk ho">✨ Holo</span>` : ""}</div><div class="cgrid">${cs.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div>`;
+      html += `<div class="cgrp${cardFolded("t" + k) ? " fold" : ""}"><div class="cgh" data-cfold="t${esc(k)}"><span class="cfa">▾</span><b>${esc(cs[0].e.t)}</b><span class="note">${cs[0].e.y || ""} · ${plural(cs.length, "Karte", "Karten")}</span>${cs[0].holo ? `<span class="rk ho">✨ Holo</span>` : ""}</div><div class="cgrid">${cs.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div></div>`;
     }
   } else {
     const sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0);
@@ -4175,12 +4201,12 @@ function renderCards() {
     cardShown = arr;
     html += `<div class="cgrid" style="margin-top:8px">${arr.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div>`;
   }
-  g.innerHTML = `<div class="block">${html}</div>`;
+  g.innerHTML = html; cardFoldBtn();
   const nH = list.filter(c => c.holo).length;
-  setStatus(`🃏 ${plural(list.length, "Karte", "Karten")} · ${plural(byPid.size, "Person", "Personen")}${nH ? ` · ✨ ${nH} Holo` : ""}`);
+  setStatus(q ? `🃏 ${list.length} von ${all.length} Karten für „${cardQ.trim()}“` : `🃏 ${plural(list.length, "Karte", "Karten")} · ${plural(byPid.size, "Person", "Personen")}${nH ? ` · ✨ ${nH} Holo` : ""}`);
   if (so === "person" || cardOpt.miss) {
     cardIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cardIO.unobserve(en.target); const p = Number(en.target.dataset.cpid); if (!cardVar[p] || cardVar[p].vv !== 2 || Date.now() - cardVar[p].ts > 30 * 864e5) cardQueueVar(p, en.target); }), { rootMargin: "300px" });
-    g.querySelectorAll(".cgrp").forEach(el => cardIO.observe(el));
+    g.querySelectorAll(".cgrp[data-cpid]").forEach(el => cardIO.observe(el));
   }
 }
 function cardQueueVar(pid, el) {
@@ -4201,6 +4227,18 @@ $("#grid").addEventListener("click", e => {
   const so = e.target.closest("[data-csort]");
   if (so) { cardOpt.sort = so.dataset.csort; cardOpt.miss = false; store.set("su_cardopt", cardOpt); renderCards(); return; }
   if (e.target.closest("[data-cmiss]")) { cardOpt.miss = !cardOpt.miss; store.set("su_cardopt", cardOpt); renderCards(); return; }
+  const fh = e.target.closest("[data-cfold]");
+  if (fh) {
+    const key = fh.dataset.cfold, grp = fh.closest(".cgrp"), cl = cardOpt.closed = cardOpt.closed || {};
+    const shut = grp.classList.toggle("fold");
+    if (!cardQ) { if (shut) cl[key] = 1; else delete cl[key]; }
+    store.set("su_cardopt", cardOpt); cardFoldBtn(); return;
+  }
+  if (e.target.closest("[data-cfoldall]")) {
+    const grps = [...document.querySelectorAll("#cList .cgrp")], close = grps.some(x => !x.classList.contains("fold")), cl = cardOpt.closed = cardOpt.closed || {};
+    for (const x of grps) { const key = x.querySelector("[data-cfold]")?.dataset.cfold; if (!key) continue; x.classList.toggle("fold", close); if (close) cl[key] = 1; else delete cl[key]; }
+    store.set("su_cardopt", cardOpt); cardFoldBtn(); return;
+  }
   const m = e.target.closest(".ccard.miss");
   if (m) { const [t, id] = m.dataset.ck.split(":"); openDetail(t, Number(id)); return; }
   const c = e.target.closest(".ccard[data-cid]");
@@ -4346,7 +4384,7 @@ $("#cardDlg").addEventListener("click", e => {
   if (e.target.closest("#cNext")) { openCard(cardCur + 1); return; }
   if (e.target.closest("#cTurn") || (e.target.closest(".cface") && !e.target.closest("button, a"))) { $("#cFlip").classList.toggle("back"); buzz?.(8); }
 });
-$("#cardDlg").addEventListener("close", () => { if (state.view === "people" && state.pcards) renderCards(); });
+$("#cardDlg").addEventListener("close", () => { if (state.view === "people" && state.pcards) renderCardList(); });
 setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
 
 // ❗ Rückfrage vor Löschen: rot umrandet, „Abbrechen“ ist vorausgewählt
@@ -8265,6 +8303,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.0.1": ["🃏 Sammelkarten: 🔍 Suche nach Figur, Person oder Titel · Gruppen per Tipp auf den Namen zu- und aufklappen, „▸ Alle zu“ / „▾ Alle auf“ – bleibt gespeichert"],
   "4.0": ["🃏 Sammelkarten! Im Reiter 👤 nochmal auf 👤 tippen → dein Album. Jede Hauptrolle aus deinen gesehenen Titeln wird eine Karte – Walter White, Neo, Joel …",
     "Vorne die Figur (Beruf, Decknamen, Familie, Welt, Alter beim Dreh), umdrehen = die Person (Steckbrief, Werdegang, Unterschrift, Preise für genau diese Rolle)",
     "🥉🥈🥇 Je mehr Titel mit jemandem, desto seltener: Bronze 3, Silber 8, Gold 15 · ✨ Holo, wenn die Serie komplett oder die ganze Filmreihe gesehen ist",

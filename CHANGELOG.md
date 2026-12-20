@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.0.1 – Karten suchen und zuklappen
+- **🔍 Suche im Album:** Das Feld unter den Sortier-Knöpfen findet Karten nach Figur, Person oder Titel („white“, „keanu“, „breaking“). Die Zeile oben zeigt „3 von 17 Karten für …“. Die Suche bleibt stehen, wenn du eine Karte öffnest und wieder schließt.
+- **▾ Gruppen zu- und aufklappen:** In „Nach Person“ und „Nach Titel“ klappt ein Tipp auf den Namen die Gruppe zu oder auf. „▸ Alle zu“ / „▾ Alle auf“ macht das für alle auf einmal. Was zu ist, bleibt gespeichert; beim Suchen sind die Treffer immer offen.
+
+---
+
 ## v4.0 – Sammelkarten
 - **🃏 Album im Personen-Reiter:** Bist du schon bei 👤 Personen, schaltet ein zweiter Tipp auf den Reiter zu deinen Sammelkarten; das Symbol wird dann zu 🃏. Nochmal tippen = zurück zu den Personen.
 - **Karten entstehen von selbst** aus deinen gesehenen Titeln (👁 Gesehen und Serien mit abgehakten Folgen). Jede **Hauptrolle** wird eine Karte: bei Filmen die ersten vier im Abspann, bei Serien alle, die in mindestens der Hälfte der Folgen dabei sind wie die Hauptfigur. Dieselbe Figur in mehreren Filmen einer Reihe (Neo in allen Matrix-Filmen) ist eine Karte.
