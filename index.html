@@ -583,6 +583,63 @@
   @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-22px); } }
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
+  /* v4.0 Sammelkarten */
+  .cbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
+  .cgh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
+  .cgh b { font-size: 15px; }
+  .cgh .note { font-size: 12px; }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 10px; }
+  .ccard { position: relative; border-radius: 11px; padding: 4px 4px 6px; background: #1b1e26; border: 2px solid #3a3f4b; cursor: pointer; font-size: 11px; text-align: center; overflow: hidden; }
+  .ccard .cim { position: relative; aspect-ratio: 3/4; border-radius: 7px; background: #262a34 center 22%/cover no-repeat; display: grid; place-items: center; font-size: 30px; color: var(--muted); overflow: hidden; }
+  .ccard .cnm { font-weight: 700; font-size: 12px; margin-top: 4px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .ccard .cac { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ccard .crk { position: absolute; top: 7px; left: 7px; font-size: 10px; padding: 0 5px; border-radius: 6px; background: rgba(0,0,0,.65); z-index: 2; }
+  .ccard.r1, .cface.r1 { border-color: #b8763e; }
+  .ccard.r2, .cface.r2 { border-color: #c9ccd6; }
+  .ccard.r3, .cface.r3 { border-color: #e6b84a; }
+  .ccard.miss { opacity: .6; border-style: dashed; }
+  .ccard.miss .cim { background: repeating-linear-gradient(45deg, #20232b 0 8px, #262a33 8px 16px); font-weight: 800; }
+  .rk { font-size: 11px; padding: 1px 7px; border-radius: 9px; border: 1px solid #555; color: var(--muted); white-space: nowrap; }
+  .rk.r1 { border-color: #b8763e; color: #e0a06a; }
+  .rk.r2 { border-color: #c9ccd6; color: #dfe2ea; }
+  .rk.r3 { border-color: #e6b84a; color: #f3cd6b; }
+  .rk.ho { border-color: #c78cff; color: #e2c4ff; }
+  .holo { border-color: transparent !important; background: linear-gradient(#1b1e26, #1b1e26) padding-box, linear-gradient(135deg, #ff6fd8, #6fd6ff, #ffe66f, #6fff9e, #ff6fd8) border-box; }
+  .holo .cim::before, .cface.holo .cscene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(rgba(255,255,255,.28) 1px, transparent 1.5px) 0 0/5px 5px; mix-blend-mode: overlay; pointer-events: none; }
+  .holo::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,120,220,.22) 42%, rgba(120,220,255,.28) 50%, rgba(255,240,120,.22) 58%, transparent 70%); background-size: 260% 100%; animation: holo 3.8s linear infinite; }
+  @keyframes holo { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+  #cardDlg { background: transparent; border: 0; padding: 0; width: min(430px, 94vw); max-width: 94vw; overflow: visible; color: var(--text, #eee); }
+  #cardDlg::backdrop { background: rgba(0,0,0,.8); }
+  .cflip { perspective: 1500px; }
+  .cin { position: relative; height: min(76vh, 690px); transition: transform .6s; transform-style: preserve-3d; }
+  .cflip.back .cin { transform: rotateY(180deg); }
+  .cface { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 12px 13px; background: #161920; border: 3px solid #3a3f4b; overflow-y: auto; overscroll-behavior: contain; font-size: 13px; line-height: 1.4; }
+  .cface.cbk { transform: rotateY(180deg); }
+  .cface.holo { border-width: 3px; background: linear-gradient(#161920, #161920) padding-box, linear-gradient(135deg, #ff6fd8, #6fd6ff, #ffe66f, #6fff9e, #ff6fd8) border-box; }
+  .chd { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .cface h2 { margin: 6px 0 0; font-size: 21px; line-height: 1.15; }
+  .csub { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+  .cscene { position: relative; aspect-ratio: 16/9; border-radius: 10px; background: #262a34 center/cover no-repeat; overflow: hidden; margin-bottom: 8px; }
+  .csec { margin-top: 9px; }
+  .csec h4 { margin: 0 0 3px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .cl { display: flex; gap: 8px; padding: 1px 0; }
+  .cl > span:first-child { flex: 0 0 92px; color: var(--muted); }
+  .cl button.lnk { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline dotted; font: inherit; cursor: pointer; }
+  .cst { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
+  .cst div { background: #20242d; border-radius: 8px; padding: 5px 2px; }
+  .cst b { display: block; font-size: 15px; }
+  .cst span { font-size: 10px; color: var(--muted); }
+  .cpr { display: flex; gap: 10px; align-items: center; margin: 6px 0 4px; }
+  .cpr .ph { width: 74px; flex: 0 0 74px; aspect-ratio: 2/3; border-radius: 8px; background: #262a34 center/cover no-repeat; }
+  .csig { display: inline-block; background: #f1ece1; border-radius: 8px; padding: 4px 10px; }
+  .csig img { height: 46px; max-width: 220px; display: block; }
+  .cdots { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 3px; }
+  .cdots i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #666; }
+  .cdots i.on { background: var(--accent, #6cf); border-color: var(--accent, #6cf); }
+  .cdots i.cur { outline: 2px solid #fff; outline-offset: 1px; }
+  .cfoot { margin-top: 12px; font-size: 11px; color: var(--muted); }
+  .cbtns { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .cload { color: var(--muted); font-size: 12px; }
   /* v3.2 lebendige Grafik */
   /* v3.8 */
   .stt { display: inline-block; padding: 0 7px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
@@ -1017,7 +1074,7 @@
   <div class="tabs" id="tabs">
     <button data-view="discover" data-help="Titel auf deinen Diensten entdecken, filtern und suchen.">Entdecken</button>
     <button data-view="more" id="tabMore" data-help="🔥 Trends · 🎬 Kino · 🏢 Studios & Sender – nochmal antippen schaltet weiter.">🔥 Trends</button>
-    <button data-view="people" data-help="Personen: Schauspieler, Regie, Sprecher suchen und ihnen folgen.">👤</button>
+    <button data-view="people" id="tabPeople" data-help="👤 Personen suchen und ihnen folgen – nochmal antippen öffnet deine 🃏 Sammelkarten.">👤</button>
     <button data-view="watch" data-help="Gemerkte Titel und Serien, die du gerade schaust.">Merkliste <span class="cnt" id="cntWatch"></span></button>
     <button data-view="seen" data-help="Alles, was du gesehen hast – mit deinen Sternen.">Gesehen <span class="cnt" id="cntSeen"></span></button>
     <button data-view="worth" data-help="Lohnt sich ein Monat bei einem Dienst, den du gerade nicht hast?">Abo-Check</button>
@@ -1596,6 +1653,12 @@
   </div>
 </dialog>
 
+<!-- 🃏 Sammelkarte groß -->
+<dialog id="cardDlg">
+  <div class="cflip" id="cFlip"><div class="cin"><div class="cface" id="cFront"></div><div class="cface cbk" id="cBack"></div></div></div>
+  <div class="cbtns"><button class="small" id="cPrev">‹</button><button class="small" id="cTurn">↻ Umdrehen</button><button class="small" id="cNext">›</button><button class="small" id="cClose">✕</button></div>
+</dialog>
+
 <!-- Bildergalerie -->
 <dialog id="gallery">
   <div class="strip" id="gStrip"></div>
@@ -1612,7 +1675,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.8.1";
+const VERSION = "4.0";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1713,12 +1776,12 @@ let catOrder = store.get("su_catorder", []);
 let catEmojiMap = store.get("su_catemoji", {});       // Kategorie-ID -> eigenes Emoji
 let lists = store.get("su_lists", []);                  // eigene Merklisten {id, name}
 const saveLists = () => store.set("su_lists", lists);
-const saveProgress = () => store.set("su_progress", progress);
+const saveProgress = () => { store.set("su_progress", progress); cardSoon(); };
 const saveFollows = () => store.set("su_follow", follows);
 const saveNews = () => { store.set("su_news", news); updateCounts(); };
 const saveOpts = () => store.set("su_opts", state.opts);
 const saveWatch = () => { store.set("su_watch", watch); updateCounts(); syncSoon(); };
-const saveSeen = () => { store.set("su_seen", seen); updateCounts(); syncSoon(); };
+const saveSeen = () => { store.set("su_seen", seen); updateCounts(); syncSoon(); cardSoon(); };
 
 // ================= Hilfsfunktionen =================
 const $ = s => document.querySelector(s);
@@ -3936,6 +3999,356 @@ $("#gGrid").addEventListener("click", e => { const im = e.target.closest("[data-
 })();
 $("#detail").addEventListener("close", () => { if ($("#qaDlg").open && QA.review.length) { const sc = $("#qaReview").scrollTop; qaRenderReview(); $("#qaReview").scrollTop = sc; } });
 
+// ================= 🃏 Sammelkarten =================
+// Karten entstehen aus den Hauptrollen deiner gesehenen Titel. Vorderseite = die Figur, Rückseite = die Person.
+var cardIdx = store.get("su_cards", {});       // Titel → Hauptrollen
+var cardVar = store.get("su_cardvar", {});     // Person → bekannteste Hauptrollen (für die „?“-Plätze)
+var cardColl = store.get("su_cardcoll", {});   // Filmreihe → Film-IDs
+var cardWd = store.get("su_cardwd", {});       // Wikidata & Szenenbilder
+var cardKnown = store.get("su_cardknown", null);
+var cardOpt = store.get("su_cardopt", { sort: "person", miss: false });
+var cardTimer = null, cardBusy = false, cardAgain = false, cardIO = null, cardShown = [], cardCur = -1, cardVarQ = [], cardVarRun = 0;
+const CARD_RANK = ["Normal", "Bronze", "Silber", "Gold"];
+function cardSoon() { clearTimeout(cardTimer); cardTimer = setTimeout(() => cardCheck().catch(() => {}), 2500); }
+function cardSources() {
+  const s = new Set(Object.keys(seen || {}));
+  for (const [k, p] of Object.entries(progress || {})) if (Object.entries(p.eps || {}).some(([n, a]) => +n > 0 && a.length)) s.add(k);
+  return [...s].filter(k => /^(movie|tv):\d+$/.test(k));
+}
+function cardStale(k, e) {
+  if (!e) return true;
+  const age = Date.now() - (e.ts || 0);
+  return age > 90 * 864e5 || (k.startsWith("tv:") && !["Ended", "Canceled"].includes(e.st) && age > 7 * 864e5);
+}
+async function cardEntry(k) {
+  const [t, id] = k.split(":");
+  const d = await tmdb(`/${t}/${id}`, { language: LANG, append_to_response: t === "tv" ? "aggregate_credits" : "credits" });
+  const c = (t === "tv" ? d.aggregate_credits : d.credits) || {};
+  const cast = c.cast || [];
+  let main;
+  if (t === "tv") {
+    const mx = Math.max(0, ...cast.map(x => x.total_episode_count || 0));
+    main = cast.filter(x => (x.total_episode_count || 0) >= mx * .5).slice(0, 10).map(x => {
+      const r = [...(x.roles || [])].sort((a, b) => (b.episode_count || 0) - (a.episode_count || 0))[0] || {};
+      return [x.id, x.name, x.profile_path, cleanChar(r.character || ""), x.total_episode_count || 0];
+    });
+  } else main = cast.filter(x => (x.order ?? 99) < 4).map(x => [x.id, x.name, x.profile_path, cleanChar(x.character || ""), 0]);
+  main = main.filter(m => m[3] && !SELF.test(m[3]));
+  const e = { ts: Date.now(), t: d.title || d.name, y: (d.release_date || d.first_air_date || "").slice(0, 4), po: d.poster_path, bd: d.backdrop_path, st: d.status || "",
+    vote: d.vote_average || 0, run: t === "tv" ? (d.episode_run_time?.[0] || 0) : (d.runtime || 0), start: d.release_date || d.first_air_date || "", main, all: cast.slice(0, 20).map(x => x.id) };
+  if (t === "tv") e.aired = airedPerSeason(d).reduce((a, x) => a + x.aired, 0);
+  if (t === "movie" && d.belongs_to_collection) {
+    e.coll = d.belongs_to_collection.id;
+    if (!cardColl[e.coll]) {
+      const cc = await tmdb(`/collection/${e.coll}`, { language: LANG }).catch(() => null);
+      if (cc) cardColl[e.coll] = { n: cc.name, ids: (cc.parts || []).filter(p => p.release_date && daysUntil(p.release_date) <= 0).map(p => p.id) };
+    }
+  }
+  return e;
+}
+function cardHolo(k, e) {
+  if (k.startsWith("tv:")) {
+    const p = progress[k]; if (!p || !e.aired) return false;
+    let w = 0; for (const [n, a] of Object.entries(p.eps || {})) if (+n > 0) w += a.length;
+    return w >= e.aired;
+  }
+  const cl = e.coll && cardColl[e.coll];
+  return !!cl && cl.ids.length > 1 && cl.ids.every(id => seen["movie:" + id]);
+}
+function cardList() {
+  const out = [];
+  for (const k of cardSources()) {
+    const e = cardIdx[k]; if (!e) continue;
+    const holo = cardHolo(k, e), ts = seen[k]?.seenAt || progress[k]?.updated || progress[k]?.started || e.ts;
+    for (const m of e.main) out.push({ id: k + "|" + m[0], k, pid: m[0], name: m[1], img: m[2], char: m[3], eps: m[4], e, holo, ts });
+  }
+  out.sort((a, b) => (a.e.start || "9").localeCompare(b.e.start || "9"));
+  const mm = new Map();
+  for (const c of out) {
+    const key = c.pid + "|" + c.char.toLowerCase(), o = mm.get(key);
+    if (!o) { c.ks = [c.k]; mm.set(key, c); }
+    else { o.ks.push(c.k); o.holo = o.holo || c.holo; o.ts = Math.max(o.ts, c.ts); }
+  }
+  return [...mm.values()];
+}
+function cardCounts() {
+  const cnt = {};
+  for (const k of cardSources()) { const e = cardIdx[k]; if (!e) continue; for (const p of new Set([...(e.all || []), ...e.main.map(m => m[0])])) cnt[p] = (cnt[p] || 0) + 1; }
+  return cnt;
+}
+// Bronze 3 Titel oder 25 %, Silber 8 oder 50 %, Gold 15 oder 75 % (Prozent von ihren bekannten Titeln, sobald geladen)
+function cardRank(pid, n) {
+  const tot = cardVar[pid]?.tot || 0, pct = tot >= 4 ? n / tot : 0;
+  return n >= 15 || (pct >= .75 && n >= 3) ? 3 : n >= 8 || (pct >= .5 && n >= 2) ? 2 : n >= 3 || (pct >= .25 && n >= 2) ? 1 : 0;
+}
+async function cardCheck(show) {
+  if (!getKey()) return;
+  if (cardBusy) { cardAgain = true; return; }
+  cardBusy = true;
+  try {
+    const need = cardSources().filter(k => cardStale(k, cardIdx[k]));
+    if (need.length) {
+      let done = 0;
+      const live = () => show && state.view === "people" && state.pcards;
+      await pool(need, 3, async k => {
+        try { cardIdx[k] = await cardEntry(k); } catch {}
+        done++; if (live() && need.length > 3) setStatus(`🃏 Lese deine Titel … ${done} / ${need.length}`);
+      });
+      store.set("su_cards", cardIdx); store.set("su_cardcoll", cardColl);
+    }
+    const list = cardList(), ids = list.flatMap(c => c.holo ? [c.id, c.id + "*"] : [c.id]);
+    if (cardKnown === null) { cardKnown = ids; store.set("su_cardknown", ids); }   // erster Aufbau: still
+    else {
+      const old = new Set(cardKnown);
+      const fresh = list.filter(c => !old.has(c.id)), holo = list.filter(c => c.holo && old.has(c.id) && !old.has(c.id + "*"));
+      cardKnown = ids; store.set("su_cardknown", ids);
+      const nm = a => a.slice(0, 3).map(c => c.char).join(", ") + (a.length > 3 ? " …" : "");
+      if (fresh.length || holo.length) {
+        const txt = [fresh.length ? (fresh.length === 1 ? `🃏 Neue Karte: ${fresh[0].char} (${fresh[0].name})` : `🃏 ${fresh.length} neue Karten: ${nm(fresh)}`) : "",
+          holo.length ? `✨ Holo: ${nm(holo)}` : ""].filter(Boolean).join(" · ");
+        toast(txt); buzz?.(20);
+      }
+    }
+    if (state.view === "people" && state.pcards && !$("#cardDlg").open) renderCards();
+  } finally {
+    cardBusy = false;
+    if (cardAgain) { cardAgain = false; cardSoon(); }
+  }
+}
+async function loadCardVar(pid) {
+  const v = cardVar[pid];
+  if (v && v.vv === 2 && Date.now() - v.ts < 30 * 864e5) return v;
+  const m = await personWorks(pid), all = [...m.values()];
+  const main = all.filter(w => w.char && (w.votes || 0) >= 200 && (w.type === "movie" ? (w.ord ?? 99) < 4 : (w.eps || 0) >= 8)).sort((a, b) => b.votes - a.votes)
+    .filter((w, i, a) => a.findIndex(x => x.char.toLowerCase() === w.char.toLowerCase()) === i).slice(0, 8);   // gleiche Figur (Filmreihe) nur einmal
+  cardVar[pid] = { vv: 2, ts: Date.now(), tot: all.filter(w => (w.votes || 0) >= 200).length, v: main.map(w => [w.k, w.char, w.title, w.year]) };
+  const ks = Object.keys(cardVar); if (ks.length > 500) ks.sort((a, b) => cardVar[a].ts - cardVar[b].ts).slice(0, ks.length - 500).forEach(x => delete cardVar[x]);
+  store.set("su_cardvar", cardVar); return cardVar[pid];
+}
+function cardTile(c, rank) {
+  return `<div class="ccard r${rank}${c.holo ? " holo" : ""}" data-cid="${esc(c.id)}"><div class="cim" ${ph(c.img, imgSz("w185", true))}>${c.img ? "" : "👤"}</div>
+    ${c.holo ? `<span class="crk">✨ Holo</span>` : rank ? `<span class="crk">${CARD_RANK[rank]}</span>` : ""}
+    <div class="cnm">${esc(c.char)}</div><div class="cac">${esc(c.name)}</div></div>`;
+}
+const cardMissTile = v => `<div class="ccard miss" data-ck="${esc(v[0])}"><div class="cim">?</div><div class="cnm">${esc(v[1])}</div><div class="cac">${esc(v[2])}${v[3] ? " · " + v[3] : ""}</div></div>`;
+function cardMissing(pid, have) {
+  const v = cardVar[pid]; if (!v) return null;
+  const got = new Set(have.flatMap(c => c.ks || [c.k])), chars = new Set(have.map(c => c.char.toLowerCase()));
+  const out = [];
+  for (const x of v.v) { const ch = (x[1] || "").toLowerCase(); if (got.has(x[0]) || chars.has(ch)) continue; chars.add(ch); out.push(x); }
+  return out.slice(0, Math.max(0, 8 - have.length));
+}
+function cardGroupHTML(pid, cards, cnt) {
+  const rank = cardRank(pid, cnt[pid] || 0), miss = cardMissing(pid, cards), onlyMiss = cardOpt.miss;
+  const tot = miss ? cards.length + miss.length : 0;
+  const tiles = (onlyMiss ? "" : cards.map(c => cardTile(c, rank)).join("")) + (miss ? miss.map(cardMissTile).join("") : "");
+  return `<div class="cgh"><b>${esc(cards[0].name)}</b><span class="rk r${rank}">${CARD_RANK[rank]}</span>
+    <span class="note">${plural(cnt[pid] || 0, "Titel", "Titel")} gesehen · ${miss ? `${cards.length} von ${tot} Rollen` : "Rollen werden geladen …"}</span></div>
+    <div class="cgrid">${tiles || (onlyMiss && miss ? `<div class="note">Alle Rollen gesammelt ✓</div>` : "")}</div>`;
+}
+function loadCards() { ++state.run; $("#more").hidden = true; renderCards(); if (cardKnown === null || cardSources().some(k => cardStale(k, cardIdx[k]))) cardCheck(true).catch(() => {}); }
+function renderCards() {
+  const g = $("#grid"); if (cardIO) cardIO.disconnect();
+  const list = cardList(), cnt = cardCounts(), so = cardOpt.sort;
+  const SORT = { person: "Nach Person", title: "Nach Titel", rare: "Seltenheit", new: "Neueste" };
+  let html = `<div class="cbar"><div class="seg">${Object.entries(SORT).map(([k, l]) => `<button data-csort="${k}" class="${so === k && !cardOpt.miss ? "on" : ""}">${l}</button>`).join("")}
+    <button data-cmiss class="${cardOpt.miss ? "on" : ""}">? Nur fehlende</button></div></div>
+    <div class="help" data-ex="list">Karten entstehen von selbst aus den Hauptrollen deiner gesehenen Titel. Je mehr Titel du mit jemandem gesehen hast, desto seltener die Karte (Bronze 3, Silber 8, Gold 15). ✨ Holo gibt es, wenn du eine Serie komplett oder eine ganze Filmreihe gesehen hast. Karte antippen = groß, nochmal = umdrehen.</div>`;
+  cardShown = [];
+  if (!list.length) {
+    g.innerHTML = `<div class="block">` + html + `<div class="help">Noch keine Karten. Markiere Titel als 👁 gesehen oder hake Folgen ab – dann tauchen hier die Hauptrollen auf.</div></div>`;
+    setStatus(cardBusy ? "🃏 Lese deine Titel …" : "🃏 Noch keine Karten"); return;
+  }
+  const byPid = new Map(); for (const c of list) { if (!byPid.has(c.pid)) byPid.set(c.pid, []); byPid.get(c.pid).push(c); }
+  if (so === "person" || cardOpt.miss) {
+    const pids = [...byPid.keys()].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || byPid.get(b).length - byPid.get(a).length || byPid.get(a)[0].name.localeCompare(byPid.get(b)[0].name));
+    for (const p of pids) { const cs = byPid.get(p).sort((a, b) => b.ts - a.ts); cardShown.push(...cs); html += `<div class="cgrp" data-cpid="${p}">${cardGroupHTML(p, cs, cnt)}</div>`; }
+  } else if (so === "title") {
+    const byK = new Map(); for (const c of list) { if (!byK.has(c.k)) byK.set(c.k, []); byK.get(c.k).push(c); }
+    for (const [k, cs] of [...byK.entries()].sort((a, b) => b[1][0].ts - a[1][0].ts)) {
+      cardShown.push(...cs);
+      html += `<div class="cgh"><b>${esc(cs[0].e.t)}</b><span class="note">${cs[0].e.y || ""}</span>${cs[0].holo ? `<span class="rk ho">✨ Holo</span>` : ""}</div><div class="cgrid">${cs.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div>`;
+    }
+  } else {
+    const sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0);
+    const arr = [...list].sort(so === "rare" ? (a, b) => sc(b) - sc(a) || (cnt[b.pid] || 0) - (cnt[a.pid] || 0) || b.ts - a.ts : (a, b) => b.ts - a.ts);
+    cardShown = arr;
+    html += `<div class="cgrid" style="margin-top:8px">${arr.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div>`;
+  }
+  g.innerHTML = `<div class="block">${html}</div>`;
+  const nH = list.filter(c => c.holo).length;
+  setStatus(`🃏 ${plural(list.length, "Karte", "Karten")} · ${plural(byPid.size, "Person", "Personen")}${nH ? ` · ✨ ${nH} Holo` : ""}`);
+  if (so === "person" || cardOpt.miss) {
+    cardIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cardIO.unobserve(en.target); const p = Number(en.target.dataset.cpid); if (!cardVar[p] || cardVar[p].vv !== 2 || Date.now() - cardVar[p].ts > 30 * 864e5) cardQueueVar(p, en.target); }), { rootMargin: "300px" });
+    g.querySelectorAll(".cgrp").forEach(el => cardIO.observe(el));
+  }
+}
+function cardQueueVar(pid, el) {
+  cardVarQ.push([pid, el]);
+  const run = () => {
+    if (cardVarRun >= 2 || !cardVarQ.length) return;
+    const [p, node] = cardVarQ.shift(); cardVarRun++;
+    loadCardVar(p).catch(() => {}).finally(() => {
+      cardVarRun--;
+      if (node.isConnected) { const cs = cardList().filter(c => c.pid === p).sort((a, b) => b.ts - a.ts); if (cs.length) node.innerHTML = cardGroupHTML(p, cs, cardCounts()); }
+      run();
+    });
+  };
+  run(); run();
+}
+$("#grid").addEventListener("click", e => {
+  if (state.view !== "people" || !state.pcards) return;
+  const so = e.target.closest("[data-csort]");
+  if (so) { cardOpt.sort = so.dataset.csort; cardOpt.miss = false; store.set("su_cardopt", cardOpt); renderCards(); return; }
+  if (e.target.closest("[data-cmiss]")) { cardOpt.miss = !cardOpt.miss; store.set("su_cardopt", cardOpt); renderCards(); return; }
+  const m = e.target.closest(".ccard.miss");
+  if (m) { const [t, id] = m.dataset.ck.split(":"); openDetail(t, Number(id)); return; }
+  const c = e.target.closest(".ccard[data-cid]");
+  if (c) { const i = cardShown.findIndex(x => x.id === c.dataset.cid); if (i >= 0) openCard(i); }
+});
+
+// ---- große Karte ----
+const cardDate = s => { const m = /^(\d{4})-(\d\d)-(\d\d)/.exec(s || ""); return m ? `${+m[3]}.${+m[2]}.${m[1]}` : ""; };
+function cardAge(b, at) {
+  const x = /^(\d{4})-(\d\d)-(\d\d)/.exec(b || ""), y = /^(\d{4})-(\d\d)-(\d\d)/.exec(at || "");
+  if (!x || !y) return null;
+  let a = +y[1] - +x[1]; if (+y[2] < +x[2] || (+y[2] === +x[2] && +y[3] < +x[3])) a--;
+  return a >= 0 && a < 130 ? a : null;
+}
+const todayISO = () => new Date().toISOString().slice(0, 10);
+async function wdq(q, n = 0) {
+  const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 25000);
+  const r = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q), { headers: { accept: "application/sparql-results+json" }, signal: ctrl.signal }).finally(() => clearTimeout(tm));
+  if (r.status === 429 && n < 2) { await new Promise(x => setTimeout(x, 1500 * (n + 1))); return wdq(q, n + 1); }
+  if (!r.ok) throw new Error("WD " + r.status);
+  return (await r.json()).results.bindings;
+}
+function wdGroup(rows) {
+  const f = {};
+  for (const r of rows) {
+    const p = r.prop?.value; if (!p) continue;
+    const v = r.val?.value || "", l = p === "P109" ? v : (r.valLabel?.value || v);
+    if (!l || (p !== "P109" && (/^Q\d+$/.test(l) || /^https?:/.test(l) || /\.well-known|genid/.test(l)))) continue;
+    const id = v.includes("/entity/") ? v.split("/").pop() : "", q = r.qual?.value?.split("/").pop() || "";
+    const a = f[p] = f[p] || [];
+    if (!a.some(x => x.l === l && x.q === q)) a.push({ l, id, q, tm: r.tm?.value || "", tt: r.tt?.value || "" });
+  }
+  return f;
+}
+async function cardWD(k, pid, onEach) {
+  const [t, id] = k.split(":"), wp = t === "tv" ? "P4983" : "P4947";
+  const L = `SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". }`;
+  const Q = {
+    ["p" + pid]: [`SELECT ?x ?prop ?val ?valLabel ?qual WHERE { ?x wdt:P4985 "${pid}" . ?x ?pd ?st . ?pp wikibase:claim ?pd ; wikibase:statementProperty ?ps . BIND(STRAFTER(STR(?pp),"entity/") AS ?prop) FILTER(?prop IN ("P27","P140","P1412","P2048","P69","P109","P166")) ?st ?ps ?val . OPTIONAL { ?st pq:P1686 ?qual . } ${L} } LIMIT 300`],
+    ["w" + k]: [`SELECT ?x ?prop ?val ?valLabel ?tm ?tt WHERE { ?x wdt:${wp} "${id}" . { ?x ?pd ?val . ?pp wikibase:directClaim ?pd . BIND(STRAFTER(STR(?pp),"entity/") AS ?prop) FILTER(?prop IN ("P941","P144","P840","P921","P1434","P915")) } UNION { ?x wdt:P1434 ?u . ?val wdt:P1434 ?u . FILTER(?val != ?x) BIND("U" AS ?prop) } OPTIONAL { ?val wdt:P4947 ?tm } OPTIONAL { ?val wdt:P4983 ?tt } ${L} } LIMIT 200`],
+    ["c" + k + "|" + pid]: [`SELECT ?x ?xLabel ?prop ?val ?valLabel WHERE { ?w wdt:${wp} "${id}" . ?a wdt:P4985 "${pid}" . ?x wdt:P1441 ?w ; wdt:P175 ?a . OPTIONAL { ?x ?pd ?val . ?pp wikibase:directClaim ?pd . BIND(STRAFTER(STR(?pp),"entity/") AS ?prop) FILTER(?prop IN ("P106","P569","P19","P1559","P742","P3373","P40","P26","P551")) } ${L} } LIMIT 200`],
+  };
+  let changed = false;
+  await Promise.all(Object.entries(Q).map(async ([key, [sp]]) => {
+    if (cardWd[key] && cardWd[key].v === 2 && Date.now() - cardWd[key].ts < 60 * 864e5) return;
+    try { const rows = await wdq(sp); cardWd[key] = { v: 2, ts: Date.now(), q: rows[0]?.x?.value?.split("/").pop() || "", f: wdGroup(rows) }; changed = true; onEach?.(); } catch {}
+  }));
+  if (changed) cardWdSave();
+  return { p: cardWd["p" + pid], w: cardWd["w" + k], c: cardWd["c" + k + "|" + pid] };
+}
+function cardWdSave() {
+  const ks = Object.keys(cardWd);
+  if (ks.length > 450) ks.sort((a, b) => cardWd[a].ts - cardWd[b].ts).slice(0, ks.length - 450).forEach(x => delete cardWd[x]);
+  store.set("su_cardwd", cardWd);
+}
+async function cardTmdbExtra(c) {
+  const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + c.id;
+  const jobs = [];
+  if (!cardWd[kp] || Date.now() - cardWd[kp].ts > 60 * 864e5) jobs.push(tmdb(`/person/${c.pid}`, { language: LANG }, true).then(p => { cardWd[kp] = { ts: Date.now(), b: p.birthday || "", d: p.deathday || "", pl: p.place_of_birth || "", img: p.profile_path || "" }; }).catch(() => {}));
+  if (!cardWd[ki]) jobs.push(tmdb(`/person/${c.pid}/tagged_images`, {}, true).then(r => {
+    const im = (r.results || []).filter(x => x.media?.id === Number(id) && (x.media_type || x.media?.media_type) === t && !x.iso_639_1 && (x.aspect_ratio || 0) > 1.2).sort((a, b) => (b.vote_average || 0) - (a.vote_average || 0))[0];
+    cardWd[ki] = { ts: Date.now(), path: im?.file_path || "" };
+  }).catch(() => { cardWd[ki] = { ts: Date.now(), path: "" }; }));
+  if (jobs.length) { await Promise.all(jobs); cardWdSave(); }
+}
+const cl = (lab, val) => val ? `<div class="cl"><span>${lab}</span><span>${val}</span></div>` : "";
+const wdL = (f, p, n = 3) => (f?.[p] || []).slice(0, n).map(x => esc(x.l)).join(", ");
+function wdWorks(arr, n = 4) {
+  return (arr || []).slice(0, n).map(x => {
+    const k = x.tm ? "movie:" + x.tm : x.tt ? "tv:" + x.tt : "";
+    return k ? `<button class="lnk" data-ck="${k}">${seen[k] ? "✓ " : ""}${esc(x.l)}</button>` : esc(x.l);
+  }).join(", ");
+}
+function cardFrontHTML(c, wd, rank) {
+  const e = c.e, w = wd?.w?.f, ch = wd?.c?.f, tp = cardWd["t" + c.pid], scene = cardWd["i" + c.id]?.path;
+  const img = scene || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
+  const fam = [...(ch?.P26 || []), ...(ch?.P40 || []), ...(ch?.P3373 || [])].slice(0, 5).map(x => esc(x.l)).join(", ");
+  const born = ch?.P569?.[0] ? cardDate(ch.P569[0].l) + (ch.P19?.[0] ? " in " + esc(ch.P19[0].l) : "") : (ch?.P19?.[0] ? esc(ch.P19[0].l) : "");
+  const figur = [cl("Beruf", wdL(ch, "P106")), cl("Voller Name", ch?.P1559?.[0] && ch.P1559[0].l !== c.char ? esc(ch.P1559[0].l) : ""), cl("Decknamen", wdL(ch, "P742")), cl("Geboren", born), cl("Wohnt in", wdL(ch, "P551", 2)), cl("Familie", fam)].join("");
+  const U = (w?.U || []).filter(x => x.l !== e.t && !(c.ks || []).includes(x.tm ? "movie:" + x.tm : x.tt ? "tv:" + x.tt : ""));
+  const uni = w?.P1434?.[0] ? esc(w.P1434[0].l) + (U.length ? ": " + wdWorks(U, 5) : "") : "";
+  const welt = [cl("Basiert auf", wdWorks(w?.P144, 2)), cl("Inspiriert von", wdWorks(w?.P941, 3)), cl("Spielt in", wdL(w, "P840")), cl("Gedreht in", wdL(w, "P915")), cl("Themen", wdL(w, "P921", 4)), cl("Universum", uni)].join("");
+  const aAge = cardAge(tp?.b, e.start), cAge = cardAge(ch?.P569?.[0]?.l, e.start);
+  const st = [c.k.startsWith("tv:") ? [c.eps || "–", "Folgen"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
+  const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
+  return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
+    <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(e.t)}</button>${e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
+    <div class="cscene" ${bg}></div>
+    ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
+    <div class="cst">${st.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+}
+function cardBackHTML(c, wd, rank, cnt) {
+  const p = wd?.p?.f, tp = cardWd["t" + c.pid], wq = wd?.w?.q;
+  const age = tp?.b ? cardAge(tp.b, tp.d || todayISO()) : null;
+  const born = tp?.b ? cardDate(tp.b) + (tp.pl ? " in " + esc(tp.pl) : "") + (age != null && !tp.d ? ` (${age})` : "") : "";
+  let h = p?.P2048?.[0] ? parseFloat(p.P2048[0].l) : 0; if (h > 3) h /= 100;
+  const sig = p?.P109?.[0]?.l ? p.P109[0].l.replace(/^http:/, "https:") + "?width=300" : "";
+  const awards = wq ? (p?.P166 || []).filter(x => x.q === wq) : [];
+  const aw = [...new Set(awards.map(x => x.l))];
+  const have = cardList().filter(x => x.pid === c.pid), miss = cardMissing(c.pid, have);
+  const dots = have.map(x => `<i class="on${x.id === c.id ? " cur" : ""}" title="${esc(x.char)}"></i>`).join("") + (miss || []).map(x => `<i title="${esc(x[1])}"></i>`).join("");
+  return `<div class="chd"><span class="rk r${rank}">${rank ? CARD_RANK[rank] : "Karte"}</span><span>Rückseite</span></div>
+    <div class="cpr"><div class="ph" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}></div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div></div></div>
+    <div class="csec"><h4>Steckbrief</h4>${cl("Geboren", born)}${tp?.d ? cl("Gestorben", cardDate(tp.d) + (age != null ? ` (${age})` : "")) : ""}${cl("Staatsangeh.", wdL(p, "P27", 2))}${cl("Religion", wdL(p, "P140", 1))}${cl("Sprachen", wdL(p, "P1412"))}${cl("Größe", h ? h.toFixed(2).replace(".", ",") + " m" : "")}</div>
+    ${p?.P69?.length ? `<div class="csec"><h4>Werdegang</h4>${p.P69.slice(0, 3).map(x => `<div>🎓 ${esc(x.l)}</div>`).join("")}</div>` : ""}
+    ${sig ? `<div class="csec"><h4>Unterschrift</h4><span class="csig"><img src="${esc(sig)}" alt="Unterschrift" loading="lazy" onerror="this.closest('.csec').remove()"></span></div>` : ""}
+    ${aw.length ? `<div class="csec"><h4>Preise für diese Rolle</h4>${aw.slice(0, 5).map(a => `<div>🏆 ${esc(a)}</div>`).join("")}</div>` : ""}
+    <div class="csec"><h4>Rollen-Karten</h4><div class="cdots">${dots}</div><div class="note">${have.length}${miss ? " von " + (have.length + miss.length) : ""} gesammelt</div></div>
+    ${!wd ? `<div class="cload">Lade Steckbrief …</div>` : ""}
+    <div class="cbtns" style="justify-content:flex-start"><button class="small" data-cperson="${c.pid}">👤 Alles über ${esc(c.name.split(" ")[0])}</button></div>
+    <div class="cfoot">Quelle: TMDB${wd?.p?.q ? " · Wikidata " + wd.p.q : ""} · ${plural(cnt || 0, "Titel", "Titel")} mit ${esc(c.name.split(" ")[0])} gesehen</div>`;
+}
+async function openCard(i) {
+  cardCur = i; const c = cardShown[i]; if (!c) return;
+  const dlg = $("#cardDlg"), cnt = cardCounts()[c.pid] || 0, rank = cardRank(c.pid, cnt);
+  const paint = wd => {
+    if (cardShown[cardCur] !== c) return;
+    for (const [sel, html] of [["#cFront", cardFrontHTML(c, wd, rank)], ["#cBack", cardBackHTML(c, wd, rank, cnt)]]) {
+      const el = $(sel); el.className = `cface${sel === "#cBack" ? " cbk" : ""} r${rank}${c.holo ? " holo" : ""}`; el.innerHTML = html;
+    }
+  };
+  $("#cFlip").classList.remove("back"); $("#cFront").scrollTop = 0; $("#cBack").scrollTop = 0;
+  const have = cardWd["p" + c.pid] && cardWd["w" + c.k] && cardWd["c" + c.id] ? { p: cardWd["p" + c.pid], w: cardWd["w" + c.k], c: cardWd["c" + c.id] } : null;
+  let cur = have; const repaint = () => paint(cur);
+  paint(have);
+  $("#cPrev").disabled = i <= 0; $("#cNext").disabled = i >= cardShown.length - 1;
+  if (!dlg.open) dlg.showModal();
+  const ex = cardTmdbExtra(c).then(repaint);
+  loadCardVar(c.pid).then(repaint).catch(() => {});
+  const part = () => { cur = { p: cardWd["p" + c.pid] || {}, w: cardWd["w" + c.k] || {}, c: cardWd["c" + c.id] || {} }; repaint(); };
+  await cardWD(c.k, c.pid, part).catch(() => {});
+  await ex; part();
+}
+$("#cardDlg").addEventListener("click", e => {
+  const dlg = $("#cardDlg");
+  if (e.target === dlg) { dlg.close(); return; }
+  const ck = e.target.closest("[data-ck]");
+  if (ck) { e.stopPropagation(); const [t, id] = ck.dataset.ck.split(":"); openDetail(t, Number(id)); return; }
+  const pp = e.target.closest("[data-cperson]");
+  if (pp) { e.stopPropagation(); openPerson(Number(pp.dataset.cperson)); return; }
+  if (e.target.closest("#cClose")) { dlg.close(); return; }
+  if (e.target.closest("#cPrev")) { openCard(cardCur - 1); return; }
+  if (e.target.closest("#cNext")) { openCard(cardCur + 1); return; }
+  if (e.target.closest("#cTurn") || (e.target.closest(".cface") && !e.target.closest("button, a"))) { $("#cFlip").classList.toggle("back"); buzz?.(8); }
+});
+$("#cardDlg").addEventListener("close", () => { if (state.view === "people" && state.pcards) renderCards(); });
+setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
+
 // ❗ Rückfrage vor Löschen: rot umrandet, „Abbrechen“ ist vorausgewählt
 function askDanger(title, html, ok) {
   return new Promise(res => {
@@ -4736,7 +5149,8 @@ function renderNav() {
     $("#studioFollow").textContent = fol ? "⭐ Gefolgt" : "☆ Folgen";
     $("#studioFollow").classList.toggle("on", !!fol);
   }
-  $("#peopleSearch").hidden = v !== "people";
+  $("#peopleSearch").hidden = v !== "people" || !!state.pcards;
+  $("#tabPeople").textContent = v === "people" && state.pcards ? "🃏" : "👤";
   $("#ctlDiscover").hidden = v !== "discover";
   $("#ctlMore").hidden = v !== "more";
   $("#ctlWorth").hidden = v !== "worth";
@@ -4824,7 +5238,7 @@ function loadView(reset = true) {
   if (reset) renderHomeNext();
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
   if (state.view === "more") return loadMore(reset);
-  if (state.view === "people") return loadPeople();
+  if (state.view === "people") return state.pcards ? loadCards() : loadPeople();
   if (state.view === "watch") return loadWatch();
   if (state.view === "seen") return loadSeen();
   if (state.view === "worth") return loadWorth(reset);
@@ -4837,6 +5251,10 @@ $("#tabs").addEventListener("click", e => {
     const order = ["trend", "kino", "studio"];
     state.more = order[(order.indexOf(state.more) + 1) % 3]; state.studio = null;
     toast(MORE_LABEL[state.more]);
+  } else if (b.dataset.view === "people" && state.view === "people") {   // 👤 nochmal antippen = 🃏 Sammelkarten
+    state.pcards = !state.pcards; toast(state.pcards ? "🃏 Deine Sammelkarten" : "👤 Personen");
+  } else if (b.dataset.view === "people" && !localStorage.getItem("su_cardhint")) {
+    localStorage.setItem("su_cardhint", "1"); setTimeout(() => toast("Tipp: Nochmal 👤 antippen öffnet deine 🃏 Sammelkarten"), 600);
   } else if (b.dataset.view === "more" && !localStorage.getItem("su_morehint")) {
     localStorage.setItem("su_morehint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios"), 600);
   }
@@ -5225,7 +5643,7 @@ async function personWorks(pid) {
   const ok = x => (x.genre_ids || []).length && !(x.genre_ids || []).some(g => NOSHOW.has(g)) && (x.title || x.name);
   const m = new Map();
   for (const x of c.cast || []) if (ok(x) && x.character && !SELF.test(x.character) && !(x.media_type === "tv" && (x.episode_count || 0) < 2 && (x.order ?? 0) > 20))
-    m.set(x.media_type + ":" + x.id, { k: x.media_type + ":" + x.id, type: x.media_type, id: x.id, title: x.title || x.name, poster: x.poster_path, pop: x.popularity || 0, year: (x.release_date || x.first_air_date || "").slice(0, 4), char: cleanChar(x.character), eps: x.episode_count || 0 });
+    m.set(x.media_type + ":" + x.id, { k: x.media_type + ":" + x.id, type: x.media_type, id: x.id, title: x.title || x.name, poster: x.poster_path, pop: x.popularity || 0, year: (x.release_date || x.first_air_date || "").slice(0, 4), char: cleanChar(x.character), eps: x.episode_count || 0, votes: x.vote_count || 0, ord: x.order ?? 99 });
   for (const x of c.crew || []) if (ok(x) && x.job === "Director") {
     const kk = x.media_type + ":" + x.id;
     if (m.has(kk)) m.get(kk).dir = true;
@@ -7497,7 +7915,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
     ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit", "su_eprt", "su_eptot"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit", "su_eprt", "su_eptot", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll"], null, ""],
     ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
   ];
   const used = new Set(G.flatMap(g => g[1]));
@@ -7847,6 +8265,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.0": ["🃏 Sammelkarten! Im Reiter 👤 nochmal auf 👤 tippen → dein Album. Jede Hauptrolle aus deinen gesehenen Titeln wird eine Karte – Walter White, Neo, Joel …",
+    "Vorne die Figur (Beruf, Decknamen, Familie, Welt, Alter beim Dreh), umdrehen = die Person (Steckbrief, Werdegang, Unterschrift, Preise für genau diese Rolle)",
+    "🥉🥈🥇 Je mehr Titel mit jemandem, desto seltener: Bronze 3, Silber 8, Gold 15 · ✨ Holo, wenn die Serie komplett oder die ganze Filmreihe gesehen ist",
+    "? Fehlende Rollen siehst du als Platzhalter („Nur fehlende“) · neue Karten melde ich mit 🃏 – das erste Einlesen bleibt still"],
   "3.8.1": ["🗣 Sprachfilter ist jetzt standardmäßig aus – alle Originalsprachen werden gezeigt. Einschalten und Grenze für bekannte Titel (Standard 100 Bewertungen) unter ⚙ → 🗣 Sprachen",
     "🎌 Kategorien mit eigener Originalsprache (z. B. J-Drama) zeigen ihre Sprache immer – wie bisher Anime"],
   "3.8": ["🔧 Merkliste & Gesehen: Werkzeug oben rechts – dann hat jeder Titel ein 👁 (bzw. ☆) zum schnellen Umsortieren · daneben 🔍 Suche nur in der Liste",

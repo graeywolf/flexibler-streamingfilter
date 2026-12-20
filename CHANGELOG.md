@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.0 – Sammelkarten
+- **🃏 Album im Personen-Reiter:** Bist du schon bei 👤 Personen, schaltet ein zweiter Tipp auf den Reiter zu deinen Sammelkarten; das Symbol wird dann zu 🃏. Nochmal tippen = zurück zu den Personen.
+- **Karten entstehen von selbst** aus deinen gesehenen Titeln (👁 Gesehen und Serien mit abgehakten Folgen). Jede **Hauptrolle** wird eine Karte: bei Filmen die ersten vier im Abspann, bei Serien alle, die in mindestens der Hälfte der Folgen dabei sind wie die Hauptfigur. Dieselbe Figur in mehreren Filmen einer Reihe (Neo in allen Matrix-Filmen) ist eine Karte.
+- **Vorderseite = die Figur:** Name der Rolle, Szenenbild, „Die Figur“ (Beruf, voller Name, Decknamen, Geburtstag, Wohnort, Familie) und „Welt“ (basiert auf, inspiriert von, Handlungsorte, Drehorte, Themen, fiktives Universum mit ✓ für Gesehenes). Unten Folgen bzw. Laufzeit, Alter beim Dreh, Alter der Figur und TMDB ★.
+- **Rückseite = die Person:** Steckbrief (Geburt, Staatsangehörigkeit, Religion, Sprachen, Größe), Werdegang (Schulen), Unterschrift, **nur Preise für genau diese Rolle**, Rollen-Punkte (gesammelt / bekannte Hauptrollen) und „👤 Alles über …“. Antippen oder ↻ dreht die Karte um, ‹ › blättert.
+- **Daten von Wikidata** (frei, ohne Schlüssel), geladen erst beim Öffnen einer Karte und dann zwischengespeichert. Was Wikidata nicht kennt, fehlt einfach – keine leeren Zeilen.
+- **Seltenheit:** Bronze ab 3, Silber ab 8, Gold ab 15 gemeinsam gesehenen Titeln – oder 25 / 50 / 75 % ihrer bekannten Titel (ab 200 Bewertungen). **✨ Holo** mit Raster und Glanz, wenn du die Serie komplett (alle erschienenen Folgen) oder die ganze Filmreihe gesehen hast.
+- **Sortieren:** Nach Person · Nach Titel · Seltenheit · Neueste. **? Nur fehlende** zeigt die noch fehlenden Hauptrollen einer Person als Platzhalter (bis zu 8 je Person); antippen öffnet den Titel.
+- **🃏 Neue Karte:** Wird durch Gesehen oder die letzte Folge eine Karte frei oder eine Karte Holo, sagt die App Bescheid. Das allererste Einlesen bleibt still.
+- Zwischenspeicher der Karten lässt sich unter ⚙ → Daten wie die anderen leeren; deine Karten entstehen danach einfach neu.
+
+---
+
 ## v3.8.1 – Sprachfilter standardmäßig aus
 - **🗣 Sprachfilter aus:** Bisher fielen Titel in anderen Originalsprachen als Deutsch/Englisch raus, wenn sie bei TMDB unter 500 Bewertungen hatten – damit verschwanden fast alle J- und K-Dramen. Jetzt ist der Filter standardmäßig **aus**, alle Sprachen werden gezeigt.
 - **Einschaltbar** unter ⚙ → 🗣 Sprachen. Neu: „Andere Sprachen trotzdem zeigen ab … Bewertungen“ mit nie / 50 / 100 / 200 / 500, Standard 100.
