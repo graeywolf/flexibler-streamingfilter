@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v3.4.3 – Fester Platz für Bewertungen
+- **⭐ Bewertungszeile mit fester Höhe:** IMDb, Rotten Tomatoes, Metacritic und Preise kommen von OMDb nach den übrigen Daten. Bisher wuchs die Zeile dann von 1 auf bis zu 5 Zeilen (gemessen 24 → 133 Pixel), und alles darunter rutschte etwa 100 Pixel nach unten. Jetzt ist der Platz von Anfang an reserviert: 1 Zeile ohne IMDb-Schlüssel, 2 Zeilen mit. Platzhalter zeigen, wo die Werte erscheinen. Gemessen bewegen sich Knöpfe und Text beim Nachladen nicht mehr.
+- **Kompakte Kästchen:** „TMDB ★ 8.6“, „IMDb ★ 8.4“, „🍅 87%“, „MC 74“, „🏆 4 Oscars“. Stimmenzahlen und die vollständige Preisliste gibt es beim langen Drücken.
+- Schon geladene IMDb-Werte (7 Tage gespeichert) stehen sofort mit den übrigen Daten da.
+
+---
+
 ## v3.4.2 – Nichts verrutscht, Titel aus dem Speicher
 - **📐 Feste Fenstergröße:** Das Titel-Fenster hat von Anfang an seine volle Höhe. Bis die Daten da sind, steht ein Platzhalter-Gerüst in genau der Form des fertigen Fensters da (Knöpfe, Textzeilen, Dienste). Gemessen bleiben die Knöpfe beim Füllen auf den Pixel an ihrer Stelle. Vorher wuchs das Fenster von etwa 310 auf 755 Pixel.
 - Der Balken „Nächste Folge“ steht jetzt unter den Knöpfen, damit er sie bei Serien nicht nach unten schiebt.

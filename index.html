@@ -175,8 +175,12 @@
   .detail .pthumb { width: 92px; border-radius: 8px; align-self: flex-start; cursor: zoom-in; }
   .detail .info { flex: 1; min-width: 0; }
   .sub { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
-  .detail .ratings { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
-  .detail .ratings > span { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; font-size: 13px; }
+  .detail .ratings { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; margin-bottom: 6px; height: 26px; overflow: hidden; white-space: nowrap; }
+  .detail .ratings.two { height: 57px; }   /* mit IMDb-Schlüssel: 2 Zeilen fest reserviert */
+  .detail .ratings::-webkit-scrollbar { display: none; }
+  .detail .ratings.ovf { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
+  .detail .ratings > span { flex: 0 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 13px; line-height: 20px; }
+  .detail .ratings > span.rsk { width: 54px; border-color: transparent; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
   .btnrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
   .links a { display: inline-block; color: var(--accent); margin-right: 14px; margin-top: 6px; }
   .upcoming { background: rgba(242,193,78,.1); border: 1px solid rgba(242,193,78,.35); color: var(--warn);
@@ -1408,7 +1412,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "3.4.2";
+const VERSION = "3.4.3";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2884,7 +2888,7 @@ function detailSkel(k) {
   return top + `<div class="dbody dsk"><div class="detail">
       ${it.poster ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(it.poster)}" alt="">` : ""}
       <div class="info"><h2>${esc(it.title)} <span class="year">${esc(it.year || "")}</span></h2>
-        <div class="dskel"><i style="width:75%"></i><i style="width:40%;height:26px;border-radius:999px"></i></div></div></div>
+        <div class="dskel"><i style="width:80%"></i><i style="width:55%;margin-bottom:8px"></i></div><div class="ratings${getOmdb() ? " two" : ""}"><span class="rsk"></span>${getOmdb() ? `<span class="rsk"></span><span class="rsk"></span><span class="rsk"></span>` : ""}</div></div></div>
       <div class="dacts">${bt}<button disabled class="tr">▶ Trailer</button></div>
       <div class="dskel"><i style="width:96%"></i><i style="width:92%"></i><i style="width:60%"></i><i style="width:70%;margin-top:22px"></i></div>
       <div class="dskel tiles"><i></i><i></i><i></i></div></div>`;
@@ -3009,8 +3013,12 @@ function renderDetail(type, d, prov) {
         <div class="info">
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", "), esc(extra), esc(fsk)].filter(Boolean).join(" · ")}</div>
-          <div class="ratings" id="dRatings">
-            <span title="TMDB">TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} <span class="note">(${(d.vote_count || 0).toLocaleString("de-DE")})</span></span>
+          <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
+            <span title="${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen" data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen">TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
+              const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
+              if (omdbCache.has(im)) return omdbParts(omdbCache.get(im));
+              return localStorage.getItem("su_omdblimit") === utcDay() ? "" : `<span class="rsk omdbp"></span><span class="rsk omdbp"></span><span class="rsk omdbp"></span>`;
+            })()}
           </div>
         </div>
       </div>
@@ -3071,6 +3079,16 @@ async function showCollection() {
 }
 
 // „Won 3 Oscars. 59 wins & 120 nominations total“ → „3 Oscars · 59 Preise · 120 Nominierungen“
+const shortNum = n => { n = Number(String(n || 0).replace(/[^\d]/g, "")); return n >= 1e6 ? fmt1(n / 1e6) + " Mio." : n >= 1000 ? Math.round(n / 1000) + " Tsd." : String(n); };
+function omdbParts(o) {
+  const r = name => o.Ratings?.find(x => x.Source === name)?.Value, parts = [];
+  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" title="${esc(o.imdbVotes)} Stimmen" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(o.imdbVotes)} Stimmen">IMDb ★ ${esc(o.imdbRating)}</span>`);
+  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: Anteil positiver Kritiken">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
+  if (r("Metacritic")) parts.push(`<span class="omdbp" data-help="Metacritic: Durchschnitt der Kritiken">MC ${esc(r("Metacritic").replace("/100", ""))}</span>`);
+  if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span class="omdbp" title="${esc(o.Awards)}" data-help="${esc(awardsDE(o.Awards))}">🏆 ${esc(awardsDE(o.Awards).split(" · ")[0])}</span>`);
+  return parts.join("");
+}
+function ratingsFit() {}
 function awardsDE(a) {
   const out = [];
   const big = a.match(/(Won|Nominated for) (\d+) (Oscars?|Primetime Emmys?|Golden Globes?|BAFTA Film Awards?)/i);
@@ -3092,18 +3110,13 @@ function loadDetailExtras(type, d, prov) {
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
   const omdbP = (getOmdb() && imdb) ? omdbData(imdb) : Promise.resolve(null);
+  ratingsFit();
   omdbP.then(o => {
-    if (!still() || !o) return;
-    const r = name => o.Ratings?.find(x => x.Source === name)?.Value;
-    const parts = [];
-    if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span>IMDb ★ ${esc(o.imdbRating)} <span class="note">(${esc(o.imdbVotes)})</span></span>`);
-    if (r("Rotten Tomatoes")) parts.push(`<span>🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
-    if (r("Metacritic")) parts.push(`<span>Metacritic ${esc(r("Metacritic"))}</span>`);
-    if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span title="${esc(o.Awards)}">🏆 ${esc(awardsDE(o.Awards))}</span>`);
+    if (!still()) return;
     $$("#dRatings .omdbp").forEach(x => x.remove());
-    const tpl = document.createElement("template"); tpl.innerHTML = parts.join("");
-    [...tpl.content.children].forEach(x => { x.classList.add("omdbp"); $("#dRatings").appendChild(x); });
-  }).catch(e => { if (still() && e.message !== "LIMIT" && !/not found/i.test(e.message)) { $$("#dRatings .omdbp").forEach(x => x.remove()); $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn omdbp">IMDb: ${esc(e.message)}</span>`); } });
+    if (o) $("#dRatings").insertAdjacentHTML("beforeend", omdbParts(o));
+    ratingsFit();
+  }).catch(e => { if (!still()) return; $$("#dRatings .omdbp").forEach(x => x.remove()); if (e.message !== "LIMIT" && !/not found/i.test(e.message)) $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn omdbp">IMDb: ${esc(e.message)}</span>`); ratingsFit(); });
   if (type === "tv") {
     Promise.all([seasonTable(d.id, d, prov), omdbP.catch(() => null)]).then(([tab, o]) => {
       if (!still() || !$("#dSeasons")) return;
@@ -6982,6 +6995,8 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "3.4.3": ["⭐ Bewertungen (TMDB, IMDb, Rotten Tomatoes, Metacritic, Oscars) haben einen festen Platz – nichts rutscht mehr nach unten, wenn sie nachladen",
+    "🔢 Kompakter: „TMDB ★ 8.6“, „MC 74“, „🏆 4 Oscars“ – lange drücken zeigt Stimmenzahl und alle Preise"],
   "3.4.2": ["📐 Titel-Fenster hat sofort seine volle Größe – Text und Knöpfe erscheinen an ihrem Platz, nichts verrutscht mehr",
     "💾 Schon geöffnete Titel kommen aus dem Speicher – auch nach einem Neustart sofort da",
     "⚡ Kleinere Anfragen: „Ähnliche Titel“ lädt erst beim Antippen; das Titel-Fenster hat Vorrang vor anderen Ladevorgängen",
