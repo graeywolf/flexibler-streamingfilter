@@ -70,6 +70,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🧭 Alles auf einen Blick | ⓘ → jede Funktion mit Fundort und „hinbringen“ |
 | ❓ | In Gesehen: **Kennst du das?** – Titel per Wischen nachtragen (→ gesehen, ← nein, ↑ unsicher), bei Serien Staffeln antippen. Nach 20 Titeln kurz prüfen, dort mit ☆ zusätzlich merken. ⓘ öffnet das Titel-Fenster |
 | 👁 lange drücken | Jede Titel-Kachel lange drücken: schon gesehen (früher/heute), merken, Liebling |
+| 🛠 | Entwicklermodus (⚙ → 🛠 Entwickler): Zähler unten links, Fenster mit Anfragen, Ladezeiten, Fehler-Protokoll, Zwischenspeicher leeren; im Titel IDs & Rohdaten |
 | ⏱ Zeit / 🎭 Stimmung | In der Merkliste: nur Titel, die in die Zeit passen (Serien: Folgenlänge) oder zur Stimmung passen. 🎭 einschalten unter ⚙ → 🎨 |
 | ⚠ Weg | In der Merkliste: gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben |
 | ▶ Weiterschauen | Oben in Entdecken: nächste Folge jeder angefangenen Serie, antippen klappt auf, ✓ hakt ab |

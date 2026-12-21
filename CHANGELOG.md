@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.6 – Entwicklermodus
+- **🛠 Entwicklermodus** (⚙ → 🛠 Entwickler, Standard aus). An: kleiner Zähler unten links („🛠 31 Anfr. · 0,9 s“, gelb während geladen wird, ⚠ bei Fehlern). Antippen öffnet das Entwickler-Fenster, das auch ohne Schalter über ⚙ und ⓘ → „Alles auf einen Blick“ erreichbar ist.
+  - **📡 TMDB-Anfragen** seit App-Start: Anzahl, Dauer Ø/längste, Treffer aus dem Zwischenspeicher (Titel, Dienste, doppelte Anfragen gespart) mit Quote, Fehler und Wiederholungen. Zähler auf 0 setzbar.
+  - **⏱ Ladezeiten:** jede Seite, jedes Titel- und Personen-Fenster mit Dauer und Zahl der Anfragen.
+  - **🐞 Fehler-Protokoll:** die letzten 60 Fehler, auch über Neustarts hinweg, zum Kopieren. Schlüssel werden vorher unkenntlich gemacht.
+  - **🧹 Zwischenspeicher einzeln leeren:** zuletzt geöffnete Titel, OMDb-Werte, Besetzungs-Index, Studios, Posterfarben, Folgen-Zahlen, Merkliste-Schnellansicht, Karten-Daten (mit Rückfrage). Deine Listen bleiben.
+  - **📲 App-Version:** Hintergrund-Dienst, Offline-Speicher, „🔄 Erzwingen“ holt die App neu vom Server.
+  - **Titel-Fenster:** IDs (TMDB, IMDb, Wikidata) und „Rohdaten“ (TMDB-Antwort zum Ansehen und Kopieren).
+- **❓ Kennst du das?:** Zurück (Taste oder ←) führt aus einer Runde erst ins ❓-Menü – dort steht, wie viele Antworten noch nicht übernommen sind – und erst beim nächsten Zurück raus.
+
+---
+
 ## v4.5.1 – Kennst du das? verfeinert, Sortierungen, Gesehen-Menü
 - **❓ Kennst du das?**
   - „ⓘ Details & Trailer“ (oder Titel antippen) öffnet das normale Titel-Fenster; ◀ zurück führt zur gleichen Karte.

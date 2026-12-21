@@ -641,6 +641,15 @@
   .kdst { min-width: 104px; border-radius: 99px; font-size: 13px; }
   .kdst.yes { color: var(--good); border-color: var(--good); } .kdst.no { color: var(--bad); border-color: var(--bad); } .kdst.unsure { color: var(--warn); } .kdst.watch { color: var(--star); }
   #tileMenu small { color: var(--muted); }
+  /* v4.6 Entwicklermodus */
+  #devHud { position: fixed; left: 6px; bottom: calc(env(safe-area-inset-bottom) + 6px); z-index: 40; font: 11px/1.2 system-ui, sans-serif; background: #0d1117; color: #cfe; border: 1px solid #456; border-radius: 10px; padding: 4px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
+  #devHud.busy { color: #fd6; }
+  #devDlg { width: min(560px, 96vw); }
+  #devBody .stg { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+  #devBody h4 { grid-column: 1/-1; margin: 12px 0 2px; }
+  #devBody .dlog { max-height: 34vh; overflow: auto; font: 12px/1.35 ui-monospace, monospace; background: var(--card, #1a1d24); border-radius: 8px; padding: 6px; white-space: pre-wrap; word-break: break-word; }
+  #devRawPre { max-height: 60vh; overflow: auto; font: 11px/1.35 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; background: var(--card, #1a1d24); border-radius: 8px; padding: 8px; }
+  .devids { margin-top: 6px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1436,6 +1445,9 @@
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
+      <label class="tog"><input type="checkbox" id="optDev"> 🛠 Entwicklermodus <span class="note">(Standard: aus)</span></label>
+      <div class="help" data-ex="set">An: unten links ein kleiner Zähler (TMDB-Anfragen, letzte Ladezeit) – antippen öffnet das Entwickler-Fenster. Im Titel-Fenster stehen IDs &amp; Rohdaten. Es wird nichts verschickt, alles bleibt auf diesem Gerät.</div>
+      <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
     </details>
     <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
       <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: aus)</span></label>
@@ -1780,6 +1792,21 @@
 </dialog>
 
 <!-- 🃏 Sammelkarte groß -->
+<dialog id="devDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🛠 Entwickler</h2>
+    <div class="help" data-ex="set">Alles hier bleibt auf diesem Gerät. Zähler und Ladezeiten gelten seit dem letzten App-Start.</div>
+    <div id="devBody"></div>
+  </div>
+</dialog>
+<dialog id="devRawDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="devRawT">Rohdaten</h2>
+    <div class="btnrow"><button class="small" id="devRawCopy">📋 Kopieren</button></div>
+    <pre id="devRawPre"></pre>
+  </div>
+</dialog>
+<div id="devHud" hidden></div>
 <dialog id="kdDlg">
   <div class="kdw">
     <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2>❓ Kennst du das?</h2><span class="wz"><span class="note" id="kdCount"></span><button class="icon" data-kd="undo" title="Rückgängig" data-help="↶ Letzte Antwort zurücknehmen">↶</button><button class="icon" data-kd="setup" title="Auswahl" data-help="⚙ Was abgefragt wird">⚙</button></span></div>
@@ -1807,7 +1834,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.5.1";
+const VERSION = "4.6";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2079,6 +2106,7 @@ addEventListener("popstate", e => {
   dlgEntry = false;
   const d = topDialog(); if (!d) return;
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
+  if (d.id === "kdDlg" && KD.mode !== "setup") { KD.feed = null; kdSetup(); ensureDlgEntry(); return; }   // erst zurück ins ❓-Menü, dann raus
   d.dataset.bk = "1"; d.close();
   trailBack(d.id);
   if (openDialogs().length) ensureDlgEntry();
@@ -2101,6 +2129,43 @@ document.addEventListener("pointerdown", e => {
 document.addEventListener("click", e => { if (pressFired && !e.target.closest("#tileMenu")) { e.stopPropagation(); e.preventDefault(); pressFired = false; } }, true);
 document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], [data-copy], .ep")) e.preventDefault(); });
 
+// ================= 🛠 Entwicklermodus: Zähler & Fehler-Protokoll (nur auf diesem Gerät) =================
+const DEV = { req: 0, ms: 0, max: 0, err: 0, retry: 0, active: 0, hit: { d: 0, p: 0, f: 0 }, loads: [], since: Date.now() };
+const devRedact = t => String(t).replace(/api_key=[^&\s"]+/gi, "api_key=…").replace(/Bearer\s+\S+/gi, "Bearer …").replace(/eyJ[\w-]{8,}(\.[\w-]+)*/g, "…");
+let devErrs = (() => { try { return JSON.parse(localStorage.getItem("su_devlog") || "[]"); } catch { return []; } })();
+function devLog(src, msg) {
+  devErrs.push({ t: Date.now(), v: typeof VERSION !== "undefined" ? VERSION : "", src, msg: devRedact(msg).slice(0, 400) });
+  if (devErrs.length > 60) devErrs = devErrs.slice(-60);
+  try { localStorage.setItem("su_devlog", JSON.stringify(devErrs)); } catch {}
+}
+addEventListener("error", e => devLog("Fehler", `${e.message || e.error?.message || "?"}${e.lineno ? " (Zeile " + e.lineno + ")" : ""}`));
+addEventListener("unhandledrejection", e => { const m = e.reason?.message || String(e.reason); if (!/^(NOKEY|BADKEY|AbortError)/.test(m)) devLog("Promise", m); });
+let devHudT = null;
+function devHud() {
+  if (devHudT) return;
+  devHudT = setTimeout(() => {
+    devHudT = null;
+    const h = document.getElementById("devHud"); if (!h) return;
+    h.hidden = !state?.opts?.dev; if (h.hidden) return;
+    const l = DEV.loads[DEV.loads.length - 1];
+    h.textContent = `🛠 ${DEV.req} Anfr.${DEV.active ? " · ⏳ " + DEV.active : ""}${l ? " · " + (l.ms / 1000).toFixed(1).replace(".", ",") + " s" : ""}${DEV.err ? " · ⚠ " + DEV.err : ""}`;
+    h.classList.toggle("busy", !!DEV.active);
+  }, 150);
+}
+// Ladezeit einer Seite/eines Fensters messen (bis die Daten da sind)
+function devWrap(fn, label) {
+  return function (...a) {
+    const t0 = performance.now(), r0 = DEV.req, l = label(...a);
+    const out = fn.apply(this, a);
+    Promise.resolve(out).catch(() => {}).finally(() => {
+      DEV.loads.push({ l, ms: performance.now() - t0, n: DEV.req - r0, t: Date.now() });
+      if (DEV.loads.length > 40) DEV.loads.shift();
+      devHud();
+    });
+    return out;
+  };
+}
+
 // ================= TMDB-Zugriff (mit Warteschlange) =================
 let active = 0; const queue = [];
 function schedule(fn, prio = false) { return new Promise((res, rej) => { const j = { fn, res, rej, prio }; prio ? queue.unshift(j) : queue.push(j); pump(); }); }
@@ -2119,13 +2184,17 @@ async function tmdb(path, params = {}, prio = false) {
   if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; else url.searchParams.set("api_key", key);
   for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
   return schedule(async () => {
-    for (let attempt = 0; ; attempt++) {
-      const res = await fetch(url, { headers });
-      if (res.status === 429 && attempt < 2) { await new Promise(r => setTimeout(r, 1200)); continue; }
-      if (res.status === 401) throw new Error("BADKEY");
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      return res.json();
-    }
+    const t0 = performance.now(); DEV.active++; devHud();
+    try {
+      for (let attempt = 0; ; attempt++) {
+        const res = await fetch(url, { headers });
+        if (res.status === 429 && attempt < 2) { DEV.retry++; await new Promise(r => setTimeout(r, 1200)); continue; }
+        if (res.status === 401) throw new Error("BADKEY");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return await res.json();
+      }
+    } catch (e) { DEV.err++; devLog("TMDB", path + " → " + (e?.message || e)); throw e; }
+    finally { const ms = performance.now() - t0; DEV.req++; DEV.ms += ms; DEV.max = Math.max(DEV.max, ms); DEV.active--; devHud(); }
   }, prio);
 }
 
@@ -2181,7 +2250,7 @@ function activeProviders() {
 const providerCache = new Map();
 function titleProviders(type, id, prio = false) {
   const k = keyOf(type, id);
-  if (providerCache.has(k)) return Promise.resolve(providerCache.get(k));
+  if (providerCache.has(k)) { DEV.hit.p++; return Promise.resolve(providerCache.get(k)); }
   return once("p" + k, () => titleProviders1(type, id, k, prio));
 }
 function titleProviders1(type, id, k, prio) { return titleProviders0(type, id, k, prio); }
@@ -2790,10 +2859,10 @@ function slimDetails(d) {
   if (d.videos?.results) d.videos.results = d.videos.results.filter(v => v.site === "YouTube").slice(0, 12);
   return d;
 }
-const once = (key, fn) => { if (inflight.has(key)) return inflight.get(key); const p = fn().finally(() => inflight.delete(key)); inflight.set(key, p); return p; };
+const once = (key, fn) => { if (inflight.has(key)) { DEV.hit.f++; return inflight.get(key); } const p = fn().finally(() => inflight.delete(key)); inflight.set(key, p); return p; };
 function titleDetails(type, id, prio = false) {
   const k = keyOf(type, id);
-  if (detailCache.has(k)) return Promise.resolve(detailCache.get(k));
+  if (detailCache.has(k)) { DEV.hit.d++; return Promise.resolve(detailCache.get(k)); }
   return once("d" + k, () => titleDetails0(type, id, k, prio));
 }
 const fetchDetails = (type, id, prio) => tmdb(`/${type}/${id}`, {
@@ -3590,6 +3659,7 @@ function renderDetail(type, d, prov) {
         ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}
         ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(title)}" target="_blank" rel="noopener" title="Bei MyAnimeList suchen">MAL</a>` : ""}
       </div>
+      ${state.opts.dev ? `<div class="note devids">🛠 ${esc(type)}:${d.id}${imdb ? " · " + esc(imdb) : ""}${d.external_ids?.wikidata_id ? " · " + esc(d.external_ids.wikidata_id) : ""} <button class="small" data-act="devraw">Rohdaten</button></div>` : ""}
       ${!d.recommendations || d.recommendations.results?.length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
     </div>`;
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
@@ -3722,6 +3792,7 @@ $("#detail").addEventListener("click", e => {
     case "close": dlgBack($("#detail")); break;
     case "gallery": openPosterBig(); break;
     case "recs": b.disabled = true; showRecs(); break;
+    case "devraw": devRaw(detailKey, detailCache.get(detailKey)); break;
     case "coll": { animIc("coll", "a-fold"); const box = $("#collBox"); if (box.innerHTML) { box.innerHTML = ""; break; } showCollection(); break; }
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
@@ -4065,6 +4136,7 @@ function applyEx() { const h = document.documentElement; ["detail", "list", "gra
 function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
+  $("#optDev").checked = !!state.opts.dev;
   $("#optCardDeath").checked = !!state.opts.cardDeath;
   $("#optTidy").checked = tidy();
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
@@ -7075,6 +7147,8 @@ $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; 
 $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
 $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.checked; saveOpts(); });
+$("#optDev").addEventListener("change", e => { state.opts.dev = e.target.checked; saveOpts(); devHud(); });
+$("#devOpen").addEventListener("click", () => openDev());
 $("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
 $("#optTidy").addEventListener("change", e => { state.opts.tidy = e.target.checked; saveOpts(); renderNav(); if (state.view === "stats") loadView(false); });
 $("#cardReset").addEventListener("click", async () => {
@@ -8924,6 +8998,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.6": ["🛠 Entwicklermodus (⚙ → 🛠 Entwickler, Standard aus): kleiner Zähler unten links mit TMDB-Anfragen und letzter Ladezeit – antippen öffnet das Entwickler-Fenster",
+    "🛠 Entwickler-Fenster: Anfragen & Zwischenspeicher-Treffer, Ladezeiten, Fehler-Protokoll zum Kopieren, Zwischenspeicher einzeln leeren, Offline-Dateien neu holen",
+    "🛠 Im Titel-Fenster: IDs (TMDB, IMDb, Wikidata) und Rohdaten",
+    "❓ Kennst du das?: Zurück führt erst ins ❓-Menü (mit Hinweis auf offene Antworten), erst danach raus"],
   "4.5.1": ["❓ Kennst du das?: ⓘ Details & Trailer öffnet das normale Titel-Fenster, ◀ zurück führt zur gleichen Karte",
     "❓ Wisch-Schild erscheint jetzt mittig auf der Karte",
     "❓ Beim Prüfen: ☆ pro Titel oder ☆ alle = zusätzlich auf die Merkliste, mit Wahl der Liste. Gemerktes kommt nicht wieder",
@@ -9204,6 +9282,7 @@ function kdSetup() {
     <h3>Was abfragen?</h3><div class="chips">${Object.entries(KD_SRC).filter(([v]) => v !== "unsure" || nU).map(([v, l]) => chip("kdsrc", v, o.src, l + (v === "unsure" ? ` (${nU})` : ""))).join("")}</div>
     <h3>Filme oder Serien?</h3><div class="chips">${chip("kdtype", "all", o.type, "Beides")}${chip("kdtype", "movie", o.type, "🎬 Filme")}${chip("kdtype", "tv", o.type, "📺 Serien")}</div>
     ${panel}
+    ${kdPend.length ? `<p class="note">${plural(kdPend.length, "Antwort", "Antworten")} noch nicht übernommen. <button class="small on" data-kd="review">Jetzt prüfen</button></p>` : ""}
     <button class="on kdgo" data-kd="go">▶ Los geht's</button>
     <h3>Einstellungen</h3>
     <label class="tog"><input type="checkbox" id="kdDown"${o.down ? " checked" : ""}> ↓ Nach unten wischen = auf die Merkliste</label>
@@ -9553,6 +9632,82 @@ $("#kdDlg").addEventListener("close", () => { KD.run++; KD.mode = "setup"; if (k
 $("#btnKd").addEventListener("click", openKd);
 $("#kdResetNo").addEventListener("click", () => { kdMem.no = {}; saveKdMem(); $("#kdNoCount").textContent = ""; toast("❓ „Nicht gesehen“ vergessen – die Titel können wieder kommen"); });
 
+// ================= 🛠 Entwickler-Fenster =================
+const DEV_CACHES = [
+  ["💾 Zuletzt geöffnete Titel", () => localStorage.getItem("su_recent")?.length || 0, () => { Object.keys(recent).forEach(k => delete recent[k]); detailCache.clear(); providerCache.clear(); localStorage.removeItem("su_recent"); }],
+  ["⭐ IMDb/RT-Werte (OMDb)", () => localStorage.getItem("su_omdbcache")?.length || 0, () => { omdbCache.clear(); localStorage.removeItem("su_omdbcache"); }],
+  ["👥 Besetzungs-Index (Kennst du das, Personen)", () => localStorage.getItem("su_castidx")?.length || 0, () => { Object.keys(castIdx).forEach(k => delete castIdx[k]); localStorage.removeItem("su_castidx"); }],
+  ["🏢 Studios & Sender", () => localStorage.getItem("su_studiocache")?.length || 0, () => { Object.keys(studioCache).forEach(k => delete studioCache[k]); localStorage.removeItem("su_studiocache"); }],
+  ["🎨 Posterfarben", () => localStorage.getItem("su_pcol")?.length || 0, () => { Object.keys(pcol).forEach(k => delete pcol[k]); localStorage.removeItem("su_pcol"); }],
+  ["📺 Folgen-Zahlen & -Längen", () => (localStorage.getItem("su_eptot")?.length || 0) + (localStorage.getItem("su_eprt")?.length || 0), () => { Object.keys(epRt).forEach(k => delete epRt[k]); if (epTotStore) Object.keys(epTotStore).forEach(k => delete epTotStore[k]); localStorage.removeItem("su_eptot"); localStorage.removeItem("su_eprt"); }],
+  ["📋 Merkliste-Schnellansicht", () => null, async () => { if (bigIdb) await idb.del("su_watchsnap").catch(() => {}); }],
+  ["🃏 Karten-Daten (Besetzungen, Wikidata, Rollen)", () => JSON.stringify(cardIdx).length + JSON.stringify(cardVar).length + JSON.stringify(cardWd).length, async () => { await bigClear(); Object.keys(cardIdx).forEach(k => delete cardIdx[k]); Object.keys(cardVar).forEach(k => delete cardVar[k]); Object.keys(cardWd).forEach(k => delete cardWd[k]); }, "Die Karten-Daten werden danach neu geladen – das dauert bei vielen gesehenen Titeln ein paar Minuten. Deine freigeschalteten Karten bleiben."],
+];
+const devKb = b => b == null ? "" : b < 1024 ? "< 1 KB" : kb(b * 2);
+function openDev() {
+  raiseDlg($("#devDlg"));
+  renderDev();
+}
+async function renderDev() {
+  const box = $("#devBody"), f = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const hits = DEV.hit.d + DEV.hit.p + DEV.hit.f, all = hits + DEV.req, min = Math.max(1, (Date.now() - DEV.since) / 60000);
+  let sw = "–"; try { const r = await navigator.serviceWorker?.getRegistration?.(); sw = r?.active ? "aktiv" : "keiner"; } catch {}
+  let off = []; try { off = (await caches.keys()).filter(k => k.startsWith("streamingfilter-")); } catch {}
+  const errs = devErrs.slice().reverse();
+  box.innerHTML = `<div class="stg">
+    <h4>📡 TMDB-Anfragen seit App-Start (${f(min)} Min.)</h4>
+    <span>Anfragen ans Netz</span><b>${f(DEV.req)}${DEV.active ? ` <span class="note">· ${DEV.active} laufen</span>` : ""}</b>
+    <span>Dauer Ø / längste</span><b>${f(DEV.req ? DEV.ms / DEV.req : 0)} ms / ${f(DEV.max)} ms</b>
+    <span>Aus dem Zwischenspeicher <span class="note">· Titel ${f(DEV.hit.d)} · Dienste ${f(DEV.hit.p)} · doppelt gespart ${f(DEV.hit.f)}</span></span><b>${f(hits)}${all ? ` (${Math.round(hits / all * 100)} %)` : ""}</b>
+    <span>Fehler / Wiederholt (zu viele Anfragen)</span><b>${f(DEV.err)} / ${f(DEV.retry)}</b>
+    <span></span><button class="small" data-dev="reset">Zähler auf 0</button>
+    <h4>⏱ Ladezeiten (neueste oben)</h4>
+    ${DEV.loads.length ? DEV.loads.slice().reverse().slice(0, 25).map(x => `<span>${esc(x.l)} <span class="note">· ${x.n} Anfr. · ${new Date(x.t).toLocaleTimeString("de-DE")}</span></span><b>${(x.ms / 1000).toFixed(2).replace(".", ",")} s</b>`).join("") : `<span class="note">Noch nichts gemessen – Seite wechseln oder Titel öffnen.</span><span></span>`}
+    <h4>🐞 Fehler-Protokoll (${errs.length})</h4>
+    <div style="grid-column:1/-1">${errs.length ? `<div class="dlog">${errs.map(x => `${new Date(x.t).toLocaleString("de-DE")} · v${esc(x.v)} · ${esc(x.src)}\n${esc(x.msg)}`).join("\n\n")}</div>
+      <div class="btnrow"><button class="small" data-dev="copylog">📋 Kopieren</button><button class="small" data-dev="clearlog">Leeren</button></div>` : `<span class="note">Keine Fehler aufgezeichnet.</span>`}</div>
+    <h4>🧹 Zwischenspeicher einzeln leeren <span class="note">(lädt sich von selbst neu – deine Listen bleiben)</span></h4>
+    ${DEV_CACHES.map(([n, sz], i) => `<span>${n} <span class="note">${devKb(sz())}</span></span><button class="small" data-devc="${i}">Leeren</button>`).join("")}
+    <h4>📲 App-Version</h4>
+    <span>Version ${esc(VERSION)} · Hintergrund-Dienst: ${sw} · Offline-Speicher: ${off.length ? esc(off.join(", ")) : "keiner"}${matchMedia("(display-mode: standalone)").matches ? " · installiert" : ""}</span><span></span>
+    <span>Offline-Dateien neu vom Server holen und App neu laden</span><button class="small" data-dev="update">🔄 Erzwingen</button>
+  </div>`;
+}
+async function devForceUpdate() {
+  toast("🔄 Hole die App neu vom Server …");
+  try {
+    const res = await fetch("./index.html", { cache: "reload" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    for (const k of (await caches.keys()).filter(k => k.startsWith("streamingfilter-"))) await caches.delete(k);
+    await navigator.serviceWorker?.getRegistration?.().then(r => r?.update()).catch(() => {});
+  } catch (e) { toast("Kein Netz? " + e.message); return; }
+  location.reload();
+}
+function devRaw(title, obj) {
+  const txt = obj ? JSON.stringify(obj, null, 1) : "(noch nicht geladen)";
+  $("#devRawT").textContent = "🛠 " + title;
+  $("#devRawPre").textContent = txt.length > 300000 ? txt.slice(0, 300000) + "\n… (gekürzt)" : txt;
+  $("#devRawCopy").onclick = () => navigator.clipboard?.writeText(txt).then(() => toast("📋 Kopiert"), () => toast("Kopieren ging nicht"));
+  raiseDlg($("#devRawDlg"));
+}
+$("#devDlg").addEventListener("click", async e => {
+  const a = e.target.closest("[data-dev]")?.dataset.dev, c = e.target.closest("[data-devc]")?.dataset.devc;
+  if (a === "reset") { Object.assign(DEV, { req: 0, ms: 0, max: 0, err: 0, retry: 0, hit: { d: 0, p: 0, f: 0 }, loads: [], since: Date.now() }); devHud(); return renderDev(); }
+  if (a === "copylog") { const t = `Streamingfilter v${VERSION}\n` + devErrs.map(x => `${new Date(x.t).toISOString()} v${x.v} ${x.src}: ${x.msg}`).join("\n"); navigator.clipboard?.writeText(t).then(() => toast("📋 Fehler-Protokoll kopiert"), () => toast("Kopieren ging nicht")); return; }
+  if (a === "clearlog") { devErrs = []; localStorage.removeItem("su_devlog"); return renderDev(); }
+  if (a === "update") return devForceUpdate();
+  if (c != null) {
+    const [n, , fn, warn] = DEV_CACHES[Number(c)];
+    if (warn && !await askDanger(n + " leeren?", `<div class="help">${warn}</div>`, "Leeren")) return;
+    await fn(); toast("🧹 " + n + " geleert"); return renderDev();
+  }
+});
+$("#devHud").addEventListener("click", () => openDev());
+loadView = devWrap(loadView, () => "Seite " + [state.view, state.view === "more" ? state.more : "", state.view === "people" && state.pcards ? "Karten" : ""].filter(Boolean).join(" · "));
+openDetail = devWrap(openDetail, (t, id) => "Titel " + t + ":" + id);
+openPerson = devWrap(openPerson, pid => "Person " + pid);
+devHud();
+
 const GO = {
   trend: () => { state.view = "more"; state.more = "trend"; state.studio = null; }, kino: () => { state.view = "more"; state.more = "kino"; state.studio = null; },
   studio: () => { state.view = "more"; state.more = "studio"; state.studio = null; }, people: () => { state.view = "people"; state.pcards = false; },
@@ -9561,7 +9716,7 @@ const GO = {
 };
 const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
-  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy") };
+  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), dev: () => openDev() };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
   return `<div class="goall">
@@ -9583,7 +9738,7 @@ function allAtGlanceHTML() {
     <h4>Lange drücken</h4>
     ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
     <h4>Einstellungen</h4>
-    ${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}
+    ${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
   </div>`;
 }
 function openHelp() {
