@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.4.5 – Karten: Titelbild ganz, Folgen rechts
+- **🃏 Titelbild:** Kein „🎬 Titelbild“-Schild mehr. Das Bild wird nicht mehr verkleinert oder hineingezoomt, sondern ganz im normalen Bildrahmen gezeigt.
+- **🃏 Kachel-Reihenfolge:** Folgen/Laufzeit steht rechts außen (gut mit dem rechten Daumen erreichbar), TMDB ★ links.
+- **🃏 Staffel-Liste:** Beim Aufklappen fährt die Karte so weit nach unten, dass die ganze Liste zu sehen ist.
+
+---
+
 ## v4.4.4 – Titelbild erkennbar, Folgen pro Staffel
 - **🃏 Titelbild erkennbar:** Gibt es kein Bild der Person, zeigt die Karte ein Titelbild – jetzt bewusst anders als ein Szenenbild: verkleinert in der Mitte, unscharfer Rand, Hinweis „🎬 Titelbild“ und bevorzugt mit Titel-Schriftzug. So wirkt es nicht mehr, als wäre die falsche Person gemeint (z. B. Saul auf Nachos Karte).
 - **Gruppenplakate sicher erkannt:** Beim Öffnen einer Karte holt die App kurz die markierten Bilder aller Hauptfiguren des Titels. Ist ein Plakat bei mehreren markiert (z. B. Geralt, Yennefer und Ciri auf denselben Witcher-Plakaten), gilt es als Gruppenbild – unabhängig davon, welche Karte du zuerst öffnest. Szenen, auf denen nur diese Person markiert ist, werden bevorzugt.

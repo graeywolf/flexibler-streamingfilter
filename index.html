@@ -593,8 +593,7 @@
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
   .cscene.tb u { position: absolute; inset: -14px; background: center/cover no-repeat; filter: blur(12px) brightness(.45) saturate(.8); }
-  .cscene.tb i { position: absolute; inset: 9% 11% 13%; background: center/contain no-repeat; filter: saturate(.85); }
-  .cscene.tb i:not(.po) { box-shadow: 0 4px 16px rgba(0,0,0,.55); background-size: cover; border-radius: 6px; }
+  .cscene.tb i { position: absolute; inset: 0; background: center/contain no-repeat; }   /* ganzes Bild, nicht hineingezoomt */
   .cscene.tb b { position: absolute; left: 8px; bottom: 6px; z-index: 2; font-size: 10.5px; font-weight: 600; background: rgba(0,0,0,.62); color: #dfe3ea; padding: 2px 8px; border-radius: 999px; }
   .cst .ceps { cursor: pointer; } .cst .ceps span { text-decoration: underline dotted; }
   .cepl { margin: 8px 0 2px; }
@@ -1748,7 +1747,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.4.4";
+const VERSION = "4.4.5";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4622,6 +4621,8 @@ function cardAltBd(c) {
 }
 // 📺 In welchen Staffeln spielt die Figur mit? (TMDB kennt Folgen pro Staffel, nicht einzeln)
 var cardEpOpen = null;
+// Aufgeklappte Staffel-Liste sichtbar machen: die Karte fährt sanft nach unten
+const cardEpScroll = () => requestAnimationFrame(() => { const f = $("#cFront"), l = f?.querySelector(".cepl"); if (l) f.scrollTo({ top: f.scrollTop + Math.max(0, l.getBoundingClientRect().bottom - f.getBoundingClientRect().bottom + 12), behavior: "smooth" }); });
 function cardEpsHTML(c) {
   const x = cardWd["s" + c.id];
   if (!x) return `<div class="cepl note">Lade Staffeln …</div>`;
@@ -4659,10 +4660,11 @@ function cardFrontHTML(c, wd, rank) {
   const welt = [cl("Basiert auf", wdWorks(w?.P144, 2)), cl("Inspiriert von", wdWorks(w?.P941, 3)), cl("Spielt in", wdL(w, "P840")), cl("Gedreht in", wdL(w, "P915")), cl("Themen", wdL(w, "P921", 4)), cl("Universum", uni)].join("");
   const aAge = cardAge(tp?.b, e.start), cAge = cardAge(ch?.P569?.[0]?.l, e.start);
   const st = [c.k.startsWith("tv:") ? [(c.eps || "–") + (e.aired && c.eps ? `<small>/${e.aired}</small>` : ""), "Folgen", "ceps"] : c.collName ? [Math.round(c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
+  st.push(st.shift()); st.unshift(st.splice(2, 1)[0]);   // Folgen/Laufzeit rechts außen (Daumen), TMDB ★ links
   const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
   return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
     <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
-    ${tImg ? `<div class="cscene tb"><u style="background-image:url('${IMG}${imgSz("w780")}${esc(tImg)}')"></u><i class="${grp ? "po" : ""}" style="background-image:url('${IMG}${imgSz("w780")}${esc(tImg)}')"></i><b>🎬 Titelbild</b></div>` : `<div class="cscene" ${bg}></div>`}
+    ${tImg ? `<div class="cscene tb"><u style="background-image:url('${IMG}${imgSz("w780")}${esc(tImg)}')"></u><i class="${grp ? "po" : ""}" style="background-image:url('${IMG}${imgSz("w780")}${esc(tImg)}')"></i></div>` : `<div class="cscene" ${bg}></div>`}
     ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${wd && !figur ? cardTitleInfo(c) : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
     <div class="cst">${st.map(([v, l, x]) => `<div${x ? ` class="${x}" data-ceps="1"` : ""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     ${c.k.startsWith("tv:") && cardEpOpen === c.id ? cardEpsHTML(c) : ""}`;
@@ -4730,7 +4732,8 @@ $("#cardDlg").addEventListener("click", e => {
   const pp = e.target.closest("[data-cperson]");
   if (pp) { e.stopPropagation(); openPerson(Number(pp.dataset.cperson)); return; }
   if (e.target.closest("[data-ceps]")) { e.stopPropagation(); const c = cardShown[cardCur]; if (!c) return;
-    cardEpOpen = cardEpOpen === c.id ? null : c.id; openCard(cardCur, true); if (cardEpOpen) cardLoadEps(c).then(() => openCard(cardCur, true)).catch(() => {}); return; }
+    cardEpOpen = cardEpOpen === c.id ? null : c.id; openCard(cardCur, true); cardEpScroll();
+    if (cardEpOpen) cardLoadEps(c).then(() => { openCard(cardCur, true); cardEpScroll(); }).catch(() => {}); return; }
   if (e.target.closest("#cClose")) { dlg.close(); return; }
   if (e.target.closest("#cPrev")) { openCard(cardCur - 1); return; }
   if (e.target.closest("#cNext")) { openCard(cardCur + 1); return; }
@@ -8762,6 +8765,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.4.5": ["🃏 Titelbild ohne Hinweis-Schild und ohne Zoom: das ganze Bild im normalen Rahmen",
+    "🃏 Folgen-Kachel steht jetzt rechts außen (gut mit dem rechten Daumen), TMDB ★ links",
+    "🃏 Staffel-Liste aufklappen schiebt die Karte nach unten, damit man sieht, was aufgegangen ist"],
   "4.4.4": ["🃏 Kein eigenes Bild gefunden? Dann ist das Titelbild klar erkennbar: verkleinert, mit Titel-Schriftzug und „🎬 Titelbild“",
     "🃏 Folgen auf der Vorderseite als 49/63 – antippen zeigt, in wie vielen Folgen pro Staffel die Figur dabei ist",
     "📈 Karriere-Kurve: „Öffnen“ in der Mitte, bei Serien steht dabei, in wie vielen Folgen die Person mitspielt"],

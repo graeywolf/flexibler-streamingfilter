@@ -26,6 +26,11 @@
 - Keine Schlüssel und keine persönlichen Daten in Dateien oder Commits.
 - **Übersichtlich-Modus (seit 4.4, Standard aus):** Alles, was Bedienung umbaut oder verschiebt, hängt am Schalter ⚙ → 🧭 (aus = Stand 4.3). Kommt etwas Neues in eine Leiste/ein Menü des Übersichtlich-Modus, braucht es einen **zweiten Platz**, an dem es auch bei „aus“ erreichbar ist. Neue Funktionen immer auch in ⓘ → „Alles auf einen Blick“ eintragen.
 
+
+## Gemerkt nach 4.4.5 – für den nächsten Plan
+- [ ] **Zurück-Taste (Android):** Zurück soll immer auf die zuletzt angeklickte Seite führen – auch zwischen Reitern, Unterseiten und Ansichten, nicht nur bei offenen Fenstern.
+- [ ] **🃏 Sortierung „Bekannte Gesichter“** (Name offen): Karten nach „wie gut kenne ich die Person“ sortieren – wer in mehr gesehenen Serien/Filmen vorkommt (evtl. auch nach Folgen gewichtet), steht weiter oben.
+- [ ] **Bilderkennung (Idee, erst besprechen):** Kleine Neben-App, die Gesichter auf TMDB-Szenenbildern erkennt, wo TMDB keine Markierungen hat, und das Ergebnis als JSON bereitstellt.
 ## Gemerkt nach 4.0.1 – umgesetzt in 4.1
 - [x] **Fenster-Reihenfolge:** Pfad und Serien-Netz öffnen sich manchmal *unter* einem schon offenen Fenster (z. B. Karte → Person → Sonnensystem → Titel → Pfad). Das zuletzt geöffnete Fenster muss immer ganz oben liegen.
 - [x] **Eigene Listen löschen:** Es gibt keinen Knopf dafür. Idee: lange drücken → Löschen, mit Rückfrage („enthält N Titel“).
