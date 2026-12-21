@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.4.1 – Eigene Bilder für jede Figur
+- **🃏 Szenenbild pro Figur:** Bisher hatten alle Karten einer Serie dasselbe Titelbild. Jetzt sucht die App bei TMDB nach Bildern, auf denen genau diese Person markiert ist:
+  1. **Szenenbilder** (bei Serien aus einzelnen Folgen) – z. B. Lagertha, Björn und Floki aus Vikings je mit eigenem Bild. Zwei Karten desselben Titels bekommen möglichst nicht dasselbe Bild.
+  2. Sonst ein **Plakat** der Person, oft ein Figurenplakat (z. B. Harry, Ron, Hermine) – Ausschnitt oben, damit das Gesicht sichtbar ist.
+  3. Erst wenn TMDB gar nichts hat, bleibt das Titelbild (Gruppenbild).
+- Vorher wurden Bilder aus Folgen und Bilder mit der Sprache „ohne Text“ aussortiert – deshalb kam fast immer das Gruppenbild.
+
+---
+
 ## v4.4 – Übersichtlich-Modus
 - **🧭 Übersichtlich-Modus** (⚙ → 🧭, Standard an). Alles, was die Bedienung umbaut, hängt an diesem Schalter – aus = die App ist wieder so, wie sie bis 4.3 gewachsen ist:
   - **Umschaltleiste** unter den Reitern 🔥/🎬/🏢 („🔥 Trends | 🎬 Kino | 🏢 Studios & Sender“) und 👤/🃏 („👤 Personen | 🃏 Sammelkarten“). Nochmal auf den Reiter tippen geht weiterhin.

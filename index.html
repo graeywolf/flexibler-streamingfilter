@@ -1736,7 +1736,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.4";
+const VERSION = "4.4.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4557,10 +4557,22 @@ async function cardTmdbExtra(c) {
     bio = bio.replace(/\s+/g, " ").trim(); if (bio.length > 300) { const cut = bio.slice(0, 300), i = cut.lastIndexOf(". "); bio = (i > 120 ? cut.slice(0, i + 1) : cut + " …"); }
     cardWd[kp] = { ts: Date.now(), b: p.birthday || "", d: p.deathday || "", pl: p.place_of_birth || "", img: p.profile_path || "", bio };
   }).catch(() => {}));
-  if (!cardWd[ki]) jobs.push(tmdb(`/person/${c.pid}/tagged_images`, {}, true).then(r => {
-    const im = (r.results || []).filter(x => x.media?.id === Number(id) && (x.media_type || x.media?.media_type) === t && !x.iso_639_1 && (x.aspect_ratio || 0) > 1.2).sort((a, b) => (b.vote_average || 0) - (a.vote_average || 0))[0];
-    cardWd[ki] = { ts: Date.now(), path: im?.file_path || "" };
-  }).catch(() => { cardWd[ki] = { ts: Date.now(), path: "" }; }));
+  // 🖼 Szenenbild der Figur: TMDB-Bilder, auf denen die Person markiert ist – bei Serien hängen sie an Folgen (show_id), Sprache „xx“ = ohne Text.
+  // Jede Figur bekommt möglichst ein eigenes Bild (nicht das gleiche wie eine andere Karte desselben Titels).
+  if (!cardWd[ki] || cardWd[ki].v !== 2 || (!cardWd[ki].path && Date.now() - cardWd[ki].ts > 14 * 864e5)) jobs.push(tmdb(`/person/${c.pid}/tagged_images`, {}, true).then(r => {
+    const ids = new Set((c.ks || [c.k]).map(k => k.split(":")[1]).map(Number));
+    const fits = x => { const m = x.media || {}, mt = x.media_type || m.media_type;
+      return t === "tv" ? (mt === "episode" || mt === "tv" || mt === "season") && ids.has(Number(m.show_id ?? m.id)) : mt === "movie" && ids.has(Number(m.id)); };
+    const taken = new Set(Object.entries(cardWd).filter(([kk, v]) => kk.startsWith("i" + c.k + "|") && kk !== ki && v?.path).map(([, v]) => v.path));
+    const cand = (r.results || []).filter(x => fits(x) && (!x.iso_639_1 || x.iso_639_1 === "xx") && (x.aspect_ratio || 0) > 1.2)
+      .sort((a, b) => (taken.has(a.file_path) - taken.has(b.file_path)) || (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0) || (b.width || 0) - (a.width || 0));
+    // zweite Wahl: Plakat, auf dem die Person markiert ist (oft ein Figurenplakat) – deutsch/ohne Text bevorzugt
+    const LP = { de: 0, xx: 1, en: 2 }, lp = x => LP[x.iso_639_1 || "xx"] ?? 3;
+    const post = cand.length ? [] : (r.results || []).filter(x => fits(x) && (x.aspect_ratio || 1) < 1)
+      .sort((a, b) => (taken.has(a.file_path) - taken.has(b.file_path)) || lp(a) - lp(b) || (b.vote_count || 0) - (a.vote_count || 0));
+    const pick = cand[0] || post[0];
+    cardWd[ki] = { v: 2, ts: Date.now(), path: pick?.file_path || "", po: !cand[0] && !!post[0], n: cand.length + post.length };
+  }).catch(() => { cardWd[ki] = { v: 2, ts: Date.now(), path: "" }; }));
   if (jobs.length) { await Promise.all(jobs); cardWdSave(); }
 }
 const cl = (lab, val, x) => val ? `<div class="cl${x ? " dev " + x : ""}"><span>${lab}</span><span>${val}</span></div>` : "";
@@ -4579,8 +4591,8 @@ function cardTitleInfo(c) {
   return rows ? `<div class="csec"><h4>${c.collName ? "Zur Reihe" : tv ? "Zur Serie" : "Zum Film"}</h4>${rows}</div>` : "";
 }
 function cardFrontHTML(c, wd, rank) {
-  const e = c.e, w = wd?.w?.f, ch = wd?.c?.f, tp = cardWd["t" + c.pid], scene = cardWd["i" + c.id]?.path;
-  const img = scene || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
+  const e = c.e, w = wd?.w?.f, ch = wd?.c?.f, tp = cardWd["t" + c.pid], scene = cardWd["i" + c.id]?.path, sPo = !!cardWd["i" + c.id]?.po;
+  const img = scene || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')${scene && sPo ? ";background-position:center 18%" : ""}"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
   const fam = [...(ch?.P26 || []), ...(ch?.P40 || []), ...(ch?.P3373 || [])].slice(0, 5).map(x => esc(x.l)).join(", ");
   const born = ch?.P569?.[0] ? cardDate(ch.P569[0].l) + (ch.P19?.[0] ? " in " + esc(ch.P19[0].l) : "") : (ch?.P19?.[0] ? esc(ch.P19[0].l) : "");
   const wesen = [...(ch?.P31 || []).filter(x => !/figur|character|charakter|rolle/i.test(x.l)).slice(0, 2), ...(ch?.P21 || []).slice(0, 1)].map(x => esc(x.l)).join(" · ");
@@ -8690,6 +8702,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.4.1": ["🃏 Szenenbild pro Figur: Bilder aus Folgen, auf denen die Person markiert ist (z. B. Lagertha, Björn, Floki einzeln) – sonst ihr Figurenplakat, erst dann das Titelbild"],
   "4.4": ["🧭 Übersichtlich-Modus (⚙, Standard an): Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste oben in der Statistik – aus = alles wie bis 4.3",
     "🧭 ⓘ → „Alles auf einen Blick“: jede Funktion mit Fundort und „hinbringen“",
     "🃏 Vorderseite: kennt Wikidata die Figur nicht, steht „Zum Film/Zur Serie/Zur Reihe“ mit Genre, Slogan, Regie bzw. Idee, Studio bzw. Sender, Land und Schlagwörtern"],
