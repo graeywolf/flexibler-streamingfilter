@@ -442,9 +442,9 @@
   #worthProv { max-width: 46vw; min-width: 0; text-overflow: ellipsis; }
   .morerow { min-height: 38px; align-items: center; }
   .morerow #studioSearch { flex: 1; min-width: 0; }
-  #tabMore .mo { transition: opacity .15s; }
-  #tabMore .mo:not(.on) { opacity: .38; }
-  #tabMore .sl { opacity: .35; margin: 0 1px; }
+  #tabMore .mo, #tabPeople .mo { transition: opacity .15s; }
+  #tabMore .mo:not(.on), #tabPeople .mo:not(.on) { opacity: .38; }
+  #tabMore .sl, #tabPeople .sl { opacity: .35; margin: 0 1px; }
   .ptile { display: flex; flex-direction: column; align-items: center; gap: 3px; }
   input.secret { -webkit-text-security: disc; }
   @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
@@ -1373,7 +1373,7 @@
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
     </details>
     <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
-      <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: an)</span></label>
+      <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: aus)</span></label>
       <div class="help" data-ex="set">An: unter 🔥/🎬/🏢 und 👤/🃏 erscheint eine Umschaltleiste, die Statistik hat oben eine Sprungleiste. Aus: alles wie bis Version 4.3 – umschalten nur durch nochmaliges Antippen des Reiters. „🧭 Alles auf einen Blick“ in ⓘ gibt es immer.</div>
     </details>
     <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
@@ -1736,7 +1736,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.4.1";
+const VERSION = "4.4.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -5540,7 +5540,7 @@ function renderNav() {
     $("#studioFollow").classList.toggle("on", !!fol);
   }
   $("#peopleSearch").hidden = v !== "people" || !!state.pcards;
-  $("#tabPeople").textContent = v === "people" && state.pcards ? "🃏" : "👤";
+  $("#tabPeople").innerHTML = [["p", "👤"], ["c", "🃏"]].map(([m, e]) => `<span class="mo${v === "people" && (m === "c") === !!state.pcards ? " on" : ""}">${e}</span>`).join('<span class="sl">/</span>');
   $("#ctlDiscover").hidden = v !== "discover";
   $("#ctlMore").hidden = v !== "more";
   $("#ctlWorth").hidden = v !== "worth";
@@ -5635,8 +5635,8 @@ function loadView(reset = true) {
   if (state.view === "stats") return loadStats();
 }
 
-// 🧭 Übersichtlich-Modus (Standard an) – aus = Bedienung wie bis 4.3
-const tidy = () => state.opts.tidy !== false;
+// 🧭 Übersichtlich-Modus (Standard aus) – aus = Bedienung wie bis 4.3
+const tidy = () => state.opts.tidy === true;
 $("#subTabs").addEventListener("click", e => {
   const b = e.target.closest("[data-sub]"); if (!b) return;
   const x = b.dataset.sub;
@@ -8702,8 +8702,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.4.2": ["👤/🃏 Personen-Reiter zeigt beide Symbole wie 🔥/🎬/🏢 – das aktive hell, das andere grau", "🧭 Übersichtlich-Modus ist jetzt standardmäßig aus (einschalten unter ⚙ → 🧭)"],
   "4.4.1": ["🃏 Szenenbild pro Figur: Bilder aus Folgen, auf denen die Person markiert ist (z. B. Lagertha, Björn, Floki einzeln) – sonst ihr Figurenplakat, erst dann das Titelbild"],
-  "4.4": ["🧭 Übersichtlich-Modus (⚙, Standard an): Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste oben in der Statistik – aus = alles wie bis 4.3",
+  "4.4": ["🧭 Übersichtlich-Modus (⚙ → 🧭): Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste oben in der Statistik – aus = alles wie bis 4.3",
     "🧭 ⓘ → „Alles auf einen Blick“: jede Funktion mit Fundort und „hinbringen“",
     "🃏 Vorderseite: kennt Wikidata die Figur nicht, steht „Zum Film/Zur Serie/Zur Reihe“ mit Genre, Slogan, Regie bzw. Idee, Studio bzw. Sender, Land und Schlagwörtern"],
   "4.3": ["⚡ Merkliste startet sofort: erst die Liste vom letzten Mal, die Verfügbarkeit wird im Hintergrund geprüft",

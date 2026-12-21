@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.4.2 – Reiter 👤/🃏
+- **👤/🃏 Personen-Reiter** sieht jetzt aus wie 🔥/🎬/🏢 daneben: beide Symbole nebeneinander, das aktive hell, das andere grau. So sieht man gleich, dass es dort auch die Sammelkarten gibt.
+- **🧭 Übersichtlich-Modus** ist jetzt **standardmäßig aus** – die App bleibt, wie sie gewachsen ist. Einschalten unter ⚙ → 🧭.
+
+---
+
 ## v4.4.1 – Eigene Bilder für jede Figur
 - **🃏 Szenenbild pro Figur:** Bisher hatten alle Karten einer Serie dasselbe Titelbild. Jetzt sucht die App bei TMDB nach Bildern, auf denen genau diese Person markiert ist:
   1. **Szenenbilder** (bei Serien aus einzelnen Folgen) – z. B. Lagertha, Björn und Floki aus Vikings je mit eigenem Bild. Zwei Karten desselben Titels bekommen möglichst nicht dasselbe Bild.
@@ -15,7 +21,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.4 – Übersichtlich-Modus
-- **🧭 Übersichtlich-Modus** (⚙ → 🧭, Standard an). Alles, was die Bedienung umbaut, hängt an diesem Schalter – aus = die App ist wieder so, wie sie bis 4.3 gewachsen ist:
+- **🧭 Übersichtlich-Modus** (⚙ → 🧭; seit 4.4.2 Standard aus). Alles, was die Bedienung umbaut, hängt an diesem Schalter – aus = die App ist wieder so, wie sie bis 4.3 gewachsen ist:
   - **Umschaltleiste** unter den Reitern 🔥/🎬/🏢 („🔥 Trends | 🎬 Kino | 🏢 Studios & Sender“) und 👤/🃏 („👤 Personen | 🃏 Sammelkarten“). Nochmal auf den Reiter tippen geht weiterhin.
   - **Sprungleiste** oben in der Statistik: ein Knopf pro Feld (Letzte 30 Tage, Seh-Jahr, Leben in Filmen, Radar, Filmwelt …). Neue Felder kommen automatisch dazu.
 - **🧭 Alles auf einen Blick** (ⓘ, immer da): jede Funktion mit Fundort und „hinbringen ›“ – öffnet den Reiter oder das Fenster direkt. Verschiebt nichts.

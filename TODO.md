@@ -24,7 +24,7 @@
 ## Grundsätze
 - Jeder Nutzer holt sich seinen **eigenen TMDB-Schlüssel**, kein geteilter Schlüssel.
 - Keine Schlüssel und keine persönlichen Daten in Dateien oder Commits.
-- **Übersichtlich-Modus (seit 4.4):** Alles, was Bedienung umbaut oder verschiebt, hängt am Schalter ⚙ → 🧭 (aus = Stand 4.3). Kommt etwas Neues in eine Leiste/ein Menü des Übersichtlich-Modus, braucht es einen **zweiten Platz**, an dem es auch bei „aus“ erreichbar ist. Neue Funktionen immer auch in ⓘ → „Alles auf einen Blick“ eintragen.
+- **Übersichtlich-Modus (seit 4.4, Standard aus):** Alles, was Bedienung umbaut oder verschiebt, hängt am Schalter ⚙ → 🧭 (aus = Stand 4.3). Kommt etwas Neues in eine Leiste/ein Menü des Übersichtlich-Modus, braucht es einen **zweiten Platz**, an dem es auch bei „aus“ erreichbar ist. Neue Funktionen immer auch in ⓘ → „Alles auf einen Blick“ eintragen.
 
 ## Gemerkt nach 4.0.1 – umgesetzt in 4.1
 - [x] **Fenster-Reihenfolge:** Pfad und Serien-Netz öffnen sich manchmal *unter* einem schon offenen Fenster (z. B. Karte → Person → Sonnensystem → Titel → Pfad). Das zuletzt geöffnete Fenster muss immer ganz oben liegen.
