@@ -68,7 +68,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
 | 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
 | 🧭 Alles auf einen Blick | ⓘ → jede Funktion mit Fundort und „hinbringen“ |
-| ❓ | In Gesehen: **Kennst du das?** – Titel per Wischen nachtragen (→ gesehen, ← nein, ↑ unsicher), bei Serien Staffeln antippen. Nach 20 Titeln kurz prüfen |
+| ❓ | In Gesehen: **Kennst du das?** – Titel per Wischen nachtragen (→ gesehen, ← nein, ↑ unsicher), bei Serien Staffeln antippen. Nach 20 Titeln kurz prüfen, dort mit ☆ zusätzlich merken. ⓘ öffnet das Titel-Fenster |
 | 👁 lange drücken | Jede Titel-Kachel lange drücken: schon gesehen (früher/heute), merken, Liebling |
 | ⏱ Zeit / 🎭 Stimmung | In der Merkliste: nur Titel, die in die Zeit passen (Serien: Folgenlänge) oder zur Stimmung passen. 🎭 einschalten unter ⚙ → 🎨 |
 | ⚠ Weg | In der Merkliste: gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben |

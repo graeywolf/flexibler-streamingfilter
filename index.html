@@ -605,7 +605,7 @@
   .kdch { display: flex; flex-wrap: wrap; gap: 4px; }
   .kdch span, .kdch a { border: 1px solid var(--line); border-radius: 99px; padding: 2px 9px; font-size: 12px; color: var(--text); text-decoration: none; }
   .kdch .ok { border-color: var(--good); color: var(--good); } .kdch .run { border-color: var(--accent); color: var(--accent); } .kdch .off { color: var(--muted); }
-  .kdch a { color: var(--accent); } .kdch .why { color: var(--warn); border-color: transparent; padding-left: 0; }
+  .kdch a { color: var(--accent); } .kdch .kdinfo { padding: 2px 9px; font-size: 12px; border-radius: 99px; min-height: 0; } .kdch .why { color: var(--warn); border-color: transparent; padding-left: 0; }
   .kdov { color: var(--muted); font-size: 13px; margin: 8px 14px 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
   .kdq { padding: 8px 14px 4px; font-size: 13px; color: var(--muted); }
   .kdg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; padding: 0 14px; }
@@ -619,7 +619,7 @@
   .kdg.noimg img { display: none; } .kdg.noimg .kds b { margin-top: 6px; }
   .kdask { margin: 6px 14px 0; padding: 6px 10px; border-radius: 10px; background: #26303d; font-size: 13px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .kdz { flex: 1; min-height: 64px; display: flex; align-items: center; justify-content: center; color: #3a3f4b; font-size: 13px; letter-spacing: 2px; }
-  .kdo { position: absolute; top: 18px; left: 50%; transform: translateX(-50%); padding: 6px 16px; border-radius: 10px; font-weight: 700; font-size: 18px; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; z-index: 3; }
+  .kdo { position: absolute; top: 46%; left: 50%; transform: translate(-50%, -50%); padding: 6px 16px; border-radius: 10px; font-weight: 700; font-size: 18px; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; z-index: 3; }
   .kdo.yes, .kdo.no, .kdo.unsure, .kdo.watch { opacity: 1; } .kdo.yes { color: var(--good); } .kdo.no { color: var(--bad); } .kdo.unsure { color: var(--warn); } .kdo.watch { color: var(--star); }
   .kdb { display: flex; gap: 8px; padding-top: 10px; }
   .kdb button { flex: 1; padding: 11px 4px; border-radius: 99px; font-size: 14px; white-space: nowrap; }
@@ -637,6 +637,7 @@
   .kdr { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px; }
   .kdr img { width: 34px; height: 51px; object-fit: cover; border-radius: 5px; background: #2a2f3b; }
   .kdr span { flex: 1; min-width: 0; } .kdr b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kdr small { color: var(--muted); }
+  .kdsta { width: 38px; height: 38px; padding: 0; } .kdsta.on { color: var(--star); border-color: var(--star); background: #3a3320; }
   .kdst { min-width: 104px; border-radius: 99px; font-size: 13px; }
   .kdst.yes { color: var(--good); border-color: var(--good); } .kdst.no { color: var(--bad); border-color: var(--bad); } .kdst.unsure { color: var(--warn); } .kdst.watch { color: var(--star); }
   #tileMenu small { color: var(--muted); }
@@ -1806,7 +1807,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.5";
+const VERSION = "4.5.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1914,7 +1915,9 @@ const saveFollows = () => store.set("su_follow", follows);
 const saveNews = () => { store.set("su_news", news); updateCounts(); };
 const saveOpts = () => store.set("su_opts", state.opts);
 const saveWatch = () => { store.set("su_watch", watch); updateCounts(); syncSoon(); };
-const saveSeen = () => { store.set("su_seen", seen); updateCounts(); syncSoon(); cardSoon(); };
+// 4.5.1: wann ein Titel unter Gesehen eingetragen wurde (auch wenn „früher gesehen“) – für „Zuletzt eingetragen“
+Object.values(seen).forEach(x => { if (x.addedAt == null) x.addedAt = x.seenAt || 1; });
+const saveSeen = () => { const t = Date.now(); for (const x of Object.values(seen)) if (x.addedAt == null) x.addedAt = t; store.set("su_seen", seen); updateCounts(); syncSoon(); cardSoon(); };
 
 // ================= Hilfsfunktionen =================
 const $ = s => document.querySelector(s);
@@ -2966,8 +2969,8 @@ const SORT_DIR = {
   date: ["Zuletzt gesehen zuerst", "Zuerst gesehen zuerst"], rating: ["Meine ★: beste zuerst", "Meine ★: schwächste zuerst"],
 };
 const sortLabel = (k, rev, fallback) => SORT_DIR[k] ? SORT_DIR[k][rev ? 1 : 0] : fallback;
-const WATCH_SORTS = { smart: "Standard", added: "Gemerkt", next: "Neue Folge", release: "Erschienen", pop: "Beliebt", vote: "★ TMDB", az: "A–Z" };
-const SEEN_SORTS = { date: "Gesehen am", rating: "Meine ★", vote: "★ TMDB", release: "Erschienen", az: "A–Z" };
+const WATCH_SORTS = { smart: "Standard", added: "Zuletzt hinzugefügt", next: "Neue Folge", release: "Erschienen", pop: "Beliebt", vote: "★ TMDB", az: "A–Z" };
+const SEEN_SORTS = { added: "Zuletzt eingetragen", date: "Gesehen am", rating: "Meine ★", vote: "★ TMDB", release: "Erschienen", az: "A–Z" };
 const isAnimeIt = (genres, lang) => (genres || []).includes(16) && lang === "ja";
 const nextDays = d => { const ne = d?.next_episode_to_air; const n = ne?.air_date ? daysUntil(ne.air_date) : -1; return n >= 0 ? n : 1e6; };
 const goneNote = w => w.note && !w.noteGood && /Nicht mehr bei/.test(w.note) && Date.now() - (w.noteAt || 0) < 30 * 86400000;
@@ -3122,6 +3125,7 @@ async function loadSeen() {
   }
   const sorts = {
     date: (a, b) => (b.seenAt || 0) - (a.seenAt || 0),
+    added: (a, b) => (b.addedAt || 0) - (a.addedAt || 0) || (b.seenAt || 0) - (a.seenAt || 0),
     rating: (a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0),
     vote: (a, b) => (b.vote || 0) - (a.vote || 0),
     release: (a, b) => (b.date || "").localeCompare(a.date || ""),
@@ -4897,7 +4901,8 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; document.body.appendChild(m); }
     if (m.parentNode !== document.body) document.body.appendChild(m);
     m.innerHTML = `<b>${esc(title)}</b><button data-tm="fav">${favs[k] ? "💔 Kein Liebling mehr" : "❤ Liebling (steht oben)"}</button>
-      <button data-tm="move">${v === "watch" ? "👁 Schon gesehen" : "☆ Zurück auf die Merkliste"}</button><button data-tm="x">✕ Abbrechen</button>`;
+      ${v === "watch" ? `<button data-tm="move">👁 Schon gesehen</button>`
+        : `${watch[k] ? "" : `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>`}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">🔄 Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}<button data-tm="x">✕ Abbrechen</button>`;
     m.hidden = false; c.classList.add("tmsel");
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
@@ -4909,7 +4914,15 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return;
       close();
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`); loadView(false); }
-      if (a === "move") { tqClick(c.querySelector(".poster") || c); tqBack.delete(k); loadView(false); }
+      if (a === "move") { tqClick(c.querySelector(".poster") || c); tqBack.delete(k); loadView(false); if (v === "seen" && progress[k]) toast("☆ Zurück auf der Merkliste – abgehakte Folgen bleiben. Zum Neustart: lange drücken → 🔄 Nochmal schauen"); }
+      if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
+      if (a === "again") (async () => {
+        const n = Object.values(progress[k]?.eps || {}).reduce((x, l) => x + l.length, 0);
+        if (!await askDanger(`${title} nochmal schauen?`, `<ul><li>Die <b>${n} abgehakten Folgen</b> werden auf 0 gesetzt – du fängst im 📺 Fortschritt neu an.</li><li>Der Titel <b>bleibt unter Gesehen</b> (mit deinen Sternen) und kommt zusätzlich auf die Merkliste.</li><li>Dein Tagebuch bleibt, wie es ist.</li></ul>`, "Auf 0 setzen")) return;
+        delete progress[k]; saveProgress();
+        if (!watch[k]) watch[k] = { ...record(seen[k]), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
+        saveWatch(); toast(`🔄 ${title}: Folgen auf 0 – steht auf der Merkliste`); loadView(false);
+      })();
     };
   }
   document.addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); }, true);
@@ -5475,7 +5488,8 @@ $("#catSave").addEventListener("click", () => {
 
 // ================= Sichern & Laden =================
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
-  "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav"];
+  "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
+  "su_kd", "su_kdpend", "su_cardopt"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -8541,7 +8555,8 @@ async function renderImgUse() {
   let ls = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith("su_")) ls += (k.length + (localStorage.getItem(k) || "").length) * 2; }
   let est = null; try { est = await navigator.storage?.estimate?.(); } catch {}
   const net = saverOn() ? "📶 kleinere Bilder sind gerade <b>aktiv</b>" : "Bilder gerade in voller Größe";
-  el.innerHTML = `${net}<br>Deine Listen &amp; Einstellungen: <b>${kb(ls)}</b>${est?.usage != null ? ` · App-Speicher gesamt: <b>${kb(est.usage)}</b>` : ""}<br>
+  const bk = BACKUP_KEYS.reduce((a, k) => a + (localStorage.getItem(k) || "").length, 0);
+  el.innerHTML = `${net}<br>Listen, Einstellungen &amp; Zwischenspeicher: <b>${kb(ls)}</b> – davon kommen <b>${kb(bk)}</b> in die 💾 Sicherung (der Rest lädt sich von selbst neu)${est?.usage != null ? `<br>App-Speicher gesamt (mit Karten-Daten &amp; Offline-Dateien): <b>${kb(est.usage)}</b>` : ""}<br>
     <span class="note">Bilder speichert der Browser selbst zwischen – einmal geladene Poster kosten beim nächsten Mal keine Daten. Die letzten 40 geöffneten Titel merkt sich die App und frischt sie nach 6 Stunden im Hintergrund auf.</span>`;
 }
 // 🔍 Speicher-Check: was liegt wo, wie groß?
@@ -8909,6 +8924,13 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.5.1": ["❓ Kennst du das?: ⓘ Details & Trailer öffnet das normale Titel-Fenster, ◀ zurück führt zur gleichen Karte",
+    "❓ Wisch-Schild erscheint jetzt mittig auf der Karte",
+    "❓ Beim Prüfen: ☆ pro Titel oder ☆ alle = zusätzlich auf die Merkliste, mit Wahl der Liste. Gemerktes kommt nicht wieder",
+    "❓ Gesehen zählt als „früher gesehen“ (einstellbar, auch beim Prüfen umschaltbar auf „heute“)",
+    "↕ Sortierung „Zuletzt hinzugefügt“ (Merkliste) und neu „Zuletzt eingetragen“ (Gesehen)",
+    "👁 Gesehen lange drücken: ☆ Auch merken (bleibt gesehen) · ↩ Doch nicht gesehen · 🔄 Nochmal schauen (Folgen auf 0)",
+    "💾 Sicherung enthält jetzt auch Kennst-du-das-Antworten und die Karten-Ansicht"],
   "4.5": ["❓ Kennst du das? (Gesehen → ❓): Titel per Wischen nachtragen – → gesehen, ← nein, ↑ unsicher. Bei Serien die Staffeln antippen. Nach 20 Titeln kurz prüfen, erst dann wird gespeichert",
     "❓ Quellen: 🎲 App rät (Lücken in Filmreihen, Empfehlungen, Leute, die du oft siehst), 🏷 Kategorie mit Zeitraum, 👤 Person (auch Duos wie Bud Spencer & Terence Hill), 🎬 Reihen & Ableger, 🔥 Top-Listen",
     "👁 Jede Titel-Kachel lange drücken – überall: Schon gesehen (früher, ohne Datum) · Gerade gesehen (heute) · ☆ Merken. Bei Serien: alle Folgen abhaken, jetzt nicht oder 📺 Folgen einzeln",
@@ -9138,16 +9160,16 @@ const ideasHTML = () => `<div class="ideas"><p class="help">Was noch kommen kön
 // ================= 4.5: ❓ Kennst du das? – Gesehen-Liste per Wischen nachpflegen =================
 // Antworten sammeln sich erst in kdPend und werden nach N Titeln zum Prüfen gezeigt – erst „Übernehmen“ speichert.
 const KD = { q: [], i: 0, shown: new Set(), feed: null, done: false, loading: false, run: 0, prun: 0, sel: new Set(), mode: "setup", noClick: false };
-let kdMem = Object.assign({ no: {}, unsure: {} }, store.get("su_kd", {}));
+let kdMem = Object.assign({ no: {}, unsure: {}, wl: {} }, store.get("su_kd", {}));
 let kdPend = store.get("su_kdpend", []);
 const saveKdMem = () => store.set("su_kd", kdMem);
 const saveKdPend = () => store.set("su_kdpend", kdPend);
-const kdO = () => (state.opts.kd = Object.assign({ src: "guess", type: "all", down: false, every: 20, cat: "", from: "", to: "", fame: "votes", people: [], ptab: "known" }, state.opts.kd || {}));
+const kdO = () => (state.opts.kd = Object.assign({ src: "guess", type: "all", down: false, every: 20, late: true, wl: "", cat: "", from: "", to: "", fame: "votes", people: [], ptab: "known" }, state.opts.kd || {}));
 const KD_SRC = { guess: "🎲 App rät", cat: "🏷 Kategorie", person: "👤 Person", coll: "🎬 Reihen & Ableger", top: "🔥 Top-Listen", unsure: "❓ Unsichere" };
 const KD_DEC = { yes: ["✓", "Gesehen"], no: ["✕", "Nein"], unsure: ["?", "Unsicher"], watch: ["☆", "Merken"] };
 const KD_LBL = { yes: "✓ Gesehen", no: "✕ Nein", unsure: "? Unsicher", watch: "☆ Merken" };
 const kdTypeOk = t => { const o = kdO(); return o.type === "all" || o.type === t; };
-const kdOk = (it, k) => (it.type === "movie" || it.type === "tv") && kdTypeOk(it.type) && !seen[k] && !progress[k] && !kdMem.no[k]
+const kdOk = (it, k) => (it.type === "movie" || it.type === "tv") && kdTypeOk(it.type) && !seen[k] && !progress[k] && !kdMem.no[k] && !kdMem.wl[k]
   && (kdO().src === "unsure" || !kdMem.unsure[k]) && !kdPend.some(p => p.k === k) && (!it.date || it.date <= today()) && !(it.year && +it.year > new Date().getFullYear());
 function openKd() {
   kdO(); raiseDlg($("#kdDlg"));
@@ -9185,6 +9207,7 @@ function kdSetup() {
     <button class="on kdgo" data-kd="go">▶ Los geht's</button>
     <h3>Einstellungen</h3>
     <label class="tog"><input type="checkbox" id="kdDown"${o.down ? " checked" : ""}> ↓ Nach unten wischen = auf die Merkliste</label>
+    <label class="tog" style="margin-top:6px"><input type="checkbox" id="kdLate"${o.late ? " checked" : ""}> 📅 Gesehen gilt als „früher gesehen“ <span class="note">(ohne Datum – beim Prüfen änderbar)</span></label>
     <div class="filters" style="margin-top:6px">Kurz prüfen nach <select id="kdEvery">${[10, 20, 30, 50, 100].map(n => `<option${o.every === n ? " selected" : ""}>${n}</option>`).join("")}</select> Titeln</div>
     <p class="help" data-ex="kd">→ gesehen · ← nicht gesehen · ↑ unsicher (kommt unter „❓ Unsichere“ wieder). Bei Serien die gesehenen Staffeln antippen – nichts antippen = alle. Nachgetragenes zählt ohne Datum, also nicht in „Letzte 30 Tage“, Tagebuch &amp; Co.</p>
     ${nN ? `<p class="note">${plural(nN, "Titel", "Titel")} als „nicht gesehen“ gemerkt – kommen nicht wieder. <button class="small" data-kd="resetno">vergessen</button></p>` : ""}
@@ -9333,12 +9356,13 @@ function kdCardHTML(c, d, prov) {
     if (lp != null && groupOf(lp)) { const l = providerLink(lp, title, deepCache.get(k), prov.link); ch.push(`<a href="${esc(l.url)}" target="_blank" rel="noopener">↗ Bei ${esc(groupOf(lp).name)} nachsehen</a>`); }
   }
   if (watch[k]) ch.push(`<span>☆ auf deiner Merkliste</span>`);
+  ch.push(`<button class="small kdinfo" data-kdinfo="1">ⓘ Details &amp; Trailer</button>`);
   if (c.why?.[0]) ch.push(`<span class="why">💡 ${esc(c.why[0])}</span>`);
   const n = seas.length, cls = n <= 6 ? "" : n <= 12 ? "c4" : "c5";
   const grid = tv && n > 1 ? `<div class="kdq" id="kdQ">${kdQText()}</div><div class="kdg ${cls}">${seas.map(x => `<div class="kds${KD.sel.has(x.season_number) ? " on" : ""}" data-kds="${x.season_number}">${n <= 12 && x.poster_path ? `<img src="${IMG}${imgSz("w154", true)}${esc(x.poster_path)}" alt="" loading="lazy">` : ""}<b>${n <= 12 ? "Staffel " : "S"}${x.season_number}</b><span>${(x.air_date || "").slice(0, 4)}${n <= 12 ? " · " + x.episode_count + " F." : ""}</span></div>`).join("")}</div><div class="kdask" id="kdAsk" hidden></div>`
     : !tv && (d?.overview || it.overview) ? `<div class="kdov">${esc(d?.overview || it.overview)}</div>` : "";
   return `<div class="kdc" id="kdCard"><div class="kdh" style="background-image:url('${bd ? IMG + imgSz("w780") + esc(bd) : po ? IMG + imgSz("w342") + esc(po) : ""}')"></div>
-    <div class="kdi"><h3>${esc(title)}</h3><div class="kdm">${esc(meta)}</div><div class="kdch">${ch.join("")}</div></div>
+    <div class="kdi"><h3 data-kdinfo="1">${esc(title)}</h3><div class="kdm">${esc(meta)}</div><div class="kdch">${ch.join("")}</div></div>
     ${grid}<div class="kdz">‹ wischen ›</div><div class="kdo" id="kdO"></div></div>`;
 }
 const kdQText = () => KD.sel.size ? `Gesehen: Staffel ${ranges([...KD.sel].sort((a, b) => a - b))} <small>(antippen zum Ändern)</small>` : `Welche Staffeln hast du gesehen? <small>(antippen · nichts = alle)</small>`;
@@ -9443,18 +9467,26 @@ function kdReview() {
   KD.mode = "review"; kdCount();
   if (!kdPend.length) { if (KD.feed) kdShow(); else kdSetup(); return; }
   $("#kdBody").className = "kdbody scroll";
-  $("#kdBody").innerHTML = `<h3 style="margin:6px 0 2px">Kurz prüfen</h3><p class="help" data-ex="kd">Tippe rechts auf eine Antwort, um sie zu ändern. Erst mit „Übernehmen“ wird gespeichert.</p>
-    <div class="kdrl">${kdPend.map((p, i) => `<div class="kdr"><img ${p.it.poster ? `src="${IMG}${imgSz("w92")}${esc(p.it.poster)}"` : ""} alt="" loading="lazy"><span><b>${esc(p.it.title)}</b><small>${esc(p.it.year || "")}${p.it.type === "tv" ? (p.seasons ? " · Staffel " + ranges(p.seasons) : p.d === "yes" ? " · alle Staffeln" : "") : ""}</small></span><button class="kdst ${p.d}" data-kdr="${i}">${KD_DEC[p.d].join(" ")}</button></div>`).join("")}</div>
+  const o = kdO(), lo = lists.map(l => `<option value="${esc(l.id)}"${o.wl === l.id ? " selected" : ""}>📂 ${esc(l.name)}</option>`).join("");
+  $("#kdBody").innerHTML = `<h3 style="margin:6px 0 2px">Kurz prüfen</h3><p class="help" data-ex="kd">Antwort antippen = ändern · ☆ = zusätzlich auf die Merkliste (auch wenn gesehen). Erst mit „Übernehmen“ wird gespeichert.</p>
+    <div class="filters" style="flex-wrap:wrap;gap:6px;margin:6px 0 8px">
+      <select id="kdLateR" title="Wie gesehen eintragen?"><option value="late"${o.late ? " selected" : ""}>📅 Gesehen = früher (ohne Datum)</option><option value="now"${o.late ? "" : " selected"}>📅 Gesehen = heute</option></select>
+      <button class="small" data-kd="starall">☆ alle</button>
+      <select id="kdWl" title="☆ kommt auf"><option value="">☆ → Merkliste</option>${lo}</select>
+    </div>
+    <div class="kdrl">${kdPend.map((p, i) => `<div class="kdr"><img ${p.it.poster ? `src="${IMG}${imgSz("w92")}${esc(p.it.poster)}"` : ""} alt="" loading="lazy"><span><b>${esc(p.it.title)}</b><small>${esc(p.it.year || "")}${p.it.type === "tv" ? (p.seasons ? " · Staffel " + ranges(p.seasons) : p.d === "yes" ? " · alle Staffeln" : "") : ""}</small></span><button class="icon kdsta${p.star || p.d === "watch" ? " on" : ""}" data-kdstar="${i}" title="Zusätzlich merken"${p.d === "watch" ? " disabled" : ""}>☆</button><button class="kdst ${p.d}" data-kdr="${i}">${KD_DEC[p.d].join(" ")}</button></div>`).join("")}</div>
     <div class="kdb" style="position:sticky;bottom:0;background:var(--bg);padding-bottom:6px"><button class="kd-yes" data-kd="apply">✓ Übernehmen (${kdPend.length})</button></div>`;
 }
 function kdApply() {
-  const cnt = { yes: 0, no: 0, unsure: 0, watch: 0, part: 0 };
+  const cnt = { yes: 0, no: 0, unsure: 0, watch: 0, part: 0, star: 0 }, o = kdO(), now = Date.now(), wl = lists.some(l => l.id === o.wl) ? o.wl : "";
+  const addW = (k, it) => { if (!watch[k]) watch[k] = { ...it, added: now }; if (wl) watch[k].lists = [...new Set([...(watch[k].lists || []), wl])]; kdMem.wl[k] = 1; };
   for (const p of kdPend) {
     const k = p.k, it = p.it;
+    if (p.star && p.d !== "watch") cnt.star++;
     if (p.d !== "unsure") delete kdMem.unsure[k];
-    if (p.d === "no") { kdMem.no[k] = 1; cnt.no++; continue; }
-    if (p.d === "unsure") { kdMem.unsure[k] = it; cnt.unsure++; continue; }
-    if (p.d === "watch") { if (!watch[k] && !seen[k]) watch[k] = { ...it, added: Date.now() }; cnt.watch++; continue; }
+    if (p.d === "no") { kdMem.no[k] = 1; cnt.no++; if (p.star) addW(k, it); continue; }
+    if (p.d === "unsure") { kdMem.unsure[k] = it; cnt.unsure++; if (p.star) addW(k, it); continue; }
+    if (p.d === "watch") { if (!seen[k]) addW(k, it); cnt.watch++; continue; }
     const d = detailCache.get(k);
     if (it.type === "tv" && d) {
       const per = airedPerSeason(d).filter(x => x.aired), want = p.seasons ? per.filter(x => p.seasons.includes(x.s)) : per;
@@ -9465,13 +9497,14 @@ function kdApply() {
         progress[k].updated = Date.now();
         if (all) progress[k].cele = progressStats(k, d).aired;
       }
-      if (!all) { cnt.part++; continue; }
+      if (!all) { cnt.part++; if (p.star) addW(k, it); continue; }
     }
-    if (!seen[k]) seen[k] = { ...it, seenAt: 0, late: 1, rating: 0, ...(d ? statsInfo(it.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
-    delete watch[k]; cnt.yes++;
+    if (!seen[k]) { seen[k] = { ...it, seenAt: o.late ? 0 : now, ...(o.late ? { late: 1 } : {}), rating: 0, addedAt: now, ...(d ? statsInfo(it.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) }; if (!o.late && it.type === "movie") logDiary(k); }
+    if (p.star) addW(k, it); else delete watch[k];
+    cnt.yes++;
   }
   kdPend = []; saveKdPend(); saveKdMem(); saveSeen(); saveWatch(); saveProgress(); QA.dirty = true;
-  toast("❓ " + [cnt.yes && `${cnt.yes} nachgetragen`, cnt.part && `${cnt.part} angefangen (▶ Weiterschauen)`, cnt.watch && `${cnt.watch} gemerkt`, cnt.unsure && `${cnt.unsure} unsicher`, cnt.no && `${cnt.no} nicht gesehen`].filter(Boolean).join(" · "));
+  toast("❓ " + [cnt.yes && `${cnt.yes} nachgetragen`, cnt.part && `${cnt.part} angefangen (▶ Weiterschauen)`, (cnt.watch || cnt.star) && `${cnt.watch + cnt.star} gemerkt${wl ? " (📂 " + lists.find(l => l.id === wl).name + ")" : ""}`, cnt.unsure && `${cnt.unsure} unsicher`, cnt.no && `${cnt.no} nicht gesehen`].filter(Boolean).join(" · "));
   if (cnt.yes >= 5) confetti?.(["👁", "✨", "🍿"], 24);
   if (["seen", "watch"].includes(state.view)) loadView(true);
   if (KD.feed) kdShow(); else kdSetup();
@@ -9494,6 +9527,9 @@ $("#kdDlg").addEventListener("click", e => {
     $("#kdSel").innerHTML = o.people.map(p => `<button class="on" data-kdpx="${p.id}">${esc(p.name)} ✕</button>`).join("") || `<span class="note">Noch niemand gewählt.</span>`; b.classList.toggle("on"); return; }
   if (b?.dataset.kdpx) { o.people = o.people.filter(p => p.id !== Number(b.dataset.kdpx)); saveOpts(); return kdSetup(); }
   if (b?.dataset.kdd) return kdDecide(b.dataset.kdd);
+  if (e.target.closest("[data-kdinfo]") && KD.mode === "card" && !KD.noClick) { const c = KD.q[KD.i]; if (c) openDetail(c.it.type, c.it.id); return; }
+  if (b?.dataset.kdstar != null && "kdstar" in b.dataset) { const p = kdPend[Number(b.dataset.kdstar)]; p.star = !p.star; saveKdPend(); b.classList.toggle("on", p.star); buzz(6); return; }
+  if (a === "starall") { const on = !kdPend.every(p => p.star || p.d === "watch"); kdPend.forEach(p => { if (p.d !== "watch") p.star = on; }); saveKdPend(); return kdReview(); }
   if (b?.dataset.kdr != null && "kdr" in b.dataset) { const p = kdPend[Number(b.dataset.kdr)], order = ["yes", "no", "unsure", ...(o.down || p.d === "watch" ? ["watch"] : [])]; p.d = order[(order.indexOf(p.d) + 1) % order.length]; saveKdPend(); b.className = "kdst " + p.d; b.textContent = KD_DEC[p.d].join(" "); buzz(6); return; }
   if (b?.dataset.kda) { const ask = $("#kdAsk"); if (b.dataset.kda === "y") ask.dataset.l.split(",").forEach(x => KD.sel.add(Number(x))); ask.hidden = true; kdSelPaint(); return; }
   const t = e.target.closest("[data-kds]");
@@ -9502,6 +9538,9 @@ $("#kdDlg").addEventListener("click", e => {
 $("#kdDlg").addEventListener("change", e => {
   const o = kdO(), t = e.target;
   if (t.id === "kdDown") o.down = t.checked;
+  if (t.id === "kdLate") o.late = t.checked;
+  if (t.id === "kdLateR") { o.late = t.value === "late"; saveOpts(); return; }
+  if (t.id === "kdWl") o.wl = t.value;
   if (t.id === "kdEvery") o.every = Number(t.value);
   if (t.id === "kdFrom") o.from = t.value.trim();
   if (t.id === "kdTo") o.to = t.value.trim();

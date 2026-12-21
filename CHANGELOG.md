@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.5.1 – Kennst du das? verfeinert, Sortierungen, Gesehen-Menü
+- **❓ Kennst du das?**
+  - „ⓘ Details & Trailer“ (oder Titel antippen) öffnet das normale Titel-Fenster; ◀ zurück führt zur gleichen Karte.
+  - Das Wisch-Schild (gesehen/nein/unsicher) erscheint mittig auf der Karte.
+  - **Kurz prüfen:** ☆ pro Titel = zusätzlich auf die Merkliste (auch wenn gesehen), „☆ alle“ für alle auf einmal, Ziel-Liste wählbar. Oben umschaltbar: Gesehen = früher / heute.
+  - Neue Einstellung „📅 Gesehen gilt als ‚früher gesehen‘“ (Standard an). Auf „heute“ gesetzt, zählen Filme mit Datum und im Tagebuch.
+  - Gemerkte Titel (☆ oder ↓) kommen nicht mehr in die Runde zurück.
+- **↕ Sortierung:** Merkliste „Gemerkt“ heißt jetzt „Zuletzt hinzugefügt“. Gesehen hat neu „Zuletzt eingetragen“ (auch nachgetragene Titel ohne Datum landen oben).
+- **👁 Gesehen lange drücken:** ☆ Auch merken (bleibt gesehen) · ↩ Doch nicht gesehen (→ Merkliste; abgehakte Folgen bleiben) · 🔄 Nochmal schauen: Folgen auf 0, bleibt gesehen und kommt auf die Merkliste (mit Rückfrage).
+- **💾 Sicherung:** enthält jetzt auch die Kennst-du-das-Antworten (nein/unsicher/offen) und die Karten-Ansicht. Die Speicher-Anzeige erklärt, was davon in die Sicherung kommt.
+
+---
+
 ## v4.5 – Kennst du das?, Zurück-Taste, Langes Drücken überall
 - **❓ Kennst du das?** (Reiter Gesehen → ❓): Gesehen-Liste per Wischen nachpflegen. Große Karte mit Titelbild, Jahren, Status (abgeschlossen/läuft/abgesetzt), „heute bei …“ (auch: „nicht bei deinen Diensten“) und Link „Bei … nachsehen“.
   - **Wischen:** → gesehen · ← nicht gesehen · ↑ unsicher · ↓ auf die Merkliste (abschaltbar, Standard aus). Alles auch als Knöpfe, ↶ Rückgängig. Unten bleibt freie Wischfläche.

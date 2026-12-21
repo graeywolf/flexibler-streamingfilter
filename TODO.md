@@ -48,6 +48,8 @@
   4. Erst dann: eigenes Repo + automatischer Lauf (GitHub Actions), beliebte Titel zuerst, Merkliste nur gemischt in großen Paketen und als geheimer Wert, Repo ohne Verlauf, Datei alle < 6 Monate neu.
   5. App liest die Datei und ersetzt Titelbilder durch erkannte Szenen.
 - Entschieden: Englische Schlagwörter auf der Kartenvorderseite bleiben.
+- [x] **❓ Feinschliff nach Test** *(4.5.1)*: ⓘ Details & Trailer, Wisch-Schild mittig, ☆ pro Titel / ☆ alle mit Ziel-Liste beim Prüfen, „früher gesehen“ einstellbar, Gemerktes kommt nicht wieder; Sortierungen „Zuletzt hinzugefügt“/„Zuletzt eingetragen“; Gesehen lange drücken: Auch merken / Nochmal schauen (Folgen auf 0).
+- [ ] **🛠 Entwicklermodus – Ideen, Auswahl offen:** Fehler-Protokoll (kopierbar) · TMDB-Anfragen-Zähler mit Cache-Treffern · Ladezeiten anzeigen · Test-Stand sichern & zurückholen · „Neu in Version“ erneut zeigen / Hinweise zurücksetzen · einzelne Zwischenspeicher leeren · IDs/Rohdaten eines Titels zeigen · Update der Offline-Dateien erzwingen.
 ## Gemerkt nach 4.0.1 – umgesetzt in 4.1
 - [x] **Fenster-Reihenfolge:** Pfad und Serien-Netz öffnen sich manchmal *unter* einem schon offenen Fenster (z. B. Karte → Person → Sonnensystem → Titel → Pfad). Das zuletzt geöffnete Fenster muss immer ganz oben liegen.
 - [x] **Eigene Listen löschen:** Es gibt keinen Knopf dafür. Idee: lange drücken → Löschen, mit Rückfrage („enthält N Titel“).
