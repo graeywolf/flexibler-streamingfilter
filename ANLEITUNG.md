@@ -59,6 +59,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🔧 | Bearbeiten: an jedem Titel ein 👁 (Merkliste → Gesehen) bzw. ☆ (Gesehen → Merkliste). Nochmal antippen = rückgängig, nochmal 🔧 = fertig |
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
 | ⊞ Alle | In der Bildergalerie: alle Bilder als Raster (oder mit zwei Fingern zusammenziehen) |
+| 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |
 | 🔍 Zoom | In der Bildergalerie: zwei Finger auseinander oder doppelt tippen. Zurück, Doppeltipp oder zusammenziehen = wieder normal. Banner im Titel-Fenster antippen öffnet die Galerie |
 | 💬 Erklärtexte | ⚙ → kleine Anleitungstexte je Bereich ausblenden |
 | 👤 → 🃏 | Im Reiter Personen nochmal auf 👤 tippen: deine Sammelkarten. Jede Hauptrolle aus gesehenen Titeln wird eine Karte; antippen = groß, nochmal = umdrehen. Bronze/Silber/Gold nach gemeinsam gesehenen Titeln, ✨ Holo bei kompletter Serie oder Filmreihe. Filmreihen ergeben eine Karte pro Figur für die ganze Reihe. 🔍 sucht nach Figur, Person oder Titel; Namen antippen klappt eine Gruppe zu |

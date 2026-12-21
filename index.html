@@ -681,6 +681,26 @@
   #gallery .gzoom img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-drag: none; }
   #gallery .gzoom.anim img { transition: transform .22s ease-out; }
   #gallery.zoomon .gnav, #gallery.zoomon #gGridBtn { display: none; }
+  /* v4.10 Wer ist wann dabei */
+  #whoBody .wfaces { display: flex; gap: 10px; overflow-x: auto; padding: 4px 0 10px; scrollbar-width: none; }
+  #whoBody .wface { flex: 0 0 64px; text-align: center; font-size: 11px; line-height: 1.2; cursor: pointer; }
+  #whoBody .wface img, #whoBody .wface .wph { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 4px; background: #222; border: 2px solid var(--accent); }
+  #whoBody .wface .wph { display: grid; place-items: center; font-size: 20px; }
+  #whoBody .wface small { display: block; color: var(--muted); }
+  #whoBody h4 { margin: 10px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  #whoBody .wscroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px 6px; }
+  #whoBody .wgrid { display: grid; gap: 3px; align-items: center; width: max-content; min-width: 100%; }
+  #whoBody .wname { position: sticky; left: 0; z-index: 1; background: var(--card, #161b22); display: flex; align-items: center; gap: 6px; padding-right: 6px; height: 30px; cursor: pointer; overflow: hidden; }
+  #whoBody .wname img, #whoBody .wname .wph { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: 0 0 26px; background: #222; display: grid; place-items: center; font-size: 12px; }
+  #whoBody .wname span { font-size: 12px; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  #whoBody .wname span small { color: var(--muted); }
+  #whoBody .wh { font-size: 11px; color: var(--muted); text-align: center; }
+  #whoBody .wh.wname { height: auto; }
+  #whoBody .wc { height: 30px; border-radius: 5px; background: rgba(255,255,255,.04); display: grid; place-items: center; font-size: 11px; cursor: pointer; }
+  #whoBody .wc.on { background: color-mix(in srgb, var(--accent) calc(var(--a) * 100%), transparent); color: #fff; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+  #whoBody .wc.sum { background: none; cursor: default; color: var(--muted); font-weight: 400; height: 20px; }
+  #whoBody .wc.sum b { color: #7ee081; } #whoBody .wc.sum i { color: #ff7a7a; font-style: normal; }
+  #whoBody .wmore { margin-top: 8px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1710,6 +1730,13 @@
     <div class="sppop" id="spPop" hidden></div>
   </div>
 </dialog>
+<dialog id="whoDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📺 Wer ist wann dabei?</h2>
+    <div data-ex="graph" class="help">Pro Staffel: wie viele Folgen jemand dabei ist. Je kräftiger das Feld, desto mehr Folgen. Wer fast immer dabei ist, steht oben. Kurze Gastauftritte fallen weg. Name antippen = Person, Feld antippen = Zahlen.</div>
+    <div id="whoBody"></div>
+  </div>
+</dialog>
 <dialog id="ensDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎯 Ensemble-Radar</h2>
@@ -1884,7 +1911,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.9";
+const VERSION = "4.10";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3723,7 +3750,7 @@ function renderDetail(type, d, prov) {
       ${prov.ids.length ? `<div class="provleg" data-ex="detail"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App · <b class="lk srch">Suche</b> = sucht beim Anbieter · <b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
-      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
+      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}</div>
       <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
@@ -3875,6 +3902,7 @@ $("#detail").addEventListener("click", e => {
     case "tcards": openTitleCards(k); break;
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
+    case "who": openWho(detailKey, detailCache.get(detailKey)); break;
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
@@ -7431,6 +7459,87 @@ $("#optReduceMotion").addEventListener("change", e => { state.opts.reduceMotion 
 $("#optPosterColor").addEventListener("change", e => { state.opts.posterColor = e.target.checked; saveOpts(); if (!e.target.checked) resetPosterTint(); else if (detailKey && $("#detail").open) tintDetail(detailKey, detailCache.get(detailKey)?.poster_path); });
 
 // 🎯 Ensemble-Radar: Besetzung auf Ringen – innen = von der Person schon viel gesehen
+// 📺 Wer ist wann dabei? – pro Staffel eine Anfrage (aggregate_credits), bleibt im Zwischenspeicher
+var WHO = { k: null, data: null, all: false };
+async function openWho(k, d) {
+  $("#whoDlg").showModal();
+  const body = $("#whoBody"), [, id] = k.split(":"), today = new Date().toISOString().slice(0, 10);
+  if (WHO.k !== k) { WHO.k = k; WHO.data = null; WHO.all = false; }
+  if (!WHO.data) {
+    const ss = (d?.seasons || []).filter(x => x.season_number > 0 && x.episode_count && (!x.air_date || x.air_date <= today));
+    if (!ss.length) { body.innerHTML = `<p class="help">Keine Staffel-Daten bei TMDB.</p>`; return; }
+    let done = 0;
+    body.innerHTML = `<p class="help" id="whoProg">Lade ${ss.length} Staffel${ss.length === 1 ? "" : "n"} …</p>`;
+    const res = await pool(ss, 4, async x => {
+      const r = await tmdb(`/tv/${id}/season/${x.season_number}/aggregate_credits`, {}, true).catch(() => null);
+      done++; const pe = $("#whoProg"); if (pe) pe.textContent = `Lade Staffeln … ${done} / ${ss.length}`;
+      return { n: x.season_number, tot: x.episode_count, cast: r?.cast || [] };
+    });
+    if (WHO.k !== k) return;
+    const seasons = res.filter(Boolean).sort((a, b) => a.n - b.n), people = new Map();
+    seasons.forEach((se, si) => se.cast.forEach(m => {
+      const n = m.total_episode_count || (m.roles || []).reduce((a, q) => a + (q.episode_count || 0), 0); if (!n) return;
+      let p = people.get(m.id);
+      if (!p) people.set(m.id, p = { id: m.id, name: m.name, img: m.profile_path, chars: {}, eps: [], total: 0 });
+      (m.roles || []).forEach(r => { if (r.character) p.chars[r.character] = (p.chars[r.character] || 0) + (r.episode_count || 0); });
+      p.eps[si] = Math.min(n, se.tot); p.total += Math.min(n, se.tot);
+    }));
+    WHO.data = { seasons, people: [...people.values()] };
+  }
+  whoRender();
+}
+function whoRender() {
+  const body = $("#whoBody"), { seasons, people } = WHO.data, S = seasons.length;
+  const allEps = seasons.reduce((a, s) => a + s.tot, 0) || 1;
+  const share = (p, i) => (p.eps[i] || 0) / (seasons[i].tot || 1);
+  people.forEach(p => {
+    p.char = Object.entries(p.chars).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+    p.first = p.eps.findIndex(x => x > 0); p.last = p.eps.length - 1;
+    while (p.last > 0 && !p.eps[p.last]) p.last--;
+    p.max = Math.max(...seasons.map((_, i) => share(p, i)));
+    p.cov = p.total / allEps;
+  });
+  const always = S > 1 ? people.filter(p => p.cov >= .85).sort((a, b) => b.total - a.total) : [];
+  const isAlways = new Set(always.map(p => p.id));
+  const regular = p => p.max >= .4 || p.cov > .1;
+  const rest = people.filter(p => !isAlways.has(p.id));
+  const shown = rest.filter(p => WHO.all ? p.total >= 2 : regular(p)).sort((a, b) => a.first - b.first || b.total - a.total || a.name.localeCompare(b.name)).slice(0, WHO.all ? 150 : 60);
+  const hiddenN = rest.filter(p => p.total >= 2 && !regular(p)).length;
+  const face = (p, cls) => p.img ? `<img src="${IMG}${imgSz(cls === "big" ? "w185" : "w92")}${esc(p.img)}" alt="" loading="lazy">` : `<span class="wph">${esc(p.name[0] || "?")}</span>`;
+  const short = n => n.split(" ").filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0] || n;
+  const cols = `grid-template-columns: ${S > 6 ? 112 : 128}px repeat(${S}, minmax(${S > 6 ? 26 : 30}px, 1fr))`;
+  // Neu / weg pro Staffel (unter den gezeigten Personen und den Immer-Dabei)
+  const set = [...always, ...shown];
+  const newIn = seasons.map((_, i) => i === 0 ? 0 : set.filter(p => p.first === i).length);
+  const goneIn = seasons.map((_, i) => i === 0 ? 0 : set.filter(p => p.last === i - 1).length);
+  let h = `<p class="note">${S} Staffel${S === 1 ? "" : "n"} · ${allEps} Folgen · ${people.length} Personen</p>`;
+  if (always.length) h += `<h4>Immer dabei (${always.length})</h4><div class="wfaces">${always.map(p => `<div class="wface" data-wp="${p.id}">${face(p, "big")}${esc(short(p.name))}<small>${esc(p.char)}</small></div>`).join("")}</div>`;
+  if (shown.length) {
+    h += `<h4>${always.length ? "Kommen &amp; gehen" : "Besetzung"} (${shown.length})</h4><div class="wscroll"><div class="wgrid" style="${cols}">`;
+    h += `<div class="wh wname"></div>` + seasons.map(s => `<div class="wh">S${s.n}<br><small>${s.tot}</small></div>`).join("");
+    shown.forEach(p => {
+      h += `<div class="wname" data-wp="${p.id}">${face(p)}<span>${esc(p.name)}${p.char ? `<br><small>${esc(p.char)}</small>` : ""}</span></div>`;
+      h += seasons.map((s, i) => { const e = p.eps[i] || 0, a = e ? Math.max(.18, e / s.tot) : 0;
+        return `<div class="wc${e ? " on" : ""}" style="--a:${a.toFixed(2)}" data-wc="${p.id}:${i}">${e || ""}</div>`; }).join("");
+    });
+    if (S > 1) {
+      h += `<div class="wh wname">neu / weg</div>` + seasons.map((_, i) => `<div class="wc sum">${newIn[i] ? `<b>+${newIn[i]}</b>` : ""}${newIn[i] && goneIn[i] ? " " : ""}${goneIn[i] ? `<i>−${goneIn[i]}</i>` : ""}</div>`).join("");
+    }
+    h += `</div></div>`;
+  } else if (!always.length) h += `<p class="help">Keine Besetzung bei TMDB.</p>`;
+  if (hiddenN || WHO.all) h += `<button class="small wmore" data-wall>${WHO.all ? "Nur Hauptrollen zeigen" : `＋ ${hiddenN} Nebenrollen &amp; Gäste zeigen`}</button>`;
+  body.innerHTML = h;
+}
+$("#whoBody").addEventListener("click", e => {
+  if (e.target.closest("[data-wall]")) { WHO.all = !WHO.all; whoRender(); return; }
+  const c = e.target.closest("[data-wc]");
+  if (c) {
+    const [pid, i] = c.dataset.wc.split(":").map(Number), p = WHO.data.people.find(x => x.id === pid), se = WHO.data.seasons[i], n = p?.eps[i] || 0;
+    toast(`${p?.name || ""} · Staffel ${se.n}: ${n ? `${n} von ${se.tot} Folgen` : "nicht dabei"}`, c); return;
+  }
+  const w = e.target.closest("[data-wp]");
+  if (w) { $("#whoDlg").close(); openPerson(Number(w.dataset.wp), true); }
+});
 async function openEnsemble(k, d) {
   $("#ensDlg").showModal();
   const body = $("#ensBody"); body.innerHTML = `<div class="help">Schaue nach, was du von wem kennst …</div>`;
@@ -9361,6 +9470,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.10": ["📺 Wer ist wann dabei? Im Titel-Fenster einer Serie unter der Beschreibung: Raster Person × Staffel mit Folgenzahl. Je kräftiger das Feld, desto mehr Folgen",
+           "Oben die Gesichter, die fast immer dabei sind (≥ 85 % der Folgen). Darunter alle, die kommen und gehen, sortiert nach erstem Auftritt. Unten pro Staffel: wie viele neu dazukommen (+) und wie viele gehen (−)",
+           "Gastrollen sind ausgeblendet, „＋ Nebenrollen & Gäste zeigen“ holt sie dazu. Name antippen = Person, Feld antippen = „x von y Folgen“"],
   "4.9": ["🔍 Bilder zoomen: Banner im Titel-Fenster antippen → Vollbild. Dann zwei Finger auseinander oder doppelt tippen. Zurück, Doppeltipp oder zusammenziehen = wieder normal",
           "🖼 Viel mehr Bilder pro Titel in der Galerie (bis zu 80 Szenen + 40 Poster statt 15 + 8), ohne zusätzliche Anfragen. Zoom lädt das Bild in Originalgröße",
           "🏷 Neue Standard-Kategorien für alle TMDB-Genres: Abenteuer, Mystery, Liebesfilm, Krieg, Western, Historie, Musik, TV-Film, Kinder, Reality, Soap, Talk, News",
@@ -10111,7 +10223,7 @@ function allAtGlanceHTML() {
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
     ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
     <h4>Im Titel-Fenster</h4>
-    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap", "bei Serien, unter der Beschreibung")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
+    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
     <h4>Lange drücken</h4>

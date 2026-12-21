@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.10 – Wer ist wann dabei?
+- **📺 Wer ist wann dabei?** Neuer Knopf im Titel-Fenster von Serien (neben Folgen-Heatmap und Serien-Netz).
+  - Raster **Person × Staffel**, in jedem Feld die Zahl der Folgen. Je kräftiger die Farbe, desto mehr Folgen in dieser Staffel.
+  - **Immer dabei:** Wer in mindestens 85 % aller Folgen dabei ist, steht oben als Gesichter-Zeile mit Rollennamen.
+  - **Kommen & gehen:** alle anderen Hauptrollen, sortiert nach dem ersten Auftritt. So sieht man Neuzugänge und Abgänge auf einen Blick (z. B. Geralt in The Witcher nur Staffel 1–3).
+  - Unterste Zeile: pro Staffel **+ neu** und **− weg**.
+  - Gastrollen (nie mindestens 40 % einer Staffel und höchstens 10 % aller Folgen) sind ausgeblendet. „＋ Nebenrollen & Gäste zeigen“ holt alle mit mindestens 2 Folgen dazu.
+  - Name/Gesicht antippen öffnet die Person, Feld antippen zeigt „x von y Folgen“.
+  - Daten: eine TMDB-Anfrage pro Staffel, danach im Zwischenspeicher. Noch nicht gestartete Staffeln werden übersprungen.
+
 ## v4.9 – Bilder zoomen, mehr Bilder, alle Genres als Kategorien
 - **🔍 Bilder zoomen:**
   - Banner im Titel-Fenster antippen → Vollbild-Galerie, startet jetzt beim angetippten Bild.
