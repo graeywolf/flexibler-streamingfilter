@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.5 – Kennst du das?, Zurück-Taste, Langes Drücken überall
+- **❓ Kennst du das?** (Reiter Gesehen → ❓): Gesehen-Liste per Wischen nachpflegen. Große Karte mit Titelbild, Jahren, Status (abgeschlossen/läuft/abgesetzt), „heute bei …“ (auch: „nicht bei deinen Diensten“) und Link „Bei … nachsehen“.
+  - **Wischen:** → gesehen · ← nicht gesehen · ↑ unsicher · ↓ auf die Merkliste (abschaltbar, Standard aus). Alles auch als Knöpfe, ↶ Rückgängig. Unten bleibt freie Wischfläche.
+  - **Serien:** Staffel-Plakate mit Jahr und Folgenzahl antippen = diese Staffeln gesehen, nichts antippen = alle. Spätere Staffel angetippt → Nachfrage „Staffel 1–4 auch?“. Lange drücken = Kurzbeschreibung der Staffel. Plakate werden kleiner oder weggelassen, damit alles aufs Display passt.
+  - **Quellen:** 🎲 App rät (Lücken in Filmreihen, Empfehlungen zu deinen Lieblingen, Leute, die du oft siehst, alte Merkliste-Einträge) · 🏷 Kategorie mit Zeitraum und Bekanntheit · 👤 Person mit „Kennst du wahrscheinlich“, „Beliebt“ und Suche, mehrere verknüpfbar (Duos zuerst) · 🎬 Reihen & Ableger (Spin-offs, Serie/Film mit gleichem Namen) · 🔥 Top-Listen · ❓ Unsichere.
+  - **Kurz prüfen:** Nach 20 Titeln (einstellbar) eine Liste zum Korrigieren – erst „Übernehmen“ speichert. Nachgetragenes zählt **ohne Datum** (nicht in Letzte 30 Tage, Tagebuch, Monatsrückblick). Teilweise gesehene Serien landen im 📺 Fortschritt. „Nicht gesehen“ kommt nicht wieder (⚙ → 👁 vergessen).
+- **👁 Langes Drücken überall:** Jede Titel-Kachel (Entdecken, Trends, Personen, Empfehlungen, Fenster …) lange drücken → 👁 Schon gesehen (früher, ohne Datum) · 👁 Gerade gesehen (heute) · ☆ Merken · ❤ Liebling. Bei Serien danach: Alle Folgen abhaken · Jetzt nicht · 📺 Folgen einzeln.
+- **◀ Zurück-Taste:** führt immer zur vorherigen Seite – auch wenn ein Titel aus einer Person heraus geöffnet wurde (Titel → Person → Titel → zurück → zurück), bei Empfehlungen im Titel, bei 👤/🃏 und mit den ←-Knöpfen in den Fenstern.
+- **🧵 Entdeckungspfad:** Eine schon aufgeklappte Person nochmal antippen öffnet sie mit allen Filmen & Serien.
+- In Gesehen steht bei nachgetragenen Titeln „nachgetragen“ statt eines Datums.
+
+---
+
 ## v4.4.5 – Karten: Titelbild ganz, Folgen rechts
 - **🃏 Titelbild:** Kein „🎬 Titelbild“-Schild mehr. Das Bild wird nicht mehr verkleinert oder hineingezoomt, sondern ganz im normalen Bildrahmen gezeigt.
 - **🃏 Kachel-Reihenfolge:** Folgen/Laufzeit steht rechts außen (gut mit dem rechten Daumen erreichbar), TMDB ★ links.
