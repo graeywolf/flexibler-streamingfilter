@@ -590,6 +590,20 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v4.0 Sammelkarten */
+  #bkNag { position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    background: #232835; border: 1px solid var(--accent, #4aa3ff); border-radius: 12px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.5); font-size: 13px; }
+  #bkNag[hidden] { display: none; }
+  #bkNag span { flex: 1 1 180px; }
+  .mon .cst small { display: block; font-size: 10px; opacity: .8; } .mon .cst small.up { color: #4cc38a; } .mon .cst small.dn { color: #e0806b; }
+  .cwall { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; margin-top: 8px; }
+  .ccard.wt { padding: 0; border-width: 2px; border-radius: 7px; }
+  .ccard.wt .cim { margin: 0; border-radius: 5px; }
+  .cstat .cst { margin: 6px 0; }
+  .cstat .cst .r1 b { color: #d39a62; } .cstat .cst .r2 b { color: #c9d1dc; } .cstat .cst .r3 b { color: #e6be50; }
+  .cgoal { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; padding: 4px 0; }
+  .cgoal .bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 3px; overflow: hidden; }
+  .cgoal .bar i { display: block; height: 100%; background: var(--accent, #4aa3ff); }
+  .cgoal.ok .bar i { background: #4cc38a; }
   .cwy { margin: 2px 0 0; padding: 0; list-style: none; }
   .cwy li { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; gap: 8px; }
   .cwy li:last-child { border-bottom: 0; }
@@ -1243,6 +1257,7 @@
 </main>
 
 <div id="toast" popover="manual"></div>
+<div id="bkNag" hidden><span id="bkNagT"></span><button class="small" id="bkNagGo">⬇ Jetzt sichern</button><button class="small" id="bkNagLater">Später</button></div>
 <div id="updBar" hidden>🆕 Neue Version da – antippen zum Neuladen</div>
 
 <footer>
@@ -1707,7 +1722,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.2.2";
+const VERSION = "4.3";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2880,7 +2895,11 @@ async function loadWatch() {
   const entries = Object.values(watch).filter(w => typesNow().includes(w.type)).map(w => ({ w, k: keyOf(w.type, w.id), inWatch: true }));
   for (const [k, p] of Object.entries(progress)) if (!watch[k] && typesNow().includes(p.type)) entries.push({ w: p, k, inWatch: false });
   if (!entries.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
-  setStatus("Prüfe aktuelle Verfügbarkeit …");
+  // ⚡ Schnellstart: zuerst die Merkliste vom letzten Mal zeigen, dann im Hintergrund frisch prüfen
+  const o = state.opts, wSig = JSON.stringify([state.type, o.watchFilter, o.watchSort, o.watchRev, o.wTime, o.moodFilter && o.wMood, o.nxClosed, entries.length, Object.keys(favs).length, lists.length]);
+  let snap = false;
+  try { await bigReady; if (bigIdb) { const sn = await idb.get("su_watchsnap"); if (run !== state.run) return; if (sn?.sig === wSig && sn.html) { $("#grid").innerHTML = sn.html; applyLs(); snap = true; } } } catch {}
+  setStatus(snap ? "⚡ Merkliste vom letzten Mal – prüfe aktuelle Verfügbarkeit …" : "Prüfe aktuelle Verfügbarkeit …");
   try {
     const res = await Promise.all(entries.map(async x => {
       const [info, d] = await Promise.all([titleProviders(x.w.type, x.w.id).catch(() => null), titleDetails(x.w.type, x.w.id).catch(() => null)]);
@@ -2939,6 +2958,7 @@ async function loadWatch() {
       if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
       return cardHTML(r.it, info, lines.join(""));
     }).join("");
+    if (bigIdb) idb.set("su_watchsnap", { sig: wSig, html: $("#grid").innerHTML, t: Date.now() }).catch(() => {});
     applyLs();
     const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
     const avail = rows.filter(r => mineOf(r.info).length).length;
@@ -3132,6 +3152,7 @@ async function loadStats() {
       <div class="tile"><div class="v">${avg} ★</div><div class="l">deine Durchschnittsbewertung · ${rated.length} bewertet</div></div>
     </div>
     ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>🌌</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button>` : ""}
+    ${monthHTML()}
     ${heatmapHTML()}
     ${timelineHTML(items)}
     ${radar}
@@ -3152,6 +3173,29 @@ async function loadStats() {
   setStatus(`Statistik · ${typeName(state.type)}`);
 }
 
+// 🗓 Letzte 30 Tage im Vergleich zu den 30 Tagen davor (aus dem Tagebuch)
+function monthHTML() {
+  const now = Date.now(), D = 30 * 864e5;
+  const part = (a, b) => diary.filter(x => x.t >= a && x.t < b);
+  const cur = part(now - D, now + 1), prev = part(now - 2 * D, now - D);
+  if (!cur.length && !prev.length) return "";
+  const calc = arr => { const ep = arr.filter(x => x.k.startsWith("tv:")).length, mv = new Set(arr.filter(x => x.k.startsWith("movie:")).map(x => x.k));
+    const min = [...mv].reduce((a, k) => a + (seen[k]?.minutes || 110), 0) + ep * 45;
+    return { ep, mv: mv.size, h: Math.round(min / 60), t: new Set(arr.map(x => x.k)).size }; };
+  const a = calc(cur), b = calc(prev);
+  const dl = (x, y) => y || x ? (x > y ? `<small class="up">▲ ${x - y}</small>` : x < y ? `<small class="dn">▼ ${y - x}</small>` : `<small>＝</small>`) : "";
+  const top = Object.entries(cur.filter(x => x.k.startsWith("tv:")).reduce((o, x) => (o[x.k] = (o[x.k] || 0) + 1, o), {})).sort((p, q) => q[1] - p[1]).slice(0, 3);
+  const nm = k => seen[k]?.title || watch[k]?.title || progress[k]?.title || itemCache.get(k)?.title || "?";
+  const gC = {}, gP = {}; cur.forEach(x => (seen[x.k]?.genreNames || []).forEach(g => gC[g] = (gC[g] || 0) + 1)); prev.forEach(x => (seen[x.k]?.genreNames || []).forEach(g => gP[g] = (gP[g] || 0) + 1));
+  const gTop = Object.entries(gC).sort((p, q) => q[1] - p[1])[0], gNew = Object.keys(gC).filter(g => !gP[g] && gC[g] >= 2).slice(0, 3);
+  const best = Object.values(seen).filter(x => x.rating >= 5 && x.seenAt >= now - D).slice(0, 4);
+  return `<div class="panel mon"><h3>🗓 Letzte 30 Tage</h3><div class="help" data-ex="list">Im Vergleich zu den 30 Tagen davor – aus deinem Tagebuch (jeder Haken, jedes 👁).</div>
+    <div class="cst">${[[a.h + " Std.", "geschaut", dl(a.h, b.h)], [a.ep, "Folgen", dl(a.ep, b.ep)], [a.mv, "Filme", dl(a.mv, b.mv)], [a.t, "Titel", dl(a.t, b.t)]].map(([v, l, d]) => `<div><b>${v}</b><span>${l} ${d}</span></div>`).join("")}</div>
+    ${top.length ? `<div class="cl"><span>Am meisten</span><span>${top.map(([k, n]) => `${esc(nm(k))} (${n})`).join(" · ")}</span></div>` : ""}
+    ${gTop ? `<div class="cl"><span>Top-Genre</span><span>${esc(gTop[0])}${gNew.length ? ` · neu dabei: ${gNew.map(esc).join(", ")}` : ""}</span></div>` : ""}
+    ${best.length ? `<div class="cl"><span>★★★★★</span><span>${best.map(x => esc(x.title)).join(" · ")}</span></div>` : ""}
+  </div>`;
+}
 // 📔 Seh-Heatmap: ein Kästchen pro Tag (letzte 53 Wochen), dunkler = mehr geschaut
 function dayEvents() {
   const m = new Map(), add = (t, kind) => { const d = isoD(new Date(t)); const o = m.get(d) || { f: 0, e: 0 }; o[kind]++; m.set(d, o); };
@@ -3412,7 +3456,7 @@ function renderDetail(type, d, prov) {
       ${prov.ids.length ? `<div class="provleg" data-ex="detail"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App · <b class="lk srch">Suche</b> = sucht beim Anbieter · <b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
-      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
+      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button>` : ""}</div>
       <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
@@ -3559,6 +3603,9 @@ $("#detail").addEventListener("click", e => {
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
     case "ensemble": openEnsemble(detailKey, detailCache.get(detailKey)); break;
+    case "tcards": { const d = detailCache.get(detailKey), cs = cardList().filter(c => (c.ks || [c.k]).includes(k));
+      cardQ = cs[0]?.collName || d?.title || d?.name || ""; cardOpt.miss = false; cardOpt.wall = false; $("#detail").close();
+      state.view = "people"; state.pcards = true; renderNav(); loadView(true); break; }
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
@@ -4050,6 +4097,33 @@ var cardIdx = store.get("su_cards", {});       // Titel → Hauptrollen
 var cardVar = store.get("su_cardvar", {});     // Person → bekannteste Hauptrollen (für die „?“-Plätze)
 var cardColl = store.get("su_cardcoll", {});   // Filmreihe → Film-IDs
 var cardWd = store.get("su_cardwd", {});       // Wikidata & Szenenbilder
+// 🗄 Große Zwischenspeicher liegen in IndexedDB (im Browser, wie localStorage, aber ohne 5-MB-Grenze).
+// Beim ersten Start mit 4.3 wandern sie aus localStorage hinüber. Ohne IndexedDB bleibt alles in localStorage.
+const BIG_KEYS = { su_cards: v => (cardIdx = Object.assign(v, cardIdx)), su_cardvar: v => (cardVar = Object.assign(v, cardVar)), su_cardwd: v => (cardWd = Object.assign(v, cardWd)) };
+const idb = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => { const r = indexedDB.open("streamingfilter", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const tx = (mode, f) => open().then(db => new Promise((res, rej) => { const t = db.transaction("kv", mode), q = f(t.objectStore("kv")); t.oncomplete = () => res(q?.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error); }));
+  return { ok: typeof indexedDB !== "undefined", get: k => tx("readonly", st => st.get(k)), set: (k, v) => tx("readwrite", st => st.put(v, k)), del: k => tx("readwrite", st => st.delete(k)) };
+})();
+let bigIdb = false;
+const bigReady = (async () => {
+  if (!idb.ok) return;
+  try {
+    for (const k of Object.keys(BIG_KEYS)) {
+      const v = await idb.get(k);
+      if (v && typeof v === "object") BIG_KEYS[k](v);
+      if (localStorage.getItem(k) != null) { await idb.set(k, k === "su_cards" ? cardIdx : k === "su_cardvar" ? cardVar : cardWd); localStorage.removeItem(k); }
+    }
+    bigIdb = true;
+  } catch (e) { console.warn("IndexedDB nicht nutzbar", e); }
+})();
+const bigT = {};
+function bigSave(k, v) {
+  clearTimeout(bigT[k]);
+  bigT[k] = setTimeout(() => { if (bigIdb) idb.set(k, v).catch(() => { try { store.set(k, v); } catch {} }); else try { store.set(k, v); } catch {} }, 300);
+}
+async function bigClear() { for (const k of Object.keys(BIG_KEYS)) { clearTimeout(bigT[k]); localStorage.removeItem(k); if (bigIdb) await idb.del(k).catch(() => {}); } }
 var cardKnown = store.get("su_cardknown", null);
 var cardOpt = store.get("su_cardopt", { sort: "person", miss: false });
 var cardTimer = null, cardBusy = false, cardAgain = false, cardIO = null, cardShown = [], cardCur = -1, cardVarQ = [], cardVarRun = 0;
@@ -4148,6 +4222,7 @@ function cardRank(pid, n) {
 }
 async function cardCheck(show) {
   if (!getKey()) return;
+  await bigReady;
   if (cardBusy) { cardAgain = true; return; }
   cardBusy = true;
   try {
@@ -4159,7 +4234,7 @@ async function cardCheck(show) {
         try { cardIdx[k] = await cardEntry(k); } catch {}
         done++; if (live() && need.length > 3) setStatus(`🃏 Lese deine Titel … ${done} / ${need.length}`);
       });
-      store.set("su_cards", cardIdx); store.set("su_cardcoll", cardColl);
+      bigSave("su_cards", cardIdx); store.set("su_cardcoll", cardColl);
     }
     const list = cardList(), ids = list.flatMap(c => c.holo ? [c.id, c.id + "*"] : [c.id]);
     if (cardKnown === null) { cardKnown = ids; store.set("su_cardknown", ids); }   // erster Aufbau: still
@@ -4191,7 +4266,7 @@ async function loadCardVar(pid) {
     nm: act.filter(w => w.type === "movie").length, nt: act.filter(w => w.type === "tv").length, nd: all.filter(w => w.dir).length, y0: ys.length ? Math.min(...ys) : 0,
     kf: [...all].sort((a, b) => (b.votes || 0) - (a.votes || 0)).slice(0, 3).map(w => [w.title, w.year]) };
   const ks = Object.keys(cardVar); if (ks.length > 500) ks.sort((a, b) => cardVar[a].ts - cardVar[b].ts).slice(0, ks.length - 500).forEach(x => delete cardVar[x]);
-  store.set("su_cardvar", cardVar); return cardVar[pid];
+  bigSave("su_cardvar", cardVar); return cardVar[pid];
 }
 function cardTile(c, rank) {
   return `<div class="ccard r${rank}${c.holo ? " holo" : ""}" data-cid="${esc(c.id)}"><div class="cim" ${ph(c.img, imgSz("w185", true))}>${c.img ? "" : "👤"}</div>
@@ -4209,7 +4284,7 @@ function cardMissing(pid, have) {
 var cardQ = "";
 const cardNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 const cardFolded = key => !cardQ && !!(cardOpt.closed || {})[key];
-function cardMatch(c, q) { return !q || cardNorm(c.char + " " + c.name + " " + c.e.t).includes(q); }
+function cardMatch(c, q) { return !q || cardNorm(c.char + " " + c.name + " " + c.e.t + " " + (c.collName || "")).includes(q); }
 function cardGroupHTML(pid, cards, cnt) {
   const rank = cardRank(pid, cnt[pid] || 0), miss = cardMissing(pid, cards), onlyMiss = cardOpt.miss;
   const tot = miss ? cards.length + miss.length : 0;
@@ -4220,15 +4295,16 @@ function cardGroupHTML(pid, cards, cnt) {
     <span class="note">${plural(cnt[pid] || 0, "Titel", "Titel")} gesehen · ${miss ? `${cards.length} von ${tot} Rollen` : "Rollen werden geladen …"}</span></div>
     <div class="cgrid">${tiles || (onlyMiss && miss ? `<div class="note">Alle Rollen gesammelt ✓</div>` : "")}</div>`;
 }
-function loadCards() { ++state.run; $("#more").hidden = true; renderCards(); if (cardKnown === null || cardSources().some(k => cardStale(k, cardIdx[k]))) cardCheck(true).catch(() => {}); }
+async function loadCards() { const run = ++state.run; $("#more").hidden = true; await bigReady; if (run !== state.run) return; renderCards(); if (cardKnown === null || cardSources().some(k => cardStale(k, cardIdx[k]))) cardCheck(true).catch(() => {}); }
 function renderCards() {
   const g = $("#grid"), so = cardOpt.sort, grouped = so === "person" || so === "title" || cardOpt.miss;
   const SORT = { person: "Nach Person", title: "Nach Titel", rare: "Seltenheit", new: "Neueste" };
   g.innerHTML = `<div class="block"><div class="cbar"><div class="seg">${Object.entries(SORT).map(([k, l]) => `<button data-csort="${k}" class="${so === k && !cardOpt.miss ? "on" : ""}">${l}</button>`).join("")}
-    <button data-cmiss class="${cardOpt.miss ? "on" : ""}">? Nur fehlende</button>${grouped ? `<button data-cfoldall id="cFoldAll"></button>` : ""}</div>
+    <button data-cmiss class="${cardOpt.miss ? "on" : ""}">? Nur fehlende</button>${grouped && !cardOpt.wall ? `<button data-cfoldall id="cFoldAll"></button>` : ""}
+    <button data-cwall class="${cardOpt.wall ? "on" : ""}" title="Posterwand: nur Bilder, dicht an dicht">▦ Wand</button><button data-cstat class="${cardOpt.stat ? "on" : ""}" title="Zahlen &amp; Sammelziele">📊</button></div>
     <input id="cQ" type="search" placeholder="🔍 Figur, Person oder Titel suchen …" enterkeyhint="search" value="${esc(cardQ)}"></div>
     <div class="help" data-ex="list">Karten entstehen von selbst aus den Hauptrollen deiner gesehenen Titel. Serien zählen ab 80 % geschaut, Filmreihen erst, wenn alle erschienenen Teile gesehen sind. Je mehr Titel du mit jemandem gesehen hast, desto seltener die Karte (Bronze 3, Silber 8, Gold 15). ✨ Holo ist sehr selten: Titel komplett gesehen, eine der zwei Hauptrollen und mindestens Silber bei der Person. Karte antippen = groß, nochmal = umdrehen. Namen antippen = Gruppe zu- oder aufklappen.</div>
-    <div id="cList"></div></div>`;
+    <div id="cStat"></div><div id="cList"></div></div>`;
   $("#cQ").addEventListener("input", e => { cardQ = e.target.value; renderCardList(); });
   renderCardList();
 }
@@ -4243,6 +4319,14 @@ function renderCardList() {
   const list = q ? all.filter(c => cardMatch(c, q)) : all;
   let html = "";
   cardShown = [];
+  const sb = $("#cStat"); if (sb) sb.innerHTML = cardOpt.stat ? cardStatsHTML(all, cnt) : "";
+  if (cardOpt.wall && list.length) {
+    const sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0);
+    const arr = [...list].sort(so === "new" ? (a, b) => b.ts - a.ts : so === "title" ? (a, b) => b.ts - a.ts || a.k.localeCompare(b.k) : so === "person" ? (a, b) => (cnt[b.pid] || 0) - (cnt[a.pid] || 0) || a.pid - b.pid : (a, b) => sc(b) - sc(a) || b.ts - a.ts);
+    cardShown = arr;
+    g.innerHTML = `<div class="cwall">${arr.map(c => { const r = cardRank(c.pid, cnt[c.pid] || 0); return `<div class="ccard wt r${r}${c.holo ? " holo" : ""}" data-cid="${esc(c.id)}" title="${esc(c.char + " · " + c.name)}"><div class="cim" ${ph(c.img, imgSz("w185", true))}>${c.img ? "" : "👤"}</div></div>`; }).join("")}</div>`;
+    setStatus(`▦ ${plural(arr.length, "Karte", "Karten")} als Wand${q ? ` für „${cardQ.trim()}“` : ""}`); return;
+  }
   if (!list.length) {
     g.innerHTML = q && all.length ? `<div class="help">Keine Karte zu „${esc(cardQ)}“.</div>` : `<div class="help">Noch keine Karten. Markiere Titel als 👁 gesehen oder hake Folgen ab – dann tauchen hier die Hauptrollen auf.</div>`;
     setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy ? "🃏 Lese deine Titel …" : "🃏 Noch keine Karten"); cardFoldBtn(); return;
@@ -4271,6 +4355,33 @@ function renderCardList() {
     g.querySelectorAll(".cgrp[data-cpid]").forEach(el => cardIO.observe(el));
   }
 }
+// 📊 Karten-Statistik + 🏅 Sammelziele
+function cardStatsHTML(all, cnt) {
+  if (!all.length) return "";
+  const byP = new Map(); all.forEach(c => byP.set(c.pid, [...(byP.get(c.pid) || []), c]));
+  const rk = [0, 0, 0, 0]; all.forEach(c => rk[cardRank(c.pid, cnt[c.pid] || 0)]++);
+  const holo = all.filter(c => c.holo).length, pr = [...byP.keys()].map(p => cardRank(p, cnt[p] || 0));
+  const full = [...byP.entries()].filter(([p, cs]) => { const m = cardMissing(p, cs); return m && !m.length && cs.length >= 2; }).length;
+  const titles = new Set(all.flatMap(c => c.ks || [c.k])).size;
+  const top = [...byP.entries()].sort((a, b) => (cnt[b[0]] || 0) - (cnt[a[0]] || 0)).slice(0, 3);
+  const newest = [...all].sort((a, b) => b.ts - a.ts).slice(0, 3);
+  const goal = (ic, name, have, need) => { const p = Math.min(1, have / need), ok = have >= need;
+    return `<div class="cgoal${ok ? " ok" : ""}"><span>${ok ? "✅" : ic}</span><div><b>${name}</b><div class="bar"><i style="width:${(p * 100).toFixed(0)}%"></i></div></div><span class="note">${Math.min(have, need)}/${need}</span></div>`; };
+  const nextN = n => [10, 25, 50, 100, 250, 500, 1000].find(x => x > n) || n;
+  return `<div class="panel cstat"><h3>📊 Deine Sammlung</h3>
+    <div class="cst">${[[all.length, "Karten"], [byP.size, "Personen"], [titles, "Titel"], [holo, "✨ Holo"]].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    <div class="cst">${[3, 2, 1, 0].map(r => `<div class="r${r}"><b>${rk[r]}</b><span>${CARD_RANK[r]}</span></div>`).join("")}</div>
+    <div class="cl"><span>Am meisten gesehen</span><span>${top.map(([p, cs]) => `${esc(cs[0].name)} (${cnt[p] || 0})`).join(" · ")}</span></div>
+    <div class="cl"><span>Zuletzt neu</span><span>${newest.map(c => esc(c.char)).join(" · ")}</span></div>
+    <h3 style="margin-top:12px">🏅 Sammelziele</h3>
+    ${goal("🃏", `${nextN(all.length)} Karten`, all.length, nextN(all.length))}
+    ${goal("🥉", "5 Personen auf Bronze", pr.filter(r => r >= 1).length, 5)}
+    ${goal("🥈", "3 Personen auf Silber", pr.filter(r => r >= 2).length, 3)}
+    ${goal("🥇", "Eine Person auf Gold", pr.filter(r => r >= 3).length, 1)}
+    ${goal("✨", "Erste Holo-Karte", holo, 1)}
+    ${goal("🧩", "Alle bekannten Rollen einer Person", full, 1)}
+  </div>`;
+}
 function cardQueueVar(pid, el) {
   cardVarQ.push([pid, el]);
   const run = () => {
@@ -4288,6 +4399,8 @@ $("#grid").addEventListener("click", e => {
   if (state.view !== "people" || !state.pcards) return;
   const so = e.target.closest("[data-csort]");
   if (so) { cardOpt.sort = so.dataset.csort; cardOpt.miss = false; store.set("su_cardopt", cardOpt); renderCards(); return; }
+  if (e.target.closest("[data-cwall]")) { cardOpt.wall = !cardOpt.wall; store.set("su_cardopt", cardOpt); renderCards(); return; }
+  if (e.target.closest("[data-cstat]")) { cardOpt.stat = !cardOpt.stat; store.set("su_cardopt", cardOpt); renderCards(); return; }
   if (e.target.closest("[data-cmiss]")) { cardOpt.miss = !cardOpt.miss; store.set("su_cardopt", cardOpt); renderCards(); return; }
   const fh = e.target.closest("[data-cfold]");
   if (fh) {
@@ -4410,7 +4523,7 @@ async function cardWD(k, pid, onEach) {
 function cardWdSave() {
   const ks = Object.keys(cardWd);
   if (ks.length > 450) ks.sort((a, b) => cardWd[a].ts - cardWd[b].ts).slice(0, ks.length - 450).forEach(x => delete cardWd[x]);
-  store.set("su_cardwd", cardWd);
+  bigSave("su_cardwd", cardWd);
 }
 async function cardTmdbExtra(c) {
   const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + c.id;
@@ -5131,7 +5244,7 @@ function restoreBackup(text) {
   localStorage.removeItem("su_tmdbSync");
   location.reload();
 }
-$("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); localStorage.setItem("su_lastbackup", String(Date.now())); });
+$("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); localStorage.setItem("su_lastbackup", String(Date.now())); $("#bkNag").hidden = true; });
 $("#bkCopy").addEventListener("click", async () => {
   const t = backupText();
   try { await navigator.clipboard.writeText(t); $("#bkCopy").textContent = "✓ Kopiert"; localStorage.setItem("su_lastbackup", String(Date.now())); }
@@ -6256,6 +6369,19 @@ async function checkEpisodes() {
   }
   saveProgress(); store.set("su_watch", watch);
 }
+// 💾 Sichtbare Erinnerung beim Start: alle 30 Tage, „Später“ = 7 Tage Ruhe
+function backupNag() {
+  if (!state.opts.notify?.backup) return;
+  const n = Object.keys(watch).length + Object.keys(seen).length + Object.keys(progress).length; if (n < 3) return;
+  const last = Number(localStorage.getItem("su_lastbackup") || 0), since = Number(localStorage.getItem("su_since") || Date.now());
+  const days = Math.floor((Date.now() - (last || since)) / 86400000);
+  if (days < 30 || Date.now() < Number(localStorage.getItem("su_bknagsnooze") || 0)) return;
+  $("#bkNagT").innerHTML = last ? `💾 Letzte Sicherung vor <b>${days} Tagen</b>.` : `💾 Noch nie gesichert – <b>${n} Einträge</b> liegen nur in diesem Browser.`;
+  $("#bkNag").hidden = false;
+}
+$("#bkNagGo").addEventListener("click", () => { $("#bkNag").hidden = true; $("#bkDownload").click(); toast("💾 Sicherung heruntergeladen"); });
+$("#bkNagLater").addEventListener("click", () => { $("#bkNag").hidden = true; localStorage.setItem("su_bknagsnooze", String(Date.now() + 7 * 864e5)); });
+setTimeout(backupNag, 5000);
 function checkBackupReminder() {
   if (!state.opts.notify.backup) return;
   const n = Object.keys(watch).length + Object.keys(seen).length + Object.keys(progress).length;
@@ -6676,7 +6802,7 @@ $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.che
 $("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
 $("#cardReset").addEventListener("click", async () => {
   if (!await askDanger("Karten neu einlesen?", "<ul><li>Der Zwischenspeicher der Sammelkarten (Besetzungen, Wikidata, Bilder) wird gelöscht.</li><li>Gesehenes, Fortschritt und Bewertungen bleiben.</li><li>Die Karten entstehen danach neu – ohne „Neue Karte“-Meldungen.</li></ul>", "Neu einlesen")) return;
-  ["su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_cardknown"].forEach(k => localStorage.removeItem(k));
+  ["su_cardcoll", "su_cardknown"].forEach(k => localStorage.removeItem(k)); await bigClear();
   cardIdx = {}; cardVar = {}; cardWd = {}; cardColl = {}; cardKnown = null;
   toast("🃏 Karten werden neu eingelesen …"); await cardCheck(true).catch(() => {});
   toast(`🃏 Fertig – ${plural(cardList().length, "Karte", "Karten")}`);
@@ -8163,12 +8289,15 @@ async function storageReport() {
   const rest = all.filter(k => k.startsWith("su_") && !used.has(k));
   const rows = [...G.map(([n, ks, c, u]) => ({ n, b: ks.reduce((a, k) => a + size(k), 0), c: c ? cnt(c) : null, u })), { n: "⚙ Einstellungen, Schlüssel & Kleinkram", b: rest.reduce((a, k) => a + size(k), 0) }].filter(r => r.b);
   const lsTot = rows.reduce((a, r) => a + r.b, 0), LIM = 5 * 1024 * 1024;
+  await bigReady;
+  const bigB = bigIdb ? [cardIdx, cardVar, cardWd].reduce((a, o) => a + JSON.stringify(o).length, 0) : 0;
   let cache = []; try { for (const ck of await caches.keys()) { const c = await caches.open(ck), reqs = await c.keys(); let b = 0; for (const rq of reqs) { const r = await c.match(rq); try { b += (await r.clone().blob()).size; } catch {} } cache.push({ n: ck, f: reqs.length, b }); } } catch {}
   let est = null; try { est = await navigator.storage?.estimate?.(); } catch {}
   const max = Math.max(1, ...rows.map(r => r.b));
   box.innerHTML = `<div class="stg">
     <h4>📦 Deine Daten · ${kb(lsTot)} von ca. 5 MB</h4><span class="note" style="grid-column:1/-1">Der Browser gibt jeder Webseite bzw. Web-App ca. 5 MB für solche Daten – das ist nicht der Speicher deines Handys.</span><div class="bar"><i style="width:${Math.min(100, lsTot / LIM * 100).toFixed(1)}%"></i></div>
     ${rows.map(r => `<span>${esc(r.n)}${r.c != null ? ` <span class="note">· ${r.c} ${r.u}</span>` : ""}</span><b>${r.b < 1024 ? "< 1 KB" : kb(r.b)}</b><div class="bar"><i style="width:${(r.b / max * 100).toFixed(1)}%"></i></div>`).join("")}
+    ${bigB ? `<h4>🗄 Karten-Zwischenspeicher (IndexedDB, ohne 5-MB-Grenze)</h4><span>🃏 Besetzungen, Wikidata, Rollen <span class="note">· ${Object.keys(cardIdx).length} Titel, ${Object.keys(cardWd).length} Einträge</span></span><b>${kb(bigB)}</b>` : ""}
     <h4>📲 App-Dateien für den Offline-Start</h4>
     ${cache.length ? cache.map(c => `<span>${esc(c.n)} <span class="note">· ${c.f} Dateien</span></span><b>${kb(c.b)}</b>`).join("") : `<span class="note">keine</span><span></span>`}
     <h4>🖼 Bilder</h4><span class="note" style="grid-column:1/-1">Poster & Titelbilder speichert der Browser selbst zwischen und räumt sie auch selbst auf. Die genaue Größe gibt er nicht heraus.</span>
@@ -8505,6 +8634,12 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.3": ["⚡ Merkliste startet sofort: erst die Liste vom letzten Mal, die Verfügbarkeit wird im Hintergrund geprüft",
+    "🃏 ▦ Wand: alle Karten als dichte Bilderwand · 📊 Deine Sammlung mit Zahlen und 🏅 Sammelzielen",
+    "🃏 Im Titel-Fenster: „🃏 N Karten“ springt direkt zu den Karten aus diesem Titel",
+    "🗓 Statistik: die letzten 30 Tage im Vergleich zu davor – Stunden, Folgen, Filme, Top-Serie, neue Genres",
+    "💾 Sicherungs-Erinnerung jetzt als Hinweis unten mit „⬇ Jetzt sichern“ (alle 30 Tage, „Später“ = 7 Tage Ruhe)",
+    "🗄 Große Karten-Daten liegen jetzt in IndexedDB – mehr Platz, die 5-MB-Grenze bleibt frei für deine Listen"],
   "4.2.2": ["🃏 Rückseite: „Mit dir gesehen“ als Liste – ein Titel pro Zeile mit Jahr"],
   "4.2.1": ["🃏 Filmreihen: eine Karte pro Figur für die ganze Reihe (z. B. Hagrid – Harry Potter Filmreihe, 2001–2011, 8 Filme) mit Gesamtlaufzeit",
     "🃏 Rückseite: Abweichungen fallen auf – Gestorben mit † und grauem Porträt, Preise für genau diese Rolle mit ★",

@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.3 – Schneller, sicherer, mehr Karten
+- **⚡ Merkliste startet sofort:** Bei großen Merklisten (400+ Titel) fragt die App für jeden Titel Verfügbarkeit und Details bei TMDB ab – das dauerte ein paar Sekunden. Jetzt erscheint sofort die Liste vom letzten Mal („⚡ Merkliste vom letzten Mal – prüfe …“), die frische Prüfung läuft im Hintergrund und ersetzt sie dann.
+- **🗄 IndexedDB:** Die großen Karten-Zwischenspeicher (Besetzungen, Wikidata, Rollen) und der Merkliste-Schnellstart liegen jetzt in IndexedDB statt in localStorage. Beides liegt im Browser auf deinem Gerät; IndexedDB hat aber keine 5-MB-Grenze. Beim ersten Start ziehen die Daten automatisch um. Der Speicher-Check zeigt die neue Zeile „🗄 Karten-Zwischenspeicher“.
+- **🃏 ▦ Wand:** Alle Karten als dichte Bilderwand, Rahmenfarbe = Seltenheit. Antippen öffnet die Karte.
+- **🃏 📊 Deine Sammlung:** Karten, Personen, Titel, Holo, Verteilung Gold/Silber/Bronze/Normal, am meisten gesehen, zuletzt neu – plus **🏅 Sammelziele** mit Fortschrittsbalken (nächste Karten-Marke, 5× Bronze, 3× Silber, 1× Gold, erste Holo, alle Rollen einer Person).
+- **🃏 Karten im Titel-Fenster:** „🃏 N Karten“ neben Ensemble-Radar und Pfad springt direkt zu den Karten dieses Titels (bei Filmreihen zur ganzen Reihe).
+- **🗓 Letzte 30 Tage:** Neues Feld oben in der Statistik – Stunden, Folgen, Filme, Titel mit ▲/▼ zum Monat davor, meistgeschaute Serie, Top-Genre und neu dazugekommene Genres, 5-Sterne-Titel.
+- **💾 Sicherungs-Erinnerung:** Nach 30 Tagen ohne Sicherung erscheint unten ein Hinweis mit „⬇ Jetzt sichern“ (lädt direkt herunter) und „Später“ (7 Tage Ruhe). Abschaltbar wie bisher über die Benachrichtigungen.
+
+---
+
 ## v4.2.2 – Liste statt Textblock
 - **🃏 Rückseite:** „Mit dir gesehen“ ist jetzt eine Liste – ein Titel pro Zeile, das Jahr rechts. Bis zu 8 Titel, danach „+ N weitere“.
 
