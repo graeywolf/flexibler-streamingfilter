@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.8 – FSK genau / bis / ab, Sonnensystem nach FSK
+- **🔞 FSK-Knopf (Entdecken):**
+  - Gilt jetzt für **Filme und Serien**. TMDB kann inzwischen auch Serien nach deutscher Freigabe filtern.
+  - Standard ist **genau diese Stufe**: „FSK 12“ zeigt nur Titel ab 12, nicht mehr alles bis 12.
+  - **Lange drücken** öffnet ein kleines Menü mit kurzer Erklärung: **= genau** · **≤ bis einschließlich** · **≥ ab dieser Stufe**. Der Knopf zeigt dann „FSK 12“, „FSK ≤12“ oder „FSK ≥12“.
+  - Durchschalten: aus → 0 → 6 → 12 → 16 → **18**.
+- **🌞 Sonnensystem:** Neue Gruppe **„🔞 FSK“**. Alle Titel der Person oder des Studios hängen an Monden für FSK 0, 6, 12, 16, 18 und „ohne FSK“, aufsteigend sortiert. Die Freigaben werden beim ersten Umschalten nachgeladen.
+- **⏱ Fußzeile:** „⏱ 30 h Entwicklung seit 18.12.2026“.
+
+---
+
 ## v4.7.2 – Kennst du aus: Jahre rechtsbündig
 - **🃏 Rückseite „Kennst du aus“:** In den geteilten Zeilen steht das Jahr jeder Hälfte jetzt rechtsbündig am Ende, wie bei den ganzen Zeilen. Ein senkrechter Strich trennt die beiden Hälften.
 

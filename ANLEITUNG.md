@@ -47,7 +47,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne) |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
 | 📅 / ★ | Zeitraum (Erscheinungsdatum) und Mindestbewertung (bis ★ 9+) |
-| FSK | Altersfreigabe für Filme: aus → ≤ 0 → ≤ 6 → ≤ 12 → ≤ 16 |
+| FSK | Altersfreigabe für Filme & Serien: aus → 0 → 6 → 12 → 16 → 18. Standard: genau diese Stufe. Lange drücken: = genau / ≤ bis / ≥ ab |
 | 🌐 Alle | Auch Titel zeigen, die nicht auf deinen Diensten laufen |
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
 | 📋 | Im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel |
