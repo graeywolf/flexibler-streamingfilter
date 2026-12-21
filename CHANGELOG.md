@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.4 – Übersichtlich-Modus
+- **🧭 Übersichtlich-Modus** (⚙ → 🧭, Standard an). Alles, was die Bedienung umbaut, hängt an diesem Schalter – aus = die App ist wieder so, wie sie bis 4.3 gewachsen ist:
+  - **Umschaltleiste** unter den Reitern 🔥/🎬/🏢 („🔥 Trends | 🎬 Kino | 🏢 Studios & Sender“) und 👤/🃏 („👤 Personen | 🃏 Sammelkarten“). Nochmal auf den Reiter tippen geht weiterhin.
+  - **Sprungleiste** oben in der Statistik: ein Knopf pro Feld (Letzte 30 Tage, Seh-Jahr, Leben in Filmen, Radar, Filmwelt …). Neue Felder kommen automatisch dazu.
+- **🧭 Alles auf einen Blick** (ⓘ, immer da): jede Funktion mit Fundort und „hinbringen ›“ – öffnet den Reiter oder das Fenster direkt. Verschiebt nichts.
+- **🃏 Vorderseite:** Kennt Wikidata die Figur nicht, füllt TMDB auf: „Zum Film / Zur Serie / Zur Reihe“ mit Genre, Slogan, Regie bzw. Idee von, Studio bzw. Sender, Land und Schlagwörtern (die gibt es bei TMDB nur auf Englisch).
+
+---
+
 ## v4.3 – Schneller, sicherer, mehr Karten
 - **⚡ Merkliste startet sofort:** Bei großen Merklisten (400+ Titel) fragt die App für jeden Titel Verfügbarkeit und Details bei TMDB ab – das dauerte ein paar Sekunden. Jetzt erscheint sofort die Liste vom letzten Mal („⚡ Merkliste vom letzten Mal – prüfe …“), die frische Prüfung läuft im Hintergrund und ersetzt sie dann.
 - **🗄 IndexedDB:** Die großen Karten-Zwischenspeicher (Besetzungen, Wikidata, Rollen) und der Merkliste-Schnellstart liegen jetzt in IndexedDB statt in localStorage. Beides liegt im Browser auf deinem Gerät; IndexedDB hat aber keine 5-MB-Grenze. Beim ersten Start ziehen die Daten automatisch um. Der Speicher-Check zeigt die neue Zeile „🗄 Karten-Zwischenspeicher“.

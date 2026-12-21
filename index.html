@@ -590,6 +590,15 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v4.0 Sammelkarten */
+  .subtabs { display: flex; gap: 6px; margin: 6px 0 0; }
+  .subtabs button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: 13px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .subtabs button.on { background: var(--accent, #4aa3ff); color: #08111f; border-color: transparent; font-weight: 600; }
+  .sjump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .sjump button { font-size: 12px; padding: 4px 10px; border-radius: 999px; }
+  .goall { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; margin: 4px 0 10px; }
+  .goall h4 { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+  .goall span small { display: block; color: var(--muted); font-size: 11px; }
+  .goall button { font-size: 12px; padding: 3px 9px; }
   #bkNag { position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     background: #232835; border: 1px solid var(--accent, #4aa3ff); border-radius: 12px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.5); font-size: 13px; }
   #bkNag[hidden] { display: none; }
@@ -1117,6 +1126,7 @@
     <button data-view="worth" data-help="Lohnt sich ein Monat bei einem Dienst, den du gerade nicht hast?">Abo-Check</button>
     <button data-view="stats" data-help="Deine Zahlen: geschaute Zeit, Lieblingsgenres, Bewertungen.">Statistik</button>
   </div>
+  <div class="subtabs" id="subTabs" hidden></div>
 
   <div class="row2">
     <div class="seg" id="typeSeg">
@@ -1361,6 +1371,10 @@
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
+    </details>
+    <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
+      <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: an)</span></label>
+      <div class="help" data-ex="set">An: unter 🔥/🎬/🏢 und 👤/🃏 erscheint eine Umschaltleiste, die Statistik hat oben eine Sprungleiste. Aus: alles wie bis Version 4.3 – umschalten nur durch nochmaliges Antippen des Reiters. „🧭 Alles auf einen Blick“ in ⓘ gibt es immer.</div>
     </details>
     <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
       <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
@@ -1722,7 +1736,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.3";
+const VERSION = "4.4";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3145,6 +3159,7 @@ async function loadStats() {
   const sy = new Date().getMonth() === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
   const radar = radarHTML(items);
   box.innerHTML = `
+    <div class="sjump" id="sJump"></div>
     ${storyCount(sy) ? `<button class="storybtn" data-story="${sy}"><span>✨</span><span><b>Dein Jahr ${sy}</b><small>als Story ansehen</small></span><span>›</span></button>` : ""}
     <div class="tiles">
       <div class="tile"><div class="v">${items.length}</div><div class="l">gesehen · ${movies.length} Filme, ${shows.length} Serien</div></div>
@@ -3170,6 +3185,7 @@ async function loadStats() {
     </div>
     ${best.length ? `<div class="panel"><h3>Deine Lieblinge</h3><div class="grid mini">${best.map(s => cardHTML({ ...s, genres: s.genreIds || [] }, null, starsHTML(keyOf(s.type, s.id), s.rating))).join("")}</div></div>` : ""}`;
   box.querySelectorAll(".hmwrap, .tl").forEach(w => (w.scrollLeft = w.scrollWidth));
+  statJump();
   setStatus(`Statistik · ${typeName(state.type)}`);
 }
 
@@ -3940,6 +3956,7 @@ function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
   $("#optCardDeath").checked = !!state.opts.cardDeath;
+  $("#optTidy").checked = tidy();
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
   $$("#exSub [data-exa]").forEach(c => { c.checked = !(state.opts.exOff || {})[c.dataset.exa]; });
 }
@@ -4526,8 +4543,15 @@ function cardWdSave() {
   bigSave("su_cardwd", cardWd);
 }
 async function cardTmdbExtra(c) {
-  const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + c.id;
+  const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + c.id, kx = "x" + c.k;
   const jobs = [];
+  if (!cardWd[kx] || Date.now() - cardWd[kx].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}`, { language: LANG, append_to_response: t === "movie" ? "keywords,credits" : "keywords" }, true).then(d => {
+    const land = (() => { try { const dn = new Intl.DisplayNames(["de"], { type: "region" }); return (d.origin_country || (d.production_countries || []).map(x => x.iso_3166_1)).slice(0, 2).map(x => dn.of(x)); } catch { return []; } })();
+    cardWd[kx] = { ts: Date.now(), g: (d.genres || []).slice(0, 3).map(x => x.name), tag: d.tagline || "",
+      by: t === "movie" ? (d.credits?.crew || []).filter(x => x.job === "Director").slice(0, 2).map(x => x.name) : (d.created_by || []).slice(0, 2).map(x => x.name),
+      net: (t === "tv" ? d.networks : d.production_companies || []).slice(0, 2).map(x => x.name), land,
+      kw: ((d.keywords?.keywords || d.keywords?.results) || []).slice(0, 5).map(x => x.name) };
+  }).catch(() => {}));
   if (!cardWd[kp] || cardWd[kp].bio === undefined || Date.now() - cardWd[kp].ts > 60 * 864e5) jobs.push(tmdb(`/person/${c.pid}`, { language: LANG }, true).then(async p => {
     let bio = p.biography || "";
     bio = bio.replace(/\s+/g, " ").trim(); if (bio.length > 300) { const cut = bio.slice(0, 300), i = cut.lastIndexOf(". "); bio = (i > 120 ? cut.slice(0, i + 1) : cut + " …"); }
@@ -4547,6 +4571,13 @@ function wdWorks(arr, n = 4) {
     return k ? `<button class="lnk" data-ck="${k}">${seen[k] ? "✓ " : ""}${esc(x.l)}</button>` : esc(x.l);
   }).join(", ");
 }
+// Wenn Wikidata nichts zur Figur kennt: Infos zum Titel von TMDB (gibt es für jeden Titel)
+function cardTitleInfo(c) {
+  const x = cardWd["x" + c.k]; if (!x) return "";
+  const tv = c.k.startsWith("tv:"), j = a => (a || []).map(esc).join(", ");
+  const rows = [cl("Genre", j(x.g)), cl("Slogan", x.tag ? "„" + esc(x.tag) + "“" : ""), cl(tv ? "Idee von" : "Regie", j(x.by)), cl(tv ? "Sender" : "Studio", j(x.net)), cl("Land", j(x.land)), cl("Schlagwörter", j(x.kw))].join("");
+  return rows ? `<div class="csec"><h4>${c.collName ? "Zur Reihe" : tv ? "Zur Serie" : "Zum Film"}</h4>${rows}</div>` : "";
+}
 function cardFrontHTML(c, wd, rank) {
   const e = c.e, w = wd?.w?.f, ch = wd?.c?.f, tp = cardWd["t" + c.pid], scene = cardWd["i" + c.id]?.path;
   const img = scene || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
@@ -4565,7 +4596,7 @@ function cardFrontHTML(c, wd, rank) {
   return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
     <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
     <div class="cscene" ${bg}></div>
-    ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
+    ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${wd && !figur ? cardTitleInfo(c) : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
     <div class="cst">${st.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
 }
 function cardBackHTML(c, wd, rank, cnt) {
@@ -5470,6 +5501,10 @@ function renderNav() {
   $("#typeSeg").hidden = v === "people";
   // Kino (nur Filme) und Studio-Übersicht brauchen keinen Filme/Serien-Umschalter – Platz bleibt, damit nichts springt
   $("#typeSeg").style.visibility = (v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio))) ? "hidden" : "";
+  const st = $("#subTabs"), subOn = tidy() && (v === "more" || v === "people");
+  st.hidden = !subOn;
+  if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios &amp; Sender" }[m]}</button>`).join("")
+    : `<button data-sub="p" class="${state.pcards ? "" : "on"}">👤 Personen</button><button data-sub="c" class="${state.pcards ? "on" : ""}">🃏 Sammelkarten</button>`;
   $("#tabMore").innerHTML = ["trend", "kino", "studio"].map(m => `<span class="mo${v === "more" && state.more === m ? " on" : ""}">${MORE_EMO[m]}</span>`).join('<span class="sl">/</span>');
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
@@ -5588,6 +5623,15 @@ function loadView(reset = true) {
   if (state.view === "stats") return loadStats();
 }
 
+// 🧭 Übersichtlich-Modus (Standard an) – aus = Bedienung wie bis 4.3
+const tidy = () => state.opts.tidy !== false;
+$("#subTabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-sub]"); if (!b) return;
+  const x = b.dataset.sub;
+  if (state.view === "more") { if (state.more === x && !state.studio) return; state.more = x; state.studio = null; }
+  else { const want = x === "c"; if (state.pcards === want) return; state.pcards = want; }
+  renderNav(); loadView(true);
+});
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.view === "more" && state.view === "more") {   // 🔥/🎬/🏢 nochmal antippen = weiterschalten
@@ -5596,9 +5640,9 @@ $("#tabs").addEventListener("click", e => {
     toast(MORE_LABEL[state.more]);
   } else if (b.dataset.view === "people" && state.view === "people") {   // 👤 nochmal antippen = 🃏 Sammelkarten
     state.pcards = !state.pcards; toast(state.pcards ? "🃏 Deine Sammelkarten" : "👤 Personen");
-  } else if (b.dataset.view === "people" && !localStorage.getItem("su_cardhint")) {
+  } else if (b.dataset.view === "people" && !tidy() && !localStorage.getItem("su_cardhint")) {
     localStorage.setItem("su_cardhint", "1"); setTimeout(() => toast("Tipp: Nochmal 👤 antippen öffnet deine 🃏 Sammelkarten"), 600);
-  } else if (b.dataset.view === "more" && !localStorage.getItem("su_morehint")) {
+  } else if (b.dataset.view === "more" && !tidy() && !localStorage.getItem("su_morehint")) {
     localStorage.setItem("su_morehint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios"), 600);
   }
   state.view = b.dataset.view; renderNav(); loadView(true);
@@ -6800,6 +6844,7 @@ $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.c
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
 $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.checked; saveOpts(); });
 $("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
+$("#optTidy").addEventListener("change", e => { state.opts.tidy = e.target.checked; saveOpts(); renderNav(); if (state.view === "stats") loadView(false); });
 $("#cardReset").addEventListener("click", async () => {
   if (!await askDanger("Karten neu einlesen?", "<ul><li>Der Zwischenspeicher der Sammelkarten (Besetzungen, Wikidata, Bilder) wird gelöscht.</li><li>Gesehenes, Fortschritt und Bewertungen bleiben.</li><li>Die Karten entstehen danach neu – ohne „Neue Karte“-Meldungen.</li></ul>", "Neu einlesen")) return;
   ["su_cardcoll", "su_cardknown"].forEach(k => localStorage.removeItem(k)); await bigClear();
@@ -7931,6 +7976,17 @@ function pathAct(a, b) {
   if (a === "popen") pathOpen(P.trail[P.trail.length - 1]);
 }
 $("#stats").addEventListener("click", e => { if (e.target.closest("[data-uni]")) openUniverse(); });
+// Sprungleiste: aus den Überschriften der Felder gebaut (neue Felder kommen automatisch dazu)
+function statJump() {
+  const j = $("#sJump"); if (!j) return;
+  if (!tidy()) { j.innerHTML = ""; j.hidden = true; return; }
+  const hs = [...$("#stats").querySelectorAll(".panel > h3")];
+  j.hidden = hs.length < 3;
+  j.innerHTML = hs.map((h, i) => { h.id = h.id || "sj" + i; const t = h.textContent.trim().replace(/\s*\(.*$/, ""); const m = /^(\S+)\s+(.*)$/.exec(t);
+    const lab = m ? m[1] + " " + m[2].replace(/^(Dein(e[rs]?)?|Deine|Wo du|Was du)\s+/i, "").split(/\s+/).slice(0, 3).join(" ") : t; return `<button class="small" data-sj="${h.id}">${esc(lab)}</button>`; }).join("");
+}
+$("#stats").addEventListener("click", e => { const b = e.target.closest("[data-sj]"); if (!b) return; const h = document.getElementById(b.dataset.sj); if (!h) return;
+  const top = h.closest(".panel").getBoundingClientRect().top + scrollY - ($("#nav").getBoundingClientRect().height || 0) - 8; scrollTo({ top, behavior: "smooth" }); });
 
 // 🧭 Stimmungs-Kompass: x = leicht ↔ schwer, y = ruhig ↔ spannend. Jedes Genre hat einen Platz im Feld,
 // ein Titel liegt im Mittel seiner Genres. Tippen sucht passende Titel auf deinen Diensten und zeigt sie als Punkte im Feld.
@@ -8634,6 +8690,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.4": ["🧭 Übersichtlich-Modus (⚙, Standard an): Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste oben in der Statistik – aus = alles wie bis 4.3",
+    "🧭 ⓘ → „Alles auf einen Blick“: jede Funktion mit Fundort und „hinbringen“",
+    "🃏 Vorderseite: kennt Wikidata die Figur nicht, steht „Zum Film/Zur Serie/Zur Reihe“ mit Genre, Slogan, Regie bzw. Idee, Studio bzw. Sender, Land und Schlagwörtern"],
   "4.3": ["⚡ Merkliste startet sofort: erst die Liste vom letzten Mal, die Verfügbarkeit wird im Hintergrund geprüft",
     "🃏 ▦ Wand: alle Karten als dichte Bilderwand · 📊 Deine Sammlung mit Zahlen und 🏅 Sammelzielen",
     "🃏 Im Titel-Fenster: „🃏 N Karten“ springt direkt zu den Karten aus diesem Titel",
@@ -8841,6 +8900,40 @@ const IDEAS = [
 ];
 const ideasHTML = () => `<div class="ideas"><p class="help">Was noch kommen könnte – und warum es (noch) nicht drin ist. Antippen zeigt mehr.</p>${IDEAS.map(([ic, t, st, why, hk]) =>
   `<details><summary>${ic} ${t} <span class="st">${st}</span></summary><p>${why}</p><p>${hk}</p></details>`).join("")}</div>`;
+// 🧭 Verzeichnis aller Funktionen: wo sie liegen + „hinbringen“ (verschiebt nichts)
+const GO = {
+  trend: () => { state.view = "more"; state.more = "trend"; state.studio = null; }, kino: () => { state.view = "more"; state.more = "kino"; state.studio = null; },
+  studio: () => { state.view = "more"; state.more = "studio"; state.studio = null; }, people: () => { state.view = "people"; state.pcards = false; },
+  cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
+  stats: () => { state.view = "stats"; },
+};
+const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), opti: () => openOpti(),
+  uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
+  backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy") };
+function allAtGlanceHTML() {
+  const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
+  return `<div class="goall">
+    <h4>Reiter</h4>
+    ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts", "studio")}
+    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · ▦ Wand · 📊 Sammlung", "cards")}
+    ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand", "seen")}
+    ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
+    <h4>Kopfzeile</h4>
+    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}
+    ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
+    <h4>Extra-Fenster</h4>
+    ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
+    ${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
+    <h4>Im Titel-Fenster</h4>
+    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap", "bei Serien, unter der Beschreibung")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
+    <h4>Im Personen-Fenster</h4>
+    ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
+    <h4>Lange drücken</h4>
+    ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
+    <h4>Einstellungen</h4>
+    ${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}
+  </div>`;
+}
 function openHelp() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>ⓘ So funktioniert's</h2>
@@ -8853,6 +8946,7 @@ function openHelp() {
       "<b>Gesehen</b> – alles Geschaute mit deinen Sternen, filter- und sortierbar",
       "<b>Abo-Check</b> – lohnt sich ein Monat bei einem Dienst, den du nicht hast?",
       "<b>Statistik</b> – geschaute Zeit, Lieblingsgenres, Bewertungen"]))}
+    ${helpSec("🧭 Alles auf einen Blick", allAtGlanceHTML())}
     ${helpSec("🔣 Symbole", `<div class="symtab">
       <b>🔍</b><span>Titel oder Person suchen</span>
       <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
@@ -8925,6 +9019,8 @@ $("#btnHelp").addEventListener("click", openHelp);
 $("#helpDlg").addEventListener("click", e => {
   if (e.target.id === "helpDlg" || e.target.closest("[data-hclose]")) { $("#helpDlg").close(); return; }
   if (e.target.closest("#welcomeGo")) { $("#helpDlg").close(); openSettings(); return; }
+  const go = e.target.closest("[data-go]")?.dataset.go;
+  if (go) { $("#helpDlg").close(); if (GO[go]) { GO[go](); renderNav(); loadView(true); scrollTo({ top: 0 }); } else GO_FN[go]?.(); return; }
   if (e.target.closest("#helpWelcome")) { showWelcome(); return; }
   if (e.target.closest("#whatsHelp")) openHelp();
   if (e.target.closest("#helpSupport")) openSupport();

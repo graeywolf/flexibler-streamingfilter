@@ -66,6 +66,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
 | 🗓 Letzte 30 Tage | Oben in der Statistik: was du im letzten Monat geschaut hast, ▲/▼ im Vergleich zum Monat davor |
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
+| 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
+| 🧭 Alles auf einen Blick | ⓘ → jede Funktion mit Fundort und „hinbringen“ |
 | ⏱ Zeit / 🎭 Stimmung | In der Merkliste: nur Titel, die in die Zeit passen (Serien: Folgenlänge) oder zur Stimmung passen. 🎭 einschalten unter ⚙ → 🎨 |
 | ⚠ Weg | In der Merkliste: gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben |
 | ▶ Weiterschauen | Oben in Entdecken: nächste Folge jeder angefangenen Serie, antippen klappt auf, ✓ hakt ab |
