@@ -24,3 +24,18 @@
 ## Grundsätze
 - Jeder Nutzer holt sich seinen **eigenen TMDB-Schlüssel**, kein geteilter Schlüssel.
 - Keine Schlüssel und keine persönlichen Daten in Dateien oder Commits.
+
+## Gemerkt, noch nicht umgesetzt (Stand 4.0.1)
+- [ ] **Fenster-Reihenfolge:** Pfad und Serien-Netz öffnen sich manchmal *unter* einem schon offenen Fenster (z. B. Karte → Person → Sonnensystem → Titel → Pfad). Das zuletzt geöffnete Fenster muss immer ganz oben liegen.
+- [ ] **Eigene Listen löschen:** Es gibt keinen Knopf dafür. Idee: lange drücken → Löschen, mit Rückfrage („enthält N Titel“).
+- [ ] **Gesehen:** Knöpfe „Neu“ und „Bald“ wie in der Merkliste.
+- [ ] **❤ Favoriten:** In Merkliste und Gesehen lange drücken → Herz. Favoriten stehen ganz oben, Kategorie-Filter gelten weiter. In der Merkliste auch vorne bei „Als Nächstes“.
+- [ ] **Entwickler-Option:** Wikidata-Link bei der Person neben den anderen zwei Links (umschaltbar).
+- [ ] **Titel-Universum:** Knoten sollen sich stärker abstoßen, damit kein Haufen in der Mitte entsteht.
+- [ ] **Sammelkarten – Freischalten:**
+  - Serien: Karte erst, wenn die Serie (fast) fertig geschaut ist, nicht schon ab der ersten Folge.
+  - Filmreihen (Harry Potter, 28 Days Later …): Karten erst, wenn alle bisher erschienenen Teile gesehen sind.
+  - Es gibt insgesamt zu viele Karten. Ideen: nach Genre oder Filmreihe gruppieren.
+- [ ] **Sammelkarten – Rückseite:** Oft fast leer (z. B. Maggie Smith als Violet Crawley: nur Geboren und Gestorben). Ziel: mindestens 5–6 Abschnitte, mit Ersatzquellen aus TMDB (Bekannt für, Biografie-Auszug, Karriere-Zahlen, Lieblingskollegen …).
+- [ ] **Sammelkarten – Quelle:** Prüfen, warum unten nur „TMDB“ steht (Wikidata-Abfrage zur Person schlägt fehl oder ist zu langsam?).
+- [ ] **Sammelkarten – Balance:** Seltenheit und Holo sind nicht gut verteilt. Erst die Ursache verstehen, dann anpassen.
