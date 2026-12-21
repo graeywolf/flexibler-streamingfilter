@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.2.1 – Filmreihen-Karten
+- **🃏 Filmreihen:** Figuren aus Filmreihen bekommen **eine Karte für die ganze Reihe** statt für einen einzelnen Teil. Hagrid steht z. B. als „Harry Potter Filmreihe · 2001–2011 · 8 Filme“ da; gezählt werden alle gesehenen Teile, in denen die Person mitspielt. Laufzeit zeigt die Summe der Reihe.
+- **Rückseite – Abweichungen fallen auf:** „Gestorben“ ist hinterlegt und mit † markiert, das Porträt wird grau mit kleinem †. Preise für genau diese Rolle sind mit ★ hervorgehoben.
+- **❤ Langes Drücken:** Am Handy wurde der erste Tipp im Menü verschluckt, man musste zweimal drücken. Jetzt reicht ein Tipp.
+
+---
+
 ## v4.2 – Karten mit mehr Charakter
 - **🃏 Rückseite neu:** Unter dem Namen steht die Wikidata-Kurzbeschreibung („britische Schauspielerin (1934–2024)“). Steckbrief jetzt mit Geburtsname, Pseudonym, Wohnort, Augen- und Haarfarbe. Neu: **Familie** (Ehe, Kinder, Geschwister) und **Außerdem** (andere Berufe, z. B. Sängerin, Regisseur).
 - **Preise kompakt:** „🏆 3 gewonnen · 6 Nominierungen“, darunter der bekannteste Preis (Oscar vor Emmy, Golden Globe, BAFTA …) und die Preise für genau diese Rolle.

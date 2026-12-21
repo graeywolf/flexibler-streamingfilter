@@ -590,6 +590,12 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v4.0 Sammelkarten */
+  .cl.dev { background: rgba(160,160,180,.12); border-radius: 6px; padding: 2px 6px; margin: 1px -6px; }
+  .cl.dev span:last-child::before { content: "† "; color: #b9b9c8; }
+  .cl.dev.gold { background: rgba(230,190,80,.14); }
+  .cl.dev.gold span:last-child::before { content: "★ "; color: #e6be50; }
+  .cpr .ph.dead { filter: grayscale(1) contrast(1.05); position: relative; }
+  .cpr .ph.dead::after { content: "†"; position: absolute; right: 4px; bottom: 2px; font-size: 18px; color: #fff; text-shadow: 0 1px 3px #000; }
   .cbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
   .cgh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
   .cgh b { font-size: 15px; }
@@ -1697,7 +1703,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.2";
+const VERSION = "4.2.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -1954,7 +1960,7 @@ document.addEventListener("pointerdown", e => {
   }, 550);
 });
 ["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
-document.addEventListener("click", e => { if (pressFired) { e.stopPropagation(); e.preventDefault(); pressFired = false; } }, true);
+document.addEventListener("click", e => { if (pressFired && !e.target.closest("#tileMenu")) { e.stopPropagation(); e.preventDefault(); pressFired = false; } }, true);
 document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], [data-copy], .ep")) e.preventDefault(); });
 
 // ================= TMDB-Zugriff (mit Warteschlange) =================
@@ -4104,12 +4110,20 @@ function cardList() {
   out.sort((a, b) => (a.e.start || "9").localeCompare(b.e.start || "9"));
   const mm = new Map();
   for (const c of out) {
-    const key = c.pid + "|" + c.char.toLowerCase(), o = mm.get(key);
+    const co = !c.k.startsWith("tv:") && c.e.coll && cardColl[c.e.coll]?.ids?.length > 1 ? c.e.coll : 0;
+    const key = c.pid + "|" + (co ? "coll" + co : c.char.toLowerCase()), o = mm.get(key);
     if (!o) { c.ks = [c.k]; mm.set(key, c); }
     else { o.ks.push(c.k); o.done = o.done || c.done; o.lead = o.lead || c.lead; o.ts = Math.max(o.ts, c.ts); }
   }
   // ✨ Holo ist selten: Titel komplett + Hauptrolle (erste zwei) + mindestens Silber bei der Person
   const res = [...mm.values()];
+  res.forEach(c => {
+    const co = !c.k.startsWith("tv:") && c.e.coll && cardColl[c.e.coll]?.ids?.length > 1 ? c.e.coll : 0; if (!co) return;
+    const ks = cardSources().filter(k => cardIdx[k]?.coll === co && ((cardIdx[k].all || []).includes(c.pid) || cardIdx[k].main.some(m => m[0] === c.pid)))
+      .sort((a, b) => (cardIdx[a].start || "").localeCompare(cardIdx[b].start || ""));
+    c.ks = [...new Set([...c.ks, ...ks])]; c.collName = cardColl[co].n;
+    const ys = c.ks.map(k => cardIdx[k]?.y).filter(Boolean).sort(); c.yr = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : ys[0] + "–" + ys[ys.length - 1]) : "";
+  });
   res.forEach(c => { c.holo = c.done && c.lead && cardRank(c.pid, cnt[c.pid] || 0) >= 2; });
   return res;
 }
@@ -4408,7 +4422,7 @@ async function cardTmdbExtra(c) {
   }).catch(() => { cardWd[ki] = { ts: Date.now(), path: "" }; }));
   if (jobs.length) { await Promise.all(jobs); cardWdSave(); }
 }
-const cl = (lab, val) => val ? `<div class="cl"><span>${lab}</span><span>${val}</span></div>` : "";
+const cl = (lab, val, x) => val ? `<div class="cl${x ? " dev " + x : ""}"><span>${lab}</span><span>${val}</span></div>` : "";
 const wdL = (f, p, n = 3) => (f?.[p] || []).slice(0, n).map(x => esc(x.l)).join(", ");
 function wdWorks(arr, n = 4) {
   return (arr || []).slice(0, n).map(x => {
@@ -4425,14 +4439,14 @@ function cardFrontHTML(c, wd, rank) {
   const figur = [cl("Titel / Rang", wdL(ch, "P97", 2)), cl("Beruf", wdL(ch, "P106")), cl("Voller Name", ch?.P1559?.[0] && ch.P1559[0].l !== c.char ? esc(ch.P1559[0].l) : ""), cl("Decknamen", wdL(ch, "P742")), cl("Geboren", born), cl("Wohnt in", wdL(ch, "P551", 2)), cl("Familie", fam),
     cl("Wesen", wesen), cl("Fähigkeiten", wdL(ch, "P2563", 4)), cl("Verbündete", wdL(ch, "P1327", 4)), cl("Gegner", wdL(ch, "P7047", 4)), cl("Erschaffen von", wdL(ch, "P170", 2)),
     state.opts.cardDeath ? cl("Todesursache", wdL(ch, "P509", 1)) : ""].join("");
-  const U = (w?.U || []).filter(x => x.l !== e.t && !(c.ks || []).includes(x.tm ? "movie:" + x.tm : x.tt ? "tv:" + x.tt : ""));
+  const U = (w?.U || []).filter(x => x.l !== e.t && x.l !== c.collName && !(c.ks || []).includes(x.tm ? "movie:" + x.tm : x.tt ? "tv:" + x.tt : ""));
   const uni = w?.P1434?.[0] ? esc(w.P1434[0].l) + (U.length ? ": " + wdWorks(U, 5) : "") : "";
   const welt = [cl("Basiert auf", wdWorks(w?.P144, 2)), cl("Inspiriert von", wdWorks(w?.P941, 3)), cl("Spielt in", wdL(w, "P840")), cl("Gedreht in", wdL(w, "P915")), cl("Themen", wdL(w, "P921", 4)), cl("Universum", uni)].join("");
   const aAge = cardAge(tp?.b, e.start), cAge = cardAge(ch?.P569?.[0]?.l, e.start);
-  const st = [c.k.startsWith("tv:") ? [c.eps || "–", "Folgen"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
+  const st = [c.k.startsWith("tv:") ? [c.eps || "–", "Folgen"] : c.collName ? [Math.round(c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
   const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
   return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
-    <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(e.t)}</button>${e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
+    <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
     <div class="cscene" ${bg}></div>
     ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
     <div class="cst">${st.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
@@ -4456,14 +4470,14 @@ function cardBackHTML(c, wd, rank, cnt) {
   const have = cardList().filter(x => x.pid === c.pid), miss = cardMissing(c.pid, have);
   const dots = have.map(x => `<i class="on${x.id === c.id ? " cur" : ""}" title="${esc(x.char)}"></i>`).join("") + (miss || []).map(x => `<i title="${esc(x[1])}"></i>`).join("");
   return `<div class="chd"><span class="rk r${rank}">${rank ? CARD_RANK[rank] : "Karte"}</span><span>Rückseite</span></div>
-    <div class="cpr"><div class="ph" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}></div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div>${wd?.p?.desc ? `<div class="cbio">${esc(wd.p.desc)}</div>` : ""}</div></div>
-    <div class="csec"><h4>Steckbrief</h4>${cl("Geboren", born)}${tp?.d ? cl("Gestorben", cardDate(tp.d) + (age != null ? ` (${age})` : "")) : ""}${cl("Geburtsname", wdL(p, "P1477", 1))}${cl("Pseudonym", wdL(p, "P742", 2))}${cl("Staatsangeh.", wdL(p, "P27", 2))}${cl("Wohnort", wdL(p, "P551", 2))}${cl("Religion", wdL(p, "P140", 1))}${cl("Sprachen", wdL(p, "P1412"))}${cl("Größe", h ? h.toFixed(2).replace(".", ",") + " m" : "")}${cl("Augen", wdL(p, "P1340", 1))}${cl("Haare", wdL(p, "P1884", 1))}</div>
+    <div class="cpr"><div class="ph${tp?.d ? " dead" : ""}" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}></div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div>${wd?.p?.desc ? `<div class="cbio">${esc(wd.p.desc)}</div>` : ""}</div></div>
+    <div class="csec"><h4>Steckbrief</h4>${cl("Geboren", born)}${tp?.d ? cl("Gestorben", cardDate(tp.d) + (age != null ? ` (${age})` : ""), "dead") : ""}${cl("Geburtsname", wdL(p, "P1477", 1))}${cl("Pseudonym", wdL(p, "P742", 2))}${cl("Staatsangeh.", wdL(p, "P27", 2))}${cl("Wohnort", wdL(p, "P551", 2))}${cl("Religion", wdL(p, "P140", 1))}${cl("Sprachen", wdL(p, "P1412"))}${cl("Größe", h ? h.toFixed(2).replace(".", ",") + " m" : "")}${cl("Augen", wdL(p, "P1340", 1))}${cl("Haare", wdL(p, "P1884", 1))}</div>
     ${famL ? `<div class="csec"><h4>Familie</h4>${famL}</div>` : ""}
     ${job ? `<div class="csec"><h4>Außerdem</h4><div>${job}</div></div>` : ""}
     ${karriere ? `<div class="csec"><h4>Karriere</h4>${karriere}</div>` : ""}
     ${withYou.length ? `<div class="csec"><h4>Mit dir gesehen</h4><div>${withYou.slice(0, 6).map(e => esc(e.t) + (e.y ? ` (${e.y})` : "")).join(" · ")}${withYou.length > 6 ? ` · +${withYou.length - 6}` : ""}</div></div>` : ""}
     ${sig ? `<div class="csec"><h4>Unterschrift</h4><span class="csig"><img src="${esc(sig)}" alt="Unterschrift" loading="lazy" onerror="this.closest('.csec').remove()"></span></div>` : ""}
-    ${awAll.length || nom ? `<div class="csec"><h4>Preise</h4><div>🏆 ${awAll.length} gewonnen${nom ? ` · ${nom} Nominierungen` : ""}</div>${top ? cl("Bekanntester", esc(top)) : ""}${aw.length ? cl("Für diese Rolle", aw.slice(0, 3).map(esc).join(", ")) : ""}</div>` : ""}
+    ${awAll.length || nom ? `<div class="csec"><h4>Preise</h4><div>🏆 ${awAll.length} gewonnen${nom ? ` · ${nom} Nominierungen` : ""}</div>${top ? cl("Bekanntester", esc(top)) : ""}${aw.length ? cl("Für diese Rolle", aw.slice(0, 3).map(esc).join(", "), "gold") : ""}</div>` : ""}
     <div class="csec"><h4>Rollen-Karten</h4><div class="cdots">${dots}</div><div class="note">${have.length}${miss ? " von " + (have.length + miss.length) : ""} gesammelt</div></div>
     ${!wd ? `<div class="cload">Lade Steckbrief …</div>` : ""}
     <div class="cbtns" style="justify-content:flex-start"><button class="small" data-cperson="${c.pid}">👤 Alles über ${esc(c.name.split(" ")[0])}</button></div>
@@ -4540,6 +4554,8 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
   }
   $("#grid").addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#grid").addEventListener(ev, stop));
+  // Nach dem langen Drücken feuert am Handy oft kein Klick – dann nicht den ersten Tipp im Menü verschlucken
+  document.addEventListener("pointerup", () => { if (pressFired) setTimeout(() => { pressFired = false; }, 400); }, true);
   $("#grid").addEventListener("contextmenu", e => { if (["watch", "seen"].includes(state.view) && e.target.closest(".card[data-id]")) e.preventDefault(); });
   let lt = null;
   $("#listChips").addEventListener("pointerdown", e => {
@@ -8485,6 +8501,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.2.1": ["🃏 Filmreihen: eine Karte pro Figur für die ganze Reihe (z. B. Hagrid – Harry Potter Filmreihe, 2001–2011, 8 Filme) mit Gesamtlaufzeit",
+    "🃏 Rückseite: Abweichungen fallen auf – Gestorben mit † und grauem Porträt, Preise für genau diese Rolle mit ★",
+    "❤ Langes Drücken: im Menü reicht jetzt ein Tipp aufs Herz"],
   "4.2": ["🃏 Rückseite neu: Kurzbeschreibung, Familie, Außerdem (andere Berufe), Geburtsname, Pseudonym, Wohnort, Augen & Haare · Preise als „gewonnen · Nominierungen · bekanntester“ – Biografie und Werdegang sind raus",
     "🃏 Vorderseite: Titel/Rang, Wesen, Fähigkeiten, Verbündete, Gegner, Erschaffen von · Todesursache nur, wenn du sie unter ⚙ → 🃏 einschaltest",
     "❤ Langes Drücken öffnet jetzt ein kleines Menü: Liebling · schon gesehen / zurück auf die Merkliste · Abbrechen",
