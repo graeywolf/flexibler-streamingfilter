@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.4.4 – Titelbild erkennbar, Folgen pro Staffel
+- **🃏 Titelbild erkennbar:** Gibt es kein Bild der Person, zeigt die Karte ein Titelbild – jetzt bewusst anders als ein Szenenbild: verkleinert in der Mitte, unscharfer Rand, Hinweis „🎬 Titelbild“ und bevorzugt mit Titel-Schriftzug. So wirkt es nicht mehr, als wäre die falsche Person gemeint (z. B. Saul auf Nachos Karte).
+- **Gruppenplakate sicher erkannt:** Beim Öffnen einer Karte holt die App kurz die markierten Bilder aller Hauptfiguren des Titels. Ist ein Plakat bei mehreren markiert (z. B. Geralt, Yennefer und Ciri auf denselben Witcher-Plakaten), gilt es als Gruppenbild – unabhängig davon, welche Karte du zuerst öffnest. Szenen, auf denen nur diese Person markiert ist, werden bevorzugt.
+- **🃏 Folgen 49/63:** Die Kachel zeigt Folgen mit der Figur von allen Folgen. Antippen klappt eine Liste pro Staffel auf („Staffel 3 · 8/10“). Welche Folgen genau, gibt TMDB nur einzeln pro Folge her – pro Staffel reicht eine Anfrage.
+- **📈 Karriere-Kurve:** Im Infokasten zu einem Punkt steht der Öffnen-Knopf jetzt mittig, darüber die Rolle und bei Serien „📺 in N Folgen“.
+
+---
+
 ## v4.4.3 – Mehr Abwechslung bei den Kartenbildern
 - **Stichprobe (99 Hauptfiguren aus 12 Serien und 8 Filmen):** Nur 35 % haben bei TMDB ein Bild, auf dem die Person markiert ist (9 Szenen, 26 Plakate). Bei fast allen anderen fehlen die Markierungen bei TMDB selbst – das tragen Freiwillige von Hand ein (Game of Thrones 6/6, Stranger Things 0/6).
 - **Alle Seiten lesen:** Markierte Bilder werden jetzt über bis zu 5 Seiten gelesen, nicht nur die erste.

@@ -590,6 +590,18 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v4.0 Sammelkarten */
+  #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
+  .cscene.tb { background: #15171d; }
+  .cscene.tb u { position: absolute; inset: -14px; background: center/cover no-repeat; filter: blur(12px) brightness(.45) saturate(.8); }
+  .cscene.tb i { position: absolute; inset: 9% 11% 13%; background: center/contain no-repeat; filter: saturate(.85); }
+  .cscene.tb i:not(.po) { box-shadow: 0 4px 16px rgba(0,0,0,.55); background-size: cover; border-radius: 6px; }
+  .cscene.tb b { position: absolute; left: 8px; bottom: 6px; z-index: 2; font-size: 10.5px; font-weight: 600; background: rgba(0,0,0,.62); color: #dfe3ea; padding: 2px 8px; border-radius: 999px; }
+  .cst .ceps { cursor: pointer; } .cst .ceps span { text-decoration: underline dotted; }
+  .cepl { margin: 8px 0 2px; }
+  .cepl .er { display: grid; grid-template-columns: 70px 1fr 52px; gap: 8px; align-items: center; font-size: 12px; padding: 2px 0; }
+  .cepl .er .tr { height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .cepl .er .tr i { display: block; height: 100%; background: var(--accent, #4aa3ff); }
+  .cepl .er.none { opacity: .45; }
   .subtabs { display: flex; gap: 6px; margin: 6px 0 0; }
   .subtabs button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: 13px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .subtabs button.on { background: var(--accent, #4aa3ff); color: #08111f; border-color: transparent; font-weight: 600; }
@@ -672,7 +684,7 @@
   .cl button.lnk { background: none; border: 0; padding: 0; color: inherit; text-decoration: underline dotted; font: inherit; cursor: pointer; }
   .cst { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
   .cst div { background: #20242d; border-radius: 8px; padding: 5px 2px; }
-  .cst b { display: block; font-size: 15px; }
+  .cst b { display: block; font-size: 15px; } .cst b small { font-size: 11px; font-weight: 500; opacity: .7; }
   .cst span { font-size: 10px; color: var(--muted); }
   .cpr { display: flex; gap: 10px; align-items: center; margin: 6px 0 4px; }
   .cpr .ph { width: 74px; flex: 0 0 74px; aspect-ratio: 2/3; border-radius: 8px; background: #262a34 center/cover no-repeat; }
@@ -1736,7 +1748,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.4.3";
+const VERSION = "4.4.4";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4542,6 +4554,20 @@ function cardWdSave() {
   if (ks.length > 450) ks.sort((a, b) => cardWd[a].ts - cardWd[b].ts).slice(0, ks.length - 450).forEach(x => delete cardWd[x]);
   bigSave("su_cardwd", cardWd);
 }
+async function cardTagged(c) {
+  const kg = "g" + c.id; if (cardWd[kg] && Date.now() - cardWd[kg].ts < 30 * 864e5) return;
+  const [t] = c.k.split(":"), ids = new Set((c.ks || [c.k]).map(k => Number(k.split(":")[1])));
+  const r0 = await tmdb(`/person/${c.pid}/tagged_images`, {}, true).catch(() => ({}));
+  const more = r0.total_pages > 1 ? await Promise.all(Array.from({ length: Math.min(r0.total_pages, 5) - 1 }, (_, i) => tmdb(`/person/${c.pid}/tagged_images`, { page: i + 2 }, true).catch(() => ({})))) : [];
+  const all = [r0, ...more].flatMap(x => x.results || []);
+  const fits = x => { const m = x.media || {}, mt = x.media_type || m.media_type;
+    return t === "tv" ? (mt === "episode" || mt === "tv" || mt === "season") && ids.has(Number(m.show_id ?? m.id)) : mt === "movie" && ids.has(Number(m.id)); };
+  const LP = { de: 0, xx: 1, en: 2 }, lp = x => LP[x.iso_639_1 || "xx"] ?? 3;
+  const st = all.filter(x => fits(x) && (!x.iso_639_1 || x.iso_639_1 === "xx") && (x.aspect_ratio || 0) > 1.2)
+    .sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0) || (b.width || 0) - (a.width || 0)).map(x => x.file_path);
+  const po = all.filter(x => fits(x) && (x.aspect_ratio || 1) < 1).sort((a, b) => lp(a) - lp(b) || (b.vote_count || 0) - (a.vote_count || 0)).map(x => x.file_path);
+  cardWd[kg] = { ts: Date.now(), st: [...new Set(st)].slice(0, 20), po: [...new Set(po)].slice(0, 20) };
+}
 async function cardTmdbExtra(c) {
   const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + c.id, kx = "x" + c.k;
   const jobs = [];
@@ -4558,27 +4584,25 @@ async function cardTmdbExtra(c) {
     cardWd[kp] = { ts: Date.now(), b: p.birthday || "", d: p.deathday || "", pl: p.place_of_birth || "", img: p.profile_path || "", bio };
   }).catch(() => {}));
   // 🖼 Szenenbild der Figur: TMDB-Bilder, auf denen die Person markiert ist – bei Serien hängen sie an Folgen (show_id), Sprache „xx“ = ohne Text.
-  // Jede Figur bekommt möglichst ein eigenes Bild (nicht das gleiche wie eine andere Karte desselben Titels).
-  if (!cardWd[ki] || cardWd[ki].v !== 3 || (!cardWd[ki].path && Date.now() - cardWd[ki].ts > 14 * 864e5)) jobs.push(tmdb(`/person/${c.pid}/tagged_images`, {}, true).then(async r0 => {
-    const more = r0.total_pages > 1 ? await Promise.all(Array.from({ length: Math.min(r0.total_pages, 5) - 1 }, (_, i) => tmdb(`/person/${c.pid}/tagged_images`, { page: i + 2 }, true).catch(() => ({})))) : [];
-    const r = { results: [r0, ...more].flatMap(x => x.results || []) };
-    const ids = new Set((c.ks || [c.k]).map(k => k.split(":")[1]).map(Number));
-    const fits = x => { const m = x.media || {}, mt = x.media_type || m.media_type;
-      return t === "tv" ? (mt === "episode" || mt === "tv" || mt === "season") && ids.has(Number(m.show_id ?? m.id)) : mt === "movie" && ids.has(Number(m.id)); };
+  // Zuerst die markierten Bilder aller Hauptfiguren des Titels holen: was bei mehreren markiert ist, ist ein Gruppenbild (→ Titelbild).
+  if (!cardWd[ki] || cardWd[ki].v !== 4 || (!cardWd[ki].path && Date.now() - cardWd[ki].ts > 14 * 864e5)) jobs.push((async () => {
+    const mates = cardList().filter(x => x.k === c.k);
+    if (!mates.some(x => x.id === c.id)) mates.push(c);
+    await Promise.all(mates.map(cardTagged));
+    const mine = cardWd["g" + c.id] || { st: [], po: [] };
+    const others = mates.filter(x => x.id !== c.id).map(x => cardWd["g" + x.id] || { st: [], po: [] });
+    const grpPo = new Set(others.flatMap(o => o.po)), shSt = new Set(others.flatMap(o => o.st));
     const taken = new Set(Object.entries(cardWd).filter(([kk, v]) => kk.startsWith("i" + c.k + "|") && kk !== ki && v?.path).map(([, v]) => v.path));
-    const cand = (r.results || []).filter(x => fits(x) && (!x.iso_639_1 || x.iso_639_1 === "xx") && (x.aspect_ratio || 0) > 1.2)
-      .sort((a, b) => (taken.has(a.file_path) - taken.has(b.file_path)) || (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0) || (b.width || 0) - (a.width || 0));
-    // zweite Wahl: Plakat, auf dem die Person markiert ist (oft ein Figurenplakat) – deutsch/ohne Text bevorzugt
-    const LP = { de: 0, xx: 1, en: 2 }, lp = x => LP[x.iso_639_1 || "xx"] ?? 3;
-    const post = cand.length ? [] : (r.results || []).filter(x => fits(x) && (x.aspect_ratio || 1) < 1 && !taken.has(x.file_path))   // Gruppenplakat nur einmal
-      .sort((a, b) => (taken.has(a.file_path) - taken.has(b.file_path)) || lp(a) - lp(b) || (b.vote_count || 0) - (a.vote_count || 0));
-    const pick = cand[0] || post[0];
-    cardWd[ki] = { v: 3, ts: Date.now(), path: pick?.file_path || "", po: !cand[0] && !!post[0], n: cand.length + post.length };
-  }).catch(() => { cardWd[ki] = { v: 3, ts: Date.now(), path: "" }; }));
+    const st = mine.st.filter(p => !taken.has(p)).sort((x, y) => shSt.has(x) - shSt.has(y));   // Szene, auf der nur diese Person markiert ist, zuerst
+    const po = mine.po.filter(p => !grpPo.has(p) && !taken.has(p));                             // Plakat nur, wenn es kein Gruppenplakat ist
+    const pick = st[0] || po[0] || "";
+    cardWd[ki] = { v: 4, ts: Date.now(), path: pick, po: !st[0] && !!po[0], n: mine.st.length + mine.po.length, grp: !pick && mine.po.some(p => grpPo.has(p)) };
+  })().catch(() => { cardWd[ki] = { v: 4, ts: Date.now(), path: "" }; }));
   // 3) Ersatz, wenn niemand markiert ist: jede Karte des Titels bekommt ein anderes Titelbild (ohne Text)
   const kb = "b" + c.k;
-  if (!cardWd[kb] || Date.now() - cardWd[kb].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}/images`, { include_image_language: "null,xx" }, true).then(r => {
-    cardWd[kb] = { ts: Date.now(), l: (r.backdrops || []).filter(x => !x.iso_639_1 || x.iso_639_1 === "xx").sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0)).slice(0, 20).map(x => x.file_path) };
+  if (!cardWd[kb] || cardWd[kb].v !== 2 || Date.now() - cardWd[kb].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}/images`, { include_image_language: "de,en,null,xx" }, true).then(r => {
+    const LB = { de: 0, en: 1 }, lb = x => LB[x.iso_639_1] ?? 2;   // mit Titel-Schriftzug zuerst – so ist klar: das ist ein Titelbild
+    cardWd[kb] = { v: 2, ts: Date.now(), l: (r.backdrops || []).filter(x => [null, "xx", "de", "en"].includes(x.iso_639_1 ?? null)).sort((a, b) => lb(a) - lb(b) || (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0)).slice(0, 20).map(x => x.file_path) };
   }).catch(() => { cardWd[kb] = { ts: Date.now(), l: [] }; }));
   if (jobs.length) { await Promise.all(jobs); cardWdSave(); }
 }
@@ -4596,6 +4620,22 @@ function cardAltBd(c) {
   const mates = cardList().filter(x => x.k === c.k).map(x => x.pid).sort((a, b) => a - b), i = Math.max(0, mates.indexOf(c.pid));
   return l[i % l.length];
 }
+// 📺 In welchen Staffeln spielt die Figur mit? (TMDB kennt Folgen pro Staffel, nicht einzeln)
+var cardEpOpen = null;
+function cardEpsHTML(c) {
+  const x = cardWd["s" + c.id];
+  if (!x) return `<div class="cepl note">Lade Staffeln …</div>`;
+  if (!x.l.length) return `<div class="cepl note">Keine Staffel-Daten bei TMDB.</div>`;
+  return `<div class="cepl">${x.l.map(([n, a, tot]) => `<div class="er${a ? "" : " none"}"><span>Staffel ${n}</span><div class="tr"><i style="width:${tot ? Math.round(a / tot * 100) : 0}%"></i></div><span>${a}/${tot}</span></div>`).join("")}</div>`;
+}
+async function cardLoadEps(c) {
+  const ks = "s" + c.id; if (cardWd[ks] && Date.now() - cardWd[ks].ts < 30 * 864e5) return;
+  const [, id] = c.k.split(":"), d = await titleDetails("tv", Number(id)).catch(() => null);
+  const ss = (d?.seasons || []).filter(x => x.season_number > 0 && x.episode_count);
+  const l = await pool(ss, 3, async x => { const r = await tmdb(`/tv/${id}/season/${x.season_number}/aggregate_credits`, {}, true).catch(() => null);
+    const p = (r?.cast || []).find(m => m.id === c.pid); return [x.season_number, p ? p.total_episode_count || (p.roles || []).reduce((a, q) => a + (q.episode_count || 0), 0) : 0, x.episode_count]; });
+  cardWd[ks] = { ts: Date.now(), l: l.filter(Boolean).sort((a, b) => a[0] - b[0]) }; cardWdSave();
+}
 function cardTitleInfo(c) {
   const x = cardWd["x" + c.k]; if (!x) return "";
   const tv = c.k.startsWith("tv:"), j = a => (a || []).map(esc).join(", ");
@@ -4604,6 +4644,9 @@ function cardTitleInfo(c) {
 }
 function cardFrontHTML(c, wd, rank) {
   const e = c.e, w = wd?.w?.f, ch = wd?.c?.f, tp = cardWd["t" + c.pid], scene = cardWd["i" + c.id]?.path, sPo = !!cardWd["i" + c.id]?.po;
+  // Gruppenplakat (auch bei einer anderen Karte des Titels markiert) zählt als Titelbild
+  const grp = false;
+  const own = scene && !grp, tImg = own ? "" : (grp ? scene : cardAltBd(c) || e.bd);
   const img = scene || cardAltBd(c) || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')${scene && sPo ? ";background-position:center 18%" : ""}"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
   const fam = [...(ch?.P26 || []), ...(ch?.P40 || []), ...(ch?.P3373 || [])].slice(0, 5).map(x => esc(x.l)).join(", ");
   const born = ch?.P569?.[0] ? cardDate(ch.P569[0].l) + (ch.P19?.[0] ? " in " + esc(ch.P19[0].l) : "") : (ch?.P19?.[0] ? esc(ch.P19[0].l) : "");
@@ -4615,13 +4658,14 @@ function cardFrontHTML(c, wd, rank) {
   const uni = w?.P1434?.[0] ? esc(w.P1434[0].l) + (U.length ? ": " + wdWorks(U, 5) : "") : "";
   const welt = [cl("Basiert auf", wdWorks(w?.P144, 2)), cl("Inspiriert von", wdWorks(w?.P941, 3)), cl("Spielt in", wdL(w, "P840")), cl("Gedreht in", wdL(w, "P915")), cl("Themen", wdL(w, "P921", 4)), cl("Universum", uni)].join("");
   const aAge = cardAge(tp?.b, e.start), cAge = cardAge(ch?.P569?.[0]?.l, e.start);
-  const st = [c.k.startsWith("tv:") ? [c.eps || "–", "Folgen"] : c.collName ? [Math.round(c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
+  const st = [c.k.startsWith("tv:") ? [(c.eps || "–") + (e.aired && c.eps ? `<small>/${e.aired}</small>` : ""), "Folgen", "ceps"] : c.collName ? [Math.round(c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
   const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
   return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
     <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
-    <div class="cscene" ${bg}></div>
+    ${tImg ? `<div class="cscene tb"><u style="background-image:url('${IMG}${imgSz("w780")}${esc(tImg)}')"></u><i class="${grp ? "po" : ""}" style="background-image:url('${IMG}${imgSz("w780")}${esc(tImg)}')"></i><b>🎬 Titelbild</b></div>` : `<div class="cscene" ${bg}></div>`}
     ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${wd && !figur ? cardTitleInfo(c) : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
-    <div class="cst">${st.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("")}</div>`;
+    <div class="cst">${st.map(([v, l, x]) => `<div${x ? ` class="${x}" data-ceps="1"` : ""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>
+    ${c.k.startsWith("tv:") && cardEpOpen === c.id ? cardEpsHTML(c) : ""}`;
 }
 function cardBackHTML(c, wd, rank, cnt) {
   const p = wd?.p?.f, tp = cardWd["t" + c.pid], wq = wd?.w?.q;
@@ -4655,7 +4699,8 @@ function cardBackHTML(c, wd, rank, cnt) {
     <div class="cbtns" style="justify-content:flex-start"><button class="small" data-cperson="${c.pid}">👤 Alles über ${esc(c.name.split(" ")[0])}</button></div>
     <div class="cfoot">Quelle: TMDB${wd?.p?.ts ? (wd.p.q ? " · Wikidata " + wd.p.q : " · bei Wikidata nicht gefunden") : ""} · ${plural(cnt || 0, "Titel", "Titel")} mit ${fn} gesehen</div>`;
 }
-async function openCard(i) {
+async function openCard(i, keep = false) {
+  if (!keep && i !== cardCur) cardEpOpen = null;
   cardCur = i; const c = cardShown[i]; if (!c) return;
   const dlg = $("#cardDlg"), cnt = cardCounts()[c.pid] || 0, rank = cardRank(c.pid, cnt);
   const paint = wd => {
@@ -4664,7 +4709,7 @@ async function openCard(i) {
       const el = $(sel); el.className = `cface${sel === "#cBack" ? " cbk" : ""} r${rank}${c.holo ? " holo" : ""}`; el.innerHTML = html;
     }
   };
-  $("#cFlip").classList.remove("back"); $("#cFront").scrollTop = 0; $("#cBack").scrollTop = 0;
+  if (!keep) { $("#cFlip").classList.remove("back"); $("#cFront").scrollTop = 0; $("#cBack").scrollTop = 0; }
   const have = cardWd["p" + c.pid] && cardWd["w" + c.k] && cardWd["c" + c.id] ? { p: cardWd["p" + c.pid], w: cardWd["w" + c.k], c: cardWd["c" + c.id] } : null;
   let cur = have; const repaint = () => paint(cur);
   paint(have);
@@ -4684,6 +4729,8 @@ $("#cardDlg").addEventListener("click", e => {
   if (ck) { e.stopPropagation(); const [t, id] = ck.dataset.ck.split(":"); openDetail(t, Number(id)); return; }
   const pp = e.target.closest("[data-cperson]");
   if (pp) { e.stopPropagation(); openPerson(Number(pp.dataset.cperson)); return; }
+  if (e.target.closest("[data-ceps]")) { e.stopPropagation(); const c = cardShown[cardCur]; if (!c) return;
+    cardEpOpen = cardEpOpen === c.id ? null : c.id; openCard(cardCur, true); if (cardEpOpen) cardLoadEps(c).then(() => openCard(cardCur, true)).catch(() => {}); return; }
   if (e.target.closest("#cClose")) { dlg.close(); return; }
   if (e.target.closest("#cPrev")) { openCard(cardCur - 1); return; }
   if (e.target.closest("#cNext")) { openCard(cardCur + 1); return; }
@@ -4961,7 +5008,8 @@ $("#credDlg").addEventListener("click", e => {
       let best = null, bd = 1e9; careerPts.forEach(p => { const dd = (p.sx - q.x) ** 2 + (p.sy - q.y) ** 2; if (dd < bd) { bd = dd; best = p; } });
       if (!best || bd > 900) break;
       b.querySelectorAll("circle.csel").forEach(c => c.classList.remove("csel")); b.querySelector(`circle[data-i="${best.i}"]`)?.classList.add("csel");
-      $("#cInfo").innerHTML = `<b>${esc(best.title)}</b> (${best.year}) · ★ ${best.v.toFixed(1)}${best.role ? " · " + esc(best.role) : ""}${seen[best.k] ? " · 👁 gesehen" : ""} <button class="small" data-cact="copen" data-k="${best.k}">Öffnen ›</button>`;
+      const sub = [best.role ? "als " + esc(best.role) : "", best.eps ? `📺 in ${best.eps} ${best.eps === 1 ? "Folge" : "Folgen"}` : "", seen[best.k] ? "👁 gesehen" : ""].filter(Boolean).join(" · ");
+      $("#cInfo").innerHTML = `<div><b>${esc(best.title)}</b> (${best.year}) · ★ ${best.v.toFixed(1)}</div>${sub ? `<div class="note">${sub}</div>` : ""}<div class="copenc"><button class="small" data-cact="copen" data-k="${best.k}">Öffnen ›</button></div>`;
       break;
     }
     case "copen": { const [t, id] = b.dataset.k.split(":"); $("#credDlg").close(); openDetail(t, Number(id)); break; }
@@ -6699,7 +6747,7 @@ function careerHTML() {
     if (!(r.genre_ids || []).length || r.genre_ids.some(g => NOSHOW.has(g)) || SELF.test(r.character || "")) return;
     const date = r.release_date || r.first_air_date; if (!date || (r.vote_count || 0) < 25 || !r.vote_average) return;
     const k = keyOf(r.media_type, r.id);
-    if (!map.has(k)) map.set(k, { k, title: r.title || r.name, y: +date.slice(0, 4) + (+date.slice(5, 7) - 1) / 12, year: date.slice(0, 4), v: r.vote_average, c: r.vote_count, role: r.character || (r.job === "Director" ? "Regie" : "") });
+    if (!map.has(k)) map.set(k, { k, title: r.title || r.name, y: +date.slice(0, 4) + (+date.slice(5, 7) - 1) / 12, year: date.slice(0, 4), v: r.vote_average, c: r.vote_count, role: r.character || (r.job === "Director" ? "Regie" : ""), eps: r.media_type === "tv" ? r.episode_count || 0 : 0 });
   });
   const pts = [...map.values()].sort((a, b) => a.y - b.y);
   if (pts.length < 3) return `<div class="help">Zu wenige bewertete Titel für eine Karriere-Kurve.</div>`;
@@ -8714,6 +8762,9 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.4.4": ["🃏 Kein eigenes Bild gefunden? Dann ist das Titelbild klar erkennbar: verkleinert, mit Titel-Schriftzug und „🎬 Titelbild“",
+    "🃏 Folgen auf der Vorderseite als 49/63 – antippen zeigt, in wie vielen Folgen pro Staffel die Figur dabei ist",
+    "📈 Karriere-Kurve: „Öffnen“ in der Mitte, bei Serien steht dabei, in wie vielen Folgen die Person mitspielt"],
   "4.4.3": ["🃏 Szenenbilder: alle Seiten der markierten Bilder werden gelesen", "🃏 Ohne markiertes Bild bekommt jede Karte eines Titels ein anderes Titelbild statt alle dasselbe Gruppenbild – auch ein Ensemble-Plakat zählt nur für eine Karte"],
   "4.4.2": ["👤/🃏 Personen-Reiter zeigt beide Symbole wie 🔥/🎬/🏢 – das aktive hell, das andere grau", "🧭 Übersichtlich-Modus ist jetzt standardmäßig aus (einschalten unter ⚙ → 🧭)"],
   "4.4.1": ["🃏 Szenenbild pro Figur: Bilder aus Folgen, auf denen die Person markiert ist (z. B. Lagertha, Björn, Floki einzeln) – sonst ihr Figurenplakat, erst dann das Titelbild"],
