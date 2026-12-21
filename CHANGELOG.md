@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.2.2 – Liste statt Textblock
+- **🃏 Rückseite:** „Mit dir gesehen“ ist jetzt eine Liste – ein Titel pro Zeile, das Jahr rechts. Bis zu 8 Titel, danach „+ N weitere“.
+
+---
+
 ## v4.2.1 – Filmreihen-Karten
 - **🃏 Filmreihen:** Figuren aus Filmreihen bekommen **eine Karte für die ganze Reihe** statt für einen einzelnen Teil. Hagrid steht z. B. als „Harry Potter Filmreihe · 2001–2011 · 8 Filme“ da; gezählt werden alle gesehenen Teile, in denen die Person mitspielt. Laufzeit zeigt die Summe der Reihe.
 - **Rückseite – Abweichungen fallen auf:** „Gestorben“ ist hinterlegt und mit † markiert, das Porträt wird grau mit kleinem †. Preise für genau diese Rolle sind mit ★ hervorgehoben.

@@ -590,6 +590,10 @@
   .amb #detail.k-comedy button:active:not(:disabled) { scale: .84; }
   .amb #detail.k-comedy button { transition: scale .6s cubic-bezier(.3,2.4,.45,1), background-color .2s, border-color .2s; }
   /* v4.0 Sammelkarten */
+  .cwy { margin: 2px 0 0; padding: 0; list-style: none; }
+  .cwy li { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; gap: 8px; }
+  .cwy li:last-child { border-bottom: 0; }
+  .cwy li span { margin-left: auto; opacity: .6; font-variant-numeric: tabular-nums; }
   .cl.dev { background: rgba(160,160,180,.12); border-radius: 6px; padding: 2px 6px; margin: 1px -6px; }
   .cl.dev span:last-child::before { content: "† "; color: #b9b9c8; }
   .cl.dev.gold { background: rgba(230,190,80,.14); }
@@ -1703,7 +1707,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.2.1";
+const VERSION = "4.2.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4475,7 +4479,7 @@ function cardBackHTML(c, wd, rank, cnt) {
     ${famL ? `<div class="csec"><h4>Familie</h4>${famL}</div>` : ""}
     ${job ? `<div class="csec"><h4>Außerdem</h4><div>${job}</div></div>` : ""}
     ${karriere ? `<div class="csec"><h4>Karriere</h4>${karriere}</div>` : ""}
-    ${withYou.length ? `<div class="csec"><h4>Mit dir gesehen</h4><div>${withYou.slice(0, 6).map(e => esc(e.t) + (e.y ? ` (${e.y})` : "")).join(" · ")}${withYou.length > 6 ? ` · +${withYou.length - 6}` : ""}</div></div>` : ""}
+    ${withYou.length ? `<div class="csec"><h4>Mit dir gesehen</h4><ul class="cwy">${withYou.slice(0, 8).map(e => `<li>${esc(e.t)}${e.y ? `<span>${e.y}</span>` : ""}</li>`).join("")}${withYou.length > 8 ? `<li style="opacity:.7">+ ${withYou.length - 8} weitere</li>` : ""}</ul></div>` : ""}
     ${sig ? `<div class="csec"><h4>Unterschrift</h4><span class="csig"><img src="${esc(sig)}" alt="Unterschrift" loading="lazy" onerror="this.closest('.csec').remove()"></span></div>` : ""}
     ${awAll.length || nom ? `<div class="csec"><h4>Preise</h4><div>🏆 ${awAll.length} gewonnen${nom ? ` · ${nom} Nominierungen` : ""}</div>${top ? cl("Bekanntester", esc(top)) : ""}${aw.length ? cl("Für diese Rolle", aw.slice(0, 3).map(esc).join(", "), "gold") : ""}</div>` : ""}
     <div class="csec"><h4>Rollen-Karten</h4><div class="cdots">${dots}</div><div class="note">${have.length}${miss ? " von " + (have.length + miss.length) : ""} gesammelt</div></div>
@@ -8501,6 +8505,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.2.2": ["🃏 Rückseite: „Mit dir gesehen“ als Liste – ein Titel pro Zeile mit Jahr"],
   "4.2.1": ["🃏 Filmreihen: eine Karte pro Figur für die ganze Reihe (z. B. Hagrid – Harry Potter Filmreihe, 2001–2011, 8 Filme) mit Gesamtlaufzeit",
     "🃏 Rückseite: Abweichungen fallen auf – Gestorben mit † und grauem Porträt, Preise für genau diese Rolle mit ★",
     "❤ Langes Drücken: im Menü reicht jetzt ein Tipp aufs Herz"],
