@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.7.2 – Kennst du aus: Jahre rechtsbündig
+- **🃏 Rückseite „Kennst du aus“:** In den geteilten Zeilen steht das Jahr jeder Hälfte jetzt rechtsbündig am Ende, wie bei den ganzen Zeilen. Ein senkrechter Strich trennt die beiden Hälften.
+
+---
+
 ## v4.7.1 – Entwicklungszeit
 - **⏱ Entwicklungszeit:** In der Fußzeile („⏱ 30 h Entwicklung“) und unter ☕ Unterstützen steht, wie viel Zeit bisher in der App steckt. Stand: ca. 30 Stunden vom 18.12. bis 21.12.2026. Gezählt wird aktive Arbeitszeit, Pausen über 30 Minuten zählen nicht. Der Wert wird von Hand nachgetragen.
 

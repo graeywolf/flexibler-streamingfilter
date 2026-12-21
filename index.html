@@ -711,10 +711,11 @@
   .cwy li { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; gap: 8px; }
   .cwy li:last-child { border-bottom: 0; }
   .cwy li span { margin-left: auto; opacity: .6; font-variant-numeric: tabular-nums; }
-  .cwy li.two { gap: 10px; }
+  .cwy li.two { gap: 0; }
+  .cwy li.two em:first-child { padding-right: 8px; margin-right: 8px; border-right: 1px solid rgba(255,255,255,.18); }
   .cwy li.two em { flex: 1 1 0; min-width: 0; font-style: normal; display: flex; gap: 4px; font-size: .92em; }
   .cwy li.two em b { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-  .cwy li.two em i { font-style: normal; opacity: .6; flex: none; font-variant-numeric: tabular-nums; }
+  .cwy li.two em i { font-style: normal; opacity: .6; flex: none; margin-left: auto; padding-left: 4px; font-variant-numeric: tabular-nums; }
   .cwy li.two em.more { opacity: .7; }
   .cl.dev { background: rgba(160,160,180,.12); border-radius: 6px; padding: 2px 6px; margin: 1px -6px; }
   .cl.dev span:last-child::before { content: "† "; color: #b9b9c8; }
@@ -1873,7 +1874,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.7.1";
+const VERSION = "4.7.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -9175,6 +9176,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.7.2": ["🃏 Rückseite „Kennst du aus“: in geteilten Zeilen steht das Jahr jetzt auch ganz rechts, dazwischen ein Trennstrich"],
   "4.7.1": ["⏱ Unten in der Fußzeile und unter ☕ Unterstützen: wie viel Entwicklungszeit in der App steckt"],
   "4.7": ["🧵 Entdeckungspfad: unten „🎬 Alle Titel“ bzw. „👥 Alle Leute“ – Leiste zum Durchwischen. Antippen oder ↑ hochwischen = nächster Schritt im Pfad, lange drücken = öffnen",
     "🃏 Karten im Titel-Fenster: als Raster mit 3 nebeneinander, antippen = groß, zurück = wieder das Raster",
