@@ -5,6 +5,22 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.11 – Universum, 🧪 Stöbern mit Themen-Suche
+- **🌠 Universum** (Knopf im Titel-Fenster, Filme und Serien):
+  - Fragt Wikidata nach **Franchise** (P8345), **fiktivem Universum** (P1434) und **Reihe** (P179) und zeigt alle Filme und Serien daraus, nach Erscheinungsdatum.
+  - Gleich benannte Gruppen werden zusammengelegt (Marvel Cinematic Universe: 54 Filme + 28 Serien). The Boys → The Boys, Diabolical, Gen V, Vought Rising.
+  - Kacheln laden erst, wenn sie ins Bild scrollen. Kommende Titel zeigen „kommt 2027“. Gesehene werden gezählt.
+- **🧪 Stöbern (experimentell)** im 🎲-Menü:
+  - **Worum geht's?** Eingabefeld mit Vorschlägen beim Tippen: **TMDB-Schlagwörter** (englisch) und **Wikidata „handelt von“** (deutsch oder englisch, mit Anzahl der Titel). Wählt man ein Wikidata-Thema, werden gleich die passenden englischen TMDB-Schlagwörter angeboten. Schnellknöpfe: arthouse, independent film, cult film, short film, black and white, experimental film …
+  - **Channels in Gruppen:** Arthouse & Festival, Klassiker & Kult, Horror & Genre, Western, Asien & Welt, Doku & Wissen, Krimi, Gefühl, Kinder, Gratis & Mediatheken. Gruppe antippen = alle, ▾ = einzeln wählen. Gezählt werden nur Abo/Gratis, kein Leihen.
+  - **ODER/UND:** Channels und Schlagwörter/Themen schließen sich standardmäßig nicht aus (ODER). Umschaltbar auf UND.
+  - **⏱ Laufzeit max. X Min.** (Regler). „Länge prüfen“ holt die echte Laufzeit und sortiert falsch eingeordnete Titel aus. Die Statuszeile zeigt, wie viele das waren.
+  - **Vergessene Ecke:** 🖼 ohne Titelbild · 📝 ohne Beschreibung · 🗳 kaum Stimmen (≤ 10) · 📺 in keinem Abo · 🚫 bei keinem Dienst. Tipp: „ohne Titelbild“ findet mit Reihenfolge „Neu“ deutlich mehr.
+  - **Reihenfolge:** Beliebt, Neu, Alt, 🎲 Zufall (zufällige Seiten quer durch TMDB).
+  - Lädt in Häppchen (bis ca. 18 Treffer pro Runde), „⬇ Weiter suchen“ bzw. Runterscrollen schaut tiefer. Prüfungen, die Anbieter oder Laufzeit brauchen, kosten eine Anfrage pro Titel.
+  - Einstellungen bleiben gespeichert.
+- **IMDb-Suche:** Kennt TMDB keine IMDb-Nummer, steht im Titel-Fenster „IMDb-Suche“ (Titel + Jahr) statt nichts.
+
 ## v4.10 – Wer ist wann dabei?
 - **📺 Wer ist wann dabei?** Neuer Knopf im Titel-Fenster von Serien (neben Folgen-Heatmap und Serien-Netz).
   - Raster **Person × Staffel**, in jedem Feld die Zahl der Folgen. Je kräftiger die Farbe, desto mehr Folgen in dieser Staffel.

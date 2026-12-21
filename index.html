@@ -701,6 +701,33 @@
   #whoBody .wc.sum { background: none; cursor: default; color: var(--muted); font-weight: 400; height: 20px; }
   #whoBody .wc.sum b { color: #7ee081; } #whoBody .wc.sum i { color: #ff7a7a; font-style: normal; }
   #whoBody .wmore { margin-top: 8px; }
+  /* v4.11 Universum + Stöbern */
+  #franBody details.fran { margin: 10px 0; border-top: 1px solid var(--line); padding-top: 8px; }
+  #franBody details.fran summary { cursor: pointer; }
+  .card.lazyt .poster { background: #1c2129; }
+  .card.lazyt.gone { opacity: .45; }
+  #exForm h4 { margin: 14px 0 6px; font-size: 14px; }
+  #exForm h4 small { color: var(--muted); font-weight: 400; }
+  #exForm .exrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 6px 0; }
+  #exForm .exsearch input { width: 100%; box-sizing: border-box; }
+  #exForm .exsug { display: grid; gap: 6px; margin: 6px 0; padding: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  #exForm .exsug > div { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  #exForm .exsug small { width: 100%; color: var(--muted); }
+  #exForm .exsel, #exForm .exquick { margin-top: 6px; }
+  #exForm .exquick button { opacity: .8; }
+  #exForm .exgroups { display: flex; flex-wrap: wrap; gap: 6px; }
+  #exForm .exg { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+  #exForm .exg.open { flex-basis: 100%; }
+  #exForm .exg > button:first-child { border-top-right-radius: 4px; border-bottom-right-radius: 4px; }
+  #exForm .exg > button.exx { border-top-left-radius: 4px; border-bottom-left-radius: 4px; }
+  #exForm .exg .exmem { margin-top: 4px; }
+  #exForm .exg button.part { border-color: var(--accent); }
+  #exForm .exg button.exx { padding-left: 7px; padding-right: 7px; color: var(--muted); }
+  #exForm .exmem { flex-basis: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; padding: 6px 8px; background: var(--bg); border-radius: 10px; font-size: 12px; }
+  #exForm .exmem label { display: flex; align-items: center; gap: 6px; }
+  #exForm .exmem img { width: 20px; height: 20px; border-radius: 5px; }
+  #exForm .exrt input[type=range] { flex: 1; min-width: 140px; }
+  .decide button[data-dec="explore"] { background: linear-gradient(120deg, #2b5876, #4e4376); border: 0; } .decide button[data-dec="explore"] small { color: #ffffffcc; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1686,6 +1713,7 @@
       <button data-dec="night"><span>🍿</span><b>Filmabend</b><small>Mehrere Leute, ein Film: findet die Schnittmenge</small></button>
       <button data-dec="wheel"><span>🎡</span><b>Filmabend-Rad</b><small>Merkliste aufs Glücksrad – wo es stehen bleibt, wird geschaut</small></button>
       <button data-dec="comp"><span>🧭</span><b>Stimmungs-Kompass</b><small>Leicht oder schwer, ruhig oder spannend? Tipp auf deine Laune</small></button>
+      <button data-dec="explore"><span>🧪</span><b>Stöbern (experimentell)</b><small>Arthouse, Channels, Themen, Kurzfilme, vergessene Titel ohne Bild oder Abo</small></button>
     </div>
   </div>
 </dialog>
@@ -1728,6 +1756,24 @@
     <div class="spstatus" id="spStatus"></div>
     <div class="spfoot" id="spFoot"></div>
     <div class="sppop" id="spPop" hidden></div>
+  </div>
+</dialog>
+<dialog id="franDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🌠 Universum</h2>
+    <div class="note" id="franTitle"></div>
+    <div data-ex="graph" class="help">Alles, was laut Wikidata zum selben Franchise, fiktiven Universum oder zur selben Reihe gehört – Filme und Serien. Antippen öffnet den Titel.</div>
+    <div id="franBody"></div>
+  </div>
+</dialog>
+<dialog id="exDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🧪 Stöbern <small class="note">experimentell</small></h2>
+    <div data-ex="graph" class="help">Für Entdeckungen abseits der Charts: Arthouse, Channels, Themen, Kurzfilme – oder die „vergessene Ecke“ ohne Bild, Beschreibung oder Abo. Channels und Schlagwörter/Themen werden mit ODER verknüpft, damit sie sich nicht gegenseitig ausschließen.</div>
+    <div id="exForm"></div>
+    <div id="exStatus" class="help"></div>
+    <div id="exRes" class="grid mini"></div>
+    <div class="actions"><button id="exMore" hidden>⬇ Weiter suchen</button></div>
   </div>
 </dialog>
 <dialog id="whoDlg">
@@ -1911,7 +1957,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.10";
+const VERSION = "4.11";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3750,14 +3796,14 @@ function renderDetail(type, d, prov) {
       ${prov.ids.length ? `<div class="provleg" data-ex="detail"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App · <b class="lk srch">Suche</b> = sucht beim Anbieter · <b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
-      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}</div>
+      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">🌠 Universum</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}</div>
       <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
       <div class="links">
         <a href="https://www.themoviedb.org/${type}/${d.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>
         <a href="${esc(justWatchSearch(title))}" target="_blank" rel="noopener" title="Bei JustWatch suchen">JustWatch</a>
-        ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}
+        ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : `<a href="https://www.imdb.com/find/?q=${encodeURIComponent(title + " " + ((d.release_date || d.first_air_date || "").slice(0, 4)))}" target="_blank" rel="noopener" title="TMDB kennt keine IMDb-Nummer – bei IMDb suchen">IMDb-Suche</a>`}
         ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(title)}" target="_blank" rel="noopener" title="Bei MyAnimeList suchen">MAL</a>` : ""}
       </div>
       ${state.opts.dev ? `<div class="note devids">🛠 ${esc(type)}:${d.id}${imdb ? " · " + esc(imdb) : ""}${d.external_ids?.wikidata_id ? " · " + esc(d.external_ids.wikidata_id) : ""} <button class="small" data-act="devraw">Rohdaten</button></div>` : ""}
@@ -3903,6 +3949,7 @@ $("#detail").addEventListener("click", e => {
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "who": openWho(detailKey, detailCache.get(detailKey)); break;
+    case "fran": openFranchise(detailKey, detailCache.get(detailKey)); break;
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
@@ -7459,6 +7506,374 @@ $("#optReduceMotion").addEventListener("change", e => { state.opts.reduceMotion 
 $("#optPosterColor").addEventListener("change", e => { state.opts.posterColor = e.target.checked; saveOpts(); if (!e.target.checked) resetPosterTint(); else if (detailKey && $("#detail").open) tintDetail(detailKey, detailCache.get(detailKey)?.poster_path); });
 
 // 🎯 Ensemble-Radar: Besetzung auf Ringen – innen = von der Person schon viel gesehen
+// ================= 🌠 Universum (Wikidata: Franchise, fiktives Universum, Reihe) =================
+async function wdSparql(q, n = 0) {
+  try { return await wdSparql0(q); }
+  catch (e) { if (n < 1) { await new Promise(r => setTimeout(r, 2500)); return wdSparql(q, n + 1); } throw new Error("Wikidata ist gerade überlastet oder nicht erreichbar"); }
+}
+async function wdSparql0(q) {
+  const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), 30000);
+  const r = await fetch("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q),
+    { headers: { accept: "application/sparql-results+json" }, signal: ctrl.signal }).finally(() => clearTimeout(tm));
+  if (!r.ok) throw new Error("WD " + r.status);
+  return (await r.json()).results.bindings;
+}
+const franCache = new Map();
+const FRAN_KIND = { P8345: "Franchise", P1434: "Universum", P179: "Reihe" };
+async function franchiseOf(type, id) {
+  const k = keyOf(type, id); if (franCache.has(k)) return franCache.get(k);
+  const prop = type === "movie" ? "P4947" : "P4983";
+  const rows = await wdSparql(`SELECT ?grp ?grpLabel ?p ?item ?itemLabel ?tm ?tt (MIN(?d) AS ?date) WHERE {
+    ?me wdt:${prop} "${Number(id)}" .
+    VALUES ?p { wdt:P8345 wdt:P1434 wdt:P179 }
+    ?me ?p ?grp . ?item ?p ?grp .
+    OPTIONAL { ?item wdt:P4947 ?tm } OPTIONAL { ?item wdt:P4983 ?tt }
+    FILTER(BOUND(?tm) || BOUND(?tt))
+    OPTIONAL { ?item wdt:P577 ?d }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". }
+  } GROUP BY ?grp ?grpLabel ?p ?item ?itemLabel ?tm ?tt LIMIT 1500`);
+  // gleich benannte Gruppen (z. B. Franchise + Universum „Marvel Cinematic Universe“) zusammenlegen
+  const groups = new Map();
+  for (const b of rows) {
+    const name = b.grpLabel?.value || "", key = name.toLowerCase();
+    if (!groups.has(key)) groups.set(key, { name, kinds: new Set(), items: new Map() });
+    const g = groups.get(key); g.kinds.add(b.p.value.split("/").pop());
+    const t = b.tm ? "movie" : "tv", tid = Number((b.tm || b.tt).value);
+    const ik = keyOf(t, tid); if (!tid || g.items.has(ik)) continue;
+    const lab = b.itemLabel?.value || "";
+    g.items.set(ik, { type: t, id: tid, label: /^Q\d+$/.test(lab) ? "" : lab, date: (b.date?.value || "").slice(0, 10) });
+  }
+  const out = [...groups.values()].map(g => ({ name: g.name, kinds: [...g.kinds].map(x => FRAN_KIND[x]).filter(Boolean),
+    items: [...g.items.values()].sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999")) }))
+    .filter(g => g.items.length > 1).sort((a, b) => a.items.length - b.items.length);
+  franCache.set(k, out);
+  return out;
+}
+const exItemCache = new Map();   // Titel-Grunddaten (für Kacheln aus Wikidata-Listen)
+async function exItem(type, id) {
+  const k = keyOf(type, id);
+  if (itemCache.has(k) && itemCache.get(k).title) return itemCache.get(k);
+  if (exItemCache.has(k)) return exItemCache.get(k);
+  const d = await tmdb(`/${type}/${id}`, { language: LANG });
+  const it = norm(d, type); exItemCache.set(k, it); return it;
+}
+// Platzhalter-Kacheln, die sich erst laden, wenn sie ins Bild scrollen
+function lazyTileHTML(x, extra = "") {
+  return `<div class="card lazyt" data-type="${x.type}" data-id="${x.id}" data-extra="${esc(extra)}"><div class="poster"><div class="noimg">${esc(x.label || "…")}</div></div><div class="meta"><div class="title">${esc(x.label || "")} <span class="year">${esc((x.date || "").slice(0, 4))}</span></div></div></div>`;
+}
+let lazyObs = null;
+function lazyTilesWatch(root) {
+  lazyObs = lazyObs || new IntersectionObserver(ents => ents.forEach(en => {
+    if (!en.isIntersecting) return; const el = en.target; lazyObs.unobserve(el);
+    exItem(el.dataset.type, Number(el.dataset.id)).then(it => {
+      if (!el.isConnected) return;
+      const box = document.createElement("div"); box.innerHTML = cardHTML(it, null, el.dataset.extra || "");
+      el.replaceWith(box.firstElementChild);
+    }).catch(() => { el.classList.add("gone"); el.querySelector(".noimg").textContent = (el.querySelector(".noimg").textContent || "") + " (nicht bei TMDB)"; });
+  }), { rootMargin: "300px" });
+  root.querySelectorAll(".lazyt").forEach(el => lazyObs.observe(el));
+}
+async function openFranchise(k, d) {
+  const [type, id] = k.split(":"), title = d?.title || d?.name || "";
+  $("#franDlg").showModal();
+  $("#franTitle").textContent = title;
+  const body = $("#franBody"); body.innerHTML = `<p class="help">Frage Wikidata nach Franchise, Universum und Reihe …</p>`;
+  let groups;
+  try { groups = await franchiseOf(type, Number(id)); }
+  catch (e) { body.innerHTML = `<p class="help">${esc(e.message)}. Später nochmal versuchen.</p>`; return; }
+  if (!$("#franDlg").open) return;
+  if (!groups.length) {
+    body.innerHTML = `<p class="help">Wikidata kennt für „${esc(title)}“ kein Franchise und kein Universum.${d?.belongs_to_collection ? " Die Filmreihe findest du im Titel-Fenster unter 📚." : ""}</p>`;
+    return;
+  }
+  body.innerHTML = groups.map((g, gi) => {
+    const seenN = g.items.filter(x => seen[keyOf(x.type, x.id)]).length;
+    const nm = g.items.filter(x => x.type === "movie").length, ns = g.items.length - nm;
+    return `<details class="fran"${gi < 2 || groups.length < 3 ? " open" : ""}><summary><b>${esc(g.name)}</b> <span class="note">${esc(g.kinds.join(" · "))} · ${[nm ? plural(nm, "Film", "Filme") : "", ns ? plural(ns, "Serie", "Serien") : ""].filter(Boolean).join(" + ")}${seenN ? ` · ✓ ${seenN} gesehen` : ""}</span></summary>
+      <div class="grid mini">${g.items.map(x => lazyTileHTML(x, x.date > today() ? `<div class="lx facts">kommt ${esc(x.date.slice(0, 4))}</div>` : "")).join("")}</div></details>`;
+  }).join("") + `<p class="note">Quelle: Wikidata. Fehlt etwas, ist es dort (noch) nicht eingetragen.</p>`;
+  lazyTilesWatch(body);
+}
+$("#franBody").addEventListener("click", e => { const c = e.target.closest(".card"); if (c && !c.classList.contains("gone")) openDetail(c.dataset.type, Number(c.dataset.id)); });
+
+// ================= 🧪 Stöbern (experimentell) =================
+// Quellen: Channel-Gruppen, TMDB-Schlagwörter, Wikidata „handelt von“ – untereinander ODER (oder UND).
+// Danach Prüfungen in der App: Laufzeit, ohne Titelbild, ohne Beschreibung, kaum Stimmen, in keinem Abo, bei keinem Dienst.
+const EX_GROUPS = [
+  { k: "art", name: "🎨 Arthouse & Festival", re: /mubi|arthaus|arthouse|neue visionen|made in europe|queer cinema|alleskino|filmfriend|artiflix|artify|docalliance|takflix|behind the tree|filmingo|filmtap/i },
+  { k: "classic", name: "🎞 Klassiker & Kult", re: /filmlegenden|classics|flimmerkiste|filmpalast|moviecult|allstars|schatzkiste|cultpix|film total|silverline|studiocanal/i },
+  { k: "horror", name: "👻 Horror & Genre", re: /horror|bloody|midnight factory|full moon|ghostflix|thrillbox|disaster x|asylum|galactic stream|adrenalin|battlezone|bloodstream|shudder|redlight/i },
+  { k: "west", name: "🤠 Western", re: /western|django|wild west|grjngo/i },
+  { k: "asia", name: "🌏 Asien & Welt", re: /asiatic|amasia|dizi|blutv|turk on video|franatic|viki|kocowa|hoichoi|sun nxt|shahid|anime digital|animation digital|aniverse|crunchyroll|akibapass/i },
+  { k: "doc", name: "🎥 Doku & Wissen", re: /curiosity|discovery|\bgeo\b|historama|historyplay|spiegel geschichte|terra x|love nature|great courses|docsville|magellan|true story|moconomy|founderzone/i },
+  { k: "crime", name: "🔪 Krimi", re: /crime|krimi|axn black/i },
+  { k: "heart", name: "💕 Gefühl", re: /hearts|passion|emotions|herzkino|mit herz|love and/i },
+  { k: "kids", name: "🧸 Kinder", re: /kinderwelt|kixi|kidjo|zdftivi|fix and foxi|benshi|toggo|kika|netflix kids|biene maja/i },
+  { k: "free", name: "🆓 Gratis & Mediatheken", re: /mediathek|^zdf$|^arte$|3sat|pluto|^netzkino$|youtube free|justwatch tv free|filmzie|freenet|servus|tele 5|^funk$|wedo|^plex$|free with ads/i },
+];
+const EX_QUICK = ["arthouse", "independent film", "cult film", "short film", "black and white", "experimental film", "surrealism", "neo-noir", "mockumentary", "slow cinema", "silent film", "b movie"];
+var EX = Object.assign({ types: "all", where: "all", ch: [], kw: [], topics: [], mode: "or", rt: 0, rtCheck: true, noPoster: false, noOv: false, fewVotes: false, noAbo: false, noProv: false, sort: "pop", open: {} }, store.get("su_ex", {}));
+const exSave = () => store.set("su_ex", { ...EX, open: {} });
+const exGroupMembers = g => (state.allProviders || []).filter(p => g.re.test(p.provider_name.trim()));
+function openExplore() {
+  $("#exDlg").showModal();
+  exRenderForm();
+  if (!$("#exRes").innerHTML) $("#exStatus").textContent = "Stell oben etwas ein und tippe auf „Suchen“.";
+}
+function exRenderForm() {
+  const seg = (name, val, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="small${val === v ? " on" : ""}" data-exs="${name}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  const tog = (k, l, help) => `<button class="small exf${EX[k] ? " on" : ""}" data-exf="${k}" title="${esc(help)}">${l}</button>`;
+  const chSet = new Set(EX.ch);
+  const groupsHTML = EX_GROUPS.map(g => {
+    const mem = exGroupMembers(g); if (!mem.length) return "";
+    const on = mem.filter(p => chSet.has(p.provider_id)).length;
+    return `<div class="exg${on ? " on" : ""}${EX.open[g.k] ? " open" : ""}"><button class="small${on === mem.length ? " on" : on ? " part" : ""}" data-exg="${g.k}">${g.name}${on ? ` <b>${on}</b>` : ""}</button><button class="small exx" data-exo="${g.k}" title="Channels zeigen">${EX.open[g.k] ? "▴" : "▾"} ${mem.length}</button>
+      ${EX.open[g.k] ? `<div class="exmem">${mem.map(p => `<label><input type="checkbox" data-exc="${p.provider_id}"${chSet.has(p.provider_id) ? " checked" : ""}>${p.logo_path ? `<img src="${IMG}w45${esc(p.logo_path)}" alt="">` : ""}${esc(p.provider_name.trim())}</label>`).join("")}</div>` : ""}</div>`;
+  }).join("");
+  const chips = [...EX.kw.map(x => `<button class="small on exk" data-exdel="kw:${x.id}" title="entfernen">🏷 ${esc(x.name)} ✕</button>`),
+                 ...EX.topics.map(x => `<button class="small on exk" data-exdel="tp:${x.q}" title="entfernen">📚 ${esc(x.name)} ✕</button>`)].join("");
+  const forced = EX.noAbo || EX.noProv;
+  $("#exForm").innerHTML = `
+    <div class="exrow">${seg("types", EX.types, [["all", "Filme & Serien"], ["movie", "Filme"], ["tv", "Serien"]])}</div>
+    <h4>Worum geht's? <small>Schlagwort (englisch) oder Thema (deutsch/englisch)</small></h4>
+    <div class="exsearch"><input id="exQ" type="search" placeholder="z. B. plane crash, Krebs, arthouse …" autocomplete="off"><div id="exSug"></div></div>
+    <div class="chips wrap exsel">${chips || `<span class="note">noch nichts gewählt</span>`}</div>
+    <div class="chips wrap exquick">${EX_QUICK.filter(q => !EX.kw.some(x => x.name === q)).map(q => `<button class="small" data-exquick="${esc(q)}">＋ ${esc(q)}</button>`).join("")}</div>
+    <h4>Channels <small>Gruppe antippen = alle drin, ▾ = einzeln wählen</small></h4>
+    <div class="exgroups">${groupsHTML || `<span class="note">Anbieterliste lädt …</span>`}</div>
+    ${EX.ch.length && (EX.kw.length || EX.topics.length) ? `<div class="exrow"><span class="note">Channels und Schlagwörter/Themen:</span> ${seg("mode", EX.mode, [["or", "ODER (eins reicht)"], ["and", "UND (beides)"]])}</div>` : ""}
+    <div class="exrow"><span class="note">Sonst suchen in:</span> ${seg("where", forced ? "all" : EX.where, [["all", "🌐 überall"], ["mine", "nur meine Dienste"]])}${forced ? ` <span class="note">(bei „kein Abo“ immer überall)</span>` : ""}</div>
+    <h4>Laufzeit</h4>
+    <div class="exrow exrt"><input type="range" id="exRt" min="0" max="180" step="5" value="${EX.rt}"><b id="exRtL">${EX.rt ? `max. ${EX.rt} Min.` : "egal"}</b>
+      <label class="tog"><input type="checkbox" id="exRtC"${EX.rtCheck ? " checked" : ""}> Länge prüfen</label></div>
+    <h4>Vergessene Ecke</h4>
+    <div class="chips wrap">${tog("noPoster", "🖼 ohne Titelbild", "Titel, zu denen TMDB kein Poster hat")}${tog("noOv", "📝 ohne Beschreibung", "keine deutsche Beschreibung bei TMDB")}${tog("fewVotes", "🗳 kaum Stimmen", "höchstens 10 Bewertungen bei TMDB")}${tog("noAbo", "📺 in keinem Abo", "läuft in Deutschland bei keinem Abo-, Gratis- oder Werbedienst (Kauf/Leihe zählt nicht)")}${tog("noProv", "🚫 bei keinem Dienst", "in Deutschland nirgends, auch nicht zum Kaufen/Leihen")}</div>
+    ${EX.noPoster && EX.sort !== "new" ? `<p class="note">Tipp: „ohne Titelbild“ findet mit Reihenfolge „Neu“ viel mehr – frisch eingetragene Titel haben oft noch kein Poster.</p>` : ""}
+    <h4>Reihenfolge</h4>
+    <div class="exrow">${seg("sort", EX.sort, [["pop", "Beliebt"], ["new", "Neu"], ["old", "Alt"], ["rnd", "🎲 Zufall"]])}</div>
+    <div class="actions"><button id="exReset" class="small">Zurücksetzen</button><button id="exGo" class="on">🔍 Suchen</button></div>`;
+}
+// --- Vorschläge beim Tippen ---
+let exT1 = null, exT2 = null, exSugSeq = 0;
+async function exKwSearch(q) {
+  const r = await tmdb("/search/keyword", { query: q, page: 1 });
+  const ql = q.toLowerCase();
+  return (r.results || []).sort((a, b) => (b.name.toLowerCase().startsWith(ql) - a.name.toLowerCase().startsWith(ql)) || a.name.length - b.name.length).slice(0, 10);
+}
+const exTopicCache = new Map();
+async function exTopicSearch(q) {
+  const k = q.toLowerCase(); if (exTopicCache.has(k)) return exTopicCache.get(k);
+  const s = q.replace(/["\\]/g, " ");
+  const rows = await wdSparql(`SELECT ?topic ?topicLabel ?en (COUNT(DISTINCT ?f) AS ?n) WHERE {
+    SERVICE wikibase:mwapi { bd:serviceParam wikibase:endpoint "www.wikidata.org"; wikibase:api "EntitySearch"; mwapi:search "${s}"; mwapi:language "de"; mwapi:limit "50". ?topic wikibase:apiOutputItem mwapi:item. }
+    ?f wdt:P921 ?topic . ?f wdt:P4947|wdt:P4983 [] .
+    OPTIONAL { ?topic rdfs:label ?en FILTER(LANG(?en) = "en") }
+    SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". }
+  } GROUP BY ?topic ?topicLabel ?en ORDER BY DESC(?n) LIMIT 12`);
+  const out = rows.map(b => ({ q: b.topic.value.split("/").pop(), name: b.topicLabel.value, en: b.en?.value || "", n: Number(b.n.value) }));
+  exTopicCache.set(k, out); return out;
+}
+function exSugRender(kws, tops, q, busyTop) {
+  const box = $("#exSug"); if (!box) return;
+  if (!q) { box.innerHTML = ""; return; }
+  box.innerHTML = `<div class="exsug">
+    <div><small>🏷 TMDB-Schlagwörter (englisch)</small>${kws == null ? `<span class="note">suche …</span>` : kws.length ? kws.map(x => `<button class="small" data-exaddkw="${x.id}" data-n="${esc(x.name)}">${esc(x.name)}</button>`).join("") : `<span class="note">nichts – englisch probieren</span>`}</div>
+    <div><small>📚 Wikidata: handelt von</small>${busyTop ? `<span class="note">Wikidata sucht …</span>` : tops == null ? `<span class="note">ab 3 Buchstaben</span>` : tops.length ? tops.map(x => `<button class="small" data-exaddtp="${x.q}" data-n="${esc(x.name)}" data-en="${esc(x.en)}" data-c="${x.n}">${esc(x.name)} <span class="note">${x.n}</span></button>`).join("") : `<span class="note">kein Thema mit Filmen/Serien</span>`}</div></div>`;
+}
+let exSugState = { kws: null, tops: null };
+function exSuggest(q) {
+  const seq = ++exSugSeq; q = q.trim();
+  exSugState = { kws: null, tops: null };
+  clearTimeout(exT1); clearTimeout(exT2);
+  if (!q) { exSugRender(null, null, ""); return; }
+  exSugRender(null, null, q, q.length >= 3);
+  exT1 = setTimeout(async () => { const r = await exKwSearch(q).catch(() => []); if (seq !== exSugSeq) return; exSugState.kws = r; exSugRender(r, exSugState.tops, q, q.length >= 3 && exSugState.tops == null); }, 250);
+  if (q.length >= 3) exT2 = setTimeout(async () => { const r = await exTopicSearch(q).catch(() => []); if (seq !== exSugSeq) return; exSugState.tops = r; exSugRender(exSugState.kws, r, q, false); }, 650);
+}
+async function exAddQuick(name) {
+  const r = await exKwSearch(name).catch(() => []);
+  const hit = r.find(x => x.name.toLowerCase() === name.toLowerCase()) || r[0];
+  if (!hit) { toast(`„${name}“ gibt es bei TMDB nicht als Schlagwort`); return; }
+  if (!EX.kw.some(x => x.id === hit.id)) EX.kw.push({ id: hit.id, name: hit.name });
+  exSave(); exRenderForm();
+}
+$("#exForm").addEventListener("input", e => {
+  if (e.target.id === "exQ") exSuggest(e.target.value);
+  if (e.target.id === "exRt") { EX.rt = Number(e.target.value); $("#exRtL").textContent = EX.rt ? `max. ${EX.rt} Min.` : "egal"; exSave(); }
+});
+$("#exForm").addEventListener("change", e => {
+  if (e.target.id === "exRtC") { EX.rtCheck = e.target.checked; exSave(); }
+  const c = e.target.closest("[data-exc]");
+  if (c) { const id = Number(c.dataset.exc); EX.ch = c.checked ? [...new Set([...EX.ch, id])] : EX.ch.filter(x => x !== id); exSave(); exRenderForm(); }
+});
+$("#exForm").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.exs) { EX[b.dataset.exs] = b.dataset.v; exSave(); exRenderForm(); return; }
+  if (b.dataset.exf) { EX[b.dataset.exf] = !EX[b.dataset.exf]; if (b.dataset.exf === "noProv" && EX.noProv) EX.noAbo = false; if (b.dataset.exf === "noAbo" && EX.noAbo) EX.noProv = false; exSave(); exRenderForm(); return; }
+  if (b.dataset.exo) { EX.open[b.dataset.exo] = !EX.open[b.dataset.exo]; exRenderForm(); return; }
+  if (b.dataset.exg) {
+    const g = EX_GROUPS.find(x => x.k === b.dataset.exg), ids = exGroupMembers(g).map(p => p.provider_id), all = ids.every(id => EX.ch.includes(id));
+    EX.ch = all ? EX.ch.filter(id => !ids.includes(id)) : [...new Set([...EX.ch, ...ids])]; exSave(); exRenderForm(); return;
+  }
+  if (b.dataset.exquick) { exAddQuick(b.dataset.exquick); return; }
+  if (b.dataset.exaddkw) { const id = Number(b.dataset.exaddkw); if (!EX.kw.some(x => x.id === id)) EX.kw.push({ id, name: b.dataset.n }); exSave(); exRenderForm(); return; }
+  if (b.dataset.exaddtp) {
+    const q = b.dataset.exaddtp; if (!EX.topics.some(x => x.q === q)) EX.topics.push({ q, name: b.dataset.n, en: b.dataset.en, n: Number(b.dataset.c) });
+    exSave(); exRenderForm();
+    // passende englische TMDB-Schlagwörter gleich mit anbieten (Übersetzung über Wikidata)
+    if (b.dataset.en) { const inp = $("#exQ"); inp.value = b.dataset.en; exSugSeq++; exSugRender(null, [], b.dataset.en, false); exKwSearch(b.dataset.en).then(r => exSugRender(r, [], b.dataset.en, false)).catch(() => {}); }
+    return;
+  }
+  if (b.dataset.exdel) { const [t, v] = b.dataset.exdel.split(":"); if (t === "kw") EX.kw = EX.kw.filter(x => String(x.id) !== v); else EX.topics = EX.topics.filter(x => x.q !== v); exSave(); exRenderForm(); return; }
+  if (b.id === "exReset") { const open = EX.open; EX = { types: "all", where: "all", ch: [], kw: [], topics: [], mode: "or", rt: 0, rtCheck: true, noPoster: false, noOv: false, fewVotes: false, noAbo: false, noProv: false, sort: "pop", open }; exSave(); exRenderForm(); $("#exRes").innerHTML = ""; $("#exStatus").textContent = ""; $("#exMore").hidden = true; return; }
+  if (b.id === "exGo") exStart();
+});
+// --- Suche ---
+var EXRUN = null;
+const exDetCache = new Map();
+async function exDetails(t, id) {
+  const k = keyOf(t, id); if (exDetCache.has(k)) return exDetCache.get(k);
+  const d = await tmdb(`/${t}/${id}`, { language: LANG, append_to_response: "watch/providers,keywords" });
+  exDetCache.set(k, d); return d;
+}
+function exShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function exDiscoverStream(t, extra, tag) {
+  const df = t === "movie" ? "primary_release_date" : "first_air_date";
+  const sortBy = { pop: "popularity.desc", new: df + ".desc", old: df + ".asc", rnd: "popularity.desc" }[EX.sort];
+  const base = { language: LANG, include_adult: false, sort_by: sortBy, ...extra };
+  if (EX.sort === "new") base[df + ".lte"] = today();
+  if (EX.sort === "old") base["vote_count.gte"] = EX.fewVotes ? 0 : 1;
+  if (EX.rt) { base["with_runtime.lte"] = EX.rt; base["with_runtime.gte"] = 1; }
+  if (EX.fewVotes) base["vote_count.lte"] = 10;
+  let page = 0, pages = null, list = null;
+  const s = { tag, done: false, async next() {
+    let p;
+    if (EX.sort === "rnd" && pages != null) { if (!list.length) { s.done = true; return []; } p = list.shift(); }
+    else p = ++page;
+    const r = await tmdb("/discover/" + t, { ...base, page: p });
+    if (pages == null) { pages = Math.min(r.total_pages || 0, 500); if (EX.sort === "rnd") list = exShuffle(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => i + 2)); }
+    if (EX.sort !== "rnd" && page >= pages) s.done = true;
+    return (r.results || []).map(x => norm(x, t));
+  } };
+  return s;
+}
+function exTopicStream(types) {
+  let keys = null;
+  const s = { tag: "topic", done: false, async next() {
+    if (keys == null) {
+      const vals = EX.topics.map(x => "wd:" + x.q).join(" ");
+      const rows = await wdSparql(`SELECT DISTINCT ?tm ?tt WHERE { VALUES ?t { ${vals} } ?item wdt:P921 ?s . ?s wdt:P279? ?t .
+        OPTIONAL { ?item wdt:P4947 ?tm } OPTIONAL { ?item wdt:P4983 ?tt } FILTER(BOUND(?tm) || BOUND(?tt)) } LIMIT 2000`);
+      keys = rows.map(b => b.tm ? ["movie", Number(b.tm.value)] : ["tv", Number(b.tt.value)]).filter(([t, id]) => id && types.includes(t));
+      keys = [...new Map(keys.map(x => [x.join(":"), x])).values()];
+      if (EX.sort === "rnd") exShuffle(keys);
+      s.total = keys.length;
+    }
+    const chunk = keys.splice(0, 20); if (!keys.length) s.done = true;
+    const its = await pool(chunk, 6, async ([t, id]) => { const d = await exDetails(t, id); return norm(d, t); });
+    let out = its.filter(Boolean);
+    if (EX.sort === "new") out.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    if (EX.sort === "old") out.sort((a, b) => (a.date || "9999").localeCompare(b.date || "9999"));
+    if (EX.sort === "pop") out.sort((a, b) => b.pop - a.pop);
+    return out;
+  } };
+  return s;
+}
+function exStart() {
+  const types = EX.types === "all" ? ["movie", "tv"] : [EX.types];
+  const forced = EX.noAbo || EX.noProv;
+  const whereP = !forced && EX.where === "mine" ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {};
+  const kwP = EX.kw.length ? { with_keywords: EX.kw.map(x => x.id).join("|") } : null;
+  const chP = EX.ch.length ? { watch_region: REGION, with_watch_providers: EX.ch.join("|"), with_watch_monetization_types: MONETIZATION } : null;
+  const and = EX.mode === "and" && chP && (kwP || EX.topics.length);
+  const streams = [];
+  for (const t of types) {
+    if (chP) streams.push(exDiscoverStream(t, { ...chP, ...(and && kwP ? kwP : {}) }, "ch"));
+    if (kwP && !(and && chP)) streams.push(exDiscoverStream(t, { ...whereP, ...kwP }, "kw"));
+    if (!chP && !kwP && !EX.topics.length) streams.push(exDiscoverStream(t, { ...whereP }, "all"));
+  }
+  if (EX.topics.length && !(and && kwP && chP)) streams.push(exTopicStream(types));
+  EXRUN = { id: Date.now(), streams, shown: new Set(), looked: 0, ok: 0, rtOut: 0, rtUnk: 0, busy: false, and, whereMine: !forced && EX.where === "mine" };
+  $("#exRes").innerHTML = ""; $("#exMore").hidden = true;
+  $("#exStatus").scrollIntoView({ behavior: "smooth", block: "start" });
+  exMore();
+}
+async function exCheck(it, tag, run) {
+  if (EX.noPoster && it.poster) return null;
+  if (EX.noOv && it.overview) return null;
+  if (EX.fewVotes && it.votes > 10) return null;
+  const topic = tag === "topic";
+  const need = (EX.rt && EX.rtCheck) || EX.noAbo || EX.noProv || (topic && (run.whereMine || run.and)) || tag === "ch";
+  if (!need) return { info: null, rtv: null };
+  const d = await exDetails(it.type, it.id);
+  const de = d["watch/providers"]?.results?.[REGION] || {};
+  const fl = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
+  const rb = [...new Set([...(de.rent || []), ...(de.buy || [])].map(p => p.provider_id))];
+  const info = { ids: fl, rb, link: de.link };
+  providerCache.set(keyOf(it.type, it.id), info);
+  if (EX.noAbo && fl.length) return null;
+  if (EX.noProv && (fl.length || rb.length)) return null;
+  if (topic && run.whereMine && !fl.some(id => state.selected.includes(id))) return null;
+  if (topic && run.and) {
+    if (EX.ch.length && ![...fl, ...rb].some(id => EX.ch.includes(id))) return null;
+    const kws = (d.keywords?.keywords || d.keywords?.results || []).map(x => x.id);
+    if (EX.kw.length && !EX.kw.some(x => kws.includes(x.id))) return null;
+  }
+  let rtv = null;
+  if (EX.rt && EX.rtCheck) {
+    rtv = it.type === "movie" ? d.runtime || 0 : (d.episode_run_time || [])[0] || d.last_episode_to_air?.runtime || 0;
+    if (!rtv) run.rtUnk++;
+    else if (rtv > EX.rt) { run.rtOut++; return null; }
+  } else if (d) rtv = it.type === "movie" ? d.runtime || 0 : (d.episode_run_time || [])[0] || 0;
+  return { info, rtv };
+}
+function exStatusText(run, busy) {
+  const src = run.streams.find(s => s.tag === "topic");
+  const parts = [`${run.ok} passen`, `${run.looked} angesehen`];
+  if (run.rtOut) parts.push(`${run.rtOut} zu lang (TMDB-Laufzeit stimmte nicht)`);
+  if (run.rtUnk) parts.push(`${run.rtUnk} ohne Laufzeitangabe (⏱ ?)`);
+  if (src?.total != null) parts.push(`${src.total} Titel zum Thema bei Wikidata`);
+  return (busy ? "Suche … " : "") + parts.join(" · ") + (!busy && run.streams.every(s => s.done) ? " · fertig, mehr gibt es nicht" : "");
+}
+async function exMore() {
+  const run = EXRUN; if (!run || run.busy) return;
+  run.busy = true; $("#exMore").hidden = true;
+  const st = $("#exStatus"); st.textContent = exStatusText(run, true);
+  let added = 0, rounds = 0;
+  try {
+    while (added < 18 && rounds < (EX.noPoster || EX.noOv || EX.noProv ? 10 : 6) && run.streams.some(s => !s.done)) {
+      rounds++;
+      for (const s of run.streams) {
+        if (s.done || EXRUN !== run) continue;
+        const items = await s.next().catch(e => { s.done = true; s.err = e; return []; });
+        const cands = items.filter(it => { const k = keyOf(it.type, it.id); if (run.shown.has(k)) return false; run.shown.add(k); return true; });
+        run.looked += cands.length;
+        const res = await pool(cands, 6, it => exCheck(it, s.tag, run));
+        if (EXRUN !== run) return;
+        const html = cands.map((it, i) => {
+          const r = res[i]; if (!r) return "";
+          run.ok++; added++;
+          const tags = [r.rtv ? `⏱ ${r.rtv} Min.` : EX.rt && EX.rtCheck ? "⏱ ?" : "", s.tag === "ch" ? "Channel" : s.tag === "kw" ? "Schlagwort" : s.tag === "topic" ? "Thema" : ""].filter(Boolean).join(" · ");
+          return cardHTML(it, r.info, tags ? `<div class="lx facts">${esc(tags)}</div>` : "");
+        }).join("");
+        if (html) $("#exRes").insertAdjacentHTML("beforeend", html);
+        st.textContent = exStatusText(run, true);
+      }
+    }
+  } finally {
+    run.busy = false;
+    if (EXRUN === run) {
+      const err = run.streams.find(s => s.err)?.err;
+      st.textContent = exStatusText(run, false) + (err ? ` · Fehler: ${err.message}` : "");
+      $("#exMore").hidden = run.streams.every(s => s.done);
+      if (!run.ok && !$("#exMore").hidden) st.textContent += " · noch nichts gefunden, „Weiter suchen“ schaut tiefer";
+    }
+  }
+}
+$("#exMore").addEventListener("click", () => exMore());
+$("#exRes").addEventListener("click", e => { const c = e.target.closest(".card"); if (c) openDetail(c.dataset.type, Number(c.dataset.id)); });
+new IntersectionObserver(ents => { if (ents[0].isIntersecting && !$("#exMore").hidden && EXRUN && !EXRUN.busy && EXRUN.ok) exMore(); }).observe($("#exMore"));
+
 // 📺 Wer ist wann dabei? – pro Staffel eine Anfrage (aggregate_credits), bleibt im Zwischenspeicher
 var WHO = { k: null, data: null, all: false };
 async function openWho(k, d) {
@@ -7716,7 +8131,7 @@ async function fillGap(d) {
 $("#decideDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-dec]"); if (!b) return;
   $("#decideDlg").close();
-  ({ rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel })[b.dataset.dec]();
+  ({ rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
 });
 
 // ⚔️ Film-Duell: K.-o.-Runden mit der Merkliste
@@ -9470,6 +9885,12 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.11": ["🌠 Universum: im Titel-Fenster unter der Beschreibung. Zeigt alles aus demselben Franchise oder fiktiven Universum laut Wikidata – Filme und Serien (Marvel: 54 Filme + 28 Serien, The Boys → Gen V, Vought Rising)",
+           "🧪 Stöbern (experimentell) im 🎲-Menü: TMDB-Schlagwörter (arthouse, short film …) und Wikidata-Themen („handelt von“: Flugunfall, Krebs …) mit Vorschlägen beim Tippen",
+           "Channels in Gruppen (Arthouse & Festival, Klassiker, Horror, Western, Asien, Doku …), aufklappbar zum Einzeln-Wählen. Channels und Schlagwörter werden mit ODER verknüpft (umschaltbar auf UND)",
+           "⏱ Laufzeit max. X Minuten – die App prüft die echte Länge nach und zeigt, wie viele TMDB falsch einsortiert hat",
+           "Vergessene Ecke: ohne Titelbild, ohne Beschreibung, kaum Stimmen, in keinem Abo, bei keinem Dienst. Lädt in Häppchen, „Weiter suchen“ schaut tiefer",
+           "IMDb: kennt TMDB keine IMDb-Nummer, gibt es jetzt den Link „IMDb-Suche“"],
   "4.10": ["📺 Wer ist wann dabei? Im Titel-Fenster einer Serie unter der Beschreibung: Raster Person × Staffel mit Folgenzahl. Je kräftiger das Feld, desto mehr Folgen",
            "Oben die Gesichter, die fast immer dabei sind (≥ 85 % der Folgen). Darunter alle, die kommen und gehen, sortiert nach erstem Auftritt. Unten pro Staffel: wie viele neu dazukommen (+) und wie viele gehen (−)",
            "Gastrollen sind ausgeblendet, „＋ Nebenrollen & Gäste zeigen“ holt sie dazu. Name antippen = Person, Feld antippen = „x von y Folgen“"],
@@ -10205,7 +10626,7 @@ const GO = {
   cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
   stats: () => { state.view = "stats"; },
 };
-const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), opti: () => openOpti(),
+const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), dev: () => openDev() };
 function allAtGlanceHTML() {
@@ -10217,13 +10638,13 @@ function allAtGlanceHTML() {
     ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand", "seen")}
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     <h4>Kopfzeile</h4>
-    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}
+    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
     ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
     <h4>Im Titel-Fenster</h4>
-    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
+    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
     <h4>Lange drücken</h4>

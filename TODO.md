@@ -48,12 +48,12 @@
   4. Erst dann: eigenes Repo + automatischer Lauf (GitHub Actions), beliebte Titel zuerst, Merkliste nur gemischt in großen Paketen und als geheimer Wert, Repo ohne Verlauf, Datei alle < 6 Monate neu.
   5. App liest die Datei und ersetzt Titelbilder durch erkannte Szenen.
 - Entschieden: Englische Schlagwörter auf der Kartenvorderseite bleiben.
-- [ ] **🌌 Serien-/Filmuniversum:** über die Filmreihe hinaus alles aus einem Franchise/Universum (Marvel → auch Serien; The Boys → Gen V). Daten: Wikidata P8345 (Franchise) / P1434 (fiktives Universum) → TMDB-IDs über P4947/P4983.
-- [ ] **🧪 Experimentelle Suche** (eigener Bereich, „zum Stöbern“):
+- [x] **🌌 Serien-/Filmuniversum** *(4.11: 🌠 Universum im Titel-Fenster)*: über die Filmreihe hinaus alles aus einem Franchise/Universum (Marvel → auch Serien; The Boys → Gen V). Daten: Wikidata P8345 (Franchise) / P1434 (fiktives Universum) → TMDB-IDs über P4947/P4983.
+- [x] **🧪 Experimentelle Suche** *(4.11: 🎲 → 🧪 Stöbern; Geschwindigkeit von „in keinem Abo“ beobachten)*:
   - Laufzeit max. X Minuten (Rad). TMDB-Filter ist ungenau → Länge in der App nachprüfen.
   - Arthouse (TMDB-Schlagwort „arthouse“), Prime-Channels wie Arthaus, falls TMDB sie als Anbieter führt.
   - **„Vergessene Ecke“:** Titel, die kaum verlinkt sind und die man sonst nie findet: **ohne Titelbild**, **bei keinem Dienst**, **in keinem Abo**, kaum Stimmen, keine Beschreibung. Auf einen Haufen werfen, einzeln oder kombiniert filterbar. Von dort direkt zu IMDb/TMDB, um selbst nachzuforschen.
-- [ ] **🔎 Themen-Suche:** „handelt von“ (Wikidata P921) und TMDB-Schlagwörter (nur Englisch → deutschen Begriff übersetzen). Volltextsuche in der Handlung bietet TMDB nicht.
+- [x] **🔎 Themen-Suche** *(4.11: in 🧪 Stöbern, mit Vorschlägen beim Tippen)*: „handelt von“ (Wikidata P921) und TMDB-Schlagwörter (nur Englisch → deutschen Begriff übersetzen). Volltextsuche in der Handlung bietet TMDB nicht.
 - [x] **📺 „Wer ist wann dabei?“** *(4.10: Raster Person × Staffel, Immer-dabei-Gesichter, + neu / − weg, Gäste zuschaltbar)*: Im Titel-Fenster bei Serien aufklappbar: zeigt, in welchen Staffeln wer wie viele Folgen dabei ist (Neuzugänge, Abgänge). Wer fast immer dabei ist (≥ 85 %), kommt in eine Gesichter-Zeile; wer kaum dabei ist (≤ 10 %), fällt weg. Darstellung: Raster Person × Staffel oder pro Staffel eine Linie mit Markierungen. Daten: eine TMDB-Anfrage pro Staffel. Heute gibt es die Aufteilung pro Staffel nur auf der Karten-Vorderseite (Folgen-Kachel antippen).
 - [x] **❓ Zurück erst ins ❓-Menü** *(4.6)*.
 - [x] **❓ Feinschliff nach Test** *(4.5.1)*: ⓘ Details & Trailer, Wisch-Schild mittig, ☆ pro Titel / ☆ alle mit Ziel-Liste beim Prüfen, „früher gesehen“ einstellbar, Gemerktes kommt nicht wieder; Sortierungen „Zuletzt hinzugefügt“/„Zuletzt eingetragen“; Gesehen lange drücken: Auch merken / Nochmal schauen (Folgen auf 0).
