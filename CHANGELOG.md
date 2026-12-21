@@ -5,6 +5,21 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.9 – Bilder zoomen, mehr Bilder, alle Genres als Kategorien
+- **🔍 Bilder zoomen:**
+  - Banner im Titel-Fenster antippen → Vollbild-Galerie, startet jetzt beim angetippten Bild.
+  - **Zwei Finger auseinander** oder **doppelt tippen** zoomt (bis 8×), mit einem Finger verschieben.
+  - Beim Zoomen wird das Bild in **Originalgröße** nachgeladen (nicht im Datensparmodus).
+  - Wieder normal: **Zurück-Taste**, Doppeltipp oder zusammenziehen. Am PC: Mausrad, ziehen, Doppelklick.
+  - Gilt für alle Galerien (Titelbilder, Poster, Personenfotos).
+- **🖼 Mehr Bilder:** bis zu 80 Szenenbilder und 40 Poster pro Titel statt 15 + 8. Es bleibt **eine** TMDB-Anfrage. Das Banner zeigt weiter so viele wie unter ⚙ → Daten & Bilder eingestellt.
+- **🏷 Alle Genres als Standard-Kategorien:**
+  - Neu: Abenteuer, Mystery, Liebesfilm, Krieg (Serien: Krieg & Politik), Western, Historie, Musik, TV-Film, Kinder, Reality, Soap, Talk, News.
+  - Film- und Serien-Genres sind zusammengelegt: **Science-Fiction** findet auch Serien aus „Sci-Fi & Fantasy“, **Mystery** gilt für beides, **Thriller** nimmt bei Serien Mystery.
+  - Im Serien-Modus werden doppelte Knöpfe ausgeblendet (Science-Fiction, Thriller, Abenteuer stecken dort in Sci-Fi & Fantasy, Mystery, Action).
+  - Gibt es schon eine **eigene Kategorie mit gleichem Namen** (z. B. „Romantik“ statt „Liebesfilm“), bleibt die eingebaute weg.
+  - Nicht gewollte Kategorien: ⚙ → Kategorien → ausblenden.
+
 ## v4.8 – FSK genau / bis / ab, Sonnensystem nach FSK
 - **🔞 FSK-Knopf (Entdecken):**
   - Gilt jetzt für **Filme und Serien**. TMDB kann inzwischen auch Serien nach deutscher Freigabe filtern.

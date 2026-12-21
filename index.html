@@ -676,6 +676,11 @@
   #fskMenu button.on { outline: 2px solid var(--accent, #4fb3ff); }
   #fskMenu b { display: inline-block; width: 1.2em; }
   #fskMenu button.on .note { color: inherit; opacity: .8; }
+  /* v4.9 Bild-Zoom */
+  #gallery .gzoom { position: fixed; inset: 0; z-index: 1; background: #000; overflow: hidden; touch-action: none; cursor: grab; }
+  #gallery .gzoom img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-drag: none; }
+  #gallery .gzoom.anim img { transition: transform .22s ease-out; }
+  #gallery.zoomon .gnav, #gallery.zoomon #gGridBtn { display: none; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1866,6 +1871,7 @@
 <dialog id="gallery">
   <div class="strip" id="gStrip"></div>
   <div class="ggrid" id="gGrid" hidden></div>
+  <div class="gzoom" id="gZoom" hidden><img alt=""></div>
   <div class="gbar">
     <span class="gcount" id="gCount"></span>
     <span class="gbtns"><button id="gGridBtn" hidden title="Alle Bilder als Raster (oder mit zwei Fingern zusammenziehen)">⊞ Alle</button><button id="gClose">✕ Schließen</button></span>
@@ -1878,7 +1884,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.8";
+const VERSION = "4.9";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2150,6 +2156,7 @@ addEventListener("popstate", e => {
   dlgEntry = false;
   const d = topDialog(); if (!d) return;
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
+  if (d.id === "gallery" && Z.on) { zoomClose(); ensureDlgEntry(); return; }
   if (d.id === "kdDlg" && KD.mode !== "setup") { KD.feed = null; kdSetup(); ensureDlgEntry(); return; }   // erst zurück ins ❓-Menü, dann raus
   d.dataset.bk = "1"; d.close();
   trailBack(d.id);
@@ -2390,18 +2397,36 @@ const animeMatch = it => it.genres.includes(16) && it.lang === "ja";
 const BUILTIN = [
   { id: "anime", name: "Anime", applies: () => true, inc: () => ({ genres: [16], lang: "ja" }), exc: () => ({}), match: animeMatch, matchInc: animeMatch },
   genreCat("fantasy", t => (t === "tv" ? "Sci-Fi & Fantasy" : "Fantasy"), 14, 10765),
-  genreCat("scifi", "Science-Fiction", 878, 10765, "movie"),
+  { ...genreCat("scifi", "Science-Fiction", 878, 10765), dupTv: true },   // Serien: steckt in „Sci-Fi & Fantasy“
   genreCat("action", "Action", 28, 10759),
   genreCat("comedy", "Komödie", 35, 35),
   genreCat("crime", "Krimi", 80, 80),
-  genreCat("thriller", t => (t === "tv" ? "Mystery" : "Thriller"), 53, 9648),
+  { ...genreCat("thriller", "Thriller", 53, 9648), dupTv: true },          // Serien: kein eigenes Thriller-Genre → Mystery
   genreCat("horror", "Horror", 27, 27, "movie"),
   genreCat("drama", "Drama", 18, 18),
   genreCat("doku", "Doku", 99, 99),
   genreCat("family", "Familie", 10751, 10751),
   genreCat("animation", "Animation", 16, 16),
+  // v4.9: alle übrigen TMDB-Genres (Film + Serie zusammengelegt, wo es passt)
+  { ...genreCat("adventure", "Abenteuer", 12, 10759), dupTv: true },     // Serien: „Action & Adventure“ = Action-Knopf
+  genreCat("mystery", "Mystery", 9648, 9648),
+  genreCat("romance", "Liebesfilm", 10749, 10749, "movie"),
+  genreCat("war", t => (t === "tv" ? "Krieg & Politik" : "Krieg"), 10752, 10768),
+  genreCat("western", "Western", 37, 37),
+  genreCat("history", "Historie", 36, 36, "movie"),
+  genreCat("music", "Musik", 10402, 10402, "movie"),
+  genreCat("tvmovie", "TV-Film", 10770, 10770, "movie"),
+  genreCat("kids", "Kinder", 10762, 10762, "tv"),
+  genreCat("reality", "Reality", 10764, 10764, "tv"),
+  genreCat("soap", "Soap", 10766, 10766, "tv"),
+  genreCat("talk", "Talk", 10767, 10767, "tv"),
+  genreCat("news", "News", 10763, 10763, "tv"),
 ];
-const EMO = { anime: "🎌", fantasy: "🐉", scifi: "🚀", action: "💥", comedy: "😂", crime: "🕵️", thriller: "🔪", horror: "👻", drama: "🎭", doku: "🎥", family: "👨‍👩‍👧", animation: "🎨" };
+// eigene Kategorie mit gleichem Namen → die eingebaute wird ausgeblendet (keine Doppelten)
+const BUILTIN_ALIAS = { romance: ["romantik", "liebe", "romance"], adventure: ["adventure"], war: ["krieg & politik", "war"], history: ["geschichte", "history", "historisch"],
+  music: ["music", "musikfilm"], kids: ["kids", "kinderserie"], scifi: ["sci-fi", "scifi"], tvmovie: ["fernsehfilm"] };
+const EMO = { anime: "🎌", fantasy: "🐉", scifi: "🚀", action: "💥", comedy: "😂", crime: "🕵️", thriller: "🔪", horror: "👻", drama: "🎭", doku: "🎥", family: "👨‍👩‍👧", animation: "🎨",
+  adventure: "🗺️", mystery: "🔎", romance: "💘", war: "🪖", western: "🤠", history: "🏛️", music: "🎵", tvmovie: "📼", kids: "🧸", reality: "👀", soap: "🫧", talk: "🎙️", news: "📰" };
 BUILTIN.forEach(c => (c.emoji = EMO[c.id]));
 function customToCat(c) {
   // Genres für einen Typ: bei „Filme & Serien“ werden Film-Genres auf Serien-Genres übersetzt
@@ -2422,14 +2447,19 @@ function customToCat(c) {
     matchInc: it => ((c.genres?.length || c.lang) ? localMatch(it) : true),
   };
 }
+function builtinTaken(b) {
+  const n = x => String(x || "").trim().toLowerCase();
+  const names = new Set([typeof b.name === "function" ? n(b.name("movie")) : n(b.name), typeof b.name === "function" ? n(b.name("tv")) : "", ...(BUILTIN_ALIAS[b.id] || [])]);
+  return customCats.some(c => names.has(n(c.name)));
+}
 function allCats() {
-  const a = [...BUILTIN, ...customCats.map(customToCat)];
+  const a = [...BUILTIN.filter(b => !builtinTaken(b)), ...customCats.map(customToCat)];
   const pos = (c, i) => { const j = catOrder.indexOf(c.id); return j < 0 ? 1000 + i : j; };
   return a.map((c, i) => [c, pos(c, i)]).sort((x, y) => x[1] - y[1]).map(x => (catEmojiMap[x[0].id] ? { ...x[0], emoji: catEmojiMap[x[0].id] } : x[0]));
 }
 const catById = id => allCats().find(c => c.id === id);
 const catName = c => (typeof c.name === "function" ? c.name(state.type) : c.name);
-const visibleCats = () => allCats().filter(c => !hiddenCats.includes(c.id) && typesNow().some(t => c.applies(t)));
+const visibleCats = () => allCats().filter(c => !hiddenCats.includes(c.id) && typesNow().some(t => c.applies(t)) && !(c.dupTv && state.type === "tv"));
 
 function genreFilter(t) {
   const genres = new Set(), keywords = [], without = new Set(), withoutKw = new Set(), excl = [];
@@ -2999,7 +3029,7 @@ async function titleImages(type, id) {
   // ohne Schrift = meist echte Szenenbilder; mit Schrift = oft dasselbe Motiv pro Sprache → davon nur eins (deutsch bevorzugt)
   const plain = all.filter(i => !i.iso_639_1), txt = all.filter(i => i.iso_639_1).sort((a, b) => (b.iso_639_1 === "de") - (a.iso_639_1 === "de"));
   const scenes = [...plain, ...txt.slice(0, 1)];
-  const res = { backdrops: all.slice(0, 15).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 15).map(i => i.file_path), posters: (r.posters || []).slice(0, 8).map(i => i.file_path) };
+  const res = { backdrops: all.slice(0, 80).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 80).map(i => i.file_path), posters: (r.posters || []).slice(0, 40).map(i => i.file_path) };
   imagesCache.set(k, res);
   return res;
 }
@@ -3825,7 +3855,7 @@ $("#detail").addEventListener("click", e => {
   const sall = e.target.closest("[data-sall]");
   if (sall) { toggleSeason(Number(sall.dataset.sall)); return; }
   const heroImg = e.target.closest("#hStrip img");
-  if (heroImg) { openGallery(Number(heroImg.dataset.i)); return; }
+  if (heroImg) { openGallery(0, false, (heroImg.src || heroImg.dataset.src || "").replace(/^.*\/t\/p\/[^/]+/, "")); return; }
   if (e.target.closest("#dOv.can") && !String(getSelection())) { ovToggle(); return; }
   const gm = e.target.closest("[data-gm]");
   if (gm) { const id = Number(gm.dataset.gm); gmix.off.has(id) ? gmix.off.delete(id) : gmix.off.add(id); buzz(6); loadGmix(1); return; }
@@ -5373,7 +5403,7 @@ function openPosterBig() {
   $("#gCount").textContent = "";
   $("#gallery").showModal();
 }
-async function openGallery(start = 0, postersFirst = false) {
+async function openGallery(start = 0, postersFirst = false, startPath = "") {
   galSet([]);
   const [type, id] = detailKey.split(":");
   const strip = $("#gStrip");
@@ -5384,17 +5414,126 @@ async function openGallery(start = 0, postersFirst = false) {
     const back = imgs.backdrops.map(p => IMG + imgSz("w1280") + p), post = imgs.posters.map(p => IMG + imgSz("w780") + p);
     const all = postersFirst ? [...post, ...back] : [...back, ...post];
     if (!all.length) { $("#gCount").textContent = "Keine Bilder vorhanden"; return; }
+    if (startPath) { const j = all.findIndex(u => u.endsWith(startPath)); if (j >= 0) start = j; }
     galSet(all);
     strip.innerHTML = loopStripHTML(all);
     setupLoop(strip, $("#gCount"), all.length, Math.min(start, all.length - 1));
   } catch (e) { $("#gCount").textContent = errorText(e); }
 }
-$("#gClose").addEventListener("click", () => $("#gallery").close());
-$("#gStrip").addEventListener("click", e => {
-  if (!e.target.closest("img")) return;
-  const r = $("#gStrip").getBoundingClientRect();
-  (e.clientX - r.left > r.width / 2 ? $("#gNext") : $("#gPrev")).click();
-});
+$("#gClose").addEventListener("click", () => { zoomClose(true); $("#gallery").close(); });
+// 🔍 Zoom: zwei Finger auseinander, Doppeltipp oder Mausrad. Zurück/Doppeltipp/kleiner ziehen = wieder normal.
+var Z = { on: false, s: 1, x: 0, y: 0, b: null, lastTap: 0 };
+function zImg() { return $("#gZoom img"); }
+function zFit() {
+  const im = zImg(), W = innerWidth, H = innerHeight, nw = im.naturalWidth || W, nh = im.naturalHeight || H;
+  const k = Math.min(W / nw, H / nh); return { W, H, fw: nw * k, fh: nh * k };
+}
+function zClamp() {
+  const { W, H, fw, fh } = zFit(), ox = (W - fw) / 2, oy = (H - fh) / 2;
+  Z.s = Math.max(1, Math.min(8, Z.s));
+  const c = (v, o, f, L) => f * Z.s <= L ? (L - f * Z.s) / 2 - o * Z.s : Math.min(-o * Z.s, Math.max(L - (o + f) * Z.s, v));
+  Z.x = c(Z.x, ox, fw, W); Z.y = c(Z.y, oy, fh, H);
+}
+function zApply(anim) {
+  const z = $("#gZoom"); z.classList.toggle("anim", !!anim);
+  zImg().style.transform = `translate(${Z.x}px, ${Z.y}px) scale(${Z.s})`;
+}
+function zCurImg() {
+  const st = $("#gStrip"), kids = st.querySelectorAll("img"); if (!kids.length) return null;
+  return kids[Math.min(kids.length - 1, Math.max(0, Math.round(st.scrollLeft / Math.max(1, st.clientWidth))))];
+}
+function zoomOpen(px, py, scale) {
+  const cur = zCurImg(); if (!cur) return false;
+  const src = cur.src || cur.dataset.src; if (!src) return false;
+  const im = zImg(); im.src = src; im.onload = null;
+  const big = src.replace(/\/t\/p\/[^/]+\//, "/t/p/original/");
+  if (big !== src && !saverOn()) { const hi = new Image(); hi.onload = () => { if (Z.on && im.src === src) im.src = big; }; hi.src = big; }
+  Z.on = true; Z.s = 1; Z.x = 0; Z.y = 0; Z.b = null;
+  $("#gZoom").hidden = false; $("#gallery").classList.add("zoomon");
+  zApply(false);
+  if (scale) requestAnimationFrame(() => zZoomAt(px, py, scale, true));
+  return true;
+}
+function zZoomAt(px, py, s2, anim) {
+  const f = s2 / Z.s; Z.x = px - (px - Z.x) * f; Z.y = py - (py - Z.y) * f; Z.s = s2; zClamp(); zApply(anim);
+}
+function zoomClose(now) {
+  if (!Z.on) return; Z.on = false; Z.b = null;
+  const done = () => { if (Z.on) return; $("#gZoom").hidden = true; $("#gallery").classList.remove("zoomon"); zImg().removeAttribute("src"); };
+  if (now) return done();
+  Z.s = 1; Z.x = 0; Z.y = 0; zApply(true); setTimeout(done, 200);
+}
+(() => {
+  const g = $("#gallery");
+  const mid = t => ({ x: (t[0].clientX + t[1].clientX) / 2, y: (t[0].clientY + t[1].clientY) / 2, d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) });
+  const base = t => {
+    if (t.length >= 2) { const m = mid(t); Z.b = { two: true, d: m.d, mx: m.x, my: m.y, s: Z.s, x: Z.x, y: Z.y }; }
+    else if (t.length === 1) Z.b = { two: false, tx: t[0].clientX, ty: t[0].clientY, x: Z.x, y: Z.y, moved: false };
+    else Z.b = null;
+  };
+  let pre = null;   // Pinch auf dem normalen Bild, bevor gezoomt wird
+  g.addEventListener("touchstart", e => {
+    if (!Z.on) { pre = e.touches.length === 2 && $("#gGrid").hidden ? mid(e.touches).d : null; return; }
+    base(e.touches);
+  }, { passive: true, capture: true });
+  g.addEventListener("touchmove", e => {
+    const t = e.touches;
+    if (!Z.on) {
+      if (pre && t.length === 2 && mid(t).d > pre * 1.12) { pre = null; if (zoomOpen()) base(t); }
+      if (!Z.on) return;
+    }
+    if (e.cancelable) e.preventDefault();
+    if (!Z.b || Z.b.two !== (t.length >= 2)) base(t);
+    const b = Z.b;
+    if (b.two) {
+      const m = mid(t), s2 = Math.max(.6, Math.min(8, b.s * m.d / b.d)), cx = (b.mx - b.x) / b.s, cy = (b.my - b.y) / b.s;
+      Z.s = s2; Z.x = m.x - cx * s2; Z.y = m.y - cy * s2;
+      if (s2 >= 1) zClamp(); zApply(false);
+    } else {
+      const dx = t[0].clientX - b.tx, dy = t[0].clientY - b.ty;
+      if (Math.abs(dx) + Math.abs(dy) > 8) b.moved = true;
+      Z.x = b.x + dx; Z.y = b.y + dy; zClamp(); zApply(false);
+    }
+  }, { passive: false, capture: true });
+  g.addEventListener("touchend", e => {
+    pre = null;
+    if (!Z.on) return;
+    const wasTap = Z.b && !Z.b.two && !Z.b.moved && !e.touches.length;
+    if (!e.touches.length && Z.s < 1.03) { zoomClose(); return; }
+    base(e.touches);
+    if (wasTap && e.target.closest("#gZoom")) {
+      const now = Date.now();
+      if (now - Z.lastTap < 320) { Z.lastTap = 0; zoomClose(); } else Z.lastTap = now;
+    }
+  }, { passive: true, capture: true });
+  // Doppeltipp auf dem normalen Bild = zoomen, einfacher Tipp = weiterblättern (kurz verzögert)
+  let tapT = null, tap0 = 0;
+  $("#gStrip").addEventListener("click", e => {
+    if (!e.target.closest("img")) return;
+    const now = Date.now();
+    if (now - tap0 < 320) { clearTimeout(tapT); tap0 = 0; zoomOpen(e.clientX, e.clientY, 2.6); return; }
+    tap0 = now;
+    const r = $("#gStrip").getBoundingClientRect(), right = e.clientX - r.left > r.width / 2;
+    tapT = setTimeout(() => (right ? $("#gNext") : $("#gPrev")).click(), 300);
+  });
+  // Maus: Rad zoomt, ziehen verschiebt, Doppelklick = zurück
+  g.addEventListener("wheel", e => {
+    if (!$("#gGrid").hidden) return;
+    e.preventDefault();
+    if (!Z.on) { if (e.deltaY >= 0 || !zoomOpen()) return; }
+    const s2 = Z.s * (e.deltaY < 0 ? 1.18 : 1 / 1.18);
+    if (s2 < 1.02) { zoomClose(); return; }
+    zZoomAt(e.clientX, e.clientY, s2, false);
+  }, { passive: false });
+  let md = null;
+  $("#gZoom").addEventListener("mousedown", e => { md = { x: e.clientX, y: e.clientY, zx: Z.x, zy: Z.y }; e.preventDefault(); });
+  addEventListener("mousemove", e => { if (!md || !Z.on) return; Z.x = md.zx + e.clientX - md.x; Z.y = md.zy + e.clientY - md.y; zClamp(); zApply(false); });
+  addEventListener("mouseup", () => { md = null; });
+  $("#gZoom").addEventListener("dblclick", () => zoomClose());
+  g.addEventListener("cancel", e => { if (Z.on) { e.preventDefault(); zoomClose(); } });
+  g.addEventListener("close", () => zoomClose(true));
+  addEventListener("resize", () => { if (Z.on) { zClamp(); zApply(false); } });
+})();
 $("#gPrev").addEventListener("click", () => $("#gStrip").scrollBy({ left: -$("#gStrip").clientWidth, behavior: "smooth" }));
 $("#gNext").addEventListener("click", () => $("#gStrip").scrollBy({ left: $("#gStrip").clientWidth, behavior: "smooth" }));
 document.addEventListener("keydown", e => {
@@ -9222,6 +9361,11 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.9": ["🔍 Bilder zoomen: Banner im Titel-Fenster antippen → Vollbild. Dann zwei Finger auseinander oder doppelt tippen. Zurück, Doppeltipp oder zusammenziehen = wieder normal",
+          "🖼 Viel mehr Bilder pro Titel in der Galerie (bis zu 80 Szenen + 40 Poster statt 15 + 8), ohne zusätzliche Anfragen. Zoom lädt das Bild in Originalgröße",
+          "🏷 Neue Standard-Kategorien für alle TMDB-Genres: Abenteuer, Mystery, Liebesfilm, Krieg, Western, Historie, Musik, TV-Film, Kinder, Reality, Soap, Talk, News",
+          "🔗 Film- und Serien-Genres zusammengelegt: Science-Fiction findet auch „Sci-Fi & Fantasy“-Serien, Mystery gilt für beides. Doppelte Knöpfe im Serien-Modus werden ausgeblendet",
+          "Hast du schon eine eigene Kategorie mit gleichem Namen (z. B. „Romantik“), bleibt die eingebaute weg. Nicht gewollte Kategorien: ⚙ → Kategorien → ausblenden"],
   "4.8": ["🔞 FSK-Knopf gilt jetzt für Filme und Serien und sucht genau die gewählte Stufe (FSK 12 = nur FSK 12). Lange drücken: = genau / ≤ bis / ≥ ab. Neu: FSK 18",
     "🌞 Sonnensystem: neue Gruppe „🔞 FSK“ – alle Titel einer Person oder eines Studios nach Altersfreigabe sortiert",
     "⏱ Fußzeile: Entwicklungszeit mit Startdatum"],
