@@ -5,6 +5,21 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.1 – Seltenere Karten, Lieblinge, Aufräumen
+- **🃏 Karten freischalten:** Serien bringen erst Karten, wenn du mindestens 80 % der erschienenen Folgen abgehakt oder die Serie als gesehen markiert hast. Filme aus einer **Filmreihe** (Harry Potter, 28 Days Later …) erst, wenn alle bisher erschienenen Teile gesehen sind. Pro Serie höchstens 6 Hauptrollen.
+- **✨ Holo ist jetzt sehr selten:** Der Titel ist komplett gesehen **und** die Rolle ist eine der zwei Hauptrollen **und** du hast mindestens **Silber** bei der Person (8 gemeinsame Titel oder die Hälfte ihrer bekannten Titel).
+- **Gezählt** für Bronze/Silber/Gold wird, was du gesehen hast oder bei Serien mindestens zur Hälfte geschaut hast.
+- **Rückseite voller:** neu „Kurz erzählt“ (Biografie-Auszug von TMDB), „Karriere“ (aktiv seit, Zahl der Filme/Serien/Regie, bekannt für), „Mit dir gesehen“, und wenn es keine Preise für genau diese Rolle gibt, die Zahl ihrer Auszeichnungen.
+- **Wikidata zuverlässiger:** Die Karten holen ihre Daten jetzt über die normale Wikidata-Schnittstelle statt über die oft überlastete Abfrage-Datenbank. Fehler werden nicht als „nicht gefunden“ gespeichert, beim nächsten Öffnen wird es erneut versucht. Unten steht „Wikidata Q…“ oder „bei Wikidata nicht gefunden“.
+- **❤ Lieblinge:** In Merkliste und Gesehen lange auf eine Kachel drücken. Lieblinge stehen ganz oben (Filter gelten weiter) und in der Merkliste auch vorne bei „Als Nächstes“. Nochmal lange drücken nimmt das Herz weg.
+- **🗑 Eigene Liste löschen:** lange auf die Liste drücken → rote Rückfrage mit der Zahl der Titel. Die Titel bleiben auf der Merkliste.
+- **🆕 Neu & bald in Gesehen:** zeigt gesehene Serien mit gerade erschienener oder bald kommender Folge/Staffel.
+- **Fenster obenauf:** Sonnensystem, Serien-Netz, Pfad und Universum werden nach oben geholt, auch wenn sie schon unter einem anderen Fenster offen waren. Ebenso Personen-Netz und „Wie viele Schritte“.
+- **🌌 Titel-Universum:** Knoten stoßen sich stärker ab, weniger Haufen in der Mitte.
+- **⚙ 🛠 Entwickler:** Schalter für einen Wikidata-Link bei Personen neben IMDb und TMDB.
+
+---
+
 ## v4.0.1 – Karten suchen und zuklappen
 - **🔍 Suche im Album:** Das Feld unter den Sortier-Knöpfen findet Karten nach Figur, Person oder Titel („white“, „keanu“, „breaking“). Die Zeile oben zeigt „3 von 17 Karten für …“. Die Suche bleibt stehen, wenn du eine Karte öffnest und wieder schließt.
 - **▾ Gruppen zu- und aufklappen:** In „Nach Person“ und „Nach Titel“ klappt ein Tipp auf den Namen die Gruppe zu oder auf. „▸ Alle zu“ / „▾ Alle auf“ macht das für alle auf einmal. Was zu ist, bleibt gespeichert; beim Suchen sind die Treffer immer offen.
