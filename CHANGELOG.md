@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.4.3 – Mehr Abwechslung bei den Kartenbildern
+- **Stichprobe (99 Hauptfiguren aus 12 Serien und 8 Filmen):** Nur 35 % haben bei TMDB ein Bild, auf dem die Person markiert ist (9 Szenen, 26 Plakate). Bei fast allen anderen fehlen die Markierungen bei TMDB selbst – das tragen Freiwillige von Hand ein (Game of Thrones 6/6, Stranger Things 0/6).
+- **Alle Seiten lesen:** Markierte Bilder werden jetzt über bis zu 5 Seiten gelesen, nicht nur die erste.
+- **Andere Titelbilder statt Gruppenbild:** Hat TMDB nichts Markiertes, bekommt jede Karte eines Titels ein anderes Titelbild ohne Text (z. B. jede Stranger-Things-Figur ein eigenes Motiv). Ein Ensemble-Plakat, auf dem alle markiert sind, zählt nur für eine Karte.
+
+---
+
 ## v4.4.2 – Reiter 👤/🃏
 - **👤/🃏 Personen-Reiter** sieht jetzt aus wie 🔥/🎬/🏢 daneben: beide Symbole nebeneinander, das aktive hell, das andere grau. So sieht man gleich, dass es dort auch die Sammelkarten gibt.
 - **🧭 Übersichtlich-Modus** ist jetzt **standardmäßig aus** – die App bleibt, wie sie gewachsen ist. Einschalten unter ⚙ → 🧭.

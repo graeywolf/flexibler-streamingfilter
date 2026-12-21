@@ -1736,7 +1736,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.4.2";
+const VERSION = "4.4.3";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4559,7 +4559,9 @@ async function cardTmdbExtra(c) {
   }).catch(() => {}));
   // 🖼 Szenenbild der Figur: TMDB-Bilder, auf denen die Person markiert ist – bei Serien hängen sie an Folgen (show_id), Sprache „xx“ = ohne Text.
   // Jede Figur bekommt möglichst ein eigenes Bild (nicht das gleiche wie eine andere Karte desselben Titels).
-  if (!cardWd[ki] || cardWd[ki].v !== 2 || (!cardWd[ki].path && Date.now() - cardWd[ki].ts > 14 * 864e5)) jobs.push(tmdb(`/person/${c.pid}/tagged_images`, {}, true).then(r => {
+  if (!cardWd[ki] || cardWd[ki].v !== 3 || (!cardWd[ki].path && Date.now() - cardWd[ki].ts > 14 * 864e5)) jobs.push(tmdb(`/person/${c.pid}/tagged_images`, {}, true).then(async r0 => {
+    const more = r0.total_pages > 1 ? await Promise.all(Array.from({ length: Math.min(r0.total_pages, 5) - 1 }, (_, i) => tmdb(`/person/${c.pid}/tagged_images`, { page: i + 2 }, true).catch(() => ({})))) : [];
+    const r = { results: [r0, ...more].flatMap(x => x.results || []) };
     const ids = new Set((c.ks || [c.k]).map(k => k.split(":")[1]).map(Number));
     const fits = x => { const m = x.media || {}, mt = x.media_type || m.media_type;
       return t === "tv" ? (mt === "episode" || mt === "tv" || mt === "season") && ids.has(Number(m.show_id ?? m.id)) : mt === "movie" && ids.has(Number(m.id)); };
@@ -4568,11 +4570,16 @@ async function cardTmdbExtra(c) {
       .sort((a, b) => (taken.has(a.file_path) - taken.has(b.file_path)) || (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0) || (b.width || 0) - (a.width || 0));
     // zweite Wahl: Plakat, auf dem die Person markiert ist (oft ein Figurenplakat) – deutsch/ohne Text bevorzugt
     const LP = { de: 0, xx: 1, en: 2 }, lp = x => LP[x.iso_639_1 || "xx"] ?? 3;
-    const post = cand.length ? [] : (r.results || []).filter(x => fits(x) && (x.aspect_ratio || 1) < 1)
+    const post = cand.length ? [] : (r.results || []).filter(x => fits(x) && (x.aspect_ratio || 1) < 1 && !taken.has(x.file_path))   // Gruppenplakat nur einmal
       .sort((a, b) => (taken.has(a.file_path) - taken.has(b.file_path)) || lp(a) - lp(b) || (b.vote_count || 0) - (a.vote_count || 0));
     const pick = cand[0] || post[0];
-    cardWd[ki] = { v: 2, ts: Date.now(), path: pick?.file_path || "", po: !cand[0] && !!post[0], n: cand.length + post.length };
-  }).catch(() => { cardWd[ki] = { v: 2, ts: Date.now(), path: "" }; }));
+    cardWd[ki] = { v: 3, ts: Date.now(), path: pick?.file_path || "", po: !cand[0] && !!post[0], n: cand.length + post.length };
+  }).catch(() => { cardWd[ki] = { v: 3, ts: Date.now(), path: "" }; }));
+  // 3) Ersatz, wenn niemand markiert ist: jede Karte des Titels bekommt ein anderes Titelbild (ohne Text)
+  const kb = "b" + c.k;
+  if (!cardWd[kb] || Date.now() - cardWd[kb].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}/images`, { include_image_language: "null,xx" }, true).then(r => {
+    cardWd[kb] = { ts: Date.now(), l: (r.backdrops || []).filter(x => !x.iso_639_1 || x.iso_639_1 === "xx").sort((a, b) => (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0)).slice(0, 20).map(x => x.file_path) };
+  }).catch(() => { cardWd[kb] = { ts: Date.now(), l: [] }; }));
   if (jobs.length) { await Promise.all(jobs); cardWdSave(); }
 }
 const cl = (lab, val, x) => val ? `<div class="cl${x ? " dev " + x : ""}"><span>${lab}</span><span>${val}</span></div>` : "";
@@ -4584,6 +4591,11 @@ function wdWorks(arr, n = 4) {
   }).join(", ");
 }
 // Wenn Wikidata nichts zur Figur kennt: Infos zum Titel von TMDB (gibt es für jeden Titel)
+function cardAltBd(c) {
+  const l = cardWd["b" + c.k]?.l; if (!l?.length) return "";
+  const mates = cardList().filter(x => x.k === c.k).map(x => x.pid).sort((a, b) => a - b), i = Math.max(0, mates.indexOf(c.pid));
+  return l[i % l.length];
+}
 function cardTitleInfo(c) {
   const x = cardWd["x" + c.k]; if (!x) return "";
   const tv = c.k.startsWith("tv:"), j = a => (a || []).map(esc).join(", ");
@@ -4592,7 +4604,7 @@ function cardTitleInfo(c) {
 }
 function cardFrontHTML(c, wd, rank) {
   const e = c.e, w = wd?.w?.f, ch = wd?.c?.f, tp = cardWd["t" + c.pid], scene = cardWd["i" + c.id]?.path, sPo = !!cardWd["i" + c.id]?.po;
-  const img = scene || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')${scene && sPo ? ";background-position:center 18%" : ""}"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
+  const img = scene || cardAltBd(c) || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')${scene && sPo ? ";background-position:center 18%" : ""}"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
   const fam = [...(ch?.P26 || []), ...(ch?.P40 || []), ...(ch?.P3373 || [])].slice(0, 5).map(x => esc(x.l)).join(", ");
   const born = ch?.P569?.[0] ? cardDate(ch.P569[0].l) + (ch.P19?.[0] ? " in " + esc(ch.P19[0].l) : "") : (ch?.P19?.[0] ? esc(ch.P19[0].l) : "");
   const wesen = [...(ch?.P31 || []).filter(x => !/figur|character|charakter|rolle/i.test(x.l)).slice(0, 2), ...(ch?.P21 || []).slice(0, 1)].map(x => esc(x.l)).join(" · ");
@@ -8702,6 +8714,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.4.3": ["🃏 Szenenbilder: alle Seiten der markierten Bilder werden gelesen", "🃏 Ohne markiertes Bild bekommt jede Karte eines Titels ein anderes Titelbild statt alle dasselbe Gruppenbild – auch ein Ensemble-Plakat zählt nur für eine Karte"],
   "4.4.2": ["👤/🃏 Personen-Reiter zeigt beide Symbole wie 🔥/🎬/🏢 – das aktive hell, das andere grau", "🧭 Übersichtlich-Modus ist jetzt standardmäßig aus (einschalten unter ⚙ → 🧭)"],
   "4.4.1": ["🃏 Szenenbild pro Figur: Bilder aus Folgen, auf denen die Person markiert ist (z. B. Lagertha, Björn, Floki einzeln) – sonst ihr Figurenplakat, erst dann das Titelbild"],
   "4.4": ["🧭 Übersichtlich-Modus (⚙ → 🧭): Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste oben in der Statistik – aus = alles wie bis 4.3",
