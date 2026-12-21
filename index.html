@@ -650,6 +650,28 @@
   #devBody .dlog { max-height: 34vh; overflow: auto; font: 12px/1.35 ui-monospace, monospace; background: var(--card, #1a1d24); border-radius: 8px; padding: 6px; white-space: pre-wrap; word-break: break-word; }
   #devRawPre { max-height: 60vh; overflow: auto; font: 11px/1.35 ui-monospace, monospace; white-space: pre-wrap; word-break: break-word; background: var(--card, #1a1d24); border-radius: 8px; padding: 8px; }
   .devids { margin-top: 6px; }
+  /* v4.7 Pfad: alle Titel / alle Leute */
+  .pall { margin-top: 6px; }
+  .pall .ph { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+  .pall .ph b { margin-right: auto; }
+  .pall .ph .chips button { padding: 3px 9px; font-size: 12px; }
+  .pall .phelp { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+  .pall .strip { display: flex; gap: 8px; overflow-x: auto; overflow-y: visible; padding: 18px 2px 4px; touch-action: pan-x; scrollbar-width: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .pall .pi { flex: none; width: 70px; position: relative; text-align: center; cursor: pointer; transition: transform .25s, opacity .25s; }
+  .pall .pi img, .pall .pi .pe { width: 70px; height: 105px; object-fit: cover; border-radius: 8px; display: block; background: #222838; pointer-events: none; }
+  .pall .pi.per img, .pall .pi.per .pe { height: 88px; border-radius: 12px; }
+  .pall .pi .pe { display: grid; place-items: center; font-size: 26px; }
+  .pall .pi span { display: block; font-size: 11px; line-height: 1.25; margin-top: 3px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .pall .pi small { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pall .pi .pup { position: absolute; top: -16px; left: 0; right: 0; color: #7d879b; font-size: 11px; line-height: 6px; letter-spacing: -1px; pointer-events: none; }
+  .pall .pi .pb { position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; display: grid; place-items: center; font-weight: 700; }
+  .pall .pi .pb.ok { background: #2fbf71; color: #fff; } .pall .pi .pb.st { background: #f5c542; color: #222; }
+  .pall .pi.inp { opacity: .5; }
+  .pall .pi.mine img { outline: 2px solid #f5c542; outline-offset: -2px; }
+  .pall .pi.hop { animation: pallhop .7s ease-out 2; animation-delay: var(--d, 0s); }
+  .pall .pi.go { transform: translateY(-140px) scale(.8); opacity: 0; }
+  @keyframes pallhop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-12px); } 60% { transform: translateY(0); } 78% { transform: translateY(-4px); } }
+  #tcardDlg .tcg { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -689,6 +711,11 @@
   .cwy li { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.06); display: flex; gap: 8px; }
   .cwy li:last-child { border-bottom: 0; }
   .cwy li span { margin-left: auto; opacity: .6; font-variant-numeric: tabular-nums; }
+  .cwy li.two { gap: 10px; }
+  .cwy li.two em { flex: 1 1 0; min-width: 0; font-style: normal; display: flex; gap: 4px; font-size: .92em; }
+  .cwy li.two em b { font-weight: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .cwy li.two em i { font-style: normal; opacity: .6; flex: none; font-variant-numeric: tabular-nums; }
+  .cwy li.two em.more { opacity: .7; }
   .cl.dev { background: rgba(160,160,180,.12); border-radius: 6px; padding: 2px 6px; margin: 1px -6px; }
   .cl.dev span:last-child::before { content: "† "; color: #b9b9c8; }
   .cl.dev.gold { background: rgba(230,190,80,.14); }
@@ -1817,6 +1844,14 @@
     <div id="kdBody" class="kdbody"></div>
   </div>
 </dialog>
+<dialog id="tcardDlg">
+  <div class="dlg">
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="tcardT">🃏 Karten</h2>
+    <div class="help" data-ex="list">Karte antippen = groß ansehen (‹ › blättert im Kreis, ↻ dreht um).</div>
+    <div class="cgrid tcg" id="tcardGrid"></div>
+    <div class="btnrow" style="margin-top:10px"><button class="small" id="tcardAll">🃏 In der Karten-Sammlung zeigen ›</button></div>
+  </div>
+</dialog>
 <dialog id="cardDlg">
   <div class="cflip" id="cFlip"><div class="cin"><div class="cface" id="cFront"></div><div class="cface cbk" id="cBack"></div></div></div>
   <div class="cbtns"><button class="small" id="cPrev">‹</button><button class="small" id="cTurn">↻ Umdrehen</button><button class="small" id="cNext">›</button><button class="small" id="cClose">✕</button></div>
@@ -1838,7 +1873,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.6.1";
+const VERSION = "4.7";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3802,9 +3837,7 @@ $("#detail").addEventListener("click", e => {
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
     case "ensemble": openEnsemble(detailKey, detailCache.get(detailKey)); break;
-    case "tcards": { const d = detailCache.get(detailKey), cs = cardList().filter(c => (c.ks || [c.k]).includes(k));
-      cardQ = cs[0]?.collName || d?.title || d?.name || ""; cardOpt.miss = false; cardOpt.wall = false; $("#detail").close();
-      state.view = "people"; state.pcards = true; renderNav(); loadView(true); break; }
+    case "tcards": openTitleCards(k); break;
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
@@ -4364,7 +4397,7 @@ async function cardEntry(k) {
     e.coll = d.belongs_to_collection.id;
     if (!cardColl[e.coll]) {
       const cc = await tmdb(`/collection/${e.coll}`, { language: LANG }).catch(() => null);
-      if (cc) cardColl[e.coll] = { n: cc.name, ids: (cc.parts || []).filter(p => p.release_date && daysUntil(p.release_date) <= 0).map(p => p.id) };
+      if (cc) cardColl[e.coll] = { n: cc.name, ids: (cc.parts || []).filter(p => p.release_date && daysUntil(p.release_date) <= 0).sort((a, b) => a.release_date.localeCompare(b.release_date)).map(p => p.id) };
     }
   }
   return e;
@@ -4845,6 +4878,36 @@ function cardFrontHTML(c, wd, rank) {
     <div class="cst">${st.map(([v, l, x]) => `<div${x ? ` class="${x}" data-ceps="1"` : ""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     ${c.k.startsWith("tv:") && cardEpOpen === c.id ? cardEpsHTML(c) : ""}`;
 }
+// 4.7: „Kennst du aus“ – Filmreihen zusammengefasst (Harry Potter 1–7), feste Höhe von 7 Zeilen:
+// passt alles nicht mehr, teilen sich die Zeilen von unten in zwei Hälften (bis 14 Titel), darüber „+ N“
+function cardKnownList(es) {
+  const groups = new Map(), items = [];
+  for (const e of es) {
+    const co = e.coll && cardColl[e.coll]?.ids?.length > 1 ? e.coll : 0;
+    if (co) { let g = groups.get(co); if (!g) { g = { co, es: [] }; groups.set(co, g); items.push(g); } g.es.push(e); }
+    else items.push({ e });
+  }
+  const span = ys => { ys = ys.filter(Boolean).sort(); return ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : ys[0] + "–" + String(ys[ys.length - 1]).slice(2)) : ""; };
+  const rows = items.map(x => {
+    if (x.e) return { t: x.e.t, y: x.e.y || "" };
+    if (x.es.length === 1) return { t: x.es[0].t, y: x.es[0].y || "" };
+    const ids = cardColl[x.co].ids, nm = String(cardColl[x.co].n || x.es[0].t).replace(/\s*[-–:]?\s*(Filmreihe|Reihe|Collection|Sammlung)$/i, "").trim();
+    const pos = [...new Set(x.es.map(e => ids.indexOf(Number(String(e.k || "").split(":")[1])) + 1).filter(n => n > 0))].sort((a, b) => a - b);
+    let nums = "";
+    if (pos.length === ids.length) nums = "1–" + ids.length;
+    else if (pos.length === x.es.length) { const r = []; for (const n of pos) { const l = r[r.length - 1]; if (l && n === l[1] + 1) l[1] = n; else r.push([n, n]); } nums = r.map(([a, b]) => a === b ? a : a + "–" + b).join(", "); }
+    return { t: nm + " " + (nums || `(${x.es.length} Filme)`), y: span(x.es.map(e => e.y)) };
+  });
+  const ROWS = 7, n = rows.length;
+  if (n <= ROWS) return `<ul class="cwy">${rows.map(r => `<li>${esc(r.t)}${r.y ? `<span>${r.y}</span>` : ""}</li>`).join("")}</ul>`;
+  const split = Math.min(ROWS, n - ROWS), full = ROWS - split, more = n > ROWS * 2 ? n - (ROWS * 2 - 1) : 0;
+  const half = more ? rows.slice(full, ROWS * 2 - 1) : rows.slice(full);
+  const cell = r => `<em><b>${esc(r.t)}</b>${r.y ? ` <i>${r.y}</i>` : ""}</em>`;
+  if (more) half.push(null);
+  let h = rows.slice(0, full).map(r => `<li>${esc(r.t)}${r.y ? `<span>${r.y}</span>` : ""}</li>`).join("");
+  for (let i = 0; i < half.length; i += 2) h += `<li class="two">${[half[i], half[i + 1]].map(r => r ? cell(r) : r === null ? `<em class="more">+ ${more} weitere</em>` : "<em></em>").join("")}</li>`;
+  return `<ul class="cwy">${h}</ul>`;
+}
 function cardBackHTML(c, wd, rank, cnt) {
   const p = wd?.p?.f, tp = cardWd["t" + c.pid], wq = wd?.w?.q;
   const age = tp?.b ? cardAge(tp.b, tp.d || todayISO()) : null;
@@ -4858,7 +4921,7 @@ function cardBackHTML(c, wd, rank, cnt) {
   const job = (p?.P106 || []).filter(x => !/schauspiel|darsteller|actor|actress/i.test(x.l)).slice(0, 4).map(x => esc(x.l)).join(", ");
   const famL = [cl("Ehe", wdL(p, "P26", 3)), cl("Kinder", wdL(p, "P40", 4)), cl("Geschwister", wdL(p, "P3373", 4))].join("");
   const cv = cardVar[c.pid], fn = esc(c.name.split(" ")[0]);
-  const withYou = cardSources().map(k => cardIdx[k]).filter(e => e && ((e.all || []).includes(c.pid) || e.main.some(m => m[0] === c.pid))).sort((a, b) => (a.start || "").localeCompare(b.start || ""));
+  const withYou = cardSources().map(k => cardIdx[k] && { ...cardIdx[k], k }).filter(e => e && ((e.all || []).includes(c.pid) || e.main.some(m => m[0] === c.pid))).sort((a, b) => (a.start || "").localeCompare(b.start || ""));
   const karriere = cv && cv.nm != null ? [cl("Aktiv seit", cv.y0 || ""), cl("Rollen", [cv.nm && plural(cv.nm, "Film", "Filme"), cv.nt && plural(cv.nt, "Serie", "Serien"), cv.nd && `${cv.nd}× Regie`].filter(Boolean).join(" · ")),
     cl("Bekannt für", (cv.kf || []).map(x => esc(x[0]) + (x[1] ? ` (${x[1]})` : "")).join(", "))].join("") : "";
   const have = cardList().filter(x => x.pid === c.pid), miss = cardMissing(c.pid, have);
@@ -4869,7 +4932,7 @@ function cardBackHTML(c, wd, rank, cnt) {
     ${famL ? `<div class="csec"><h4>Familie</h4>${famL}</div>` : ""}
     ${job ? `<div class="csec"><h4>Außerdem</h4><div>${job}</div></div>` : ""}
     ${karriere ? `<div class="csec"><h4>Karriere</h4>${karriere}</div>` : ""}
-    ${withYou.length ? `<div class="csec"><h4>Mit dir gesehen</h4><ul class="cwy">${withYou.slice(0, 8).map(e => `<li>${esc(e.t)}${e.y ? `<span>${e.y}</span>` : ""}</li>`).join("")}${withYou.length > 8 ? `<li style="opacity:.7">+ ${withYou.length - 8} weitere</li>` : ""}</ul></div>` : ""}
+    ${withYou.length ? `<div class="csec"><h4>Kennst du aus</h4>${cardKnownList(withYou)}</div>` : ""}
     ${sig ? `<div class="csec"><h4>Unterschrift</h4><span class="csig"><img src="${esc(sig)}" alt="Unterschrift" loading="lazy" onerror="this.closest('.csec').remove()"></span></div>` : ""}
     ${awAll.length || nom ? `<div class="csec"><h4>Preise</h4><div>🏆 ${awAll.length} gewonnen${nom ? ` · ${nom} Nominierungen` : ""}</div>${top ? cl("Bekanntester", esc(top)) : ""}${aw.length ? cl("Für diese Rolle", aw.slice(0, 3).map(esc).join(", "), "gold") : ""}</div>` : ""}
     <div class="csec"><h4>Rollen-Karten</h4><div class="cdots">${dots}</div><div class="note">${have.length}${miss ? " von " + (have.length + miss.length) : ""} gesammelt</div></div>
@@ -4891,7 +4954,7 @@ async function openCard(i, keep = false) {
   const have = cardWd["p" + c.pid] && cardWd["w" + c.k] && cardWd["c" + c.id] ? { p: cardWd["p" + c.pid], w: cardWd["w" + c.k], c: cardWd["c" + c.id] } : null;
   let cur = have; const repaint = () => paint(cur);
   paint(have);
-  $("#cPrev").disabled = i <= 0; $("#cNext").disabled = i >= cardShown.length - 1;
+  $("#cPrev").disabled = $("#cNext").disabled = cardShown.length < 2;   // 4.7: im Kreis blättern
   if (!dlg.open) dlg.showModal();
   const ex = cardTmdbExtra(c).then(repaint);
   loadCardVar(c.pid).then(repaint).catch(() => {});
@@ -4911,9 +4974,30 @@ $("#cardDlg").addEventListener("click", e => {
     cardEpOpen = cardEpOpen === c.id ? null : c.id; openCard(cardCur, true); cardEpScroll();
     if (cardEpOpen) cardLoadEps(c).then(() => { openCard(cardCur, true); cardEpScroll(); }).catch(() => {}); return; }
   if (e.target.closest("#cClose")) { dlg.close(); return; }
-  if (e.target.closest("#cPrev")) { openCard(cardCur - 1); return; }
-  if (e.target.closest("#cNext")) { openCard(cardCur + 1); return; }
+  const nC = cardShown.length;
+  if (e.target.closest("#cPrev")) { if (nC > 1) openCard((cardCur - 1 + nC) % nC); return; }
+  if (e.target.closest("#cNext")) { if (nC > 1) openCard((cardCur + 1) % nC); return; }
   if (e.target.closest("#cTurn") || (e.target.closest(".cface") && !e.target.closest("button, a"))) { $("#cFlip").classList.toggle("back"); buzz?.(8); }
+});
+// 4.7: Karten eines Titels als Raster (3 nebeneinander) – antippen = groß, zurück = wieder das Raster
+let tcardKey = null, tcardList = [];
+function openTitleCards(k) {
+  tcardKey = k;
+  const d = detailCache.get(k), cnt = cardCounts();
+  tcardList = cardList().filter(c => (c.ks || [c.k]).includes(k)).sort((a, b) => (b.holo ? 10 : 0) + cardRank(b.pid, cnt[b.pid] || 0) - (a.holo ? 10 : 0) - cardRank(a.pid, cnt[a.pid] || 0));
+  $("#tcardT").textContent = `🃏 ${plural(tcardList.length, "Karte", "Karten")} aus ${d?.title || d?.name || "diesem Titel"}`;
+  $("#tcardGrid").innerHTML = tcardList.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("");
+  raiseDlg($("#tcardDlg"));
+}
+$("#tcardDlg").addEventListener("click", e => {
+  const c = e.target.closest(".ccard[data-cid]");
+  if (c) { const i = tcardList.findIndex(x => x.id === c.dataset.cid); if (i >= 0) { cardShown = tcardList; openCard(i); } return; }
+  if (e.target.closest("#tcardAll")) {
+    const k = tcardKey, d = detailCache.get(k);
+    cardQ = tcardList[0]?.collName || d?.title || d?.name || ""; cardOpt.miss = false; cardOpt.wall = false;
+    document.querySelectorAll("dialog[open]").forEach(x => x.close());
+    state.view = "people"; state.pcards = true; renderNav(); loadView(true);
+  }
 });
 $("#cardDlg").addEventListener("close", () => { if (state.view === "people" && state.pcards) renderCardList(); });
 setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
@@ -7602,7 +7686,7 @@ function spOpen(title, o = {}) {
   spStop(); const prev = SP.o; SP.o = {}; prev.onClose?.();
   SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.calm = 0; SP.follow = null;
   $("#spNodes").innerHTML = ""; $("#spLinks").innerHTML = ""; $("#spPop").hidden = true; $("#spFoot").innerHTML = ""; $("#spChips").innerHTML = ""; $("#spTools").innerHTML = "";
-  $("#spTitle").textContent = title; $("#spStatus").textContent = "";
+  $("#spTitle").textContent = title; $("#spStatus").textContent = ""; $("#spStatus").hidden = false;
   $("#spaceDlg").dataset.mode = o.mode || "";
   raiseDlg($("#spaceDlg"));   // schon offen, aber unter einem anderen Fenster → nach oben holen
   const r = $("#spStage").getBoundingClientRect(); SP.W = r.width || 360; SP.H = r.height || 600;
@@ -8280,14 +8364,98 @@ function pathLinks() {
   P.trail.forEach((m, i) => { if (i < P.trail.length - 1) m.g = .004; });
   SP.nodes.forEach(m => { const t = onTrail.has(m); m.far = t ? 1 : 0; m.grp = t ? null : m.parent?.id; });
   $("#spFoot").innerHTML = `<div class="crumbs">${P.trail.map((m, i) => `<button data-spa="crumb" data-i="${i}" class="${i === P.trail.length - 1 ? "on" : ""}">${esc(m.kind === "t" ? m.t.title : m.p.name)}</button>`).join("<span>›</span>")}</div>
-    <div class="btnrow"><button class="small on" data-spa="popen">${head.kind === "t" ? "🎬 Titel öffnen" : "👤 Person öffnen"} ›</button>${P.trail.length > 1 ? `<button class="small" data-spa="crumb" data-i="0">↺ zum Anfang</button>` : ""}</div>`;
+    <div class="btnrow"><button class="small on" data-spa="popen">${head.kind === "t" ? "🎬 Titel öffnen" : "👤 Person öffnen"} ›</button>${P.trail.length > 1 ? `<button class="small" data-spa="crumb" data-i="0">↺ zum Anfang</button>` : ""}<button class="small${P.all ? " on" : ""}" data-spa="pall" style="margin-left:auto">${P.all ? "▾ Liste zu" : head.kind === "t" ? "👥 Alle Leute" : "🎬 Alle Titel"}</button></div>
+    <div class="pall" id="pathAll"${P.all ? "" : " hidden"}></div>`;
   const c = $("#spFoot .crumbs"); c.scrollLeft = c.scrollWidth;
+  if (P.all) pathAllRender(); else pathStageFit();
 }
 // 2. Tipp auf den letzten Schritt (schon aufgefächert) = ganzes Fenster: Person mit allen Filmen & Serien bzw. Titel
 function pathTap(n) { const P = path; if (P && !P.busy && n.kids && P.trail[P.trail.length - 1] === n) { buzz(8); pathOpen(n); return; } pathStep(n); }
 function pathOpen(n) { if (n.kind === "t") openDetail(n.t.type, n.t.id); else openPerson(n.p.id, true); }
+// 4.7: Unter dem Pfad alle Titel einer Person bzw. alle Leute eines Titels – Tippen/Hochwischen = nächster Schritt, lange drücken = öffnen
+const allCastCache = new Map();
+async function titleAllCast(k) {
+  if (allCastCache.has(k)) return allCastCache.get(k);
+  const [t, id] = k.split(":");
+  const r = await tmdb(`/${t}/${id}/${t === "tv" ? "aggregate_credits" : "credits"}`, { language: LANG });
+  const ids = new Set(), list = [];
+  for (const x of r.cast || []) { if (ids.has(x.id)) continue; ids.add(x.id); list.push({ id: x.id, name: x.name, img: x.profile_path, role: cleanChar(t === "tv" ? x.roles?.[0]?.character : x.character), eps: x.total_episode_count || 0 }); }
+  for (const x of r.crew || []) if ((x.job === "Director" || (x.jobs || []).some(j => j.job === "Director")) && !ids.has(x.id)) { ids.add(x.id); list.push({ id: x.id, name: x.name, img: x.profile_path, role: "Regie" }); }
+  allCastCache.set(k, list); return list;
+}
+function pathStageFit() { requestAnimationFrame(() => { const r = $("#spStage").getBoundingClientRect(); if (r.height) { SP.W = r.width; SP.H = r.height; spCam(); } }); }
+async function pathAllRender() {
+  const P = path, box = $("#pathAll"); if (!P || !box) return;
+  const head = P.trail[P.trail.length - 1], run = P.allRun = (P.allRun || 0) + 1;
+  $("#spStatus").hidden = true;
+  box.innerHTML = `<div class="note">Lade …</div>`; pathStageFit();
+  let items = [];
+  try {
+    if (head.kind === "p") {
+      const w = [...(await personWorks(head.p.id)).values()];
+      const so = state.opts.pathAllSort || "pop";
+      w.sort(so === "new" ? (a, b) => (b.year || "0").localeCompare(a.year || "0") || b.pop - a.pop : (a, b) => b.pop - a.pop);
+      items = w.map(t => ({ kind: "t", type: t.type, id: t.id, title: t.title, poster: t.poster, year: t.year, sub: [t.year, t.dir && !t.char ? "Regie" : t.char].filter(Boolean).join(" · ") }));
+    } else items = (await titleAllCast(head.t.k)).map(p => ({ kind: "p", id: p.id, name: p.name, img: p.img, sub: p.role + (p.eps ? ` · ${p.eps} F.` : "") }));
+  } catch (e) { if (P.allRun === run) box.innerHTML = `<div class="note">${esc(errorText(e))}</div>`; return; }
+  if (path !== P || P.allRun !== run) return;
+  P.allItems = items.slice(0, 200);
+  const nm = head.kind === "t" ? head.t.title : head.p.name;
+  box.innerHTML = `<div class="ph"><b>${head.kind === "p" ? `🎬 Alle ${items.length} Titel mit ${esc(nm)}` : `👥 Alle ${items.length} Leute aus ${esc(nm)}`}</b>
+      ${head.kind === "p" ? `<span class="chips">${[["pop", "🔥 Bekannt"], ["new", "🆕 Neu"]].map(([v, l]) => `<button class="${(state.opts.pathAllSort || "pop") === v ? "on" : ""}" data-spa="pallsort" data-v="${v}">${l}</button>`).join("")}</span>` : ""}</div>
+    <p class="phelp" data-ex="graph">Antippen oder ↑ hochwischen = nächster Schritt im Pfad · lange drücken = ${head.kind === "p" ? "Titel" : "Person"} öffnen</p>
+    <div class="strip">${P.allItems.map((c, i) => {
+      if (c.kind === "t") { const k = keyOf(c.type, c.id); return `<div class="pi${SP.byId.has("t:" + k) ? " inp" : ""}" data-pi="${i}" style="--d:${Math.min(i, 8) * .06}s"><i class="pup">︿<br>︿</i>${c.poster ? `<img src="${IMG}${imgSz("w92")}${esc(c.poster)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">🎬</div>`}${seen[k] ? '<b class="pb ok">✓</b>' : watch[k] ? '<b class="pb st">★</b>' : ""}<span>${esc(c.title)}</span><small>${esc(c.sub || "")}</small></div>`; }
+      return `<div class="pi per${SP.byId.has("p:" + c.id) ? " inp" : ""}" data-pi="${i}" style="--d:${Math.min(i, 8) * .06}s"><i class="pup">︿<br>︿</i>${c.img ? `<img src="${IMG}${imgSz("w92")}${esc(c.img)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">👤</div>`}<span>${esc(c.name)}</span><small>${esc(c.sub || "")}</small></div>`;
+    }).join("") || `<span class="note">Nichts gefunden.</span>`}</div>`;
+  box.querySelectorAll(".pi").forEach(el => el.classList.add("hop"));
+  pathStageFit();
+}
+function pathPick(i, el) {
+  const P = path; if (!P || P.busy) return;
+  const c = P.allItems?.[i]; if (!c) return;
+  const head = P.trail[P.trail.length - 1];
+  const id = c.kind === "p" ? "p:" + c.id : "t:" + keyOf(c.type, c.id);
+  let n = SP.byId.get(id);
+  if (!n) {
+    const a = Math.PI / 2 + (Math.random() - .5);
+    n = c.kind === "p" ? pathPersonNode(c, head.x + Math.cos(a) * 40, head.y + Math.sin(a) * 40, head) : pathTitleNode(c, head.x + Math.cos(a) * 40, head.y + Math.sin(a) * 40, head);
+    n.vx = Math.cos(a) * 6; n.vy = Math.sin(a) * 6;
+    if (head.kids && !head.kids.some(x => x.kind === c.kind && x.id === c.id)) head.kids.push(c.kind === "p" ? { kind: "p", id: c.id, name: c.name, img: c.img } : { kind: "t", type: c.type, id: c.id, title: c.title, poster: c.poster, year: c.year });
+  }
+  buzz(8);
+  if (el) { el.classList.add("go"); setTimeout(() => pathStep(n), 180); } else pathStep(n);
+}
+function pathPickOpen(i) { const c = path?.allItems?.[i]; if (!c) return; buzz(15); if (c.kind === "t") openDetail(c.type, c.id); else openPerson(c.id, true); }
+(() => {
+  let g = null;
+  const foot = $("#spFoot");
+  foot.addEventListener("pointerdown", e => {
+    const el = e.target.closest(".pall .pi"); if (!el || !path) return;
+    el.classList.remove("hop");
+    g = { el, i: Number(el.dataset.pi), x: e.clientX, y: e.clientY, moved: false, done: false };
+    g.lt = setTimeout(() => { if (g && !g.moved) { g.done = true; pathPickOpen(g.i); } }, 550);
+  });
+  foot.addEventListener("pointermove", e => {
+    if (!g || g.done) return;
+    const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { g.moved = true; clearTimeout(g.lt); }
+    if (dy < 0 && Math.abs(dy) > Math.abs(dx)) g.el.style.transform = `translateY(${Math.max(dy, -90)}px)`;
+    if (dy < -50 && Math.abs(dy) > Math.abs(dx) * 1.2) { g.done = true; g.el.style.transform = ""; pathPick(g.i, g.el); }
+  });
+  const end = e => {
+    if (!g) return; clearTimeout(g.lt);
+    if (!g.done && !g.moved && e.type === "pointerup") pathPick(g.i, g.el);
+    if (!g.done) g.el.style.transform = "";
+    g = null;
+  };
+  foot.addEventListener("pointerup", end); foot.addEventListener("pointercancel", end);
+  foot.addEventListener("contextmenu", e => { if (e.target.closest(".pall")) e.preventDefault(); });
+})();
 function pathAct(a, b) {
   const P = path; if (!P) return;
+  if (a === "pall") { P.all = !P.all; if (!P.all) $("#spStatus").hidden = false; pathLinks(); return; }
+  if (a === "pallsort") { state.opts.pathAllSort = b.dataset.v; saveOpts(); pathAllRender(); return; }
   if (a === "crumb") pathStep(P.trail[Number(b.dataset.i)]);
   if (a === "popen") pathOpen(P.trail[P.trail.length - 1]);
 }
@@ -9007,6 +9175,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.7": ["🧵 Entdeckungspfad: unten „🎬 Alle Titel“ bzw. „👥 Alle Leute“ – Leiste zum Durchwischen. Antippen oder ↑ hochwischen = nächster Schritt im Pfad, lange drücken = öffnen",
+    "🃏 Karten im Titel-Fenster: als Raster mit 3 nebeneinander, antippen = groß, zurück = wieder das Raster",
+    "🃏 ‹ › blättert jetzt im Kreis – nach der letzten Karte kommt wieder die erste",
+    "🃏 Rückseite: „Kennst du aus“ statt „Mit dir gesehen“. Filmreihen zusammengefasst (Harry Potter 1–8), bei vielen Titeln teilen sich die Zeilen von unten in zwei Hälften"],
   "4.6.1": ["🌈 Genre-Streifen am Poster zeigen jetzt alle Genres (vorher höchstens 4)",
     "✨ ⚙ → 🃏 Sammelkarten: Glanz und Glitzer-Punkte der Holo-Karten einzeln abschaltbar, der Regenbogen-Rahmen bleibt"],
   "4.6": ["🛠 Entwicklermodus (⚙ → 🛠 Entwickler, Standard aus): kleiner Zähler unten links mit TMDB-Anfragen und letzter Ladezeit – antippen öffnet das Entwickler-Fenster",

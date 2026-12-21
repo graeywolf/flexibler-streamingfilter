@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.7 – Pfad: alle Titel & Leute, Karten-Raster, Rückseite aufgeräumt
+- **🧵 Entdeckungspfad – alle Titel / alle Leute:** Unten rechts „🎬 Alle Titel“ (bei einer Person) bzw. „👥 Alle Leute“ (bei einem Titel). Darunter eine Leiste zum seitlichen Durchwischen mit Plakaten/Gesichtern, Jahr und Rolle, ✓ gesehen / ★ gemerkt, schon im Pfad = blasser. Titel sortierbar: 🔥 Bekannt / 🆕 Neu.
+  - **Antippen oder ↑ hochwischen** = wird der nächste Schritt im Pfad (wie die Knoten oben). **Lange drücken** = Titel- bzw. Personen-Fenster öffnen.
+  - Beim Aufklappen hüpfen die Kacheln kurz, kleine graue ︿-Pfeile zeigen, dass man sie hochwischen kann. Die Leiste wechselt mit jedem Schritt zwischen Titeln und Leuten.
+- **🃏 Karten im Titel-Fenster:** „🃏 N Karten“ zeigt die Karten jetzt als Raster (3 nebeneinander) direkt über dem Titel. Antippen = groß, Zurück = wieder das Raster. „In der Karten-Sammlung zeigen“ führt wie bisher in 👤/🃏.
+- **🃏 Blättern im Kreis:** ‹ und › gehen nach der letzten wieder zur ersten Karte und umgekehrt – egal, mit welcher Karte man anfängt.
+- **🃏 Rückseite „Kennst du aus“** (statt „Mit dir gesehen“):
+  - Filmreihen werden zusammengefasst, z. B. „Harry Potter 1–8 · 2001–11“.
+  - Feste Höhe von 7 Zeilen. Ab dem 8. Titel teilen sich die Zeilen von unten in zwei Hälften (Titel kürzer, Jahr dahinter), so passen bis 14 Titel. Darüber steht „+ N weitere“.
+
+---
+
 ## v4.6.1 – Genre-Streifen komplett, Holo abschaltbar
 - **🌈 Genre-Streifen** unten am Poster zeigen jetzt alle Genres eines Titels (bis 8), vorher wurden nach 4 abgeschnitten (z. B. The End of Evangelion: 6).
 - **✨ Holo-Karten:** Unter ⚙ → 🃏 Sammelkarten lassen sich der wandernde Glanz und die Glitzer-Punkte einzeln abschalten. Der Regenbogen-Rahmen und das „✨ Holo“-Schild bleiben.
