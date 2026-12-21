@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.2 – Karten mit mehr Charakter
+- **🃏 Rückseite neu:** Unter dem Namen steht die Wikidata-Kurzbeschreibung („britische Schauspielerin (1934–2024)“). Steckbrief jetzt mit Geburtsname, Pseudonym, Wohnort, Augen- und Haarfarbe. Neu: **Familie** (Ehe, Kinder, Geschwister) und **Außerdem** (andere Berufe, z. B. Sängerin, Regisseur).
+- **Preise kompakt:** „🏆 3 gewonnen · 6 Nominierungen“, darunter der bekannteste Preis (Oscar vor Emmy, Golden Globe, BAFTA …) und die Preise für genau diese Rolle.
+- **Raus:** Biografie-Auszug (steht im Personenfenster, war oft mitten im Satz abgeschnitten) und Werdegang.
+- **🃏 Vorderseite:** neu Titel/Rang, Wesen (z. B. „fiktiver Mensch · weiblich“), Fähigkeiten, Verbündete, Gegner, Erschaffen von. **Todesursache** nur, wenn unter ⚙ → 🃏 Sammelkarten eingeschaltet (Spoiler, Standard aus).
+- **⚙ → 🃏 Karten neu einlesen:** löscht den Zwischenspeicher der Karten, Gesehenes und Fortschritt bleiben. Die Karten entstehen still neu.
+- **✨ Holo bei Serien:** Als Hauptrolle zählen die zwei mit den meisten Folgen, nicht mehr die ersten zwei in der TMDB-Reihenfolge.
+- **❤ Langes Drücken** auf eine Kachel in Merkliste/Gesehen öffnet ein kleines Menü: ❤ Liebling · 👁 Schon gesehen bzw. ☆ Zurück auf die Merkliste · ✕ Abbrechen. Nichts passiert ohne Bestätigung.
+- **🌌 Titel-Universum:** eigene Auswahl Alle / 🎬 Filme / 📺 Serien (startet mit der Auswahl oben) und noch mehr Abstand zwischen den Knoten.
+
+---
+
 ## v4.1 – Seltenere Karten, Lieblinge, Aufräumen
 - **🃏 Karten freischalten:** Serien bringen erst Karten, wenn du mindestens 80 % der erschienenen Folgen abgehakt oder die Serie als gesehen markiert hast. Filme aus einer **Filmreihe** (Harry Potter, 28 Days Later …) erst, wenn alle bisher erschienenen Teile gesehen sind. Pro Serie höchstens 6 Hauptrollen.
 - **✨ Holo ist jetzt sehr selten:** Der Titel ist komplett gesehen **und** die Rolle ist eine der zwei Hauptrollen **und** du hast mindestens **Silber** bei der Person (8 gemeinsame Titel oder die Hälfte ihrer bekannten Titel).

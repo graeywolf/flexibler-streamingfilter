@@ -100,6 +100,11 @@
   .badges span { background: rgba(0,0,0,.75); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
   .badges .b-seen { color: var(--good); }
   .badges .b-fav { color: #ff5d7a; }
+  #tileMenu { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 80vw; padding: 8px; border-radius: 12px; background: #20242d; border: 1px solid #3a3f4b; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  #tileMenu[hidden] { display: none; }
+  #tileMenu b { font-size: 13px; padding: 2px 4px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #tileMenu button { text-align: left; }
+  .card.tmsel { outline: 2px solid var(--accent, #6cf); outline-offset: 2px; }
   .badges .b-watch { color: var(--star); }
   .ribbon { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(0,0,0,.85) 35%);
             padding: 16px 7px 6px; font-size: 12px; font-weight: 600; color: var(--warn); }
@@ -1332,6 +1337,11 @@
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
     </details>
+    <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
+      <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
+      <div class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
+      <button class="small" id="cardReset">🃏 Karten neu einlesen</button>
+    </details>
     <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
       <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
       <div class="accents" id="accentPick"></div>
@@ -1687,7 +1697,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.1";
+const VERSION = "4.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3872,6 +3882,7 @@ function applyEx() { const h = document.documentElement; ["detail", "list", "gra
 function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
+  $("#optCardDeath").checked = !!state.opts.cardDeath;
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
   $$("#exSub [data-exa]").forEach(c => { c.checked = !(state.opts.exOff || {})[c.dataset.exa]; });
 }
@@ -4087,7 +4098,8 @@ function cardList() {
   for (const k of cardSources()) {
     const e = cardIdx[k]; if (!e || !cardOk(k, e)) continue;
     const done = cardDone(k, e), ts = seen[k]?.seenAt || progress[k]?.updated || progress[k]?.started || e.ts;
-    e.main.slice(0, k.startsWith("tv:") ? 6 : 4).forEach((m, i) => out.push({ id: k + "|" + m[0], k, pid: m[0], name: m[1], img: m[2], char: m[3], eps: m[4], e, done, lead: i < 2, ts }));
+    const tv = k.startsWith("tv:"), mains = e.main.slice(0, tv ? 6 : 4), top2 = tv ? [...mains].sort((a, b) => (b[4] || 0) - (a[4] || 0)).slice(0, 2).map(m => m[0]) : null;
+    mains.forEach((m, i) => out.push({ id: k + "|" + m[0], k, pid: m[0], name: m[1], img: m[2], char: m[3], eps: m[4], e, done, lead: tv ? top2.includes(m[0]) : i < 2, ts }));
   }
   out.sort((a, b) => (a.e.start || "9").localeCompare(b.e.start || "9"));
   const mm = new Map();
@@ -4303,9 +4315,9 @@ async function wdFind(q, n = 1) {
   const r = await wdApi({ action: "query", list: "search", srsearch: q, srlimit: n, srnamespace: 0, srprop: "" });
   return (r.query?.search || []).map(x => x.title).filter(t => /^Q\d+$/.test(t));
 }
-async function wdClaims(ids) {
+async function wdClaims(ids, props = "claims") {
   const out = {};
-  for (let i = 0; i < ids.length; i += 40) { const r = await wdApi({ action: "wbgetentities", ids: ids.slice(i, i + 40).join("|"), props: "claims" }); Object.assign(out, r.entities || {}); }
+  for (let i = 0; i < ids.length; i += 40) { const r = await wdApi({ action: "wbgetentities", ids: ids.slice(i, i + 40).join("|"), props, languages: "de|en" }); Object.assign(out, r.entities || {}); }
   return out;
 }
 async function wdLabels(ids) {
@@ -4348,15 +4360,16 @@ async function wdFill(f) {   // Namen holen; was keinen Namen hat, fällt weg
 }
 async function cardWD(k, pid, onEach) {
   const [t, id] = k.split(":"), kp = "p" + pid, kw = "w" + k, kc = "c" + k + "|" + pid;
-  const fresh = key => cardWd[key] && cardWd[key].v === 3 && Date.now() - cardWd[key].ts < 60 * 864e5;
-  const put = (key, q, f) => { cardWd[key] = { v: 3, ts: Date.now(), q, f }; cardWdSave(); onEach?.(); };
+  const fresh = key => cardWd[key] && cardWd[key].v === 4 && Date.now() - cardWd[key].ts < 60 * 864e5;
+  const put = (key, q, f, more = {}) => { cardWd[key] = { v: 4, ts: Date.now(), q, f, ...more }; cardWdSave(); onEach?.(); };
   const find = (key, q) => fresh(key) ? Promise.resolve(cardWd[key].q) : wdFind(q).then(a => a[0] || "").catch(() => null);
   const [pq, wq] = await Promise.all([find(kp, `haswbstatement:P4985=${pid}`), find(kw, `haswbstatement:${t === "tv" ? "P4983" : "P4947"}=${id}`)]);
   const jobs = [];
   if (!fresh(kp) && pq !== null) jobs.push((async () => {
     if (!pq) return put(kp, "", {});
-    const e = (await wdClaims([pq]))[pq];
-    put(kp, pq, await wdFill(wdPick(e, ["P27", "P140", "P1412", "P2048", "P69", "P109", "P166"])));
+    const e = (await wdClaims([pq], "claims|descriptions"))[pq];
+    const f = await wdFill(wdPick(e, ["P27", "P140", "P1412", "P2048", "P109", "P166", "P26", "P40", "P3373", "P106", "P1477", "P742", "P551", "P1340", "P1884"]));
+    put(kp, pq, f, { desc: e?.descriptions?.de?.value || e?.descriptions?.en?.value || "", nom: (e?.claims?.P1411 || []).length });
   })().catch(() => {}));
   if (!fresh(kw) && wq !== null) jobs.push((async () => {
     if (!wq) return put(kw, "", {});
@@ -4372,7 +4385,7 @@ async function cardWD(k, pid, onEach) {
     const cq = (await wdFind(`haswbstatement:P1441=${wq} haswbstatement:P175=${pq}`))[0];
     if (!cq) return put(kc, "", {});
     const e = (await wdClaims([cq]))[cq];
-    put(kc, cq, await wdFill(wdPick(e, ["P106", "P569", "P19", "P1559", "P742", "P3373", "P40", "P26", "P551"])));
+    put(kc, cq, await wdFill(wdPick(e, ["P106", "P569", "P19", "P1559", "P742", "P3373", "P40", "P26", "P551", "P97", "P31", "P21", "P2563", "P1327", "P7047", "P170", "P509"])));
   })().catch(() => {}));
   await Promise.all(jobs);
 }
@@ -4386,7 +4399,6 @@ async function cardTmdbExtra(c) {
   const jobs = [];
   if (!cardWd[kp] || cardWd[kp].bio === undefined || Date.now() - cardWd[kp].ts > 60 * 864e5) jobs.push(tmdb(`/person/${c.pid}`, { language: LANG }, true).then(async p => {
     let bio = p.biography || "";
-    if (!bio) bio = (await tmdb(`/person/${c.pid}`, { language: "en-US" }, true).catch(() => ({}))).biography || "";
     bio = bio.replace(/\s+/g, " ").trim(); if (bio.length > 300) { const cut = bio.slice(0, 300), i = cut.lastIndexOf(". "); bio = (i > 120 ? cut.slice(0, i + 1) : cut + " …"); }
     cardWd[kp] = { ts: Date.now(), b: p.birthday || "", d: p.deathday || "", pl: p.place_of_birth || "", img: p.profile_path || "", bio };
   }).catch(() => {}));
@@ -4409,7 +4421,10 @@ function cardFrontHTML(c, wd, rank) {
   const img = scene || e.bd, bg = img ? `style="background-image:url('${IMG}${imgSz("w780")}${esc(img)}')"` : c.img ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(c.img)}');background-position:center 20%"` : "";
   const fam = [...(ch?.P26 || []), ...(ch?.P40 || []), ...(ch?.P3373 || [])].slice(0, 5).map(x => esc(x.l)).join(", ");
   const born = ch?.P569?.[0] ? cardDate(ch.P569[0].l) + (ch.P19?.[0] ? " in " + esc(ch.P19[0].l) : "") : (ch?.P19?.[0] ? esc(ch.P19[0].l) : "");
-  const figur = [cl("Beruf", wdL(ch, "P106")), cl("Voller Name", ch?.P1559?.[0] && ch.P1559[0].l !== c.char ? esc(ch.P1559[0].l) : ""), cl("Decknamen", wdL(ch, "P742")), cl("Geboren", born), cl("Wohnt in", wdL(ch, "P551", 2)), cl("Familie", fam)].join("");
+  const wesen = [...(ch?.P31 || []).filter(x => !/figur|character|charakter|rolle/i.test(x.l)).slice(0, 2), ...(ch?.P21 || []).slice(0, 1)].map(x => esc(x.l)).join(" · ");
+  const figur = [cl("Titel / Rang", wdL(ch, "P97", 2)), cl("Beruf", wdL(ch, "P106")), cl("Voller Name", ch?.P1559?.[0] && ch.P1559[0].l !== c.char ? esc(ch.P1559[0].l) : ""), cl("Decknamen", wdL(ch, "P742")), cl("Geboren", born), cl("Wohnt in", wdL(ch, "P551", 2)), cl("Familie", fam),
+    cl("Wesen", wesen), cl("Fähigkeiten", wdL(ch, "P2563", 4)), cl("Verbündete", wdL(ch, "P1327", 4)), cl("Gegner", wdL(ch, "P7047", 4)), cl("Erschaffen von", wdL(ch, "P170", 2)),
+    state.opts.cardDeath ? cl("Todesursache", wdL(ch, "P509", 1)) : ""].join("");
   const U = (w?.U || []).filter(x => x.l !== e.t && !(c.ks || []).includes(x.tm ? "movie:" + x.tm : x.tt ? "tv:" + x.tt : ""));
   const uni = w?.P1434?.[0] ? esc(w.P1434[0].l) + (U.length ? ": " + wdWorks(U, 5) : "") : "";
   const welt = [cl("Basiert auf", wdWorks(w?.P144, 2)), cl("Inspiriert von", wdWorks(w?.P941, 3)), cl("Spielt in", wdL(w, "P840")), cl("Gedreht in", wdL(w, "P915")), cl("Themen", wdL(w, "P921", 4)), cl("Universum", uni)].join("");
@@ -4429,7 +4444,11 @@ function cardBackHTML(c, wd, rank, cnt) {
   let h = p?.P2048?.[0] ? parseFloat(p.P2048[0].l) : 0; if (h > 3) h /= 100;
   const sig = p?.P109?.[0]?.l ? p.P109[0].l.replace(/^http:/, "https:") + "?width=300" : "";
   const awards = wq ? (p?.P166 || []).filter(x => x.q === wq) : [];
-  const aw = [...new Set(awards.map(x => x.l))], awAll = [...new Set((p?.P166 || []).map(x => x.l))];
+  const aw = [...new Set(awards.map(x => x.l))], awAll = [...new Set((p?.P166 || []).map(x => x.l))], nom = wd?.p?.nom || 0;
+  const FAME = [/oscar|academy award/i, /emmy/i, /golden globe/i, /bafta|british academy/i, /tony/i, /screen actors guild|sag award/i, /cannes|berlinale|goldener bär|venedig|venice/i, /critics.? choice/i];
+  const top = awAll.slice().sort((a, b) => { const r = x => { const i = FAME.findIndex(re => re.test(x)); return i < 0 ? 99 : i; }; return r(a) - r(b); })[0];
+  const job = (p?.P106 || []).filter(x => !/schauspiel|darsteller|actor|actress/i.test(x.l)).slice(0, 4).map(x => esc(x.l)).join(", ");
+  const famL = [cl("Ehe", wdL(p, "P26", 3)), cl("Kinder", wdL(p, "P40", 4)), cl("Geschwister", wdL(p, "P3373", 4))].join("");
   const cv = cardVar[c.pid], fn = esc(c.name.split(" ")[0]);
   const withYou = cardSources().map(k => cardIdx[k]).filter(e => e && ((e.all || []).includes(c.pid) || e.main.some(m => m[0] === c.pid))).sort((a, b) => (a.start || "").localeCompare(b.start || ""));
   const karriere = cv && cv.nm != null ? [cl("Aktiv seit", cv.y0 || ""), cl("Rollen", [cv.nm && plural(cv.nm, "Film", "Filme"), cv.nt && plural(cv.nt, "Serie", "Serien"), cv.nd && `${cv.nd}× Regie`].filter(Boolean).join(" · ")),
@@ -4437,14 +4456,14 @@ function cardBackHTML(c, wd, rank, cnt) {
   const have = cardList().filter(x => x.pid === c.pid), miss = cardMissing(c.pid, have);
   const dots = have.map(x => `<i class="on${x.id === c.id ? " cur" : ""}" title="${esc(x.char)}"></i>`).join("") + (miss || []).map(x => `<i title="${esc(x[1])}"></i>`).join("");
   return `<div class="chd"><span class="rk r${rank}">${rank ? CARD_RANK[rank] : "Karte"}</span><span>Rückseite</span></div>
-    <div class="cpr"><div class="ph" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}></div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div></div></div>
-    <div class="csec"><h4>Steckbrief</h4>${cl("Geboren", born)}${tp?.d ? cl("Gestorben", cardDate(tp.d) + (age != null ? ` (${age})` : "")) : ""}${cl("Staatsangeh.", wdL(p, "P27", 2))}${cl("Religion", wdL(p, "P140", 1))}${cl("Sprachen", wdL(p, "P1412"))}${cl("Größe", h ? h.toFixed(2).replace(".", ",") + " m" : "")}</div>
-    ${tp?.bio ? `<div class="csec"><h4>Kurz erzählt</h4><div class="cbio">${esc(tp.bio)}</div></div>` : ""}
+    <div class="cpr"><div class="ph" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}></div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div>${wd?.p?.desc ? `<div class="cbio">${esc(wd.p.desc)}</div>` : ""}</div></div>
+    <div class="csec"><h4>Steckbrief</h4>${cl("Geboren", born)}${tp?.d ? cl("Gestorben", cardDate(tp.d) + (age != null ? ` (${age})` : "")) : ""}${cl("Geburtsname", wdL(p, "P1477", 1))}${cl("Pseudonym", wdL(p, "P742", 2))}${cl("Staatsangeh.", wdL(p, "P27", 2))}${cl("Wohnort", wdL(p, "P551", 2))}${cl("Religion", wdL(p, "P140", 1))}${cl("Sprachen", wdL(p, "P1412"))}${cl("Größe", h ? h.toFixed(2).replace(".", ",") + " m" : "")}${cl("Augen", wdL(p, "P1340", 1))}${cl("Haare", wdL(p, "P1884", 1))}</div>
+    ${famL ? `<div class="csec"><h4>Familie</h4>${famL}</div>` : ""}
+    ${job ? `<div class="csec"><h4>Außerdem</h4><div>${job}</div></div>` : ""}
     ${karriere ? `<div class="csec"><h4>Karriere</h4>${karriere}</div>` : ""}
     ${withYou.length ? `<div class="csec"><h4>Mit dir gesehen</h4><div>${withYou.slice(0, 6).map(e => esc(e.t) + (e.y ? ` (${e.y})` : "")).join(" · ")}${withYou.length > 6 ? ` · +${withYou.length - 6}` : ""}</div></div>` : ""}
-    ${p?.P69?.length ? `<div class="csec"><h4>Werdegang</h4>${p.P69.slice(0, 3).map(x => `<div>🎓 ${esc(x.l)}</div>`).join("")}</div>` : ""}
     ${sig ? `<div class="csec"><h4>Unterschrift</h4><span class="csig"><img src="${esc(sig)}" alt="Unterschrift" loading="lazy" onerror="this.closest('.csec').remove()"></span></div>` : ""}
-    ${aw.length ? `<div class="csec"><h4>Preise für diese Rolle</h4>${aw.slice(0, 5).map(a => `<div>🏆 ${esc(a)}</div>`).join("")}</div>` : awAll.length ? `<div class="csec"><h4>Auszeichnungen</h4><div>🏆 ${plural(awAll.length, "Preis", "Preise")}, z. B. ${esc(awAll[0])}</div></div>` : ""}
+    ${awAll.length || nom ? `<div class="csec"><h4>Preise</h4><div>🏆 ${awAll.length} gewonnen${nom ? ` · ${nom} Nominierungen` : ""}</div>${top ? cl("Bekanntester", esc(top)) : ""}${aw.length ? cl("Für diese Rolle", aw.slice(0, 3).map(esc).join(", ")) : ""}</div>` : ""}
     <div class="csec"><h4>Rollen-Karten</h4><div class="cdots">${dots}</div><div class="note">${have.length}${miss ? " von " + (have.length + miss.length) : ""} gesammelt</div></div>
     ${!wd ? `<div class="cload">Lade Steckbrief …</div>` : ""}
     <div class="cbtns" style="justify-content:flex-start"><button class="small" data-cperson="${c.pid}">👤 Alles über ${esc(c.name.split(" ")[0])}</button></div>
@@ -4496,14 +4515,29 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     const c = e.target.closest(".card[data-id]"); if (!c || e.target.closest("button, a, .stars, .tq")) return;
     x0 = e.clientX; y0 = e.clientY; stop();
     t = setTimeout(() => {
-      t = null; clearTimeout(pressTimer); pressFired = true;
-      const k = keyOf(c.dataset.type, Number(c.dataset.id)), title = c.querySelector(".title")?.firstChild?.textContent?.trim() || "Titel";
-      if (favs[k]) delete favs[k]; else favs[k] = Date.now();
-      saveFavs(); buzz(15);
-      toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`, c);
-      loadView(false);
+      t = null; clearTimeout(pressTimer); pressFired = true; buzz(15);
+      tileMenu(c, x0, y0);
     }, 550);
   });
+  function tileMenu(c, x, y) {
+    const k = keyOf(c.dataset.type, Number(c.dataset.id)), title = c.querySelector(".title")?.firstChild?.textContent?.trim() || "Titel", v = state.view;
+    let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; document.body.appendChild(m); }
+    m.innerHTML = `<b>${esc(title)}</b><button data-tm="fav">${favs[k] ? "💔 Kein Liebling mehr" : "❤ Liebling (steht oben)"}</button>
+      <button data-tm="move">${v === "watch" ? "👁 Schon gesehen" : "☆ Zurück auf die Merkliste"}</button><button data-tm="x">✕ Abbrechen</button>`;
+    m.hidden = false; c.classList.add("tmsel");
+    const r = m.getBoundingClientRect();
+    m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
+    m.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + "px";
+    const close = () => { m.hidden = true; c.classList.remove("tmsel"); document.removeEventListener("pointerdown", out, true); };
+    const out = e => { if (!m.contains(e.target)) close(); };
+    setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
+    m.onclick = e => {
+      const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return;
+      close();
+      if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`); loadView(false); }
+      if (a === "move") { tqClick(c.querySelector(".poster") || c); tqBack.delete(k); loadView(false); }
+    };
+  }
   $("#grid").addEventListener("pointermove", e => { if (t && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#grid").addEventListener(ev, stop));
   $("#grid").addEventListener("contextmenu", e => { if (["watch", "seen"].includes(state.view) && e.target.closest(".card[data-id]")) e.preventDefault(); });
@@ -6619,6 +6653,14 @@ $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; 
 $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
 $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.checked; saveOpts(); });
+$("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
+$("#cardReset").addEventListener("click", async () => {
+  if (!await askDanger("Karten neu einlesen?", "<ul><li>Der Zwischenspeicher der Sammelkarten (Besetzungen, Wikidata, Bilder) wird gelöscht.</li><li>Gesehenes, Fortschritt und Bewertungen bleiben.</li><li>Die Karten entstehen danach neu – ohne „Neue Karte“-Meldungen.</li></ul>", "Neu einlesen")) return;
+  ["su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_cardknown"].forEach(k => localStorage.removeItem(k));
+  cardIdx = {}; cardVar = {}; cardWd = {}; cardColl = {}; cardKnown = null;
+  toast("🃏 Karten werden neu eingelesen …"); await cardCheck(true).catch(() => {});
+  toast(`🃏 Fertig – ${plural(cardList().length, "Karte", "Karten")}`);
+});
 $("#exAll").addEventListener("change", e => { state.opts.exAll = e.target.checked; saveOpts(); applyEx(); renderEx(); });
 $("#exSub").addEventListener("change", e => { const a = e.target.dataset.exa; if (!a) return; state.opts.exOff = { ...(state.opts.exOff || {}), [a]: !e.target.checked }; saveOpts(); applyEx(); });
 $("#optMood").addEventListener("change", e => { state.opts.moodFilter = e.target.checked; if (!e.target.checked) state.opts.wMood = ""; saveOpts(); renderNav(); if (state.view === "watch") loadView(true); });
@@ -7558,16 +7600,16 @@ let castIdx = store.get("su_castidx", {});
 let uni = null;
 function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 600) ks.slice(0, ks.length - 600).forEach(k => delete castIdx[k]); store.set("su_castidx", castIdx); }
 async function openUniverse() {
-  const me = uni = { cap: state.opts.uniCap || 60, labels: [] };
-  spOpen("🌌 Titel-Universum", { mode: "uni", grav: .0022, rep: 3.4, pad: 24, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
+  const me = uni = { cap: state.opts.uniCap || 60, labels: [], ty: state.type || "all" };
+  spOpen("🌌 Titel-Universum", { mode: "uni", grav: .0012, rep: 5.5, pad: 34, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
   await uniBuild(me);
 }
 async function uniBuild(me) {
   [...SP.nodes].forEach(spDel); spClearLinks(); $("#spNodes").querySelectorAll(".unil").forEach(x => x.remove());
-  const all = Object.values(seen).filter(s => typesNow().includes(s.type))
+  const all = Object.values(seen).filter(s => me.ty === "all" || s.type === me.ty)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0));
   const items = all.slice(0, me.cap).map(s => ({ k: keyOf(s.type, s.id), type: s.type, id: s.id, title: s.title, poster: s.poster, year: s.year, rating: s.rating || 0 }));
-  $("#spChips").innerHTML = [60, 120].map(c => `<button class="${me.cap === c ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : "bis 120"}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
+  $("#spChips").innerHTML = [["all", "Alle"], ["movie", "🎬 Filme"], ["tv", "📺 Serien"]].map(([v, l]) => `<button class="${me.ty === v ? "on" : ""}" data-spa="utype" data-v="${v}">${l}</button>`).join("") + [60, 120].map(c => `<button class="${me.cap === c ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : "bis 120"}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
   $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
   if (items.length < 3) { $("#spStatus").textContent = "Markiere ein paar mehr Titel als gesehen – dann entsteht hier dein Universum."; return; }
   const todo = items.filter(t => !castIdx[t.k]); let done = 0;
@@ -7654,6 +7696,7 @@ function uniTap(n) {
 function uniAct(a, b) {
   if (!uni) return;
   if (a === "ucap") { uni.cap = Number(b.dataset.c); state.opts.uniCap = uni.cap; saveOpts(); uniBuild(uni); }
+  if (a === "utype") { uni.ty = b.dataset.v; uniBuild(uni); }
   if (a === "hub") {
     const on = !b.classList.contains("on"), hub = uni.hubs[Number(b.dataset.i)];
     document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on);
@@ -8442,6 +8485,10 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.2": ["🃏 Rückseite neu: Kurzbeschreibung, Familie, Außerdem (andere Berufe), Geburtsname, Pseudonym, Wohnort, Augen & Haare · Preise als „gewonnen · Nominierungen · bekanntester“ – Biografie und Werdegang sind raus",
+    "🃏 Vorderseite: Titel/Rang, Wesen, Fähigkeiten, Verbündete, Gegner, Erschaffen von · Todesursache nur, wenn du sie unter ⚙ → 🃏 einschaltest",
+    "❤ Langes Drücken öffnet jetzt ein kleines Menü: Liebling · schon gesehen / zurück auf die Merkliste · Abbrechen",
+    "⚙ → 🃏 Karten neu einlesen · Holo-Hauptrolle bei Serien = die zwei mit den meisten Folgen · 🌌 Universum: Alle / Filme / Serien und noch mehr Abstand"],
   "4.1": ["🃏 Sammelkarten strenger: Serien ab 80 % geschaut, Filmreihen erst komplett · ✨ Holo jetzt sehr selten (Titel komplett + Hauptrolle + mindestens Silber)",
     "🃏 Rückseite voller: Kurz erzählt, Karriere, Mit dir gesehen – und Wikidata kommt jetzt über einen schnelleren Weg",
     "❤ Lange auf eine Kachel in Merkliste oder Gesehen drücken = Liebling, steht ganz oben · 🗑 lange auf eine eigene Liste drücken = löschen",
