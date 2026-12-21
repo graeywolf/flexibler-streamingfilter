@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.6.1 – Genre-Streifen komplett, Holo abschaltbar
+- **🌈 Genre-Streifen** unten am Poster zeigen jetzt alle Genres eines Titels (bis 8), vorher wurden nach 4 abgeschnitten (z. B. The End of Evangelion: 6).
+- **✨ Holo-Karten:** Unter ⚙ → 🃏 Sammelkarten lassen sich der wandernde Glanz und die Glitzer-Punkte einzeln abschalten. Der Regenbogen-Rahmen und das „✨ Holo“-Schild bleiben.
+
+---
+
 ## v4.6 – Entwicklermodus
 - **🛠 Entwicklermodus** (⚙ → 🛠 Entwickler, Standard aus). An: kleiner Zähler unten links („🛠 31 Anfr. · 0,9 s“, gelb während geladen wird, ⚠ bei Fehlern). Antippen öffnet das Entwickler-Fenster, das auch ohne Schalter über ⚙ und ⓘ → „Alles auf einen Blick“ erreichbar ist.
   - **📡 TMDB-Anfragen** seit App-Start: Anzahl, Dauer Ø/längste, Treffer aus dem Zwischenspeicher (Titel, Dienste, doppelte Anfragen gespart) mit Quote, Fehler und Wiederholungen. Zähler auf 0 setzbar.

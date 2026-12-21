@@ -724,6 +724,8 @@
   .holo { border-color: transparent !important; background: linear-gradient(#1b1e26, #1b1e26) padding-box, linear-gradient(135deg, #ff6fd8, #6fd6ff, #ffe66f, #6fff9e, #ff6fd8) border-box; }
   .holo .cim::before, .cface.holo .cscene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(rgba(255,255,255,.28) 1px, transparent 1.5px) 0 0/5px 5px; mix-blend-mode: overlay; pointer-events: none; }
   .holo::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,120,220,.22) 42%, rgba(120,220,255,.28) 50%, rgba(255,240,120,.22) 58%, transparent 70%); background-size: 260% 100%; animation: holo 3.8s linear infinite; }
+  html.nohoglare .holo::after { display: none; }
+  html.nohodots .holo .cim::before, html.nohodots .cface.holo .cscene::before { display: none; }
   @keyframes holo { from { background-position: 130% 0; } to { background-position: -130% 0; } }
   #cardDlg { background: transparent; border: 0; padding: 0; width: min(430px, 94vw); max-width: 94vw; overflow: visible; color: var(--text, #eee); }
   #cardDlg::backdrop { background: rgba(0,0,0,.8); }
@@ -1454,6 +1456,8 @@
       <div class="help" data-ex="set">An: unter 🔥/🎬/🏢 und 👤/🃏 erscheint eine Umschaltleiste, die Statistik hat oben eine Sprungleiste. Aus: alles wie bis Version 4.3 – umschalten nur durch nochmaliges Antippen des Reiters. „🧭 Alles auf einen Blick“ in ⓘ gibt es immer.</div>
     </details>
     <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
+      <label class="tog"><input type="checkbox" id="optHoloGlare"> ✨ Holo-Karten: wandernder Glanz</label>
+      <label class="tog"><input type="checkbox" id="optHoloDots"> ✨ Holo-Karten: Glitzer-Punkte <span class="note">(der Regenbogen-Rahmen bleibt immer)</span></label>
       <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
       <div class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
       <button class="small" id="cardReset">🃏 Karten neu einlesen</button>
@@ -1834,7 +1838,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.6";
+const VERSION = "4.6.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4138,6 +4142,7 @@ function renderEx() {
   $("#optDevWd").checked = !!state.opts.devWd;
   $("#optDev").checked = !!state.opts.dev;
   $("#optCardDeath").checked = !!state.opts.cardDeath;
+  $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
   $("#optTidy").checked = tidy();
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
   $$("#exSub [data-exa]").forEach(c => { c.checked = !(state.opts.exOff || {})[c.dataset.exa]; });
@@ -7150,6 +7155,10 @@ $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.che
 $("#optDev").addEventListener("change", e => { state.opts.dev = e.target.checked; saveOpts(); devHud(); });
 $("#devOpen").addEventListener("click", () => openDev());
 $("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
+function applyHolo() { const h = document.documentElement; h.classList.toggle("nohoglare", state.opts.holoGlare === false); h.classList.toggle("nohodots", state.opts.holoDots === false); }
+$("#optHoloGlare").addEventListener("change", e => { state.opts.holoGlare = e.target.checked; saveOpts(); applyHolo(); });
+$("#optHoloDots").addEventListener("change", e => { state.opts.holoDots = e.target.checked; saveOpts(); applyHolo(); });
+applyHolo();
 $("#optTidy").addEventListener("change", e => { state.opts.tidy = e.target.checked; saveOpts(); renderNav(); if (state.view === "stats") loadView(false); });
 $("#cardReset").addEventListener("click", async () => {
   if (!await askDanger("Karten neu einlesen?", "<ul><li>Der Zwischenspeicher der Sammelkarten (Besetzungen, Wikidata, Bilder) wird gelöscht.</li><li>Gesehenes, Fortschritt und Bewertungen bleiben.</li><li>Die Karten entstehen danach neu – ohne „Neue Karte“-Meldungen.</li></ul>", "Neu einlesen")) return;
@@ -8406,7 +8415,7 @@ const DNA_COL = { 28: "#ff4d3a", 12: "#ff9f1c", 16: "#3fd0ff", 35: "#ffe04a", 80
   53: "#e8590c", 10752: "#7c8c45", 37: "#d08c3c", 10759: "#ff6a2b", 10762: "#9be15d", 10763: "#9aa5b1", 10764: "#f4a3c0",
   10765: "#2fd6d0", 10766: "#ff9ec7", 10767: "#b0b8c4", 10768: "#7c8c45" };
 function dnaHTML(it) {
-  const g = (it.genres || []).filter(id => DNA_COL[id]).slice(0, 4);
+  const g = [...new Set(it.genres || [])].filter(id => DNA_COL[id]).slice(0, 8);   // 4.6.1: alle Genres (vorher max. 4)
   if (!g.length) return "";
   return `<div class="dna">${g.map(id => `<i style="background:${genreCol(id)}"></i>`).join("")}</div>`;
 }
@@ -8998,6 +9007,8 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.6.1": ["🌈 Genre-Streifen am Poster zeigen jetzt alle Genres (vorher höchstens 4)",
+    "✨ ⚙ → 🃏 Sammelkarten: Glanz und Glitzer-Punkte der Holo-Karten einzeln abschaltbar, der Regenbogen-Rahmen bleibt"],
   "4.6": ["🛠 Entwicklermodus (⚙ → 🛠 Entwickler, Standard aus): kleiner Zähler unten links mit TMDB-Anfragen und letzter Ladezeit – antippen öffnet das Entwickler-Fenster",
     "🛠 Entwickler-Fenster: Anfragen & Zwischenspeicher-Treffer, Ladezeiten, Fehler-Protokoll zum Kopieren, Zwischenspeicher einzeln leeren, Offline-Dateien neu holen",
     "🛠 Im Titel-Fenster: IDs (TMDB, IMDb, Wikidata) und Rohdaten",
