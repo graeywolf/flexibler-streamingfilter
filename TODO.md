@@ -30,7 +30,16 @@
 ## Gemerkt nach 4.4.5 – für den nächsten Plan
 - [ ] **Zurück-Taste (Android):** Zurück soll immer auf die zuletzt angeklickte Seite führen – auch zwischen Reitern, Unterseiten und Ansichten, nicht nur bei offenen Fenstern.
 - [ ] **🃏 Sortierung „Bekannte Gesichter“** (Name offen): Karten nach „wie gut kenne ich die Person“ sortieren – wer in mehr gesehenen Serien/Filmen vorkommt (evtl. auch nach Folgen gewichtet), steht weiter oben.
-- [ ] **Bilderkennung (Idee, erst besprechen):** Kleine Neben-App, die Gesichter auf TMDB-Szenenbildern erkennt, wo TMDB keine Markierungen hat, und das Ergebnis als JSON bereitstellt.
+- [ ] **🃏 „Kennst du das?“ – Gesehen-Liste nachpflegen:**
+  - Große Karte (Bild, Titel, Jahr); bei Serien alle Staffeln mit Folgenzahl und Status (läuft / abgeschlossen / abgesetzt) plus **Direktlink** zum Anbieter, um den eigenen Stand nachzusehen.
+  - Wischen: → gesehen, ← nicht gesehen, ↑ unsicher (kommt später wieder); ↓ auf die Merkliste – **in der Oberfläche an-/abschaltbar** (Standard aus, damit es schnell und einfach bleibt). Alles auch als Knöpfe, ↶ Rückgängig.
+  - Serien „gesehen“: Staffel-Chips antippen („bis Staffel 3“), nichts antippen = alle.
+  - Nach N Titeln **Bestätigungs-Übersicht** zum Überfliegen und Korrigieren; N in der Oberfläche einstellbar (Start 20, später höher).
+  - Quellen: 🎲 App rät (Lücken in Filmreihen, gleiche Leute, TMDB-Empfehlungen, alte Merkliste-Einträge) · 🏷 Kategorie (+ Zeitraum, Beliebtheit) · 👤 Person mit Reitern „Beliebt“ und „Kennst du wahrscheinlich“ (nach Verbindungen zu dir sortiert), mehrere Personen verknüpfbar (z. B. Bud Spencer + Terence Hill) · 🎬 Filmreihen **plus verwandte Titel** (Spin-offs, Serie/Film mit gleichem Namensteil, z. B. Witcher-Serie + Spin-off, Percy Jackson Film + Serie) · 🔥 Top-Listen.
+  - Nachgetragenes als „nachgetragen, ohne Datum“ speichern (zählt nicht in Zeit-Statistiken); Karten-Freischaltungen gesammelt am Rundenende melden; „nicht gesehen“ merken + Knopf zum Zurücksetzen in den Einstellungen; nächste Titel im Hintergrund vorladen; TMDB-Konto-Abgleich dafür extra schaltbar.
+- [ ] **Bulk-Import ohne Datum (keine Priorität):** Per Import hinzugefügte Gesehen-Einträge als „nachgetragen, ohne Datum“ statt „heute geschaut“; prüfen, ob die Herkunft alter Einträge gespeichert ist, um sie nachträglich herauszurechnen.
+- [ ] **Bilderkennung (Idee, erst klären):** Neben-App, die Gesichter auf TMDB-Bildern erkennt, wo TMDB keine Markierungen hat, Ergebnis als JSON. Vorher klären: TMDB-Bedingungen (KI/ML-Klausel, max. 6 Monate Cache), Datenschutz bei Gesichtserkennung, Zuverlässigkeit per Stichprobe.
+- Entschieden: Englische Schlagwörter auf der Kartenvorderseite bleiben.
 ## Gemerkt nach 4.0.1 – umgesetzt in 4.1
 - [x] **Fenster-Reihenfolge:** Pfad und Serien-Netz öffnen sich manchmal *unter* einem schon offenen Fenster (z. B. Karte → Person → Sonnensystem → Titel → Pfad). Das zuletzt geöffnete Fenster muss immer ganz oben liegen.
 - [x] **Eigene Listen löschen:** Es gibt keinen Knopf dafür. Idee: lange drücken → Löschen, mit Rückfrage („enthält N Titel“).
