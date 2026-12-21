@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.7.1 – Entwicklungszeit
+- **⏱ Entwicklungszeit:** In der Fußzeile („⏱ 30 h Entwicklung“) und unter ☕ Unterstützen steht, wie viel Zeit bisher in der App steckt. Stand: ca. 30 Stunden vom 18.12. bis 21.12.2026. Gezählt wird aktive Arbeitszeit, Pausen über 30 Minuten zählen nicht. Der Wert wird von Hand nachgetragen.
+
+---
+
 ## v4.7 – Pfad: alle Titel & Leute, Karten-Raster, Rückseite aufgeräumt
 - **🧵 Entdeckungspfad – alle Titel / alle Leute:** Unten rechts „🎬 Alle Titel“ (bei einer Person) bzw. „👥 Alle Leute“ (bei einem Titel). Darunter eine Leiste zum seitlichen Durchwischen mit Plakaten/Gesichtern, Jahr und Rolle, ✓ gesehen / ★ gemerkt, schon im Pfad = blasser. Titel sortierbar: 🔥 Bekannt / 🆕 Neu.
   - **Antippen oder ↑ hochwischen** = wird der nächste Schritt im Pfad (wie die Knoten oben). **Lange drücken** = Titel- bzw. Personen-Fenster öffnen.

@@ -1373,7 +1373,7 @@
 <div id="updBar" hidden>🆕 Neue Version da – antippen zum Neuladen</div>
 
 <footer>
-  Flexibler Streamingfilter <span id="footVer"></span> · <a href="#" id="footFeedback">💬 Feedback</a> · <a href="#" id="footSupport">☕ Unterstützen</a><br>
+  Flexibler Streamingfilter <span id="footVer"></span> · <a href="#" id="footFeedback">💬 Feedback</a> · <a href="#" id="footSupport">☕ Unterstützen</a> · <span id="footTime"></span><br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a><br>
@@ -1873,7 +1873,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.7";
+const VERSION = "4.7.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -9175,6 +9175,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.7.1": ["⏱ Unten in der Fußzeile und unter ☕ Unterstützen: wie viel Entwicklungszeit in der App steckt"],
   "4.7": ["🧵 Entdeckungspfad: unten „🎬 Alle Titel“ bzw. „👥 Alle Leute“ – Leiste zum Durchwischen. Antippen oder ↑ hochwischen = nächster Schritt im Pfad, lange drücken = öffnen",
     "🃏 Karten im Titel-Fenster: als Raster mit 3 nebeneinander, antippen = groß, zurück = wieder das Raster",
     "🃏 ‹ › blättert jetzt im Kreis – nach der letzten Karte kommt wieder die erste",
@@ -10018,6 +10019,9 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installLater")) $("#helpDlg").close();
   if (e.target.closest("#installBtn")) doInstall();
 });
+// ⏱ Entwicklungszeit – von Hand nachtragen (gezählt: aktive Zeit, Pausen über 30 Minuten zählen nicht)
+const DEV_TIME = { from: "18.12.2026", to: "21.12.2026", hours: 30 };
+const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {
   const item = (key, label, icon) => SUPPORT_LINKS[key]
@@ -10028,6 +10032,7 @@ function openSupport() {
     <p>Dir gefällt der Flexible Streamingfilter? Die App ist und bleibt kostenlos. Wenn du magst, kannst du mir einen Kaffee spendieren – freiwillig und ohne Gegenleistung.</p>
     <div class="togcol">${item("kofi", "Ko-fi", "☕")}${item("bmac", "Buy Me a Coffee", "🍵")}${item("paypal", "PayPal", "💶")}</div>
     <p class="help">Danke! Weitersagen hilft genauso.</p>
+    <p class="note">⏱ In dieser App stecken bisher ${devTimeText()}.</p>
     `;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
@@ -10304,6 +10309,7 @@ $("#settingsSave").addEventListener("click", async () => {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   applyAccent();
   $("#footVer").textContent = "v" + VERSION;
+  $("#footTime").textContent = `⏱ ${DEV_TIME.hours} h Entwicklung`; $("#footTime").title = devTimeText();
   state.opts.watchFilter = "all"; state.opts.seenFilter = "all"; state.opts.wTime = 0; state.opts.wMood = "";   // Merkliste & Gesehen starten immer mit „Alle“
   if (!localStorage.getItem("su_since")) localStorage.setItem("su_since", String(Date.now()));
   if (getKey() && state.selected?.length) localStorage.setItem("su_setupdone", "1");
