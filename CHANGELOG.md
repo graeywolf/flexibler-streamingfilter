@@ -5,6 +5,20 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.12 – Gratis-Sammeldienst, Karriere-Kurve mit IMDb/🍅
+- **🆓 Gratis & Mediatheken als Sammeldienst** (⚙ → 📺 Meine Dienste, ganz oben):
+  - Ein Haken wählt alle 18 Gratis-Dienste und Mediatheken (ARD Mediathek, ZDF, Arte, 3sat, KiKA, Funk, Pluto TV, Joyn, Netzkino, Plex, ServusTV, TELE 5, YouTube Free, Prime Video Free …). „▾ einzeln“ klappt die Liste zum Einzeln-Wählen auf.
+  - Danach zählen sie überall wie deine anderen Dienste (Entdecken, Suche, Abo-Check …).
+  - In der Leiste oben erscheinen sie als **ein 🆓-Knopf** (mit Anzahl), der wie die anderen Logos funktioniert: 1× = nur Gratis, 2× = ohne Gratis, 3× = normal.
+  - Lange Anbieter-Listen fassen sie zu „🆓 N Gratis-Dienste & Mediatheken“ zusammen.
+- **📈 Karriere-Kurve: Bewertung wählbar**
+  - ★ TMDB (wie bisher, sofort), **IMDb** oder **🍅 Rotten Tomatoes** (Anteil positiver Kritiken, 0–100 %). Die Punkte verschieben sich entsprechend, Achse und Höhepunkt passen sich an.
+  - Umschalten: Knopf über der Legende antippen, **lange auf die Kurve drücken** oder ⚙ → 🍅 IMDb & Rotten Tomatoes.
+  - IMDb/🍅 laufen über OMDb: beim ersten Mal eine Abfrage pro Titel (höchstens 80 pro Person, die bekanntesten zuerst), danach 7 Tage gespeichert. Titel ohne Wert werden gezählt („13 ohne Rotten-Tomatoes-Wert“).
+- **🌠 Universum:** „✕ Kein Universum gefunden“ steht jetzt rot und groß da.
+- **🧪 Stöbern:** Treffer aus Channels zeigen, über welchen Dienst sie kommen („📡 Arte“, „📡 Joyn“).
+- **Fehler behoben:** Ein Menü in einem offenen Fenster lag dahinter und ließ sich nicht antippen. Mit der Maus schloss das Loslassen nach langem Drücken das Personen-Fenster.
+
 ## v4.11 – Universum, 🧪 Stöbern mit Themen-Suche
 - **🌠 Universum** (Knopf im Titel-Fenster, Filme und Serien):
   - Fragt Wikidata nach **Franchise** (P8345), **fiktivem Universum** (P1434) und **Reihe** (P179) und zeigt alle Filme und Serien daraus, nach Erscheinungsdatum.

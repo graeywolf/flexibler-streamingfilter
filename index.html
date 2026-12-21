@@ -100,7 +100,7 @@
   .badges span { background: rgba(0,0,0,.75); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
   .badges .b-seen { color: var(--good); }
   .badges .b-fav { color: #ff5d7a; }
-  #fskMenu, #tileMenu { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 80vw; padding: 8px; border-radius: 12px; background: #20242d; border: 1px solid #3a3f4b; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  #fskMenu, #tileMenu, #rateMenu { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 80vw; padding: 8px; border-radius: 12px; background: #20242d; border: 1px solid #3a3f4b; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
   #tileMenu[hidden] { display: none; }
   #tileMenu b { font-size: 13px; padding: 2px 4px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #tileMenu button { text-align: left; }
@@ -672,7 +672,10 @@
   .pall .pi.go { transform: translateY(-140px) scale(.8); opacity: 0; }
   @keyframes pallhop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-12px); } 60% { transform: translateY(0); } 78% { transform: translateY(-4px); } }
   #tcardDlg .tcg { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  #fskMenu button { text-align: left; }
+  #fskMenu button, #rateMenu button { text-align: left; }
+  #rateMenu button.on { outline: 2px solid var(--accent, #4fb3ff); } #rateMenu button.on .note { color: inherit; opacity: .8; } #rateMenu b { display: inline-block; min-width: 1.4em; }
+  #rateMenu button:disabled { opacity: .45; }
+  .cleg .crsrc { padding: 2px 8px; font-size: 11px; }
   #fskMenu button.on { outline: 2px solid var(--accent, #4fb3ff); }
   #fskMenu b { display: inline-block; width: 1.2em; }
   #fskMenu button.on .note { color: inherit; opacity: .8; }
@@ -702,11 +705,19 @@
   #whoBody .wc.sum b { color: #7ee081; } #whoBody .wc.sum i { color: #ff7a7a; font-style: normal; }
   #whoBody .wmore { margin-top: 8px; }
   /* v4.11 Universum + Stöbern */
+  .nohit { color: #ff6b6b; }
+  .franNo { font-size: 17px; margin: 14px 0 4px; }
   #franBody details.fran { margin: 10px 0; border-top: 1px solid var(--line); padding-top: 8px; }
   #franBody details.fran summary { cursor: pointer; }
   .card.lazyt .poster { background: #1c2129; }
   .card.lazyt.gone { opacity: .45; }
   #exForm h4 { margin: 14px 0 6px; font-size: 14px; }
+  .provfree .freeic { width: 28px; height: 28px; display: grid; place-items: center; font-size: 20px; }
+  .provfree button { margin-left: auto; }
+  .provfree input[data-part] { accent-color: #888; opacity: .6; }
+  .provfreeList { padding-left: 18px; border-left: 2px solid var(--line); margin: 2px 0 8px 10px; }
+  #provBar button.pfree { font-size: 20px; display: grid; place-items: center; position: relative; }
+  #provBar button.pfree small { position: absolute; right: 2px; bottom: 0; font-size: 10px; font-weight: 700; }
   #exForm h4 small { color: var(--muted); font-weight: 400; }
   #exForm .exrow { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 6px 0; }
   #exForm .exsearch input { width: 100%; box-sizing: border-box; }
@@ -1473,6 +1484,8 @@
           Ist das Tageslimit erreicht, blendet die App IMDb bis zum nächsten Tag aus. Schon geladene Werte bleiben 7 Tage gespeichert und kosten keine Abfrage.
         </div>
       </div>
+      <div class="row"><label class="tog">📈 Karriere-Kurve zeigt <select id="optCareerSrc"><option value="tmdb">★ TMDB</option><option value="imdb">IMDb</option><option value="rt">🍅 Rotten Tomatoes</option></select></label></div>
+      <div data-ex="set" class="help">Auch direkt in der Kurve: lange draufdrücken oder den Knopf über der Kurve antippen. IMDb/🍅 kosten beim ersten Mal eine OMDb-Abfrage pro Titel (höchstens 80 pro Person).</div>
     </details>
     <details class="sset" id="secProv"><summary>📺 Meine Dienste <span class="note" id="provCount"></span></summary>
       <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
@@ -1957,7 +1970,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.11";
+const VERSION = "4.12";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2323,6 +2336,10 @@ async function tmdb(path, params = {}, prio = false) {
 }
 
 // ================= Dienste (Varianten „mit Werbung“ zusammengefasst) =================
+// 🆓 Gratis-Dienste & Mediatheken: kann jeder ohne Abo nutzen
+const FREE_RE = /mediathek|^zdf$|^arte$|3sat|pluto|^netzkino$|youtube free|justwatch tv free|filmzie|servus|tele 5|^funk$|wedo|^plex$|free with ads|prime video free|^joyn$|^kika$|^toggo$/i;
+const isFreeGroup = g => FREE_RE.test(String(g?.name || "").trim());
+const freeGroups = () => (state.groups || []).filter(isFreeGroup);
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
 async function loadAllProviders() {
   const [m, t] = await Promise.all([
@@ -2351,7 +2368,10 @@ async function loadAllProviders() {
 const groupOf = id => state.groups.find(g => g.ids.includes(id));
 const groupByKey = k => state.groups.find(g => g.key === k);
 const provName = id => groupOf(id)?.name || "?";
-const namesOf = ids => [...new Set(ids.map(provName))].join(", ");
+const namesOf = ids => {
+  const n = [...new Set(ids.map(provName))], fr = n.filter(x => FREE_RE.test(x.trim()));
+  return (fr.length >= 2 ? [...n.filter(x => !fr.includes(x)), `🆓 ${fr.length} Gratis-Dienste & Mediatheken`] : n).join(", ");
+};
 // „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ schon dabei ist
 const CH = /\s+(amazon|apple tv)\s+channel$/i;
 const uniqGroups = (ids, ctx = ids) => {
@@ -5409,11 +5429,13 @@ function renderPerson() {
       <button class="small" data-cact="solar" data-help="Sonnensystem: die Person als Sonne, ihre Titel an Fäden">🌞 Sonnensystem</button>
       <button class="small" data-cact="path" data-help="Entdeckungspfad: von dieser Person aus weitertippen">🧵 Pfad</button>
     </div>
-    ${personState.career ? careerHTML() : ""}
+    ${personState.career ? `<div id="careerBox">${careerHTML()}</div>` : ""}
     <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders()))}` : "Prüfe Verfügbarkeit …"}</div>
     <div class="grid mini" id="personGrid">${rows.map(r => cardHTML(r.it, r.info, personRoleHTML(r.it))).join("")}</div></div>`;
 }
 $("#credDlg").addEventListener("click", e => {
+  if (crLong) { crLong = false; return; }   // Loslassen nach langem Drücken auf der Karriere-Kurve
+  if (e.target.closest("#rateMenu")) return;
   if (e.target.id === "credDlg") { $("#credDlg").close(); return; }
   const person = e.target.closest(".person");
   if (person) { openPerson(Number(person.dataset.pid)); return; }
@@ -5432,13 +5454,14 @@ $("#credDlg").addEventListener("click", e => {
     case "career": personState.career = !personState.career; renderPerson(); break;
     case "path": { const p = personState.p; openPath({ kind: "p", id: p.id, name: p.name, img: p.profile_path }); break; }
     case "solar": { const p = personState.p; openSolar({ kind: "person", id: p.id, name: p.name, img: p.profile_path }); break; }
+    case "csrc": crMenu(b); break;
     case "csvg": {
       const pt = b.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(b.getScreenCTM().inverse());
       let best = null, bd = 1e9; careerPts.forEach(p => { const dd = (p.sx - q.x) ** 2 + (p.sy - q.y) ** 2; if (dd < bd) { bd = dd; best = p; } });
       if (!best || bd > 900) break;
       b.querySelectorAll("circle.csel").forEach(c => c.classList.remove("csel")); b.querySelector(`circle[data-i="${best.i}"]`)?.classList.add("csel");
       const sub = [best.role ? "als " + esc(best.role) : "", best.eps ? `📺 in ${best.eps} ${best.eps === 1 ? "Folge" : "Folgen"}` : "", seen[best.k] ? "👁 gesehen" : ""].filter(Boolean).join(" · ");
-      $("#cInfo").innerHTML = `<div><b>${esc(best.title)}</b> (${best.year}) · ★ ${best.v.toFixed(1)}</div>${sub ? `<div class="note">${sub}</div>` : ""}<div class="copenc"><button class="small" data-cact="copen" data-k="${best.k}">Öffnen ›</button></div>`;
+      $("#cInfo").innerHTML = `<div><b>${esc(best.title)}</b> (${best.year}) · ${crFmt(best.v)}</div>${sub ? `<div class="note">${sub}</div>` : ""}<div class="copenc"><button class="small" data-cact="copen" data-k="${best.k}">Öffnen ›</button></div>`;
       break;
     }
     case "copen": { const [t, id] = b.dataset.k.split(":"); $("#credDlg").close(); openDetail(t, Number(id)); break; }
@@ -6097,7 +6120,10 @@ function updateCounts() {
 function renderProvBar() {
   const gs = selectedGroups();
   for (const k of Object.keys(state.psel)) if (!gs.some(g => g.key === k)) delete state.psel[k];
-  $("#provBar").innerHTML = gs.map(g => {
+  const fr = gs.filter(isFreeGroup), many = fr.length >= 2;
+  const fst = many ? state.psel[fr[0].key] : 0;
+  $("#provBar").innerHTML = (many ? `<button data-gkey="__free" class="pfree${fst === 1 ? " p-inc" : fst === 2 ? " p-exc" : ""}" title="Gratis &amp; Mediatheken: ${esc(fr.map(g => g.name).join(", "))}">🆓<small>${fr.length}</small><i>${fst === 1 ? "✓" : fst === 2 ? "⊘" : ""}</i></button>` : "")
+    + gs.filter(g => !many || !isFreeGroup(g)).map(g => {
     const st = state.psel[g.key];
     return `<button data-gkey="${esc(g.key)}" class="${st === 1 ? "p-inc" : st === 2 ? "p-exc" : ""}" title="${esc(g.name)}">
       <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="${esc(g.name)}"><i>${st === 1 ? "✓" : st === 2 ? "⊘" : ""}</i></button>`;
@@ -6285,8 +6311,8 @@ $("#sortSeg").addEventListener("click", e => {
 });
 $("#provBar").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  const k = b.dataset.gkey, st = state.psel[k] || 0;
-  if (st === 2) delete state.psel[k]; else state.psel[k] = st + 1;
+  const k = b.dataset.gkey, keys = k === "__free" ? selectedGroups().filter(isFreeGroup).map(g => g.key) : [k], st = state.psel[keys[0]] || 0;
+  keys.forEach(x => { if (st === 2) delete state.psel[x]; else state.psel[x] = st + 1; });
   store.set("su_psel", state.psel);
   renderNav(); loadView(true);
 });
@@ -7307,6 +7333,61 @@ function worldHTML(items) {
 
 // 📈 Karriere-Kurve einer Person: Jahr × Bewertung, Größe = Bekanntheit
 let careerPts = [];
+// Bewertungsquelle: TMDB (sofort) oder IMDb / Rotten Tomatoes über OMDb (1 Abfrage pro Titel, 7 Tage gemerkt)
+const CR_SRC = { tmdb: ["★", "TMDB", "Durchschnitt der TMDB-Nutzer · 0–10 · sofort da"], imdb: ["IMDb", "IMDb", "IMDb-Nutzer · 0–10 · über OMDb"], rt: ["🍅", "Rotten Tomatoes", "Anteil positiver Kritiken · 0–100 % · über OMDb"] };
+const crSrc = () => (state.opts.careerSrc && state.opts.careerSrc !== "tmdb" && getOmdb()) ? state.opts.careerSrc : "tmdb";
+const crFmt = (v, src = crSrc()) => src === "rt" ? `🍅 ${v} %` : src === "imdb" ? `IMDb ${fmt1(v)}` : `★ ${fmt1(v)}`;
+const imdbIdMap = store.get("su_imdbids", {});
+const crOmdbLimit = () => localStorage.getItem("su_omdblimit") === utcDay();
+const crResolved = k => k in imdbIdMap && (imdbIdMap[k] === "" || omdbCache.has(imdbIdMap[k]) || crTried.has(k));
+const crTried = new Set();
+function crVal(k, src) {
+  const im = imdbIdMap[k], o = im && omdbCache.get(im); if (!o) return null;
+  if (src === "imdb") { const v = parseFloat(o.imdbRating); return isNaN(v) ? null : v; }
+  const v = parseInt(o.Ratings?.find(x => x.Source === "Rotten Tomatoes")?.Value, 10); return isNaN(v) ? null : v;
+}
+let crLoading = null;
+async function careerLoad(pid, all) {
+  if (crLoading === pid || crOmdbLimit()) return; crLoading = pid;
+  const open = all.filter(q => !crResolved(q.k)).sort((a, b) => b.c - a.c), todo = open.slice(0, 80);
+  open.slice(80).forEach(q => crTried.add(q.k));   // höchstens 80 Abfragen pro Person – Rest bleibt ohne Wert
+  let done = 0;
+  await pool(todo, 4, async q => {
+    try {
+      const [t, id] = q.k.split(":");
+      if (!(q.k in imdbIdMap)) { const r = await tmdb(`/${t}/${id}/external_ids`).catch(() => null); imdbIdMap[q.k] = r?.imdb_id || ""; }
+      if (imdbIdMap[q.k] && !crOmdbLimit()) await omdbData(imdbIdMap[q.k]).catch(() => {});
+    } finally { crTried.add(q.k); done++; const el = $("#crProg"); if (el) el.textContent = `lade ${done} / ${todo.length} …`; }
+  });
+  try { store.set("su_imdbids", imdbIdMap); } catch {}
+  crLoading = null;
+  if (personState.p?.id === pid && personState.career) crRerender();
+}
+function crRerender() { const b = $("#careerBox"); if (b) b.innerHTML = careerHTML(); }
+function crMenu(anchor) {
+  let m = $("#rateMenu");
+  if (!m) { m = document.createElement("div"); m.id = "rateMenu"; }
+  (anchor.closest("dialog") || document.body).append(m);   // im offenen Fenster, sonst liegt es dahinter
+  const cur = crSrc(), key = !!getOmdb();
+  m.innerHTML = `<div class="note" style="padding:2px 4px 6px">Welche Bewertung soll die Kurve zeigen? Die Punkte verschieben sich dann.</div>`
+    + Object.entries(CR_SRC).map(([k, [sym, l, ex]]) => `<button class="${cur === k ? "on" : ""}" data-cr="${k}"${k !== "tmdb" && !key ? " disabled" : ""}><b>${sym}</b> ${l} <span class="note">· ${ex}</span></button>`).join("")
+    + (key ? `<div class="note" style="padding:6px 4px 0">IMDb/🍅: beim ersten Mal 1 OMDb-Abfrage pro Titel (höchstens 80 pro Person), danach 7 Tage gemerkt.</div>` : `<div class="note" style="padding:6px 4px 0">Für IMDb und 🍅 braucht es einen OMDb-Schlüssel: ⚙ → 🍅 IMDb &amp; Rotten Tomatoes.</div>`);
+  m.hidden = false;
+  const r = anchor.getBoundingClientRect(), mr = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(innerWidth - mr.width - 8, r.left + r.width / 2 - mr.width / 2)) + "px";
+  m.style.top = Math.max(8, Math.min(innerHeight - mr.height - 8, r.top + 30)) + "px";
+  const close = () => { m.hidden = true; document.removeEventListener("pointerdown", out, true); };
+  const out = e => { if (!m.contains(e.target)) close(); };
+  setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
+  m.onclick = e => { const b = e.target.closest("[data-cr]"); if (!b || b.disabled) return; state.opts.careerSrc = b.dataset.cr; saveOpts(); close(); crRerender(); const sel = $("#optCareerSrc"); if (sel) sel.value = b.dataset.cr; };
+}
+let crLong = false;
+(() => {
+  let t = null;
+  $("#credDlg").addEventListener("pointerdown", e => { if (!e.target.closest('[data-cact="csvg"]')) return; clearTimeout(t); const svg = e.target.closest('[data-cact="csvg"]'); t = setTimeout(() => { crLong = true; buzz(10); crMenu(svg); }, 550); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#credDlg").addEventListener(ev, () => clearTimeout(t)));
+  $("#credDlg").addEventListener("contextmenu", e => { if (e.target.closest('[data-cact="csvg"]')) e.preventDefault(); });
+})();
 function careerHTML() {
   const p = personState.p, map = new Map();
   [...(p.combined_credits?.cast || []), ...(p.combined_credits?.crew || []).filter(r => r.job === "Director")].forEach(r => {
@@ -7316,11 +7397,21 @@ function careerHTML() {
     const k = keyOf(r.media_type, r.id);
     if (!map.has(k)) map.set(k, { k, title: r.title || r.name, y: +date.slice(0, 4) + (+date.slice(5, 7) - 1) / 12, year: date.slice(0, 4), v: r.vote_average, c: r.vote_count, role: r.character || (r.job === "Director" ? "Regie" : ""), eps: r.media_type === "tv" ? r.episode_count || 0 : 0 });
   });
-  const pts = [...map.values()].sort((a, b) => a.y - b.y);
-  if (pts.length < 3) return `<div class="help">Zu wenige bewertete Titel für eine Karriere-Kurve.</div>`;
+  const all = [...map.values()].sort((a, b) => a.y - b.y), src = crSrc();
+  let pts = all, nMiss = 0, loading = false;
+  if (src !== "tmdb") {
+    if (all.some(q => !crResolved(q.k)) && !crOmdbLimit()) { loading = true; setTimeout(() => careerLoad(p.id, all), 0); }
+    pts = all.map(q => ({ ...q, v: crVal(q.k, src) })).filter(q => q.v != null);
+    nMiss = all.length - pts.length;
+  }
+  const srcBtn = `<button class="small crsrc" data-cact="csrc" data-help="Bewertung wählen: TMDB, IMDb oder Rotten Tomatoes (auch: lange auf die Kurve drücken)">${CR_SRC[src][0]} ${CR_SRC[src][1]} ▾</button>`;
+  const loadNote = loading ? ` <span class="note">Bewertungen <span id="crProg">lade …</span></span>` : "";
+  if (pts.length < 3) return `<div class="cleg">${srcBtn}${loadNote}</div><div class="help">${loading ? "Sobald die Werte da sind, erscheint die Kurve." : src === "tmdb" ? "Zu wenige bewertete Titel für eine Karriere-Kurve." : `Zu wenige Titel mit ${CR_SRC[src][1]}-Wert.${crOmdbLimit() ? " OMDb-Tageslimit erreicht – morgen wieder." : ""}`}</div>`;
   const W = 340, H = 190, L = 24, R = 8, T = 10, B = 20;
   const y0 = Math.floor(pts[0].y), y1 = Math.max(y0 + 1, Math.ceil(pts[pts.length - 1].y + .01));
-  const vmin = Math.max(0, Math.floor(Math.min(...pts.map(q => q.v)) - .3)), vmax = Math.min(10, Math.ceil(Math.max(...pts.map(q => q.v)) + .2));
+  const rt = src === "rt", vlo = Math.min(...pts.map(q => q.v)), vhi = Math.max(...pts.map(q => q.v));
+  const vmin = rt ? Math.max(0, Math.floor((vlo - 3) / 10) * 10) : Math.max(0, Math.floor(vlo - .3)), vmax = rt ? Math.min(100, Math.ceil((vhi + 2) / 10) * 10) : Math.min(10, Math.ceil(vhi + .2));
+  const vstep = rt ? (vmax - vmin > 60 ? 20 : 10) : 1;
   const X = y => L + (y - y0) / (y1 - y0) * (W - L - R), Y = v => T + (vmax - v) / Math.max(1, vmax - vmin) * (H - T - B);
   const cmax = Math.max(...pts.map(q => q.c));
   const trend = [];
@@ -7330,14 +7421,14 @@ function careerHTML() {
   const st = [1, 2, 5, 10, 20].find(x => (y1 - y0) / x <= 6) || 20;
   let grid = "";
   for (let y = Math.ceil(y0 / st) * st; y <= y1; y += st) grid += `<line x1="${X(y).toFixed(1)}" y1="${T}" x2="${X(y).toFixed(1)}" y2="${H - B}" class="cgrid"/><text x="${X(y).toFixed(1)}" y="${H - 6}" text-anchor="middle">${y}</text>`;
-  for (let v = Math.ceil(vmin); v <= vmax; v++) grid += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W - R}" y2="${Y(v).toFixed(1)}" class="cgrid"/><text x="${L - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`;
+  for (let v = Math.ceil(vmin / vstep) * vstep; v <= vmax; v += vstep) grid += `<line x1="${L}" y1="${Y(v).toFixed(1)}" x2="${W - R}" y2="${Y(v).toFixed(1)}" class="cgrid"/><text x="${L - 5}" y="${(Y(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`;
   pts.forEach((q, i) => { q.i = i; q.sx = X(q.y); q.sy = Y(q.v); });
   careerPts = pts;
   const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
   const nSeen = pts.filter(q => seen[q.k]).length;
   return `<div class="career"><svg viewBox="0 0 ${W} ${H}" data-cact="csvg">${grid}<polyline points="${trend.join(" ")}" class="ctrend"/>${dots}</svg>
-    <div class="cleg"><span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span></div>
-    <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ★ ${fmt1(peak.v)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div>
+    <div class="cleg">${srcBtn}<span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span>${nMiss && !loading ? `<span>${nMiss} ohne ${esc(CR_SRC[src][1])}-Wert</span>` : ""}${loadNote}</div>
+    <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ${crFmt(peak.v, src)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div>
     <div class="cinfo" id="cInfo">Punkt antippen für Details.</div></div>`;
 }
 
@@ -7583,7 +7674,7 @@ async function openFranchise(k, d) {
   catch (e) { body.innerHTML = `<p class="help">${esc(e.message)}. Später nochmal versuchen.</p>`; return; }
   if (!$("#franDlg").open) return;
   if (!groups.length) {
-    body.innerHTML = `<p class="help">Wikidata kennt für „${esc(title)}“ kein Franchise und kein Universum.${d?.belongs_to_collection ? " Die Filmreihe findest du im Titel-Fenster unter 📚." : ""}</p>`;
+    body.innerHTML = `<p class="franNo"><b class="nohit">✕ Kein Universum gefunden</b></p><p class="help">Wikidata kennt für „${esc(title)}“ <b class="nohit">kein</b> Franchise, <b class="nohit">kein</b> fiktives Universum und <b class="nohit">keine</b> Reihe.${d?.belongs_to_collection ? " Die Filmreihe findest du im Titel-Fenster unter 📚." : ""}</p>`;
     return;
   }
   body.innerHTML = groups.map((g, gi) => {
@@ -7609,7 +7700,7 @@ const EX_GROUPS = [
   { k: "crime", name: "🔪 Krimi", re: /crime|krimi|axn black/i },
   { k: "heart", name: "💕 Gefühl", re: /hearts|passion|emotions|herzkino|mit herz|love and/i },
   { k: "kids", name: "🧸 Kinder", re: /kinderwelt|kixi|kidjo|zdftivi|fix and foxi|benshi|toggo|kika|netflix kids|biene maja/i },
-  { k: "free", name: "🆓 Gratis & Mediatheken", re: /mediathek|^zdf$|^arte$|3sat|pluto|^netzkino$|youtube free|justwatch tv free|filmzie|freenet|servus|tele 5|^funk$|wedo|^plex$|free with ads/i },
+  { k: "free", name: "🆓 Gratis & Mediatheken", re: FREE_RE },
 ];
 const EX_QUICK = ["arthouse", "independent film", "cult film", "short film", "black and white", "experimental film", "surrealism", "neo-noir", "mockumentary", "slow cinema", "silent film", "b movie"];
 var EX = Object.assign({ types: "all", where: "all", ch: [], kw: [], topics: [], mode: "or", rt: 0, rtCheck: true, noPoster: false, noOv: false, fewVotes: false, noAbo: false, noProv: false, sort: "pop", open: {} }, store.get("su_ex", {}));
@@ -7853,7 +7944,8 @@ async function exMore() {
         const html = cands.map((it, i) => {
           const r = res[i]; if (!r) return "";
           run.ok++; added++;
-          const tags = [r.rtv ? `⏱ ${r.rtv} Min.` : EX.rt && EX.rtCheck ? "⏱ ?" : "", s.tag === "ch" ? "Channel" : s.tag === "kw" ? "Schlagwort" : s.tag === "topic" ? "Thema" : ""].filter(Boolean).join(" · ");
+          const via = r.info && EX.ch.length ? [...new Set(r.info.ids.filter(id => EX.ch.includes(id)).map(id => provName(id).replace(/\s+(amazon|apple tv)\s+channel$/i, " (Channel)")))] : [];
+          const tags = [r.rtv ? `⏱ ${r.rtv} Min.` : EX.rt && EX.rtCheck ? "⏱ ?" : "", via.length ? "📡 " + via.slice(0, 3).join(", ") : s.tag === "ch" ? "Channel" : "", s.tag === "kw" ? "Schlagwort" : s.tag === "topic" ? "Thema" : ""].filter(Boolean).join(" · ");
           return cardHTML(it, r.info, tags ? `<div class="lx facts">${esc(tags)}</div>` : "");
         }).join("");
         if (html) $("#exRes").insertAdjacentHTML("beforeend", html);
@@ -9885,6 +9977,11 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.12": ["🆓 Gratis & Mediatheken als Sammeldienst: ⚙ → Meine Dienste ganz oben. Ein Haken = alle 18 (ARD, ZDF, Arte, 3sat, Pluto TV, Joyn, Netzkino …), „▾ einzeln“ zum Auswählen. Oben in der Leiste erscheinen sie als ein 🆓-Knopf",
+           "📈 Karriere-Kurve mit IMDb oder 🍅 Rotten Tomatoes: Knopf über der Kurve antippen oder lange auf die Kurve drücken. Auch in ⚙ → 🍅 IMDb & Rotten Tomatoes einstellbar (braucht OMDb-Schlüssel)",
+           "🌠 Universum: findet Wikidata nichts, steht das jetzt rot und deutlich da",
+           "🧪 Stöbern: jeder Treffer aus Channels zeigt, über welchen Dienst er kommt (📡 Arte, 📡 Joyn …)",
+           "Fehler behoben: Menüs in Fenstern lagen manchmal hinter dem Fenster und waren nicht antippbar"],
   "4.11": ["🌠 Universum: im Titel-Fenster unter der Beschreibung. Zeigt alles aus demselben Franchise oder fiktiven Universum laut Wikidata – Filme und Serien (Marvel: 54 Filme + 28 Serien, The Boys → Gen V, Vought Rising)",
            "🧪 Stöbern (experimentell) im 🎲-Menü: TMDB-Schlagwörter (arthouse, short film …) und Wikidata-Themen („handelt von“: Flugunfall, Krebs …) mit Vorschlägen beim Tippen",
            "Channels in Gruppen (Arthouse & Festival, Klassiker, Horror, Western, Asien, Doku …), aufklappbar zum Einzeln-Wählen. Channels und Schlagwörter werden mit ODER verknüpft (umschaltbar auf UND)",
@@ -10869,18 +10966,25 @@ function buildProvSnap() {
   const others = rest.filter(g => !pop.includes(g) && !amz.includes(g));
   provSnap = [["✅ Deine Dienste", mine], ["🕘 Früher gewählt", before], ["⭐ Beliebt in Deutschland", pop], ["📦 Amazon-Channels", amz], ["Alle weiteren", others]];
 }
+let provFreeOpen = false;
 function renderProviderList() {
   const q = $("#provFilter").value.trim().toLowerCase();
   const chosen = new Set(dialogSelection || []);
   if (!provSnap) buildProvSnap();
+  const fg = freeGroups(), fOn = fg.filter(g => g.ids.some(id => chosen.has(id))).length;
   const row = g => `
       <label class="prov">
         <input type="checkbox" value="${esc(g.key)}" ${g.ids.some(id => chosen.has(id)) ? "checked" : ""}>
         <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="" loading="lazy">
         <span>${esc(g.name)}${g.ids.length > 1 ? ' <span class="note">(+ mit Werbung)</span>' : ""}</span>
       </label>`;
-  $("#provList").innerHTML = provSnap.map(([title, gs]) => {
-    const list = gs.filter(g => !q || g.name.toLowerCase().includes(q));
+  const freeHTML = !q && fg.length ? `<div class="provsec">🆓 Gratis &amp; Mediatheken <span class="note">– kann jeder ohne Abo nutzen</span></div>
+      <label class="prov provfree"><input type="checkbox" value="__free" ${fOn === fg.length ? "checked" : ""}${fOn && fOn < fg.length ? ' data-part="1"' : ""}><span class="freeic">🆓</span>
+        <span>Alle Gratis-Dienste &amp; Mediatheken <span class="note">(${fOn ? `${fOn} von ${fg.length}` : fg.length} – ARD, ZDF, Arte, Pluto TV …)</span></span>
+        <button type="button" class="small" data-freeopen>${provFreeOpen ? "▴" : "▾"} einzeln</button></label>
+      ${provFreeOpen ? `<div class="provfreeList">${fg.map(row).join("")}</div>` : ""}` : "";
+  $("#provList").innerHTML = freeHTML + provSnap.map(([title, gs]) => {
+    const list = gs.filter(g => (q || !isFreeGroup(g)) && (!q || g.name.toLowerCase().includes(q)));
     return list.length ? `<div class="provsec">${title}</div>` + list.map(row).join("") : "";
   }).join("") || `<div class="help">Kein Dienst gefunden.</div>`;
   $("#provCount").textContent = chosen.size ? `(${state.groups.filter(g => g.ids.some(id => chosen.has(id))).length} gewählt)` : "";
@@ -10930,6 +11034,7 @@ function renderDataInfo() {
 async function openSettings(section) {
   $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
   $("#omdbInput").value = getOmdb();
+  $("#optCareerSrc").value = state.opts.careerSrc || "tmdb";
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
@@ -10948,6 +11053,7 @@ async function openSettings(section) {
   await showProvidersInDialog();
 }
 $("#keyChange").addEventListener("click", () => { $("#keySaved").hidden = true; $("#keyEdit").hidden = false; $("#keyInput").focus(); });
+$("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
 $("#omdbChange").addEventListener("click", () => { $("#omdbSaved").hidden = true; $("#omdbEdit").hidden = false; $("#omdbInput").focus(); });
 $("#accentPick").addEventListener("click", e => { const b = e.target.closest("[data-accent]"); if (!b) return; state.opts.accent = b.dataset.accent; saveOpts(); applyAccent(); renderLook(); });
 $("#iconPick").addEventListener("click", e => { const b = e.target.closest("[data-icon]"); if (!b) return; state.opts.icon = b.dataset.icon; saveOpts(); applyIconChoice(); renderLook(); toast(isStandalone() ? "Gewählt. Auf dem Startbildschirm erst nach Neuinstallation (vorher sichern)." : "Gewählt – beim Installieren bekommt die App dieses Symbol."); });
@@ -10996,10 +11102,12 @@ $("#btnSettings").addEventListener("click", () => openSettings());
 $("#settingsClose").addEventListener("click", () => $("#settings").close());
 $("#keyToggle").addEventListener("click", () => { $("#keyInput").classList.toggle("secret"); });
 $("#provFilter").addEventListener("input", renderProviderList);
+$("#provList").addEventListener("click", e => { if (e.target.closest("[data-freeopen]")) { e.preventDefault(); provFreeOpen = !provFreeOpen; renderProviderList(); } });
 $("#provList").addEventListener("change", e => {
-  const g = groupByKey(e.target.value); if (!g) return;
+  const gs = e.target.value === "__free" ? freeGroups() : [groupByKey(e.target.value)].filter(Boolean); if (!gs.length) return;
   const set = new Set(dialogSelection);
-  g.ids.forEach(id => (e.target.checked ? set.add(id) : set.delete(id)));
+  gs.forEach(g => g.ids.forEach(id => (e.target.checked ? set.add(id) : set.delete(id))));
+  if (e.target.value === "__free" || isFreeGroup(gs[0])) { dialogSelection = [...set]; renderProviderList(); }
   dialogSelection = [...set];
   const n = state.groups.filter(x => x.ids.some(id => set.has(id))).length;
   $("#provCount").textContent = n ? `(${n} gewählt)` : "";
