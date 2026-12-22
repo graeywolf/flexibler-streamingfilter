@@ -6,6 +6,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🗺 Nebelkarte** (🎲-Menü und Statistik): deine gesehenen Filme als Karte aus Genre × Jahrzehnt. Bekanntes Gebiet ist frei, über Lücken liegt Nebel. Antippen deckt die bekanntesten Filme dort auf, 🔦 springt zu Lücken neben gut bekanntem Gebiet.
+- **⚖️ Geschmacks-Waage** (Statistik): zwei gesehene Titel vergleichen, daraus wächst eine Rangliste. Auch als Sortierung in „Gesehen“.
+- **🗂 Kartendecks:** Sammelkarten → „🗂 Decks“: fertige Stapel nach Kategorie und eigene Decks, mit dem Finger durchblättern. Auch die große Karte lässt sich wischen.
+- **🃏 Fehlende Karten ausblenden:** Der Knopf wechselt zwischen allen Karten, nur meinen und nur fehlenden.
+- **🃏 Bild auf Hauptfiguren-Karten:** Statt des Titelbilds mit Schriftzug ein Szenenbild ohne Text, je Karte ein eigenes; sonst Plakat der Person oder Porträt. Markierte Bilder gehen weiter vor.
+- **✎ Zettel beim Merken:** kurze Notiz „Warum gemerkt?“ im Titel-Fenster und auf der Kachel der Merkliste.
+- **🌿 Rezeptbuch** in der Titel-Alchemie: Tipp aufs Buch notiert die Mischung, zweiter Tipp blättert darin. Die Stärke der Mischung (1, 2 + 1 oder je 2 Merkmale) entscheidet der Zufall.
+- **📅 Dein Leben in Filmen:** Jedes Jahrzehnt ist antippbar und zeigt Vorschläge; Lücken werden im Vergleich zu den Nachbar-Jahrzehnten erkannt; „🔄 Andere zeigen“.
 - **🧵 Spur-Leiste:** In jedem Fenster lange auf ← drücken zeigt deinen Weg als kleine Poster und Gesichter; antippen springt dorthin zurück.
 - **🪝 Teilen-Fänger:** In anderen Apps „Teilen → Streamingfilter“ wählen – die App erkennt den Titel (TMDB- und IMDb-Links direkt, sonst aus dem Text) und bietet ihn zum Merken an. Nur Android, installierte App.
 - **🌫 Szenen-Strom** (🎲-Menü, abschaltbar in 🧫 Experimente): bildschirmfüllende Szenenbilder ohne Titel. Hochwischen = nächste Szene, seitlich = umsehen, halten = Titel lüften, ☆ merken. Gesehenes bleibt draußen. Das blasse ⊘ unten rechts blendet alle Knöpfe aus; der gelüftete Titel lässt sich antippen und öffnet das Titel-Fenster.
@@ -18,7 +26,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🧫 Experimente** (⚙ → 🧫 Experimente, einzeln abschaltbar):
   - **🔀 Türen im Entdeckungspfad:** Von einem Titel geht es nicht mehr nur über Gesichter weiter, sondern auch über 🎥 Kamera, 🎼 Musik, Themen (z. B. Zeitschleife), 🏢 Studio/Sender, 📚 Reihe oder 🎲 Zufall.
   - **🫙 Gefühls-Haufen:** Titel zusammenwerfen, die sich gleich anfühlen (🎲-Menü oder lange auf eine Kachel drücken). Die App zeigt, was sie verbindet (z. B. Natur, Kindheit, ruhig, gemeinsame Leute), und findet mehr davon. Merkmale antippen: ★ wichtig oder ⊘ ohne. Vorschläge mit ＋ auf den Haufen legen oder mit − ausschließen. Mehrere Haufen, eigene Namen, in der Sicherung enthalten.
-  - **⚗️ Titel-Alchemie:** Zwei Titel mischen (🎲-Menü oder lange auf eine Kachel drücken). Themen des einen treffen auf Genres des anderen; jedes Ergebnis sagt, was woher kommt. Feste Regeln, gleiche Mischung = gleiches Ergebnis. Zwischen den Titeln steht ein Glaskolben: Beim ersten Film blubbert er, beim zweiten raucht er, beim Antippen wackelt er kurz und zerspringt in Scherben, die besten drei steigen auf (eigener Schalter). Haken „2 Merkmale je Titel“ sucht Treffer, die von beiden Titeln je zwei Eigenschaften haben.
+  - **⚗️ Titel-Alchemie:** Zwei Titel mischen (🎲-Menü oder lange auf eine Kachel drücken). Themen des einen treffen auf Genres des anderen; jedes Ergebnis sagt, was woher kommt. Feste Regeln. Zwischen den Titeln steht ein Glaskolben: Beim ersten Film blubbert er, beim zweiten raucht er, beim Antippen wackelt er kurz und zerspringt in Scherben, die besten drei steigen auf (eigener Schalter). Haken „2 Merkmale je Titel“ sucht Treffer, die von beiden Titeln je zwei Eigenschaften haben.
 - **🪄 Kleine Bewegungen** (⚙ → 🎨, abschaltbar): Sterne hüpfen beim Bewerten, neu abgehakte Folgen laufen als Welle durch, Würfel-Ergebnisse fallen nacheinander herein. „Bewegung reduzieren“ schaltet alles ab.
 - **👋 Meldungen wegwischen:** zur Seite oder nach unten; löst nie „Rückgängig“ aus.
 - **Reiterleiste:** Der aktive Reiter rutscht immer ins Bild, ein weicher Rand zeigt, dass es rechts weitergeht.

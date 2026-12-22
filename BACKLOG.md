@@ -66,7 +66,10 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 48 | in Beta | ☑ Gesehen: Serien mit nicht abgehakten Folgen, eingeklappt | nur Serien mit Lücken, ↶ stellt genau wieder her |
 | 49 | in Beta | 📈 Karriere-Kurve: Info direkt unter dem Diagramm | – |
 | 51 | in Beta | 🌫 Szenen-Strom: ⊘ blendet Knöpfe aus, Titel antippbar | bleibt gemerkt, Titel öffnet ohne Knöpfe |
-| 52 | in Beta | ⚗️ „2 Merkmale je Titel“ als Haken | je zwei zuerst, dann 2+1 mit Hinweis |
+| 52 | in Beta | ⚗️ Stärke der Mischung per Zufall (1, 2 + 1, je 2 Merkmale), kein Haken | wechselt bei jedem Mischen |
+| 56 | in Beta | 📅 Zeitstrahl: Jahrzehnt antippen, relative Lücken | 50–20–50 → Mitte |
+| 57 | in Beta | 🃏 Hauptfiguren: Szene ohne Schriftzug statt Titelbild; „Nur meine Karten“ | tests/lauf5.test.js |
+| 58 | Idee, Besitzer entscheidet | 🖼 Kartenbild selbst wählen („anderes Bild“) und Auswahl als Datei exportieren → feste Liste im Repository | – |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
@@ -79,12 +82,12 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 36 | später, aktuell nicht relevant | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
 | 37 | wichtig, komplex – nur gemeinsam mit dem Besitzer | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
 | 38 | vorschlag (KI) | 🎛 **Entdecken mit weniger Knopfreihen,** nur im 🧭 Übersichtlich-Modus | 4/1/4/M |
-| 39 | vorschlag (KI) | 🃏 **Sammelkarten mit dem Finger blättern** | 3/4/3/M |
-| 40 | vorschlag (KI) | 🗺 **Nebelkarte:** Jahrzehnt × Genre, Lücken im eigenen Filmwissen aufdecken | 3/4/2/M |
-| 41 | vorschlag (KI) | ⚖️ **Geschmacks-Waage:** gesehene Titel paarweise vergleichen → echte Rangliste | 3/3/2/M |
-| 42 | vorschlag (KI) | ✎ **Zettel beim Merken:** „Warum gemerkt?“, taucht später im Titel wieder auf | 3/3/2/S |
-| 53 | vorschlag (KI) | 🌫🫙 **Strom aus einem Gefühls-Haufen:** Szenenbilder nur von Titeln, die zum Haufen passen; Passendes direkt drauflegen | noch nicht bewertet |
-| 54 | vorschlag (KI) | 📖 **Rezeptbuch der Alchemie:** gelungene Mischungen speichern und wieder öffnen | noch nicht bewertet |
-| 55 | vorschlag (KI) | 🎞 **Szenen-Rätsel:** Bild aus gesehenen Titeln, vier Antworten, Serie richtiger Antworten | noch nicht bewertet (❓ Kennst du das? ist kein Rätsel, sondern Nachtragen) |
+| 39 | in Beta | 🃏 **Sammelkarten mit dem Finger blättern** | 3/4/3/M |
+| 40 | in Beta | 🗺 **Nebelkarte:** Jahrzehnt × Genre, Lücken im eigenen Filmwissen aufdecken | 3/4/2/M |
+| 41 | in Beta | ⚖️ **Geschmacks-Waage:** gesehene Titel paarweise vergleichen → echte Rangliste | 3/3/2/M |
+| 42 | in Beta | ✎ **Zettel beim Merken:** „Warum gemerkt?“, taucht später im Titel wieder auf | 3/3/2/S |
+| 53 | abgelehnt (Besitzer) | 🌫🫙 **Strom aus einem Gefühls-Haufen:** Szenenbilder nur von Titeln, die zum Haufen passen; Passendes direkt drauflegen | noch nicht bewertet |
+| 54 | in Beta | 📖 **Rezeptbuch der Alchemie:** gelungene Mischungen speichern und wieder öffnen | noch nicht bewertet |
+| 55 | abgelehnt (Besitzer) | 🎞 **Szenen-Rätsel:** Bild aus gesehenen Titeln, vier Antworten, Serie richtiger Antworten | noch nicht bewertet (❓ Kennst du das? ist kein Rätsel, sondern Nachtragen) |
 
 Verworfen u. a.: Poster-Flug 2.0, Fenster nach unten wegziehen, Handy umdrehen, Klang des Jahres, Abendfarben (zu unzuverlässig, zu unruhig oder schon vorhanden).
