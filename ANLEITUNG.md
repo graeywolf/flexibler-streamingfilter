@@ -76,12 +76,12 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Antippen zeigt die bekanntesten Filme dort |
 | ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
 | 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
-| 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Genauer“ = heller/dunkler/blasser |
+| 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🏛 Kinofoyer | beim Öffnen: Tür antippen = Vorschläge, daneben tippen = weg · aus: ⚙ → 🧫 Experimente |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
-| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. Hoch = weiter, seitlich = umsehen, halten = Titel |
+| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
 | 🧵 Spur-Leiste | In jedem Fenster lange auf ← drücken und zu einer früheren Station springen |
 | 🪝 Teilen-Fänger | In einer anderen App „Teilen → Streamingfilter“ (Android, installierte App; nach dem Update kann es etwas dauern oder eine Neuinstallation brauchen – vorher Sicherung machen) |
 | 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |
@@ -144,7 +144,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
 - **Termine im Handy-Kalender:** Merkliste → 📅 → „.ics exportieren“ → Datei mit dem Kalender öffnen.
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
-- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → immer den lieberen Titel antippen, bis ein Sieger feststeht.
+- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht.
 - **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
 - **Welche Horrorfilme habe ich gesehen?** Gesehen → Kategorie „Horror“ antippen.
 - **Poster-Regenbogen:** Gesehen → 🖼 → „🌈 Farbe“.
