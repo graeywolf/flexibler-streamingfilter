@@ -8,7 +8,7 @@ back=$(git rev-parse --abbrev-ref HEAD)
 [ -z "$(git status --porcelain)" ] || { echo "Arbeitskopie nicht sauber – erst committen."; exit 1; }
 tmp=$(mktemp --suffix=.html)
 git show "$SRC:index.html" > "$tmp"
-git fetch -q origin main && git checkout -q main && git merge -q --ff-only origin/main
+git fetch -q origin main && git checkout -q main && git merge -q --ff-only FETCH_HEAD
 python3 tools/make_beta.py "$tmp" beta/index.html
 tools/check.sh
 git add beta
