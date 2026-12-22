@@ -12,9 +12,19 @@ SRV=$!
 trap 'kill $SRV 2>/dev/null' EXIT
 sleep 1
 export BASE="http://localhost:$PORT/"
-fail=0
+# Mehrere Tests gleichzeitig (JOBS=1 = nacheinander); die Zeitmessung läuft danach allein.
+fail=0; JOBS=${JOBS:-4}; LOGS=$(mktemp -d)
+one() { local n; n=$(basename "$1"); timeout 600 node "$1" > "$LOGS/$n.log" 2>&1; echo $? > "$LOGS/$n.rc"; }
 for t in tests/*.test.js; do
-  echo "== $t"
-  timeout 600 node "$t" || fail=1
+  case "$t" in */perf.test.js) continue;; esac
+  while [ "$(jobs -rp | wc -l)" -gt "$JOBS" ]; do sleep 0.3; done   # der Webserver zählt als einer mit
+  one "$t" &
 done
+while [ "$(jobs -rp | wc -l)" -gt 1 ]; do sleep 0.3; done
+one tests/perf.test.js
+for t in tests/*.test.js; do
+  n=$(basename "$t"); echo "== $t"; cat "$LOGS/$n.log"
+  [ "$(cat "$LOGS/$n.rc" 2>/dev/null)" = 0 ] || { echo "✗ $n fehlgeschlagen"; fail=1; }
+done
+rm -rf "$LOGS"
 exit $fail

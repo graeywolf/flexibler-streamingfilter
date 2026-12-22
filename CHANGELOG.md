@@ -6,6 +6,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **📚 Nächsten Teil merken?** Nach „👁 gesehen“ bei einem Film aus einer Reihe bietet eine Meldung den nächsten Teil an. Gemerkt wird nur mit Tipp auf „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster.
+- **🕘 Zuletzt angesehen:** Unter dem leeren Suchfeld stehen die letzten 12 geöffneten Titel und Personen (mit „leeren“).
+- **📅 Rückblick in der Statistik:** Was du heute vor einem Jahr (vor mehreren Jahren, einem halben Jahr, einem Monat) geschaut hast. Nachgetragenes und Importe zählen nicht.
+- **📱 Kurzbefehle am App-Symbol:** Symbol lange drücken → Suchen, Was schauen?, Schnell merken, Merkliste (fest vorgegeben).
+- **⚠️ Warnung bei älterer Sicherung:** Würde eine Sicherung Neueres überschreiben, zeigt die App, wie viel verloren geht, und bietet an, vorher den jetzigen Stand zu sichern.
+- **📦 Prime-Channels:** Die 22 bekanntesten stehen direkt in der Liste, der Rest ist eingeklappt.
+- **📤 Teilen-Knopf** ist jetzt standardmäßig aus (⚙ → 🎬 Titel-Fenster).
+- **🍅 Bewertungsquelle** gibt es wieder nur in der Karriere-Kurve; im Titel-Fenster ist nichts mehr umrandet oder antippbar.
 - **🕙 Fertig um …:** Bei Filmen steht neben der Laufzeit, wann er zu Ende wäre, wenn du jetzt startest.
 - **⏳ Restzeit bei Serien:** Fortschritt zeigt „noch 59 ≈ 55 Std.“ (wenn TMDB die Folgenlänge kennt).
 - **📤 Teilen:** Knopf im Titel-Fenster teilt Name, Jahr und TMDB-Link (sonst Zwischenablage).
@@ -27,10 +35,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Dienst-Hinweis (Korrekturen aus Code-Prüfung): 📡 erscheint auch bei teilweise gefiltertem Sammeldienst; lange Dienst-Listen werden nach 4 Namen mit „+N weitere“ gekürzt; schneller bei vielen Kacheln.
 - **⏳ Nachladen beim Scrollen:** Merkliste und Gesehen zeigen erst 60 Kacheln, der Rest kommt beim Scrollen. Gemessen mit 600 Titeln und Handy-ähnlich gebremster CPU: erste Anzeige ≈ 500–620 ms → 115–125 ms, Poster-Downloads beim Start 199 → 60. Die Suche in der Liste findet trotzdem alle Titel. (Filmografie war schon auf 80 Titel begrenzt.)
 - Zoom (Korrekturen aus Code-Prüfung): Doppeltipp auf Sammelkarten klappt auch während der Drehung; im Datensparmodus kleineres Bild; Dienst-Listen im CSV-Export und Titel-Fenster wieder ungekürzt (gekürzt nur in der Statuszeile).
-- **🍅 Bewertungsquelle im Titel-Fenster:** Die gewählte Quelle (TMDB / IMDb / 🍅) steht vorn und ist farbig umrandet; eine Bewertung antippen macht sie zur Quelle. Gleiche Einstellung wie der Karriere-Knopf – Änderung an einer Stelle wirkt an beiden.
 - Nachladen (Korrektur aus Code-Prüfung): Neuzeichnen der Liste (z. B. nach Bewerten) behält die Scrollposition.
 - **📥 Import ohne Datum = „nachgetragen“:** Datei-Importe (Letterboxd, IMDb, Trakt, Netflix) ohne Datum zählen nicht mehr als „heute gesehen“, sondern als nachgetragen – die Vorschau zeigt, wie viele das sind. Gleiches gilt für „alle 👁“ bei der Listen-Übernahme (ab 2 Titeln). Einzeln als gesehen markieren bleibt „heute“.
-- Korrekturen aus Code-Prüfung: Merkliste behält beim Neuzeichnen die Scrollposition; Bewertungsquelle aus den Einstellungen wirkt sofort im offenen Titel-Fenster.
+- Korrekturen aus Code-Prüfung: Merkliste behält beim Neuzeichnen die Scrollposition.
 - **Aus der Ideenrunde (von Hilfs-Agenten vorgeschlagen und bewertet):** 📋 Filmabend-Rad aus einer eigenen Liste drehen · ↶ „✓ gesehen“ bei „Als Nächstes“ lässt sich zurücknehmen (Meldung antippen) · 📅 Kalender startet immer beim aktuellen Monat, Knopf „Heute“ nach dem Blättern, Tag mit Termin antippen hebt ihn in der Liste hervor.
 - Merkliste: Ladefehler beim Neuzeichnen lässt die alte Liste vollständig stehen.
 - 📡-Zeile auf Kacheln war nur in der Listenansicht sichtbar (beim Durchsehen der Screenshots aufgefallen, Test prüft jetzt die Sichtbarkeit).

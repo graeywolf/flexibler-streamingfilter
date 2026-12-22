@@ -10,9 +10,9 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 2 | in Beta | 📈 **Serien-Kurve**: Bewertung pro Staffel/Folge | Bei Serien ein Knopf; Kurve der Folgen-Bewertungen über die Zeit, Staffeln farbig getrennt; Tippen auf Punkt zeigt Folge |
 | 3 | in Beta | 📦 **Prime-Channels als Sammeldienst** in „Meine Dienste“ (wie 🆓 Gratis) | Gruppe ganz oben, einzeln aufklappbar; zählt in Suchen; ein Knopf in der Leiste |
 | 4 | in Beta | 📡 Dienst-Hinweis auf Kacheln auch in der **normalen Suche**, wenn 🆓 aktiv ist | Bei „nur Gratis“ zeigt jede Kachel „📡 Arte“ o. ä. |
-| 5 | in Beta (teilweise, s. FRAGEN) | 🔍 **Zoom** auch für Personenfotos, Sammelkarten, Staffel-Plakate | Doppeltippen/Zwei-Finger-Zoom wie bei Bannern; Zurück schließt erst den Zoom |
+| 5 | in Beta | 🔍 **Zoom** auch für Personenfotos, Sammelkarten, Staffel-Plakate | Doppeltippen/Zwei-Finger-Zoom wie bei Bannern; Zurück schließt erst den Zoom |
 | 6 | in Beta | ⏳ **Nachladen beim Scrollen** für lange Merkliste/Gesehen/Filmografie | Start schneller bei >200 Titeln (Zeit vorher/nachher messen) |
-| 7 | in Beta (s. FRAGEN) | 🍅 **Bewertungsquelle im Titel-Fenster** wählbar (TMDB/IMDb/🍅), gleiche Einstellung wie Karriere | Knopf wie bei der Karriere-Kurve; Einstellung wirkt an beiden Stellen |
+| 7 | verworfen (Besitzer: stört, nur noch in der Karriere-Kurve) | 🍅 **Bewertungsquelle im Titel-Fenster** wählbar (TMDB/IMDb/🍅), gleiche Einstellung wie Karriere | Knopf wie bei der Karriere-Kurve; Einstellung wirkt an beiden Stellen |
 | 8 | in Beta | Bulk-Import ohne Datum (aus TODO, keine Priorität) | Importierte Gesehen-Einträge zählen als „nachgetragen“, nicht als „heute“ |
 
 ## Ideenrunde Lauf 1 (vorgeschlagen von einem Hilfs-Agenten, bewertet von einem zweiten)
@@ -34,9 +34,17 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 |---|---|---|---|---|
 | 17 | in Beta | 🕙 Titel-Fenster: **„fertig um 22:47“** (jetzt gestartet) bei der Laufzeit | Filme mit Laufzeit zeigen die Endzeit | 2/1/S – gebaut |
 | 18 | in Beta | ⏳ Serien-Fortschritt: **Restzeit** („noch 59 ≈ 55 Std.“) | Erscheint nur, wenn TMDB eine Folgenlänge kennt | 2/1/S – gebaut |
-| 19 | in Beta | 📤 **Titel teilen** (Name, Jahr, TMDB-Link; sonst Zwischenablage) | Knopf im Titel-Fenster öffnet das Teilen-Menü | 2/1/S – gebaut |
-| 20 | vorschlag (KI) | 📚 Nach „gesehen“ bei Filmreihen: **„Nächsten Teil merken?“** | Meldung mit Knopf, nur wenn es einen erschienenen, ungesehenen nächsten Teil gibt | 2/2/M – teilweise durch #13 abgedeckt |
-| 21 | vorschlag (KI) | 🕸 Filmabend-Rad: **„nur Ladenhüter“** (über 6 Monate gemerkt) | Rad enthält nur alte Merklisten-Titel | 1/1/S – lohnt erst, wenn die Merkliste älter ist |
-| 22 | vorschlag (KI) | 🕘 **„Zuletzt angesehen“** unter dem leeren Suchfeld | Bis zu 8 zuletzt geöffnete Titel | 2/2/M |
-| 23 | vorschlag (KI) | 📅 **„Heute vor einem Jahr gesehen“** oben bei Gesehen | Nur echte (nicht nachgetragene) Einträge | 1/1/S – frühestens in einem Jahr sichtbar |
-| 24 | vorschlag (KI) | 📱 **App-Kurzbefehle** bei langem Druck aufs Icon (Würfeln, Rad, Schnell merken) | Android zeigt die Kurzbefehle | 2/2/M – 3 Manifeste + Beta, Offline-Start prüfen |
+| 19 | in Beta (Standard aus) | 📤 **Titel teilen** (Name, Jahr, TMDB-Link; sonst Zwischenablage) | Knopf im Titel-Fenster öffnet das Teilen-Menü | 2/1/S – gebaut |
+| 20 | in Beta | 📚 Nach „gesehen“ bei Filmreihen: **„Nächsten Teil merken?“** | Meldung mit Knopf, nur wenn es einen erschienenen, ungesehenen nächsten Teil gibt | 2/2/M – teilweise durch #13 abgedeckt |
+| 21 | abgelehnt | 🕸 Filmabend-Rad: **„nur Ladenhüter“** (über 6 Monate gemerkt) | Rad enthält nur alte Merklisten-Titel | 1/1/S – lohnt erst, wenn die Merkliste älter ist |
+| 22 | in Beta | 🕘 **„Zuletzt angesehen“** unter dem leeren Suchfeld | Bis zu 8 zuletzt geöffnete Titel | 2/2/M |
+| 23 | in Beta (als 📅 Rückblick in der Statistik) | 📅 **„Heute vor einem Jahr gesehen“** oben bei Gesehen | Nur echte (nicht nachgetragene) Einträge | 1/1/S – frühestens in einem Jahr sichtbar |
+| 24 | in Beta | 📱 **App-Kurzbefehle** bei langem Druck aufs Icon (Würfeln, Rad, Schnell merken) | Android zeigt die Kurzbefehle | 2/2/M – 3 Manifeste + Beta, Offline-Start prüfen |
+
+## Lauf 3 (vom Besitzer freigegeben)
+
+| # | Status | Punkt | Abnahme-Kriterium |
+|---|---|---|---|
+| 25 | in Beta | 📤 Teilen-Knopf standardmäßig aus, in ⚙ einschaltbar | Titel-Fenster ohne Knopf, mit Haken erscheint er |
+| 26 | in Beta | 📦 Prime-Channels: bekannte sichtbar, Rest eingeklappt | ca. 20 direkt sichtbar, „weitere“ klappt den Rest auf |
+| 27 | in Beta | ⚠️ Warnung beim Laden einer älteren Sicherung | Zeigt Alter und Zahl der Einträge, die verloren gingen |

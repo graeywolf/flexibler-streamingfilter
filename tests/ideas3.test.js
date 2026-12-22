@@ -4,6 +4,9 @@ const { start, fresh, check, finish, OUT } = require('./lib');
   const { browser, page: p, errors } = await start();
   try {
     await p.evaluate(() => openDetail('movie', 603));
+    await p.waitForSelector('#detail [data-act="credits"]', { timeout: 30000 });
+    check('📤 Teilen: standardmäßig aus', await p.evaluate(() => !document.querySelector('[data-act="share"]')));
+    await p.evaluate(() => { const c = document.querySelector('#optShare'); c.checked = true; c.dispatchEvent(new Event('change')); });
     await p.waitForSelector('[data-act="share"]', { timeout: 30000 });
     const t = await p.evaluate(() => document.querySelector('#detail').innerText);
     check('Film: „🕙 fertig um HH:MM“ bei der Laufzeit', /136 Min\. · 🕙\u00a0fertig\u00a0um\u00a0\d\d:\d\d/.test(t), (t.match(/\d+ Min\.[^\n]*/) || [''])[0]);

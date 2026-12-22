@@ -72,6 +72,11 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
 | ▦ Wand / 📊 | In den Sammelkarten: ▦ zeigt alle Karten als Bilderwand, 📊 zeigt Zahlen zu deiner Sammlung und 🏅 Sammelziele |
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
+| 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
+| 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |
+| 📤 Teilen | Knopf im Titel-Fenster, einschaltbar unter ⚙ → 🎬 Titel-Fenster |
+| 📱 App-Symbol lange drücken | Kurzbefehle: Suchen, Was schauen?, Schnell merken, Merkliste (Android, installierte App) |
+| 📅 Rückblick | In der Statistik: was du heute vor einem Jahr, einem halben Jahr oder einem Monat geschaut hast |
 | 🗓 Letzte 30 Tage | Oben in der Statistik: was du im letzten Monat geschaut hast, ▲/▼ im Vergleich zum Monat davor |
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
 | 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
@@ -157,7 +162,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu: Titel-Fenster in Posterfarbe, ✨ Lebendiges Design (Hauptschalter für alle Effekte, darunter jeder Effekt einzeln), 🌈 Genre-Farben ansehen & ändern, 📳 Vibration und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
 8. **📶 Daten & Bilder:** Kleinere Bilder (automatisch bei mobilen Daten), wie viele Titelbilder oben im Titel-Fenster (aus bis alle), unterschiedliche Szenen statt doppelter Plakate, Speicheranzeige und „App-Speicher aufräumen“.
 9. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
-10. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
+10. **Sichern & Laden:** Sicherung als Datei oder Text (mit Warnung, wenn eine ältere Sicherung Neueres überschreiben würde), CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
 
 ---
 
