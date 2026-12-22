@@ -23,7 +23,11 @@ const { start, check, finish, OUT } = require('./lib');
     check('Leiste: ein 📦-Knopf', await p.evaluate(() => document.querySelectorAll('#provBar [data-gkey="__chan"]').length === 1));
     await p.evaluate(() => document.querySelector('#provBar [data-gkey="__chan"]').click()); await p.waitForTimeout(300);
     check('📦-Knopf filtert alle Channels', await p.evaluate(() => bundleGroups(bundleByKey('__chan')).filter(g => selectedGroups().includes(g)).every(g => state.psel[g.key] === 1)));
-    check('Namen zusammengefasst', await p.evaluate(() => /📦 \d+ Prime-Channels/.test(namesOf(bundleGroups(bundleByKey('__chan')).flatMap(g => g.ids)))));
+    await p.evaluate(() => { const gs = selectedGroups().filter(isChanGroup); gs.forEach(g => delete state.psel[g.key]); state.psel[gs[1].key] = 1; renderProvBar(); });
+    check('gemischter Zustand zeigt ◐', await p.evaluate(() => document.querySelector('#provBar [data-gkey="__chan"] i').textContent === '◐'));
+    await p.evaluate(() => document.querySelector('#provBar [data-gkey="__chan"]').click()); await p.waitForTimeout(300);
+    check('Antippen bei ◐ setzt zurück', await p.evaluate(() => selectedGroups().filter(isChanGroup).every(g => !state.psel[g.key])));
+    check('Channel-Namen bleiben einzeln (man muss wissen welcher)', await p.evaluate(() => !/📦/.test(namesOf(bundleGroups(bundleByKey('__chan')).flatMap(g => g.ids)))));
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
   await browser.close();

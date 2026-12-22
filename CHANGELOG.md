@@ -11,6 +11,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **Wer ist wann dabei (Verbesserungen nach Code-Prüfung):** Doppelrollen zählen einmal; bei langen Reihen werden erst die Wichtigsten ausgewählt; Ladefehler werden angezeigt und beim nächsten Öffnen neu versucht.
 - **📦 Prime-Channels als Sammeldienst:** In „Meine Dienste“ ganz oben neben 🆓 Gratis – ein Haken für alle Prime-Video-Channels, einzeln aufklappbar. In der Dienste-Leiste ein 📦-Knopf statt vieler Logos; in Hinweisen „📦 N Prime-Channels“.
 - Serien-Kurve: Staffel-Beschriftung farbig, Überschrift und Hilfetext passen sich an (Heatmap/Kurve).
+- **📡 Dienst im Klartext auf Kacheln:** Ist 🆓 (oder 📦) in der Dienste-Leiste aktiv, nennt jede Kachel den Dienst („📡 Arte, ZDF“) – auch in der normalen Suche, nicht nur beim Stöbern.
+- Prime-Channels (Korrekturen aus Code-Prüfung): 📦-Knopf zeigt ◐, wenn nur einzelne Channels gefiltert sind (antippen = zurücksetzen); in „nur bei …“ werden Channels weiter einzeln genannt, damit man weiß, welchen man braucht.
 
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.
