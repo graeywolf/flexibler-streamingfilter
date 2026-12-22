@@ -5,7 +5,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## Unveröffentlicht (Beta)
+## v4.22 – Farbsuche in Ruhe, Duell mit Vorauswahl
 - **⚔️ Film-Duell mit Vorauswahl:** Merkliste wählen (ganze oder eine eigene), dazu Arten wie Anime, Horror oder Komödie, jeweils mit Anzahl. 4 bis 32 Teilnehmer werden ausgelost.
 - **🌫 Szenen-Strom:** neuer Knopf 👁 „gesehen“ (Auge blinzelt, ↶ möglich); „lüften“ hat jetzt das Zeichen 🏷. Ganzes Bild: zwei Finger, Doppeltipp oder der Rahmen-Knopf unten links (ganz → quer über den ganzen Schirm → groß).
 - **Behoben:** Lange Titel im Szenen-Strom brechen wieder um, statt rechts abgeschnitten zu sein.

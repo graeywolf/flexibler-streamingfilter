@@ -76,11 +76,11 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 62 | live (4.21) | 🏛 Kinofoyer beim Öffnen (Besitzer testet, evtl. wieder raus) | tests/lauf6.test.js |
 | 63 | live (4.21) | 🌿 Rezeptbuch: Öffnen und Eintragen getrennt, Entfernen sichtbar | tests/lauf5.test.js |
 | 64 | später (Besitzer) | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Besitzer entscheidet |
-| 65 | in Beta | 🌌 Titel-Universum: alle gesehenen Titel statt 60/120 (höchstens 600) | gemessen mit 259 Titeln |
-| 66 | in Beta | ⚔️ Film-Duell: Merkliste und Arten vorauswählen, Teilnehmerzahl | – |
-| 67 | in Beta | 🌫 Szenen-Strom: 👁 gesehen, ganzes Bild und quer | – |
+| 65 | live (4.22) | 🌌 Titel-Universum: alle gesehenen Titel statt 60/120 (höchstens 600) | gemessen mit 259 Titeln |
+| 66 | live (4.22) | ⚔️ Film-Duell: Merkliste und Arten vorauswählen, Teilnehmerzahl | – |
+| 67 | live (4.22) | 🌫 Szenen-Strom: 👁 gesehen, ganzes Bild und quer | – |
 | 68 | wartet auf Auswahl des Besitzers | 🪄 Weitere Bewegungen aus seiner Vorlage (54 Effekte) | Sterne stehen nur in seinem Browser |
-| 69 | in Beta | 🎨 Farbsuche: ruhiges Fenster, alle Töne einer Farbe, selbst nachmischen | – |
+| 69 | live (4.22) | 🎨 Farbsuche: ruhiges Fenster, alle Töne einer Farbe, selbst nachmischen | – |
 | 70 | Idee für später (Besitzer) | 🎙 **Deutsche Stimmen:** Synchronsprecher am Titel und eigene Stimmen-Karte | Wikidata P725 kennt sie teils (gut bei Anime/Trickfilm), TMDB nicht |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)

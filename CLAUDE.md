@@ -44,12 +44,17 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 ## Branches & Kanäle
 | Kanal | Wo | Zweck |
 |---|---|---|
-| Live | `main` → `index.html` | Was der Besitzer täglich nutzt. **Nur nach seiner Freigabe ändern.** |
+| Live | `main` → `index.html` | Was der Besitzer täglich nutzt. **Regel unten: „Wohin veröffentlichen?“** |
 | Beta | `main` → `beta/` (`…/flexibler-streamingfilter/beta/`) | Zum Testen am Handy, als eigene App installierbar (Symbol mit lila BETA-Band, `icons/beta/`). Eigener Speicher (`sb_`), eigene Datenbank, kein Offline-Cache; kopiert beim ersten Start die Live-Daten. |
 | Entwicklung | Branch `dev` | Hier wird gebaut. |
 
 - Beta veröffentlichen: `tools/publish_beta.sh` (nimmt `dev:index.html`, erzeugt `beta/` mit `tools/make_beta.py`, prüft, committet nur `beta/` auf `main`, pusht). Fußzeile über `COAUTHOR="Co-Authored-By: …"`.
-- Live-Release (nur nach Freigabe): `dev` nach `main` mergen, dann Release-Schritte unten.
+
+### Wohin veröffentlichen? (Festlegung des Besitzers vom 22.12.2026)
+- **Gemeinsame Arbeit im Chat** (er schreibt mit, einzelne Wünsche): bauen, testen, dann **direkt live** als neue Version. Die Freigabe gilt dafür dauerhaft, nicht extra nachfragen. Die Beta danach auf denselben Stand bringen.
+- **Unbeaufsichtigter Lauf** (Zeitbudget wie „1,5–3 Stunden“, Hilfs-Agenten bauen selbst oder entwickeln Ideen): nur **Beta**, live erst nach seiner Freigabe.
+- Sagt er ausdrücklich „erst Beta“ oder „nur notieren“, gilt das.
+- Live-Release: `dev` nach `main` mergen, dann Release-Schritte unten.
 
 ## Ablauf pro Aufgabe
 1. Code lesen, Änderung klein und gezielt machen (Python-Skripte mit exakten Ersetzungen haben sich bewährt).
