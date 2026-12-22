@@ -186,8 +186,6 @@
   .detail .ratings { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; margin-bottom: 6px; height: 26px; overflow: hidden; white-space: nowrap; }
   .detail .ratings.two { height: 57px; }   /* mit IMDb-Schlüssel: 2 Zeilen fest reserviert */
   .detail .ratings::-webkit-scrollbar { display: none; }
-  .detail .ratings > span[data-rsrc] { cursor: pointer; } .detail .ratings > span.rpref { border-width: 2px; padding: 1px 6px; }
-  .detail .ratings > span.rpref[data-rsrc="tmdb"] { border-color: #01b4e4; } .detail .ratings > span.rpref[data-rsrc="imdb"] { border-color: #f5c518; } .detail .ratings > span.rpref[data-rsrc="rt"] { border-color: #fa320a; }
   .detail .ratings.ovf { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
   .detail .ratings > span { flex: 0 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 13px; line-height: 20px; }
   .detail .ratings > span.rsk { width: 54px; height: 26px; box-sizing: border-box; border-color: transparent; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
@@ -760,6 +758,15 @@
   #toast.undo { cursor: pointer; border-color: var(--accent); }
   /* v4.15 Kalender */
   #calGrid .day.has { cursor: pointer; } #calList .ce.sel { outline: 2px solid var(--accent); border-radius: 8px; }
+  #toast .tbtn { margin-left: 6px; border-color: var(--accent); color: var(--accent); white-space: nowrap; }
+  .vwd { margin: 8px 0 4px; } .vwh { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); margin: 2px 0 6px; }
+  .vwr, .lbr { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .vw { flex: 0 0 74px; width: 74px; padding: 0; border: 0; background: none; color: var(--text); text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+  .vwp { width: 74px; height: 108px; border-radius: 8px; background: #222 center/cover; display: grid; place-items: center; font-size: 26px; }
+  .vw.pers .vwp { width: 74px; height: 74px; margin: 17px 0; border-radius: 50%; background-position: center 20%; }
+  .vwn { font-size: 11px; line-height: 1.2; max-height: 2.4em; overflow: hidden; overflow-wrap: anywhere; } .vw .note { font-size: 11px; }
+  .lbh { font-size: 13px; font-weight: 600; margin: 8px 0 6px; } .provrest { margin: 6px 0 8px; }
+  .bkcmp { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 18px; margin: 10px 0 14px; } .actions.bkold { flex-direction: column; align-items: stretch; } #bkOldGo { color: var(--bad, #ff7b7b); }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1348,6 +1355,7 @@
     <button class="icon" id="btnTools" hidden data-help="Bearbeiten: An jedem Titel erscheint ein kleines 👁 (in Gesehen ein ☆) – damit schiebst du Titel schnell zwischen Merkliste und Gesehen hin und her. Nochmal antippen = fertig.">🔧</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
   </div>
+  <div class="vwd" id="viewedRow" hidden></div>
 
   <!-- Entdecken -->
   <div class="ctl" id="ctlDiscover">
@@ -1563,6 +1571,12 @@
       <div data-ex="set" class="help">Hakt auf Wunsch alle bisher erschienenen Folgen im 📺 Fortschritt ab. Kommt später eine neue Staffel, siehst du das dann unter ▶ Weiterschauen und in 🔔. Diese Folgen zählen nicht im Tagebuch als heute geschaut.</div>
       <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
       <div style="margin-top:10px"><button class="small" id="kdResetNo" data-help="❓ Kennst du das? merkt sich, was du nicht gesehen hast, damit es nicht wieder kommt. Hier vergisst die App das wieder.">❓ „Nicht gesehen“ vergessen</button> <span class="note" id="kdNoCount"></span></div>
+    </details>
+    <details class="sset" id="secTitle"><summary>🎬 Titel-Fenster</summary>
+      <label class="tog"><input type="checkbox" id="optShare"> 📤 Teilen-Knopf anzeigen <span class="note">(Standard: aus)</span></label>
+      <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
+      <label class="tog"><input type="checkbox" id="optNextPart"> 📚 Nach einem Film aus einer Reihe den nächsten Teil anbieten</label>
+      <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
     </details>
     <details class="sset" id="secEx"><summary>💬 Erklärtexte</summary>
       <div class="help">Die kleinen Anleitungstexte („Antippen = …“, „Grün bedeutet …“) kannst du ausblenden, wenn du die App kennst. Meldungen wie „4 Titel gefunden“ bleiben immer. Langes Drücken auf einen Knopf erklärt ihn weiterhin.</div>
@@ -1922,6 +1936,13 @@
     <div class="actions"><button id="epAskNo">✕ Jetzt nicht</button><button id="epAskEps" hidden>📺 Folgen einzeln</button><button id="epAskYes" class="on">✓ Alle Folgen abhaken</button></div>
   </div>
 </dialog>
+<dialog id="bkOldDlg">
+  <div class="dlg">
+    <h2>⚠️ Ältere Sicherung</h2>
+    <div id="bkOldText"></div>
+    <div class="actions bkold"><button data-dclose class="on">Abbrechen</button><button id="bkOldSave">⬇ Erst jetzigen Stand sichern, dann laden</button><button id="bkOldGo" class="bad">Trotzdem laden</button></div>
+  </div>
+</dialog>
 <dialog id="dangerDlg">
   <div class="dlg">
     <h2><span class="bang">!</span><span id="dangerTitle"></span></h2>
@@ -2197,6 +2218,33 @@ function toastUndo(text, fn) {
   const t = $("#toast"); t._undo = fn; t.classList.add("undo");
   clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 6000);
 }
+// 4.15: Meldung mit eigenem Knopf – nur der Knopf löst die Aktion aus
+function toastAct(text, label, fn, ms = 8000) {
+  toast(text);
+  const t = $("#toast"), b = document.createElement("button");
+  b.className = "small tbtn"; b.textContent = label; b.onclick = e => { e.stopPropagation(); hideToast(); fn(); };
+  t.append(" ", b); clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, ms);
+}
+const toastOpen = () => { const t = $("#toast"); return toastTop ? t.matches(":popover-open") : !t.hidden; };
+// 📚 Nach „gesehen“: nächsten Teil der Reihe anbieten (erschienen, ungesehen, noch nicht gemerkt)
+async function offerNextPart(k) {
+  if (state.opts.nextPart === false || !k.startsWith("movie:")) return;
+  const id = Number(k.split(":")[1]);
+  try {
+    const d = await titleDetails("movie", id), c = d?.belongs_to_collection; if (!c) return;
+    if (!collCache.has(c.id)) collCache.set(c.id, await tmdb(`/collection/${c.id}`, { language: LANG }));
+    const parts = (collCache.get(c.id).parts || []).filter(p => p.release_date).sort((a, b) => a.release_date.localeCompare(b.release_date)).map(p => norm(p, "movie"));
+    const i = parts.findIndex(p => p.id === id), nx = i < 0 ? null : parts.slice(i + 1).find(p => !seen[keyOf("movie", p.id)]);
+    if (!nx || nx.date > today() || watch[keyOf("movie", nx.id)]) return;
+    for (let n = 0; n < 40 && toastOpen(); n++) await new Promise(r => setTimeout(r, 250));   // erst die laufende Meldung ausreden lassen
+    const nk = keyOf("movie", nx.id); if (!seen[k] || seen[nk] || watch[nk]) return;
+    toastAct(`📚 Weiter geht’s mit „${nx.title}“ (${nx.date.slice(0, 4)})`, "☆ Merken", () => {
+      if (watch[nk] || seen[nk]) return;
+      watch[nk] = { ...record(nx), added: Date.now() }; saveWatch(); updateCounts(); if (["watch", "seen"].includes(state.view)) dirty = true;
+      toast(`★ „${nx.title}“ gemerkt`);
+    });
+  } catch {}
+}
 $("#toast").addEventListener("click", () => { const t = $("#toast"), fn = t._undo; if (!fn) return; t._undo = null; t.classList.remove("undo"); hideToast(); fn(); });
 function norm(r, type) {
   return {
@@ -2397,6 +2445,9 @@ const bundleOf = g => BUNDLES.find(b => b.test(g));
 const bundleByKey = k => BUNDLES.find(b => b.k === k);
 const bundleGroups = b => (state.groups || []).filter(b.test);
 const provBundleOpen = {};
+// bekannteste Prime-Channels (feste Auswahl – TMDB kennt keine Bekanntheit); der Rest steckt unter „Weitere“
+const CHAN_TOP = [/^hbo max/i, /^paramount\+/i, /^apple tv/i, /^rtl\+/i, /^discovery\+/i, /^wow/i, /^mgm/i, /^crunchyroll/i, /^mubi/i, /^arthouse/i, /^ard plus/i, /^zdf select/i, /^zdf herzkino/i, /^zdf krimi/i, /^bbc player/i, /^filmtastic/i, /^sony pictures/i, /^studiocanal presents moviecult/i, /^home of horror/i, /^anime digital/i, /^aniverse/i, /^terra x/i];
+const chanTop = g => { const i = CHAN_TOP.findIndex(re => re.test(String(g.name).trim())); return i < 0 ? 999 : i; };
 // 4.13: 🎚 Zahlen-Filter – wie FSK: ab (≥) / bis (≤) / genau (=), für Bewertung, Erscheinungsjahr und Laufzeit
 const NUM_DEF = { vote: ["minVote", "voteMode", "gte"], year: ["yearVal", "yearMode", "gte"], rt: ["rtVal", "rtMode", "lte"] };
 const numV = f => Number(state.opts[NUM_DEF[f][0]]) || 0;
@@ -3644,6 +3695,7 @@ async function loadStats() {
       <div class="tile"><div class="v">${avg} ★</div><div class="l">deine Durchschnittsbewertung · ${rated.length} bewertet</div></div>
     </div>
     ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>🌌</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button>` : ""}
+    ${lookbackHTML()}
     ${monthHTML()}
     ${heatmapHTML()}
     ${timelineHTML(items)}
@@ -3665,6 +3717,32 @@ async function loadStats() {
   statJump();
   setStatus(`Statistik · ${typeName(state.type)}`);
 }
+
+// 📅 Rückblick: was du heute vor einem Jahr (vor Jahren / halben Jahr / Monat) geschaut hast – nur echte Tagebuch-Tage, nichts Nachgetragenes
+function lookbackRows(now = new Date()) {
+  const ev = diary.map(x => ({ t: x.t, k: x.k, s: x.s, e: x.e })), log = new Set(diary.map(x => x.k));
+  Object.values(seen).forEach(s => { const k = keyOf(s.type, s.id); if (s.seenAt && !s.late && !s.imp && !log.has(k)) ev.push({ t: s.seenAt, k }); });
+  const back = (y, m) => { const d = new Date(now.getFullYear() - y, now.getMonth() - m, 1, 12); d.setDate(Math.min(now.getDate(), new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate())); return d; };
+  const steps = [];
+  for (let y = 1; y <= 15; y++) steps.push([y === 1 ? "einem Jahr" : `${y} Jahren`, back(y, 0), 3]);
+  steps.push(["einem halben Jahr", back(0, 6), 2], ["einem Monat", back(0, 1), 1]);
+  const day = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  return steps.map(([label, d, win]) => {
+    const near = ev.map(x => ({ ...x, off: Math.round((day(new Date(x.t)) - day(d)) / 864e5) })).filter(x => Math.abs(x.off) <= win);
+    if (!near.length) return null;
+    const exact = near.filter(x => !x.off), use = exact.length ? exact : near, by = new Map();
+    use.forEach(x => { const o = by.get(x.k) || { k: x.k, n: 0, t: x.t }; o.n++; by.set(x.k, o); });
+    return { label, exact: !!exact.length, items: [...by.values()].slice(0, 6) };
+  }).filter(Boolean).slice(0, 3);
+}
+function lookbackHTML() {
+  const rows = lookbackRows(); if (!rows.length) return "";
+  const inf = k => seen[k] || watch[k] || progress[k] || itemCache.get(k) || recent[k]?.d || {};
+  return `<div class="panel lookb"><h3>📅 Rückblick</h3>${rows.map(r => `<div class="lbh">${r.exact ? "Heute" : "Um diese Zeit"} vor ${r.label}</div><div class="lbr">${r.items.map(x => {
+    const i = inf(x.k), [t, id] = x.k.split(":"), po = i.poster || i.poster_path;
+    return `<button class="vw" data-lb="${esc(t)}:${esc(id)}"><span class="vwp"${po ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(po)}')"` : ""}>${po ? "" : "🎬"}</span><span class="vwn">${esc(i.title || i.name || "Titel")}</span><span class="note">${x.n > 1 ? `${x.n} Folgen` : new Date(x.t).toLocaleDateString("de-DE", { day: "numeric", month: "short", year: "2-digit" })}</span></button>`; }).join("")}</div>`).join("")}</div>`;
+}
+$("#stats").addEventListener("click", e => { const b = e.target.closest("[data-lb]"); if (b) { const [t, id] = b.dataset.lb.split(":"); openDetail(t, Number(id)); } });
 
 // 🗓 Letzte 30 Tage im Vergleich zu den 30 Tagen davor (aus dem Tagebuch)
 function monthHTML() {
@@ -3815,6 +3893,7 @@ async function openDetail(type, id) {
     const [d, prov] = await Promise.all([titleDetails(type, id, true), titleProviders(type, id, true)]);
     if (detailKey !== keyOf(type, id)) return;
     recentPut(keyOf(type, id), d, prov);
+    viewedPut(keyOf(type, id), d.title || d.name, (d.release_date || d.first_air_date || "").slice(0, 4), d.poster_path);
     if (!d.overview && !d._en) {   // deutsche Beschreibung fehlt → englische nachladen, ohne das Fenster aufzuhalten
       d._en = 1;
       tmdb(`/${type}/${id}`, { language: "en-US" }).then(en => { if (en.overview) { d.overview = en.overview + " (englisch)"; if (detailKey === keyOf(type, id)) rerenderDetail(); } }).catch(() => {});
@@ -3827,6 +3906,31 @@ async function openDetail(type, id) {
     $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div><div class="dbody"><p>${esc(errorText(e))}</p></div>`;
   }
 }
+// 🕘 Zuletzt angesehen: Titel & Personen, unter dem leeren Suchfeld
+const VIEWED_MAX = 12;
+let viewed = store.get("sb_viewed", null);
+function viewedList() {
+  if (!viewed) viewed = Object.entries(recent).filter(([, r]) => r.d).sort((a, b) => b[1].t - a[1].t).slice(0, VIEWED_MAX)
+    .map(([k, r]) => ({ k, n: r.d.title || r.d.name || "", y: (r.d.release_date || r.d.first_air_date || "").slice(0, 4), p: r.d.poster_path || null }));
+  return viewed;
+}
+function viewedPut(k, n, y, p) {
+  if (!n) return;
+  viewed = [{ k, n, y: y || "", p: p || null }, ...viewedList().filter(x => x.k !== k)].slice(0, VIEWED_MAX);
+  store.set("sb_viewed", viewed); renderViewed();
+}
+function renderViewed() {
+  const el = $("#viewedRow"), on = state.view === "discover" && state.searchOpen && !state.query && !$("#search").value.trim(), l = on ? viewedList() : [];
+  el.hidden = !l.length; if (!l.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="vwh"><span>🕘 Zuletzt angesehen</span><button class="small" data-vwclr data-help="Vergisst die zuletzt angesehenen Titel und Personen">leeren</button></div>
+    <div class="vwr">${l.map(x => `<button class="vw${x.k.startsWith("p:") ? " pers" : ""}" data-vw="${esc(x.k)}"><span class="vwp"${x.p ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(x.p)}')"` : ""}>${x.p ? "" : x.k.startsWith("p:") ? "👤" : "🎬"}</span><span class="vwn">${esc(x.n)}</span></button>`).join("")}</div>`;
+}
+$("#viewedRow").addEventListener("click", e => {
+  if (e.target.closest("[data-vwclr]")) { viewed = []; store.set("sb_viewed", viewed); renderViewed(); return; }
+  const b = e.target.closest("[data-vw]"); if (!b) return;
+  const [t, id] = b.dataset.vw.split(":"); if (t === "p") openPerson(Number(id)); else openDetail(t, Number(id));
+});
+$("#search").addEventListener("input", () => renderViewed());
 function pickTrailer(d) {
   const vids = (d.videos?.results || []).filter(v => v.site === "YouTube");
   const score = v => (v.type === "Trailer" ? 0 : v.type === "Teaser" ? 2 : 4) + (v.iso_639_1 === "de" ? 0 : 1) + (v.official ? 0 : 0.5);
@@ -3922,7 +4026,7 @@ function renderDetail(type, d, prov) {
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, esc(fsk)].filter(Boolean).join(" · ")}</div>
           <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
-            <span data-rsrc="tmdb" data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
+            <span data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
               const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
               if (omdbCache.has(im)) return omdbParts(omdbCache.get(im));
               return localStorage.getItem("sb_omdblimit") === utcDay() ? "" : `<span class="rsk omdbp"></span><span class="rsk omdbp"></span><span class="rsk omdbp"></span>`;
@@ -3936,7 +4040,7 @@ function renderDetail(type, d, prov) {
         <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen"><i class="ic">📅</i></button>
         <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)"><i class="ic">👁</i></button>
         <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen"><i class="ic">${watch[k] ? "★" : "☆"}</i></button>
-        <button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>
+        ${state.opts.shareBtn ? `<button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>` : ""}
         ${trailerBtn}
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
@@ -4005,17 +4109,11 @@ async function showCollection() {
 const shortNum = n => { n = Number(String(n || 0).replace(/[^\d]/g, "")); return n >= 1e6 ? fmt1(n / 1e6) + " Mio." : n >= 1000 ? Math.round(n / 1000) + " Tsd." : String(n); };
 function omdbParts(o) {
   const r = name => o.Ratings?.find(x => x.Source === name)?.Value, parts = [];
-  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-rsrc="imdb" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(String(o.imdbVotes || "").replace(/,/g, "."))} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
-  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-rsrc="rt" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
+  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(String(o.imdbVotes || "").replace(/,/g, "."))} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
+  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
   if (r("Metacritic")) { const m = parseInt(r("Metacritic"), 10); parts.push(`<span class="omdbp mcp" data-help="Metacritic: ${m} von 100 Punkten im Schnitt der Kritiken">${`<b class="rb mc ${m >= 61 ? "g" : m >= 40 ? "y" : "r"}">${m}</b>`}</span>`); }
   if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span class="omdbp" title="${esc(o.Awards)}" data-help="${esc(awardsDE(o.Awards))}">🏆 ${esc(awardsDE(o.Awards).split(" · ")[0])}</span>`);
   return parts.join("");
-}
-// 4.15: gewählte Bewertungsquelle (gleiche Einstellung wie Karriere-Kurve) steht vorn und ist farbig umrandet
-function ratingsFit() {
-  const box = $("#dRatings"); if (!box) return;
-  const cur = crSrc();
-  box.querySelectorAll("[data-rsrc]").forEach(x => { const on = x.dataset.rsrc === cur && !!getOmdb(); x.classList.toggle("rpref", on); x.style.order = on ? -1 : ""; });
 }
 function awardsDE(a) {
   const out = [];
@@ -4038,13 +4136,13 @@ function loadDetailExtras(type, d, prov) {
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
   const omdbP = (getOmdb() && imdb) ? omdbData(imdb) : Promise.resolve(null);
-  ratingsFit();
+ 
   omdbP.then(o => {
     if (!still()) return;
     $$("#dRatings .omdbp").forEach(x => x.remove());
     if (o) $("#dRatings").insertAdjacentHTML("beforeend", omdbParts(o));
-    ratingsFit();
-  }).catch(e => { if (!still()) return; $$("#dRatings .omdbp").forEach(x => x.remove()); if (e.message !== "LIMIT" && !/not found/i.test(e.message)) $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn omdbp">IMDb: ${esc(e.message)}</span>`); ratingsFit(); });
+   
+  }).catch(e => { if (!still()) return; $$("#dRatings .omdbp").forEach(x => x.remove()); if (e.message !== "LIMIT" && !/not found/i.test(e.message)) $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn omdbp">IMDb: ${esc(e.message)}</span>`); });
   if (type === "tv") {
     Promise.all([seasonTable(d.id, d, prov), omdbP.catch(() => null)]).then(([tab, o]) => {
       if (!still() || !$("#dSeasons")) return;
@@ -4097,12 +4195,6 @@ $("#detail").addEventListener("click", e => {
   if (e.target.id === "detail") { $("#detail").close(); return; }
   const star = e.target.closest(".stars span");
   if (star) { rateFromStar(star); return; }
-  const rs = e.target.closest("#dRatings [data-rsrc]");   // 4.15: Bewertung antippen = als Quelle wählen (auch Karriere-Kurve)
-  if (rs) {
-    if (!getOmdb()) { toast("Für IMDb/🍅 als Quelle erst in den Einstellungen den OMDb-Schlüssel eintragen", rs); return; }
-    state.opts.careerSrc = rs.dataset.rsrc; saveOpts(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = rs.dataset.rsrc;
-    toast(`Bewertungsquelle: ${{ tmdb: "TMDB", imdb: "IMDb", rt: "🍅 Rotten Tomatoes" }[rs.dataset.rsrc]} – gilt auch für die Karriere-Kurve`, rs); return;
-  }
   const ra = e.target.closest("[data-recall]");
   if (ra) { state.opts.recAll = ra.checked; saveOpts(); if ($("#recBox")._k === detailKey) showRecs(); return; }
   if (e.target.closest("[data-collmiss]")) { const k0 = detailKey; merkMissing($("#collBox")._parts || [], () => { if (detailKey === k0 && $("#collBox").innerHTML) showCollection(); }); return; }
@@ -4164,7 +4256,7 @@ $("#detail").addEventListener("click", e => {
       }
       saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); refreshActs(k); animIc("seen", "a-blink");
       if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
-      if (seen[k]) seenMilestone(); break;
+      if (seen[k]) { seenMilestone(); offerNextPart(k); } break;
     case "trailer": {
       const box = $("#trailerBox");
       if (box.innerHTML) { box.innerHTML = ""; break; }
@@ -5635,6 +5727,7 @@ async function openPerson(pid, fresh = false) {
     }
     personState = { p, items, infos: null, all: false, sort: "pop", roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
     renderPerson();
+    viewedPut("p:" + p.id, p.name, "", p.profile_path);
     personState.infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
     renderPerson(); fillEpTotals(p.id);
   } catch (e) { $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody"><p>${esc(errorText(e))}</p></div>`; }
@@ -5691,7 +5784,7 @@ $("#credDlg").addEventListener("click", e => {
     case "csrc": {   // 4.13: Antippen schaltet weiter TMDB → IMDb → 🍅, gilt für alle Personen
       if (!getOmdb()) { crMenu(b); break; }
       const order = Object.keys(CR_SRC), nx = order[(order.indexOf(crSrc()) + 1) % order.length];
-      state.opts.careerSrc = nx; saveOpts(); crRerender(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = nx;
+      state.opts.careerSrc = nx; saveOpts(); crRerender(); const sel = $("#optCareerSrc"); if (sel) sel.value = nx;
       toast(`📈 Karriere-Kurve: ${CR_SRC[nx][1]}`); break;
     }
     case "csvg": {
@@ -6156,15 +6249,34 @@ function backupText() {
   for (const k of keys) { const v = localStorage.getItem(k); if (v != null) data[k] = v; }
   return JSON.stringify({ app: "flexibler-streamingfilter", version: VERSION, exported: new Date().toISOString(), data }, null, 1);
 }
+// Was ist hier neuer als die Sicherung? (gemerkt, gesehen, Folgen)
+function newerThan(t) {
+  const n = { w: Object.values(watch).filter(x => (x.added || 0) > t).length, s: Object.values(seen).filter(x => Math.max(x.seenAt || 0, x.addedAt || 0) > t).length,
+    e: diary.filter(x => x.t > t && x.s).length };
+  return { ...n, sum: n.w + n.s + n.e };
+}
 function restoreBackup(text) {
   let obj;
   try { obj = JSON.parse(text); } catch { alert("Das ist keine gültige Sicherung (kein JSON)."); return; }
   if (obj?.app !== "flexibler-streamingfilter" || typeof obj.data !== "object") { alert("Das ist keine Sicherung vom Flexiblen Streamingfilter."); return; }
   const count = s => { try { return Object.keys(JSON.parse(s || "{}")).length; } catch { return 0; } };
+  const exp = Date.parse(obj.exported), nw = exp ? newerThan(exp) : { sum: 0 };
+  const apply = () => {
+    for (const [k, v] of Object.entries(obj.data)) if (k.startsWith("sb_") && typeof v === "string") localStorage.setItem(k, v);
+    localStorage.removeItem("sb_tmdbSync");
+    location.reload();
+  };
+  if (nw.sum) {   // 4.15: ältere Sicherung würde Neueres überschreiben → deutlich warnen
+    const days = Math.floor((Date.now() - exp) / 864e5), li = [[nw.w, "gemerkte Titel"], [nw.s, "gesehene Titel"], [nw.e, "abgehakte Folgen"]].filter(x => x[0]);
+    $("#bkOldText").innerHTML = `<p>Diese Sicherung ist vom <b>${new Date(exp).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })}</b> (${days ? `vor ${plural(days, "Tag", "Tagen")}` : "heute"}). Seitdem ist hier Neues dazugekommen, das <b>verloren geht</b>:</p>
+      <ul>${li.map(([n, t]) => `<li><b>${n}</b> ${t}</li>`).join("")}</ul>
+      <div class="bkcmp"><span></span><b>Sicherung</b><b>Jetzt</b><span>☆ Gemerkt</span><span>${count(obj.data.sb_watch)}</span><span>${Object.keys(watch).length}</span><span>👁 Gesehen</span><span>${count(obj.data.sb_seen)}</span><span>${Object.keys(seen).length}</span></div>`;
+    $("#bkOldSave").onclick = () => { $("#bkDownload").click(); setTimeout(apply, 1200); };
+    $("#bkOldGo").onclick = apply;
+    $("#bkOldDlg").showModal(); return;
+  }
   if (!confirm(`Sicherung vom ${new Date(obj.exported).toLocaleString("de-DE")} laden?\n${count(obj.data.sb_watch)} gemerkt, ${count(obj.data.sb_seen)} gesehen.\nDeine aktuellen Listen werden dabei ersetzt.`)) return;
-  for (const [k, v] of Object.entries(obj.data)) if (k.startsWith("sb_") && typeof v === "string") localStorage.setItem(k, v);
-  localStorage.removeItem("sb_tmdbSync");
-  location.reload();
+  apply();
 }
 $("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); localStorage.setItem("sb_lastbackup", String(Date.now())); $("#bkNag").hidden = true; });
 $("#bkCopy").addEventListener("click", async () => {
@@ -6406,6 +6518,7 @@ function renderNav() {
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
   $("#btnSearch").hidden = v !== "discover" || state.searchOpen;
+  renderViewed();
   const lsv = (v === "watch" || v === "seen") && !wallOn(v);
   if (v !== lsLast) { lsLast = v; state.lsq = ""; $("#lsQ").value = ""; state.tools = false; tqBack.clear(); }
   $("#lsBox").hidden = !lsv; $("#btnTools").hidden = !lsv;
@@ -7713,7 +7826,7 @@ function crMenu(anchor) {
   const close = () => { m.hidden = true; document.removeEventListener("pointerdown", out, true); };
   const out = e => { if (!m.contains(e.target)) close(); };
   setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
-  m.onclick = e => { const b = e.target.closest("[data-cr]"); if (!b || b.disabled) return; state.opts.careerSrc = b.dataset.cr; saveOpts(); close(); crRerender(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = b.dataset.cr; };
+  m.onclick = e => { const b = e.target.closest("[data-cr]"); if (!b || b.disabled) return; state.opts.careerSrc = b.dataset.cr; saveOpts(); close(); crRerender(); const sel = $("#optCareerSrc"); if (sel) sel.value = b.dataset.cr; };
 }
 let crLong = false;
 (() => {
@@ -7905,6 +8018,8 @@ async function tintDetail(k, path) {
 }
 $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; saveOpts(); applyMotion(); renderFxSub(); refreshFxViews(); });
 $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
+$("#optShare").addEventListener("change", e => { state.opts.shareBtn = e.target.checked; saveOpts(); if ($("#detail").open) rerenderDetail(); });
+$("#optNextPart").addEventListener("change", e => { state.opts.nextPart = e.target.checked; saveOpts(); });
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
 $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.checked; saveOpts(); });
 $("#optDev").addEventListener("change", e => { state.opts.dev = e.target.checked; saveOpts(); devHud(); });
@@ -11149,7 +11264,7 @@ const GO = {
 const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
-  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), dev: () => openDev() };
+  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev() };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
   return `<div class="goall">
@@ -11157,8 +11272,10 @@ function allAtGlanceHTML() {
     ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts", "studio")}
     ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung", "cards")}
     ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand", "seen")}
-    ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
+    ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
+    ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
+    ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
     ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
@@ -11392,6 +11509,13 @@ function buildProvSnap() {
   provSnap = [["✅ Deine Dienste", mine], ["🕘 Früher gewählt", before], ["⭐ Beliebt in Deutschland", pop], ["📦 Amazon-Channels", amz], ["Alle weiteren", others]];
 }
 let provFreeOpen = false;
+function chanListHTML(fg, chosen, row, open) {
+  const top = fg.filter(g => chanTop(g) < 999).sort((a, b) => chanTop(a) - chanTop(b)), rest = fg.filter(g => chanTop(g) === 999).sort((a, b) => a.name.trim().localeCompare(b.name.trim(), "de"));
+  const nOn = rest.filter(g => g.ids.some(id => chosen.has(id))).length;
+  return `<div class="provfreeList">${top.map(row).join("")}</div>
+    ${rest.length ? `<button type="button" class="small provrest" data-bopen="__chan">${open ? "▴" : "▾"} ${rest.length} weitere, weniger bekannte${nOn ? ` · ${nOn} gewählt` : ""}</button>` : ""}
+    ${open ? `<div class="provfreeList">${rest.map(row).join("")}</div>` : ""}`;
+}
 function renderProviderList() {
   const q = $("#provFilter").value.trim().toLowerCase();
   const chosen = new Set(dialogSelection || []);
@@ -11408,8 +11532,8 @@ function renderProviderList() {
     return `<div class="provsec">${b.ic} ${esc(b.name)} <span class="note">– ${esc(b.sub)}</span></div>
       <label class="prov provfree"><input type="checkbox" value="${b.k}" ${fOn === fg.length ? "checked" : ""}${fOn && fOn < fg.length ? ' data-part="1"' : ""}><span class="freeic">${b.ic}</span>
         <span>${b.long} <span class="note">(${fOn ? `${fOn} von ${fg.length}` : fg.length} – ${esc(b.hint)})</span></span>
-        <button type="button" class="small" ${b.k === "__free" ? "data-freeopen" : `data-bopen="${b.k}"`}>${open ? "▴" : "▾"} einzeln</button></label>
-      ${open ? `<div class="provfreeList">${fg.map(row).join("")}</div>` : ""}`;
+        ${b.k === "__chan" ? "" : `<button type="button" class="small" data-freeopen>${open ? "▴" : "▾"} einzeln</button>`}</label>
+      ${b.k === "__chan" ? chanListHTML(fg, chosen, row, open) : open ? `<div class="provfreeList">${fg.map(row).join("")}</div>` : ""}`;
   }).join("");
   $("#provList").innerHTML = freeHTML + provSnap.map(([title, gs]) => {
     const list = gs.filter(g => (q || !bundleOf(g) || bundleGroups(bundleOf(g)).length < 2) && (!q || g.name.toLowerCase().includes(q)));
@@ -11434,6 +11558,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
+  $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false;
   renderEx();
   $("#optReduceMotion").checked = isRM();
   $("#optSaver").value = state.opts.imgSaver || "auto";
@@ -11483,7 +11608,7 @@ async function openSettings(section) {
 }
 $("#keyChange").addEventListener("click", () => { $("#keySaved").hidden = true; $("#keyEdit").hidden = false; $("#keyInput").focus(); });
 $("#optOmdbDays").addEventListener("change", e => { state.opts.omdbDays = Number(e.target.value); saveOpts(); });
-$("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); ratingsFit(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
+$("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
 $("#omdbChange").addEventListener("click", () => { $("#omdbSaved").hidden = true; $("#omdbEdit").hidden = false; $("#omdbInput").focus(); });
 $("#accentPick").addEventListener("click", e => { const b = e.target.closest("[data-accent]"); if (!b) return; state.opts.accent = b.dataset.accent; saveOpts(); applyAccent(); renderLook(); });
 $("#iconPick").addEventListener("click", e => { const b = e.target.closest("[data-icon]"); if (!b) return; state.opts.icon = b.dataset.icon; saveOpts(); applyIconChoice(); renderLook(); toast(isStandalone() ? "Gewählt. Auf dem Startbildschirm erst nach Neuinstallation (vorher sichern)." : "Gewählt – beim Installieren bekommt die App dieses Symbol."); });
@@ -11574,6 +11699,13 @@ $("#settingsSave").addEventListener("click", async () => {
 });
 
 // ================= Start =================
+// 📱 Kurzbefehle (App-Symbol lange drücken): ?go=… aus dem Manifest
+function runShortcut() {
+  const go = new URLSearchParams(location.search).get("go"); if (!go) return;
+  history.replaceState(history.state, "", location.pathname);
+  if (!getKey()) return;
+  ({ search: () => { state.view = "discover"; $("#btnSearch").click(); }, decide: () => $("#decideDlg").showModal(), add: () => openQuickAdd(), watch: () => { state.view = "watch"; } })[go]?.();
+}
 (async function init() {
   saveOpts(); store.set("sb_sort", state.sort); store.set("sb_gsel", state.gsel);
   applyAccent();
@@ -11583,6 +11715,7 @@ $("#settingsSave").addEventListener("click", async () => {
   if (!localStorage.getItem("sb_since")) localStorage.setItem("sb_since", String(Date.now()));
   if (getKey() && state.selected?.length) localStorage.setItem("sb_setupdone", "1");
   updateCounts();
+  runShortcut();
   renderNav();
   try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("sb_lastver");
