@@ -3359,14 +3359,15 @@ function listChipsHTML() {
 async function loadWatch() {
   if (wallOn("watch")) { ++state.run; $("#more").hidden = true; return openWall(); }
   const run = ++state.run;
-  $("#grid").innerHTML = ""; $("#more").hidden = true;
+  const keep = GRID_VIEW === "watch" && scrollY > 0;   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
+  if (!keep) $("#grid").innerHTML = ""; $("#more").hidden = true;
   const entries = Object.values(watch).filter(w => typesNow().includes(w.type)).map(w => ({ w, k: keyOf(w.type, w.id), inWatch: true }));
   for (const [k, p] of Object.entries(progress)) if (!watch[k] && typesNow().includes(p.type)) entries.push({ w: p, k, inWatch: false });
-  if (!entries.length) { setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
+  if (!entries.length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
   // ⚡ Schnellstart: zuerst die Merkliste vom letzten Mal zeigen, dann im Hintergrund frisch prüfen
   const o = state.opts, wSig = JSON.stringify([state.type, o.watchFilter, o.watchSort, o.watchRev, o.wTime, o.moodFilter && o.wMood, o.nxClosed, entries.length, Object.keys(favs).length, lists.length]);
   let snap = false;
-  try { await bigReady; if (bigIdb) { const sn = await idb.get("sb_watchsnap"); if (run !== state.run) return; if (sn?.sig === wSig && sn.html) { $("#grid").innerHTML = sn.html; applyLs(); snap = true; } } } catch {}
+  if (!keep) try { await bigReady; if (bigIdb) { const sn = await idb.get("sb_watchsnap"); if (run !== state.run) return; if (sn?.sig === wSig && sn.html) { $("#grid").innerHTML = sn.html; applyLs(); snap = true; } } } catch {}
   setStatus(snap ? "⚡ Merkliste vom letzten Mal – prüfe aktuelle Verfügbarkeit …" : "Prüfe aktuelle Verfügbarkeit …");
   try {
     const res = await Promise.all(entries.map(async x => {
@@ -4194,9 +4195,9 @@ function askAllEps(k, d, fromMenu = false) {
   $("#epAskEps").onclick = () => { dlg.close(); const [t, id] = k.split(":"); openDetail(t, Number(id)); let n = 0; const tick = () => { const p = $("#dProg"); if (p && detailKey === k) { p.open = true; p.scrollIntoView({ block: "start", behavior: "smooth" }); } else if (++n < 25) setTimeout(tick, 200); }; setTimeout(tick, 300); };
   dlg.showModal();
 }
-function markSeenQuick(it, d) {
+function markSeenQuick(it, d, late = false) {   // late: aus einer Liste übernommen → „nachgetragen“ statt „heute“
   const k = keyOf(it.type, it.id);
-  if (!seen[k]) seen[k] = { ...record(it), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(it.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
+  if (!seen[k]) seen[k] = { ...record(it), seenAt: late ? 0 : Date.now(), ...(late ? { late: 1, addedAt: Date.now() } : {}), rating: 0, ...(d ? statsInfo(it.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
   delete watch[k]; QA.dirty = true;
   if (!d) titleDetails(it.type, it.id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(it.type, dd)); saveSeen(); } }).catch(() => {});
 }
@@ -4412,11 +4413,11 @@ $("#qaReview").addEventListener("click", e => {
   const take = QA.review.filter(r => r.on && r.cands[r.pick]), allEps = !!$("#qaAllEps")?.checked;
   const tw = take.filter(r => r.mode !== "s"), ts = take.filter(r => r.mode === "s");
   tw.forEach(r => qaMerk(r.cands[r.pick]));
-  ts.forEach(r => { const it = r.cands[r.pick]; markSeenQuick(it);
+  ts.forEach(r => { const it = r.cands[r.pick]; markSeenQuick(it, null, ts.length > 1);
     if (allEps && it.type === "tv") titleDetails("tv", it.id).then(d => { markAllAired(keyOf("tv", it.id), d); }).catch(() => {}); });
   saveWatch(); saveSeen();
   const lname = lists.find(l => l.id === qaTarget())?.name;
-  toast([tw.length && `★ ${tw.length} gemerkt${lname ? ` in „${lname}“` : ""}`, ts.length && `👁 ${ts.length} als gesehen`].filter(Boolean).join(" · ")); buzz(20);
+  toast([tw.length && `★ ${tw.length} gemerkt${lname ? ` in „${lname}“` : ""}`, ts.length && `👁 ${ts.length} als gesehen${ts.length > 1 ? " (nachgetragen, ohne Datum)" : ""}`].filter(Boolean).join(" · ")); buzz(20);
   if (fx("confetti") && !isRM() && take.length >= 5 && typeof confetti === "function") try { confetti(); } catch {}
   QA.review = []; $("#qaPaste").classList.remove("rv"); $("#qaReview").innerHTML = `<div class="help">✓ ${take.length} Titel übernommen. Du kannst die nächste Liste einfügen oder das Fenster schließen.</div>`; $("#qaText").value = "";
 });
@@ -6218,12 +6219,13 @@ function readImportFile(name, text) {
   }
   return jobs;
 }
+// 4.15: ohne (lesbares) Datum → 0 = „nachgetragen“, nicht „heute“
 function parseDate(d) {
-  if (!d) return Date.now();
+  if (!d) return 0;
   let m = d.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return new Date(+m[1], m[2] - 1, +m[3], 12).getTime();
   m = d.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/); if (m) return new Date(+(m[3].length === 2 ? "20" + m[3] : m[3]), m[2] - 1, +m[1], 12).getTime();
   m = d.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/); if (m) return new Date(+(m[3].length === 2 ? "20" + m[3] : m[3]), m[1] - 1, +m[2], 12).getTime();
-  const t = Date.parse(d); return isNaN(t) ? Date.now() : t;
+  const t = Date.parse(d); return isNaN(t) ? 0 : t;
 }
 const matchCache = new Map();
 async function matchJob(j) {
@@ -6268,13 +6270,14 @@ $("#impFile").addEventListener("change", async e => {
       const k = keyOf(hit.type, hit.id), t = parseDate(j.date);
       if (j.kind === "watch") res.watch.set(k, { hit, t });
       else if (j.kind === "seen") { const o = res.seen.get(k); res.seen.set(k, { hit, t: o ? Math.max(o.t, t) : t, rating: Math.max(o?.rating || 0, j.rating || 0) }); }
-      else res.diary.push({ k, t, hit });
+      else if (t) res.diary.push({ k, t, hit });
       if (j.netflix && hit.type === "movie") { const o = res.seen.get(k); res.seen.set(k, { hit, t: o ? Math.max(o.t, t) : t, rating: o?.rating || 0 }); }
     }
     impResult = res;
     const newW = [...res.watch.keys()].filter(k => !watch[k] && !res.seen.has(k)).length, newS = [...res.seen.keys()].filter(k => !seen[k]).length;
+    const noDate = [...res.seen].filter(([k, x]) => !seen[k] && !x.t).length;
     $("#impInfo").textContent = "Fertig gesucht.";
-    $("#impSum").innerHTML = `<div class="impsum">⭐ Merkliste: <b>${newW}</b> neu<br>👁 Gesehen: <b>${newS}</b> neu (${[...res.seen.values()].filter(x => x.rating).length} mit Sternen)<br>📔 Tagebuch: <b>${res.diary.length}</b> Sichtungen mit Datum</div>
+    $("#impSum").innerHTML = `<div class="impsum">⭐ Merkliste: <b>${newW}</b> neu<br>👁 Gesehen: <b>${newS}</b> neu (${[...res.seen.values()].filter(x => x.rating).length} mit Sternen${noDate ? `, ${noDate} ohne Datum → „nachgetragen“` : ""})<br>📔 Tagebuch: <b>${res.diary.length}</b> Sichtungen mit Datum</div>
       ${res.miss.length ? `<details><summary class="note">${res.miss.length} nicht gefunden</summary><div class="note">${res.miss.slice(0, 200).map(esc).join(" · ")}</div></details>` : ""}`;
     $("#impApply").disabled = !(newW || newS || res.diary.length);
   } catch (err) { $("#impInfo").textContent = "Fehler beim Lesen: " + err.message; }
@@ -6282,9 +6285,10 @@ $("#impFile").addEventListener("change", async e => {
 $("#impApply").addEventListener("click", () => {
   const r = impResult; if (!r) return;
   let nw = 0, ns = 0;
-  for (const [k, { hit, t }] of r.watch) if (!watch[k] && !seen[k] && !r.seen.has(k)) { watch[k] = { ...record(hit), added: t }; nw++; }
+  const now = Date.now();
+  for (const [k, { hit, t }] of r.watch) if (!watch[k] && !seen[k] && !r.seen.has(k)) { watch[k] = { ...record(hit), added: t || now }; nw++; }
   for (const [k, { hit, t, rating }] of r.seen) {
-    if (!seen[k]) { seen[k] = { ...record(hit), seenAt: t, rating: rating || 0 }; ns++; delete watch[k]; }
+    if (!seen[k]) { seen[k] = { ...record(hit), seenAt: t, ...(t ? {} : { late: 1 }), addedAt: now, imp: 1, rating: rating || 0 }; ns++; delete watch[k]; }
     else if (rating && !seen[k].rating) seen[k].rating = rating;
   }
   const have = new Set(diary.map(d => d.k + "|" + isoD(new Date(d.t))));
@@ -6451,6 +6455,7 @@ function jwNewUrl(name) {
   return `https://www.justwatch.com/de/Anbieter/${slug}/Neu`;
 }
 function loadView(reset = true) {
+  if (state.view !== "watch" && state.view !== "seen") GRID_VIEW = "";   // 4.15: andere Ansicht füllt #grid
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
   if (reset) renderHomeNext();
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
@@ -11391,7 +11396,7 @@ async function openSettings(section) {
 }
 $("#keyChange").addEventListener("click", () => { $("#keySaved").hidden = true; $("#keyEdit").hidden = false; $("#keyInput").focus(); });
 $("#optOmdbDays").addEventListener("change", e => { state.opts.omdbDays = Number(e.target.value); saveOpts(); });
-$("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
+$("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); ratingsFit(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
 $("#omdbChange").addEventListener("click", () => { $("#omdbSaved").hidden = true; $("#omdbEdit").hidden = false; $("#omdbInput").focus(); });
 $("#accentPick").addEventListener("click", e => { const b = e.target.closest("[data-accent]"); if (!b) return; state.opts.accent = b.dataset.accent; saveOpts(); applyAccent(); renderLook(); });
 $("#iconPick").addEventListener("click", e => { const b = e.target.closest("[data-icon]"); if (!b) return; state.opts.icon = b.dataset.icon; saveOpts(); applyIconChoice(); renderLook(); toast(isStandalone() ? "Gewählt. Auf dem Startbildschirm erst nach Neuinstallation (vorher sichern)." : "Gewählt – beim Installieren bekommt die App dieses Symbol."); });
