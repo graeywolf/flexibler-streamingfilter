@@ -73,14 +73,14 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ▦ Wand / 📊 | In den Sammelkarten: ▦ zeigt alle Karten als Bilderwand, 📊 zeigt Zahlen zu deiner Sammlung und 🏅 Sammelziele |
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
 | 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln (auch aus deinen Listen), Merkmale und Themen mit ★/⊘ gewichten, unter dem Poster 🔥 stark/schwach, Vorschläge mit ＋/− sortieren. Lange auf einen Titel oder eine Person drücken zeigt mehr |
-| 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Antippen zeigt die bekanntesten Filme dort |
+| 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Wischen pustet ihn kurz weg, antippen zeigt die bekanntesten Filme dort |
 | ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
 | 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
-| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
+| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
 | 🧵 Spur-Leiste | In jedem Fenster lange auf ← drücken und zu einer früheren Station springen |
 | 🪝 Teilen-Fänger | In einer anderen App „Teilen → Streamingfilter“ (Android, installierte App; nach dem Update kann es etwas dauern oder eine Neuinstallation brauchen – vorher Sicherung machen) |
 | 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |
@@ -107,7 +107,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⇅ | Sortierung umkehren |
 | ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
-| 🖼 | Poster-Wand (Merkliste & Gesehen) |
+| 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren |
+| 🌲 | Startbild einmal am Tag, antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
+| 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
 | 🌞 | Sonnensystem eines Studios oder einer Person |
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |

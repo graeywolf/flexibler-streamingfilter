@@ -803,7 +803,7 @@
   #strmBox section { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; user-select: none; -webkit-user-select: none; } .stpan { height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } .stpan img { display: block; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .5s; } .stpan img.in { opacity: 1; }
   #strmDlg .stt { white-space: normal; border-radius: 0; font-weight: 400; position: absolute; left: 0; right: 76px; bottom: 0; padding: 60px 18px 56px; pointer-events: none; text-shadow: 0 2px 10px #000; } #strmDlg .stt b { display: block; font-size: 25px; line-height: 1.15; } #strmDlg .stt span { display: block; font-size: 13.5px; margin-top: 4px; opacity: .92; } .stload { height: 100%; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); }
   #strmDlg .stt.on b::after { content: " ›"; } #strmDlg .stt.on { pointer-events: auto; cursor: pointer; } #strmBare { position: absolute; right: 17px; bottom: 8px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; box-shadow: none; opacity: .45; filter: drop-shadow(0 0 2px #000); z-index: 2; }
-  #strmDlg.bare > :not(#strmBox):not(#strmBare):not(#toast):not(#spur) { display: none !important; } #strmDlg.bare #strmBare { opacity: .32; }
+  #strmDlg.bare > :not(#strmFly):not(#strmBox):not(#strmBare):not(#toast):not(#spur) { display: none !important; } #strmDlg.bare #strmBare { opacity: .32; }
   .stbtn { position: absolute; right: 12px; bottom: 60px; display: flex; flex-direction: column; gap: 12px; } .stbtn button { width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 19px; line-height: 1; background: #0009; color: #fff; border-color: #fff4; } .stbtn small { display: block; font-size: 9.5px; margin-top: 2px; } .sttop { position: absolute; top: 12px; right: 12px; background: #0009; } .sthint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: #fffc; text-shadow: 0 1px 6px #000; pointer-events: none; }
   .decide button[data-dec="strm"] { background: linear-gradient(120deg, #1f3b57, #4f6f8f); border: 0; } .decide button[data-dec="strm"] small { color: #ffffffcc; }
   .gapr { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .gapt { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .gapt img, .gapt .noimg { width: 38px; height: 57px; border-radius: 6px; object-fit: cover; display: grid; place-items: center; background: #222; flex: none; } .gapt small { display: block; color: var(--muted); font-size: 12px; } .cinfo { min-height: 3.2em; }
@@ -864,6 +864,44 @@
   .fxcv { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; overflow: hidden; } .meltc { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; z-index: 2; pointer-events: none; }
   .unihole { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px; border-radius: 50%; background: radial-gradient(circle, #000 0 42%, #ffb84d 46%, #ff7a2ccc 54%, #ff7a2c33 64%, transparent 70%); pointer-events: none; z-index: 3; }
   .unif { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; font-size: 13px; } .unif input { width: 100%; height: 30px; } .unif .btnrow { grid-column: 1/-1; margin: 4px 0 0; }
+  /* 4.24 Startbild */
+  #gladeDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #0a1420; overflow: hidden; cursor: pointer; opacity: 1; transition: opacity .45s; } #gladeDlg.bye { opacity: 0; } #gladeDlg canvas { position: absolute; inset: 0; width: 100%; height: 100%; } #gladeDlg p { position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); margin: 0; text-align: center; font-size: 14px; color: #ffffffd0; text-shadow: 0 1px 6px #000; transition: opacity .3s; animation: gladeh 1.2s 1.2s both; } #gladeDlg.fly p { opacity: 0; animation: none; } @keyframes gladeh { from { opacity: 0; } }
+  /* 4.24 Kartenpackung */
+  #packDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: radial-gradient(circle at 50% 42%, #2b2145, #0c0e15 72%); color: var(--text); overflow: hidden; }
+  #pkBox { height: 100%; display: flex; flex-direction: column; align-items: center; padding: 12px; box-sizing: border-box; } #pkBox .pktop { align-self: stretch; display: flex; align-items: center; gap: 10px; } #pkBox .pktop .dback { position: static; } #pkBox .pktop b { font-size: 17px; } #pkBox .pkst { position: relative; flex: 1; align-self: stretch; min-height: 0; display: grid; place-items: center; perspective: 1000px; } #pkBox .pkh { text-align: center; color: var(--muted); margin: 6px 0; min-height: 1.4em; } #pkBox .btnrow { min-height: 44px; justify-content: center; margin-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .pkp { position: absolute; width: min(58vw, 34dvh, 250px); aspect-ratio: 5/7.4; --k: 0; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; animation: pkw 3s ease-in-out infinite; } @keyframes pkw { 50% { transform: translateY(-7px) rotate(-1deg); } } .rm .pkp { animation: none; }
+  .pkp div { position: absolute; left: 0; right: 0; background: linear-gradient(115deg, #ffffff00 38%, #ffffff40 47%, #ffffff00 56%), linear-gradient(150deg, #5b36c9, #d6427c 55%, #f0a23c); } .pkp .pkb { top: 12%; bottom: 0; border-radius: 0 0 14px 14px; display: grid; place-items: center; align-content: center; gap: 8px; text-align: center; box-shadow: 0 24px 50px #000a, inset 0 -14px 0 #ffffff1f; } .pkp .pkb i { font-style: normal; font-size: 56px; } .pkp .pkb b { font-size: 34px; line-height: 1; } .pkp .pkb span { font-size: 14px; font-weight: 600; }
+  .pkp .pks { top: 0; height: 13%; border-radius: 12px 12px 0 0; transform-origin: 100% 100%; transform: rotate(calc(var(--k) * 24deg)) translateY(calc(var(--k) * -9px)); clip-path: polygon(0 0, 100% 0, 100% 100%, 92% 84%, 84% 100%, 76% 84%, 68% 100%, 60% 84%, 52% 100%, 44% 84%, 36% 100%, 28% 84%, 20% 100%, 12% 84%, 4% 100%, 0 90%); } .pkp .pks::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #fff0 calc(var(--k) * 100% - 26px), #fffd calc(var(--k) * 100%), #fff0 calc(var(--k) * 100% + 3px)); }
+  .pkg { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 12px; width: 100%; max-width: 460px; } .pkc { position: relative; width: min(29vw, 21dvh, 132px); aspect-ratio: 3/4.9; cursor: pointer; perspective: 800px; --g: #8fa3c4; } .pkc.r1 { --g: #d08a55; } .pkc.r2 { --g: #d9e2f2; } .pkc.r3 { --g: #feb81c; } .pkc.ho { --g: #e58bff; } .pkc::before { content: ""; position: absolute; inset: -45%; border-radius: 50%; background: radial-gradient(var(--g), transparent 64%); opacity: 0; pointer-events: none; }
+  .pkc.auf::before { opacity: .2; animation: pkgl .9s ease-out; } @keyframes pkgl { 0% { opacity: 0; transform: scale(.2); } 35% { opacity: .85; transform: scale(1.1); } } .rm .pkc.auf::before { animation: none; } .pki { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(180deg); transition: transform .75s cubic-bezier(.3, .9, .3, 1.15); } .pkc.auf .pki { transform: none; } .rm .pki { transition: none; } .pki > * { position: absolute !important; inset: 0; box-sizing: border-box; backface-visibility: hidden; -webkit-backface-visibility: hidden; } .pkq { transform: rotateY(180deg); border-radius: 11px; border: 2px solid #4a5163; background: repeating-linear-gradient(45deg, #242a3b 0 9px, #2a3146 9px 18px); display: grid; place-items: center; font-size: 34px; color: #7f8cab; } .pkc .ccard .cim { aspect-ratio: auto; height: 74%; }
+  .packbtn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 8px 0; padding: 10px 14px; text-align: left; border: 0; border-radius: 14px; color: #fff; background: linear-gradient(115deg, #5b36c9, #d6427c 60%, #e2913a); } .packbtn i { font-style: normal; font-size: 28px; } .packbtn b { display: block; } .packbtn small { opacity: .9; }
+  /* 4.24 Szenen-Strom: Bilder ziehen vorbei */
+  #strmDlg.fly { background: linear-gradient(#101c2c, #22384f); } #strmFly { position: absolute; inset: 0; overflow: hidden; display: none; isolation: isolate; z-index: 0; } #strmDlg.fly .dback, #strmDlg.fly .sttop, #strmDlg.fly .stbtn, #strmDlg.fly #strmBare { z-index: 3; } #strmDlg.fly #strmFly { display: block; } #strmDlg.fly #strmBox section, #strmDlg.fly #strmFull, #strmDlg.fly .sthint, #strmDlg.fly:not(.da) .stbtn { display: none; }
+  #strmFly > img { position: absolute; left: 0; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; box-shadow: 0 10px 26px #0007; cursor: pointer; transition: opacity .4s, filter .4s; -webkit-user-drag: none; } #strmDlg.da #strmFly > img { opacity: .16 !important; filter: blur(3px); }
+  #strmBig { position: absolute; inset: 0; z-index: 9; } #strmBig[hidden] { display: none; } #strmBig img { position: absolute; left: 0; width: 100%; top: 50%; translate: 0 -62%; aspect-ratio: 16/9; object-fit: cover; box-shadow: 0 20px 60px #000c; }
+  #strmWay { position: absolute; z-index: 10; right: 12px; top: max(58px, calc(env(safe-area-inset-top) + 50px)); font-size: 13px; background: #0008; border-color: #ffffff30; color: #fff; }
+  /* 4.24 🎲-Menü klappt am Knopf auf */
+  #decideDlg.fan { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; animation: none !important; } #decideDlg.fan::backdrop { background: #05070cb8; animation: fanb .3s; } #decideDlg.fan.zu::backdrop { background: #05070c00; transition: background .3s; } @keyframes fanb { from { background: #05070c00; } }
+  #decideDlg.fan .dlg { height: 100%; max-height: none; box-sizing: border-box; padding: var(--top, 60px) 0 14px; margin-left: auto; width: min(88vw, 380px); scrollbar-width: none; } #decideDlg.fan .dtop, #decideDlg.fan h2 { display: none; } #decideDlg.fan .decide { margin: 0; padding: 4px 12px 4px 4px; gap: 7px; perspective: 900px; }
+  #decideDlg.fan .decide button { grid-template-columns: 38px minmax(0, 1fr); padding: 7px 12px 8px 8px; border-radius: 14px; gap: 0 8px; box-shadow: 0 6px 18px #0009; transform-origin: 50% -8px; animation: fanin .5s calc(var(--n) * .04s) cubic-bezier(.3, 1.6, .5, 1) backwards; } #decideDlg.fan .decide button span { font-size: 24px; } #decideDlg.fan .decide button b { font-size: 15.5px; } #decideDlg.fan .decide small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @keyframes fanin { from { transform: rotateX(-96deg); opacity: 0; } 25% { opacity: 1; } } #decideDlg.fan.zu .decide button { animation: fanout .2s calc((var(--m) - var(--n)) * .014s) ease-in forwards; } @keyframes fanout { to { transform: rotateX(-96deg); opacity: 0; } } .rm #decideDlg.fan .decide button { animation: none; }
+  .grow { position: fixed; margin: 0; padding: 0; border: 0; color: #fff; overflow: hidden; border-radius: 14px; box-shadow: 0 14px 50px #000a; pointer-events: none; } .grow b { position: absolute; left: 14px; top: 12px; font-size: 17px; white-space: nowrap; transform-origin: 0 0; } .grow b i { font-style: normal; font-size: 24px; margin-right: 10px; vertical-align: -3px; }
+  .pkt { display: grid; grid-template-columns: repeat(3, min(27vw, 118px)); justify-content: center; align-content: center; gap: 14px 12px; perspective: 1000px; } .pkm { position: relative; aspect-ratio: 5/7.4; padding: 0; border: 0; background: none; transform-style: preserve-3d; color: #fff; } .pkm > * { position: absolute; inset: 0; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 24px #0009; }
+  .pkm .v { display: grid; place-content: center; gap: 4px; background: linear-gradient(115deg, #ffffff00 38%, #ffffff40 47%, #ffffff00 56%), linear-gradient(#0000 11%, #0004 11% 12.5%, #0000 12.5%), linear-gradient(150deg, #5b36c9, #d6427c 55%, #f0a23c); } .pkm .v i { font-style: normal; font-size: 30px; } .pkm .v b { font-size: 20px; } .pkm .h { transform: rotateY(180deg); background: repeating-linear-gradient(45deg, #3b2590 0 8px, #54379f 8px 16px); border: 2px solid #ffffff30; box-sizing: border-box; }
+  .tlv { height: 20px; font-weight: 700; color: var(--accent); font-size: 15px; } .tlv.idle { color: var(--muted); font-weight: 400; font-size: 13px; } .tlbars.bw { touch-action: pan-y; } .tlbars i { transform-origin: 50% 100%; transform: scaleY(var(--b, 1)); } .tl i { transition: width .55s cubic-bezier(.4, 1.1, .4, 1), margin .55s, opacity .35s, transform .26s cubic-bezier(.3, 1.6, .5, 1), background .2s !important; } .rm .tl i { transition: none !important; } .tlbars i.nah { background: var(--accent); opacity: 1; } .tlbars i.da { background: #ffd36b; opacity: 1; }
+  .ring canvas { grid-area: 1/1; width: 96px; height: 96px; } .ring.fl { width: 96px; height: 96px; background: none; cursor: pointer; } .ring.fl b { display: none; }
+  .optpick { display: flex; flex-wrap: wrap; gap: 9px; padding: 8px 0 4px; } .optpick button { width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: var(--line) center/cover; overflow: hidden; color: #fff; font-weight: 700; filter: grayscale(1) brightness(.55); } .optpick button img { width: 100%; height: 100%; display: block; } .optpick [aria-pressed=true] { filter: none; box-shadow: 0 0 0 2px var(--accent); }
+  .optpick.dk button { transition: all .45s cubic-bezier(.3, 1.7, .5, 1); } .optpick.dk [aria-pressed=true] { transform: translateY(-4px); box-shadow: 0 6px 14px #0008; } .optpick.dk [aria-pressed=true] + [aria-pressed=true] { margin-left: -9px; border-radius: 0 12px 12px 0; } .optpick.dk [aria-pressed=true]:has(+ [aria-pressed=true]) { border-top-right-radius: 0; border-bottom-right-radius: 0; } .rm .optpick button { transition: none; } .optcombo { cursor: pointer; }
+  .studio { position: relative; } .studio.fest::after { content: "📌"; position: absolute; right: -4px; top: -9px; font-size: 19px; } .studio.fest.neu::after { animation: pinf .34s cubic-bezier(.6, 0, 1, .6) backwards; } @keyframes pinf { from { transform: translateY(-70px) rotate(30deg); opacity: 0; } 30% { opacity: 1; } } .rm .studio.fest.neu::after { animation: none; } .studio { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  /* 4.24 Lupe im Gedränge (Posterwand) */
+  .wallin .wz { flex-wrap: wrap; width: 88px; justify-content: flex-end; align-self: flex-start; } .wallin .wz .wl { width: 100%; padding: 6px 0; font-size: 13px; } .wallin .wbar .wsort { flex-wrap: wrap; } .blob { grid-column: 1/-1; position: relative; } .blob canvas { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+  /* 4.24 Ansichten */
+  .spn.vorn { z-index: 6; } .spn.planet .spf, .spn.planet .gring { transform: scale(var(--z, 1)); } .spn.planet .spl { top: calc(var(--r) * var(--z, 1) + 6px); } #spWorld.far .spn.vorn .spl, #spWorld.far .spn.me .spl { display: block; } .spn.planet.vorn .spl { font-size: calc(15px / var(--s, 1)); max-width: none; } .spn.planet.weg { opacity: .3; }
+  .stern { stroke: #ffd36b; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sterni .32s calc(var(--v) * .16s) ease-out forwards; filter: drop-shadow(0 0 5px #feb81c); pointer-events: none; } @keyframes sterni { to { stroke-dashoffset: 0; } } .spn.stl .spf { border-color: #ffd36b; animation: sternn .5s calc(var(--v) * .16s) both; } .spn.stl .spl { color: #ffe3a1; opacity: 1; } @keyframes sternn { from { box-shadow: 0 0 0 0 #ffd36b00; } 45% { box-shadow: 0 0 26px 9px #ffd36b; } to { box-shadow: 0 0 13px 3px #ffd36b99; } }
+  #compDots.mv .cdot { left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; will-change: translate; } .cdot.ping { box-shadow: 0 0 0 3px #fff, 0 0 20px 7px #ffffffb0; transition: box-shadow .1s; } .cdot { transition: box-shadow .7s; } .sonar { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .sonar i { position: absolute; width: 200%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
+  #fogMap.wipe { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  #feelJar { text-align: center; } #feelJar canvas { width: 100%; max-width: 420px; height: 210px; touch-action: pan-y; cursor: pointer; }
+  .tl i, .tlax span { transition: width .55s cubic-bezier(.4, 1.1, .4, 1), margin .55s, opacity .35s; } .tl.z { overflow-x: hidden; } .tl.z i, .tl.z .tlax span { width: 0; margin-right: -2px; opacity: 0; overflow: hidden; } .tl.z i.an, .tl.z .tlax span.an { width: var(--w); margin-right: 0; opacity: 1; overflow: visible; text-align: center; } .tl.z i.an { position: relative; } .tl.z i.an[data-ty]::before { content: attr(data-n); position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; text-align: center; font: 700 11px system-ui; color: var(--text); } .rm .tl i, .rm .tlax span { transition: none; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1054,8 +1092,8 @@
   .wsel { flex: 0 1 auto; min-width: 0; }
   select { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   /* Bedien-Zeile der Merkliste passt ohne Wischen auf den Bildschirm */
-  #ctlList .filters.nowrap { overflow: visible; flex-wrap: wrap; row-gap: 6px; }
-  #ctlList .filters.nowrap > select { min-width: 0; font-size: 12px; padding: 4px 2px 4px 5px; text-overflow: ellipsis; }
+  #ctlList .filters.nowrap { overflow: visible; }   /* nie umbrechen: lieber werden die Auswahlfelder schmaler */
+  #ctlList .filters.nowrap > select { flex: 0 1 auto; min-width: 46px; font-size: 12px; padding: 4px 2px 4px 5px; text-overflow: ellipsis; }
   #listSort { flex: 0 1 104px; } #wTime { flex: 0 1 78px; } #wMood { flex: 0 1 108px; }
   /* Knopfleiste im Titel: feste Breite je Knopf, Animationen ändern nichts am Platz */
   .dacts { flex-wrap: nowrap; gap: clamp(3px, 1.2vw, 6px); }
@@ -1706,6 +1744,7 @@
       <details id="cpBox"><summary>🖼 Meine Bildauswahl <span class="note" id="cpN"></span></summary><div id="cpList"></div></details>
       <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
       <div class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
+      <button class="small" id="packTry" data-help="Fünf deiner Karten in einer Packung, nur zum Ausprobieren.">🎴 Packung ausprobieren</button>
       <button class="small" id="cardReset">🃏 Karten neu einlesen</button>
     </details>
     <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
@@ -1714,6 +1753,8 @@
       <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
       <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
       <div class="fxsub" id="fxSub"></div>
+      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen fliegt ins Licht und in die App.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
+      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
       <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div data-ex="set" class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
       <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
       <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
@@ -1896,7 +1937,8 @@
     <div id="feelBody"></div>
   </div>
 </dialog>
-<dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div>
+<dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div><div id="strmFly"><div id="strmBig" hidden><img alt="Szenenbild"><div class="stt"></div></div></div>
+  <button class="small" id="strmWay" data-help="Zwei Ansichten: ein Bild nach dem anderen durchwischen, oder viele Bilder ziehen gleichzeitig vorbei.">〰 vorbeiziehen</button>
   <label class="tog sttop"><input type="checkbox" id="strmMine"> nur meine Dienste</label>
   <div class="stbtn"><button data-st="seen" title="Gesehen"><i class="ic">👁</i><small>gesehen</small></button><button data-st="tell" title="Titel lüften">🏷<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
   <button id="strmBare" aria-label="Knöpfe aus- und einblenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg></button>
@@ -1905,7 +1947,7 @@
 <dialog id="recDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🌿 Rezeptbuch</h2><div id="recBody"></div></div></dialog>
 <dialog id="fogDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🗺 Nebelkarte</h2>
   <div class="fogtop"><span id="fogPct"></span><button class="small" id="fogTip" data-help="Springt zu einer Lücke direkt neben gut bekanntem Gebiet. Nochmal antippen = die nächste.">🔦 Zeig mir eine Lücke</button></div>
-  <div class="help" data-ex="graph">Deine gesehenen Filme nach Genre und Jahrzehnt. Wo Nebel liegt, kennst du wenig – antippen deckt auf, was dort die bekanntesten Filme sind.</div><div id="fogMap"></div><div id="fogInfo"></div></div></dialog>
+  <div class="help" data-ex="graph">Deine gesehenen Filme nach Genre und Jahrzehnt. Wo Nebel liegt, kennst du wenig – wischen pustet ihn kurz weg, antippen deckt auf, was dort die bekanntesten Filme sind.</div><div id="fogMap"></div><div id="fogInfo"></div></div></dialog>
 <dialog id="scaleDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⚖️ Geschmacks-Waage</h2><div id="scaleBody"></div></div></dialog>
 <dialog id="deckDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="deckT">🗂 Deck</h2><div id="deckBody"></div></div></dialog>
 <dialog id="deckPutDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="deckPutBody"></div></div></dialog>
@@ -1950,6 +1992,8 @@
     <div class="stdbody"><div class="grid" id="stdGrid"></div><div class="help" id="stdStatus"></div><button id="stdMore" hidden>Weitere laden</button></div>
   </div>
 </dialog>
+<dialog id="gladeDlg"><canvas id="gladeCv"></canvas><p>antippen</p></dialog>
+<dialog id="packDlg"><div id="pkBox"></div></dialog>
 <dialog id="spaceDlg">
   <div class="space">
     <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="spTitle"></h2><span class="wz" id="spTools"></span></div>
@@ -2166,7 +2210,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.23";
+const VERSION = "4.24";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2416,7 +2460,7 @@ function raiseDlg(d) { if (d.open && topDialog() !== d) d.close(); if (!d.open) 
 function ensureDlgEntry() { if (!dlgEntry) { try { history.pushState({ sfDlg: 1 }, ""); dlgEntry = true; } catch {} } }
 const origShowModal = HTMLDialogElement.prototype.showModal;
 // 4.5: Seiten-Verlauf der Fenster – Zurück öffnet wieder, was vorher zu sehen war (auch wenn es inzwischen ersetzt/geschlossen wurde)
-const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg"]);
+const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg", "gladeDlg", "packDlg"]);
 let trailCred = null;   // welche Person gerade im Personen-Fenster steht
 function trailPush(d, k, re) {
   if (TRAIL_SKIP.has(d)) return;
@@ -3319,7 +3363,7 @@ async function resolveStudios() {
   return groups;
 }
 function studioTile(s, extraCls = "") {
-  return `<div class="studio ${s.kind === "network" ? "net" : ""} ${extraCls}" data-kind="${s.kind}" data-sid="${s.id}" data-name="${esc(s.name)}" data-logo="${esc(s.logo || "")}">
+  return `<div class="studio ${s.kind === "network" ? "net" : ""} ${studios.some(x => x.kind === s.kind && x.id === s.id) ? "fest" : ""} ${extraCls}" data-kind="${s.kind}" data-sid="${s.id}" data-name="${esc(s.name)}" data-logo="${esc(s.logo || "")}">
     ${s.logo ? `<img src="${IMG}${imgSz("w300")}${esc(s.logo)}" alt="">` : ""}<span>${esc(s.name)}${s.kind === "network" ? " (Sender)" : ""}</span></div>`;
 }
 async function showStudios() {
@@ -3329,8 +3373,25 @@ async function showStudios() {
   const groups = await resolveStudios();
   if (run !== state.run) return;
   $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${groups.filter(([, l]) => l.length).map(([label, l]) => `<div class="shead">${label}</div>` + l.map(s => studioTile(s)).join("")).join("")}</div>`;
-  setStatus("Studio oder Sender antippen. Nicht dabei? Oben suchen. Mit 📌 holst du ein Studio nach oben.");
+  setStatus("Studio oder Sender antippen. Nicht dabei? Oben suchen. Lange drücken pinnt es oben an 📌.");
+  if (pinNew) { const [k, id] = pinNew.split(":"); pinNew = ""; pinFall($(`#grid .studio.fest[data-kind="${k}"][data-sid="${id}"]`)); }
 }
+// 📌 Stecknadel fällt auf die Kachel, die gibt kurz nach
+let pinNew = "";
+function pinFall(t) { if (!t || !fxOn("pin")) return; t.classList.remove("neu"); void t.offsetWidth; t.classList.add("neu"); setTimeout(() => { buzz(18); t.animate([{ transform: "scale(.93) rotate(-2deg)" }, { transform: "none" }], { duration: 320, easing: "cubic-bezier(.3,2.4,.5,1)" }); }, 330); }
+async function pinTile(t) {   // lange drücken in der Übersicht: anpinnen oder lösen, danach rutscht die Kachel an ihren Platz
+  const kind = t.dataset.kind, id = Number(t.dataset.sid), name = t.dataset.name, i = studios.findIndex(x => x.kind === kind && x.id === id), k = e => e.dataset.kind + ":" + e.dataset.sid;
+  if (i >= 0) studios.splice(i, 1); else studios.push({ kind, id, name, logo: t.dataset.logo || null }); store.set("su_studios", studios); buzz(15); toast(i >= 0 ? `📌 ${name} nicht mehr angepinnt` : `📌 ${name} steht jetzt oben`); t.classList.toggle("fest", i < 0);
+  if (i < 0 && fxOn("pin")) { pinFall(t); await new Promise(r => setTimeout(r, 620)); } if (t.classList.contains("found") || !t.isConnected || state.view !== "more" || state.studio) return;
+  const was = new Map([...$$("#grid .studio")].map(e => [k(e), e.getBoundingClientRect()])); await showStudios(); if (isRM()) return;
+  $$("#grid .studio").forEach(e => { const a = was.get(k(e)), b = e.getBoundingClientRect(), me = k(e) === kind + ":" + id; if (!a || b.top > innerHeight && a.top > innerHeight) return; const X = a.left - b.left, Y = a.top - b.top; if (X || Y) e.animate([{ transform: `translate(${X}px,${Y}px)`, zIndex: me ? 3 : 1 }, { transform: "none", zIndex: me ? 3 : 1 }], { duration: 460, easing: "cubic-bezier(.3,1.2,.4,1)" }); });
+}
+(() => {
+  let tm = 0, x = 0, y = 0; const g = $("#grid"), stop = () => clearTimeout(tm); let done = 0;
+  g.addEventListener("pointerdown", e => { const t = e.target.closest(".studio[data-sid]"); stop(); if (!t || state.view !== "more") return; x = e.clientX; y = e.clientY; tm = setTimeout(() => { done = Date.now(); pinTile(t); }, 480); });
+  g.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 9) stop(); }); ["pointerup", "pointercancel"].forEach(v => g.addEventListener(v, () => { stop(); if (done) done = Date.now(); }));
+  g.addEventListener("click", e => { if (done && Date.now() - done < 400 && e.target.closest(".studio")) { e.stopImmediatePropagation(); e.preventDefault(); } done = 0; }, true); g.addEventListener("contextmenu", e => { if (e.target.closest(".studio")) e.preventDefault(); });
+})();
 let studioTimer;
 $("#studioSearch").addEventListener("input", e => {
   clearTimeout(studioTimer);
@@ -4805,7 +4866,7 @@ function renderEx() {
   $("#optDevWd").checked = !!state.opts.devWd;
   $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
   $("#optCardDeath").checked = !!state.opts.cardDeath;
-  $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false;
+  $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optGlade").value = state.opts.glade || "day";
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
   $("#optTidy").checked = tidy();
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
@@ -5025,6 +5086,7 @@ function bigSave(k, v) {
 async function bigClear() { for (const k of Object.keys(BIG_KEYS)) { clearTimeout(bigT[k]); localStorage.removeItem(k); if (bigIdb) await idb.del(k).catch(() => {}); } }
 var cardKnown = store.get("su_cardknown", null);
 var cardOpt = store.get("su_cardopt", { sort: "person", miss: false });
+let packQ = store.get("su_pack", []);   // noch nicht aufgerissene neue Karten
 var cardTimer = null, cardBusy = false, cardAgain = false, cardIO = null, cardShown = [], cardCur = -1, cardVarQ = [], cardVarRun = 0;
 const CARD_RANK = ["Normal", "Bronze", "Silber", "Gold"];
 function cardSoon() { clearTimeout(cardTimer); cardTimer = setTimeout(() => cardCheck().catch(() => {}), 2500); }
@@ -5162,7 +5224,8 @@ async function cardCheck(show) {
       if (fresh.length || holo.length) {
         const txt = [fresh.length ? (fresh.length === 1 ? `🃏 Neue Karte: ${fresh[0].char} (${fresh[0].name})` : `🃏 ${fresh.length} neue Karten: ${nm(fresh)}`) : "",
           holo.length ? `✨ Holo: ${nm(holo)}` : ""].filter(Boolean).join(" · ");
-        toast(txt); buzz?.(20);
+        if (fx("pack")) { packQ = [...new Set([...packQ, ...fresh, ...holo].map(c => c.id || c))].slice(-200); store.set("su_pack", packQ); packBar(); toastAct(txt, "🎴 Aufreißen", () => openPack()); } else toast(txt);
+        buzz?.(20);
       }
     }
     if (state.view === "people" && state.pcards && !$("#cardDlg").open) { if ($("#cList")) renderCardList(); else renderCards(); }
@@ -5220,7 +5283,8 @@ function renderCards() {
     <button data-cwall class="${cardOpt.wall ? "on" : ""}" title="Posterwand: nur Bilder, dicht an dicht">▦ Wand</button><button data-cstat class="${cardOpt.stat ? "on" : ""}" title="Zahlen &amp; Sammelziele">📊</button></div>
     <input id="cQ" type="search" placeholder="🔍 Figur, Person oder Titel suchen …" enterkeyhint="search" value="${esc(cardQ)}"></div>
     ${so === "deck" ? "" : `<div class="help" data-ex="list">Karten entstehen von selbst aus den Hauptrollen deiner gesehenen Titel. Serien zählen ab 80 % geschaut, Filmreihen erst, wenn alle erschienenen Teile gesehen sind. Je mehr Titel du mit jemandem gesehen hast, desto seltener die Karte (Bronze 3, Silber 8, Gold 15). ✨ Holo ist sehr selten: Titel komplett gesehen, eine der zwei Hauptrollen und mindestens Silber bei der Person. Karte antippen = groß, nochmal = umdrehen. Namen antippen = Gruppe zu- oder aufklappen.</div>`}
-    <div id="cStat"></div><div id="cList"></div></div>`;
+    <div id="packBar"></div><div id="cStat"></div><div id="cList"></div></div>`;
+  packBar();
   $("#cQ").addEventListener("input", e => { cardQ = e.target.value; renderCardList(); });
   renderCardList();
 }
@@ -6374,7 +6438,8 @@ function renderRndFrom() {
     <button class="small" id="rndChange">ändern</button>`;
 }
 function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
-function openDecide() { $('#decideDlg [data-dec="col"]').hidden = state.opts.expColq === false; $('#decideDlg [data-dec="feel"]').hidden = state.opts.expFeel === false; $('#decideDlg [data-dec="strm"]').hidden = state.opts.expStrm === false; $('#decideDlg [data-dec="alch"]').hidden = state.opts.expAlch === false; $("#decideDlg").showModal(); }
+function openDecide() { $('#decideDlg [data-dec="col"]').hidden = state.opts.expColq === false; $('#decideDlg [data-dec="feel"]').hidden = state.opts.expFeel === false; $('#decideDlg [data-dec="strm"]').hidden = state.opts.expStrm === false; $('#decideDlg [data-dec="alch"]').hidden = state.opts.expAlch === false;
+  const d = $("#decideDlg"), b = $("#btnRandom").getBoundingClientRect(), l = [...d.querySelectorAll("[data-dec]:not([hidden])")]; d.classList.remove("zu"); d.classList.toggle("fan", fx("fan")); d.style.setProperty("--top", (b.height && b.bottom > 0 && b.bottom < 200 ? b.bottom + 4 : 56) + "px"); l.forEach((x, i) => { x.style.setProperty("--n", i); x.style.setProperty("--m", l.length); }); d.showModal(); d.querySelector(".dlg").scrollTop = 0; }
 $("#btnRandom").addEventListener("click", openDecide);
 const RND_SHOWN = new Set();   // 4.15: schon gezeigte Würfel-Titel (bis das Fenster neu geöffnet wird) – keine Wiederholung
 function openRandom() {
@@ -6580,7 +6645,7 @@ $("#catSave").addEventListener("click", () => {
 // ================= Sichern & Laden =================
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -7174,7 +7239,7 @@ function gridClick(e) {
   if (ty) { const y = ty.dataset.ty, list = Object.values(seen).filter(x => (x.date || String(x.year || "")).slice(0, 4) === y); toast(`${y}: ${list.slice(0, 5).map(x => x.title).join(", ")}${list.length > 5 ? " …" : ""}`); return; }
   if (e.target.closest("[data-fogopen]")) { openFog(); return; } if (e.target.closest("[data-swopen]")) { openScale(); return; }
   const gap = e.target.closest("[data-gap]");
-  if (gap) { fillGap(Number(gap.dataset.gap), !!gap.dataset.more); return; }
+  if (gap) { if (!gap.dataset.more && decZoom(Number(gap.dataset.gap), gap.matches(".dec"))) return; fillGap(Number(gap.dataset.gap), !!gap.dataset.more); return; }
   const dr = e.target.closest(".drow");
   if (dr) { openDetail(dr.dataset.type, Number(dr.dataset.id)); return; }
   const pn = e.target.closest("[data-pnet]");
@@ -7391,8 +7456,8 @@ $("#searchClose").addEventListener("click", () => {
 });
 $("#studioPin").addEventListener("click", () => {
   const s = state.studio, i = studios.findIndex(x => x.kind === s.kind && x.id === s.id);
-  if (i >= 0) { studios.splice(i, 1); toast(`📌 ${s.name} nicht mehr angepinnt`); }
-  else { studios.push({ kind: s.kind, id: s.id, name: s.name, logo: s.logo }); toast(`📌 ${s.name} steht jetzt oben bei den Studios`); }
+  if (i >= 0) { studios.splice(i, 1); toast(`📌 ${s.name} nicht mehr angepinnt`); pinNew = ""; }
+  else { pinNew = s.kind + ":" + s.id; if (fxOn("pin")) $("#studioPin").animate([{ transform: "translateY(-46px) rotate(30deg)", opacity: 0 }, { transform: "none", opacity: 1, offset: .5, easing: "cubic-bezier(.3,2.4,.5,1)" }, { transform: "scale(.9) rotate(-3deg)", offset: .62 }, { transform: "none" }], { duration: 640, easing: "cubic-bezier(.6,0,1,.6)" }); studios.push({ kind: s.kind, id: s.id, name: s.name, logo: s.logo }); toast(`📌 ${s.name} steht jetzt oben bei den Studios`); }
   store.set("su_studios", studios); renderNav();
 });
 $("#studioFollow").addEventListener("click", () => {
@@ -8066,16 +8131,40 @@ async function openOpti() {
     const got = [...cover.get(bg)].filter(i => left.has(i)); got.forEach(i => left.delete(i)); plan.push({ g: bg, items: got.map(i => items[i]) });
   }
   const logo = g => g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : "";
+  const own = groups.filter(g => mine.includes(g)), pick = [...own, ...groups.filter(g => !own.includes(g)).filter((g, i) => i < Math.max(4, 12 - own.length) || [1, 2, 3].some(n => best[n]?.gs.includes(g)))];
   body.innerHTML = `
-    <div class="optnow"><div class="ring" style="--p:${pct(nowN)}"><b>${pct(nowN)}%</b></div><div>Mit deinen jetzigen Diensten kannst du <b>${nowN} von ${T}</b> gemerkten Titeln im Abo schauen.${none.length ? `<div class="note">${plural(none.length, "Titel gibt", "Titel gibt")} es gerade bei keinem Abo-Dienst – nur Leihen/Kaufen oder Kino.</div>` : ""}</div></div>
+    <div class="optnow"><div class="ring" id="optRing" style="--p:${pct(nowN)}"><b>${pct(nowN)}%</b></div><div><span id="optSay"></span>${none.length ? `<div class="note">${plural(none.length, "Titel gibt", "Titel gibt")} es gerade bei keinem Abo-Dienst – nur Leihen/Kaufen oder Kino.</div>` : ""}</div></div>
+    <div class="optpick${fxOn("dock") ? " dk" : ""}" id="optPick">${pick.map((g, i) => `<button data-op="${i}" aria-pressed="${mine.includes(g)}" title="${esc(g.name)}" aria-label="${esc(g.name)}">${g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : esc(g.name.slice(0, 2))}</button>`).join("")}</div>
+    <div class="note" data-ex="graph">Dienste antippen: So viel deiner Merkliste hättest du mit dieser Mischung.</div>
     <h3>🏆 Beste Kombi</h3>
-    ${[1, 2, 3].filter(n => best[n]).map(n => `<div class="optcombo${best[n].gs.every(g => mine.includes(g)) ? " mine" : ""}"><span class="logos">${best[n].gs.map(logo).join("")}</span><span class="nm">${best[n].gs.map(g => esc(g.name)).join(" + ")}</span><span class="pc">${pct(best[n].n)}%<small>${best[n].n} Titel</small></span></div>`).join("")}
+    ${[1, 2, 3].filter(n => best[n]).map(n => `<div class="optcombo${best[n].gs.every(g => mine.includes(g)) ? " mine" : ""}" data-oc="${n}"><span class="logos">${best[n].gs.map(logo).join("")}</span><span class="nm">${best[n].gs.map(g => esc(g.name)).join(" + ")}</span><span class="pc">${pct(best[n].n)}%<small>${best[n].n} Titel</small></span></div>`).join("")}
     <h3>🔁 Abo-Hopping: ein Dienst pro Monat</h3>
     <div data-ex="graph" class="help">Statt alles gleichzeitig: einen Dienst buchen, dort die Merkliste abarbeiten, kündigen, zum nächsten. Antippen zeigt die Titel.</div>
     ${plan.map((p, i) => `<details class="optplan"><summary><span class="mo">${i + 1}. Monat</span>${logo(p.g)}<b>${esc(p.g.name)}</b>${mine.includes(p.g) ? ' <span class="have">hast du</span>' : ""}<span class="pc">+${p.items.length}</span></summary><div class="note">${p.items.map(w => esc(w.title)).join(" · ")}</div></details>`).join("")}
     <h3>📊 Alle Dienste</h3>
     ${groups.slice(0, 20).map(g => `<div class="optbar${mine.includes(g) ? " mine" : ""}">${logo(g)}<span class="nm">${esc(g.name)}</span><div class="track"><div class="fill" style="width:${cover.get(g).size / T * 100}%"></div></div><span class="n">${cover.get(g).size}</span></div>`).join("")}
     <div data-ex="graph" class="note">Grün = hast du schon. Preise kennt TMDB nicht – die vergleichst du am besten selbst.</div>`;
+  const ring = liquidRing($("#optRing")), btns = [...$$("#optPick [data-op]")], say = first => {
+    const on = btns.filter(b => b.getAttribute("aria-pressed") === "true").map(b => pick[Number(b.dataset.op)]), n = union(on).size, same = on.length === own.length && on.every(g => own.includes(g)); ring(pct(n), first);
+    $("#optSay").innerHTML = !on.length ? "Noch kein Dienst ausgewählt." : same ? `Mit deinen jetzigen Diensten kannst du <b>${n} von ${T}</b> gemerkten Titeln im Abo schauen.` : `Mit <b>${on.map(g => esc(g.name)).join(" + ")}</b>: <b>${n} von ${T}</b> gemerkten Titeln${n !== nowN ? ` <span class="note">(${n > nowN ? "+" : "−"}${Math.abs(n - nowN)} gegenüber jetzt)</span>` : ""}.`;
+    const box = $("#optPick"), isOn = b => b.getAttribute("aria-pressed") === "true"; if (!box.classList.contains("dk")) return;   // Gewählte rücken nach vorn und docken aneinander an
+    const was = btns.map(b => [b.offsetLeft, b.offsetTop]); [...btns].sort((a, b) => isOn(b) - isOn(a)).forEach(b => box.append(b)); if (!first) btns.forEach((b, i) => { const X = was[i][0] - b.offsetLeft, Y = was[i][1] - b.offsetTop; if (X || Y) b.animate([{ translate: `${X}px ${Y}px` }, { translate: "0 0" }], { duration: 480, easing: "cubic-bezier(.3,1.35,.5,1)" }); });
+  }; say(true);
+  $("#optPick").onclick = e => { const b = e.target.closest("[data-op]"); if (!b) return; b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true"); buzz(8); say(); };
+  body.querySelectorAll("[data-oc]").forEach(c => c.onclick = () => { const gs = best[c.dataset.oc].gs; btns.forEach(b => b.setAttribute("aria-pressed", gs.includes(pick[Number(b.dataset.op)]))); buzz(8); say(); $("#optRing").scrollIntoView({ block: "center", behavior: isRM() ? "auto" : "smooth" }); });
+}
+// Ring, der sich wie ein Glas füllt und beim Ändern schwappt. Ohne Effekt bleibt der einfache Ring
+function liquidRing(el) {
+  if (!fxOn("ring")) return n => { el.style.setProperty("--p", n); el.querySelector("b").textContent = n + "%"; };
+  el.classList.add("fl"); el.setAttribute("role", "img"); const c = document.createElement("canvas"), q = Math.min(3, devicePixelRatio || 1), D = 96; c.width = c.height = D * q; el.append(c); const x = c.getContext("2d"), css = getComputedStyle(document.documentElement), A = css.getPropertyValue("--accent").trim() || "#4db3ff", N = css.getPropertyValue("--line").trim() || "#2d313d"; let z = 0, p = 0, v = 0, t = 0, sw = 1, raf = 0, l = 0;
+  const wave = (s, R, M) => { x.beginPath(); x.moveTo(M - R, M + R); for (let i = -R; i <= R; i += 3) x.lineTo(M + i, M + R - p * 2 * R + Math.sin(i / 11 + t * (s ? 5 : -3.6) + s * 2) * (1 + sw * 5) + i * Math.sin(t * 4.4) * sw * .16); x.lineTo(M + R, M + R); x.closePath(); };
+  const f = n => {
+    raf = 0; if (!c.isConnected) return; const dt = Math.min(.033, (n - (l || n - 16)) / 1000); l = n; t += dt; v += ((z - p) * 26 - v * 5) * dt; p += v * dt; sw = Math.max(0, sw * Math.pow(.36, dt)) + Math.abs(v) * dt * 1.6; const M = D / 2, R = M - 11, txt = Math.round(Math.max(0, p) * 100) + "%"; x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, D, D);
+    x.font = "800 22px system-ui"; x.textAlign = "center"; x.save(); x.beginPath(); x.arc(M, M, R, 0, 7); x.fillStyle = "#0003"; x.fill(); x.clip(); x.fillStyle = "#fff"; x.fillText(txt, M, M + 8); x.fillStyle = A; x.globalAlpha = .5; wave(0, R, M); x.fill(); x.globalAlpha = 1; wave(1, R, M); x.fill(); wave(1, R, M); x.clip(); x.fillStyle = "#0b1016"; x.fillText(txt, M, M + 8); x.restore();   // Schrift: hell über, dunkel in der Flüssigkeit
+    x.lineWidth = 5; x.strokeStyle = N; x.beginPath(); x.arc(M, M, R + 6, 0, 7); x.stroke(); x.strokeStyle = A; x.lineCap = "round"; x.beginPath(); x.arc(M, M, R + 6, -1.571, -1.571 + 6.283 * Math.max(.001, Math.min(1, p))); x.stroke(); if (Math.abs(z - p) > .001 || sw > .03) raf = requestAnimationFrame(f); else l = 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(f); }; el.onclick = () => { sw = Math.min(1.4, sw + .7); buzz(6); go(); };
+  return n => { z = n / 100; sw = Math.min(1.4, sw + .4); el.setAttribute("aria-label", n + " Prozent"); go(); };
 }
 $("#optiBtn").addEventListener("click", openOpti);
 
@@ -8968,8 +9057,8 @@ function openWall() {
   if (!items.length) { $("#grid").innerHTML = ""; setStatus("Hier ist noch nichts für die Wand."); return; }
   wall = { v, items, sort: state.opts.wallSort && (v === "seen" || state.opts.wallSort !== "seen") ? state.opts.wallSort : "year", cols: state.opts.wallCols || 4 };
   if (v !== "seen" && wall.sort === "rating") wall.sort = "year";
-  $("#grid").innerHTML = `<div class="wallin" style="grid-column:1/-1"><div class="wbar"><div class="wsort chips" id="wallSort"></div><span class="wz"><button class="icon" data-wz="1" title="Kleiner">−</button><button class="icon" data-wz="-1" title="Größer">＋</button></span></div><div class="wgrid" id="wallGrid"></div></div>`;
-  setStatus(`🖼 Poster-Wand · ${plural(items.length, "Titel", "Titel")} · mit zwei Fingern zoomen · 🖼 oben schaltet zurück zur Liste`);
+  $("#grid").innerHTML = `<div class="wallin" style="grid-column:1/-1"><div class="wbar"><div class="wsort chips" id="wallSort"></div><span class="wz"><button class="icon" data-wz="1" title="Kleiner">−</button><button class="icon" data-wz="-1" title="Größer">＋</button><button class="small wl" data-wl="1" data-help="Lupe: alle Poster als dichter Haufen. Mit dem Finger darüberfahren holt sie groß heran, antippen öffnet den Titel.">🔎 Lupe</button></span></div><div class="wgrid" id="wallGrid"></div></div>`;
+  setStatus(state.opts.wallBlob ? `🔎 Lupe · ${plural(items.length, "Titel", "Titel")} · mit dem Finger darüberfahren, antippen öffnet` : `🖼 Poster-Wand · ${plural(items.length, "Titel", "Titel")} · mit zwei Fingern zoomen · 🖼 oben schaltet zurück zur Liste`);
   renderWall(false);
 }
 function wallSortChips() {
@@ -8977,7 +9066,7 @@ function wallSortChips() {
   $("#wallSort").innerHTML = keys.map(k => `<button class="small ${wall.sort === k ? "on" : ""}" data-ws="${k}">${WALL_SORTS[k]}</button>`).join("");
 }
 async function renderWall(flip = true) {
-  wallSortChips();
+  wallSortChips(); $("#grid .wl").classList.toggle("on", !!state.opts.wallBlob);
   const g = $("#wallGrid"); g.style.setProperty("--cols", wall.cols);
   const it = [...wall.items], sort = wall.sort;
   if (sort === "color") {
@@ -8992,7 +9081,7 @@ async function renderWall(flip = true) {
   }
   const cmp = { year: (a, b) => (b.year || "0").localeCompare(a.year || "0"), rating: (a, b) => b.rating - a.rating || (b.year || "").localeCompare(a.year || ""),
     color: (a, b) => { const r = h => (h > 1 ? 9 : HUES.findIndex(([m]) => h < m) % 8); return r(a.hue) - r(b.hue) || a.hue - b.hue; }, seen: (a, b) => b.at - a.at, added: (a, b) => b.at - a.at, az: (a, b) => (a.title || "").localeCompare(b.title || "", "de") }[sort];
-  it.sort(cmp);
+  it.sort(cmp); if (state.opts.wallBlob) { blobShow(g, it, sort); return; } BL.box?.remove(); BL.P = [];
   const manyYears = new Set(it.map(x => x.year)).size > 12;
   const sepOf = x => sort === "year" ? (!x.year ? "ohne Jahr" : manyYears ? `${x.year.slice(0, 3)}0er` : x.year) : sort === "color" ? hueName(x.hue) : sort === "rating" ? (x.rating ? "★".repeat(x.rating) : "ohne Sterne")
     : sort === "seen" || sort === "added" ? (x.at ? new Date(x.at).toLocaleDateString("de-DE", { month: "long", year: "numeric" }) : "früher") : null;
@@ -9014,6 +9103,38 @@ async function renderWall(flip = true) {
     el.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sc})` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
   });
 }
+// 🔎 Lupe im Gedränge: alle Poster als runder Haufen. Unter dem Finger rücken sie auseinander und werden groß
+const BL = { P: [], box: null, cv: null, raf: 0, k: 0, on: false, X: 0, Y: 0, hit: null, sm: new Map() };
+function blobShow(g, it, sort) {
+  if (!BL.box) { BL.box = document.createElement("div"); BL.box.className = "blob"; BL.cv = document.createElement("canvas"); BL.cv.setAttribute("aria-label", "Alle Titel als Haufen, mit dem Finger darüberfahren vergrößert"); BL.box.append(BL.cv); blobHands(BL.cv); }
+  if (BL.box.parentNode !== g || g.children.length > 1) g.replaceChildren(BL.box);
+  const W = BL.W = g.clientWidth || 360, H = BL.H = Math.min(Math.max(360, innerHeight - (g.getBoundingClientRect().top + scrollY) - 16), W * 1.45), q = BL.q = Math.min(2, devicePixelRatio || 1); BL.cv.width = W * q; BL.cv.height = H * q; BL.cv.style.height = H + "px";
+  const n = it.length, old = new Map(BL.P.map(p => [p.x.k, p])), rx = W / 2 - 14, ry = H / 2 - 14; BL.r = Math.min(24, Math.sqrt(rx * ry / n) * .86); let spot = Array.from({ length: n }, (_, i) => { const d = Math.sqrt((i + .5) / n), a = i * 2.39996; return [Math.cos(a) * d, Math.sin(a) * d]; });
+  if (sort === "color") {   // Farbkreis: Farbton = Richtung, Graues in der Mitte
+    const col = it.filter(x => x.hue <= 1), gray = it.filter(x => !(x.hue <= 1)), o = spot.slice(gray.length).sort((a, b) => Math.atan2(a[1], a[0]) - Math.atan2(b[1], b[0])); col.sort((a, b) => a.hue - b.hue); it = [...gray, ...col]; spot = [...spot.slice(0, gray.length), ...o];
+  }
+  BL.P = it.map((x, i) => { const u = W / 2 + spot[i][0] * rx, v = H / 2 + spot[i][1] * ry, b = old.get(x.k), rm = isRM(); return { x, tx: u, ty: v, u: b && !rm ? b.u : rm ? u : W / 2 + spot[i][0] * 20, v: b && !rm ? b.v : rm ? v : H / 2 + spot[i][1] * 20 }; }); BL.hit = null; BL.on = false; BL.sort = sort;
+  const need = [...new Set(it.map(x => x.poster).filter(p => p && !BL.sm.has(p)))]; if (BL.sm.size > 3000) BL.sm.clear(); pool(need, 10, p => new Promise(ok => { const im = new Image(); im.onerror = ok; im.onload = () => { const c = document.createElement("canvas"); c.width = c.height = 60; const y = c.getContext("2d"); y.beginPath(); y.arc(30, 30, 29, 0, 7); y.fill(); y.globalCompositeOperation = "source-in"; y.drawImage(im, 0, -10, 60, 90); BL.sm.set(p, { c, im }); blobGo(); ok(); }; im.src = IMG + imgSz("w92") + p; })); blobGo();
+}
+function blobGo() {
+  if (BL.raf) return; let l = 0; const f = t => { BL.raf = 0; if (!BL.box?.isConnected || !BL.P.length) return; const dt = Math.min(.04, (t - (l || t - 16)) / 1000); l = t; const e = isRM() ? 1 : Math.min(1, dt * 10); let m = Math.abs((BL.on ? 1 : 0) - BL.k); BL.k += ((BL.on ? 1 : 0) - BL.k) * e; for (const p of BL.P) { p.u += (p.tx - p.u) * e * .6; p.v += (p.ty - p.v) * e * .6; m = Math.max(m, Math.abs(p.tx - p.u) / 40, Math.abs(p.ty - p.v) / 40); } blobPaint(); if (m > .004) BL.raf = requestAnimationFrame(f); }; BL.raf = requestAnimationFrame(f);
+}
+function blobPaint() {
+  const x = BL.cv.getContext("2d"), { W, H, X, Y, k } = BL, z = wall?.cols || 4, R = 190 - z * 9, big = 42 - z * 2.5, near = []; x.setTransform(BL.q, 0, 0, BL.q, 0, 0); x.clearRect(0, 0, W, H);
+  const one = (p, u, v, r) => { const im = p.x.poster && BL.sm.get(p.x.poster); if (!im) { x.fillStyle = "#39415a"; x.beginPath(); x.arc(u, v, r, 0, 7); x.fill(); if (r > 16) { x.fillStyle = "#fff"; x.font = "600 11px system-ui"; x.textAlign = "center"; x.fillText((p.x.title || "").slice(0, 7), u, v + 4); } return; } if (r < 26) { x.drawImage(im.c, u - r, v - r, r * 2, r * 2); return; } x.save(); x.beginPath(); x.arc(u, v, r, 0, 7); x.clip(); x.drawImage(p.hd?.complete && p.hd.naturalWidth ? p.hd : im.im, u - r, v - r * 1.35, r * 2, r * 3); x.restore(); };
+  for (const p of BL.P) { const dx = p.u - X, dy = p.v - Y, d = Math.hypot(dx, dy) || .01; if (k > .01 && d < R) { const e = R * Math.pow(d / R, .5) / d, w = 1 - d / R; near.push([p, X + dx * (1 + (e - 1) * k), Y + dy * (1 + (e - 1) * k), BL.r + w * w * Math.max(0, big - BL.r) * k, d]); } else { x.globalAlpha = 1 - k * .45; one(p, p.u, p.v, BL.r); } }
+  x.globalAlpha = 1; near.sort((a, b) => b[4] - a[4]); for (const [p, u, v, r] of near) { one(p, u, v, r); x.strokeStyle = "#ffffff99"; x.lineWidth = 1.2; x.beginPath(); x.arc(u, v, r, 0, 7); x.stroke(); }
+  const h = near.at(-1), hit = h?.[0] || null; if (hit !== BL.hit && BL.on) { BL.hit = hit; buzz(4); if (hit?.x.poster && !hit.hd) { hit.hd = new Image(); hit.hd.onload = blobGo; hit.hd.src = IMG + imgSz("w185") + hit.x.poster; } } BL.tag = null; if (!h || k < .05) return;
+  const [p, u, v, r] = h; x.globalAlpha = k; x.strokeStyle = "#feb81c"; x.lineWidth = 3; x.beginPath(); x.arc(u, v, r + 2, 0, 7); x.stroke(); x.font = "700 15px system-ui"; let s = p.x.title || ""; while (s.length > 4 && x.measureText(s).width > W - 90) s = s.slice(0, -2); if (s !== p.x.title) s += "…"; const sub = [p.x.year, p.x.rating ? "★".repeat(p.x.rating) : ""].filter(Boolean).join(" · "), w = Math.max(x.measureText(s).width, 70) + 60, lx = Math.max(4, Math.min(W - w - 4, u - w / 2)), ly = v > 130 ? v - r - 72 : Math.min(H - 58, v + r + 34);
+  x.fillStyle = "#feb81c"; x.beginPath(); x.roundRect(lx, ly, w, 56, 12); x.fill(); const im = p.hd?.complete && p.hd.naturalWidth ? p.hd : BL.sm.get(p.x.poster)?.im; if (im) x.drawImage(im, lx + 6, ly + 4, 32, 48); x.fillStyle = "#17130a"; x.textAlign = "left"; x.fillText(s, lx + 46, ly + 24); x.font = "600 12.5px system-ui"; x.fillText(sub, lx + 46, ly + 43); x.globalAlpha = 1; BL.tag = [lx, ly, w, 56, u, v, r];
+}
+function blobHands(c) {
+  let g = null; const at = e => { const b = c.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  c.addEventListener("pointerdown", e => { if (!e.isPrimary) return; const [X, Y] = at(e), t = BL.on && BL.k > .5 && BL.tag; g = { X, Y, mv: false, p: t && (X > t[0] && X < t[0] + t[2] && Y > t[1] && Y < t[1] + t[3] || Math.hypot(X - t[4], Y - t[5]) < t[6] + 4) ? BL.hit : null }; c.setPointerCapture(e.pointerId); if (g.p) return; BL.X = X; BL.Y = Y; BL.on = true; blobGo(); });
+  c.addEventListener("pointermove", e => { if (!e.isPrimary || !g && e.pointerType !== "mouse") return; const [X, Y] = at(e); if (g && !g.mv && Math.hypot(X - g.X, Y - g.Y) < 7) return; if (g) g.mv = true; BL.X = X; BL.Y = Y; BL.on = true; blobGo(); });
+  c.addEventListener("pointerup", () => { const p = g && !g.mv && g.p; g = null; if (p) openDetail(p.x.type, p.x.id); }); c.addEventListener("pointercancel", () => { g = null; });
+}
+$("#grid").addEventListener("click", e => { if (!wall || !e.target.closest("[data-wl]")) return; state.opts.wallBlob = !state.opts.wallBlob; saveOpts(); buzz(8); openWall(); });
 const wallOn = (v = state.view) => (v === "watch" || v === "seen") && !!state.opts["wallIn_" + v];
 $("#btnWall").addEventListener("click", () => { const key = "wallIn_" + state.view; state.opts[key] = !state.opts[key]; saveOpts(); $("#btnWall").classList.toggle("on", wallOn()); loadView(true); });
 $("#grid").addEventListener("click", e => { const b = e.target.closest("[data-ws]"); if (!b || !wall) return; wall.sort = b.dataset.ws; state.opts.wallSort = wall.sort; saveOpts(); renderWall(true); });
@@ -9041,8 +9162,8 @@ function timelineHTML(items) {
   let bars = "", ax = "";
   for (let y = y0; y <= now; y++) {
     const n = cnt[y] || 0;
-    bars += `<i class="${n ? "has" : ""} ${Math.floor(y / 10) % 2 ? "" : "d0"}" style="height:${n ? Math.max(14, Math.sqrt(n / mx) * 100) : 3}%" ${n ? `data-ty="${y}"` : ""} title="${y}: ${n}"></i>`;
-    ax += `<span>${y % 10 === 0 ? (y % 100 === 0 ? y : "'" + String(y).slice(2)) : ""}</span>`;
+    bars += `<i class="${n ? "has" : ""} ${Math.floor(y / 10) % 2 ? "" : "d0"}" data-y="${y}" data-n="${n}" style="height:${n ? Math.max(14, Math.sqrt(n / mx) * 100) : 3}%" ${n ? `data-ty="${y}"` : ""} title="${y}: ${n}"></i>`;
+    ax += `<span data-y="${y}">${y % 10 === 0 ? (y % 100 === 0 ? y : "'" + String(y).slice(2)) : ""}</span>`;
   }
   const decs = []; for (let d = y0; d <= now; d += 10) { let n = 0; for (let y = d; y < d + 10; y++) n += cnt[y] || 0; decs.push({ d, n }); }
   const topD = decs.reduce((a, b) => b.n > a.n ? b : a);
@@ -9052,12 +9173,32 @@ function timelineHTML(items) {
   const dn = d => d >= 2000 ? `${d}er` : `${String(d).slice(2)}er`, dnD = d => dn(d) + "n";
   return `<div class="panel"><h3>📅 Dein Leben in Filmen</h3>
     <div data-ex="graph" class="help">Aus welchen Jahren stammt, was du gesehen hast? Balken antippen zeigt Titel.</div>
-    <div class="tl"><div class="tlbars">${bars}</div><div class="tlax">${ax}</div></div>
+    ${fx("bars") ? `<div class="tlv idle">mit dem Finger drüberfahren</div>` : ""}<div class="tl"><div class="tlbars${fx("bars") ? " bw" : ""}">${bars}</div><div class="tlax">${ax}</div></div>
     <div class="decs">${decs.map(x => `<button class="dec${x === topD ? " top" : ""}${gaps.includes(x) ? " gap" : ""}" data-gap="${x.d}"><b>${x.n}</b>${dn(x.d)}</button>`).join("")}</div>
-    <div class="help" data-ex="graph" style="margin-top:8px">Jahrzehnt antippen = Vorschläge daraus.</div>
+    <div class="help" data-ex="graph" style="margin-top:8px">Jahrzehnt antippen: Es zoomt auf, darunter kommen Vorschläge daraus.</div>
     <div class="help" style="margin-top:8px">Am meisten aus den <b>${dnD(topD.d)}</b>${gaps.length ? ` · vergleichsweise wenig aus den <b>${dnD(gapD.d)}</b>` : " · keine großen Lücken 👏"}</div>
     ${gapD ? `<button class="small gapbtn" data-gap="${gapD.d}">🎞 Lücke füllen: ${dn(gapD.d)}</button><div id="gapBox"></div>` : ""}
   </div>`;
+}
+// Balken wölben sich unter dem Finger, darüber stehen Jahr und Anzahl. Am Rand läuft der Zeitstrahl von selbst weiter
+(() => {
+  let g = null, raf = 0; const st = $("#stats"), B = () => [...st.querySelectorAll(".tlbars i")].filter(b => b.offsetWidth > 1);
+  const show = () => {
+    const l = B(); if (!l.length) return; const w = l[0].offsetWidth + 2, p = (g.x - l[0].getBoundingClientRect().left) / w - .5, n = Math.max(0, Math.min(l.length - 1, Math.round(p))), v = st.querySelector(".tlv"); l.forEach((b, i) => { const a = Math.exp(-Math.pow((i - p) * w / 20, 2)); if (a > .02) b.style.setProperty("--b", (1 + a * .3).toFixed(3)); else b.style.removeProperty("--b"); b.classList.toggle("da", i === n); b.classList.toggle("nah", a > .2 && i !== n && b.classList.contains("has")); });
+    if (g.n !== n) { g.n = n; buzz(4); } v.classList.remove("idle"); v.textContent = `${l[n].dataset.y}: ${plural(Number(l[n].dataset.n), "Titel", "Titel")}`;
+  };
+  const edge = () => { raf = 0; if (!g?.mv) return; const t = st.querySelector(".tl"), r = t.getBoundingClientRect(), d = g.x < r.left + 30 ? -5 : g.x > r.right - 30 ? 5 : 0; if (d && !t.classList.contains("z")) { const a = t.scrollLeft; t.scrollLeft += d; if (t.scrollLeft !== a) show(); } raf = requestAnimationFrame(edge); };
+  const end = () => { if (!g) return; if (g.mv) { st._drag = Date.now(); B().forEach(b => { b.style.removeProperty("--b"); b.classList.remove("da", "nah"); }); const v = st.querySelector(".tlv"); if (v) { v.classList.add("idle"); v.textContent = "mit dem Finger drüberfahren"; } } g = null; };
+  st.addEventListener("pointerdown", e => { if (e.isPrimary && e.target.closest(".tlbars.bw")) g = { x: e.clientX, x0: e.clientX, mv: false }; });
+  addEventListener("pointermove", e => { if (!g || !e.isPrimary) return; g.x = e.clientX; if (!g.mv && Math.abs(g.x - g.x0) < 6) return; if (!g.mv) { g.mv = true; if (!raf) raf = requestAnimationFrame(edge); } show(); });
+  addEventListener("pointerup", end); addEventListener("pointercancel", end);
+  st.addEventListener("click", e => { if (st._drag && Date.now() - st._drag < 80 && e.target.closest(".tl")) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
+// Jahrzehnt zoomt im Zeitstrahl auf: zehn breite Balken mit Zahl und Jahr. Nochmal antippen = zurück. true = nur zurückgezoomt
+function decZoom(d, tap) {
+  const t = $("#stats .tl"); if (!t || !fx("dzoom") || ![...t.querySelectorAll("i[data-n]")].some(e => Number(e.dataset.n) && e.dataset.y - e.dataset.y % 10 === d)) return false; const same = t._d === d, off = same && tap; if (same && !tap) return false; t._d = off ? null : d; const now = new Date().getFullYear(), n = Math.min(10, now - d + 1); t.style.setProperty("--w", Math.min(46, (t.clientWidth - 8 - n * 2) / n) + "px"); t.scrollLeft = 0; t.classList.toggle("z", !off);
+  t.querySelectorAll("[data-y]").forEach(e => { const y = Number(e.dataset.y); e.classList.toggle("an", !off && y >= d && y < d + 10); if (e.tagName === "SPAN") { e._t ??= e.textContent; e.textContent = !off && e.classList.contains("an") ? "’" + String(y).slice(2) : e._t; } });
+  if (off) $$(".decs .dec").forEach(b => b.classList.remove("sel")); return off;
 }
 let gapSt = null, gapSeq = 0;
 async function fillGap(d, more) {
@@ -9078,16 +9219,16 @@ async function fillGap(d, more) {
 
 // ================= Entscheiden: Duell & Filmabend =================
 $("#decideDlg").addEventListener("click", e => {
-  const b = e.target.closest("[data-dec]"); if (!b) return;
-  $("#decideDlg").close();
+  const b = e.target.closest("[data-dec]"), d = $("#decideDlg"); if (!b) { if (d.classList.contains("fan") && !d.classList.contains("zu")) { if (isRM()) dlgBack(d); else { d.classList.add("zu"); setTimeout(() => { if (d.open && d.classList.contains("zu")) dlgBack(d); }, 380); } } return; }   // daneben tippen klappt wieder ein
+  d.close();
   ({ col: () => openColq(), fog: () => openFog(), strm: () => openStrm(), feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
 });
 
 // 🌫 Szenen-Strom: bildschirmfüllende Szenenbilder ohne Titel. Hoch = nächstes, seitlich = umsehen, halten = Titel lüften
 const ST = { l: [], used: new Set(), pages: {}, busy: false, run: 0, obs: null, fail: 0 };
 function openStrm() {
-  ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
-  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmMore();
+  ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
+  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmWay(!!state.opts.strmFly && !isRM()); strmMore();
 }
 async function strmMore() {
   if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected.length; let got = [];
@@ -9102,8 +9243,35 @@ async function strmMore() {
     shuffle(got).slice(0, 10).forEach(it => { const i = ST.l.length; itemCache.set(keyOf(it.type, it.id), itemCache.get(keyOf(it.type, it.id)) || it); ST.l.push({ it, k: keyOf(it.type, it.id) }); box.insertAdjacentHTML("beforeend", `<section data-i="${i}"><div class="stpan"></div><div class="stt"></div></section>`); strmObs().observe(box.lastElementChild); });
     ST.fail = 0; if (!ST.l.length) box.innerHTML = `<div class="stload">Nichts Ungesehenes gefunden – oben „nur meine Dienste“ ausschalten.</div>`;
   } catch (e) { if (run === ST.run) { ST.fail++; if (!ST.l.length) $("#strmBox").innerHTML = `<div class="stload">${esc(errorText(e))}</div>`; else if (ST.fail < 5) setTimeout(() => { if (run === ST.run && $("#strmDlg").open && (ST.i || 0) > ST.l.length - 4) strmMore(); }, 4000); } }
-  finally { if (run === ST.run) ST.busy = false; }
+  finally { if (run === ST.run) { ST.busy = false; if (ST.fly) flyFill(); } }
 }
+// 〰 Zweite Ansicht: Szenenbilder ziehen in sieben Bahnen vorbei, vorne groß und schnell, hinten klein und langsam. Antippen hält an und holt eins groß nach vorn
+const FLY = [[2, .5, 27], [13, .82, 17], [27, .6, 23], [40, 1, 14], [56, .55, 25], [67, .9, 16], [83, .62, 21]];   // Höhe %, Tiefe, Sekunden
+const flyAnims = () => [...$$("#strmFly > img")].flatMap(e => e.getAnimations().filter(a => a.id === "zug"));
+function strmWay(on) {
+  const was = ST.fly; ST.fly = on; $("#strmWay").hidden = isRM(); $("#strmWay").textContent = on ? "🖼 einzeln" : "〰 vorbeiziehen"; $("#strmDlg").classList.toggle("fly", on); flyDrop(); $$("#strmFly > img").forEach(e => e.remove()); ST.lane = []; ST.fi = on ? ST.i || 0 : 0;
+  if (on) { flyFill(); return; } if (!was) return; $$("#strmBox section").forEach(s => { const x = ST.l[Number(s.dataset.i)]; if (x) x.open = s.querySelector(".stt").classList.contains("on"); }); $(`#strmBox section[data-i="${ST.i || 0}"]`)?.scrollIntoView();
+}
+function flyFill() {
+  if (!ST.fly || !$("#strmDlg").open) return;
+  FLY.forEach(([y, g, d], n) => { if (ST.lane[n] || ST.fi >= ST.l.length) return; const i = ST.fi++, first = !(n in ST.lane), lane = ST.lane; lane[n] = true; flyOne(i, n, y, g, d, first).catch(() => {}).then(() => { if (lane === ST.lane) { lane[n] = false; flyFill(); } }); });
+  if (ST.l.length && ST.fi > ST.l.length - 5) strmMore();
+}
+async function flyOne(i, n, y, g, d, first) {
+  const x = ST.l[i], lane = ST.lane; x.img = await strmImg(x); const im = new Image(); im.alt = "Szenenbild"; im.draggable = false; im.dataset.f = i; im.src = IMG + imgSz("w780") + x.img; await im.decode(); if (!ST.fly || ST.lane !== lane) return;
+  const W = innerWidth, w = Math.min(W * .74, 420) * g; Object.assign(im.style, { width: w + "px", top: y + "%", opacity: .45 + g * .55, zIndex: Math.round(g * 8) }); $("#strmFly").append(im);
+  const a = im.animate([{ transform: `translateX(${-w - 20}px)` }, { transform: `translateX(${W + 20}px)` }], { duration: d * 1000 }); a.id = "zug"; if (first) { a.currentTime = d * 1000 * (.2 + n * .37 % .5); im.animate([{ opacity: 0 }, {}], 600); } if (ST.pick != null) a.pause();
+  await a.finished.catch(() => {}); im.remove();
+}
+function flyPick(el) {
+  const i = Number(el.dataset.f), x = ST.l[i], b = $("#strmBig"), im = b.querySelector("img"), was = x.open, r = el.getBoundingClientRect(); flyAnims().forEach(a => a.pause()); ST.pick = ST.i = i; stHeld = false; b.dataset.i = i; b.hidden = false; $("#strmDlg").classList.add("da"); buzz(10);
+  im.src = el.src; const t = b.querySelector(".stt"); t.className = "stt"; t.innerHTML = ""; x.open = false; if (was) strmReveal(i); strmStar();
+  const q = im.getBoundingClientRect(); im.animate([{ transform: `translate(${r.left + r.width / 2 - q.left - q.width / 2}px,${r.top + r.height / 2 - q.top - q.height / 2}px) scale(${r.width / q.width})`, borderRadius: "14px" }, { transform: "none", borderRadius: "0" }], { duration: 420, easing: "cubic-bezier(.3,1.2,.5,1)" });
+}
+function flyDrop() { ST.pick = null; $("#strmBig").hidden = true; $("#strmDlg").classList.remove("da"); flyAnims().forEach(a => a.play()); }
+$("#strmWay").addEventListener("click", () => { state.opts.strmFly = !ST.fly; saveOpts(); buzz(8); strmWay(!ST.fly); });
+$("#strmFly").addEventListener("click", e => { if (e.target.closest(".stt.on")) return; if (ST.pick != null) { if (e.target.matches("#strmBig img")) strmReveal(ST.pick); else flyDrop(); return; } const el = e.target.closest("[data-f]"); if (el) flyPick(el); });
+async function strmImg(x) { if (x.img) return x.img; try { const r = await titleImages(x.it.type, x.it.id), l = r.scenes.filter(p => p !== x.it.backdrop).slice(0, 14); return shuffle(l)[0] || x.it.backdrop; } catch { return x.it.backdrop; } }
 const strmObs = () => ST.obs = ST.obs || new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; const i = Number(e.target.dataset.i); ST.i = i; strmStar();
   [i, i + 1, i + 2].forEach(strmLoad); $$("#strmBox section").forEach(s => { if (Math.abs(Number(s.dataset.i) - i) > 6) { s.firstChild.innerHTML = ""; const x = ST.l[Number(s.dataset.i)]; if (x) x.on = false; } });   // Speicher freigeben
@@ -9111,7 +9279,7 @@ const strmObs = () => ST.obs = ST.obs || new IntersectionObserver(es => es.forEa
 }), { root: $("#strmBox"), threshold: .55 });
 async function strmLoad(i) {
   const x = ST.l[i], sec = $(`#strmBox section[data-i="${i}"]`); if (!x || !sec || x.on) return; x.on = true;
-  if (!x.img) { try { const r = await titleImages(x.it.type, x.it.id), l = r.scenes.filter(p => p !== x.it.backdrop).slice(0, 14); x.img = shuffle(l)[0] || x.it.backdrop; } catch { x.img = x.it.backdrop; } }
+  x.img = await strmImg(x);
   if (!sec.isConnected || !x.on) return; const im = new Image(); im.alt = "Szenenbild"; im.draggable = false;
   im.onload = () => { const p = sec.firstChild; p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; im.classList.add("in"); };
   im.addEventListener("load", () => im.style.setProperty("--r", im.naturalHeight / im.naturalWidth)); sec.style.setProperty("--bg", `url("${IMG}w300${x.img}")`);
@@ -9126,7 +9294,7 @@ function strmZoom(z, rot = false) {
 }
 const strmKeep = () => { state.opts.strmZ = ST.z; state.opts.strmRot = ST.rot; saveOpts(); };
 function strmReveal(i) {
-  const x = ST.l[i], el = $(`#strmBox section[data-i="${i}"] .stt`); if (!x || !el || x.open) return; x.open = true; buzz(20);
+  const x = ST.l[i], el = $(ST.fly ? "#strmBig .stt" : `#strmBox section[data-i="${i}"] .stt`); if (!x || !el || x.open) return; x.open = true; buzz(20);
   const it = x.it, w = watch[x.k];
   el.classList.add("on"); $("#strmDlg .sthint").hidden = true; el.innerHTML = `<b>${esc(it.title)}</b><span>${[it.year, it.type === "tv" ? "Serie" : "Film", (it.genres || []).slice(0, 2).map(g => (genreCache[it.type] || []).find(y => y.id === g)?.name).filter(Boolean).join(", "), it.vote ? "★ " + fmt1(it.vote) : ""].filter(Boolean).map(esc).join(" · ")}</span>`;
   if (!isRM()) el.animate([{ filter: "blur(14px)", opacity: 0, letterSpacing: ".25em" }, { filter: "blur(0)", opacity: 1, letterSpacing: "0" }], { duration: 480, easing: "ease-out" });
@@ -9155,7 +9323,7 @@ $("#strmDlg").addEventListener("click", e => {
     toastUndo(`★ „${x.it.title}“ gemerkt`, () => { delete watch[x.k]; put(); });
   }
 });
-$("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.checked; saveOpts(); ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; strmMore(); });
+$("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.checked; saveOpts(); ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; if (ST.fly) strmWay(true); strmMore(); });
 (() => {
   let tm = null, x0 = 0, y0 = 0, d0 = 0, z0 = 1, tap = 0, two = false; const box = $("#strmBox"), stop = () => clearTimeout(tm);
   const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
@@ -9171,7 +9339,7 @@ $("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.
   ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", stop, true); box.addEventListener("contextmenu", e => e.preventDefault());
 })();
 $("#detail").addEventListener("close", () => { if ($("#strmDlg").open) strmStar(); });
-$("#strmDlg").addEventListener("close", () => setTimeout(() => { if (!$("#strmDlg").open && !trail.some(t => t.d === "strmDlg")) { ST.run++; ST.l = []; $("#strmBox").innerHTML = ""; } }, 50));
+$("#strmDlg").addEventListener("close", () => setTimeout(() => { if (!$("#strmDlg").open && !trail.some(t => t.d === "strmDlg")) { ST.run++; ST.l = []; ST.fly = false; ST.lane = []; $$("#strmFly > img").forEach(e => e.remove()); flyDrop(); $("#strmBox").innerHTML = ""; } }, 50));
 
 // ⚗️ Titel-Alchemie: Themen des einen × Genres des anderen Titels, in beide Richtungen. Feste, nachvollziehbare Punkte – kein Lernen.
 const AL = { a: null, b: null, slot: null, shown: new Set(), run: 0, res: null, sr: 0 };
@@ -9521,13 +9689,36 @@ function renderFeel() {
   const extra = !FE.moreTr ? [] : [...FEEL.map(x => [x[0], x[1]]), ...(FE.people || []), ...(genreCache.movie || []).map(g => ["g:" + g.id, g.name])].filter(([key]) => !known.has(key));
   b.innerHTML = `<div class="feelhd"><button class="small" data-fe="list">‹ Haufen</button><input type="text" id="feelName" value="${esc(f.name)}" placeholder="${esc(f.auto || "Name für dieses Gefühl …")}" maxlength="40"><button class="small" data-fe="del" title="Haufen löschen" data-help="Diesen Haufen löschen">🗑</button></div>
     ${f.items.length ? `<div class="help" data-ex="graph">Lange auf einen Titel drücken: seine Merkmale und Themen. Darunter: wie stark er dieses Gefühl hat.</div>` : ""}
+    <div id="feelJar"></div>
     <div class="alstrip">${f.items.map((x, i) => `<span class="vw" data-fe="title" data-i="${i}">${feelPoster(x)}<button class="fmin" data-fe="rm" data-i="${i}" title="Vom Haufen nehmen">−</button><button class="fwt${feelW(x) > 1 ? " hot" : feelW(x) < 1 ? " low" : ""}" data-fe="wt" data-i="${i}" title="Wie stark hat dieser Titel das Gefühl?">${FEEL_W.find(w => w[0] === feelW(x))[1]}</button><span class="vwn">${esc(x.title)}</span></span>`).join("")}<button class="vw" data-fe="add"><span class="vwp fplus">＋</span><span class="vwn">Titel dazu</span></button></div>
     ${main.length ? feelHead("tr", "Was sie verbindet") + (feelFold("tr") ? "" : `<div class="help" data-ex="graph">Antippen: ★ wichtig → ⊘ ohne → normal. Blass = nur bei einem Titel. Lange drücken: aus welchem Titel (bei Personen: wer das ist).</div>
       <div class="chips ftr">${main.map(feelChip).join("")}<button data-fe="moretr">${FE.moreTr ? "▴ weniger" : "＋ Merkmal"}</button></div>
       ${FE.moreTr ? `<div class="help">Antippen = ★ wichtig für dieses Gefühl:</div><div class="chips ftr more">${extra.map(([key, l]) => `<button data-fe="tr" data-k="${esc(key)}" data-l="${esc(l)}">${esc(l)}</button>`).join("")}<button data-fe="moretr">▴ weniger</button></div>` : ""}`) : ""}
     ${topics.length ? feelHead("wd", `Themen laut Wikidata <small>${topics.length}</small>`) + (feelFold("wd") ? "" : `<div class="chips ftr">${topics.map(feelChip).join("")}</div>`) : ""}
     <div id="feelOut">${feelOutHTML()}</div>`;
-  feelWatchEnd();
+  feelWatchEnd(); jarSync(f);
+}
+// 🫙 Einmachglas: die Titel des Haufens als Kugeln. Neue fallen hinein, antippen schüttelt. Starkes Gefühl = größere Kugel.
+const JAR = { B: [], id: null, cv: null, raf: 0, shake: 0, calm: 0, img: new Map() };
+function jarSync(f) {
+  const box = $("#feelJar"); if (!box || !fx("jar") || !f.items.length) { if (box) box.remove(); return; }
+  if (!JAR.cv) { JAR.cv = document.createElement("canvas"); JAR.cv.setAttribute("aria-label", "Einmachglas mit deinen Titeln, antippen schüttelt"); JAR.cv.addEventListener("click", () => { if (isRM()) return; JAR.shake = .7; JAR.B.forEach(b => { b.vy = -260 - Math.random() * 240; b.vx = (Math.random() - .5) * 420; }); buzz([10, 40, 10]); jarGo(); }); }
+  box.append(JAR.cv); const W = JAR.cv.clientWidth || 360, H = 210, q = Math.min(2, devicePixelRatio || 1); if (JAR.W !== W) { JAR.W = W; JAR.cv.width = W * q; JAR.cv.height = H * q; } JAR.H = H; JAR.q = q;
+  if (JAR.id !== f.id) { JAR.id = f.id; JAR.B = []; } const l = f.items.slice(-24), base = Math.min(27, Math.sqrt(170 * 130 * .62 / l.length / Math.PI)), keys = new Set(l.map(x => keyOf(x.type, x.id))); JAR.B = JAR.B.filter(b => keys.has(b.k)); let n = 0;
+  l.forEach(x => { const k = keyOf(x.type, x.id), r = base * (feelW(x) > 1 ? 1.22 : feelW(x) < 1 ? .76 : 1); let b = JAR.B.find(y => y.k === k); if (b) { b.r = r; return; } b = { k, r, x: W / 2 + (Math.random() - .5) * 70, y: -30 - n++ * 34, vx: 0, vy: 40, a: 0 }; JAR.B.push(b);
+    if (x.poster) { let im = JAR.img.get(x.poster); if (!im) { im = new Image(); im.src = IMG + imgSz("w92") + x.poster; im.onload = () => jarGo(); JAR.img.set(x.poster, im); } b.im = im; } });
+  if (isRM()) { for (let i = 0; i < 400; i++) jarStep(.012, 0); jarPaint(0); return; } jarGo();
+}
+function jarGo() { JAR.calm = 0; if (JAR.raf) return; let l = 0; const f = t => { JAR.raf = 0; if (!JAR.cv?.isConnected || !$("#feelDlg").open) return; const dt = Math.min(.033, (t - (l || t - 16)) / 1000); l = t; if (topDialog() !== $("#feelDlg")) { JAR.raf = requestAnimationFrame(f); return; } JAR.shake = Math.max(0, JAR.shake - dt); const s = JAR.shake ? Math.sin(JAR.shake * 42) * JAR.shake * 13 : 0; let m = 0; for (let k = 0; k < 3; k++) m = Math.max(m, jarStep(dt / 3, s)); jarPaint(s); JAR.calm = m < 26 && !JAR.shake ? JAR.calm + dt : 0; if (JAR.calm < .5) JAR.raf = requestAnimationFrame(f); }; JAR.raf = requestAnimationFrame(f); }
+function jarStep(d, s) {
+  const B = JAR.B, L = JAR.W / 2 - 88 + s, R = JAR.W / 2 + 88 + s, U = JAR.H - 8; let m = 0;
+  for (const b of B) { b.vy += 1300 * d; b.x += b.vx * d; b.y += b.vy * d; b.a += b.vx / b.r * d; if (b.x < L + b.r + 4) { b.x = L + b.r + 4; b.vx = Math.abs(b.vx) * .4; } if (b.x > R - b.r - 4) { b.x = R - b.r - 4; b.vx = -Math.abs(b.vx) * .4; } if (b.y > U - b.r - 4) { b.y = U - b.r - 4; b.vy *= -.32; b.vx *= .94; } m = Math.max(m, Math.abs(b.vx) + Math.abs(b.vy)); }
+  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) { const a = B[i], b = B[j], X = b.x - a.x, Y = b.y - a.y, l = Math.hypot(X, Y) || .1, u = a.r + b.r - l; if (u <= 0) continue; const nx = X / l, ny = Y / l; a.x -= nx * u / 2; a.y -= ny * u / 2; b.x += nx * u / 2; b.y += ny * u / 2; const v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; if (v < 0) { const q = v * .6; a.vx += nx * q; a.vy += ny * q; b.vx -= nx * q; b.vy -= ny * q; } } return m;
+}
+function jarPaint(s) {
+  const x = JAR.cv.getContext("2d"), W = JAR.W, H = JAR.H, l = W / 2 - 88, r = W / 2 + 88, o = 22, u = H - 8; x.setTransform(JAR.q, 0, 0, JAR.q, 0, 0); x.clearRect(0, 0, W, H);
+  for (const b of JAR.B) { x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.beginPath(); x.arc(0, 0, b.r, 0, 7); x.fillStyle = "#39415a"; x.fill(); x.save(); x.clip(); if (b.im?.complete && b.im.naturalWidth) x.drawImage(b.im, -b.r, -b.r * 1.25, b.r * 2, b.r * 3); x.restore(); x.lineWidth = 2; x.strokeStyle = "#ffffffcc"; x.stroke(); x.restore(); }
+  x.save(); x.translate(s, 0); x.lineJoin = x.lineCap = "round"; x.fillStyle = "rgba(150,220,255,.08)"; x.strokeStyle = "#bfe9ffcc"; x.lineWidth = 3.5; x.beginPath(); x.moveTo(l + 16, o - 14); x.quadraticCurveTo(l, o, l, o + 22); x.lineTo(l, u - 20); x.quadraticCurveTo(l, u, l + 20, u); x.lineTo(r - 20, u); x.quadraticCurveTo(r, u, r, u - 20); x.lineTo(r, o + 22); x.quadraticCurveTo(r, o, r - 16, o - 14); x.fill(); x.stroke(); x.beginPath(); x.moveTo(l + 9, o - 15); x.lineTo(r - 9, o - 15); x.lineWidth = 6; x.stroke(); x.strokeStyle = "#ffffff66"; x.lineWidth = 6; x.beginPath(); x.moveTo(l + 14, o + 30); x.lineTo(l + 14, u - 46); x.stroke(); x.restore();
 }
 const feelCard = r => `<div class="fcard" data-fk="${r.o.it.k}">${cardHTML(r.o.it, r.info, `<div class="alwhy">${feelWhy(r)}</div>`)}<div class="fbtn"><button data-fe="plus" title="Passt – auf den Haufen">＋ passt</button><button data-fe="minus" title="Passt nicht – nicht mehr zeigen">−</button></div></div>`;
 const feelNegHTML = () => { const l = [...(FE.ctx?.neg?.values() || [])].filter(x => x.c > 1).sort((a, b) => b.c - a.c).slice(0, 5); return l.length ? `<div class="help">↓ Rutscht nach unten, weil du es öfter mit − aussortiert hast: ${l.map(x => `${esc(x.label)} ${x.c}×`).join(" · ")}</div>` : ""; };
@@ -9840,15 +10031,25 @@ function fogStart() {
   const rnd = i => { const v = Math.sin(i * 127.1) * 43758.5; return v - Math.floor(v); }, puffs = []; let n = 0;
   map.querySelectorAll(".fgc").forEach(b => { const r = b.getBoundingClientRect(), x = FG.cells.get(b.dataset.fg); for (let i = 0; i < 3; i++) { n++; puffs.push({ x: r.left - box.left + r.width * (.15 + .7 * rnd(n)), y: r.top - box.top + r.height * (.15 + .7 * rnd(n + .5)), s: r.width * (1.1 + rnd(n + .3) * .9), p: rnd(n + .7) * 6.3, v: .25 + rnd(n + .9) * .4, c: x }); } });
   const ctx = cv.getContext("2d"), sp = fogSprite(), still = isRM() || !fx("motion"); let last = 0;
-  puffs.forEach(p => p.a = p.c.shown ?? 1 - p.c.clear);
+  puffs.forEach(p => p.a = p.c.shown ?? 1 - p.c.clear); FG.puffs = still ? [] : puffs; map.classList.toggle("wipe", !still && fx("wipe"));
   const draw = t => {
     if (!cv.isConnected || !$("#fogDlg").open) return; FG.raf = requestAnimationFrame(draw); if (t - last < 40 || document.hidden || (last && topDialog() !== $("#fogDlg"))) return; last = t;
     ctx.clearRect(0, 0, cv.width, cv.height); const k = t / 1000;
-    for (const p of puffs) { const goal = p.c.id === FG.sel ? .05 : 1 - p.c.clear; p.a += (goal - p.a) * (still ? 1 : .09); if (p.a < .04) continue; const dx = still ? 0 : Math.sin(k * p.v + p.p) * 7, dy = still ? 0 : Math.cos(k * p.v * .8 + p.p) * 4, s = p.s * (p.c.id === FG.sel ? 1.5 : 1); ctx.globalAlpha = Math.min(.75, p.a * p.a * .8); ctx.drawImage(sp, p.x + dx - s / 2, p.y + dy - s / 2, s, s); }
+    for (const p of puffs) { const goal = p.c.id === FG.sel ? .05 : 1 - p.c.clear; p.a += (goal - p.a) * (still ? 1 : .09); if (p.w) { p.ox += p.vx; p.oy += p.vy; p.vx *= .9; p.vy *= .9; if (t > p.wt) { p.w = Math.max(0, p.w - .02); p.ox *= .95; p.oy *= .95; } } const pa = p.a * (1 - (p.w || 0)); if (pa < .04) continue; const dx = still ? 0 : Math.sin(k * p.v + p.p) * 7, dy = still ? 0 : Math.cos(k * p.v * .8 + p.p) * 4, s = p.s * (p.c.id === FG.sel ? 1.5 : 1); ctx.globalAlpha = Math.min(.75, pa * pa * .8); ctx.drawImage(sp, p.x + (p.ox || 0) + dx - s / 2, p.y + (p.oy || 0) + dy - s / 2, s, s); }
     if (still) cancelAnimationFrame(FG.raf);
   };
   FG.raf = requestAnimationFrame(draw);
 }
+(() => {   // Finger pustet den Nebel weg: er treibt in Wischrichtung davon und zieht nach ein paar Sekunden wieder zu
+  const m = $("#fogMap"); let l = null; const end = () => { l = null; };
+  m.addEventListener("pointerdown", e => { if (m.classList.contains("wipe")) l = [e.clientX, e.clientY]; });
+  m.addEventListener("pointermove", e => {
+    if (!l || !FG.puffs) return; const b = m.getBoundingClientRect(), dx = e.clientX - l[0], dy = e.clientY - l[1], d = Math.hypot(dx, dy); if (d < 3) return; const n = Math.ceil(d / 12), t = performance.now();
+    for (const p of FG.puffs) for (let i = 1; i <= n; i++) { const q = Math.hypot(p.x + (p.ox || 0) - (l[0] + dx * i / n - b.left), p.y + (p.oy || 0) - (l[1] + dy * i / n - b.top)); if (q > 46) continue; p.w = Math.min(1, (p.w || 0) + (1 - q / 46) * .75); p.wt = t + 4500; p.ox ||= 0; p.oy ||= 0; p.vx = (p.vx || 0) * .6 + dx / d * 2.4; p.vy = (p.vy || 0) * .6 + dy / d * 2.4; break; }
+    l = [e.clientX, e.clientY];
+  });
+  m.addEventListener("pointerup", end); addEventListener("pointerup", end); m.addEventListener("pointercancel", end);
+})();
 async function fogOpen(id) {
   const x = FG.cells.get(id); if (!x) return; FG.sel = id; const run = ++FG.run, name = FOG_G.find(g => g[0] === x.g)[1], box = $("#fogInfo");
   $$("#fogMap .fgc").forEach(b => b.classList.toggle("on", b.dataset.fg === id)); buzz(10); if (isRM() || !fx("motion")) fogStart();
@@ -10270,7 +10471,7 @@ function spOpen(title, o = {}) {
 }
 function spCam(ease) {
   const w = $("#spWorld");
-  w.classList.toggle("ease", !!ease); w.classList.toggle("far", !!SP.many && SP.cam.s < .75);
+  w.classList.toggle("ease", !!ease); w.classList.toggle("far", !!SP.many && SP.cam.s < (SP.o.farS || .75));
   w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`;
 }
 // n: {id, x, y, r, html, cls, m?, fixed?, g? (eigene Schwerkraft), q? (Abstoßung)}
@@ -10357,10 +10558,10 @@ function spRender() {
   SP.o.render?.();
 }
 // Alles ins Bild holen
-function spFit(pad = 30, maxS = 1.6) {
+function spFit(pad = 30, maxS = 1.6, list = SP.nodes) {
   if (!SP.nodes.length) return; const st = $("#spStage"); if (st.clientWidth) { SP.W = st.clientWidth; SP.H = st.clientHeight; }   // Textzeilen darunter ändern die Höhe
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-  SP.nodes.forEach(n => { x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r); y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r + 14); });
+  list.forEach(n => { x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r); y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r + 14); });
   const s = Math.min(maxS, (SP.W - pad * 2) / Math.max(1, x1 - x0), (SP.H - pad * 2) / Math.max(1, y1 - y0));
   SP.cam = { s, x: -(x0 + x1) / 2 * s, y: -(y0 + y1) / 2 * s }; spCam(true);
 }
@@ -10369,7 +10570,7 @@ function spSettle(n = 120) { if (SP.o.step) return; for (let i = 0; i < n; i++) 
 function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="small x" data-spa="popx">✕</button>` + html; p.hidden = false; p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
 // Bedienung: Knoten ziehen (Schwung beim Loslassen), Hintergrund verschieben, zwei Finger zoomen, Mausrad zoomt
 (() => {
-  const st = $("#spStage"); ["pointerdown", "wheel"].forEach(v => st.addEventListener(v, () => { if (SP.o.phys) SP.fitWhenCalm = 0; }, { capture: true, passive: true }));   // wer selbst schiebt oder zoomt, behält seine Ansicht
+  const st = $("#spStage"); ["pointerdown", "wheel"].forEach(v => st.addEventListener(v, e => { if (SP.o.phys) SP.fitWhenCalm = 0; if (v === "pointerdown") SP.dn = [e.clientX, e.clientY]; }, { capture: true, passive: true }));   // wer selbst schiebt oder zoomt, behält seine Ansicht
   const world = (cx, cy) => { const r = st.getBoundingClientRect(); return { x: (cx - r.left - SP.W / 2 - SP.cam.x) / SP.cam.s, y: (cy - r.top - SP.H / 2 - SP.cam.y) / SP.cam.s }; };
   let pinch = null, pan = null, longT = 0;
   st.addEventListener("pointerdown", e => {
@@ -10754,16 +10955,22 @@ function galBuild() {
     n.g0 = r; n.R = R; n.ang = i * 2.39996; n.w = .22 / Math.pow(R / 100, 1.5) * (i % 5 === 3 ? -1 : 1) * .5;
     n.x = Math.cos(n.ang) * R; n.y = Math.sin(n.ang) * R;
   });
+  g.sel = null; SP.many = fx("front") && list.length > 8; SP.o.farS = 1.7;   // viele Serien: Namen erst beim Hineinzoomen oder Antippen
   spRender(); spFit(10, 1.5);
   $("#spStatus").innerHTML = list.length ? `Größe = Folgenzahl · Ring = dein Fortschritt · je weiter draußen, desto länger nicht mehr geschaut · antippen = weiter schauen` : "Alles fertig geschaut 🎉 – mit „＋ auch fertige“ siehst du sie trotzdem.";
   spKick();
 }
 function galStep(dt) {
-  if (!galaxy || galaxy.paused) return;
-  for (const n of SP.nodes) if (n.R && n !== SP.drag?.n) { n.ang += n.w * dt; n.x = Math.cos(n.ang) * n.R; n.y = Math.sin(n.ang) * n.R * .92; }
+  if (!galaxy) return; const g = galaxy, s = SP.cam.s; if (g.sel && $("#spPop").hidden) galFront(null); g.slow = (g.slow || 0) + ((g.sel ? 1 : 0) - (g.slow || 0)) * Math.min(1, dt * 6);
+  const go = g.paused ? 0 : 1 - g.slow, X = -SP.cam.x / s, Y = (-SP.cam.y - SP.H * .16) / s;
+  for (const n of SP.nodes) if (n.R && n !== SP.drag?.n) {
+    n.ang += n.w * dt * go; const ox = Math.cos(n.ang) * n.R, oy = Math.sin(n.ang) * n.R * .92, was = n.z || 0; n.z = isRM() ? (n === g.sel ? 1 : 0) : was + ((n === g.sel ? 1 : 0) - was) * Math.min(1, dt * 7); if (n.z < .002) n.z = 0;
+    n.x = ox + (X - ox) * n.z; n.y = oy + (Y - oy) * n.z; if (n.z || was) { n.el.style.setProperty("--z", (1 + (Math.max(1, 72 / s / n.r) - 1) * n.z).toFixed(3)); n.el.style.setProperty("--s", s.toFixed(3)); }
+  }
 }
+function galFront(n) { galaxy.sel = n; SP.nodes.forEach(m => { m.el.classList.toggle("vorn", m === n); m.el.classList.toggle("weg", !!n && m !== n && !!m.R); }); }
 function galTap(n) {
-  const r = n.g0;
+  const r = n.g0; if (r && fx("front")) { if (galaxy.sel === n) { $("#spPop").hidden = true; galFront(null); return; } galFront(n); }
   if (!r) { n.el.classList.remove("boing"); void n.el.offsetWidth; n.el.classList.add("boing"); return; }
   const days = Math.round((Date.now() - r.last) / 86400000);
   spPop(`<div class="spp">${r.poster ? `<img src="${IMG}${imgSz("w185")}${esc(r.poster)}" alt="">` : ""}<div><b>${esc(r.title)}</b>
@@ -10843,7 +11050,7 @@ async function openUniverse() {
   await uniBuild(me);
 }
 async function uniBuild(me) {
-  me.pos ||= new Map(); SP.nodes.forEach(n => me.pos.set(n.id, [n.x, n.y])); delete SP.o.step; $$("#spWorld .unihole").forEach(x => x.remove());   // gleiche Titel starten dort, wo sie waren
+  uniStars(null); me.pos ||= new Map(); SP.nodes.forEach(n => me.pos.set(n.id, [n.x, n.y])); delete SP.o.step; $$("#spWorld .unihole").forEach(x => x.remove());   // gleiche Titel starten dort, wo sie waren
   [...SP.nodes].forEach(spDel); spClearLinks(); $("#spNodes").querySelectorAll(".unil").forEach(x => x.remove());
   const all = Object.values(seen).filter(s => me.ty === "all" || s.type === me.ty)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0));
@@ -10906,7 +11113,16 @@ async function uniTips(me) {
   });
   if (uni === me) { SP.fitWhenCalm = performance.now(); spKick(); }
 }
+// Sternbild: die Titel einer Person nacheinander verbinden, immer zum nächstgelegenen weiter
+function uniStars(hub) {
+  if (!uni) return; (uni.stars || []).forEach(l => l.el.remove()); uni.stars = []; SP.nodes.forEach(n => n.el.classList.remove("stl")); if (!hub || !fx("stars")) return;
+  const rest = hub.ts.map(t => SP.byId.get(t.k)).filter(Boolean).sort((a, b) => a.x - b.x), way = [rest.shift()]; if (!way[0]) return;
+  while (rest.length) { const a = way[way.length - 1]; let j = 0; rest.forEach((n, i) => { if (Math.hypot(n.x - a.x, n.y - a.y) < Math.hypot(rest[j].x - a.x, rest[j].y - a.y)) j = i; }); way.push(rest.splice(j, 1)[0]); }
+  way.forEach((n, i) => { n.el.style.setProperty("--v", isRM() ? 0 : i); n.el.classList.add("stl"); if (!i) return; const e = document.createElementNS("http://www.w3.org/2000/svg", "line"); e.setAttribute("class", "stern"); e.setAttribute("pathLength", 1); e.setAttribute("stroke-width", 3); e.style.setProperty("--v", isRM() ? 0 : i - .5); $("#spLinks").append(e); uni.stars.push({ a: way[i - 1], b: n, el: e }); });
+  uniLabels(); SP.fitWhenCalm = 0; spFit(46, 1.5, way);
+}
 function uniLabels() {
+  for (const l of uni?.stars || []) { l.el.setAttribute("x1", l.a.x); l.el.setAttribute("y1", l.a.y); l.el.setAttribute("x2", l.b.x); l.el.setAttribute("y2", l.b.y); }
   if (!uni?.labels) return;
   for (const { p, el } of uni.labels) {
     const ns = p.ts.map(t => SP.byId.get(t.k)).filter(Boolean); if (!ns.length) continue;
@@ -10943,12 +11159,12 @@ function uniAct(a, b) {
   if (a === "hub") {
     const on = !b.classList.contains("on"), hub = uni.hubs[Number(b.dataset.i)];
     document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on);
-    const ks = new Set(hub.ts.map(t => t.k)); SP.nodes.forEach(n => n.el.classList.toggle("dim", on && !ks.has(n.id) && n.tipFrom !== hub));
+    const ks = new Set(hub.ts.map(t => t.k)); SP.nodes.forEach(n => n.el.classList.toggle("dim", on && !ks.has(n.id) && n.tipFrom !== hub)); uniStars(on ? hub : null); if (!on && fx("stars")) spFit(16, 1.3);
     $("#spPop").hidden = true; return;
   }
   if (a === "utips") { state.opts.uniTips = state.opts.uniTips === false; saveOpts(); uniBuild(uni); }
 }
-$("#spStage").addEventListener("pointerup", e => { if ((uni || path) && !e.target.closest(".spn")) SP.nodes.forEach(m => m.el.classList.remove("dim")); });
+$("#spStage").addEventListener("pointerup", e => { if ((uni || path) && !e.target.closest(".spn") && Math.hypot(e.clientX - (SP.dn?.[0] ?? 0), e.clientY - (SP.dn?.[1] ?? 0)) < 10) { SP.nodes.forEach(m => m.el.classList.remove("dim")); if (uni?.stars?.length) { uniStars(null); document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); } } });
 
 // 🧵 Entdeckungspfad: vom Lieblingsfilm aus durchtippen – Titel → Personen → Titel …, dein Weg leuchtet als goldene Spur.
 let path = null;
@@ -11227,6 +11443,28 @@ function renderCompass() {
     <div class="grid mini" id="compRes"></div>`;
   if (c.res.length) drawCompRes();
 }
+// Poster schubsen sich: jedes will an seinen Platz im Feld, keins liegt auf einem anderen, und dem Finger weichen sie aus
+const CM = { B: [], raf: 0, calm: 0 };
+function compMove() {
+  cancelAnimationFrame(CM.raf); CM.raf = 0; const box = $("#compDots"), F = $("#compField"); if (!box) return; const W = F.clientWidth, H = F.clientHeight, P = comp.pt, els = [...box.children], push = fx("push"); box.classList.toggle("mv", push);
+  const at = els.map(e => [parseFloat(e.style.left) / 100 * W, parseFloat(e.style.top) / 100 * H]), px = P ? (P[0] + 1) / 2 * W : W / 2, py = P ? (1 - P[1]) / 2 * H : H / 2;
+  if (fxOn("sonar") && P && els.length) { sonar(px, py, 1); els.forEach((e, i) => { const d = Math.hypot(at[i][0] - px, at[i][1] - py) / (W * .9) * 1100; e.style.animationDelay = d + "ms"; setTimeout(() => e.classList.add("ping"), d + 60); setTimeout(() => e.classList.remove("ping"), d + 330); }); }
+  if (!push) return; CM.B = els.map((e, i) => { e.style.left = e.style.top = "0"; return { e, tx: at[i][0], ty: at[i][1], x: at[i][0], y: at[i][1], vx: 0, vy: 0, r: 16 }; }); CM.W = W; CM.H = H;
+  for (let i = 0; i < 90; i++) compStep(.016); compPaint();   // schon sortiert erscheinen
+}
+function compStep(dt) {
+  const B = CM.B, P = comp.pt, fx0 = P ? (P[0] + 1) / 2 * CM.W : -99, fy0 = P ? (1 - P[1]) / 2 * CM.H : -99; let m = 0;
+  for (const b of B) { b.vx = (b.vx + (b.tx - b.x) * 26 * dt) * .86; b.vy = (b.vy + (b.ty - b.y) * 26 * dt) * .86; b.x += b.vx * dt * 8; b.y += b.vy * dt * 8; m = Math.max(m, Math.abs(b.vx) + Math.abs(b.vy)); }
+  for (let n = 0; n < 5; n++) { for (let i = 0; i < B.length; i++) { const a = B[i]; { const X = a.x - fx0, Y = a.y - fy0, l = Math.hypot(X, Y) || .1, u = a.r + (CM.hold ? 34 : 17) - l; if (u > 0) { a.x += X / l * u; a.y += Y / l * u; } } for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1, Y = b.y - a.y || (i % 2 ? .1 : -.1), l = Math.hypot(X, Y) || .1, u = a.r + b.r + 2 - l; if (u > 0) { const k = u / l * .5; a.x -= X * k; a.y -= Y * k; b.x += X * k; b.y += Y * k; } } a.x = Math.max(a.r + 1, Math.min(CM.W - a.r - 1, a.x)); a.y = Math.max(a.r + 1, Math.min(CM.H - a.r - 1, a.y)); } }
+  return m;
+}
+const compPaint = () => { for (const b of CM.B) b.e.style.translate = `${b.x.toFixed(1)}px ${b.y.toFixed(1)}px`; };
+function compKick() { CM.calm = 0; if (CM.raf || !CM.B.length || !fx("push")) return; let l = 0; const f = t => { CM.raf = 0; if (!CM.B[0]?.e.isConnected || !$("#compDlg").open) return; const o = CM.B.map(b => [b.x, b.y]); compStep(Math.min(.033, (t - (l || t - 16)) / 1000)); l = t; compPaint(); const mv = Math.max(...CM.B.map((b, i) => Math.abs(b.x - o[i][0]) + Math.abs(b.y - o[i][1]))); CM.calm = mv < .15 ? CM.calm + 1 : 0; if (CM.calm < 12) CM.raf = requestAnimationFrame(f); }; CM.raf = requestAnimationFrame(f); }
+// Echolot: Ringe laufen vom Finger los, solange gesucht wird, und einmal kräftig, wenn die Treffer da sind
+function sonar(x, y, big) {
+  const F = $("#compField"); if (!F || !fxOn("sonar")) return; const e = document.createElement("div"); e.className = "sonar"; e.style.left = x + "px"; e.style.top = y + "px"; F.append(e); const D = F.clientWidth * (big ? 1.8 : .7); let n = big ? 3 : 1; const all = n;
+  for (let i = 0; i < all; i++) { const r = document.createElement("i"); e.append(r); Object.assign(r.style, { width: D + "px", left: -D / 2 + "px", top: -D / 2 + "px" }); r.animate([{ transform: "scale(0)", opacity: .9 }, { transform: "scale(1)", opacity: 0 }], { duration: big ? 1100 : 900, delay: i * 170, fill: "both" }).onfinish = () => { if (!--n) e.remove(); }; }
+}
 function compPoint(e) {
   const f = $("#compField").getBoundingClientRect();
   const x = Math.max(-1, Math.min(1, ((e.clientX - f.left) / f.width) * 2 - 1)), y = Math.max(-1, Math.min(1, 1 - ((e.clientY - f.top) / f.height) * 2));
@@ -11234,10 +11472,11 @@ function compPoint(e) {
   const cell = Math.round(x * 6) + "," + Math.round(y * 6); if (cell !== comp.cell) { comp.cell = cell; buzz(7); }
   const m = $("#compMark"); m.hidden = false; m.style.left = (x + 1) * 50 + "%"; m.style.top = (1 - y) * 50 + "%";
   const q = MOOD_Q.reduce((b, q) => (Math.hypot(q[2] - x, q[3] - y) < Math.hypot(b[2] - x, b[3] - y) ? q : b));
+  CM.hold = true; compKick();
   $("#compHint").textContent = `${q[0]} eher ${q[1]} · ${x < -.3 ? "leicht" : x > .3 ? "schwer" : "mittel"} & ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "ausgewogen"}`;
 }
 async function findCompass() {
-  const c = comp, [px, py] = c.pt, M = MOOD[c.type], run = c.run = (c.run || 0) + 1;
+  const c = comp, [px, py] = c.pt, M = MOOD[c.type], run = c.run = (c.run || 0) + 1; c.done = 0;
   const ranked = Object.entries(M).map(([g, p]) => [Number(g), Math.hypot(p[0] - px, p[1] - py)]).sort((a, b) => a[1] - b[1]);
   const near = ranked.slice(0, 3).map(x => x[0]), far = ranked.filter(x => x[1] > 1.45).map(x => x[0]).filter(g => !near.includes(g));
   $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">Suche …</div>`;
@@ -11251,8 +11490,8 @@ async function findCompass() {
       .filter(it => it.mood && !seen[keyOf(it.type, it.id)])
       .map(it => ({ it, d: Math.hypot(it.mood[0] - px, it.mood[1] - py) - (it.vote - 6.5) * .05 }))
       .sort((a, b) => a.d - b.d).slice(0, 24).map(x => x.it);
-    drawCompRes();
-  } catch (e) { $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
+    c.done = run; drawCompRes();
+  } catch (e) { if (run === c.run) c.done = run;  $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
 }
 function drawCompRes() {
   const c = comp;
@@ -11260,13 +11499,14 @@ function drawCompRes() {
   $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
     return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
   $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
+  compMove();
 }
 (() => {
   let dragging = false, t0 = 0;
   const dlg = $("#compDlg");
   dlg.addEventListener("pointerdown", e => { if (!e.target.closest("#compField") || e.target.closest(".cdot")) return; dragging = true; t0 = Date.now(); e.target.closest("#compField").setPointerCapture(e.pointerId); compPoint(e); });
   dlg.addEventListener("pointermove", e => { if (dragging) compPoint(e); });
-  const end = () => { if (!dragging) return; dragging = false; findCompass(); };
+  const end = () => { if (!dragging) return; dragging = false; CM.hold = false; compKick(); findCompass(); const run = comp.run, f = $("#compField"), ping = () => { if (!dlg.open || comp.run !== run || comp.done === run || dragging) return; sonar((comp.pt[0] + 1) / 2 * f.clientWidth, (1 - comp.pt[1]) / 2 * f.clientHeight); setTimeout(ping, 620); }; ping(); };
   dlg.addEventListener("pointerup", end); dlg.addEventListener("pointercancel", end);
   dlg.addEventListener("click", e => {
     const t = e.target.closest("[data-ct]"); if (t) { comp.type = t.dataset.ct; comp.res = []; renderCompass(); if (comp.pt) findCompass(); return; }
@@ -11335,6 +11575,21 @@ const FX = [
   ["hole", "🕳 Schwarzes Loch: manchmal statt Staub, und im Titel-Universum", true, "p"],
   ["melt", "🫠 Poster schmelzen beim Weiterwürfeln (🎲 Zufall)", true, "p"],
   ["fly", "✈️ Poster fliegt ins Titel-Fenster", false, "p"],
+  ["fan", "🎲 Zufallsmenü klappt über der App auf", true, "k"],
+  ["grow", "🎲 Angetippte Karte wächst zum neuen Fenster (🎲-Menü, Statistik)", true, "k"],
+  ["bars", "📅 Statistik: Balken wölben sich unter dem Finger", true, "a"],
+  ["pin", "📌 Studios: Stecknadel fällt beim Anpinnen", true, "k"],
+  ["ring", "🧮 Abo-Optimierer: Ring füllt sich flüssig", true, "a"],
+  ["dock", "🧮 Abo-Optimierer: Dienste docken an", true, "a"],
+  ["warp", "🌲 Startbild: Flug ins Licht beim Antippen", true, "a"],
+  ["pack", "🎴 Sammelkarten: Packung mit neuen Karten aufreißen, mehrere werden ausgeteilt", true, "a"],
+  ["stars", "👤 Universum: Titel einer Person leuchten als Sternbild auf", true, "a"],
+  ["front", "🪐 Galaxie: angetippte Serie kommt nach vorn, Namen nur dort", true, "a"],
+  ["push", "🧭 Kompass: Poster schubsen sich, statt sich zu verdecken", true, "a"],
+  ["sonar", "🧭 Kompass: Echolot", true, "a"],
+  ["wipe", "🗺 Nebelkarte: Nebel mit dem Finger wegwischen", true, "a"],
+  ["jar", "🫙 Gefühls-Haufen: Einmachglas", true, "a"],
+  ["dzoom", "📅 Statistik: Jahrzehnt zoomt auf", true, "a"],
   ["shimmer", "⏳ Schimmernde Platzhalter beim Laden", true, "s"],
   ["confetti", "🎉 Konfetti bei fertigen Serien & Meilensteinen", true, "s"],
   ["motion", "🪄 Kleine Bewegungen: Sternenwelle, Folgen-Welle, fallende Würfel-Karten", true, "s"],
@@ -11352,7 +11607,7 @@ function renderFxSub() {
   const box = $("#fxSub"); if (!box) return;
   box.classList.toggle("off", state.opts.fx === false);
   const isOpen = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.fg)), on = f => state.opts["fx_" + f[0]] ?? f[2], row = f => `<label class="tog"><input type="checkbox" data-fx="${f[0]}" ${on(f) ? "checked" : ""}> ${f[1]}</label>`;
-  const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["s", "Sonstiges"]];
+  const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["a", "Ansichten"], ["s", "Sonstiges"]];
   box.innerHTML = `<details data-fg="m" ${isOpen.has("m") ? "open" : ""}><summary>🪄 Bewegungen &amp; Animationen ${n(mov)}</summary><div class="fxall"><button class="small" data-fxall="1">alle an</button><button class="small" data-fxall="0">alle aus</button></div>${G.map(([g, l]) => `<div class="fxh">${l}</div>${FX.filter(f => f[3] === g).map(row).join("")}`).join("")}</details>
     <details data-fg="x" ${isOpen.has("x") ? "open" : ""}><summary>🖍 Farben &amp; Zusätze ${n(col)}</summary>${col.map(row).join("")}</details>`;
 }
@@ -11641,6 +11896,169 @@ $("#colDlg").addEventListener("click", e => {
   if (b.dataset.cq === "rnd") { CQ.mode = ""; CQ.hue = Math.floor(Math.random() * 72) * 5; $("#cqHue").value = CQ.hue; } else CQ.mode = CQ.mode === b.dataset.cq ? "" : b.dataset.cq; cqPick(0);
 });
 $("#detail").addEventListener("close", () => { if ($("#colDlg").open) { const y = $("#cqScroll").scrollTop; cqPaint(true); $("#cqScroll").scrollTop = y; } });
+
+// 🌲 Startbild: Lichtung im Wald, selbst gezeichnet. Nahtlose 20-Sekunden-Schleife (jede Bewegung läuft in ganzen Runden), vier Lichtstimmungen.
+const GLADE = {   // Himmel oben, Mitte, tief · Licht hell, warm · ferne Bäume (3) · Wiese hell, mittel, dunkel · Weg · Laubtöne · Glühwürmchen
+  morgen: { sky: ["#27506b", "#6fa3a5", "#f3c9a6"], li: ["255,247,226", "255,205,160"], far: ["#b6cfc0", "#7ba69c", "#467670"], gr: ["#d8c88a", "#77a05c", "#2f6146", "#0e241e"], way: ["#fff1d0", "#dcbf94", "#93805f", "#35332b"], lv: ["#0f2624", "#173630", "#24513f", "#3c7350"], tip: ["#8fbb6a", "#d7c67a", "#f0b99a"], fly: "255,240,190", nf: 14, fl: ["#ffd9e6", "#fff3c4", "#d3e2ff"], dark: .5 },
+  tag: { sky: ["#1f5a78", "#6fb3a8", "#f4edb8"], li: ["255,254,232", "246,235,150"], far: ["#b3d6ac", "#74ab86", "#40785f"], gr: ["#dbe08a", "#7db352", "#33704a", "#0f2a20"], way: ["#fffbe0", "#e6d29c", "#a08e64", "#3b392c"], lv: ["#0f2a22", "#1a4331", "#2c6640", "#4b8d4c"], tip: ["#9fd062", "#d5e27a", "#7fbf5a"], fly: "255,250,200", nf: 10, fl: ["#ffffff", "#ffe27a", "#f7b5d4"], dark: .42 },
+  abend: { sky: ["#1a2146", "#7a4a6e", "#ffb168"], li: ["255,240,205", "255,160,80"], far: ["#c98d72", "#8a5c64", "#4e3e56"], gr: ["#e8b05e", "#7a7f45", "#2d4a3a", "#0d1a1c"], way: ["#ffe6b0", "#dba766", "#836149", "#2b2527"], lv: ["#12161f", "#1c2229", "#2a3230", "#4a4634"], tip: ["#a8793f", "#d99a4e", "#7f8a4a"], fly: "255,236,150", nf: 30, fl: ["#ffc9a0", "#ffe6a8", "#e8a8c8"], dark: .66 },
+  nacht: { sky: ["#070d22", "#17355a", "#6fa5bd"], li: ["236,248,255", "130,190,235"], far: ["#4f7f98", "#2f5670", "#1c3a51"], gr: ["#8fb8b4", "#2f6462", "#173a44", "#070f18"], way: ["#e4f4ff", "#8fb0bd", "#465f70", "#141c26"], lv: ["#060c16", "#0b1622", "#112534", "#1b3a48"], tip: ["#2f6a72", "#4b8f92", "#24505f"], fly: "226,255,150", nf: 46, fl: ["#cfe4ff", "#e6f2ff", "#b9c8ff"], dark: .74 } };
+const gladeSlot = h => h < 5 || h >= 21 ? "nacht" : h < 10 ? "morgen" : h < 17 ? "tag" : "abend";
+function gladeScene(cv, slot) {
+  const T = 20, TAU = Math.PI * 2, x = cv.getContext("2d"), P = GLADE[slot], Q = Math.min(1.75, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * Q; cv.height = H * Q;
+  const U = Math.min(W, H * .55) / 412, CX = W * .5, HY = H * .55, wind = W / 412; let sd = 11; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647, R = (a, b) => a + rnd() * (b - a), pick = l => l[rnd() * l.length | 0];
+  const mk = (m = 0) => { const k = document.createElement("canvas"); k.width = (W + m * 2) * Q; k.height = (H + m) * Q; const g = k.getContext("2d"); g.scale(Q, Q); g.translate(m, m / 2); return [k, g, m]; };
+  const grad = (g, x0, y0, x1, y1, st) => { const l = g.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, c]) => l.addColorStop(o, c)); return l; }, L = [], add = (k, d, a = 0, p = 0) => L.push({ m: k[0], o: k[2], d, a, p });
+  const way = u => { const v = Math.pow(u, 1.55); return [CX + Math.sin(u * 4.6 + .1) * W * .2 * u * (1.15 - u * .45), HY + H * .006 + v * H * .47, (3 + v * 128) * U]; };   // u 0 = Horizont, 1 = unten
+  const trunk = (g, X, Y, h, w, col, rim, side, n = 7) => {
+    const l = R(-.05, .05) * h, br = () => { g.beginPath(); g.moveTo(X - w * 1.25, Y + w * .1); g.quadraticCurveTo(X - w * .52, Y - h * .05, X - w * .42 + l * .4, Y - h * .45); g.lineTo(X - w * .26 + l, Y - h); g.lineTo(X + w * .26 + l, Y - h); g.lineTo(X + w * .42 + l * .4, Y - h * .45); g.quadraticCurveTo(X + w * .52, Y - h * .05, X + w * 1.25, Y + w * .1); g.closePath(); };
+    g.strokeStyle = g.fillStyle = col; g.lineCap = "round"; for (let i = 0; i < n; i++) { const u = R(.45, .97), s = rnd() < .5 ? -1 : 1, q = w * R(1.6, 3.6), y = Y - h * u, bx = X + l * u; g.lineWidth = w * R(.08, .18); g.beginPath(); g.moveTo(bx, y); g.quadraticCurveTo(bx + s * q * .5, y - q * .15, bx + s * q, y - q * R(.4, .9)); g.stroke(); }
+    br(); g.fill();
+    if (rim) { g.save(); br(); g.clip(); g.transform(1, 0, -l / h * .95, 1, l / h * .95 * Y, 0); const e = g.createLinearGradient(X + side * w * .5, 0, X - side * w * .3, 0); e.addColorStop(0, `rgba(${P.li[1]},.62)`); e.addColorStop(.3, `rgba(${P.li[1]},.2)`); e.addColorStop(1, `rgba(${P.li[1]},0)`); g.fillStyle = e; g.fillRect(X - w * 2, Y - h, w * 4, h); g.strokeStyle = "rgba(0,0,0,.22)"; for (let i = 0; i < 26; i++) { const a = X + R(-.5, .5) * w, y = Y - R(0, 1) * h; g.lineWidth = R(.6, 1.8) * U; g.beginPath(); g.moveTo(a, y); g.quadraticCurveTo(a + R(-3, 3), y - h * .03, a + l * .06, y - h * R(.04, .1)); g.stroke(); } g.restore(); }
+  };
+  const leaf = (g, X, Y, r, n, cols, s0 = 2, s1 = 5.4) => { for (let i = 0; i < n; i++) { const a = rnd() * TAU, d = Math.sqrt(rnd()) * r, s = R(s0, s1) * wind; g.fillStyle = pick(cols); g.beginPath(); g.ellipse(X + Math.cos(a) * d * 1.3, Y + Math.sin(a) * d * .75, s, s * .46, rnd() * TAU, 0, TAU); g.fill(); } };
+  const blade = (g, X, Y, h, col, w) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + R(-.1, .1) * h, Y - h * .6, X + R(-.45, .45) * h, Y - h); g.stroke(); };
+  const fern = (g, X, Y, r, col) => { g.strokeStyle = col; g.lineCap = "round"; for (let k = 0; k < 7; k++) { const a = -Math.PI / 2 + (k - 3) * .42 + R(-.1, .1), n = 9; let px = X, py = Y, dir = a; for (let i = 0; i < n; i++) { const st = r / n; dir += (k - 3) * .045; const nx = px + Math.cos(dir) * st, ny = py + Math.sin(dir) * st + i * .22 * U; g.lineWidth = 1.5 * U; g.beginPath(); g.moveTo(px, py); g.lineTo(nx, ny); g.stroke(); const f = r * .2 * Math.sin((i + 1.5) / n * 2.7); for (const s of [-1, 1]) { g.lineWidth = 1.7 * U; g.beginPath(); g.moveTo(nx, ny); g.lineTo(nx + Math.cos(dir + s * 1.1) * f, ny + Math.sin(dir + s * 1.1) * f); g.stroke(); } px = nx; py = ny; } } };
+  // Himmel, Licht
+  const bg = mk(), B = bg[1]; B.fillStyle = grad(B, 0, 0, 0, HY + H * .05, [[0, P.sky[0]], [.55, P.sky[1]], [1, P.sky[2]]]); B.fillRect(0, 0, W, H);
+  if (slot === "nacht") for (let i = 0; i < 90; i++) { B.fillStyle = `rgba(255,255,255,${R(.15, .8)})`; B.beginPath(); B.arc(rnd() * W, rnd() * HY * .8, R(.4, 1.1), 0, TAU); B.fill(); }
+  { const l = B.createRadialGradient(CX, HY, 0, CX, HY, H * .4); [[0, 1], [.1, .92], [.3, .45], [.65, .12], [1, 0]].forEach(([o, a]) => l.addColorStop(o, `rgba(${P.li[o < .2 ? 0 : 1]},${a})`)); B.fillStyle = l; B.fillRect(0, 0, W, H); } add(bg, .12);
+  // Ferner Wald in drei Tiefen, dazwischen Dunst
+  P.far.forEach((col, k) => { const m = mk(20), g = m[1], gap = [.07, .13, .22][k]; g.globalAlpha = [.55, .72, .9][k]; for (let i = 0; i < [30, 22, 13][k]; i++) { const s = i % 2 ? 1 : -1, X = CX + s * W * (gap + Math.pow(rnd(), .8) * (.56 - gap)); trunk(g, X, HY + H * (.012 + k * .016) + Math.abs(X - CX) * .03, H * R(.55, .8), (3.5 + k * 3.6) * U, col, 0, 0, 5); }
+    for (let i = 0; i < 40; i++) { const X = R(-.02, 1.02) * W, e = Math.abs(X - CX) / (W * .5); leaf(g, X, H * (R(-.03, .1) + e * e * .13 + k * .012), 46 * U, 34, [col], 2, 4.6); }
+    for (let i = 0; i < 16; i++) { const s = i % 2 ? 1 : -1, X = CX + s * W * (gap + .04 + rnd() * .4); leaf(g, X, HY + H * (.012 + k * .012), 20 * U, 26, [col], 1.6, 3.6); }
+    g.globalAlpha = 1; g.globalCompositeOperation = "source-atop"; g.fillStyle = grad(g, 0, HY - H * .3, 0, HY + H * .04, [[0, `rgba(${P.li[1]},0)`], [1, `rgba(${P.li[1]},${[.6, .42, .26][k]})`]]); g.fillRect(-20, 0, W + 40, H); add(m, .3 + k * .35, 1 + k, k * 1.7); });
+  // Wiese, Weg, Hirsch
+  const gm = mk(20), g = gm[1], top = X => HY + H * .004 + Math.pow(Math.abs(X - CX) / W, 2) * H * .09; g.beginPath(); g.moveTo(-20, H + 20); for (let i = -20; i <= W + 20; i += 8) g.lineTo(i, top(i) + Math.sin(i * .05) * 1.5); g.lineTo(W + 20, H + 20); g.closePath(); g.fillStyle = grad(g, 0, HY, 0, H, [[0, P.gr[0]], [.1, P.gr[1]], [.42, P.gr[2]], [1, P.gr[3]]]); g.fill();
+  g.save(); g.clip(); { const l = g.createRadialGradient(CX, HY, 0, CX, HY, W * .8); l.addColorStop(0, `rgba(${P.li[1]},.75)`); l.addColorStop(1, `rgba(${P.li[1]},0)`); g.fillStyle = l; g.fillRect(0, HY, W, W * .8);
+    g.globalAlpha = .07; for (let i = 0; i < 20; i++) { const s = i % 2 ? 1 : -1, a = CX + s * W * R(.1, .5); g.fillStyle = "#000"; g.beginPath(); g.moveTo(a, HY + H * .02); g.lineTo(a + s * 5 * U, HY + H * .02); g.lineTo(a + s * W * R(.5, .9), H); g.lineTo(a + s * W * R(.3, .5), H); g.fill(); } g.globalAlpha = 1; } g.restore();
+  g.fillStyle = grad(g, 0, HY, 0, H, [[0, P.way[0]], [.12, P.way[1]], [.45, P.way[2]], [1, P.way[3]]]); g.beginPath(); for (let i = 0; i <= 60; i++) { const p = way(i / 60); g.lineTo(p[0] - p[2] / 2 + Math.sin(i * 1.7) * p[2] * .035, p[1]); } for (let i = 60; i >= 0; i--) { const p = way(i / 60); g.lineTo(p[0] + p[2] / 2 + Math.sin(i * 1.3) * p[2] * .035, p[1]); } g.fill();
+  for (let i = 0; i < 190; i++) { const u = Math.pow(rnd(), .6), p = way(u), q = R(-.46, .46); g.fillStyle = rnd() < .5 ? `rgba(${P.li[0]},.13)` : "rgba(0,0,0,.15)"; g.beginPath(); g.ellipse(p[0] + q * p[2], p[1], p[2] * R(.015, .06), p[2] * R(.006, .02), 0, 0, TAU); g.fill(); }
+  const tuft = (X, Y, u) => { const e = Math.max(0, 1 - Math.hypot((X - CX) / W * 1.7, (Y - HY) / H * 3)); g.globalAlpha = .35 + u * .5; blade(g, X, Y, (2.5 + u * 15) * U, e > .45 ? P.gr[0] : rnd() < e + .3 ? P.gr[1] : rnd() < .5 ? P.gr[2] : P.gr[3], (.5 + u * 1.3) * U); };
+  const onWay = (X, Y) => { const u = Math.pow(Math.max(0, (Y - HY - H * .006) / (H * .47)), 1 / 1.55), p = way(Math.min(1, u)); return Math.abs(X - p[0]) < p[2] * .47; };
+  for (let i = 0; i < 2600; i++) { const u = Math.pow(rnd(), .75), Y = HY + H * .012 + u * H * .46, X = rnd() * W; if (Y > top(X) + 3 && !onWay(X, Y)) tuft(X, Y, u); }
+  for (let i = 0; i < 520; i++) { const u = Math.pow(i / 520, .8), p = way(u); tuft(p[0] + (i % 2 ? .5 : -.5) * p[2] * R(.93, 1.08), p[1] + 1, Math.pow(u, 1.55)); }   // Gras wächst über den Wegrand
+  g.globalAlpha = 1; for (let i = 0; i < 130; i++) { const u = Math.pow(rnd(), .7), Y = HY + H * .05 + u * H * .4, X = rnd() * W; if (onWay(X, Y)) continue; const s = (.9 + u * 2.4) * U, c = pick(P.fl); blade(g, X, Y, s * 4, P.gr[2], s * .4); g.fillStyle = c; g.globalAlpha = .55 + u * .4; for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; g.beginPath(); g.arc(X + Math.cos(a) * s, Y - s * 4 + Math.sin(a) * s * .7, s * .7, 0, TAU); g.fill(); } g.fillStyle = "#e9b23c"; g.beginPath(); g.arc(X, Y - s * 4, s * .5, 0, TAU); g.fill(); g.globalAlpha = 1; } add(gm, 1);
+  // Große Bäume mit Farnen, davor das Laubdach
+  const fm = mk(40), f = fm[1], big = [[.015, .84, 1.02, 31, 1], [.985, .81, 1, 27, -1], [.165, .71, .86, 13, 1], [.85, .695, .84, 11.5, -1]]; [...big].reverse().forEach(([a, b, h, w, s], i) => { trunk(f, W * a, H * b, H * h, w * U, i < 2 ? P.lv[1] : P.lv[0], 1, s); for (let k = 0; k < w * 8; k++) { const o = R(-2.1, 2.1), q = R(.3, .85) * w * U * (1.3 - Math.abs(o) * .35); blade(f, W * a + o * w * U, H * b + R(0, .5) * w * U + Math.abs(o) * 2, q, pick([P.gr[2], P.gr[3], P.lv[2]]), R(.9, 2) * U); } });
+  [[.13, .87, 62], [.9, .85, 56], [.03, .93, 80], [.99, .94, 76], [.245, .735, 26], [.775, .72, 24]].forEach(([a, b, r]) => fern(f, W * a, H * b, r * U, r > 60 ? P.lv[2] : P.lv[3])); add(fm, 4.2);
+  const lm = mk(50), l = lm[1], arch = X => { const e = Math.abs(X - CX) / (W * .5); return H * (.035 + Math.pow(e, 2.2) * .2); }; for (let i = 0; i < 74; i++) { const X = R(-.06, 1.06) * W; leaf(l, X, arch(X) * R(-.2, 1), 40 * U, 48, P.lv.slice(0, 3)); } for (let i = 0; i < 190; i++) { const X = R(0, 1) * W; leaf(l, X, arch(X) * R(.75, 1.12) + 26 * U, 12 * U, 3, [P.lv[3], ...P.tip], 1.6, 4.2); } add(lm, 5.2, 4.5, .8);
+  sd = 31; const fly = Array.from({ length: P.nf }, () => ({ X: R(.05, .95) * W, Y: HY + R(-.12, .38) * H, r: R(.8, 2) * U, a: 1 + (rnd() * 2 | 0), b: 1 + (rnd() * 3 | 0), p: rnd() * TAU, q: rnd() * TAU, k: 3 + (rnd() * 4 | 0), d: R(12, 44) * U })), dust = Array.from({ length: 46 }, () => ({ X: rnd(), Y: rnd(), r: R(.4, 1.1) * U, p: rnd() * TAU })), fall = Array.from({ length: 6 }, () => ({ X: R(.1, .9) * W, o: rnd(), p: rnd() * TAU, s: R(2.6, 4.4) * U, h: R(28, 52) * wind, c: pick(P.tip) })),
+    gras = Array.from({ length: 120 }, (_, i) => ({ X: (i / 119 * 1.1 - .05) * W + R(-5, 5), h: R(24, 70) * U * (.5 + Math.abs(i / 119 - .5) * 1.5), w: R(1.3, 3.4) * U, p: rnd(), l: R(-.3, .3), c: pick([P.lv[0], P.lv[1], P.gr[3]]) })), mist = Array.from({ length: 8 }, () => ({ X: rnd(), Y: HY + R(-.03, .17) * H, w: R(.5, .95) * W, h: R(.02, .045) * H, p: rnd() * TAU, n: 1 + (rnd() * 2 | 0), al: R(.09, .19) })), rays = Array.from({ length: 110 }, () => ({ a: rnd() * TAU, r: R(.05, 1), s: R(.6, 1.5), w: R(.6, 2.4) }));
+  const deer = (w, al) => {   // Hirsch im Gegenlicht, hebt ab und zu den Kopf
+    const s = H * .00036, X = CX + W * .15, Y = top(X) + 2, up = Math.pow(Math.max(0, Math.sin(w + .6)), .6); x.save(); x.globalAlpha = al; x.translate(X, Y); x.scale(s, s); x.fillStyle = x.strokeStyle = P.lv[1]; x.lineCap = x.lineJoin = "round";
+    x.beginPath(); x.moveTo(-34, -66); x.bezierCurveTo(-20, -76, 18, -74, 34, -70); x.bezierCurveTo(48, -66, 46, -46, 40, -40); x.bezierCurveTo(20, -34, -6, -32, -24, -36); x.bezierCurveTo(-42, -40, -44, -58, -34, -66); x.fill();
+    x.lineWidth = 6.5; for (const [a, b, c, d] of [[-31, -46, -34, -22], [-22, -40, -21, -20], [30, -46, 37, -24], [36, -50, 32, -24]]) { x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); } x.lineWidth = 4; for (const [a, b, c] of [[-36, -22, -34], [-22, -20, -23], [38, -22, 34], [31, -24, 32]]) { x.beginPath(); x.moveTo(a, b); x.lineTo(c, 0); x.stroke(); }
+    x.beginPath(); x.moveTo(40, -68); x.lineTo(50, -58); x.lineTo(43, -52); x.fill();
+    x.translate(-32, -60); x.rotate((1 - up) * -.5); x.beginPath(); x.moveTo(2, 18); x.quadraticCurveTo(-12, -16, -14, -38); x.lineTo(-30, -34); x.quadraticCurveTo(-36, -35, -34, -41); x.quadraticCurveTo(-22, -52, -8, -52); x.quadraticCurveTo(4, -44, 26, -6); x.lineTo(20, 16); x.fill(); x.beginPath(); x.ellipse(2, -52, 8, 3, -.5, 0, TAU); x.fill();
+    x.lineWidth = 2.6; for (const q of [0, 1]) { const d = q * 7; x.beginPath(); x.moveTo(-9 + d, -50); x.quadraticCurveTo(-16 + d * 2.4, -68, -8 + d * 3.2, -88); x.moveTo(-12 + d * 1.5, -62); x.lineTo(-24 + d * 1.6, -72); x.moveTo(-11 + d * 2, -72); x.lineTo(-20 + d * 3, -86); x.stroke(); } x.restore(); };
+  // t = Sekunden, z = Flug ins Licht (0 … 1): Vorne zieht schneller vorbei als hinten
+  return (t, z = 0) => {
+    const w = t / T * TAU, zz = z * z * z, S = d => 1 + zz * d * 3.4 + z * d * .05, into = d => { const s = S(d); x.setTransform(Q * s, 0, 0, Q * s, Q * (CX - CX * s), Q * (HY - HY * s)); }, lay = q => { into(q.d); x.drawImage(q.m, -q.o + Math.sin(w * 2 + q.p) * q.a, -q.o / 2 + Math.sin(w + q.p) * q.a * .25, q.m.width / Q, q.m.height / Q); };
+    x.setTransform(Q, 0, 0, Q, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; L.slice(0, 4).forEach(lay);
+    into(.6); x.globalCompositeOperation = "screen"; const pul = .74 + .08 * Math.sin(w * 2) + .04 * Math.sin(w * 5 + 1); let g = x.createRadialGradient(CX, HY, 0, CX, HY, H * .25); g.addColorStop(0, `rgba(${P.li[0]},${pul})`); g.addColorStop(.25, `rgba(${P.li[1]},${pul * .4})`); g.addColorStop(1, `rgba(${P.li[1]},0)`); x.fillStyle = g; x.fillRect(0, HY - H * .25, W, H * .5); x.globalCompositeOperation = "source-over"; lay(L[4]); if (z < .8) { into(1); deer(w, 1); }
+    into(1); x.globalCompositeOperation = "screen"; for (let i = 0; i < 6; i++) { const a = .055 + .05 * Math.sin(w * (1 + i % 3) + i * 2.1), X = W * (.24 + i * .13), s = W * (.05 + i % 3 * .025), d = W * .2; g = x.createLinearGradient(X, 0, X - d, H * .75); g.addColorStop(0, `rgba(${P.li[0]},0)`); g.addColorStop(.3, `rgba(${P.li[0]},${Math.max(0, a)})`); g.addColorStop(1, `rgba(${P.li[0]},0)`); x.fillStyle = g; x.beginPath(); x.moveTo(X - s * .4, 0); x.lineTo(X + s * .4, 0); x.lineTo(X - d + s * 1.7, H * .78); x.lineTo(X - d - s * 1.7, H * .78); x.fill(); }
+    for (const m of mist) { const X = CX + Math.sin(w * m.n + m.p) * W * .16 + (m.X - .5) * W * .9; x.save(); x.translate(X, m.Y); x.scale(m.w / 2, m.h); g = x.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(${P.li[0]},${m.al * (.75 + .25 * Math.sin(w * 2 + m.p))})`); g.addColorStop(1, `rgba(${P.li[0]},0)`); x.fillStyle = g; x.fillRect(-1, -1, 2, 2); x.restore(); }
+    for (const d of dust) { const Y = ((d.Y - t / T) % 1 + 1) % 1; x.fillStyle = `rgba(${P.li[0]},${Math.sin(Y * Math.PI) * .45 * (.6 + .4 * Math.sin(w * 4 + d.p))})`; x.beginPath(); x.arc(d.X * W + Math.sin(w * 2 + d.p) * 12, H * (.12 + Y * .62), d.r, 0, TAU); x.fill(); }
+    x.globalCompositeOperation = "source-over"; lay(L[5]);
+    into(3); for (const q of fall) { const u = (q.o + t / T) % 1, X = q.X + Math.sin(u * TAU * 3 + q.p) * q.h, k = Math.cos(u * TAU * 4 + q.p); x.save(); x.globalAlpha = Math.min(1, u * 8, (1 - u) * 8) * .85; x.translate(X, H * (.08 + u * .86)); x.rotate(Math.sin(u * TAU * 3 + q.p) * .9); x.scale(1, .3 + .7 * Math.abs(k)); x.fillStyle = q.c; x.beginPath(); x.ellipse(0, 0, q.s, q.s * .5, 0, 0, TAU); x.fill(); x.restore(); }
+    into(6); for (const b of gras) { const s = (Math.sin(w * 4 - b.X / W * 5 + b.p) * .13 + Math.sin(w * 2 - b.X / W * 3) * .1 + b.l) * b.h, Y = H + 4; x.fillStyle = b.c; x.beginPath(); x.moveTo(b.X - b.w, Y); x.quadraticCurveTo(b.X - b.w * .4 + s * .3, Y - b.h * .6, b.X + s, Y - b.h); x.quadraticCurveTo(b.X + b.w * .6 + s * .3, Y - b.h * .55, b.X + b.w, Y); x.fill(); } lay(L[6]);
+    into(2); x.globalCompositeOperation = "lighter"; for (const q of fly) { const X = q.X + Math.sin(w * q.a + q.p) * q.d, Y = q.Y + Math.sin(w * q.b + q.q) * q.d * .6, a = Math.pow(Math.max(0, Math.sin(w * q.k + q.q)), 1.6), r = q.r * 7; if (a < .02) continue; g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(255,252,220,${a})`); g.addColorStop(.16, `rgba(${P.fly},${a * .5})`); g.addColorStop(1, `rgba(${P.fly},0)`); x.fillStyle = g; x.fillRect(X - r, Y - r, r * 2, r * 2); }
+    x.setTransform(Q, 0, 0, Q, 0, 0); if (z > .02) { const M = Math.hypot(W, H) * .62, v = Math.min(1, z * 1.6); x.lineCap = "round"; for (const q of rays) { const u = (q.r + z * z * 2.4 * q.s) % 1, a = u * u * M, b = Math.min(M * 1.2, a + (10 + 260 * v * v) * u); x.strokeStyle = `rgba(${P.li[0]},${.75 * v * u})`; x.lineWidth = q.w * (.5 + u * 1.6); x.beginPath(); x.moveTo(CX + Math.cos(q.a) * a, HY + Math.sin(q.a) * a); x.lineTo(CX + Math.cos(q.a) * b, HY + Math.sin(q.a) * b); x.stroke(); } }
+    x.globalCompositeOperation = "source-over"; g = x.createRadialGradient(CX, HY, H * .24, CX, H * .52, H * .74); g.addColorStop(0, "rgba(3,6,12,0)"); g.addColorStop(1, `rgba(3,6,12,${P.dark * (1 - z)})`); x.fillStyle = g; x.fillRect(0, 0, W, H);
+    if (z > .35) { const k = (z - .35) / .65, r = H * (.05 + k * k * 1.5); g = x.createRadialGradient(CX, HY, 0, CX, HY, r); g.addColorStop(0, `rgba(${P.li[0]},${Math.min(1, k * 1.8)})`); g.addColorStop(.55, `rgba(${P.li[0]},${Math.min(1, k * 1.2)})`); g.addColorStop(1, `rgba(${P.li[1]},0)`); x.fillStyle = g; x.fillRect(0, 0, W, H); }
+  };
+}
+const GL = { raf: 0, draw: null, slot: "", t0: 0, z0: 0, last: 0 };
+function gladeDue() {
+  const m = state.opts.glade || "day", at = store.get("su_gladeat", 0), now = Date.now(); if (m === "off") return false;
+  return m === "always" || (m === "2h" ? now - at > 72e5 : new Date(at).toDateString() !== new Date(now).toDateString());
+}
+function openGlade(slot) {
+  if (!slot) store.set("su_gladeat", Date.now()); GL.slot = slot || gladeSlot(new Date().getHours()); const d = $("#gladeDlg"); d.classList.remove("bye", "fly"); raiseDlg(d);
+  try { GL.draw = gladeScene($("#gladeCv"), GL.slot); } catch { d.close(); return; } GL.t0 = performance.now(); GL.z0 = GL.last = 0; cancelAnimationFrame(GL.raf); if (isRM()) { GL.draw(3); return; }
+  const f = n => {
+    if (!d.open || !GL.draw) return; GL.raf = requestAnimationFrame(f); if (document.hidden || !GL.z0 && n - GL.last < 30) return; GL.last = n;
+    const z = GL.z0 ? Math.min(1, (n - GL.z0) / 1250) : 0; GL.draw((n - GL.t0) / 1000, z); if (z >= 1) gladeEnd();
+  }; GL.raf = requestAnimationFrame(f);
+}
+function gladeEnd() {
+  const d = $("#gladeDlg"); if (d.classList.contains("bye")) return; cancelAnimationFrame(GL.raf); d.classList.add("bye");
+  if (!isRM()) $("#grid").animate([{ transform: "scale(.94)", opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 600, easing: "cubic-bezier(.2,.8,.3,1)" }); setTimeout(() => { if (d.open && d.classList.contains("bye")) d.close(); }, isRM() ? 60 : 460);
+}
+$("#gladeDlg").addEventListener("click", () => { if (GL.z0 || $("#gladeDlg").classList.contains("bye")) return; if (!fxOn("warp")) { gladeEnd(); return; } GL.z0 = performance.now(); buzz(15); $("#gladeDlg").classList.add("fly"); });
+$("#gladeDlg").addEventListener("close", () => setTimeout(() => { if ($("#gladeDlg").open) return; cancelAnimationFrame(GL.raf); GL.draw = null; const c = $("#gladeCv"); c.width = c.height = 1; $("#gladeDlg").classList.remove("bye", "fly"); }, 50));
+addEventListener("resize", () => { if ($("#gladeDlg").open && GL.draw && !GL.z0) { GL.draw = gladeScene($("#gladeCv"), GL.slot); if (isRM()) GL.draw(3); } });
+$("#optGlade").addEventListener("change", e => { state.opts.glade = e.target.value; saveOpts(); });
+$("#secLook").addEventListener("click", e => { const b = e.target.closest("[data-glade]"); if (b) openGlade(b.dataset.glade); });
+
+// Angetippte Farbkarte wächst zum Fenster, das sie öffnet
+document.addEventListener("click", e => {
+  const b = e.target.closest?.(".decide [data-dec], .storybtn"); if (!b || !fxOn("grow")) return; const was = topDialog(), r = b.getBoundingClientRect(), cs = getComputedStyle(b), bg = cs.background, name = b.querySelector("b")?.textContent || "", ico = b.querySelector("span")?.textContent || ""; let n = 0;
+  const go = () => {
+    const d = topDialog(); if (!d || d === was || d.id === "decideDlg") { if (n++ < 12) requestAnimationFrame(go); return; }
+    const t = d.getBoundingClientRect(), g = topEl("grow", ""); g.style.background = bg; g.innerHTML = `<b><i>${esc(ico)}</i>${esc(name)}</b>`; const px = (q, m) => ({ left: q.left + "px", top: q.top + "px", width: q.width + "px", height: q.height + "px", borderRadius: m }), o = { duration: 380, easing: "cubic-bezier(.35,1.1,.4,1)", fill: "forwards" };
+    g.querySelector("b").animate([{ transform: "none" }, { transform: `translate(${Math.max(0, t.width / 2 - 110)}px,${t.height * .36}px) scale(1.35)` }], o); g.animate([px(r, "14px"), px(t, cs.borderRadius)], o).onfinish = () => { g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 230, fill: "forwards" }).onfinish = () => g.remove(); };
+  }; setTimeout(go, 0);
+}, true);
+
+// 🎴 Packung: neue Karten warten hier, bis sie aufgerissen werden (höchstens fünf je Packung). In der Sammlung sind sie sofort.
+const PK = { list: [], demo: false, busy: false };
+const packCards = () => { const m = new Map(cardList().map(c => [c.id, c])); return packQ.map(id => m.get(id)).filter(Boolean); };
+function packBar() { const b = $("#packBar"); if (!b) return; const n = fx("pack") ? packCards().length : 0; b.innerHTML = n ? `<button class="packbtn" data-pack="1"><i>🎴</i><span><b>${n === 1 ? "Eine neue Karte" : n + " neue Karten"}</b><small>Packung aufreißen</small></span></button>` : ""; }
+function openPack(demo) {
+  const all = cardList(), src = demo ? shuffle([...all]).slice(0, 15) : packCards(); if (demo) { const h = shuffle(all.filter(c => c.holo))[0]; if (h && !src.some(c => c.holo)) src[0] = h; }
+  if (!src.length) { toast(demo ? "Noch keine Karten da – markiere erst ein paar Titel als gesehen." : "Keine ungeöffnete Packung da."); return; }
+  PK.demo = !!demo; PK.packs = []; for (let i = 0; i < src.length; i += 5) PK.packs.push(src.slice(i, i + 5));
+  if (PK.packs.length > 1) packTable(); else packShow(PK.packs[0]);
+}
+const pkTop = t => `<div class="pktop"><button class="dback" data-dclose title="Zurück">←</button><b>${t}</b></div>`;
+// Mehrere Packungen: in Ruhe austeilen, eine aussuchen
+function packTable() {
+  const l = PK.packs.slice(0, 9), rest = PK.packs.length - l.length; PK.busy = true;
+  $("#pkBox").innerHTML = pkTop(`🎴 ${PK.packs.length} Packungen${PK.demo ? " zum Ausprobieren" : ""}`) + `<div class="pkst"><div class="pkt">${l.map((p, i) => `<button class="pkm" data-pk="${i}" aria-label="Packung ${i + 1} mit ${p.length} Karten"><span class="v"><i>🃏</i><b>${p.length}</b></span><span class="h"></span></button>`).join("")}</div></div><p class="pkh">${rest ? `und ${rest} weitere · ` : ""}Welche zuerst?</p><div class="btnrow">${PK.demo ? "" : `<button data-pa="skip">Alle überspringen</button>`}</div>`;
+  raiseDlg($("#packDlg")); if (isRM()) return; const o = $("#pkBox").getBoundingClientRect();
+  $$("#pkBox .pkm").forEach((k, i) => { const r = k.getBoundingClientRect(), X = o.left + o.width / 2 - r.left - r.width / 2, Y = o.bottom + 20 - r.top; k.animate([{ transform: `translate(${X}px,${Y}px) rotate(${50 - i * 14}deg) rotateY(180deg)` }, { transform: "translate(0,-6px) rotate(0deg) rotateY(180deg) scale(1.06)", offset: .55, easing: "ease-in-out" }, { transform: "translate(0,-6px) rotate(0deg) rotateY(90deg) scale(1.1)", offset: .78 }, { transform: "none" }], { duration: 1700, delay: i * 220, fill: "backwards", easing: "cubic-bezier(.2,.8,.3,1)" }); });
+}
+function packShow(l, from) {
+  Object.assign(PK, { list: l, busy: false });
+  $("#pkBox").innerHTML = pkTop(PK.demo ? "🎴 Zum Ausprobieren" : "🎴 Neue Karten") + `<div class="pkst"><div class="pkg"></div><div class="pkp" role="button" tabindex="0" aria-label="Packung aufreißen"><div class="pkb"><i>🃏</i><b>${l.length}</b><span>${l.length === 1 ? "neue Karte" : PK.demo ? "Karten" : "neue Karten"}</span></div><div class="pks"></div></div></div><p class="pkh">Oben entlangziehen oder antippen</p><div class="btnrow"></div>`;
+  raiseDlg($("#packDlg")); if (!from || isRM()) return; const p = $("#pkBox .pkp"), r = p.getBoundingClientRect(); p.animate([{ transform: `translate(${from.left + from.width / 2 - r.left - r.width / 2}px,${from.top + from.height / 2 - r.top - r.height / 2}px) scale(${from.width / r.width})` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.3,1.2,.5,1)" });
+}
+function packOpen() {
+  if (PK.busy) return; PK.busy = true; const p = $("#pkBox .pkp"), g = $("#pkBox .pkg"), cnt = cardCounts(), rm = isRM(); buzz(25);
+  if (!PK.demo) { const s = new Set(PK.list.map(c => c.id)); packQ = packQ.filter(x => !s.has(x)); store.set("su_pack", packQ); packBar(); }
+  g.innerHTML = PK.list.map((c, i) => { const r = cardRank(c.pid, cnt[c.pid] || 0); return `<div class="pkc r${r}${c.holo ? " ho" : ""}" data-pc="${i}" role="button" tabindex="0" aria-label="Karte ${i + 1} umdrehen"><div class="pki">${cardTile(c, r)}<div class="pkq">🃏</div></div></div>`; }).join("");
+  $("#pkBox .pkh").textContent = "Karten antippen"; $("#pkBox .btnrow").innerHTML = `<button data-pa="all">Alle umdrehen</button>`;
+  if (rm) { p.remove(); return; } sparks(p.querySelector(".pks"));
+  const a = p.getBoundingClientRect(), X = a.left + a.width / 2, Y = a.top + a.height / 2; p.style.animation = "none"; p.style.pointerEvents = "none"; p.querySelector(".pks").animate([{}, { transform: "translate(140px,-160px) rotate(70deg)", opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" });
+  p.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(70dvh) rotate(9deg)", opacity: 0 }], { duration: 620, delay: 120, easing: "cubic-bezier(.5,0,.9,.4)", fill: "forwards" }).onfinish = () => p.remove();
+  [...g.children].forEach((c, i) => { const b = c.getBoundingClientRect(); c.animate([{ transform: `translate(${X - b.left - b.width / 2}px,${Y - b.top - b.height / 2}px) rotate(${(i - 2) * 5}deg) scale(1.15)` }, { transform: "none" }], { duration: 1050, delay: 200 + i * 170, easing: "cubic-bezier(.3,1.15,.5,1)", fill: "backwards" }); });
+}
+async function packTurn(el) {
+  if (!el || el.dataset.on) return; el.dataset.on = 1; const c = PK.list[Number(el.dataset.pc)], st = c.holo ? 4 : Number(/r(\d)/.exec(el.className)[1]);
+  if (!isRM() && st) await el.animate(Array.from({ length: 14 }, (_, i) => ({ transform: `rotate(${(i % 2 ? 1 : -1) * i * .22 * st}deg) scale(${1 + i * .006 * st})` })), { duration: 200 + st * 170 }).finished.catch(() => {});   // je seltener, desto länger zittert sie
+  if (!el.isConnected) return; el.classList.add("auf"); buzz(st > 2 ? [20, 40, 40] : 10); if (st > 1) setTimeout(() => sparks(el), 260);
+  if (![...$$("#pkBox .pkc")].every(x => x.classList.contains("auf"))) return; const n = PK.demo ? 0 : packCards().length;
+  $("#pkBox .pkh").textContent = "Antippen zeigt die Karte groß"; $("#pkBox .btnrow").innerHTML = `${n ? `<button class="on" data-pa="next">🎴 ${n > 5 ? "Weitere Packungen" : "Nächste Packung"} (${n})</button><button data-pa="skip">Rest überspringen</button>` : PK.demo ? `<button data-pa="again">🎴 Noch eine</button>` : ""}<button data-pa="end">Fertig</button>`;
+}
+$("#pkBox").addEventListener("click", e => {
+  const m = e.target.closest("[data-pk]"); if (m) { packShow(PK.packs[Number(m.dataset.pk)], m.getBoundingClientRect()); return; }
+  const a = e.target.closest("[data-pa]")?.dataset.pa;
+  if (a === "all") { e.target.closest("button").remove(); $$("#pkBox .pkc").forEach((c, i) => setTimeout(() => packTurn(c), isRM() ? 0 : i * 260)); return; }
+  if (a === "next") { openPack(); return; } if (a === "again") { openPack(true); return; } if (a === "end") { $("#packDlg").close(); return; }
+  if (a === "skip") { packQ = []; store.set("su_pack", packQ); packBar(); $("#packDlg").close(); return; }
+  const c = e.target.closest(".pkc"); if (!c) return; if (c.classList.contains("auf")) { cardShown = PK.list; openCard(Number(c.dataset.pc)); } else packTurn(c);
+});
+$("#pkBox").addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; if (e.target.matches(".pkp")) { e.preventDefault(); packOpen(); } else if (e.target.matches(".pkc")) { e.preventDefault(); e.target.click(); } });
+(() => {   // Aufreißen: Finger oben entlangziehen, Antippen reißt von selbst
+  const box = $("#pkBox"); let g = null; const set = (p, k) => { p._k = k; p.style.setProperty("--k", k); };
+  const run = (p, to, ms, done) => { const from = p._k || 0, t0 = performance.now(); if (isRM()) { set(p, to); done?.(); return; } requestAnimationFrame(function f(n) { if (!p.isConnected || g?.p === p) return; const u = Math.min(1, Math.max(0, n - t0) / ms); set(p, from + (to - from) * u); if (u < 1) requestAnimationFrame(f); else done?.(); }); };
+  box.addEventListener("pointerdown", e => { const p = e.target.closest(".pkp"); if (!p || PK.busy) return; g = { p, x: e.clientX, k: p._k || 0, w: p.offsetWidth, mv: false }; p.setPointerCapture(e.pointerId); });
+  box.addEventListener("pointermove", e => { if (!g) return; const d = Math.abs(e.clientX - g.x); if (d > 6) g.mv = true; set(g.p, Math.min(1, g.k + d / g.w)); if (Math.round(g.p._k * 12) !== g.b) { g.b = Math.round(g.p._k * 12); buzz(4); } if (g.p._k >= .95) { g = null; packOpen(); } });
+  const up = () => { if (!g) return; const { p, mv } = g; g = null; if (!mv || p._k > .45) run(p, 1, 380, packOpen); else run(p, 0, 220); }; box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+})();
+document.addEventListener("click", e => { if (e.target.closest("[data-pack]")) openPack(); }); $("#packTry").addEventListener("click", () => openPack(true));
 
 let flyFrom = null;
 function flyPrep(card) {
@@ -12170,6 +12588,12 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.24": ["🌲 Startbild: eine Lichtung, einmal am Tag, passend zur Tageszeit. Antippen fliegt ins Licht",
+           "🎴 Neue Sammelkarten kommen in Packungen: austeilen, aufreißen, umdrehen",
+           "🎲 Menü klappt am Würfel auf, die angetippte Karte wächst zum Fenster",
+           "🌫 Szenen-Strom: zweite Ansicht „vorbeiziehen“ · 🖼 Posterwand: 🔎 Lupe",
+           "🧮 Abo-Optimierer: Dienste antippen und sehen, wie viel der Merkliste sie abdecken",
+           "🪄 Dazu Kompass, Nebelkarte, Einmachglas, Galaxie, Universum, Zeitstrahl und 📌 Studios – alles einzeln abschaltbar"],
   "4.23": ["🌌 Titel-Universum entwirrt: Titel stoßen sich ab und bilden Inseln · 🎛 Abstand, Linien und Federung einstellbar · 🕳 sortiert neu",
            "🪄 Neue Bewegungen: Häkchen, Schalter, Glocke, Lupe, schmelzende Poster, Staub und manchmal ein schwarzes Loch",
            "🗂 Beim Runterscrollen bleibt eine kleine Leiste mit deinen Filtern, antippen klappt sie auf",
@@ -13005,9 +13429,9 @@ function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
   return `<div class="goall">
     <h4>Reiter</h4>
-    ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts", "studio")}
-    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards")}
-    ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand", "seen")}
+    ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts · lange drücken = 📌 anpinnen", "studio")}
+    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards")}${R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🃏 Sammelkarten", "cards")}
+    ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand mit 🔎 Lupe, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand mit 🔎 Lupe", "seen")}
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
@@ -13015,10 +13439,10 @@ function allAtGlanceHTML() {
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
-    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
+    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
     <h4>Extra-Fenster</h4>
-    ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
+    ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti")}
     ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
     <h4>Im Titel-Fenster</h4>
     ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
@@ -13027,7 +13451,7 @@ function allAtGlanceHTML() {
     <h4>Lange drücken</h4>
     ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
     <h4>Einstellungen</h4>
-    ${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
+    ${R("🌲 Startbild", "⚙ → 🎨 Farbe &amp; App-Symbol – wie oft es kommt, und zum Ansehen")}${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
   </div>`;
 }
 function openHelp() {
@@ -13500,13 +13924,18 @@ function runShortcut() {
   localStorage.setItem("su_lastver", VERSION);
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
+  if (!goDlg && bare && lastVer === VERSION && gladeDue() && !topDialog()) openGlade();
   try { await Promise.all([loadAllProviders(), loadGenres().catch(() => {})]); } catch (e) { setStatus(errorText(e), true); return; }
   saveOpts();
   renderNav();
   loadView(true);
   setTimeout(() => checkNews(), 2500);
 })();
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkNews(); });
+let hidAt = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") { hidAt = Date.now(); return; } checkNews();
+  if (hidAt && Date.now() - hidAt > 30 * 6e4 && getKey() && !topDialog() && gladeDue()) openGlade();   // App lag länger im Hintergrund
+});
 </script>
 </body>
 </html>

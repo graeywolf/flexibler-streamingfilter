@@ -84,8 +84,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 70 | verworfen (Besitzer) | 🎙 **Deutsche Stimmen:** Synchronsprecher am Titel und eigene Stimmen-Karte | Wikidata P725 kennt sie teils (gut bei Anime/Trickfilm), TMDB nicht |
 | 71 | live (4.23) | 🌌 Titel-Universum entwirren: Abstoßung, Inseln, Regler, neu sortieren | – |
 | 72 | live (4.23) | 🗂 Filterzeilen klappen beim Scrollen zu kleiner Leiste ein | – |
-| 73 | Entwurf, wartet auf Besitzer | 🌲 Ruhiges Startbild als 20-Sekunden-Schleife: Lichtung, Weg ins Licht | – |
-| 74 | wartet auf Auswahl des Besitzers | 🪄 Bewegungs-Labor 2 (39 Effekte, nach App-Bereichen) | – |
+| 73 | live (4.24) | 🌲 Ruhiges Startbild als 20-Sekunden-Schleife: Lichtung, Weg ins Licht | – |
+| 74 | live (4.24), weitere auf Wunsch | 🪄 Bewegungs-Labor 2 (39 Effekte, nach App-Bereichen) | – |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
