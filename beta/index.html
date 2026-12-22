@@ -756,6 +756,9 @@
   svg.epcurve .epline { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1; } svg.epcurve .epsep { stroke: rgba(255,255,255,.12); stroke-dasharray: 2 3; }
   svg.epcurve .epavgl { stroke-width: 2; opacity: .55; } svg.epcurve circle.epseen { stroke: #fff; stroke-width: 1.2; } svg.epcurve circle.sel { stroke: #fff; stroke-width: 2.5; r: 5; }
   svg.epcurve .cgrid { stroke: rgba(255,255,255,.07); } svg.epcurve .cax { font-size: 9px; fill: var(--muted); }
+  #toast.undo { cursor: pointer; border-color: var(--accent); }
+  /* v4.15 Kalender */
+  #calGrid .day.has { cursor: pointer; } #calList .ce.sel { outline: 2px solid var(--accent); border-radius: 8px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1879,7 +1882,7 @@
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📅 Kalender</h2>
     <label class="tog"><input type="checkbox" id="calAuto"> Automatisch: neue Folgen &amp; Starts aus Merkliste und angefangenen Serien</label>
-    <div class="calhead"><button class="small" id="calPrev">‹</button><b id="calMonth"></b><button class="small" id="calNext">›</button></div>
+    <div class="calhead"><button class="small" id="calPrev">‹</button><b id="calMonth"></b><button class="small" id="calNext">›</button><button class="small" id="calToday" hidden>Heute</button></div>
     <div class="calgrid" id="calGrid"></div>
     <div class="callist" id="calList"></div>
     <div class="actions"><button id="calIcs" data-help="Kalenderdatei herunterladen – das Handy übernimmt die Termine in den eigenen Kalender">⬇ In Handy-Kalender (.ics)</button></div>
@@ -2160,7 +2163,7 @@ document.addEventListener("scroll", () => { const t = document.getElementById("t
 const toastTop = !!HTMLElement.prototype.showPopover;
 if (!toastTop) document.getElementById("toast").hidden = true;
 function toast(text, at) {
-  const t = $("#toast"); t.textContent = text;
+  const t = $("#toast"); t.textContent = text; t._undo = null; t.classList.remove("undo");
   t.classList.remove("at", "below"); t.style.left = t.style.top = ""; t.style.removeProperty("--ax");
   // als Popover liegt die Meldung in der obersten Ebene – auch über offenen Fenstern. Neu öffnen = wieder ganz nach vorn.
   if (toastTop) { try { t.hidePopover(); } catch {} try { t.showPopover(); } catch {} } else t.hidden = false;
@@ -2178,6 +2181,13 @@ function toast(text, at) {
   clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, at ? 6000 : 3500);
 }
 
+// 4.15: Meldung mit „↶ Rückgängig“ – Meldung antippen nimmt die Aktion zurück
+function toastUndo(text, fn) {
+  toast(text + " · ↶ antippen = rückgängig");
+  const t = $("#toast"); t._undo = fn; t.classList.add("undo");
+  clearTimeout(toastTimer); toastTimer = setTimeout(hideToast, 6000);
+}
+$("#toast").addEventListener("click", () => { const t = $("#toast"), fn = t._undo; if (!fn) return; t._undo = null; t.classList.remove("undo"); hideToast(); fn(); });
 function norm(r, type) {
   return {
     type: r.media_type || type, id: r.id, title: r.title || r.name || "",
@@ -3435,7 +3445,7 @@ async function loadWatch() {
     const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
     if (!rows.length) setStatus(ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
     else setStatus(`${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten`);
-  } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
+  } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
 }
 
 // ================= Ansicht: Gesehen =================
@@ -6674,8 +6684,14 @@ function gridClick(e) {
     e.stopPropagation();
     const [k, ss, ee] = nxok.dataset.nx.split("|"), sN = Number(ss), eN = Number(ee);
     if (!progress[k]) return;
+    const before = JSON.stringify(progress[k]), redraw = () => { if (state.view === "watch") loadWatch(); else renderHomeNext(); };
     setSeasonEps(k, sN, [...(progress[k].eps[sN] || []), eN]); saveProgress();
-    toast(`✓ S${sN}E${eN} abgehakt`); if (state.view === "watch") loadWatch(); else renderHomeNext(); return;
+    toastUndo(`✓ S${sN}E${eN} abgehakt`, () => {   // gegen Fehltipper: Fortschritt + Tagebuch-Eintrag zurück
+      progress[k] = JSON.parse(before); saveProgress();
+      for (let i = diary.length - 1; i >= 0; i--) if (diary[i].k === k && diary[i].s === sN && diary[i].e === eN) { diary.splice(i, 1); store.set("sb_diary", diary); break; }
+      toast(`↶ S${sN}E${eN} wieder offen`); redraw();
+    });
+    redraw(); return;
   }
   const nx = e.target.closest(".nx");
   if (nx) { openDetail(nx.dataset.type, Number(nx.dataset.id)); return; }
@@ -7131,7 +7147,7 @@ async function calAutoEntries() {
   return out;
 }
 async function openCalendar() {
-  if (!calMonth) { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }
+  { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }   // 4.15: startet immer beim aktuellen Monat
   $("#calAuto").checked = state.opts.calAuto !== false;
   $("#calDlg").showModal();
   $("#calList").innerHTML = "<div class='help'>Lade Termine …</div>";
@@ -7142,23 +7158,34 @@ function renderCalendar(auto) {
   $("#calDlg")._all = all;
   const y = calMonth.getFullYear(), m = calMonth.getMonth();
   $("#calMonth").textContent = calMonth.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
+  { const n = new Date(); $("#calToday").hidden = y === n.getFullYear() && m === n.getMonth(); }
   const first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7)), today = isoD(new Date());
   let html = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="wd">${w}</div>`).join("");
   for (let i = 0; i < 42; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i); const ds = isoD(d);
     if (i >= 35 && d.getMonth() !== m) break;
     const ev = all.filter(e => e.date === ds);
-    html += `<div class="day${d.getMonth() !== m ? " out" : ""}${ds === today ? " today" : ""}">${d.getDate()}<div class="dots">${ev.slice(0, 4).map(e => e.auto && e.poster ? `<i style="background-image:url('${IMG}${imgSz("w92")}${esc(e.poster)}')"></i>` : `<i class="man"></i>`).join("")}</div></div>`;
+    html += `<div class="day${d.getMonth() !== m ? " out" : ""}${ds === today ? " today" : ""}${ev.length ? " has" : ""}" data-ds="${ds}">${d.getDate()}<div class="dots">${ev.slice(0, 4).map(e => e.auto && e.poster ? `<i style="background-image:url('${IMG}${imgSz("w92")}${esc(e.poster)}')"></i>` : `<i class="man"></i>`).join("")}</div></div>`;
   }
   $("#calGrid").innerHTML = html;
   const inMonth = all.filter(e => e.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`));
-  $("#calList").innerHTML = inMonth.length ? inMonth.map(e => `<div class="ce" data-k="${esc(e.k || "")}">
+  $("#calList").innerHTML = inMonth.length ? inMonth.map(e => `<div class="ce" data-k="${esc(e.k || "")}" data-d="${esc(e.date)}">
       <span class="cd">${new Date(e.date).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}</span>
       ${e.poster ? `<img src="${IMG}${imgSz("w92")}${esc(e.poster)}" alt="">` : `<span class="ph"></span>`}
       <span><b>${esc(e.title || "")}</b><br><span class="note">${esc(e.note || "")}${e.auto ? "" : " · eigener Termin"}</span></span>
       ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`).join("")
     : "<div class='help'>Keine Termine in diesem Monat. Eigene Termine: im Titel auf 📅 tippen.</div>";
 }
+$("#calToday").addEventListener("click", () => { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); });
+// Tag mit Terminen antippen → Einträge in der Liste darunter hervorheben (anderer Monat: dorthin blättern)
+$("#calGrid").addEventListener("click", e => {
+  const d = e.target.closest(".day.has"); if (!d) return;
+  const ds = d.dataset.ds, [yy, mm] = ds.split("-").map(Number);
+  if (yy !== calMonth.getFullYear() || mm - 1 !== calMonth.getMonth()) { calMonth = new Date(yy, mm - 1, 1); renderCalendar(($("#calDlg")._all || []).filter(x => x.auto)); }
+  const hit = [...$$("#calList .ce")].filter(c => c.dataset.d === ds);
+  $$("#calList .ce.sel").forEach(c => c.classList.remove("sel")); hit.forEach(c => c.classList.add("sel"));
+  hit[0]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
 $("#calPrev").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); });
 $("#calNext").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); });
 $("#calAuto").addEventListener("change", async e => { state.opts.calAuto = e.target.checked; saveOpts(); renderCalendar(await calAutoEntries()); });
@@ -10186,7 +10213,8 @@ async function openWheel() {
 }
 function wheelPool() {
   const o = wheelOpts();
-  return wheel.all.filter(x => (o.type === "all" || x.w.type === o.type) && (!o.mine || mineOf(x.info).length)).map(x => x.w);
+  const L = o.list && lists.some(l => l.id === o.list) ? o.list : null;   // 4.15: nur Titel aus einer eigenen Liste
+  return wheel.all.filter(x => (o.type === "all" || x.w.type === o.type) && (!o.mine || mineOf(x.info).length) && (!L || (watch[keyOf(x.w.type, x.w.id)]?.lists || []).includes(L))).map(x => x.w);
 }
 function wheelShuffle() {
   const p = wheelPool(), o = wheelOpts();
@@ -10220,6 +10248,7 @@ function renderWheel() {
     <div class="nopts"><div class="seg" id="whType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small ${o.type === k ? "on" : ""}" data-wt="${k}">${l}</button>`).join("")}</div>
       <div class="seg">${[6, 8, 12].map(k => `<button class="small ${o.n === k ? "on" : ""}" data-wn="${k}">${k} Felder</button>`).join("")}</div></div>
     <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur auf meinen Diensten</label>
+    ${lists.length ? `<label class="tog">📂 <select id="whList"><option value="">ganze Merkliste</option>${lists.map(l => `<option value="${esc(l.id)}"${o.list === l.id ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : ""}
     ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's! 🔀 mischt neu." : `Zu wenige Titel (${n}) – Filter lockern.`}</p><div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">🔀 Neu mischen</button></div>` : `
     <div class="wheelbox"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
     <div class="help" style="text-align:center">${n > wheel.items.length ? `${wheel.items.length} von ${n} Titeln ausgelost · ` : ""}Mitte antippen zum Drehen</div>
@@ -10263,7 +10292,10 @@ $("#wheelBody").addEventListener("click", e => {
   if (t.closest('[data-wa="out"]')) { const r = wheel.res; wheel.items = wheel.items.filter(x => x !== r); wheel.res = null; renderWheel(); if (wheel.items.length >= 2) setTimeout(wheelSpin, 250); else if (wheel.items.length === 1) { wheel.res = wheel.items[0]; renderWheel(); } return; }
   const card = t.closest(".card"); if (card) openDetail(card.dataset.type, Number(card.dataset.id));
 });
-$("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
+$("#wheelBody").addEventListener("change", e => {
+  if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); }
+  if (e.target.id === "whList") { state.opts.wheel = { ...wheelOpts(), list: e.target.value || null }; saveOpts(); wheelShuffle(); }
+});
 
 const WHATSNEW = {
   "4.14": ["🃏 Neue Sortierung „👀 Bekannte Gesichter“: wen du am besten kennst, nach geschätzter Zeit mit der Person auf dem Bildschirm (Filme mit Laufzeit, Serien nach ihren Folgen und wie viel du geschaut hast)",
