@@ -1,5 +1,5 @@
 // Ideenrunde 2: 🙈 nur Ungesehene (Person), ☆ fehlende Teile merken (Filmreihe)
-const { start, fresh, check, finish } = require('./lib');
+const { start, fresh, check, finish, OUT } = require('./lib');
 (async () => {
   const { browser, page: p, errors } = await start();
   try {
@@ -39,6 +39,26 @@ const { start, fresh, check, finish } = require('./lib');
     const ds = await p.evaluate(() => [...document.querySelectorAll('#grid .card')].slice(0, 15).map(c => itemCache.get(keyOf(c.dataset.type, c.dataset.id))?.date || ''));
     const sorted = ds.every((d, i) => !i || d <= ds[i - 1]), td = new Date().toISOString().slice(0, 10);
     check('Studio: Neueste = absteigend nach Datum, nichts aus der Zukunft', sorted && ds.every(d => d && d <= td), ds.slice(0, 5).join(','));
+    // #15 Würfel ohne Wiederholung
+    await fresh(p);
+    await p.evaluate(() => { state.opts.showAll = true; state.opts.rndTime = 0; saveOpts(); openRandom(); });
+    const ids = [];
+    for (let i = 0; i < 4; i++) {
+      if (i) await p.click('#rndGo');
+      await p.waitForFunction(() => !$('#rndResult').classList.contains('busy') && $('#rndResult .card'), null, { timeout: 90000 });
+      ids.push(...await p.evaluate(() => [...document.querySelectorAll('#rndResult .card')].map(c => c.dataset.type + c.dataset.id)));
+    }
+    check('Würfel: 4× würfeln ohne Doppelte', ids.length >= 8 && new Set(ids).size === ids.length, ids.length + ' Titel, ' + new Set(ids).size + ' verschieden');
+    await p.evaluate(() => $('#rndDlg').close());
+    // #16 Ähnliche Titel: 🌐 Alle
+    await p.evaluate(() => { state.opts.recAll = false; state.opts.showAll = false; saveOpts(); openDetail('movie', 603); });
+    await p.waitForSelector('[data-act="recs"]', { timeout: 30000 }); await p.click('[data-act="recs"]');
+    await p.waitForSelector('[data-recall]', { timeout: 60000 });
+    const r1 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length }));
+    await p.click('#recBox label.tog'); await p.waitForFunction(() => document.querySelector('[data-recall]')?.checked, null, { timeout: 60000 }); await p.waitForTimeout(500);
+    const r2 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length, opt: state.opts.recAll }));
+    check('Ähnliche: Standard nur eigene, 🌐 Alle zeigt mehr (fremde abgedunkelt)', r1.dim === 0 && r2.n > r1.n && r2.dim > 0 && r2.opt === true, JSON.stringify([r1, r2]));
+    await p.screenshot({ path: OUT + '/recs-all.png' });
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
   await browser.close();

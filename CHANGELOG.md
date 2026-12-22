@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🎲 Würfeln ohne Wiederholung:** Solange das Würfel-Fenster offen ist, kommt kein Titel doppelt; ist alles durch, fängt er von vorn an.
+- **🌐 Ähnliche Titel – Alle:** Haken zeigt auch ähnliche Titel außerhalb deiner Dienste (abgedunkelt, hinten), Standard wie bisher.
 - **🆕 Studio/Sender: Beliebt ↔ Neueste:** Knopf oben schaltet die Sortierung um (nur Erschienenes, wird gemerkt).
 - Korrekturen aus Code-Prüfung: ↶-Meldung war innerhalb von Fenstern nicht antippbar (betraf auch „Als Nächstes“); Universum-Titel werden vor dem Merken mit Titel und Poster geladen.
 - **🙈 Nur Ungesehene im Personen-Fenster:** Haken blendet gesehene Titel aus (gilt für alle Personen, wird gemerkt), die Zeile darunter nennt, wie viele ausgeblendet sind.

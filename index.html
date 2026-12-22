@@ -4057,10 +4057,14 @@ async function showRecs() {
   const recs = (d.recommendations?.results || []).slice(0, 20).map(r => norm(r, type));
   const infos = await Promise.all(recs.map(it => titleProviders(it.type, it.id).catch(() => null)));
   if (detailKey !== k) return;
-  const rows = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => mineOf(r.info).length && !seen[keyOf(r.it.type, r.it.id)]);
-  box.innerHTML = rows.length
+  box._k = k;
+  const all = !!state.opts.recAll, base = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => !seen[keyOf(r.it.type, r.it.id)]);
+  const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌐 Alle = auch fremde (abgedunkelt, hinten)
+  const nOther = base.length - base.filter(r => mineOf(r.info).length).length;
+  const tog = `<label class="tog" data-help="Auch ähnliche Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt) – wird gemerkt"><input type="checkbox" data-recall ${all ? "checked" : ""}> 🌐 Alle${!all && nOther ? ` (+${nOther})` : ""}</label>`;
+  box.innerHTML = `<div class="btnrow">${tog}</div>` + (rows.length
     ? `<div class="grid mini">${rows.map(r => cardHTML(r.it, r.info)).join("")}</div>`
-    : "<div class='help'>Keine ähnlichen Titel auf deinen Diensten gefunden.</div>";
+    : `<div class='help'>Keine ähnlichen Titel ${all ? "gefunden" : "auf deinen Diensten gefunden"}.</div>`);
 }
 
 let dirty = false;
@@ -4074,6 +4078,8 @@ $("#detail").addEventListener("click", e => {
     state.opts.careerSrc = rs.dataset.rsrc; saveOpts(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = rs.dataset.rsrc;
     toast(`Bewertungsquelle: ${{ tmdb: "TMDB", imdb: "IMDb", rt: "🍅 Rotten Tomatoes" }[rs.dataset.rsrc]} – gilt auch für die Karriere-Kurve`, rs); return;
   }
+  const ra = e.target.closest("[data-recall]");
+  if (ra) { state.opts.recAll = ra.checked; saveOpts(); if ($("#recBox")._k === detailKey) showRecs(); return; }
   if (e.target.closest("[data-collmiss]")) { const k0 = detailKey; merkMissing($("#collBox")._parts || [], () => { if (detailKey === k0 && $("#collBox").innerHTML) showCollection(); }); return; }
   const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
@@ -5857,7 +5863,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ================= Zufall: nur „Wie viel Zeit?“ und 3 Vorschläge =================
-async function rollDice() {
+async function rollDice(_again) {
   const status = $("#rndStatus"), out = $("#rndResult");
   out.classList.add("busy"); status.textContent = "Würfle …";
   const t = state.opts.rndTime;
@@ -5883,15 +5889,17 @@ async function rollDice() {
       const pages = Math.min(first.total_pages || 1, 15);
       const page = 1 + Math.floor(Math.random() * pages);
       const data = page === 1 ? first : await tmdb(s.path, { ...s.params, page });
-      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !langOut(it));
+      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !RND_SHOWN.has(keyOf(it.type, it.id)) && !langOut(it));
       for (const it of cands.slice(0, 8)) {
         if (picks.length >= 3) break;
         const info = await titleProviders(it.type, it.id).catch(() => null);
         if (state.opts.showAll || activeOf(info).length) { picks.push({ it, info }); used.add(keyOf(it.type, it.id)); }
       }
     }
+    if (!picks.length && RND_SHOWN.size && _again !== true) { RND_SHOWN.clear(); return rollDice(true); }   // Auswahl erschöpft → von vorn
+    picks.forEach(p => RND_SHOWN.add(keyOf(p.it.type, p.it.id)));
     out.innerHTML = picks.map(p => cardHTML(p.it, p.info)).join("");
-    status.textContent = picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
+    status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
   } catch (e) { status.textContent = errorText(e); }
   finally { out.classList.remove("busy"); }
 }
@@ -5906,7 +5914,9 @@ function renderRndFrom() {
 }
 function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
 $("#btnRandom").addEventListener("click", () => $("#decideDlg").showModal());
+const RND_SHOWN = new Set();   // 4.15: schon gezeigte Würfel-Titel (bis das Fenster neu geöffnet wird) – keine Wiederholung
 function openRandom() {
+  RND_SHOWN.clear();
   renderRndTime(); renderRndFrom(); $("#rndResult").innerHTML = ""; $("#rndStatus").textContent = "";
   $("#rndDlg").showModal();
   if (getKey()) rollDice();
@@ -5915,7 +5925,7 @@ $("#rndTime").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   state.opts.rndTime = Number(b.dataset.t); saveOpts(); renderRndTime(); rollDice();
 });
-$("#rndGo").addEventListener("click", rollDice);
+$("#rndGo").addEventListener("click", () => rollDice());
 $("#rndFrom").addEventListener("click", e => {
   if (!e.target.closest("#rndChange")) return;
   $("#rndDlg").close(); state.view = "discover"; state.query = ""; renderNav(); loadView(true);
