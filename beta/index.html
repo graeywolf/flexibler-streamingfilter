@@ -11051,12 +11051,12 @@ function showInstallStep() {
 // ================= Web-App: Installieren, Offline, Updates =================
 const isWeb = location.protocol === "https:" || location.protocol === "http:";
 // Manifest und Symbole passend zum gewählten App-Symbol (Dunkel/Gelb/Weiß) einbinden
-const iconDir = v => (v && v !== "dark" ? `icons/${v}/` : "icons/");
+const iconDir = v => "icons/beta/";
 function applyIconChoice() {
   if (!isWeb) return;
   const v = state.opts.icon || "dark", dir = iconDir(v);
   const setLink = (rel, href) => { let l = document.head.querySelector(`link[rel="${rel}"]`); if (!l) { l = document.createElement("link"); l.rel = rel; document.head.appendChild(l); } l.href = href; };
-  setLink("manifest", v === "dark" ? "manifest.webmanifest" : `manifest-${v}.webmanifest`);
+  setLink("manifest", "beta/manifest.webmanifest");
   setLink("apple-touch-icon", dir + "apple-touch-icon.png");
   setLink("icon", dir + "icon-192.png");
 }
