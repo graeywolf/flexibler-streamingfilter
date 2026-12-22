@@ -73,15 +73,19 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 59 | live (4.21) | 🃏 Serienkarten: Figurenbild von TVmaze (CC BY-SA, Quelle verlinkt) | tests/lauf6.test.js |
 | 60 | live (4.21) | ✨ Bewegungs-Effekte: Nr. 2, 5, 6, 7, 14, 15, 17, 18, 19 der Vorlage; 20–33 fehlen noch | tests/lauf6.test.js |
 | 61 | live (4.21) | 🎨 Farbsuche mit Pixel-Feld | tests/lauf6.test.js |
-| 62 | live (4.21) | 🏛 Kinofoyer beim Öffnen (Besitzer testet, evtl. wieder raus) | tests/lauf6.test.js |
+| 62 | entfernt (4.23, Besitzer) | 🏛 Kinofoyer beim Öffnen (Besitzer testet, evtl. wieder raus) | tests/lauf6.test.js |
 | 63 | live (4.21) | 🌿 Rezeptbuch: Öffnen und Eintragen getrennt, Entfernen sichtbar | tests/lauf5.test.js |
 | 64 | später (Besitzer) | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Besitzer entscheidet |
 | 65 | live (4.22) | 🌌 Titel-Universum: alle gesehenen Titel statt 60/120 (höchstens 600) | gemessen mit 259 Titeln |
 | 66 | live (4.22) | ⚔️ Film-Duell: Merkliste und Arten vorauswählen, Teilnehmerzahl | – |
 | 67 | live (4.22) | 🌫 Szenen-Strom: 👁 gesehen, ganzes Bild und quer | – |
-| 68 | wartet auf Auswahl des Besitzers | 🪄 Weitere Bewegungen aus seiner Vorlage (54 Effekte) | Sterne stehen nur in seinem Browser |
+| 68 | live (4.23), weitere auf Wunsch | 🪄 Weitere Bewegungen aus seiner Vorlage (54 Effekte) | Sterne stehen nur in seinem Browser |
 | 69 | live (4.22) | 🎨 Farbsuche: ruhiges Fenster, alle Töne einer Farbe, selbst nachmischen | – |
-| 70 | Idee für später (Besitzer) | 🎙 **Deutsche Stimmen:** Synchronsprecher am Titel und eigene Stimmen-Karte | Wikidata P725 kennt sie teils (gut bei Anime/Trickfilm), TMDB nicht |
+| 70 | verworfen (Besitzer) | 🎙 **Deutsche Stimmen:** Synchronsprecher am Titel und eigene Stimmen-Karte | Wikidata P725 kennt sie teils (gut bei Anime/Trickfilm), TMDB nicht |
+| 71 | live (4.23) | 🌌 Titel-Universum entwirren: Abstoßung, Inseln, Regler, neu sortieren | – |
+| 72 | live (4.23) | 🗂 Filterzeilen klappen beim Scrollen zu kleiner Leiste ein | – |
+| 73 | Entwurf, wartet auf Besitzer | 🌲 Ruhiges Startbild als 20-Sekunden-Schleife: Lichtung, Weg ins Licht | – |
+| 74 | wartet auf Auswahl des Besitzers | 🪄 Bewegungs-Labor 2 (39 Effekte, nach App-Bereichen) | – |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 

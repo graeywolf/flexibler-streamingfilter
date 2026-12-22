@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.23 – Entwirrtes Universum und neue Bewegungen
+- **🌌 Titel-Universum entwirrt:** Alle Titel stoßen sich ab, auch über größere Entfernung. Beim Aufbau sind die Linien zuerst lang und locker, danach ziehen sie sich zusammen. Titel mit vielen gemeinsamen Leuten bilden Inseln, Einzelgänger schweben außen. 🎛 stellt Abstand, Linienlänge, Federung und Zug zur Mitte ein, 🕳 sortiert alles neu.
+- **🪄 Neue Bewegungen:** Häkchen zeichnet sich, Schalter in den Einstellungen, Glocke schwingt bei Neuigkeiten, Lupe wird zum Suchfeld, Poster verweht beim Entfernen von der Merkliste zu Staub (etwa jedes fünfte Mal schluckt es ein schwarzes Loch), Poster schmelzen beim Weiterwürfeln.
+- **🗂 Filter klappen ein:** Beim Runterscrollen bleibt eine kleine Leiste mit der aktuellen Auswahl, antippen holt alles zurück.
+- **⚙ Aufklappbare Liste „Bewegungen & Animationen“:** jede Bewegung einzeln abschaltbar, dazu „alle an“ und „alle aus“.
+- **🏛 Kinofoyer entfernt:** Die App startet wieder direkt in „Entdecken“.
+
 ## v4.22 – Farbsuche in Ruhe, Duell mit Vorauswahl
 - **⚔️ Film-Duell mit Vorauswahl:** Merkliste wählen (ganze oder eine eigene), dazu Arten wie Anime, Horror oder Komödie, jeweils mit Anzahl. 4 bis 32 Teilnehmer werden ausgelost.
 - **🌫 Szenen-Strom:** neuer Knopf 👁 „gesehen“ (Auge blinzelt, ↶ möglich); „lüften“ hat jetzt das Zeichen 🏷. Ganzes Bild: zwei Finger, Doppeltipp oder der Rahmen-Knopf unten links (ganz → quer über den ganzen Schirm → groß).

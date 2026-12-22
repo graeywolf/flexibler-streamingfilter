@@ -1,4 +1,4 @@
-// Lauf 6: Bewegungs-Effekte, Farbsuche, Kinofoyer, TVmaze-Figurenbilder, Kartenbild selbst wählen
+// Lauf 6: Bewegungs-Effekte, Farbsuche, TVmaze-Figurenbilder, Kartenbild selbst wählen
 const fs = require('fs');
 const { start, fresh, check, finish, OUT } = require('./lib');
 const SEEN = [['tv', 1396], ['movie', 603], ['movie', 155], ['movie', 27205]];
@@ -41,21 +41,9 @@ const SEEN = [['tv', 1396], ['movie', 603], ['movie', 155], ['movie', 27205]];
     await p.click('[data-cq="dark"]'); await p.waitForTimeout(800); check('🎨 dunkel', (await p.textContent('#cqName')) === 'Dunkel');
     await p.click('.cqp'); await p.waitForTimeout(700); check('🎨 Poster öffnet den Titel', await p.evaluate(() => topDialog().id === 'detail')); await p.goBack(); await p.waitForTimeout(600); check('🎨 zurück zur Farbsuche', await p.evaluate(() => topDialog()?.id === 'colDlg'));
     const n0 = await p.evaluate(() => CQ.pool.size); await p.evaluate(() => document.querySelector('#cqMore').click()); await p.waitForFunction(() => !CQ.busy, null, { timeout: 60000 }); check('🎨 mehr mischen', await p.evaluate(n => CQ.pool.size > n, n0));
-    // Kinofoyer
-    await p.evaluate(() => { localStorage[Object.keys(localStorage).find(k => /_lastver$/.test(k))] = VERSION; }); await p.waitForTimeout(1300); await p.goto('about:blank'); await p.goto((process.env.BASE || 'http://localhost:8769/') + (process.env.PAGE || 'index.html'));
-    await p.waitForSelector('#foyDlg[open]', { timeout: 20000 }); check('🏛 Foyer beim Öffnen', true); await p.waitForSelector('#grid .card', { timeout: 60000 }); check('🏛 dahinter lädt Entdecken', true);
-    await p.mouse.click(200, 700); await p.waitForTimeout(700); check('🏛 ein Tipp und es ist weg', await p.evaluate(() => !topDialog() && state.view === 'discover'));
-    for (const [n, d] of [['morgen', '2026-04-20T08:00'], ['mittag', '2026-07-10T14:00'], ['abend', '2026-10-20T19:00'], ['nacht', '2026-12-20T23:00']]) {
-      await p.evaluate(d => openFoyer(new Date(d)), d); await p.waitForTimeout(700); await shot('l6-foyer-' + n);
-      if (n === 'morgen') check('🏛 passt auf den Schirm', (await wide()) <= 0);
-      for (const i of n === 'nacht' ? [0, 1, 2] : [1]) { await p.click(`[data-fd="${i}"]`); if (i === 1 && n === 'nacht') { await p.waitForTimeout(280); await shot('l6-foyer-tuer'); } await p.waitForSelector('.froom .actions', { timeout: 40000 }); const c = await p.evaluate(() => document.querySelectorAll('.froom .card').length); check(`🏛 ${n}, Tür ${i + 1}: Vorschläge`, c >= 3, String(c)); if (i === 1 && n === 'nacht') { await p.waitForTimeout(1500); await shot('l6-foyer-raum'); } if (n === 'mittag') { await p.click('.froom .card'); await p.waitForTimeout(900); const a = await p.evaluate(() => topDialog().id); await p.goBack(); await p.waitForTimeout(700); check('🏛 Titel öffnen und zurück in den Raum', a === 'detail' && await p.evaluate(() => topDialog()?.id === 'foyDlg' && !!document.querySelector('.froom'))); } await p.click('[data-fback]'); await p.waitForTimeout(700); }
-      await p.mouse.click(200, 700); await p.waitForTimeout(1200);
-    }
-    await p.evaluate(() => openFoyer()); await p.waitForTimeout(300); await p.click('[data-foff]'); await p.waitForTimeout(1300); await p.goto('about:blank'); await p.goto((process.env.BASE || 'http://localhost:8769/') + (process.env.PAGE || 'index.html')); await p.waitForSelector('#grid .card', { timeout: 60000 }); check('🏛 abgeschaltet bleibt aus', await p.evaluate(() => !topDialog()));
-    // Zurück mit dem Foyer darunter, niedriger Bildschirm
-    await p.evaluate(() => { openFoyer(); openDetail('movie', 603); }); await p.waitForTimeout(900); await p.evaluate(() => openDetail('movie', 155)); await p.waitForTimeout(900); await p.goBack(); await p.waitForTimeout(900);
-    check('🏛 Zurück geht Titel für Titel', await p.evaluate(() => topDialog()?.id === 'detail' && detailKey === 'movie:603'), await p.evaluate(() => topDialog()?.id + ' ' + detailKey)); await p.goBack(); await p.waitForTimeout(700); check('🏛 … und dann ins Foyer', await p.evaluate(() => topDialog()?.id === 'foyDlg'));
-    const vp = p.viewportSize(); for (const h of [640, 560]) { await p.setViewportSize({ width: 360, height: h }); await p.waitForTimeout(300); const g = await p.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(); return [r('.fsign').top - r('.fsky').bottom, r('.fdoors').top - r('.fsign').bottom].map(Math.round); }); check('🏛 nichts überlappt bei 360×' + h, g[0] >= 0 && g[1] >= 0, g.join()); if (h === 560) await shot('l6-foyer-klein'); } await p.setViewportSize(vp); await p.evaluate(() => document.querySelector('#foyDlg').close()); await p.waitForTimeout(1200);
+    // Start ohne Startbild
+    await p.evaluate(() => { localStorage[Object.keys(localStorage).find(k => /_lastver$/.test(k))] = VERSION; }); await p.waitForTimeout(1300); await p.reload(); await p.waitForSelector('#grid .card', { timeout: 60000 }); await p.waitForTimeout(800);
+    check('App startet direkt in Entdecken', await p.evaluate(() => !topDialog() && state.view === 'discover'));
     // Kaputte Bildauswahl aus einer Sicherung
     await p.evaluate(() => { const k = Object.keys(localStorage).find(x => /_opts$/.test(x)).slice(0, 3); localStorage[k + 'cardpick'] = JSON.stringify({ a: null, b: { t: 'x' }, c: { p: "x');position:fixed" }, d: { p: 'https://example.com/x.jpg' }, e: { p: '/gut.jpg', m: 'w', t: 'T', n: 'N', ch: 'C' } }); }); await fresh(p);
     check('🖼 ungültige Einträge fallen weg, Einstellungen öffnen', await p.evaluate(() => { openSettings('#secCards'); const ok = topDialog().id === 'settings' && Object.keys(cardPick).join() === 'e'; cardPick = {}; store.set(Object.keys(localStorage).find(x => /_cardpick$/.test(x)), {}); return ok; })); await p.waitForTimeout(500);

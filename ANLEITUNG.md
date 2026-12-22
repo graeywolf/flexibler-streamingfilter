@@ -77,7 +77,6 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
 | 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
-| 🏛 Kinofoyer | beim Öffnen: Tür antippen = Vorschläge, daneben tippen = weg · aus: ⚙ → 🧫 Experimente |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
@@ -155,7 +154,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Was fehlt mir noch von Ghibli?** 🏢 Studios → Studio Ghibli → 🌞 → „👁 Dein Stand“.
 - **Wer gehört bei einer Serie zum Kern?** Serie öffnen → „🕸 Serien-Netz“ → ▶ und zusehen, wie das Netz wächst.
 - **Welche Serie habe ich liegen lassen?** Merkliste → 🪐 → die Planeten ganz außen.
-- **Neues über Lieblingsleute finden:** Statistik → „🌌 Dein Titel-Universum“ → ✨ Tipps antippen.
+- **Neues über Lieblingsleute finden:** Statistik → „🌌 Dein Titel-Universum“ → ✨ Tipps antippen. Zu eng? 🎛 stellt den Abstand ein, 🕳 sortiert neu.
 - **Von einem Film zum nächsten treiben lassen:** Titel öffnen → „🧵 Pfad“ → abwechselnd Personen und Titel antippen.
 - **Heute eher leicht und lustig?** 🎲 → 🧭 → unten links ins Feld tippen.
 - **Woher kenne ich die?** Titel → „🎯 Ensemble-Radar“ → lange auf ein Gesicht drücken.
@@ -175,7 +174,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 4. **Kategorien:** Ausblenden, sortieren, Emoji ändern (aufs Emoji tippen), auch bei eigenen Kategorien. „Standard wiederherstellen“ holt nur ausgeblendete Standard-Kategorien zurück, eigene bleiben.
 5. **🗣 Sprachen:** Nur Titel mit angehakter Originalsprache, Standard Deutsch und Englisch. „🌍 Bekannte Titel trotzdem zeigen“ lässt große Titel durch, die es meist auch auf Deutsch gibt. Bei grüner Kategorie „Anime“ zählt Japanisch automatisch dazu.
 6. **Benachrichtigungen:** Was unter 🔔 gemeldet wird, auch die Sicherungs-Erinnerung nach 30 Tagen. Geprüft wird beim Öffnen der App, höchstens alle 6 Stunden.
-7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu: Titel-Fenster in Posterfarbe, ✨ Lebendiges Design (Hauptschalter für alle Effekte, darunter jeder Effekt einzeln), 🌈 Genre-Farben ansehen & ändern, 📳 Vibration und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
+7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu: Titel-Fenster in Posterfarbe, ✨ Lebendiges Design (Hauptschalter für alle Effekte, darunter aufklappbar „🪄 Bewegungen & Animationen“, jede einzeln abschaltbar), 🌈 Genre-Farben ansehen & ändern, 📳 Vibration und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
 8. **📶 Daten & Bilder:** Kleinere Bilder (automatisch bei mobilen Daten), wie viele Titelbilder oben im Titel-Fenster (aus bis alle), unterschiedliche Szenen statt doppelter Plakate, Speicheranzeige und „App-Speicher aufräumen“.
 9. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
 10. **Sichern & Laden:** Sicherung als Datei oder Text (mit Warnung, wenn eine ältere Sicherung Neueres überschreiben würde), CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
