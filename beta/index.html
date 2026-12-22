@@ -1384,6 +1384,7 @@
         <button data-kino="soon">Demnächst</button>
       </div>
       <button id="studioBack" hidden>← Studios</button>
+      <button id="studioSort" hidden data-help="Sortierung der Studio-/Sender-Titel: beliebt oder neueste zuerst (nur Erschienenes)">🔥 Beliebt</button>
       <button id="studioSolar" hidden data-help="Sonnensystem: alle bekannten Titel des Studios an Fäden um die Sonne – gruppierbar nach Genre, Jahrzehnt, Regie …">🌞</button>
       <button id="studioPin" hidden data-help="Anpinnen: Das Studio steht dann oben in der Studio-Übersicht.">📌</button>
       <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
@@ -2163,8 +2164,16 @@ document.addEventListener("pointerdown", e => { const t = document.getElementByI
 document.addEventListener("scroll", () => { const t = document.getElementById("toast"); if (t?.classList.contains("at")) hideToast(); }, true);
 const toastTop = !!HTMLElement.prototype.showPopover;
 if (!toastTop) document.getElementById("toast").hidden = true;
+// 4.15: schließt das Fenster, in dem die Meldung hängt, zieht sie ins nächste offene Fenster um (bleibt sichtbar, ↶ bleibt antippbar)
+document.addEventListener("close", e => {
+  const t = document.getElementById("toast"); if (!t || !e.target.contains?.(t)) return;
+  let vis = false; try { vis = t.matches(":popover-open"); } catch {}
+  (topDialog() || document.body).appendChild(t);
+  if (vis && toastTop) { try { t.showPopover(); } catch {} }
+}, true);
 function toast(text, at) {
   const t = $("#toast"); t.textContent = text; t._undo = null; t.classList.remove("undo");
+  { const host = topDialog() || document.body; if (t.parentElement !== host) { if (toastTop) { try { t.hidePopover(); } catch {} } host.appendChild(t); } }   // 4.15: sonst ist ↶ in Fenstern nicht antippbar
   t.classList.remove("at", "below"); t.style.left = t.style.top = ""; t.style.removeProperty("--ax");
   // als Popover liegt die Meldung in der obersten Ebene – auch über offenen Fenstern. Neu öffnen = wieder ganz nach vorn.
   if (toastTop) { try { t.hidePopover(); } catch {} try { t.showPopover(); } catch {} } else t.hidden = false;
@@ -3097,14 +3106,15 @@ $("#studioSearch").addEventListener("input", e => {
 function loadStudioTitles(reset) {
   const s = state.studio, mine = state.opts.moreMine, provIds = activeProviders();
   const types = s.kind === "network" ? ["tv"] : typesNow();
+  const nw = state.opts.studioSort === "new", df = t => t === "movie" ? "primary_release_date" : "first_air_date";   // 4.15: 🆕 Neueste = erschienen, nach Datum
   return loadPaged(reset,
     () => makeSource(types.map(t => ({ key: t, path: "/discover/" + t, map: rs => rs.map(r => norm(r, t)), params: {
-      language: LANG, include_adult: false, sort_by: "popularity.desc", "vote_count.gte": 5,
+      language: LANG, include_adult: false, sort_by: nw ? df(t) + ".desc" : "popularity.desc", "vote_count.gte": nw ? 1 : 5, ...(nw ? { [df(t) + ".lte"]: today() } : {}),
       [s.kind === "network" ? "with_networks" : "with_companies"]: s.id,
       ...(mine ? { watch_region: REGION, with_watch_providers: provIds.join("|"), with_watch_monetization_types: MONETIZATION } : {}),
-    } })), (a, b) => b.pop - a.pop),
+    } })), nw ? (a, b) => (b.date || "").localeCompare(a.date || "") : (a, b) => b.pop - a.pop),
     ({ it, info }) => (!mine || activeOf(info).length ? true : whyNot(it, info, provIds)),
-    () => setStatus(`${s.name} · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
+    () => setStatus(`${s.name}${nw ? " · 🆕 neueste zuerst" : ""} · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
 }
 $("#grid").addEventListener("click", e => {
   const t = e.target.closest(".studio"); if (!t) return;
@@ -3874,7 +3884,7 @@ function renderDetail(type, d, prov) {
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
-    ? (d.runtime ? d.runtime + " Min." : "")
+    ? (d.runtime ? d.runtime + " Min." + endAt(d.runtime) : "")   // 4.15: 🕙 jetzt gestartet = fertig um …
     : [d.number_of_seasons && `${d.number_of_seasons} Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
        d.number_of_episodes && `${d.number_of_episodes} Folgen`].filter(Boolean).join(" · ");
   const stTag = type === "tv" ? statusTag(d.status) : "";
@@ -3926,6 +3936,7 @@ function renderDetail(type, d, prov) {
         <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen"><i class="ic">📅</i></button>
         <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)"><i class="ic">👁</i></button>
         <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen"><i class="ic">${watch[k] ? "★" : "☆"}</i></button>
+        <button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>
         ${trailerBtn}
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
@@ -3961,6 +3972,17 @@ function renderDetail(type, d, prov) {
 
 // 📚 Filmreihe: alle Teile in Erscheinungsreihenfolge, gesehene mit ✓, der aktuelle markiert
 const collCache = new Map();
+// 4.15: ☆ fehlende Teile auf einmal merken (nur erschienene, ungesehene, noch nicht gemerkte) – mit ↶
+const missingOf = items => items.filter(x => x.date && x.date <= today() && !seen[keyOf(x.type, x.id)] && !watch[keyOf(x.type, x.id)]);
+const missBtnHTML = (items, attr) => { const n = missingOf(items).length; return n ? `<button class="small" ${attr} data-help="Alle erschienenen Teile, die du noch nicht gesehen und nicht gemerkt hast, auf die Merkliste">☆ ${plural(n, "fehlenden Teil", "fehlende Teile")} merken</button>` : ""; };
+async function merkMissing(items, after) {
+  let add = missingOf(items); if (!add.length) return;
+  if (add.some(x => !x.title)) { toast(`Lade ${add.length} Titel …`); const n0 = add.length; add = (await Promise.all(add.map(x => x.title ? x : exItem(x.type, x.id).catch(() => null)))).filter(x => x && x.title); if (add.length < n0) toast(`${n0 - add.length} Titel konnten nicht geladen werden`); }
+  add = add.filter(x => !watch[keyOf(x.type, x.id)]); if (!add.length) return;
+  const now = Date.now(), ks = add.map(x => { const k = keyOf(x.type, x.id); watch[k] = { ...record(x), added: now }; return k; });
+  saveWatch(); updateCounts?.(); after?.();
+  toastUndo(`☆ ${plural(add.length, "Titel", "Titel")} gemerkt`, () => { ks.forEach(k => { if (watch[k]?.added === now) delete watch[k]; }); saveWatch(); updateCounts?.(); after?.(); toast("↶ wieder von der Merkliste genommen"); });
+}
 async function showCollection() {
   const k = detailKey, [type, id] = k.split(":");
   const d = detailCache.get(k); const c = d?.belongs_to_collection; if (!c) return;
@@ -3972,8 +3994,9 @@ async function showCollection() {
     const parts = (col.parts || []).filter(p => p.release_date || p.poster_path).sort((a, b) => (a.release_date || "9999").localeCompare(b.release_date || "9999")).map(p => norm(p, "movie"));
     const infos = await Promise.all(parts.map(it => titleProviders("movie", it.id).catch(() => null)));
     if (detailKey !== k) return;
+    box._parts = parts;
     const nSeen = parts.filter(it => seen[keyOf("movie", it.id)]).length;
-    box.innerHTML = `<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""}</div>
+    box.innerHTML = `<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
       <div class="collrow">${parts.map((it, i) => `<div class="collitem${String(it.id) === id ? " here" : ""}"><span class="cnum">${i + 1}</span>${cardHTML(it, infos[i])}</div>`).join("")}</div>`;
   } catch (e) { box.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
@@ -4059,10 +4082,14 @@ async function showRecs() {
   const recs = (d.recommendations?.results || []).slice(0, 20).map(r => norm(r, type));
   const infos = await Promise.all(recs.map(it => titleProviders(it.type, it.id).catch(() => null)));
   if (detailKey !== k) return;
-  const rows = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => mineOf(r.info).length && !seen[keyOf(r.it.type, r.it.id)]);
-  box.innerHTML = rows.length
+  box._k = k;
+  const all = !!state.opts.recAll, base = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => !seen[keyOf(r.it.type, r.it.id)]);
+  const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌐 Alle = auch fremde (abgedunkelt, hinten)
+  const nOther = base.length - base.filter(r => mineOf(r.info).length).length;
+  const tog = `<label class="tog" data-help="Auch ähnliche Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt) – wird gemerkt"><input type="checkbox" data-recall ${all ? "checked" : ""}> 🌐 Alle${!all && nOther ? ` (+${nOther})` : ""}</label>`;
+  box.innerHTML = `<div class="btnrow">${tog}</div>` + (rows.length
     ? `<div class="grid mini">${rows.map(r => cardHTML(r.it, r.info)).join("")}</div>`
-    : "<div class='help'>Keine ähnlichen Titel auf deinen Diensten gefunden.</div>";
+    : `<div class='help'>Keine ähnlichen Titel ${all ? "gefunden" : "auf deinen Diensten gefunden"}.</div>`);
 }
 
 let dirty = false;
@@ -4076,6 +4103,9 @@ $("#detail").addEventListener("click", e => {
     state.opts.careerSrc = rs.dataset.rsrc; saveOpts(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = rs.dataset.rsrc;
     toast(`Bewertungsquelle: ${{ tmdb: "TMDB", imdb: "IMDb", rt: "🍅 Rotten Tomatoes" }[rs.dataset.rsrc]} – gilt auch für die Karriere-Kurve`, rs); return;
   }
+  const ra = e.target.closest("[data-recall]");
+  if (ra) { state.opts.recAll = ra.checked; saveOpts(); if ($("#recBox")._k === detailKey) showRecs(); return; }
+  if (e.target.closest("[data-collmiss]")) { const k0 = detailKey; merkMissing($("#collBox")._parts || [], () => { if (detailKey === k0 && $("#collBox").innerHTML) showCollection(); }); return; }
   const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
   const ep = e.target.closest(".ep");
@@ -4099,6 +4129,12 @@ $("#detail").addEventListener("click", e => {
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
+    case "share": {   // 4.15: 📤 Titel teilen
+      const it = itemCache.get(detailKey); if (!it) break;
+      const url = tmdbUrl(it.type, it.id), text = `${it.title}${it.year ? ` (${it.year})` : ""}`;
+      (async () => { try { if (navigator.share) await navigator.share({ title: text, text, url }); else { await navigator.clipboard.writeText(`${text} – ${url}`); toast("📋 Titel und Link kopiert"); } } catch {} })();
+      break;
+    }
     case "ensemble": openEnsemble(detailKey, detailCache.get(detailKey)); break;
     case "tcards": openTitleCards(k); break;
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
@@ -5609,6 +5645,8 @@ function renderPerson() {
     p.birthday && `geb. ${fmtDate(p.birthday)}`, p.place_of_birth].filter(Boolean).join(" · ");
   let rows = items.map((it, i) => ({ it, info: infos ? infos[i] : null }));
   if (infos && !all) rows = rows.filter(r => activeOf(r.info).length);
+  const unseen = !!state.opts.pUnseen, nSeen = rows.filter(r => seen[keyOf(r.it.type, r.it.id)]).length;   // 4.15: 🙈 nur Ungesehene (gilt für alle Personen)
+  if (unseen) rows = rows.filter(r => !seen[keyOf(r.it.type, r.it.id)]);
   if (sort === "new") rows.sort((a, b) => (b.it.date || "").localeCompare(a.it.date || ""));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody">
     <div class="phead"><div class="ph" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}></div>
@@ -5617,6 +5655,7 @@ function renderPerson() {
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="filters">
       <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
+      <label class="tog" data-help="Titel ausblenden, die du schon gesehen hast – gilt für alle Personen"><input type="checkbox" data-cact="unseentoggle" ${unseen ? "checked" : ""}> 🙈 nur Ungesehene</label>
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
       <button class="small ${personState.career ? "on" : ""}" data-cact="career" data-help="Karriere-Kurve: alle Titel nach Jahr und Bewertung">📈 Karriere</button>
@@ -5624,7 +5663,7 @@ function renderPerson() {
       <button class="small" data-cact="path" data-help="Entdeckungspfad: von dieser Person aus weitertippen">🧵 Pfad</button>
     </div>
     ${personState.career ? `<div id="careerBox">${careerHTML()}</div>` : ""}
-    <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders()))}` : "Prüfe Verfügbarkeit …"}</div>
+    <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders(), 5))}${unseen && nSeen ? ` · ${nSeen} gesehene ausgeblendet` : ""}` : "Prüfe Verfügbarkeit …"}</div>
     <div class="grid mini" id="personGrid">${rows.map(r => cardHTML(r.it, r.info, personRoleHTML(r.it))).join("")}</div></div>`;
 }
 $("#credDlg").addEventListener("click", e => {
@@ -5644,6 +5683,7 @@ $("#credDlg").addEventListener("click", e => {
     case "mine": personState.all = false; renderPerson(); break;
     case "all": personState.all = true; renderPerson(); break;
     case "alltoggle": personState.all = b.checked; renderPerson(); break;
+    case "unseentoggle": state.opts.pUnseen = b.checked; saveOpts(); renderPerson(); break;
     case "sort": personState.sort = personState.sort === "pop" ? "new" : "pop"; renderPerson(); break;
     case "career": personState.career = !personState.career; renderPerson(); break;
     case "path": { const p = personState.p; openPath({ kind: "p", id: p.id, name: p.name, img: p.profile_path }); break; }
@@ -5854,7 +5894,7 @@ document.addEventListener("keydown", e => {
 });
 
 // ================= Zufall: nur „Wie viel Zeit?“ und 3 Vorschläge =================
-async function rollDice() {
+async function rollDice(_again) {
   const status = $("#rndStatus"), out = $("#rndResult");
   out.classList.add("busy"); status.textContent = "Würfle …";
   const t = state.opts.rndTime;
@@ -5880,15 +5920,17 @@ async function rollDice() {
       const pages = Math.min(first.total_pages || 1, 15);
       const page = 1 + Math.floor(Math.random() * pages);
       const data = page === 1 ? first : await tmdb(s.path, { ...s.params, page });
-      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !langOut(it));
+      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !RND_SHOWN.has(keyOf(it.type, it.id)) && !langOut(it));
       for (const it of cands.slice(0, 8)) {
         if (picks.length >= 3) break;
         const info = await titleProviders(it.type, it.id).catch(() => null);
         if (state.opts.showAll || activeOf(info).length) { picks.push({ it, info }); used.add(keyOf(it.type, it.id)); }
       }
     }
+    if (!picks.length && RND_SHOWN.size && _again !== true) { RND_SHOWN.clear(); return await rollDice(true); }   // Auswahl erschöpft → von vorn
+    picks.forEach(p => RND_SHOWN.add(keyOf(p.it.type, p.it.id)));
     out.innerHTML = picks.map(p => cardHTML(p.it, p.info)).join("");
-    status.textContent = picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
+    status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
   } catch (e) { status.textContent = errorText(e); }
   finally { out.classList.remove("busy"); }
 }
@@ -5903,7 +5945,9 @@ function renderRndFrom() {
 }
 function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
 $("#btnRandom").addEventListener("click", () => $("#decideDlg").showModal());
+const RND_SHOWN = new Set();   // 4.15: schon gezeigte Würfel-Titel (bis das Fenster neu geöffnet wird) – keine Wiederholung
 function openRandom() {
+  RND_SHOWN.clear();
   renderRndTime(); renderRndFrom(); $("#rndResult").innerHTML = ""; $("#rndStatus").textContent = "";
   $("#rndDlg").showModal();
   if (getKey()) rollDice();
@@ -5912,7 +5956,7 @@ $("#rndTime").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   state.opts.rndTime = Number(b.dataset.t); saveOpts(); renderRndTime(); rollDice();
 });
-$("#rndGo").addEventListener("click", rollDice);
+$("#rndGo").addEventListener("click", () => rollDice());
 $("#rndFrom").addEventListener("click", e => {
   if (!e.target.closest("#rndChange")) return;
   $("#rndDlg").close(); state.view = "discover"; state.query = ""; renderNav(); loadView(true);
@@ -6373,6 +6417,7 @@ function renderNav() {
   $("#studioFollow").hidden = !studioOpen;
   $("#studioPin").hidden = !studioOpen;
   $("#studioSolar").hidden = !studioOpen;
+  $("#studioSort").hidden = !studioOpen; $("#studioSort").textContent = state.opts.studioSort === "new" ? "🆕 Neueste" : "🔥 Beliebt";
   if (studioOpen) {
     const pin = studios.some(x => x.kind === state.studio.kind && x.id === state.studio.id);
     $("#studioPin").classList.toggle("on", pin); $("#studioPin").title = pin ? "Angepinnt" : "Anpinnen";
@@ -6741,12 +6786,16 @@ function progressStats(k, d) {
   const nx = flat.slice(lastW + 1).find(f => !f.w);
   return { per, aired: flat.length, watched: flat.filter(f => f.w).length, next: nx ? { s: nx.s, e: nx.e } : null };
 }
+// 4.15: „fertig um 22:47“ (jetzt gestartet) und Restzeit-Schätzung für Serien
+const endAt = min => { const t = new Date(Date.now() + min * 60000); return ` · 🕙\u00a0fertig\u00a0um\u00a0${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
+const durTxt = min => min < 90 ? `${Math.round(min)} Min.` : `${fmt1(Math.round(min / 30) / 2).replace(",0", "")} Std.`;
 function progressSummary(k, d) {
   const st = progressStats(k, d);
   if (!st.aired) return "📺 Fortschritt – noch keine Folgen erschienen";
   if (!st.watched) return `📺 Fortschritt – ${st.aired} Folgen zum Abhaken`;
   if (st.watched >= st.aired) return `📺 Alle ${st.aired} Folgen gesehen ✓`;
-  return `📺 ${st.watched}/${st.aired} gesehen · noch ${st.aired - st.watched}${st.next ? ` · weiter mit S${st.next.s}E${st.next.e}` : ""}`;
+  const rt = d.episode_run_time?.[0] || d.last_episode_to_air?.runtime || 0, left = st.aired - st.watched;
+  return `📺 ${st.watched}/${st.aired} gesehen · noch ${left}${rt ? ` ≈ ${durTxt(left * rt)}` : ""}${st.next ? ` · weiter mit S${st.next.s}E${st.next.e}` : ""}`;
 }
 function progressHTML(k, d) {
   const p = progress[k];
@@ -7962,15 +8011,19 @@ async function openFranchise(k, d) {
     body.innerHTML = `<p class="franNo"><b class="nohit">✕ Kein Universum gefunden</b></p><p class="help">Wikidata kennt für „${esc(title)}“ <b class="nohit">kein</b> Franchise, <b class="nohit">kein</b> fiktives Universum und <b class="nohit">keine</b> Reihe.${d?.belongs_to_collection ? " Die Filmreihe findest du im Titel-Fenster unter 📚." : ""}</p>`;
     return;
   }
+  body._groups = groups;
   body.innerHTML = groups.map((g, gi) => {
     const seenN = g.items.filter(x => seen[keyOf(x.type, x.id)]).length;
     const nm = g.items.filter(x => x.type === "movie").length, ns = g.items.length - nm;
     return `<details class="fran"${gi < 2 || groups.length < 3 ? " open" : ""}><summary><b>${esc(g.name)}</b> <span class="note">${esc(g.kinds.join(" · "))} · ${[nm ? plural(nm, "Film", "Filme") : "", ns ? plural(ns, "Serie", "Serien") : ""].filter(Boolean).join(" + ")}${seenN ? ` · ✓ ${seenN} gesehen` : ""}</span></summary>
-      <div class="grid mini">${g.items.map(x => lazyTileHTML(x, x.date > today() ? `<div class="lx facts">kommt ${esc(x.date.slice(0, 4))}</div>` : "")).join("")}</div></details>`;
+      <span data-franwrap="${gi}">${missBtnHTML(g.items, `data-franmiss="${gi}"`)}</span><div class="grid mini">${g.items.map(x => lazyTileHTML(x, x.date > today() ? `<div class="lx facts">kommt ${esc(x.date.slice(0, 4))}</div>` : "")).join("")}</div></details>`;
   }).join("") + `<p class="note">Quelle: Wikidata. Fehlt etwas, ist es dort (noch) nicht eingetragen.</p>`;
   lazyTilesWatch(body);
 }
-$("#franBody").addEventListener("click", e => { const c = e.target.closest(".card"); if (c && !c.classList.contains("gone")) openDetail(c.dataset.type, Number(c.dataset.id)); });
+$("#franBody").addEventListener("click", e => {
+  const fm = e.target.closest("[data-franmiss]");
+  if (fm) { const g = $("#franBody")._groups?.[Number(fm.dataset.franmiss)]; const gi = fm.dataset.franmiss; if (g) merkMissing(g.items, () => { const w = $(`#franBody [data-franwrap="${gi}"]`); if (w) w.innerHTML = missBtnHTML(g.items, `data-franmiss="${gi}"`); }); return; }
+  const c = e.target.closest(".card"); if (c && !c.classList.contains("gone")) openDetail(c.dataset.type, Number(c.dataset.id)); });
 
 // ================= 🧪 Stöbern (experimentell) =================
 // Quellen: Channel-Gruppen, TMDB-Schlagwörter, Wikidata „handelt von“ – untereinander ODER (oder UND).
@@ -9117,6 +9170,7 @@ function solarAct(a, b) {
   if (a === "sg") solarGroup(b.dataset.g);
   if (a === "cap") { solar.cap = solar.cap === 40 ? 80 : 40; solarBuild(); spMarkMine(solar.titles).then(() => { if (solar?.group === "avail") solarGroup("avail"); }); }
 }
+$("#studioSort").addEventListener("click", () => { state.opts.studioSort = state.opts.studioSort === "new" ? "pop" : "new"; saveOpts(); renderNav(); loadView(true); });
 $("#studioSolar").addEventListener("click", () => { const st = state.studio; if (st) openSolar({ kind: st.kind, id: st.id, name: st.name, img: st.logo }); });
 
 // 🕸 Serien-Netz: Wer spielt mit wem in welchen Folgen? Staffel-Regler lässt das Netz wachsen.
