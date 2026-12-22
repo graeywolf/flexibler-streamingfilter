@@ -6,10 +6,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🧵 Spur-Leiste:** In jedem Fenster lange auf ← drücken zeigt deinen Weg als kleine Poster und Gesichter; antippen springt dorthin zurück.
+- **🪝 Teilen-Fänger:** In anderen Apps „Teilen → Streamingfilter“ wählen – die App erkennt den Titel (TMDB- und IMDb-Links direkt, sonst aus dem Text) und bietet ihn zum Merken an. Nur Android, installierte App.
+- **🌫 Szenen-Strom** (🎲-Menü, abschaltbar in 🧫 Experimente): bildschirmfüllende Szenenbilder ohne Titel. Hochwischen = nächste Szene, seitlich = umsehen, halten = Titel lüften, ☆ merken. Gesehenes bleibt draußen.
+- **🫙 Gefühls-Haufen, zweite Runde:** Titel aus Gesehen, Merkliste und eigenen Listen auswählen; je Titel 🔥 stark/normal/schwach; Themen aus Wikidata; lange auf einen Titel = seine Merkmale, lange auf eine Person = Personen-Fenster; alles einklappbar; oft mit − Aussortiertes rutscht nach unten; lädt am Ende von selbst weiter.
+- **☑ Nicht abgehakte Folgen:** Aufklappbarer Abschnitt in „Gesehen“ mit Serien, bei denen noch Haken fehlen, mit „alle ✓“ (rückgängig möglich).
+- **🙈 Knöpfe ausblenden:** ⚙ → 🎬 Titel-Fenster – Ensemble-Radar, Pfad, Universum, Karten, Heatmap, Serien-Netz und weitere einzeln. Die 📈 Serien-Kurve ist jetzt standardmäßig aus.
+- **🍅 Zähler für IMDb-Abfragen:** Die Entwickler-Anzeige zeigt, wie viele der 1000 Tages-Abfragen weg sind, und liegt jetzt über allen Fenstern. Im Entwickler-Fenster steht, wofür.
+- **🧵 Entdeckungspfad:** In der Liste unten sind die Pfeile weg; statt der langen Welle wippen nur ein paar Karten einmal kurz.
+- **📈 Karriere-Kurve:** Infos zum angetippten Punkt stehen direkt unter dem Diagramm.
 - **🧫 Experimente** (⚙ → 🧫 Experimente, einzeln abschaltbar):
   - **🔀 Türen im Entdeckungspfad:** Von einem Titel geht es nicht mehr nur über Gesichter weiter, sondern auch über 🎥 Kamera, 🎼 Musik, Themen (z. B. Zeitschleife), 🏢 Studio/Sender, 📚 Reihe oder 🎲 Zufall.
   - **🫙 Gefühls-Haufen:** Titel zusammenwerfen, die sich gleich anfühlen (🎲-Menü oder lange auf eine Kachel drücken). Die App zeigt, was sie verbindet (z. B. Natur, Kindheit, ruhig, gemeinsame Leute), und findet mehr davon. Merkmale antippen: ★ wichtig oder ⊘ ohne. Vorschläge mit ＋ auf den Haufen legen oder mit − ausschließen. Mehrere Haufen, eigene Namen, in der Sicherung enthalten.
-  - **⚗️ Titel-Alchemie:** Zwei Titel mischen (🎲-Menü oder lange auf eine Kachel drücken). Themen des einen treffen auf Genres des anderen; jedes Ergebnis sagt, was woher kommt. Feste Regeln, gleiche Mischung = gleiches Ergebnis. Beim Mischen rührt ein Zauberer im Kessel, es knallt und die Titel fliegen heraus (antippen überspringt, eigener Schalter).
+  - **⚗️ Titel-Alchemie:** Zwei Titel mischen (🎲-Menü oder lange auf eine Kachel drücken). Themen des einen treffen auf Genres des anderen; jedes Ergebnis sagt, was woher kommt. Feste Regeln, gleiche Mischung = gleiches Ergebnis. Zwischen den Titeln steht ein Glaskolben: Beim ersten Film blubbert er, beim zweiten raucht er, beim Antippen wackelt er kurz und zerspringt in Scherben, die besten drei steigen auf (eigener Schalter).
 - **🪄 Kleine Bewegungen** (⚙ → 🎨, abschaltbar): Sterne hüpfen beim Bewerten, neu abgehakte Folgen laufen als Welle durch, Würfel-Ergebnisse fallen nacheinander herein. „Bewegung reduzieren“ schaltet alles ab.
 - **👋 Meldungen wegwischen:** zur Seite oder nach unten; löst nie „Rückgängig“ aus.
 - **Reiterleiste:** Der aktive Reiter rutscht immer ins Bild, ein weicher Rand zeigt, dass es rechts weitergeht.
@@ -21,7 +30,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **📦 Prime-Channels:** Die 22 bekanntesten stehen direkt in der Liste, der Rest ist eingeklappt.
 - **📤 Teilen-Knopf** ist jetzt standardmäßig aus (⚙ → 🎬 Titel-Fenster).
 - **🍅 Bewertungsquelle** gibt es wieder nur in der Karriere-Kurve; im Titel-Fenster ist nichts mehr umrandet oder antippbar.
-- **🕙 Fertig um …:** Bei Filmen steht neben der Laufzeit, wann er zu Ende wäre, wenn du jetzt startest.
+- **Fertig um …:** Bei Filmen steht neben der Laufzeit, wann er zu Ende wäre, wenn du jetzt startest (Standard aus: ⚙ → 🎬 Titel-Fenster).
 - **⏳ Restzeit bei Serien:** Fortschritt zeigt „noch 59 ≈ 55 Std.“ (wenn TMDB die Folgenlänge kennt).
 - **📤 Teilen:** Knopf im Titel-Fenster teilt Name, Jahr und TMDB-Link (sonst Zwischenablage).
 - Korrekturen aus Code-Prüfung: Meldung bleibt sichtbar, wenn ihr Fenster geschlossen wird; Würfel zeigt beim Neustart des Durchlaufs weiter „lädt“; Hinweis, wenn Universum-Titel nicht geladen werden konnten.

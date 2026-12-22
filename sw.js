@@ -1,5 +1,5 @@
 // Service Worker: App startet sofort aus dem Speicher und holt die neue Fassung im Hintergrund.
-const CACHE = "streamingfilter-v8";
+const CACHE = "streamingfilter-v9";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./manifest-yellow.webmanifest", "./manifest-white.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/yellow/icon-192.png", "./icons/white/icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())); });
 // alte Speicher (auch angesammelte Kopien früherer Update-Prüfungen) aufräumen
@@ -8,7 +8,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;   // TMDB & Co. nie zwischenspeichern
   if (url.pathname.includes("/beta/")) return;   // Beta nie zwischenspeichern (eigener Test-Kanal)
-  if (e.request.mode === "navigate" && url.searchParams.has("go")) {   // Kurzbefehl vom App-Symbol: gleiche App-Hülle, auch offline
+  if (e.request.mode === "navigate" && ["go", "title", "text", "url"].some(p => url.searchParams.has(p))) {   // Kurzbefehl vom App-Symbol oder „Teilen“ aus einer anderen App: gleiche App-Hülle, auch offline
     const fresh = fetch("./", { cache: "no-cache" }).then(res => { if (res.ok) { const copy = res.clone(); return caches.open(CACHE).then(c => c.put("./", copy)).then(() => res); } return res; });
     e.waitUntil(fresh.catch(() => {}));
     e.respondWith(caches.match("./").then(hit => hit || fresh).catch(() => caches.match("./index.html"))); return;

@@ -5,6 +5,8 @@ const { start, check, finish, OUT } = require('./lib');
   fs.mkdirSync(OUT, { recursive: true });
   const { browser, page: p, errors } = await start();
   try {
+    check('Serien-Kurve: standardmäßig aus', await p.evaluate(() => getComputedStyle(document.head).display !== 'x' && !!document.querySelector('#btnHide').textContent.includes('epcurve')));
+    await p.evaluate(() => { state.opts.btns = { epcurve: true }; applyBtns(); });
     await p.evaluate(() => openDetail('tv', 1396)); await p.waitForTimeout(3000);
     check('Serien-Kurve: Knopf da', await p.evaluate(() => !!document.querySelector('[data-act="epcurve"]')));
     await p.evaluate(() => document.querySelector('[data-act="epcurve"]').click());

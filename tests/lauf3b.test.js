@@ -52,12 +52,12 @@ const { start, fresh, check, finish, swipe, OUT } = require('./lib');
     check('🔀 Zufallstür führt zu einem Titel', (await head()).startsWith('t:'), await head());
     await p.evaluate(() => { state.opts.expDoors = false; pathLinks(); }); check('🔀 Schalter aus = keine Türen', await p.evaluate(() => !document.querySelector('#pathDoors'))); await p.evaluate(() => { state.opts.expDoors = true; });
     // ⚗️ Alchemie
-    await fresh(p);
+    await fresh(p); await p.evaluate(() => { state.opts.alchAnim = true; });
     await p.click('#btnRandom'); await p.waitForTimeout(300); await p.click('[data-dec="alch"]');
     for (const q of ['Matrix', 'Paddington']) { await p.fill('#alQ', q); await p.waitForFunction(q => AL.hits?.[0]?.title.includes(q), q, { timeout: 20000 }); await p.click('#alHits [data-i="0"]'); }
-    await p.waitForSelector('.kettle svg'); await p.waitForTimeout(500); await p.screenshot({ path: OUT + '/k1.png' }); await p.waitForTimeout(900); await p.screenshot({ path: OUT + '/k2.png' });
-    await p.waitForSelector('.kettle.boom', { timeout: 60000 }); await p.waitForTimeout(90); await p.screenshot({ path: OUT + '/k3.png' });
-    await p.waitForSelector('#alOut .card', { timeout: 60000 }); await p.waitForTimeout(130); await p.screenshot({ path: OUT + '/k4.png' }); await p.waitForTimeout(1300);
+    check('⚗️ Kolben raucht und wartet aufs Antippen', await p.evaluate(() => $('#alPot').classList.contains('s2') && !!AL.go)); await p.waitForTimeout(2500); await p.click('#alPot'); await p.waitForTimeout(200); await p.screenshot({ path: OUT + '/k1.png' }); const tb = Date.now();
+    await p.waitForSelector('#alBoom .kf-hit', { state: 'attached', timeout: 60000 }); check('💥 kurz nach dem Tippen knallt es', Date.now() - tb < 1200, (Date.now() - tb) + ' ms'); await p.screenshot({ path: OUT + '/k2.png' }); await p.waitForTimeout(150); await p.screenshot({ path: OUT + '/k3.png' });
+    await p.waitForSelector('#alOut .card', { timeout: 60000 }); await p.waitForTimeout(130); await p.screenshot({ path: OUT + '/k4.png' }); await p.waitForTimeout(1300); check('💥 danach alles aufgeräumt', await p.evaluate(() => !$('#alBoom') && !!$('#alPot.s2')));
     await p.click('#alOut .card'); await p.waitForTimeout(500); check('⚗️ Ergebnis antippen öffnet den Titel', await p.evaluate(() => document.querySelector('#detail').open)); await p.evaluate(() => document.querySelector('#detail').close()); await p.waitForTimeout(400);
     await p.evaluate(() => { state.opts.alchAnim = false; });
     const res = () => p.evaluate(() => [...document.querySelectorAll('#alOut .card')].map(c => c.querySelector('.title').firstChild.textContent.trim() + ' [' + c.querySelector('.alwhy').textContent + ']'));

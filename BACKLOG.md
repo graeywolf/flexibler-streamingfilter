@@ -54,16 +54,28 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 31 | in Beta | 👋 Meldungen wegwischen, Reiterleiste zeigt aktiven Reiter | Wegwischen löst nie ↶ aus |
 | 43 | in Beta (Experiment) | 🫙 Gefühls-Haufen (Idee des Besitzers): Titel mit demselben Gefühl sammeln, Merkmale gewichten, mehr finden | Merkmale erkannt, ＋/− und ★/⊘ wirken, gespeichert |
 
+## Lauf 4 (vom Besitzer freigegeben)
+
+| # | Status | Punkt | Abnahme-Kriterium |
+|---|---|---|---|
+| 44 | in Beta | 🫙 Gefühls-Haufen Runde 2: Auswahl aus Listen, 🔥 Stärke, Wikidata-Themen, einklappen, sanftes −, Nachladen | tests/feel.test.js |
+| 45 | in Beta | 🍅 Zähler für die 1000 OMDb-Abfragen mit Verlauf | Zähler steigt nur bei echter Abfrage |
+| 46 | in Beta | ⚗️ Glaskolben statt Zauberer (Entwurf C, vom Besitzer gewählt): schneller Knall, fliegende Scherben, drei Treffer steigen auf | Tippen → Knall in gut ½ Sekunde, abschaltbar |
+| 50 | in Beta | 🧵 Entdeckungspfad: Pfeile weg, kurzes unregelmäßiges Wippen | einmal, unter 1 Sekunde |
+| 47 | in Beta | 🙈 Knöpfe einzeln ausblendbar, 📈 Serien-Kurve und „fertig um“ Standard aus | bleibt nach Neustart |
+| 48 | in Beta | ☑ Gesehen: Serien mit nicht abgehakten Folgen, eingeklappt | nur Serien mit Lücken, ↶ stellt genau wieder her |
+| 49 | in Beta | 📈 Karriere-Kurve: Info direkt unter dem Diagramm | – |
+
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
 | # | Status | Punkt | Bewertung (Nutzen/Wow/Risiko/Aufwand) |
 |---|---|---|---|
-| 32 | vorschlag (KI) | 🧵 **Spur-Leiste:** lange auf ← drücken zeigt den Weg aus Mini-Postern und Gesichtern, Antippen springt zurück | 4/3/4/M |
-| 33 | vorschlag (KI) | 🪝 **Teilen-Fänger:** in Netflix, YouTube oder Chat „Teilen → Streamingfilter“ öffnet den Titel zum Merken | 5/3/3/M – am Handy testen, was die Apps mitschicken |
-| 34 | vorschlag (KI) | 🌫 **Szenen-Strom:** bildschirmfüllende Szenenbilder ohne Titel, hochwischen = nächstes, halten = Titel lüften | 3/5/3/L – Datenverbrauch |
-| 35 | vorschlag (KI) | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
-| 36 | vorschlag (KI) | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
-| 37 | vorschlag (KI) | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
+| 32 | in Beta | 🧵 **Spur-Leiste:** lange auf ← drücken zeigt den Weg aus Mini-Postern und Gesichtern, Antippen springt zurück | 4/3/4/M |
+| 33 | in Beta | 🪝 **Teilen-Fänger:** in Netflix, YouTube oder Chat „Teilen → Streamingfilter“ öffnet den Titel zum Merken | 5/3/3/M – am Handy testen, was die Apps mitschicken |
+| 34 | in Beta | 🌫 **Szenen-Strom:** bildschirmfüllende Szenenbilder ohne Titel, hochwischen = nächstes, halten = Titel lüften | 3/5/3/L – Datenverbrauch |
+| 35 | erklärt, wartet auf Entscheidung | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
+| 36 | später, aktuell nicht relevant | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
+| 37 | wichtig, komplex – nur gemeinsam mit dem Besitzer | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
 | 38 | vorschlag (KI) | 🎛 **Entdecken mit weniger Knopfreihen,** nur im 🧭 Übersichtlich-Modus | 4/1/4/M |
 | 39 | vorschlag (KI) | 🃏 **Sammelkarten mit dem Finger blättern** | 3/4/3/M |
 | 40 | vorschlag (KI) | 🗺 **Nebelkarte:** Jahrzehnt × Genre, Lücken im eigenen Filmwissen aufdecken | 3/4/2/M |
