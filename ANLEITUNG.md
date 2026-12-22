@@ -72,6 +72,10 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
 | ▦ Wand / 📊 | In den Sammelkarten: ▦ zeigt alle Karten als Bilderwand, 📊 zeigt Zahlen zu deiner Sammlung und 🏅 Sammelziele |
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
+| 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln, Merkmale mit ★/⊘ gewichten, Vorschläge mit ＋/− sortieren |
+| ⚗️ Titel-Alchemie | 🎲 → ⚗️ oder lange auf eine Kachel drücken: zwei Titel mischen, die Begründung steht unter jedem Ergebnis |
+| 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 🧫 Experimente |
+| 👋 Meldung wegwischen | Meldung unten zur Seite oder nach unten schieben |
 | 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
 | 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |
 | 📤 Teilen | Knopf im Titel-Fenster, einschaltbar unter ⚙ → 🎬 Titel-Fenster |

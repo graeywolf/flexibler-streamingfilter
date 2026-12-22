@@ -48,3 +48,26 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 25 | in Beta | 📤 Teilen-Knopf standardmäßig aus, in ⚙ einschaltbar | Titel-Fenster ohne Knopf, mit Haken erscheint er |
 | 26 | in Beta | 📦 Prime-Channels: bekannte sichtbar, Rest eingeklappt | ca. 20 direkt sichtbar, „weitere“ klappt den Rest auf |
 | 27 | in Beta | ⚠️ Warnung beim Laden einer älteren Sicherung | Zeigt Alter und Zahl der Einträge, die verloren gingen |
+| 28 | in Beta (Experiment) | 🔀 Türen im Entdeckungspfad: Kamera, Musik, Thema, Studio, Reihe, Zufall | Titel → Tür → Titel klappt am Stück, Schalter aus = wie vorher |
+| 29 | in Beta (Experiment) | ⚗️ Titel-Alchemie: zwei Titel mischen, mit Begründung | Mindestens 6 begründete Ergebnisse, gleiche Mischung = gleiches Ergebnis |
+| 30 | in Beta | 🪄 Kleine Bewegungen: Sternenwelle, Folgen-Welle, fallende Würfel-Karten | Unter ½ Sekunde, abschaltbar |
+| 31 | in Beta | 👋 Meldungen wegwischen, Reiterleiste zeigt aktiven Reiter | Wegwischen löst nie ↶ aus |
+| 43 | in Beta (Experiment) | 🫙 Gefühls-Haufen (Idee des Besitzers): Titel mit demselben Gefühl sammeln, Merkmale gewichten, mehr finden | Merkmale erkannt, ＋/− und ★/⊘ wirken, gespeichert |
+
+## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
+
+| # | Status | Punkt | Bewertung (Nutzen/Wow/Risiko/Aufwand) |
+|---|---|---|---|
+| 32 | vorschlag (KI) | 🧵 **Spur-Leiste:** lange auf ← drücken zeigt den Weg aus Mini-Postern und Gesichtern, Antippen springt zurück | 4/3/4/M |
+| 33 | vorschlag (KI) | 🪝 **Teilen-Fänger:** in Netflix, YouTube oder Chat „Teilen → Streamingfilter“ öffnet den Titel zum Merken | 5/3/3/M – am Handy testen, was die Apps mitschicken |
+| 34 | vorschlag (KI) | 🌫 **Szenen-Strom:** bildschirmfüllende Szenenbilder ohne Titel, hochwischen = nächstes, halten = Titel lüften | 3/5/3/L – Datenverbrauch |
+| 35 | vorschlag (KI) | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
+| 36 | vorschlag (KI) | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
+| 37 | vorschlag (KI) | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
+| 38 | vorschlag (KI) | 🎛 **Entdecken mit weniger Knopfreihen,** nur im 🧭 Übersichtlich-Modus | 4/1/4/M |
+| 39 | vorschlag (KI) | 🃏 **Sammelkarten mit dem Finger blättern** | 3/4/3/M |
+| 40 | vorschlag (KI) | 🗺 **Nebelkarte:** Jahrzehnt × Genre, Lücken im eigenen Filmwissen aufdecken | 3/4/2/M |
+| 41 | vorschlag (KI) | ⚖️ **Geschmacks-Waage:** gesehene Titel paarweise vergleichen → echte Rangliste | 3/3/2/M |
+| 42 | vorschlag (KI) | ✎ **Zettel beim Merken:** „Warum gemerkt?“, taucht später im Titel wieder auf | 3/3/2/S |
+
+Verworfen u. a.: Poster-Flug 2.0, Fenster nach unten wegziehen, Handy umdrehen, Klang des Jahres, Abendfarben (zu unzuverlässig, zu unruhig oder schon vorhanden).

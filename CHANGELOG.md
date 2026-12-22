@@ -6,6 +6,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🧫 Experimente** (⚙ → 🧫 Experimente, einzeln abschaltbar):
+  - **🔀 Türen im Entdeckungspfad:** Von einem Titel geht es nicht mehr nur über Gesichter weiter, sondern auch über 🎥 Kamera, 🎼 Musik, Themen (z. B. Zeitschleife), 🏢 Studio/Sender, 📚 Reihe oder 🎲 Zufall.
+  - **🫙 Gefühls-Haufen:** Titel zusammenwerfen, die sich gleich anfühlen (🎲-Menü oder lange auf eine Kachel drücken). Die App zeigt, was sie verbindet (z. B. Natur, Kindheit, ruhig, gemeinsame Leute), und findet mehr davon. Merkmale antippen: ★ wichtig oder ⊘ ohne. Vorschläge mit ＋ auf den Haufen legen oder mit − ausschließen. Mehrere Haufen, eigene Namen, in der Sicherung enthalten.
+  - **⚗️ Titel-Alchemie:** Zwei Titel mischen (🎲-Menü oder lange auf eine Kachel drücken). Themen des einen treffen auf Genres des anderen; jedes Ergebnis sagt, was woher kommt. Feste Regeln, gleiche Mischung = gleiches Ergebnis. Beim Mischen rührt ein Zauberer im Kessel, es knallt und die Titel fliegen heraus (antippen überspringt, eigener Schalter).
+- **🪄 Kleine Bewegungen** (⚙ → 🎨, abschaltbar): Sterne hüpfen beim Bewerten, neu abgehakte Folgen laufen als Welle durch, Würfel-Ergebnisse fallen nacheinander herein. „Bewegung reduzieren“ schaltet alles ab.
+- **👋 Meldungen wegwischen:** zur Seite oder nach unten; löst nie „Rückgängig“ aus.
+- **Reiterleiste:** Der aktive Reiter rutscht immer ins Bild, ein weicher Rand zeigt, dass es rechts weitergeht.
 - **📚 Nächsten Teil merken?** Nach „👁 gesehen“ bei einem Film aus einer Reihe bietet eine Meldung den nächsten Teil an. Gemerkt wird nur mit Tipp auf „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster.
 - **🕘 Zuletzt angesehen:** Unter dem leeren Suchfeld stehen die letzten 12 geöffneten Titel und Personen (mit „leeren“).
 - **📅 Rückblick in der Statistik:** Was du heute vor einem Jahr (vor mehreren Jahren, einem halben Jahr, einem Monat) geschaut hast. Nachgetragenes und Importe zählen nicht.
