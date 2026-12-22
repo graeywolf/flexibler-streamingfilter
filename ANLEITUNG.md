@@ -107,7 +107,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⇅ | Sortierung umkehren |
 | ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
-| 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren |
+| 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt |
 | 🌲 | Startbild einmal am Tag, antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
 | 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
@@ -160,7 +160,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Von einem Film zum nächsten treiben lassen:** Titel öffnen → „🧵 Pfad“ → abwechselnd Personen und Titel antippen.
 - **Heute eher leicht und lustig?** 🎲 → 🧭 → unten links ins Feld tippen.
 - **Woher kenne ich die?** Titel → „🎯 Ensemble-Radar“ → lange auf ein Gesicht drücken.
-- **Kevin-Bacon-Spiel:** 👤 → „🔗 Wie viele Schritte?“ → zwei Personen wählen.
+- **Kevin-Bacon-Spiel:** 👤 → „🔗 Wie viele Schritte?“ → zwei Personen, Filme oder Serien wählen, auch gemischt. Name entfallen? Film oder Serie eintippen und darunter das Gesicht antippen.
 - **Umzug von Letterboxd:** Bei Letterboxd unter Settings → Data die Daten exportieren. Dann hier ⚙ → Sichern & Laden → „📥 Import“ → ZIP wählen → Übernehmen.
 
 ---
