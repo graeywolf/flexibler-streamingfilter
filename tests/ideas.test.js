@@ -31,7 +31,7 @@ const { start, fresh, check, finish } = require('./lib');
     const d0 = await p.evaluate(() => diary.length);
     await p.evaluate(() => document.querySelector('[data-nx^="tv:1396|1|3"]').click()); await p.waitForTimeout(500);
     check('Als Nächstes: abgehakt + Rückgängig-Meldung + Tagebuch-Eintrag', await p.evaluate(d0 => progress['tv:1396'].eps[1].includes(3) && $('#toast').classList.contains('undo') && diary.length === d0 + 1, d0));
-    await p.evaluate(() => $('#toast').click()); await p.waitForTimeout(500);
+    await p.click('#toast', { timeout: 5000 }); await p.waitForTimeout(500);
     const r = await p.evaluate(() => ({ eps: progress['tv:1396'].eps[1], d: diary.length }));
     check('↶ stellt Fortschritt und Tagebuch wieder her', JSON.stringify(r.eps) === '[1,2]' && r.d === d0, JSON.stringify(r) + ' vorher ' + d0);
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }

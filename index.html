@@ -1367,6 +1367,7 @@
         <button data-kino="soon">Demnächst</button>
       </div>
       <button id="studioBack" hidden>← Studios</button>
+      <button id="studioSort" hidden data-help="Sortierung der Studio-/Sender-Titel: beliebt oder neueste zuerst (nur Erschienenes)">🔥 Beliebt</button>
       <button id="studioSolar" hidden data-help="Sonnensystem: alle bekannten Titel des Studios an Fäden um die Sonne – gruppierbar nach Genre, Jahrzehnt, Regie …">🌞</button>
       <button id="studioPin" hidden data-help="Anpinnen: Das Studio steht dann oben in der Studio-Übersicht.">📌</button>
       <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
@@ -2148,6 +2149,7 @@ const toastTop = !!HTMLElement.prototype.showPopover;
 if (!toastTop) document.getElementById("toast").hidden = true;
 function toast(text, at) {
   const t = $("#toast"); t.textContent = text; t._undo = null; t.classList.remove("undo");
+  { const host = topDialog() || document.body; if (t.parentElement !== host) { if (toastTop) { try { t.hidePopover(); } catch {} } host.appendChild(t); } }   // 4.15: sonst ist ↶ in Fenstern nicht antippbar
   t.classList.remove("at", "below"); t.style.left = t.style.top = ""; t.style.removeProperty("--ax");
   // als Popover liegt die Meldung in der obersten Ebene – auch über offenen Fenstern. Neu öffnen = wieder ganz nach vorn.
   if (toastTop) { try { t.hidePopover(); } catch {} try { t.showPopover(); } catch {} } else t.hidden = false;
@@ -3080,14 +3082,15 @@ $("#studioSearch").addEventListener("input", e => {
 function loadStudioTitles(reset) {
   const s = state.studio, mine = state.opts.moreMine, provIds = activeProviders();
   const types = s.kind === "network" ? ["tv"] : typesNow();
+  const nw = state.opts.studioSort === "new", df = t => t === "movie" ? "primary_release_date" : "first_air_date";   // 4.15: 🆕 Neueste = erschienen, nach Datum
   return loadPaged(reset,
     () => makeSource(types.map(t => ({ key: t, path: "/discover/" + t, map: rs => rs.map(r => norm(r, t)), params: {
-      language: LANG, include_adult: false, sort_by: "popularity.desc", "vote_count.gte": 5,
+      language: LANG, include_adult: false, sort_by: nw ? df(t) + ".desc" : "popularity.desc", "vote_count.gte": nw ? 1 : 5, ...(nw ? { [df(t) + ".lte"]: today() } : {}),
       [s.kind === "network" ? "with_networks" : "with_companies"]: s.id,
       ...(mine ? { watch_region: REGION, with_watch_providers: provIds.join("|"), with_watch_monetization_types: MONETIZATION } : {}),
-    } })), (a, b) => b.pop - a.pop),
+    } })), nw ? (a, b) => (b.date || "").localeCompare(a.date || "") : (a, b) => b.pop - a.pop),
     ({ it, info }) => (!mine || activeOf(info).length ? true : whyNot(it, info, provIds)),
-    () => setStatus(`${s.name} · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
+    () => setStatus(`${s.name}${nw ? " · 🆕 neueste zuerst" : ""} · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
 }
 $("#grid").addEventListener("click", e => {
   const t = e.target.closest(".studio"); if (!t) return;
@@ -3947,8 +3950,10 @@ const collCache = new Map();
 // 4.15: ☆ fehlende Teile auf einmal merken (nur erschienene, ungesehene, noch nicht gemerkte) – mit ↶
 const missingOf = items => items.filter(x => x.date && x.date <= today() && !seen[keyOf(x.type, x.id)] && !watch[keyOf(x.type, x.id)]);
 const missBtnHTML = (items, attr) => { const n = missingOf(items).length; return n ? `<button class="small" ${attr} data-help="Alle erschienenen Teile, die du noch nicht gesehen und nicht gemerkt hast, auf die Merkliste">☆ ${plural(n, "fehlenden Teil", "fehlende Teile")} merken</button>` : ""; };
-function merkMissing(items, after) {
-  const add = missingOf(items); if (!add.length) return;
+async function merkMissing(items, after) {
+  let add = missingOf(items); if (!add.length) return;
+  if (add.some(x => !x.title)) { toast(`Lade ${add.length} Titel …`); add = (await Promise.all(add.map(x => x.title ? x : exItem(x.type, x.id).catch(() => null)))).filter(x => x && x.title); }
+  add = add.filter(x => !watch[keyOf(x.type, x.id)]); if (!add.length) return;
   const now = Date.now(), ks = add.map(x => { const k = keyOf(x.type, x.id); watch[k] = { ...record(x), added: now }; return k; });
   saveWatch(); updateCounts?.(); after?.();
   toastUndo(`☆ ${plural(add.length, "Titel", "Titel")} gemerkt`, () => { ks.forEach(k => { if (watch[k]?.added === now) delete watch[k]; }); saveWatch(); updateCounts?.(); after?.(); toast("↶ wieder von der Merkliste genommen"); });
@@ -4069,7 +4074,7 @@ $("#detail").addEventListener("click", e => {
     state.opts.careerSrc = rs.dataset.rsrc; saveOpts(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = rs.dataset.rsrc;
     toast(`Bewertungsquelle: ${{ tmdb: "TMDB", imdb: "IMDb", rt: "🍅 Rotten Tomatoes" }[rs.dataset.rsrc]} – gilt auch für die Karriere-Kurve`, rs); return;
   }
-  if (e.target.closest("[data-collmiss]")) { merkMissing($("#collBox")._parts || [], () => showCollection()); return; }
+  if (e.target.closest("[data-collmiss]")) { const k0 = detailKey; merkMissing($("#collBox")._parts || [], () => { if (detailKey === k0 && $("#collBox").innerHTML) showCollection(); }); return; }
   const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
   const ep = e.target.closest(".ep");
@@ -6371,6 +6376,7 @@ function renderNav() {
   $("#studioFollow").hidden = !studioOpen;
   $("#studioPin").hidden = !studioOpen;
   $("#studioSolar").hidden = !studioOpen;
+  $("#studioSort").hidden = !studioOpen; $("#studioSort").textContent = state.opts.studioSort === "new" ? "🆕 Neueste" : "🔥 Beliebt";
   if (studioOpen) {
     const pin = studios.some(x => x.kind === state.studio.kind && x.id === state.studio.id);
     $("#studioPin").classList.toggle("on", pin); $("#studioPin").title = pin ? "Angepinnt" : "Anpinnen";
@@ -9119,6 +9125,7 @@ function solarAct(a, b) {
   if (a === "sg") solarGroup(b.dataset.g);
   if (a === "cap") { solar.cap = solar.cap === 40 ? 80 : 40; solarBuild(); spMarkMine(solar.titles).then(() => { if (solar?.group === "avail") solarGroup("avail"); }); }
 }
+$("#studioSort").addEventListener("click", () => { state.opts.studioSort = state.opts.studioSort === "new" ? "pop" : "new"; saveOpts(); renderNav(); loadView(true); });
 $("#studioSolar").addEventListener("click", () => { const st = state.studio; if (st) openSolar({ kind: st.kind, id: st.id, name: st.name, img: st.logo }); });
 
 // 🕸 Serien-Netz: Wer spielt mit wem in welchen Folgen? Staffel-Regler lässt das Netz wachsen.

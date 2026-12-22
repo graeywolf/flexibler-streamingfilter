@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🆕 Studio/Sender: Beliebt ↔ Neueste:** Knopf oben schaltet die Sortierung um (nur Erschienenes, wird gemerkt).
+- Korrekturen aus Code-Prüfung: ↶-Meldung war innerhalb von Fenstern nicht antippbar (betraf auch „Als Nächstes“); Universum-Titel werden vor dem Merken mit Titel und Poster geladen.
 - **🙈 Nur Ungesehene im Personen-Fenster:** Haken blendet gesehene Titel aus (gilt für alle Personen, wird gemerkt), die Zeile darunter nennt, wie viele ausgeblendet sind.
 - **☆ Fehlende Teile merken:** Bei Filmreihe und Universum ein Knopf „☆ N fehlende Teile merken“ – nur erschienene, ungesehene, noch nicht gemerkte Titel. Meldung antippen = rückgängig.
 - **📺 Wer ist wann dabei? – jetzt auch für Filmreihen:** Im Titel-Fenster eines Films aus einer Reihe. Raster Person × Teil (1., 2., … mit Jahr), „Immer dabei“-Gesichter oben, kleinere Rollen zuschaltbar, Feld antippen zeigt die Rolle im jeweiligen Film.

@@ -24,8 +24,21 @@ const { start, fresh, check, finish } = require('./lib');
     await p.evaluate(() => document.querySelector('[data-collmiss]').click()); await p.waitForTimeout(1500);
     const r = await p.evaluate(() => ({ n: Object.keys(watch).filter(k => watch[k].added > 1).length, btn: !!document.querySelector('[data-collmiss]'), seen1: !!watch['movie:671'] }));
     check('Filmreihe: 6 gemerkt, Knopf weg, Gesehenes nicht gemerkt', r.n === 6 && !r.btn && !r.seen1, JSON.stringify(r));
-    await p.evaluate(() => $('#toast').click()); await p.waitForTimeout(1500);
+    await p.click('#toast', { timeout: 5000 }); await p.waitForTimeout(1500);
     check('↶ nimmt nur die 6 wieder weg', await p.evaluate(() => Object.keys(watch).length === 1 && !!watch['movie:672']));
+    // Universum-Einträge (Wikidata) haben keinen Titel → werden vor dem Merken geladen
+    const wd = await p.evaluate(async () => { await merkMissing([{ type: 'movie', id: 603, date: '1999-03-31' }]); return watch['movie:603']; });
+    check('Ohne Titel (Wikidata): Grunddaten werden geladen', wd && /Matrix/.test(wd.title) && wd.poster, JSON.stringify(wd));
+    // #14 Studio: Beliebt / Neueste (A24)
+    await fresh(p);
+    await p.evaluate(() => { state.opts.moreMine = false; state.opts.studioSort = 'pop'; saveOpts(); state.studio = { kind: 'company', id: 41077, name: 'A24' }; state.view = 'more'; state.more = 'studio'; renderNav(); loadView(true); });
+    await p.waitForFunction(() => document.querySelectorAll('#grid .card').length >= 10, null, { timeout: 60000 });
+    check('Studio: Sortier-Knopf da (Beliebt)', await p.evaluate(() => !$('#studioSort').hidden && /Beliebt/.test($('#studioSort').textContent)));
+    await p.click('#studioSort');
+    await p.waitForFunction(() => /Neueste/.test($('#studioSort').textContent) && document.querySelectorAll('#grid .card').length >= 10, null, { timeout: 60000 }); await p.waitForTimeout(1500);
+    const ds = await p.evaluate(() => [...document.querySelectorAll('#grid .card')].slice(0, 15).map(c => itemCache.get(keyOf(c.dataset.type, c.dataset.id))?.date || ''));
+    const sorted = ds.every((d, i) => !i || d <= ds[i - 1]), td = new Date().toISOString().slice(0, 10);
+    check('Studio: Neueste = absteigend nach Datum, nichts aus der Zukunft', sorted && ds.every(d => d && d <= td), ds.slice(0, 5).join(','));
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
   await browser.close();
