@@ -7,6 +7,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ## Unveröffentlicht (Beta)
 - **📺 Wer ist wann dabei? – jetzt auch für Filmreihen:** Im Titel-Fenster eines Films aus einer Reihe. Raster Person × Teil (1., 2., … mit Jahr), „Immer dabei“-Gesichter oben, kleinere Rollen zuschaltbar, Feld antippen zeigt die Rolle im jeweiligen Film.
+- **📈 Serien-Kurve:** Neuer Knopf bei Serien. Jede Folge ist ein Punkt (TMDB-Bewertung), Staffeln farbig mit Durchschnittslinie, beste Folge und beste/schwächste Staffel. Punkt antippen zeigt Titel und Datum. Im selben Fenster zwischen 🟩 Heatmap und 📈 Kurve umschaltbar.
+- **Wer ist wann dabei (Verbesserungen nach Code-Prüfung):** Doppelrollen zählen einmal; bei langen Reihen werden erst die Wichtigsten ausgewählt; Ladefehler werden angezeigt und beim nächsten Öffnen neu versucht.
 
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.

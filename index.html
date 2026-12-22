@@ -748,6 +748,11 @@
   #numMenu .nmr button { padding: 4px 9px; font-size: 13px; text-align: center; } #numMenu .nmr button.on { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 700; }
   #numMenu .nmr.ops button { min-width: 3.6em; } #numMenu .nmr input { width: 5.2em; padding: 4px 6px; }
   #numMenu .nmreset { margin-top: 8px; }
+  /* v4.15 Serien-Kurve */
+  .epsw { margin-bottom: 8px; } svg.epcurve { width: 100%; height: auto; display: block; margin: 6px 0 4px; touch-action: pan-y; }
+  svg.epcurve .epline { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1; } svg.epcurve .epsep { stroke: rgba(255,255,255,.12); stroke-dasharray: 2 3; }
+  svg.epcurve .epavgl { stroke-width: 2; opacity: .55; } svg.epcurve circle.epseen { stroke: #fff; stroke-width: 1.2; } svg.epcurve circle.sel { stroke: #fff; stroke-width: 2.5; r: 5; }
+  svg.epcurve .cgrid { stroke: rgba(255,255,255,.07); } svg.epcurve .cax { font-size: 9px; fill: var(--muted); }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -3883,7 +3888,7 @@ function renderDetail(type, d, prov) {
       ${prov.ids.length ? `<div class="provleg" data-ex="detail"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App · <b class="lk srch">Suche</b> = sucht beim Anbieter · <b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
-      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">🌠 Universum</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}${type === "movie" && d.belongs_to_collection ? `<button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button>` : ""}</div>
+      <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">🌠 Universum</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="epcurve" class="small coll" data-help="Serien-Kurve: Bewertung jeder Folge über die ganze Serie, Staffeln farbig">📈 Serien-Kurve</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}${type === "movie" && d.belongs_to_collection ? `<button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button>` : ""}</div>
       <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
       ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
@@ -4037,7 +4042,8 @@ $("#detail").addEventListener("click", e => {
     case "snet": { const [, eid] = detailKey.split(":"); openSeriesNet(Number(eid), detailCache.get(detailKey)); break; }
     case "who": openWho(detailKey, detailCache.get(detailKey)); break;
     case "fran": openFranchise(detailKey, detailCache.get(detailKey)); break;
-    case "ephm": { const [, eid] = detailKey.split(":"); openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
+    case "ephm": { const [, eid] = detailKey.split(":"); EPV = "heat"; openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
+    case "epcurve": { const [, eid] = detailKey.split(":"); EPV = "curve"; openEpHeat(Number(eid), detailCache.get(detailKey)); break; }
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": ovToggle(); break;
@@ -7292,14 +7298,61 @@ async function loadEpSeasons(id, d) {
   try { return await job; } finally { epHeatWait.delete(id); }
 }
 // Folgen-Bewertung → Farbe: schwarz (schwach) → Posterfarbe → hell (sehr gut)
+var EPV = "heat";   // 4.15: 🟩 Heatmap oder 📈 Kurve
 async function openEpHeat(id, d) {
   $("#epDlg").showModal();
   $("#epTitle").textContent = d?.name || "Folgen-Heatmap";
   const body = $("#epBody"); body.innerHTML = `<div class="help">Lade alle Folgen …</div>`;
   try {
     const seasons = await loadEpSeasons(id, d);
-    renderEpHeat(id, seasons);
+    (EPV === "curve" ? renderEpCurve : renderEpHeat)(id, seasons);
   } catch (e) { body.innerHTML = `<p>${esc(errorText(e))}</p>`; }
+}
+const epSwitchHTML = () => `<div class="chips epsw"><button class="${EPV === "heat" ? "on" : ""}" data-epv="heat">🟩 Heatmap</button><button class="${EPV === "curve" ? "on" : ""}" data-epv="curve">📈 Kurve</button></div>`;
+function epSwitchBind(id, seasons) {
+  $("#epBody").querySelectorAll("[data-epv]").forEach(b => b.onclick = ev => { ev.stopPropagation(); EPV = b.dataset.epv; (EPV === "curve" ? renderEpCurve : renderEpHeat)(id, seasons); });
+}
+// 📈 Serien-Kurve: jede Folge ein Punkt (x = Reihenfolge, y = Bewertung), Staffeln abwechselnd gefärbt, ⌀-Linie pro Staffel
+const EP_COL = ["#4fb3ff", "#ffb547", "#7ee081", "#ff7ab6", "#b08cff", "#5ce1e6", "#ff8a5c", "#d4e157"];
+function renderEpCurve(id, seasons) {
+  const done = progress[keyOf("tv", id)]?.eps || {};
+  const ok = e => e.c >= 3 && e.v;
+  const pts = []; let x = 0;
+  const segs = seasons.map((se, si) => {
+    const x0 = x; se.eps.forEach(e => { if (ok(e)) pts.push({ x, v: e.v, s: se.n, e: e.e, si, name: e.name, c: e.c, date: e.date, seen: (done[se.n] || []).includes(e.e) }); x++; });
+    const r = se.eps.filter(ok); return { n: se.n, si, x0, x1: x - 1, avg: r.length ? r.reduce((a, q) => a + q.v, 0) / r.length : 0 };
+  });
+  if (pts.length < 3) { $("#epBody").innerHTML = epSwitchHTML() + `<div class="help">Noch zu wenige bewertete Folgen für eine Kurve.</div>`; epSwitchBind(id, seasons); return; }
+  const W = 360, H = 220, L = 30, R = 8, T = 10, B = 26, N = Math.max(1, x - 1);
+  const lo = Math.max(0, Math.floor(Math.min(...pts.map(p => p.v)) - .3)), hi = 10;
+  const sx = v => L + (W - L - R) * (N ? v / N : .5), sy = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  let g = "";
+  for (let v = lo; v <= hi; v++) g += `<line x1="${L}" x2="${W - R}" y1="${sy(v)}" y2="${sy(v)}" class="cgrid"/><text x="${L - 4}" y="${sy(v) + 3}" class="cax" text-anchor="end">${v}</text>`;
+  const step = Math.ceil(segs.length / 12);
+  segs.forEach((sg, i) => {
+    const col = EP_COL[sg.si % EP_COL.length];
+    if (i) g += `<line x1="${sx(sg.x0 - .5)}" x2="${sx(sg.x0 - .5)}" y1="${T}" y2="${H - B}" class="epsep"/>`;
+    if (i % step === 0) g += `<text x="${sx((sg.x0 + sg.x1) / 2)}" y="${H - 8}" class="cax" text-anchor="middle" fill="${col}">S${sg.n}</text>`;
+    if (sg.avg && sg.x1 >= sg.x0) g += `<line x1="${sx(sg.x0)}" x2="${sx(sg.x1)}" y1="${sy(sg.avg)}" y2="${sy(sg.avg)}" stroke="${col}" class="epavgl"/>`;
+  });
+  const line = pts.map(p => `${sx(p.x).toFixed(1)},${sy(p.v).toFixed(1)}`).join(" ");
+  const r = pts.length > 150 ? 2 : pts.length > 60 ? 2.6 : 3.4;
+  const dots = pts.map((p, i) => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.v).toFixed(1)}" r="${r}" fill="${EP_COL[p.si % EP_COL.length]}"${p.seen ? ' class="epseen"' : ""} data-i="${i}"/>`).join("");
+  const best = [...pts].sort((a, b) => b.v - a.v)[0], bestS = [...segs].filter(s => s.avg).sort((a, b) => b.avg - a.avg)[0], worstS = [...segs].filter(s => s.avg).sort((a, b) => a.avg - b.avg)[0];
+  $("#epBody").innerHTML = epSwitchHTML() + `
+    <div class="epbest"><span>🏆 Beste Folge: <b>S${best.s}E${best.e}</b> „${esc(best.name || "")}“ · ★ ${fmt1(best.v)}</span>${bestS && segs.length > 1 ? `<span>📈 Beste Staffel: <b>S${bestS.n}</b> ⌀ ${fmt1(bestS.avg)}${worstS && worstS !== bestS ? ` · schwächste: S${worstS.n} ⌀ ${fmt1(worstS.avg)}` : ""}</span>` : ""}</div>
+    <svg viewBox="0 0 ${W} ${H}" class="epcurve" id="epSvg">${g}<polyline points="${line}" class="epline"/>${dots}</svg>
+    <div class="note">Jeder Punkt = eine Folge (★ TMDB) · Linie je Staffel = Durchschnitt · weißer Rand = gesehen</div>
+    <div class="epinfo" id="epInfo">Punkt antippen für Titel und Datum.</div>`;
+  epSwitchBind(id, seasons);
+  $("#epBody").onclick = ev => {
+    const svg = ev.target.closest("#epSvg"); if (!svg) return;
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    let bi = -1, bd = 1e9; pts.forEach((p, i) => { const d = (sx(p.x) - q.x) ** 2 + ((sy(p.v) - q.y) / 3) ** 2; if (d < bd) { bd = d; bi = i; } });
+    if (bi < 0) return; const p = pts[bi];
+    svg.querySelectorAll("circle.sel").forEach(c => c.classList.remove("sel")); svg.querySelector(`circle[data-i="${bi}"]`)?.classList.add("sel");
+    $("#epInfo").innerHTML = `<b>S${p.s}E${p.e}</b> · ${esc(p.name || "")}<br>★ ${fmt1(p.v)} <span class="note">(${p.c.toLocaleString("de-DE")} Stimmen)</span>${p.date ? " · " + fmtDate(p.date) : ""}${p.seen ? " · 👁 gesehen" : ""}`;
+  };
 }
 const epLv = (v, c) => !c || !v ? "x" : v >= 9 ? "a" : v >= 8.3 ? "b" : v >= 7.6 ? "c" : v >= 6.8 ? "d" : v >= 6 ? "e" : "f";
 function renderEpHeat(id, seasons) {
@@ -7311,11 +7364,12 @@ function renderEpHeat(id, seasons) {
     const r = x.eps.filter(ok), avg = r.length ? r.reduce((a, e) => a + e.v, 0) / r.length : 0;
     return `<div class="eprow"><span class="eplab">S${x.n}</span>${x.eps.map(e => `<i class="epc l${epLv(e.v, e.c)}${(done[x.n] || []).includes(e.e) ? " seen" : ""}" data-ep="${x.n}|${e.e}">${ok(e) ? fmt1(e.v) : "–"}</i>`).join("")}<span class="epavg">⌀ ${avg ? fmt1(avg) : "–"}</span></div>`;
   }).join("");
-  $("#epBody").innerHTML = `
+  $("#epBody").innerHTML = epSwitchHTML() + `
     ${best ? `<div class="epbest"><span>🏆 Beste Folge: <b>S${best.s}E${best.e}</b> „${esc(best.name || "")}“ · ★ ${fmt1(best.v)}</span>${worst && worst !== best ? `<span>😴 Schwächste: <b>S${worst.s}E${worst.e}</b> „${esc(worst.name || "")}“ · ★ ${fmt1(worst.v)}</span>` : ""}</div>` : `<div class="help">Noch zu wenige Bewertungen.</div>`}
     <div class="epwrap"><div class="epgrid">${rows}</div></div>
     <div class="epleg"><i class="epc la">9+</i><i class="epc lb">8,3</i><i class="epc lc">7,6</i><i class="epc ld">6,8</i><i class="epc le">6</i><i class="epc lf">&lt;6</i><span>· weißer Rand = gesehen</span></div>
     <div class="epinfo" id="epInfo">Kästchen antippen für Titel und Datum.</div>`;
+  epSwitchBind(id, seasons);
   $("#epBody").onclick = ev => {
     const c = ev.target.closest("[data-ep]"); if (!c) return;
     const [sn, en] = c.dataset.ep.split("|").map(Number), e = seasons.find(x => x.n === sn)?.eps.find(x => x.e === en); if (!e) return;
@@ -8067,17 +8121,19 @@ async function openWho(k, d) {
   $("#whoHelp").textContent = coll ? "Pro Teil der Filmreihe: wer mitspielt. Wer in fast allen Teilen dabei ist, steht oben. Kleine Rollen fallen weg (zuschaltbar). Name antippen = Person, Feld antippen = Rolle."
     : "Pro Staffel: wie viele Folgen jemand dabei ist. Je kräftiger das Feld, desto mehr Folgen. Wer fast immer dabei ist, steht oben. Kurze Gastauftritte fallen weg. Name antippen = Person, Feld antippen = Zahlen.";
   const wk = coll ? "coll:" + coll.id : k;
-  if (WHO.k !== wk) { WHO.k = wk; WHO.data = null; WHO.all = false; }
+  if (WHO.k !== wk || WHO.data?.failed) { WHO.k = wk; WHO.data = null; WHO.all = false; }   // unvollständig geladen → beim nächsten Öffnen neu
   if (!WHO.data && coll) {   // 4.15: Filmreihe – ein Film = eine Spalte
     body.innerHTML = `<p class="help" id="whoProg">Lade die Filmreihe …</p>`;
     const c = await tmdb(`/collection/${coll.id}`, { language: LANG }).catch(() => null);
+    if (WHO.k !== wk) return;
+    if (!c) { body.innerHTML = `<p class="help">Laden fehlgeschlagen – später nochmal versuchen.</p>`; return; }
     const parts = (c?.parts || []).filter(x => x.release_date && x.release_date <= today).sort((a, b) => a.release_date.localeCompare(b.release_date));
     if (parts.length < 2) { body.innerHTML = `<p class="help">Zu wenige erschienene Teile bei TMDB.</p>`; return; }
     let done = 0;
     const res = await pool(parts, 4, async (x, i) => {
       const r = await tmdb(`/movie/${x.id}/credits`, {}, true).catch(() => null);
       done++; const pe = $("#whoProg"); if (pe) pe.textContent = `Lade Teile … ${done} / ${parts.length}`;
-      return { n: 0, id: x.id, title: x.title || x.original_title || "", year: x.release_date.slice(0, 4), tot: 1, cast: r?.cast || [] };
+      return { n: 0, id: x.id, title: x.title || x.original_title || "", year: x.release_date.slice(0, 4), tot: 1, cast: r?.cast || [], failed: !r };
     });
     if (WHO.k !== wk) return;
     const seasons = res.filter(Boolean).sort((a, b) => a.year.localeCompare(b.year) || 0).map((x, i) => ({ ...x, n: i + 1 })), people = new Map();
@@ -8085,9 +8141,9 @@ async function openWho(k, d) {
       let p = people.get(m.id);
       if (!p) people.set(m.id, p = { id: m.id, name: m.name, img: m.profile_path, chars: {}, eps: [], total: 0, ord: 99 });
       if (m.character) p.chars[m.character] = (p.chars[m.character] || 0) + 1;
-      p.eps[si] = 1; p.total++; p.ord = Math.min(p.ord, m.order ?? 99);
+      if (!p.eps[si]) p.total++; p.eps[si] = 1; p.ord = Math.min(p.ord, m.order ?? 99);   // Doppelrolle zählt einmal
     }));
-    WHO.data = { seasons, people: [...people.values()], movie: true, name: c?.name || coll.name };
+    WHO.data = { seasons, people: [...people.values()], movie: true, name: c?.name || coll.name, failed: seasons.filter(x => x.failed).length };
   }
   if (!WHO.data) {
     const ss = (d?.seasons || []).filter(x => x.season_number > 0 && x.episode_count && (!x.air_date || x.air_date <= today));
@@ -8128,7 +8184,9 @@ function whoRender() {
   const mv = !!WHO.data.movie;
   const regular = mv ? p => p.ord < 10 || p.total >= 2 && p.ord < 25 : p => p.max >= .4 || p.cov > .1;
   const rest = people.filter(p => !isAlways.has(p.id));
-  const shown = rest.filter(p => WHO.all ? (mv ? p.ord < 40 || p.total >= 2 : p.total >= 2) : regular(p)).sort((a, b) => a.first - b.first || b.total - a.total || a.name.localeCompare(b.name)).slice(0, WHO.all ? 150 : 60);
+  // erst die Wichtigsten auswählen, dann nach erstem Auftritt sortieren (sonst fallen bei langen Reihen spätere Teile weg)
+  const shown = rest.filter(p => WHO.all ? (mv ? p.ord < 40 || p.total >= 2 : p.total >= 2) : regular(p)).sort((a, b) => b.total - a.total || (a.ord ?? 99) - (b.ord ?? 99)).slice(0, WHO.all ? 150 : 60)
+    .sort((a, b) => a.first - b.first || b.total - a.total || a.name.localeCompare(b.name));
   const hiddenN = rest.filter(p => (mv ? p.ord < 40 || p.total >= 2 : p.total >= 2) && !regular(p)).length;
   const face = (p, cls) => p.img ? `<img src="${IMG}${imgSz(cls === "big" ? "w185" : "w92")}${esc(p.img)}" alt="" loading="lazy">` : `<span class="wph">${esc(p.name[0] || "?")}</span>`;
   const short = n => n.split(" ").filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0] || n;
@@ -8137,7 +8195,7 @@ function whoRender() {
   const set = [...always, ...shown];
   const newIn = seasons.map((_, i) => i === 0 ? 0 : set.filter(p => p.first === i).length);
   const goneIn = seasons.map((_, i) => i === 0 ? 0 : set.filter(p => p.last === i - 1).length);
-  let h = mv ? `<p class="note">📚 ${esc(WHO.data.name)} · ${S} Teile · ${people.length} Personen</p>` : `<p class="note">${S} Staffel${S === 1 ? "" : "n"} · ${allEps} Folgen · ${people.length} Personen</p>`;
+  let h = mv ? `<p class="note">📚 ${esc(WHO.data.name)} · ${S} Teile · ${people.length} Personen</p>${WHO.data.failed ? `<p class="help">⚠ ${WHO.data.failed} Teil(e) konnten nicht geladen werden – Fenster schließen und neu öffnen.</p>` : ""}` : `<p class="note">${S} Staffel${S === 1 ? "" : "n"} · ${allEps} Folgen · ${people.length} Personen</p>`;
   if (always.length) h += `<h4>Immer dabei (${always.length})</h4><div class="wfaces">${always.map(p => `<div class="wface" data-wp="${p.id}">${face(p, "big")}${esc(short(p.name))}<small>${esc(p.char)}</small></div>`).join("")}</div>`;
   if (shown.length) {
     h += `<h4>${always.length ? "Kommen &amp; gehen" : "Besetzung"} (${shown.length})</h4><div class="wscroll"><div class="wgrid" style="${cols}">`;
@@ -10910,7 +10968,7 @@ function allAtGlanceHTML() {
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
     ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
     <h4>Im Titel-Fenster</h4>
-    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
+    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
     <h4>Lange drücken</h4>
