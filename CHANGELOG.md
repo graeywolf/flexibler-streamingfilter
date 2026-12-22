@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.25 – Schritte mit Titeln, Lupe mit Zoom und Kinomomente
+- **🔗 Wie viele Schritte?** verbindet Personen, Filme und Serien in jeder Mischung. Unter jedem Film und jeder Serie stehen die bekanntesten Gesichter: antippen wählt die Person, wenn einem der Name nicht einfällt.
+- **🔎 Lupe in der Posterwand:** Bei 🌈 Farbe liegen die Farben von innen nach außen (Rot in der Mitte, Schwarz-Weiß am Rand). ＋ und − zoomen hinein und heraus, am Rand wandert der Ausschnitt mit dem Finger mit.
+- **🌈 Posterfarbe** zählt jetzt nach Fläche statt nach der kräftigsten Stelle, auch in der normalen Posterwand.
+- **🎟 Kinokarte:** Wer einen Film im Titel-Fenster als gesehen markiert, sieht kurz eine Karte, die abgerissen und gestempelt wird.
+- **🎬 Abspann mit Extraszene:** wenn die letzte Folge einer beendeten Serie abgehakt ist, mit echter Besetzung, eigenen Zahlen und einem Vorschlag. Nicht beim Nachtragen ganzer Serien.
+- **🎞 Poster entwickeln sich** beim ersten Laden wie in der Dunkelkammer, statt grau zu schimmern.
+- **📷 Kamerablende** bei großen Bildern und im Szenen-Strom · **🍿 Kinosaal** bei leerer Merkliste oder leerer eigener Liste.
+- **🎬 Kalender:** Das Symbol ist eine Filmklappe mit dem heutigen Tag, sie klappt beim Antippen zu.
+- **✨ Es war einmal:** „Neu in Version“ auf Wunsch als Laufschrift · **👀 Jemand hinter der App:** ganz oben weit nach unten ziehen, noch weiter lädt neu.
+- Alles einzeln abschaltbar: ⚙ → 🎨 Farbe & App-Symbol → 🪄 Bewegungen & Animationen.
+
 ## v4.24 – Startbild, Kartenpackungen und neue Ansichten
 - **🌲 Startbild:** Einmal am Tag öffnet sich die App mit einer selbst gezeichneten Waldlichtung (Morgen, Tag, Abend oder Nacht, je nach Uhrzeit). Antippen fliegt ins Licht und in die App. In ⚙ → 🎨 Farbe & App-Symbol: einmal am Tag, alle 2 Stunden, bei jedem Öffnen oder aus, dazu Knöpfe zum Ansehen.
 - **🎴 Kartenpackungen:** Neue Sammelkarten warten in Packungen zu fünft. Mehrere Packungen werden ausgeteilt, die ausgewählte reißt man oben auf, die Karten dreht man einzeln um. Seltene Karten zittern und leuchten stärker. In der Sammlung sind die Karten sofort.

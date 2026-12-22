@@ -86,7 +86,9 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 72 | live (4.23) | 🗂 Filterzeilen klappen beim Scrollen zu kleiner Leiste ein | – |
 | 73 | live (4.24) | 🌲 Ruhiges Startbild als 20-Sekunden-Schleife: Lichtung, Weg ins Licht | – |
 | 74 | live (4.24), weitere auf Wunsch | 🪄 Bewegungs-Labor 2 (39 Effekte, nach App-Bereichen) | – |
-| 75 | wartet auf Freigabe des Besitzers | 🪄 Bewegungs-Labor 3 (25 Effekte). Favoriten: Kamerablende, jemand hinter der App, Es war einmal, Abspann mit Extraszene, Kinokarte abreißen. Vorschlag dazu: Poster entwickeln sich, leerer Kinosaal, kein Empfang, Film reißt, Schnee; Videothek-Gang als zweites Startbild | – |
+| 75 | live 4.25 | 🪄 Bewegungs-Labor 3: Kinokarte, Abspann, Kamerablende, jemand hinter der App, Es war einmal, Poster entwickeln sich, Kinosaal, Filmklappe am Kalender. Nicht gewünscht: Schnee, kein Empfang, Filmriss | – |
+| 76 | live 4.25 | 🔗 Schritte zwischen Personen, Filmen und Serien · 🔎 Lupe: Farbringe und Zoom | – |
+| 77 | wartet auf Antwort des Besitzers | Videothek-Gang als zweites Startbild | – |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
