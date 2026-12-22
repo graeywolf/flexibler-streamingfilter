@@ -12,6 +12,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🖼 Anderes Kartenbild:** Knopf unter der großen Karte, mit ‹ › durchblättern. Die Auswahl steht in ⚙ → 🃏 Sammelkarten, lässt sich exportieren und ist Teil der Sicherung. Knopf abschaltbar.
 - **🌿 Rezeptbuch:** Ein Tipp aufs Buch schlägt es nur noch auf. Eintragen und wieder streichen geht mit „✎ Ins Buch“, entfernen mit ✕ (mit Rückgängig).
 - **📺 Wer ist wann dabei?:** Der Name der Figur steht immer da: Schauspieler klein in der ersten Zeile, Figur größer in der zweiten.
+- **Behoben:** Der Serienstatus („läuft weiter“, „abgeschlossen“, „abgesetzt“) steht im Titel-Fenster wieder oben in seiner Farbe statt unten links am Rand (Fehler seit 4.20).
 - **🪄 Neue Bewegungen**, einzeln abschaltbar in ⚙ → 🎨 Farbe & App-Symbol: gleitende Markierung, Kategorie-Farbe breitet sich aus, Zähler und Stufen rollen, Listen-Symbol wird Raster, Ladekreis, Poster fliegt beim Merken, Funken beim Merken und Folgen, federnder Würfel.
 
 ## v4.20 – Entdecken, Decks und Nebelkarte

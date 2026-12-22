@@ -80,7 +80,7 @@ const SEEN = [['movie', 671], ['movie', 672], ['movie', 1726], ['movie', 24428],
       await p.waitForFunction(() => document.querySelector('#kdCard') && !document.querySelector('#kdBody .kdload'), null, { timeout: 120000 }).catch(() => {});
       check('Kennst du das? → Universen liefert Titel', await p.evaluate(() => KD.q.length) > 5);
     }
-  } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
+  } catch (e) { console.log(await p.evaluate(() => [topDialog()?.id, detailKey].join(' ')).catch(() => ''), e.message.slice(0, 500)); check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
   await browser.close();
 })();
