@@ -3959,12 +3959,12 @@ const collCache = new Map();
 const missingOf = items => items.filter(x => x.date && x.date <= today() && !seen[keyOf(x.type, x.id)] && !watch[keyOf(x.type, x.id)]);
 const missBtnHTML = (items, attr) => { const n = missingOf(items).length; return n ? `<button class="small" ${attr} data-help="Alle erschienenen Teile, die du noch nicht gesehen und nicht gemerkt hast, auf die Merkliste">☆ ${plural(n, "fehlenden Teil", "fehlende Teile")} merken</button>` : ""; };
 async function merkMissing(items, after) {
-  let add = missingOf(items); if (!add.length) return;
-  if (add.some(x => !x.title)) { toast(`Lade ${add.length} Titel …`); const n0 = add.length; add = (await Promise.all(add.map(x => x.title ? x : exItem(x.type, x.id).catch(() => null)))).filter(x => x && x.title); if (add.length < n0) toast(`${n0 - add.length} Titel konnten nicht geladen werden`); }
+  let add = missingOf(items), fail = 0; if (!add.length) return;
+  if (add.some(x => !x.title)) { toast(`Lade ${add.length} Titel …`); const n0 = add.length; add = (await Promise.all(add.map(x => x.title ? x : exItem(x.type, x.id).catch(() => null)))).filter(x => x && x.title); fail = n0 - add.length; if (!add.length) { toast(`${fail} Titel konnten nicht geladen werden`); return; } }
   add = add.filter(x => !watch[keyOf(x.type, x.id)]); if (!add.length) return;
   const now = Date.now(), ks = add.map(x => { const k = keyOf(x.type, x.id); watch[k] = { ...record(x), added: now }; return k; });
   saveWatch(); updateCounts?.(); after?.();
-  toastUndo(`☆ ${plural(add.length, "Titel", "Titel")} gemerkt`, () => { ks.forEach(k => { if (watch[k]?.added === now) delete watch[k]; }); saveWatch(); updateCounts?.(); after?.(); toast("↶ wieder von der Merkliste genommen"); });
+  toastUndo(`☆ ${plural(add.length, "Titel", "Titel")} gemerkt${fail ? ` (${fail} nicht ladbar)` : ""}`, () => { ks.forEach(k => { if (watch[k]?.added === now) delete watch[k]; }); saveWatch(); updateCounts?.(); after?.(); toast("↶ wieder von der Merkliste genommen"); });
 }
 async function showCollection() {
   const k = detailKey, [type, id] = k.split(":");
@@ -4115,7 +4115,7 @@ $("#detail").addEventListener("click", e => {
     case "share": {   // 4.15: 📤 Titel teilen
       const it = itemCache.get(detailKey); if (!it) break;
       const url = tmdbUrl(it.type, it.id), text = `${it.title}${it.year ? ` (${it.year})` : ""}`;
-      (async () => { try { if (navigator.share) await navigator.share({ title: text, text, url }); else { await navigator.clipboard.writeText(`${text} – ${url}`); toast("📋 Titel und Link kopiert"); } } catch {} })();
+      (async () => { try { if (navigator.share) await navigator.share({ title: text, text, url }); else { await navigator.clipboard.writeText(`${text} – ${url}`); toast("📋 Titel und Link kopiert"); } } catch (e) { if (e?.name !== "AbortError") toast("Teilen ging nicht"); } })();
       break;
     }
     case "ensemble": openEnsemble(detailKey, detailCache.get(detailKey)); break;
