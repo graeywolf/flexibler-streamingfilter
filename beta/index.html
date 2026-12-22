@@ -2464,12 +2464,12 @@ async function loadAllProviders() {
 const groupOf = id => state.groups.find(g => g.ids.includes(id));
 const groupByKey = k => state.groups.find(g => g.key === k);
 const provName = id => groupOf(id)?.name || "?";
-const namesOf = ids => {
+const namesOf = (ids, max = Infinity) => {   // max: nur für kurze Hinweise kürzen, Export/Titel-Fenster ungekürzt
   let n = [...new Set(ids.map(provName))];
   const tail = [];
   for (const b of BUNDLES.filter(b => b.k === "__free")) { const m = n.filter(x => b.test({ name: x })); if (m.length >= 2) { n = n.filter(x => !m.includes(x)); tail.push(`${b.ic} ${m.length} ${b.k === "__free" ? "Gratis-Dienste & Mediatheken" : b.name}`); } }
   const all = [...n, ...tail];
-  return (all.length > 5 ? [...all.slice(0, 4), `+${all.length - 4} weitere`] : all).join(", ");
+  return (all.length > max ? [...all.slice(0, max - 1), `+${all.length - max + 1} weitere`] : all).join(", ");
 };
 // „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ schon dabei ist
 const CH = /\s+(amazon|apple tv)\s+channel$/i;
@@ -2787,7 +2787,7 @@ function reasonsText() {
 function rbHint(provIds) {
   const r = state.reasons || {};
   if ((r.rb || 0) >= 20 && r.rb > 3 * (state.shown || 0))
-    return `Hinweis: Bei ${namesOf(provIds)} gibt es kaum Titel im Abo – die meisten kann man dort nur leihen oder kaufen.`;
+    return `Hinweis: Bei ${namesOf(provIds, 5)} gibt es kaum Titel im Abo – die meisten kann man dort nur leihen oder kaufen.`;
   if (state.stalled) return "Auf den letzten Seiten passte nichts – „Weiter suchen“ prüft weitere Seiten.";
   return "";
 }
@@ -2956,7 +2956,7 @@ function loadDiscover(reset) {
       return whyNot(it, info, provIds);
     },
     () => {
-      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + namesOf(provIds)}`;
+      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + namesOf(provIds, 5)}`;
       if (!state.shown) s = "Nichts gefunden. " + s;
       setStatus(s + reasonsText(), false, rbHint(provIds));
     });
@@ -3021,7 +3021,7 @@ function loadTrends(reset) {
   return loadPaged(reset,
     () => makeSource([{ key: "t", path, params: { language: LANG }, map: rs => rs.filter(r => typesNow().includes(r.media_type || state.type)).map(r => norm(r, state.type)) }], () => 0),
     ({ it, info }) => (!mine || activeOf(info).length ? true : whyNot(it, info, provIds)),
-    () => setStatus(`Trends dieser Woche · ${mine ? "nur auf " + namesOf(provIds) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`));
+    () => setStatus(`Trends dieser Woche · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`));
 }
 function loadKino(reset) {
   const soon = state.kino === "soon";
@@ -3091,7 +3091,7 @@ function loadStudioTitles(reset) {
       ...(mine ? { watch_region: REGION, with_watch_providers: provIds.join("|"), with_watch_monetization_types: MONETIZATION } : {}),
     } })), (a, b) => b.pop - a.pop),
     ({ it, info }) => (!mine || activeOf(info).length ? true : whyNot(it, info, provIds)),
-    () => setStatus(`${s.name} · ${mine ? "nur auf " + namesOf(provIds) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
+    () => setStatus(`${s.name} · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`), { noLang: true });
 }
 $("#grid").addEventListener("click", e => {
   const t = e.target.closest(".studio"); if (!t) return;
@@ -3415,7 +3415,7 @@ async function loadWatch() {
         <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${ne.season_number} · F${ne.episode_number}</div>
         <div class="nxwhen">📅 ${n === 0 ? "heute" : n === 1 ? "morgen" : "in " + n + " T."}</div></div>`; }).join("")}
     </div></div>` : "";
-    $("#grid").innerHTML = nxHTML + rows.map(r => {
+    gridChunked(nxHTML, rows.map(r => {
       const { w, info, d, st } = r;
       const lines = [];
       if (going(r)) lines.push(`<div class="note good">▶ ${st.next ? `weiter mit S${st.next.s}E${st.next.e} · ` : ""}noch ${st.aired - st.watched} Folgen</div>`);
@@ -3423,8 +3423,8 @@ async function loadWatch() {
       const up = upcomingText(w.type, d);
       if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
       return cardHTML(r.it, info, lines.join(""));
-    }).join("");
-    if (bigIdb) idb.set("sb_watchsnap", { sig: wSig, html: $("#grid").innerHTML, t: Date.now() }).catch(() => {});
+    }));
+    if (bigIdb) idb.set("sb_watchsnap", { sig: wSig, html: gridFullHTML(), t: Date.now() }).catch(() => {});
     applyLs();
     const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
     const avail = rows.filter(r => mineOf(r.info).length).length;
@@ -3480,8 +3480,8 @@ async function loadSeen() {
   const cmp = sorts[state.opts.listSort] || sorts.date, rev = state.opts.seenRev ? -1 : 1;
   items.sort((a, b) => rev * cmp(a, b));
   items.sort((a, b) => (favs[keyOf(b.type, b.id)] ? 1 : 0) - (favs[keyOf(a.type, a.id)] ? 1 : 0));
-  $("#grid").innerHTML = items.map(s =>
-    cardHTML({ ...s, genres: s.genreIds || [] }, null, `<div class="note">${s.seenAt ? "gesehen am " + new Date(s.seenAt).toLocaleDateString("de-DE") : "nachgetragen"}</div>${starsHTML(keyOf(s.type, s.id), s.rating || 0)}`)).join("");
+  gridChunked("", items.map(s =>
+    cardHTML({ ...s, genres: s.genreIds || [] }, null, `<div class="note">${s.seenAt ? "gesehen am " + new Date(s.seenAt).toLocaleDateString("de-DE") : "nachgetragen"}</div>${starsHTML(keyOf(s.type, s.id), s.rating || 0)}`)));
   applyLs();
   const rated = items.filter(s => s.rating);
   const avg = rated.length ? (rated.reduce((a, s) => a + s.rating, 0) / rated.length).toFixed(1) : null;
@@ -4473,8 +4473,35 @@ function autoSeen(k, d) {
 }
 // 🔍 Merkliste/Gesehen durchsuchen · 🔧 Werkzeug: 👁 bzw. ☆ an jedem Titel
 var lsLast = null, tqBack = new Map();
-function applyLs() {
+// 4.15 ⏳ Lange Listen in Portionen: erst 60 Kacheln, der Rest kommt beim Scrollen (spart Zeit und Poster-Downloads)
+const GRID_CHUNK = 60;
+var GMORE = null;
+function gridChunked(prefix, parts) {
+  const g = $("#grid"); gridMoreStop();
+  g.innerHTML = prefix + parts.slice(0, GRID_CHUNK).join("");
+  if (parts.length <= GRID_CHUNK || qaNormT(state.lsq || "")) { if (parts.length > GRID_CHUNK) g.insertAdjacentHTML("beforeend", parts.slice(GRID_CHUNK).join("")); return; }
+  const sen = document.createElement("div"); sen.className = "gmore"; sen.style.cssText = "grid-column:1/-1;height:1px"; g.appendChild(sen);
+  const m = GMORE = { parts, i: GRID_CHUNK, sen, run: state.run, obs: null };
+  m.obs = new IntersectionObserver(es => {
+    if (GMORE !== m || m.run !== state.run) { m.obs.disconnect(); return; }
+    if (!es.some(x => x.isIntersecting)) return;
+    gridMoreStep(m);
+    if (GMORE === m) { m.obs.unobserve(sen); m.obs.observe(sen); }   // noch sichtbar → gleich die nächste Portion
+  }, { rootMargin: "1500px 0px" });
+  m.obs.observe(sen);
+}
+function gridMoreStep(m, all) {
+  const end = all ? m.parts.length : m.i + GRID_CHUNK;
+  m.sen.insertAdjacentHTML("beforebegin", m.parts.slice(m.i, end).join("")); m.i = end;
+  if (m.i >= m.parts.length) gridMoreStop();
+  applyLs(true);
+}
+function gridMoreStop() { if (GMORE) { GMORE.obs?.disconnect(); GMORE.sen.remove(); GMORE = null; } }
+const gridFullHTML = () => GMORE ? $("#grid").innerHTML.replace(/<div class="gmore"[^>]*><\/div>/, "") + GMORE.parts.slice(GMORE.i).join("") : $("#grid").innerHTML;
+function applyLs(inner) {
   const v = state.view; if (v !== "watch" && v !== "seen") return;
+  if (GMORE && GMORE.run !== state.run) gridMoreStop();
+  if (!inner && GMORE && qaNormT(state.lsq || "")) gridMoreStep(GMORE, true);   // Suche: alle Kacheln brauchen
   const g = $("#grid"), q = qaNormT(state.lsq || "");
   let n = 0, tot = 0;
   g.querySelectorAll(":scope > .card").forEach(c => {
@@ -5227,6 +5254,8 @@ async function openCard(i, keep = false) {
 $("#cardDlg").addEventListener("click", e => {
   const dlg = $("#cardDlg");
   if (e.target === dlg) { dlg.close(); return; }
+  // 4.15: zweiter Tipp innerhalb 320 ms irgendwo auf die Karte = Doppeltipp (auch während der Drehung / auf Knöpfen der Rückseite)
+  if (cardTap0 && Date.now() - cardTap0 < 320 && e.target.closest("#cFlip")) { cardTap0 = 0; $("#cFlip").classList.toggle("back"); const c = cardShown[cardCur]; if (c) openImgBig([cardImgURL(c)], 0, true); return; }
   const ck = e.target.closest("[data-ck]");
   if (ck) { e.stopPropagation(); const [t, id] = ck.dataset.ck.split(":"); openDetail(t, Number(id)); return; }
   const pp = e.target.closest("[data-cperson]");
@@ -5241,8 +5270,7 @@ $("#cardDlg").addEventListener("click", e => {
   if (e.target.closest("#cTurn") || (e.target.closest(".cface") && !e.target.closest("button, a"))) {
     // 4.15: Doppeltippen auf die Vorderseite = Bild groß + Zoom (die erste Drehung wird zurückgenommen)
     const now = Date.now();
-    if (!e.target.closest("#cTurn") && now - (cardTap0 || 0) < 320) { cardTap0 = 0; $("#cFlip").classList.toggle("back"); const c = cardShown[cardCur]; if (c) openImgBig([cardImgURL(c)], 0, true); return; }
-    cardTap0 = now; $("#cFlip").classList.toggle("back"); buzz?.(8);
+    cardTap0 = e.target.closest("#cTurn") ? 0 : now; $("#cFlip").classList.toggle("back"); buzz?.(8);
   }
 });
 var cardTap0 = 0;
@@ -5647,7 +5675,8 @@ function openImgBig(urls, start = 0, zoom = false) {
 }
 function cardImgURL(c) {
   const scene = cardWd["i" + c.id]?.path, img = scene || cardAltBd(c) || c.e?.bd;
-  return img ? IMG + "original" + img : c.img ? IMG + "original" + c.img : "";
+  const sz = saverOn() ? "w780" : "original";
+  return img ? IMG + sz + img : c.img ? IMG + sz + c.img : "";
 }
 function openPosterBig() {
   const d = detailCache.get(detailKey), p = d?.poster_path || itemCache.get(detailKey)?.poster; if (!p) return;
