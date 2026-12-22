@@ -5,6 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.13.1 – Karriere-Knopf kürzer
+- 📈 Der Bewertungs-Knopf zeigt bei Rotten Tomatoes nur noch 🍅 (statt „🍅 Rotten Tomatoes“). Bei IMDb stand der Name doppelt („IMDb IMDb“) – behoben.
+
 ## v4.13 – Zahlen-Filter, Universen in „Kennst du das?“, Karriere-Knopf
 - **🎚 Zahlen-Filter** (Entdecken, der ★-Knopf ersetzt die ★-Auswahl):
   - ★ Bewertung, 📅 Erscheinungsjahr und ⏱ Laufzeit, jeweils **≥ ab**, **≤ bis** oder **= genau** – dieselbe Logik wie beim FSK-Knopf.

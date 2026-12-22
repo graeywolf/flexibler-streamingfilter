@@ -1974,7 +1974,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.13";
+const VERSION = "4.13.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -7476,7 +7476,7 @@ function careerHTML() {
     pts = all.map(q => ({ ...q, v: crVal(q.k, src) })).filter(q => q.v != null);
     nMiss = all.length - pts.length;
   }
-  const srcBtn = `<button class="small crsrc ${src}" data-cact="csrc" data-help="Antippen wechselt die Bewertung: TMDB → IMDb → 🍅 Rotten Tomatoes. Gilt dann für alle Personen. Lange auf die Kurve drücken = Auswahl mit Erklärung.">${CR_SRC[src][0]} ${CR_SRC[src][1]} ⟳</button>`;
+  const srcBtn = `<button class="small crsrc ${src}" data-cact="csrc" data-help="Antippen wechselt die Bewertung: TMDB → IMDb → 🍅 Rotten Tomatoes. Gilt dann für alle Personen. Lange auf die Kurve drücken = Auswahl mit Erklärung.">${{ tmdb: "★ TMDB", imdb: "IMDb", rt: "🍅" }[src]} ⟳</button>`;
   const loadNote = loading ? ` <span class="note">Bewertungen <span id="crProg">lade …</span></span>` : "";
   if (pts.length < 3) return `<div class="cleg">${srcBtn}${loadNote}</div><div class="help">${loading ? "Sobald die Werte da sind, erscheint die Kurve." : src === "tmdb" ? "Zu wenige bewertete Titel für eine Karriere-Kurve." : `Zu wenige Titel mit ${CR_SRC[src][1]}-Wert.${crOmdbLimit() ? " OMDb-Tageslimit erreicht – morgen wieder." : ""}`}</div>`;
   const W = 340, H = 190, L = 24, R = 8, T = 10, B = 20;
@@ -10049,6 +10049,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.13.1": ["📈 Karriere-Knopf kürzer: nur 🍅 statt „🍅 Rotten Tomatoes“, IMDb nicht mehr doppelt"],
   "4.13": ["🎚 Zahlen-Filter in Entdecken (★-Knopf): Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=), wie bei FSK",
            "❓ Kennst du das?: neue Quelle 🌠 Universen – Titel aus denselben Franchises und Universen wie deine gesehenen (z. B. Marvel → auch die Serien)",
            "📈 Karriere-Kurve: der Bewertungs-Knopf ist farbig umrandet. Antippen wechselt TMDB → IMDb → 🍅 und gilt für alle Personen",
