@@ -665,14 +665,13 @@
   .pall .pi .pe { display: grid; place-items: center; font-size: 26px; }
   .pall .pi span { display: block; font-size: 11px; line-height: 1.25; margin-top: 3px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .pall .pi small { display: block; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pall .pi .pup { position: absolute; top: -16px; left: 0; right: 0; color: #7d879b; font-size: 11px; line-height: 6px; letter-spacing: -1px; pointer-events: none; }
   .pall .pi .pb { position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; display: grid; place-items: center; font-weight: 700; }
   .pall .pi .pb.ok { background: #2fbf71; color: #fff; } .pall .pi .pb.st { background: #f5c542; color: #222; }
   .pall .pi.inp { opacity: .5; }
   .pall .pi.mine img { outline: 2px solid #f5c542; outline-offset: -2px; }
-  .pall .pi.hop { animation: pallhop .7s ease-out 2; animation-delay: var(--d, 0s); }
+  .pall .pi.hop { animation: pallhop .32s ease-in-out; animation-delay: var(--d, 0s); }
   .pall .pi.go { transform: translateY(-140px) scale(.8); opacity: 0; }
-  @keyframes pallhop { 0%, 100% { transform: translateY(0); } 35% { transform: translateY(-12px); } 60% { transform: translateY(0); } 78% { transform: translateY(-4px); } }
+  @keyframes pallhop { 50% { transform: translateY(-5px); } }
   #tcardDlg .tcg { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   #fskMenu button, #rateMenu button { text-align: left; }
   #rateMenu button.on { outline: 2px solid var(--accent, #4fb3ff); } #rateMenu button.on .note { color: inherit; opacity: .8; } #rateMenu b { display: inline-block; min-width: 1.4em; }
@@ -776,14 +775,15 @@
   .alrow { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 14px; } .alslot { width: 104px; padding: 6px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; gap: 5px; align-items: center; color: var(--text); }
   .alslot.on { border-color: var(--accent); } .alslot.empty .alp { border: 2px dashed var(--line); } .alp { width: 90px; height: 132px; border-radius: 9px; background: #222 center/cover; display: grid; place-items: center; font-size: 28px; box-sizing: border-box; } .alslot small { font-size: 12px; line-height: 1.2; max-height: 2.4em; overflow: hidden; }
   .alpot { font-size: 38px; } .alpot.boil { animation: alboil .5s ease-in-out infinite alternate; } @keyframes alboil { from { transform: rotate(-7deg); } to { transform: rotate(7deg) scale(1.08); } } .rm .alpot.boil { animation: none; }
-  .kettle { position: relative; width: min(100%, 340px); aspect-ratio: 320/214; margin: 26px auto 0; } .kettle svg { width: 100%; height: 100%; overflow: visible; }
-  .kettle svg g, .kettle svg ellipse { transform-box: view-box; } .k-wiz { transform-origin: 160px 122px; animation: kwiz 1.1s ease-in-out infinite; } .k-spoon { animation: kspoon 1.1s ease-in-out infinite; } .k-swirl { transform-origin: 160px 121px; animation: kswirl .55s ease-in-out infinite alternate; } .k-fire { transform-origin: 160px 212px; animation: kfire .28s ease-in-out infinite alternate; } .k-glow { transform-origin: 160px 112px; animation: kfire .9s ease-in-out infinite alternate; }
-  @keyframes kwiz { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } } @keyframes kspoon { 0%, 100% { transform: translateX(-34px) rotate(1deg); } 25% { transform: translate(-14px, 4px); } 50% { transform: translateX(10px); } 75% { transform: translate(-14px, -4px); } }
-  @keyframes kswirl { from { transform: scaleX(.75); } to { transform: scaleX(1.08); } } @keyframes kfire { from { transform: scaleY(.86); } to { transform: scaleY(1.12); } } @keyframes kbub { 0% { transform: translateY(0) scale(.2); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(-74px) scale(1); opacity: 0; } }
-  .k-bub { position: absolute; top: 53%; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f3ffd0, #7be04d 60%); animation: kbub 1.5s ease-out infinite; }
-  .k-drop { position: absolute; left: calc(50% - 30px); top: 12%; width: 60px; height: 88px; border-radius: 7px; background: #333 center/cover; box-shadow: 0 6px 18px #000a; } .k-bit { position: absolute; left: calc(50% - 6px); top: 54%; border-radius: 50%; pointer-events: none; }
-  .kettle.hot svg { animation: kshake .09s linear infinite; } @keyframes kshake { 0% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -2px); } 100% { transform: translate(-2px, 2px); } } .kettle.hot .k-bub { animation-duration: .5s; }
-  .kettle.boom::after { content: ""; position: absolute; left: 50%; top: 52%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; background: radial-gradient(circle, #fffbe0, #c8ff6a 45%, #5fd44a66 70%, transparent 74%); animation: kboom .48s ease-out forwards; } @keyframes kboom { from { transform: scale(.3); opacity: 1; } to { transform: scale(6.5); opacity: 0; } }
+  .alrow.fl { gap: 2px; } .alrow.fl .alslot { width: 88px; flex: none; } .alrow.fl .alp { width: 74px; height: 108px; } .alfl { position: relative; flex: 1; max-width: 190px; min-width: 0; padding: 0; border: 0; background: none; -webkit-tap-highlight-color: transparent; } .alfl svg { display: block; width: 100%; overflow: visible; } .alfl.gone .kf-pot, .alfl.gone .kf-sm { visibility: hidden; } .alhint { text-align: center; font-size: 15px; }
+  .kf-pot, .kf-fire, .kf-fl { transform-box: fill-box; transform-origin: 50% 100%; } .kf-liq { fill: var(--l); transition: fill .6s; animation: kfwv 2.4s linear infinite; } @keyframes kfwv { to { transform: translateX(-60px); } } .s2 .kf-liq { animation-duration: 1.2s; } .s3 .kf-liq { animation-duration: .35s; }
+  .kf-fl { animation: kffl .5s ease-in-out infinite alternate; } .kf-fl:nth-child(2) { animation-duration: .37s; } @keyframes kffl { from { transform: scale(.92, .8) skewX(-4deg); } to { transform: scale(1.05, 1.12) skewX(5deg); } } .kf-fire { transform: scale(.7); transition: transform .4s; } .s1 .kf-fire { transform: scale(.85); } .s2 .kf-fire { transform: none; } .s3 .kf-fire { transform: scale(1.25); }
+  .kf-bu { fill: #ffffff66; stroke: #fff9; opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: kfbu 2.6s ease-out infinite; } .kf-bu:nth-of-type(2n) { animation-delay: .5s; } .kf-bu:nth-of-type(3n) { animation-delay: .9s; } .s0 .kf-bu.x { display: none; } .s1 .kf-bu { animation-duration: 1.3s; } .s2 .kf-bu { animation-duration: .9s; } .s3 .kf-bu { animation-duration: .4s; } @keyframes kfbu { 0% { opacity: 0; transform: translateY(20px) scale(.4); } 20% { opacity: .9; } 100% { opacity: 0; transform: translateY(-52px) scale(1.1); } }
+  .kf-sm { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; } .s2 .kf-sm, .s3 .kf-sm { animation: kfsm 2.4s linear infinite; } .s2 .kf-sm:nth-child(2) { animation-delay: .8s; } .s2 .kf-sm:nth-child(3) { animation-delay: 1.6s; } .s3 .kf-sm { animation-duration: .8s; } @keyframes kfsm { 0% { opacity: 0; transform: scale(.4); } 25% { opacity: .55; } 100% { opacity: 0; transform: translate(10px, -50px) scale(2); } }
+  .s1 .kf-pot { animation: kfsim 1.1s ease-in-out infinite; } .s2 .kf-pot { animation: kfrat .34s linear infinite; } .s3 .kf-pot { animation: kfshk .13s linear infinite; } @keyframes kfsim { 50% { transform: translateY(-1px) rotate(.6deg); } } @keyframes kfrat { 25% { transform: rotate(-1.2deg); } 75% { transform: rotate(1.2deg); } } @keyframes kfshk { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg) translateY(-6px); } }
+  .kf-drop { position: absolute; left: calc(50% - 30px); top: 0; width: 60px; height: 88px; border-radius: 7px; background: #444 center/cover; pointer-events: none; }
+  #alBoom { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 45; transition: opacity .3s; } #alBoom.end { opacity: 0; } #alBoom.end .kf-hit { visibility: hidden; } #alBoom svg { position: absolute; overflow: visible; } #alBoom path { stroke: #eaf4ff; stroke-width: 1.6; stroke-linejoin: round; transform-box: fill-box; transform-origin: 50% 50%; } #alBoom i { position: absolute; }
+  .kf-flash { width: 70px; height: 70px; margin: -35px; border-radius: 50%; background: radial-gradient(#fff, #f1dcff 35%, #b06fe0aa 60%, transparent 72%); } .kf-ring { width: 60px; height: 60px; margin: -30px; border-radius: 50%; border: 4px solid #fff; box-sizing: border-box; } .kf-bit { border-radius: 50%; } .kf-hit { width: 84px; height: 126px; margin: -63px -42px; border-radius: 9px; background: #444 center/cover; box-shadow: 0 8px 26px #000c; }
   .alstrip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-top: 10px; } #alQ { width: 100%; box-sizing: border-box; } .alwhy { font-size: 11.5px; line-height: 1.3; color: var(--muted); } .alwhy b { color: var(--text); font-weight: 600; }
   .feels { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; } .feelp { display: flex; flex-direction: column; gap: 5px; align-items: center; padding: 12px 8px; border-radius: 16px; background: var(--card); color: var(--text); } .feelp small { color: var(--muted); } .feelp.new { border-style: dashed; }
   .fst { display: flex; height: 84px; align-items: center; justify-content: center; font-size: 34px; } .fst .vwp { width: 52px; height: 76px; font-size: 20px; margin: 0 -9px; box-shadow: 0 3px 10px #0008; } .fst .vwp:nth-child(1) { transform: rotate(-7deg); } .fst .vwp:nth-child(3) { transform: rotate(7deg); }
@@ -791,6 +791,21 @@
   .fmin { position: absolute; top: 3px; right: 3px; width: 26px; height: 26px; padding: 0; border-radius: 50%; background: #000b; color: #fff; font-size: 16px; line-height: 1; } .fh { font-size: 15px; margin: 14px 0 6px; }
   .ftr { display: flex; flex-wrap: wrap; gap: 6px; } .ftr button { font-size: 13px; padding: 5px 10px; } .ftr button.solo { opacity: .6; border-style: dashed; } .ftr small { opacity: .65; } .fcard { display: flex; flex-direction: column; gap: 5px; min-width: 0; } .fcard .card { flex: 1; } .fbtn { display: flex; gap: 5px; } .fbtn button { padding: 6px 4px; font-size: 12.5px; min-width: 34px; } .fbtn button:first-child { flex: 1; border-color: var(--good); color: var(--good); }
   .decide button[data-dec="feel"] { background: linear-gradient(120deg, #7a3b52, #c98a4b); border: 0; } .decide button[data-dec="feel"] small { color: #ffffffcc; }
+  .fwt { width: 100%; padding: 3px 2px; font-size: 11px; border-radius: 8px; color: var(--muted); } .fwt.hot { border-color: #ff9b3d; color: #ffb56b; } .fwt.low { opacity: .6; } .foldb { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 6px 0; font-weight: 700; color: var(--text); } .foldb small { color: var(--muted); font-weight: 400; }
+  #feelBody .alstrip .vw, #feelBody .ftr button, #feelItBody .ftr button { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+  #feelItBody > h2 { padding-left: 52px; min-height: 40px; display: flex; align-items: center; margin-top: 0; } #strmDlg #devHud { bottom: auto; top: 64px; }
+  .fpgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px 8px; margin-top: 12px; padding-bottom: 60px; } .fpgrid .vw { width: auto; min-width: 0; position: relative; } .fpgrid .vwp { width: 100%; height: auto; aspect-ratio: 2/3; } .fpgrid .note { grid-column: 1/-1; } .fpgrid .vw.got .vwp { outline: 3px solid var(--good); opacity: .6; } .fpgrid .vw.got::after { content: "✓"; position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; line-height: 24px; border-radius: 50%; background: var(--good); color: #000; font-weight: 700; }
+  .fpdone { position: sticky; bottom: 0; padding: 10px 0 4px; text-align: center; background: linear-gradient(transparent, var(--card) 40%); } .fpdone button { padding: 10px 28px; }
+  #spur { position: fixed; left: 8px; right: 8px; z-index: 50; padding: 10px 0 12px; border-radius: 16px; background: rgba(20,23,31,.97); border: 1px solid var(--line); box-shadow: 0 14px 40px #000c; } .spurh { display: flex; gap: 10px; align-items: baseline; padding: 0 14px 8px; font-size: 14px; } .spurh span { color: var(--muted); font-size: 12px; }
+  .spurl { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 12px; } .spurl button { flex: none; width: 74px; padding: 0 5px; background: none; border: 0; color: var(--text); position: relative; } .spurl button + button::before { content: ""; position: absolute; left: -12px; top: 38px; width: 24px; height: 3px; border-radius: 2px; background: var(--star); }
+  .spurl i { position: relative; display: grid; place-items: center; width: 54px; height: 78px; margin: 0 auto; border-radius: 9px; background: #2a2e3a center/cover; font-style: normal; font-size: 24px; } .spurl i.rd { height: 54px; margin: 12px auto; border-radius: 50%; } .spurl i.spi0 { background: none; } .spurl .cur i { outline: 2.5px solid var(--star); } .spurl small { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.2; max-height: 2.4em; overflow: hidden; }
+  .dback { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+  #strmDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000; overflow: hidden; } #strmBox { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+  #strmBox section { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; user-select: none; -webkit-user-select: none; } .stpan { height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } .stpan img { display: block; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .5s; } .stpan img.in { opacity: 1; }
+  .stt { position: absolute; left: 0; right: 76px; bottom: 0; padding: 60px 18px 56px; pointer-events: none; text-shadow: 0 2px 10px #000; } .stt b { display: block; font-size: 25px; line-height: 1.15; } .stt span { display: block; font-size: 13.5px; margin-top: 4px; opacity: .92; } .stload { height: 100%; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); }
+  .stbtn { position: absolute; right: 12px; bottom: 60px; display: flex; flex-direction: column; gap: 12px; } .stbtn button { width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 19px; line-height: 1; background: #0009; color: #fff; border-color: #fff4; } .stbtn small { display: block; font-size: 9.5px; margin-top: 2px; } .sttop { position: absolute; top: 12px; right: 12px; background: #0009; } .sthint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: #fffc; text-shadow: 0 1px 6px #000; pointer-events: none; }
+  .decide button[data-dec="strm"] { background: linear-gradient(120deg, #1f3b57, #4f6f8f); border: 0; } .decide button[data-dec="strm"] small { color: #ffffffcc; }
+  .gapr { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .gapt { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .gapt img, .gapt .noimg { width: 38px; height: 57px; border-radius: 6px; object-fit: cover; display: grid; place-items: center; background: #222; flex: none; } .gapt small { display: block; color: var(--muted); font-size: 12px; } .cinfo { min-height: 3.2em; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1431,6 +1446,7 @@
   <div class="ctl" id="ctlList" hidden>
     <div class="chips" id="listChips"></div>
     <div class="chips" id="seenCats" hidden></div>
+    <details class="seasons" id="seenGap" hidden><summary>☑ Serien mit nicht abgehakten Folgen <span class="note" id="seenGapN"></span></summary><div id="seenGapBody"></div></details>
     <div class="filters nowrap">
       <select id="listSort" title="Sortierung"></select>
       <button class="icon" id="listRev" data-help="Sortier-Richtung umdrehen"></button>
@@ -1601,6 +1617,10 @@
       <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
       <label class="tog"><input type="checkbox" id="optNextPart"> 📚 Nach einem Film aus einer Reihe den nächsten Teil anbieten</label>
       <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
+      <label class="tog"><input type="checkbox" id="optEndAt"> „fertig um 22:47“ neben der Laufzeit <span class="note">(Standard: aus)</span></label>
+      <div style="margin-top:10px"><b>Knöpfe im Titel- und Personen-Fenster</b></div>
+      <div class="help" data-ex="set">Antippen blendet einen Knopf aus oder ein. Blau = sichtbar.</div>
+      <div class="chips wrap" id="btnChips"></div>
     </details>
     <details class="sset" id="secEx"><summary>💬 Erklärtexte</summary>
       <div class="help">Die kleinen Anleitungstexte („Antippen = …“, „Grün bedeutet …“) kannst du ausblenden, wenn du die App kennst. Meldungen wie „4 Titel gefunden“ bleiben immer. Langes Drücken auf einen Knopf erklärt ihn weiterhin.</div>
@@ -1617,14 +1637,15 @@
       <label class="tog"><input type="checkbox" id="optDoors"> 🔀 Türen im Entdeckungspfad <span class="note">(Kamera, Musik, Themen, Studio, Reihe, Zufall)</span></label>
       <label class="tog"><input type="checkbox" id="optFeel"> 🫙 Gefühls-Haufen <span class="note">(im 🎲-Menü und beim langen Drücken auf eine Kachel)</span></label>
       <label class="tog"><input type="checkbox" id="optAlch"> ⚗️ Titel-Alchemie <span class="note">(im 🎲-Menü und beim langen Drücken auf eine Kachel)</span></label>
-      <label class="tog"><input type="checkbox" id="optAlAnim"> 🧙 Kessel-Show beim Mischen <span class="note">(rühren, Knall, Ergebnisse fliegen heraus; antippen überspringt)</span></label>
+      <label class="tog"><input type="checkbox" id="optStrm"> 🌫 Szenen-Strom <span class="note">(im 🎲-Menü)</span></label>
+      <label class="tog"><input type="checkbox" id="optAlAnim"> 💥 Glaskolben bei der Alchemie <span class="note">(blubbert, raucht, zerspringt)</span></label>
       <div class="help" data-ex="set">Die kleinen Bewegungen schaltest du unter ⚙ → 🎨 Farbe &amp; App-Symbol.</div>
     </details>
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
       <label class="tog"><input type="checkbox" id="optDev"> 🛠 Entwicklermodus <span class="note">(Standard: aus)</span></label>
-      <div class="help" data-ex="set">An: unten links ein kleiner Zähler (TMDB-Anfragen, letzte Ladezeit) – antippen öffnet das Entwickler-Fenster. Im Titel-Fenster stehen IDs &amp; Rohdaten. Es wird nichts verschickt, alles bleibt auf diesem Gerät.</div>
+      <div class="help" data-ex="set">An: unten links ein kleiner Zähler (TMDB-Anfragen, letzte Ladezeit, 🍅 verbrauchte IMDb-Abfragen von 1000 heute) – antippen öffnet das Entwickler-Fenster. Im Titel-Fenster stehen IDs &amp; Rohdaten. Es wird nichts verschickt, alles bleibt auf diesem Gerät.</div>
       <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
     </details>
     <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
@@ -1805,6 +1826,7 @@
       <button data-dec="night"><span>🍿</span><b>Filmabend</b><small>Mehrere Leute, ein Film: findet die Schnittmenge</small></button>
       <button data-dec="wheel"><span>🎡</span><b>Filmabend-Rad</b><small>Merkliste aufs Glücksrad – wo es stehen bleibt, wird geschaut</small></button>
       <button data-dec="comp"><span>🧭</span><b>Stimmungs-Kompass</b><small>Leicht oder schwer, ruhig oder spannend? Tipp auf deine Laune</small></button>
+      <button data-dec="strm"><span>🌫</span><b>Szenen-Strom</b><small>Nur Szenenbilder, keine Titel: Was zieht dich an? Kennst du es?</small></button>
       <button data-dec="feel"><span>🫙</span><b>Gefühls-Haufen</b><small>Titel mit demselben Gefühl zusammenwerfen und mehr davon finden</small></button>
       <button data-dec="alch"><span>⚗️</span><b>Titel-Alchemie</b><small>Zwei Titel mischen: „so wie der eine, aber mit etwas vom anderen“</small></button>
       <button data-dec="explore"><span>🧪</span><b>Stöbern (experimentell)</b><small>Arthouse, Channels, Themen, Kurzfilme, vergessene Titel ohne Bild oder Abo</small></button>
@@ -1823,6 +1845,13 @@
     <div id="feelBody"></div>
   </div>
 </dialog>
+<dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div>
+  <label class="tog sttop"><input type="checkbox" id="strmMine"> nur meine Dienste</label>
+  <div class="stbtn"><button data-st="tell" title="Titel lüften">👁<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
+  <div class="sthint" data-ex="graph">hoch = nächste Szene · seitlich = umsehen · halten = Titel</div></dialog>
+<dialog id="feelItDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="feelItBody"></div></div></dialog>
+<dialog id="feelPickDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>＋ Titel dazu</h2><div id="feelPickBody"></div>
+  <div class="fpdone"><button class="on" data-fp="done">✓ Fertig</button></div></div></dialog>
 <dialog id="duelDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⚔️ Film-Duell</h2>
@@ -2320,7 +2349,7 @@ function raiseDlg(d) { if (d.open && topDialog() !== d) d.close(); if (!d.open) 
 function ensureDlgEntry() { if (!dlgEntry) { try { history.pushState({ sfDlg: 1 }, ""); dlgEntry = true; } catch {} } }
 const origShowModal = HTMLDialogElement.prototype.showModal;
 // 4.5: Seiten-Verlauf der Fenster – Zurück öffnet wieder, was vorher zu sehen war (auch wenn es inzwischen ersetzt/geschlossen wurde)
-const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg"]);
+const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "feelItDlg", "feelPickDlg"]);
 let trailCred = null;   // welche Person gerade im Personen-Fenster steht
 function trailPush(d, k, re) {
   if (TRAIL_SKIP.has(d)) return;
@@ -2340,9 +2369,50 @@ function trailBack(id) {
   const l = trail[trail.length - 1];
   if (!l || l.d !== id) return;
   trail.pop();
-  const e = trail[trail.length - 1];
+  const e = trail[trail.length - 1], top = topDialog();
+  if (top && TRAIL_SKIP.has(top.id)) return;   // Zwischenfenster (z. B. Merkmale eines Titels) liegt noch offen
   if (e && !trailShowing(e)) { trail.pop(); try { e.re(); } catch {} }
 }
+// 🧵 Spur-Leiste: lange auf ← zeigt den ganzen Weg als kleine Poster, Antippen springt dorthin zurück
+const trailMeta = new Map();   // Titel/Person → { n, p }
+function trailInfo(e) {
+  const k = e.d === "detail" ? e.k.slice(2) : e.d === "credDlg" ? e.k : null;
+  if (k) { const m = trailMeta.get(k) || itemCache.get(k) || {}; return { n: m.n || m.title || "…", p: m.p || m.poster, i: k.startsWith("p:") ? "👤" : "🎬", r: k.startsWith("p:") }; }
+  const t = (document.querySelector(`#${e.d} h2`)?.textContent || "Fenster").trim(), i = t.match(/^\p{Extended_Pictographic}\uFE0F?/u)?.[0] || "🗂";
+  return { n: t.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "") || t, i };
+}
+function trailClose() { document.getElementById("spur")?.remove(); }
+function trailShow(btn) {
+  trailClose(); const d = btn.closest("dialog"); if (!d || !trail.length) return;
+  const y = Math.max(8, btn.getBoundingClientRect().bottom + 8), el = document.createElement("div"); el.id = "spur"; el.style.top = y + "px";
+  el.innerHTML = `<div class="spurh"><b>🧵 Dein Weg</b><span>Antippen = dorthin zurück</span></div><div class="spurl"><button data-sj="-1"><i class="spi0">🏠</i><small>Anfang</small></button>${trail.map((e, i) => { const m = trailInfo(e); return `<button data-sj="${i}" class="${i === trail.length - 1 ? "cur" : ""}"><i class="${m.r ? "rd" : ""}"${m.p ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(m.p)}')"` : ""}>${m.p ? "" : m.i}</i><small>${esc(m.n)}</small></button>`; }).join("")}</div>`;
+  d.appendChild(el); const l = el.querySelector(".spurl"); l.scrollLeft = l.scrollWidth;
+  if (motionOn()) [...l.children].reverse().slice(0, 9).forEach((c, i) => c.animate([{ transform: "translateX(26px) scale(.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 230, delay: i * 45, easing: "cubic-bezier(.2,.9,.3,1.2)", fill: "backwards" }));
+}
+function trailJump(i) {
+  trailClose(); if (i === trail.length - 1) return;
+  if (i < 0) { trail.length = 0; [...openDialogs()].reverse().forEach(d => d.close()); return; }
+  const e = trail[i], own = document.getElementById(e.d), keep = own?.open && !["detail", "credDlg"].includes(e.d); credStack = []; trailCred = null;
+  if (keep) { trail.length = i + 1; openDialogs().forEach(d => { if (d !== own) { d.dataset.bk = "1"; d.close(); } }); return; }   // Ziel ist noch offen: nur freilegen
+  trail.length = i;
+  openDialogs().forEach(d => { d.dataset.bk = "1"; d.close(); });   // Verlaufseintrag bleibt, weil sofort wieder ein Fenster aufgeht
+  e.re();
+}
+(() => {
+  let tm = null, fired = false;
+  document.addEventListener("pointerdown", e => {
+    if (e.target.closest("#spur")) return; trailClose();
+    const b = e.target.closest(".dback"); fired = false; clearTimeout(tm); if (!b) return;
+    tm = setTimeout(() => { fired = true; buzz(15); trailShow(b); }, 430);
+  }, true);
+  ["pointerup", "pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(tm), true));
+  document.addEventListener("contextmenu", e => { if (e.target.closest(".dback, #spur")) e.preventDefault(); });
+  document.addEventListener("click", e => {
+    if (fired && e.target.closest(".dback")) { fired = false; e.stopPropagation(); e.preventDefault(); return; }
+    const b = e.target.closest("#spur [data-sj]"); if (b) { e.stopPropagation(); trailJump(Number(b.dataset.sj)); }
+    else if (e.target.closest("#spur")) e.stopPropagation();
+  }, true);
+})();
 // ← in einem Fenster wirkt wie die Zurück-Taste
 function dlgBack(d) { if (dlgEntry && topDialog() === d) history.back(); else d.close(); }
 HTMLDialogElement.prototype.showModal = function () {
@@ -2350,10 +2420,10 @@ HTMLDialogElement.prototype.showModal = function () {
   if (this.id !== "detail" && this.id !== "credDlg") { const me = this; trailPush(me.id, "dlg", () => raiseDlg(me)); }
   const i = dlgOrder.indexOf(this); if (i >= 0) dlgOrder.splice(i, 1);
   dlgOrder.push(this);
-  ensureDlgEntry();
+  ensureDlgEntry(); if (state?.opts?.dev) devHud();
 };
 document.addEventListener("close", e => {
-  const t = e.target;
+  const t = e.target; if (state?.opts?.dev) devHud();
   if (t.dataset?.bk) delete t.dataset.bk;   // per Zurück geschlossen – Verlauf schon erledigt
   else if (t.tagName === "DIALOG" && !t.open) { const l = trail[trail.length - 1]; if (l && l.d === t.id) trail.pop(); }
   setTimeout(() => { if (!openDialogs().length) { trail.length = 0; trailCred = null; } }, 0);
@@ -2383,6 +2453,7 @@ addEventListener("popstate", e => {
     return;
   }
   dlgEntry = false;
+  trailClose();
   const d = topDialog(); if (!d) return;
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
   if (d.id === "gallery" && Z.on) { zoomClose(); ensureDlgEntry(); return; }
@@ -2410,7 +2481,7 @@ document.addEventListener("click", e => { if (pressFired && !e.target.closest("#
 document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], [data-copy], .ep")) e.preventDefault(); });
 
 // ================= 🛠 Entwicklermodus: Zähler & Fehler-Protokoll (nur auf diesem Gerät) =================
-const DEV = { req: 0, ms: 0, max: 0, err: 0, retry: 0, active: 0, hit: { d: 0, p: 0, f: 0 }, loads: [], since: Date.now() };
+const DEV = { req: 0, ms: 0, max: 0, err: 0, retry: 0, active: 0, hit: { d: 0, p: 0, f: 0 }, loads: [], omdb: 0, omdbPlus: 0, omdbT: null, since: Date.now() };
 const devRedact = t => String(t).replace(/api_key=[^&\s"]+/gi, "api_key=…").replace(/Bearer\s+\S+/gi, "Bearer …").replace(/eyJ[\w-]{8,}(\.[\w-]+)*/g, "…");
 let devErrs = (() => { try { return JSON.parse(localStorage.getItem("sb_devlog") || "[]"); } catch { return []; } })();
 function devLog(src, msg) {
@@ -2427,8 +2498,9 @@ function devHud() {
     devHudT = null;
     const h = document.getElementById("devHud"); if (!h) return;
     h.hidden = !state?.opts?.dev; if (h.hidden) return;
+    const host = topDialog() || document.body; if (h.parentElement !== host) host.appendChild(h);   // auch über offenen Fenstern sichtbar
     const l = DEV.loads[DEV.loads.length - 1];
-    h.textContent = `🛠 ${DEV.req} Anfr.${DEV.active ? " · ⏳ " + DEV.active : ""}${l ? " · " + (l.ms / 1000).toFixed(1).replace(".", ",") + " s" : ""}${DEV.err ? " · ⚠ " + DEV.err : ""}`;
+    h.textContent = `🛠 ${DEV.req} Anfr.${DEV.active ? " · ⏳ " + DEV.active : ""}${l ? " · " + (l.ms / 1000).toFixed(1).replace(".", ",") + " s" : ""}${DEV.err ? " · ⚠ " + DEV.err : ""}${getOmdb() ? ` · 🍅 ${omdbUse().n}/1000${DEV.omdbPlus ? ` (+${DEV.omdbPlus})` : ""}` : ""}`;
     h.classList.toggle("busy", !!DEV.active);
   }, 150);
 }
@@ -2556,6 +2628,12 @@ function numMenu() {
   m.onchange = e => { const i = e.target.closest("[data-nmi]"); if (!i) return; const f = i.dataset.nmi, x = Math.round(Number(i.value) || 0);
     state.opts[NUM_DEF[f][0]] = f === "year" ? (x >= 1880 && x <= 2100 ? x : 0) : (x > 0 && x < 1000 ? x : 0); paint(); numApply(); };
 }
+// 4.15: Knöpfe im Titel- und Personen-Fenster einzeln ausblenden: [Schlüssel, Name, CSS-Ziel, Standard]
+const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], ["ensemble", "🎯 Ensemble-Radar", '#detail [data-act="ensemble"]', 1], ["path", "🧵 Pfad", '#detail [data-act="path"], #credDlg [data-cact="path"]', 1], ["fran", "🌠 Universum", '#detail [data-act="fran"]', 1], ["tcards", "🃏 Karten", '#detail [data-act="tcards"]', 1],
+  ["ephm", "🟩 Folgen-Heatmap", '#detail [data-act="ephm"]', 1], ["epcurve", "📈 Serien-Kurve", '#detail [data-act="epcurve"], #epDlg .epsw', 0], ["snet", "🕸 Serien-Netz", '#detail [data-act="snet"]', 1], ["who", "📺 Wer ist wann dabei?", '#detail [data-act="who"]', 1], ["recs", "Ähnliche Titel", '#detail [data-act="recs"]', 1],
+  ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1]];
+const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
+function applyBtns() { let el = document.getElementById("btnHide"); if (!el) { el = document.createElement("style"); el.id = "btnHide"; document.head.append(el); } const off = BTNS.filter(b => !btnOn(b)); el.textContent = off.length ? off.map(b => b[2]).join(", ") + " { display: none !important; }" : ""; }
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
 async function loadAllProviders() {
   const [m, t] = await Promise.all([
@@ -3326,12 +3404,21 @@ function saveOmdb(imdb, d) {
   const keep = Object.entries(all).filter(([, v]) => omdbFresh(v)).sort((a, b) => b[1].at - a[1].at).slice(0, 2500);   // ~0,6 MB
   try { store.set("sb_omdbcache", Object.fromEntries(keep)); } catch {}
 }
-async function omdbData(imdb) {
+// 4.15: Wie viele der 1000 OMDb-Abfragen sind heute weg – und wofür? (zählt nur diese App auf diesem Gerät)
+const omdbUse = () => { const u = store.get("sb_omdbuse", null); return u?.d === utcDay() ? u : { d: utcDay(), n: 0, l: [] }; };
+function omdbCount(what) {
+  const u = omdbUse(), l = u.l[u.l.length - 1]; u.n++;
+  if (l && l.w === what && Date.now() - l.t < 6e5) { l.n++; l.t = Date.now(); } else u.l.push({ w: what, n: 1, t: Date.now() });
+  u.l = u.l.slice(-60); try { store.set("sb_omdbuse", u); } catch {}
+  DEV.omdb++; DEV.omdbPlus++; clearTimeout(DEV.omdbT); DEV.omdbT = setTimeout(() => { DEV.omdbPlus = 0; devHud(); }, 5000); devHud();
+}
+async function omdbData(imdb, what = "Sonstiges") {
   const key = getOmdb();
   if (!key || !imdb) return null;
   if (omdbCache.has(imdb)) return omdbCache.get(imdb);
   if (localStorage.getItem("sb_omdblimit") === utcDay()) throw new Error("LIMIT");
   const res = await fetch(`https://www.omdbapi.com/?i=${encodeURIComponent(imdb)}&apikey=${encodeURIComponent(key)}`);
+  omdbCount(what);
   const data = await res.json().catch(() => ({ Response: "False", Error: "HTTP " + res.status }));
   if (data.Response === "False") {
     if (/limit/i.test(data.Error || "")) {
@@ -3557,6 +3644,32 @@ async function loadWatch() {
   } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE?.sen.isConnected) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
 }
 
+// ☑ Als gesehen markiert, aber in der Staffelliste fehlen noch Haken – sanfte Erinnerung, lädt erst beim Aufklappen
+let gapRun = 0;
+async function renderSeenGap() {
+  const run = ++gapRun, body = $("#seenGapBody"), all = Object.values(seen).filter(x => x.type === "tv"); let n = 0;
+  body.innerHTML = `<div class="help" id="gapLoad">Prüfe ${all.length} Serien …</div>`;
+  const rows = (await pool(all, 6, async x => {
+    const k = keyOf("tv", x.id), d = await titleDetails("tv", x.id).catch(() => null); if (run === gapRun && ++n % 5 === 0 && $("#gapLoad")) $("#gapLoad").textContent = `Prüfe Serien … ${n}/${all.length}`;
+    if (!d) return { fail: 1 };
+    const st = progressStats(k, d); if (!st.aired || st.watched >= st.aired) return null;
+    const miss = airedPerSeason(d).map(z => { const w = new Set(progress[k]?.eps?.[z.s] || []); return { s: z.s, m: range(1, z.aired).filter(e => !w.has(e)).length }; }).filter(z => z.m);
+    return { k, x, st, miss };
+  })).filter(Boolean);
+  if (run !== gapRun) return;
+  const fail = rows.filter(z => z.fail).length, l = rows.filter(z => z.k), part = l.filter(z => z.st.watched).sort((a, b) => (a.st.aired - a.st.watched) - (b.st.aired - b.st.watched)), none = l.filter(z => !z.st.watched).sort((a, b) => a.x.title.localeCompare(b.x.title, "de"));
+  const row = z => `<div class="gapr" data-gk="${z.k}"><button class="gapt" data-gap="open">${z.x.poster ? `<img src="${IMG + imgSz("w92") + esc(z.x.poster)}" alt="" loading="lazy">` : `<span class="noimg">📺</span>`}<span><b>${esc(z.x.title)}</b><small>${z.st.watched ? `${z.st.watched} von ${z.st.aired} · offen: ${z.miss.slice(0, 4).map(q => `S${q.s} (${q.m})`).join(", ")}${z.miss.length > 4 ? " …" : ""}` : `${z.st.aired} Folgen, noch keine abgehakt`}</small></span></button><button class="small" data-gap="all" data-help="Alle erschienenen Folgen abhaken (rückgängig möglich)">alle ✓</button></div>`;
+  $("#seenGapN").textContent = l.length ? `(${l.length})` : "";
+  body.innerHTML = (l.length ? `<div class="help" data-ex="list">Als gesehen markiert, aber nicht alles abgehakt. Vergessen – oder doch noch nicht zu Ende geschaut?</div>${part.map(row).join("")}${none.length ? (part.length ? `<details class="seasons"${none.length < 6 ? " open" : ""}><summary>Noch gar nichts abgehakt (${none.length})</summary>${none.map(row).join("")}</details>` : none.map(row).join("")) : ""}` : `<div class="note good">Alles abgehakt ✓</div>`) + (fail ? `<div class="note">${plural(fail, "Serie", "Serien")} konnten gerade nicht geprüft werden.</div>` : "");
+}
+$("#seenGap").addEventListener("toggle", e => { if (e.target === $("#seenGap") && e.target.open) renderSeenGap(); });
+$("#seenGap").addEventListener("click", e => {
+  const b = e.target.closest("[data-gap]"), box = b?.closest("[data-gk]"); if (!b) return; const k = box.dataset.gk;
+  if (b.dataset.gap === "open") { openDetail("tv", Number(k.split(":")[1])); return; }
+  const old = progress[k] ? JSON.stringify(progress[k]) : null, d = detailCache.get(k); if (!d) return;
+  if (!markAllAired(k, d)) return; box.remove(); const now = JSON.stringify(progress[k]);
+  toastUndo(`✓ ${seen[k]?.title || "Serie"}: alle Folgen abgehakt`, () => { if (JSON.stringify(progress[k]) !== now) { toast("Inzwischen geändert – nicht zurückgesetzt"); return; } if (old) progress[k] = JSON.parse(old); else delete progress[k]; saveProgress(); if ($("#seenGap").open) renderSeenGap(); });
+});
 // ================= Ansicht: Gesehen =================
 async function loadSeen() {
   if (wallOn("seen")) { ++state.run; $("#more").hidden = true; return openWall(); }
@@ -3962,6 +4075,7 @@ function viewedList() {
   return viewed;
 }
 function viewedPut(k, n, y, p) {
+  if (n) trailMeta.set(k, { n, p });
   if (!n) return;
   viewed = [{ k, n, y: y || "", p: p || null }, ...viewedList().filter(x => x.k !== k)].slice(0, VIEWED_MAX);
   try { store.set("sb_viewed", viewed); } catch {}   // voller Speicher darf das Öffnen nicht verhindern
@@ -4036,7 +4150,7 @@ function renderDetail(type, d, prov) {
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
-    ? (d.runtime ? d.runtime + " Min." + endAt(d.runtime) : "")   // 4.15: 🕙 jetzt gestartet = fertig um …
+    ? (d.runtime ? d.runtime + " Min." + (state.opts.endAt ? endAt(d.runtime) : "") : "")   // 4.15: jetzt gestartet = fertig um … (Standard: aus)
     : [d.number_of_seasons && `${d.number_of_seasons} Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
        d.number_of_episodes && `${d.number_of_episodes} Folgen`].filter(Boolean).join(" · ");
   const stTag = type === "tv" ? statusTag(d.status) : "";
@@ -4183,7 +4297,7 @@ function loadDetailExtras(type, d, prov) {
   if (!imagesCache.has(k) && heroMax() > 1) titleImages(type, d.id).then(imgs => { const p = heroList(imgs, d); if (still() && p.length > 1) renderHero(p); }).catch(() => {});
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
-  const omdbP = (getOmdb() && imdb) ? omdbData(imdb) : Promise.resolve(null);
+  const omdbP = (getOmdb() && imdb) ? omdbData(imdb, "🎬 " + (d.title || d.name || imdb)) : Promise.resolve(null);
  
   omdbP.then(o => {
     if (!still()) return;
@@ -6092,7 +6206,7 @@ function renderRndFrom() {
     <button class="small" id="rndChange">ändern</button>`;
 }
 function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
-function openDecide() { $('#decideDlg [data-dec="feel"]').hidden = state.opts.expFeel === false; $('#decideDlg [data-dec="alch"]').hidden = state.opts.expAlch === false; $("#decideDlg").showModal(); }
+function openDecide() { $('#decideDlg [data-dec="feel"]').hidden = state.opts.expFeel === false; $('#decideDlg [data-dec="strm"]').hidden = state.opts.expStrm === false; $('#decideDlg [data-dec="alch"]').hidden = state.opts.expAlch === false; $("#decideDlg").showModal(); }
 $("#btnRandom").addEventListener("click", openDecide);
 const RND_SHOWN = new Set();   // 4.15: schon gezeigte Würfel-Titel (bis das Fenster neu geöffnet wird) – keine Wiederholung
 function openRandom() {
@@ -6644,6 +6758,7 @@ function renderNav() {
   const isLst = v === "watch" || v === "seen";
   $("#ctlList").hidden = !isLst;
   $("#seenCats").hidden = v !== "seen";
+  { const g = $("#seenGap"), on = v === "seen" && Object.values(seen).some(x => x.type === "tv"); if (g.hidden === on) { g.hidden = !on; g.open = false; } }
   $("#btnGalaxy").hidden = v !== "watch" || state.type === "movie";
   $("#btnKd").hidden = v !== "seen";
   $("#btnWall").classList.toggle("push", $("#btnGalaxy").hidden && $("#btnKd").hidden);
@@ -6956,7 +7071,7 @@ function progressStats(k, d) {
   return { per, aired: flat.length, watched: flat.filter(f => f.w).length, next: nx ? { s: nx.s, e: nx.e } : null };
 }
 // 4.15: „fertig um 22:47“ (jetzt gestartet) und Restzeit-Schätzung für Serien
-const endAt = min => { const t = new Date(Date.now() + min * 60000); return ` · 🕙\u00a0fertig\u00a0um\u00a0${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
+const endAt = min => { const t = new Date(Date.now() + min * 60000); return ` · fertig\u00a0um\u00a0${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
 const durTxt = min => min < 90 ? `${Math.round(min)} Min.` : `${fmt1(Math.round(min / 30) / 2).replace(",0", "")} Std.`;
 function progressSummary(k, d) {
   const st = progressStats(k, d);
@@ -7704,8 +7819,8 @@ function renderEpCurve(id, seasons) {
   $("#epBody").innerHTML = epSwitchHTML() + `
     <div class="epbest"><span>🏆 Beste Folge: <b>S${best.s}E${best.e}</b> „${esc(best.name || "")}“ · ★ ${fmt1(best.v)}</span>${bestS && segs.length > 1 ? `<span>📈 Beste Staffel: <b>S${bestS.n}</b> ⌀ ${fmt1(bestS.avg)}${worstS && worstS !== bestS ? ` · schwächste: S${worstS.n} ⌀ ${fmt1(worstS.avg)}` : ""}</span>` : ""}</div>
     <svg viewBox="0 0 ${W} ${H}" class="epcurve" id="epSvg">${g}<polyline points="${line}" class="epline"/>${dots}</svg>
-    <div class="note">Jeder Punkt = eine Folge (★ TMDB) · Linie je Staffel = Durchschnitt · weißer Rand = gesehen</div>
-    <div class="epinfo" id="epInfo">Punkt antippen für Titel und Datum.</div>`;
+    <div class="epinfo" id="epInfo">Punkt antippen für Titel und Datum.</div>
+    <div class="note">Jeder Punkt = eine Folge (★ TMDB) · Linie je Staffel = Durchschnitt · weißer Rand = gesehen</div>`;
   epSwitchBind(id, seasons);
   $("#epBody").onclick = ev => {
     const svg = ev.target.closest("#epSvg"); if (!svg) return;
@@ -7859,12 +7974,12 @@ async function careerLoad(pid, all) {
   if (crLoading === pid || crOmdbLimit()) return; crLoading = pid;
   const open = all.filter(q => !crResolved(q.k)).sort((a, b) => b.c - a.c), todo = open.slice(0, 80);
   open.slice(80).forEach(q => crTried.add(q.k));   // höchstens 80 Abfragen pro Person – Rest bleibt ohne Wert
-  let done = 0;
+  let done = 0; const pname = personState.p?.name || "Person";
   await pool(todo, 4, async q => {
     try {
       const [t, id] = q.k.split(":");
       if (!(q.k in imdbIdMap)) { const r = await tmdb(`/${t}/${id}/external_ids`).catch(() => null); imdbIdMap[q.k] = r?.imdb_id || ""; }
-      if (imdbIdMap[q.k] && !crOmdbLimit()) await omdbData(imdbIdMap[q.k]).catch(() => {});
+      if (imdbIdMap[q.k] && !crOmdbLimit()) await omdbData(imdbIdMap[q.k], "📈 Karriere: " + pname).catch(() => {});
     } finally { crTried.add(q.k); done++; const el = $("#crProg"); if (el) el.textContent = `lade ${done} / ${todo.length} …`; }
   });
   try { store.set("sb_imdbids", imdbIdMap); } catch {}
@@ -7935,9 +8050,9 @@ function careerHTML() {
   const dots = [...pts].sort((a, b) => b.c - a.c).map(q => `<circle data-i="${q.i}" cx="${q.sx.toFixed(1)}" cy="${q.sy.toFixed(1)}" r="${(2 + 6 * Math.sqrt(q.c / cmax)).toFixed(1)}" class="${seen[q.k] ? "cs" : "cn"}${q === peak ? " cpk" : ""}"/>`).join("");
   const nSeen = pts.filter(q => seen[q.k]).length;
   return `<div class="career"><svg viewBox="0 0 ${W} ${H}" data-cact="csvg">${grid}<polyline points="${trend.join(" ")}" class="ctrend"/>${dots}</svg>
+    <div class="cinfo" id="cInfo">Punkt antippen für Details.</div>
     <div class="cleg">${srcBtn}<span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span>${nMiss && !loading ? `<span>${nMiss} ohne ${esc(CR_SRC[src][1])}-Wert</span>` : ""}${loadNote}</div>
-    <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ${crFmt(peak.v, src)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div>
-    <div class="cinfo" id="cInfo">Punkt antippen für Details.</div></div>`;
+    <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ${crFmt(peak.v, src)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div></div>`;
 }
 
 // ✨ Jahresrückblick als Story
@@ -8031,7 +8146,7 @@ $("#sBars").addEventListener("animationend", () => story && $("#storyDlg").open 
     try { if (navigator.share) await navigator.share({ text: story.shareText }); else { await navigator.clipboard.writeText(story.shareText); toast("📋 Text kopiert"); } } catch {}
   });
 })();
-$("#storyDlg").addEventListener("close", () => { story = null; $("#sBars").innerHTML = ""; });
+$("#storyDlg").addEventListener("close", () => { if ($("#storyDlg").open) return; story = null; $("#sBars").innerHTML = ""; });
 
 // ================= v3.1 =================
 // 🎨 Hauptfarbe eines Posters (kräftigste Farbgruppe), aufgehellt für dunklen Hintergrund
@@ -8079,6 +8194,10 @@ async function tintDetail(k, path) {
 }
 $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; saveOpts(); applyMotion(); renderFxSub(); refreshFxViews(); });
 $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
+function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button class="small${btnOn(b) ? " on" : ""}" data-btn="${b[0]}">${b[1]}</button>`).join(""); }
+$("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
+$("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
+$("#optStrm").addEventListener("change", e => { state.opts.expStrm = e.target.checked; saveOpts(); });
 $("#optAlAnim").addEventListener("change", e => { state.opts.alchAnim = e.target.checked; saveOpts(); });
 $("#optFeel").addEventListener("change", e => { state.opts.expFeel = e.target.checked; saveOpts(); });
 $("#optDoors").addEventListener("change", e => { state.opts.expDoors = e.target.checked; saveOpts(); });
@@ -8773,8 +8892,69 @@ async function fillGap(d) {
 $("#decideDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-dec]"); if (!b) return;
   $("#decideDlg").close();
-  ({ feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
+  ({ strm: () => openStrm(), feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
 });
+
+// 🌫 Szenen-Strom: bildschirmfüllende Szenenbilder ohne Titel. Hoch = nächstes, seitlich = umsehen, halten = Titel lüften
+const ST = { l: [], used: new Set(), pages: {}, busy: false, run: 0, obs: null, fail: 0 };
+function openStrm() {
+  ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
+  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").showModal(); strmMore();
+}
+async function strmMore() {
+  if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected.length; let got = [];
+  try {
+    for (let n = 0; n < 5 && got.length < 6; n++) {
+      const t = Math.random() < .62 ? "movie" : "tv", key = t + mine, max = Math.min(60, ST.pages[key] || 1), page = 1 + Math.floor(Math.random() * max);
+      const r = await tmdb(`/discover/${t}`, { language: LANG, include_adult: false, sort_by: "vote_count.desc", "vote_count.gte": t === "movie" ? 200 : 80, page, ...(t === "tv" ? { without_genres: [...NOSHOW].join(",") } : {}), ...(mine ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) });
+      if (run !== ST.run) return; const first = !ST.pages[key]; ST.pages[key] = r.total_pages || 1; if (first && r.total_pages > 1 && n < 4) continue;   // erst zählen, dann wirklich zufällig
+      got.push(...(r.results || []).map(x => norm(x, t)).filter(x => { const k = keyOf(x.type, x.id); return x.backdrop && !seen[k] && !ST.used.has(k) && ST.used.add(k); }));
+    }
+    const box = $("#strmBox"); box.querySelector(".stload")?.remove();
+    shuffle(got).slice(0, 10).forEach(it => { const i = ST.l.length; itemCache.set(keyOf(it.type, it.id), itemCache.get(keyOf(it.type, it.id)) || it); ST.l.push({ it, k: keyOf(it.type, it.id) }); box.insertAdjacentHTML("beforeend", `<section data-i="${i}"><div class="stpan"></div><div class="stt"></div></section>`); strmObs().observe(box.lastElementChild); });
+    ST.fail = 0; if (!ST.l.length) box.innerHTML = `<div class="stload">Nichts Ungesehenes gefunden – oben „nur meine Dienste“ ausschalten.</div>`;
+  } catch (e) { if (run === ST.run) { ST.fail++; if (!ST.l.length) $("#strmBox").innerHTML = `<div class="stload">${esc(errorText(e))}</div>`; else if (ST.fail < 5) setTimeout(() => { if (run === ST.run && $("#strmDlg").open && (ST.i || 0) > ST.l.length - 4) strmMore(); }, 4000); } }
+  finally { if (run === ST.run) ST.busy = false; }
+}
+const strmObs = () => ST.obs = ST.obs || new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; const i = Number(e.target.dataset.i); ST.i = i; strmStar();
+  [i, i + 1, i + 2].forEach(strmLoad); $$("#strmBox section").forEach(s => { if (Math.abs(Number(s.dataset.i) - i) > 6) { s.firstChild.innerHTML = ""; const x = ST.l[Number(s.dataset.i)]; if (x) x.on = false; } });   // Speicher freigeben
+  if (i > ST.l.length - 4) strmMore();
+}), { root: $("#strmBox"), threshold: .55 });
+async function strmLoad(i) {
+  const x = ST.l[i], sec = $(`#strmBox section[data-i="${i}"]`); if (!x || !sec || x.on) return; x.on = true;
+  if (!x.img) { try { const r = await titleImages(x.it.type, x.it.id), l = r.scenes.filter(p => p !== x.it.backdrop).slice(0, 14); x.img = shuffle(l)[0] || x.it.backdrop; } catch { x.img = x.it.backdrop; } }
+  if (!sec.isConnected || !x.on) return; const im = new Image(); im.alt = "Szenenbild"; im.draggable = false;
+  im.onload = () => { const p = sec.firstChild; p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; im.classList.add("in"); };
+  im.src = IMG + imgSz("w1280") + x.img; sec.firstChild.replaceChildren(im);
+}
+const strmCur = () => ST.l[ST.i || 0];
+function strmReveal(i) {
+  const x = ST.l[i], el = $(`#strmBox section[data-i="${i}"] .stt`); if (!x || !el || x.open) return; x.open = true; buzz(20);
+  const it = x.it, w = watch[x.k];
+  el.innerHTML = `<b>${esc(it.title)}</b><span>${[it.year, it.type === "tv" ? "Serie" : "Film", (it.genres || []).slice(0, 2).map(g => (genreCache[it.type] || []).find(y => y.id === g)?.name).filter(Boolean).join(", "), it.vote ? "★ " + fmt1(it.vote) : ""].filter(Boolean).map(esc).join(" · ")}</span>`;
+  if (!isRM()) el.animate([{ filter: "blur(14px)", opacity: 0, letterSpacing: ".25em" }, { filter: "blur(0)", opacity: 1, letterSpacing: "0" }], { duration: 480, easing: "ease-out" });
+  titleProviders(it.type, it.id).then(p => { const m = uniqGroups(mineOf(p)); if (m.length && el.isConnected) el.insertAdjacentHTML("beforeend", `<span>▶ ${esc(namesOf(m))}</span>`); }).catch(() => {});
+}
+const strmStar = () => { const x = strmCur(), b = $('#strmDlg [data-st="mark"]'); b.firstChild.textContent = x && watch[x.k] ? "★" : "☆"; b.querySelector("small").textContent = x && watch[x.k] ? "gemerkt" : "merken"; };
+$("#strmDlg").addEventListener("click", e => {
+  const b = e.target.closest("[data-st]"); if (!b) return; const x = strmCur(); if (!x) return;
+  if (b.dataset.st === "tell") strmReveal(ST.i || 0);
+  if (b.dataset.st === "open") openDetail(x.it.type, x.it.id);
+  if (b.dataset.st === "mark") {
+    strmReveal(ST.i || 0); if (watch[x.k]) { toast(`★ „${x.it.title}“ steht schon auf deiner Merkliste`); return; }
+    const put = () => { saveWatch(); updateCounts(); if (state.view === "watch") dirty = true; strmStar(); }; watch[x.k] = { ...record(x.it), added: Date.now() }; put();
+    toastUndo(`★ „${x.it.title}“ gemerkt`, () => { delete watch[x.k]; put(); });
+  }
+});
+$("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.checked; saveOpts(); ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; strmMore(); });
+(() => {
+  let tm = null, x0 = 0, y0 = 0; const box = $("#strmBox"), stop = () => clearTimeout(tm);
+  box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); if (s) tm = setTimeout(() => strmReveal(Number(s.dataset.i)), 380); });
+  box.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
+  ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", stop, true); box.addEventListener("contextmenu", e => e.preventDefault());
+})();
+$("#strmDlg").addEventListener("close", () => setTimeout(() => { if (!$("#strmDlg").open && !trail.some(t => t.d === "strmDlg")) { ST.run++; ST.l = []; $("#strmBox").innerHTML = ""; } }, 50));
 
 // ⚗️ Titel-Alchemie: Themen des einen × Genres des anderen Titels, in beide Richtungen. Feste, nachvollziehbare Punkte – kein Lernen.
 const AL = { a: null, b: null, slot: null, shown: new Set(), run: 0, res: null, sr: 0 };
@@ -8810,14 +8990,15 @@ function alchWhy(A, B, r) {
 }
 function openAlch(a) {
   if (a) { if (!AL.a || (AL.a && AL.b)) { AL.a = a; AL.b = null; } else if (keyOf(AL.a.type, AL.a.id) !== keyOf(a.type, a.id)) AL.b = a; }
-  AL.slot = !AL.a ? "a" : !AL.b ? "b" : null; if (a) AL.res = null; AL.run++;
+  AL.slot = !AL.a ? "a" : !AL.b ? "b" : null; if (a) AL.res = null; AL.run++; AL.go = null; $("#alBoom")?.remove();
   renderAlch(); raiseDlg($("#alchDlg"));
-  if (AL.a && AL.b && !AL.res) alchMix(0);
+  if (a) alchDrop(AL.b ? "b" : "a");
+  if (AL.a && AL.b && !AL.res) alchMix(0, true);
 }
 function renderAlch() {
   const slot = s => { const x = AL[s]; return `<button class="alslot${AL.slot === s ? " on" : ""}${x ? "" : " empty"}" data-al="slot" data-s="${s}"><span class="alp"${x?.poster ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(x.poster)}')"` : ""}>${x ? (x.poster ? "" : "🎬") : "＋"}</span><small>${x ? esc(x.title) : "Titel wählen"}</small></button>`; };
   $("#alchBody").innerHTML = `<div class="help" data-ex="graph">Themen des einen Titels treffen auf die Genres des anderen – in beide Richtungen. Du siehst bei jedem Ergebnis, was woher kommt.</div>
-    <div class="alrow">${slot("a")}<span class="alpot" id="alPot">⚗️</span>${slot("b")}</div>
+    <div class="alrow${alchShow() ? " fl" : ""}">${slot("a")}${alchShow() ? alchFlask() : `<span class="alpot" id="alPot">⚗️</span>`}${slot("b")}</div>
     ${AL.slot ? `<div id="alPick"><input type="search" id="alQ" placeholder="Titel suchen …" autocomplete="off" enterkeyhint="search"><div class="alstrip" id="alHits"></div></div>`
       : `<div class="btnrow"><button class="on" data-al="again">${AL.res ? "🔄 Neu mischen" : "⚗️ Mischen"}</button><label class="tog"><input type="checkbox" id="alMine" ${state.opts.alchAll ? "" : "checked"}> nur meine Dienste</label><button class="small" data-al="reset" title="Leeren" data-help="Beide Titel wieder herausnehmen" style="margin-left:auto">✕</button></div>`}
     <div id="alOut">${AL.res && !AL.slot ? AL.res : ""}</div>`;
@@ -8846,56 +9027,68 @@ $("#alchBody").addEventListener("click", e => {
   const b = e.target.closest("[data-al]"); if (!b) return;
   const a = b.dataset.al;
   if (a === "slot") { AL.sr++; AL.run++; AL.slot = b.dataset.s; renderAlch(); }
-  if (a === "pick") { const x = AL.hits[Number(b.dataset.i)]; if (!x) return; AL.sr++; AL[AL.slot] = { type: x.type, id: x.id, title: x.title, poster: x.poster || null }; AL.res = null; AL.slot = !AL.a ? "a" : !AL.b ? "b" : null; renderAlch(); if (!AL.slot) alchMix(0); }
-  if (a === "again") alchMix(AL.res ? 1 : 0);
-  if (a === "reset") { AL.run++; Object.assign(AL, { a: null, b: null, slot: "a", res: null }); renderAlch(); }
+  if (a === "pick") { const x = AL.hits[Number(b.dataset.i)]; if (!x) return; AL.sr++; const was = AL.slot; AL[was] = { type: x.type, id: x.id, title: x.title, poster: x.poster || null }; AL.res = null; AL.slot = !AL.a ? "a" : !AL.b ? "b" : null; renderAlch(); alchDrop(was); if (!AL.slot) alchMix(0, true); }
+  if (a === "again" || (a === "flask" && AL.a && AL.b && !AL.slot && !$("#alBoom") && !$("#alPot").classList.contains("s3"))) { if (AL.go) AL.go(); else alchMix(AL.res ? 1 : 0); }
+  if (a === "reset") { AL.run++; AL.go = null; $("#alBoom")?.remove(); Object.assign(AL, { a: null, b: null, slot: "a", res: null }); renderAlch(); }
 });
 const ALCH_N = 9;
-// 🧙 Kessel-Szene: Poster plumpsen hinein, es wird gerührt, dann knallt es (⚙ → 🧫 Experimente, antippen = überspringen)
+// ⚗️ Glaskolben: köchelt → 1. Film: blubbert → 2. Film: raucht → antippen: wackelt und zerspringt (⚙ → 🧫 Experimente)
 const alchShow = () => state.opts.alchAnim !== false && !isRM();
-const ALCH_SVG = `<svg viewBox="0 0 320 214" aria-hidden="true"><defs>
-  <radialGradient id="alG" cx=".5" cy=".4"><stop offset="0" stop-color="#d4ff7a"/><stop offset=".6" stop-color="#5fd44a"/><stop offset="1" stop-color="#1f8a3c"/></radialGradient>
-  <linearGradient id="alK" x2="0" y2="1"><stop offset="0" stop-color="#4a4f60"/><stop offset="1" stop-color="#15171e"/></linearGradient>
-  <radialGradient id="alGl"><stop offset="0" stop-color="#7dff5a" stop-opacity=".5"/><stop offset="1" stop-color="#7dff5a" stop-opacity="0"/></radialGradient></defs>
-  <ellipse class="k-glow" cx="160" cy="112" rx="150" ry="92" fill="url(#alGl)"/>
-  <g class="k-wiz"><path d="M118 122 Q122 66 160 62 Q198 66 202 122Z" fill="#5b3a93"/><path d="M160 64 L150 122 H170Z" fill="#6f4bb0"/>
-    <circle cx="160" cy="54" r="17" fill="#f0c9a4"/><path d="M144 56 Q147 92 160 98 Q173 92 176 56 Q168 66 160 64 Q152 66 144 56Z" fill="#eceff6"/><circle cx="154" cy="52" r="2" fill="#222"/><circle cx="166" cy="52" r="2" fill="#222"/><circle cx="160" cy="58" r="3" fill="#e0a97e"/>
-    <path d="M134 43 Q160 33 186 43 Q176 34 172 26 Q168 6 182 -2 Q156 0 149 24 Q146 36 134 43Z" fill="#7b4fd0"/><path d="M147 32 Q160 28 174 31 L175 36 Q160 32 145 38Z" fill="#ffcf4d"/><path d="M160 13l1.8 4 4.2.5-3.1 2.9.8 4.2-3.7-2.1-3.7 2.1.8-4.2-3.1-2.9 4.2-.5z" fill="#ffe48a"/></g>
-  <ellipse cx="160" cy="120" rx="70" ry="17" fill="#23262f"/><ellipse class="k-liq" cx="160" cy="121" rx="62" ry="13" fill="url(#alG)"/>
-  <g class="k-swirl" fill="none" stroke="#eaffb0" stroke-width="2.4" stroke-linecap="round" opacity=".75"><path d="M124 121 Q138 113 158 114"/><path d="M196 121 Q182 129 162 128"/></g>
-  <g class="k-spoon"><path d="M186 58 L172 122" stroke="#b07b46" stroke-width="6" stroke-linecap="round"/><path d="M196 92 Q196 76 184 72" stroke="#5b3a93" stroke-width="13" stroke-linecap="round" fill="none"/><circle cx="183" cy="71" r="6.5" fill="#f0c9a4"/></g>
-  <path d="M90 120 Q82 200 160 200 Q238 200 230 120 Q226 138 160 138 Q94 138 90 120Z" fill="url(#alK)"/><path d="M90 120 Q94 138 160 138 Q226 138 230 120" fill="none" stroke="#6b7186" stroke-width="5" stroke-linecap="round"/>
-  <path d="M110 150 Q108 176 130 188" stroke="#7c839a" stroke-width="5" stroke-linecap="round" fill="none" opacity=".5"/><path d="M108 188l-9 20M212 188l9 20" stroke="#15171e" stroke-width="9" stroke-linecap="round"/>
-  <g class="k-fire"><path d="M128 210 Q120 194 134 186 Q134 196 141 192 Q150 200 142 210Z" fill="#ff8a2b"/><path d="M151 212 Q142 194 160 182 Q159 194 168 191 Q178 202 168 212Z" fill="#ffb52e"/><path d="M178 210 Q172 198 186 188 Q185 196 192 194 Q199 202 191 210Z" fill="#ff8a2b"/></g></svg>`;
-function alchStage() {
-  const el = $("#alOut");
-  el.innerHTML = `<div class="kettle" title="Antippen = überspringen">${ALCH_SVG}${Array.from({ length: 9 }, (_, i) => `<i class="k-bub" style="left:${32 + (i * 37) % 37}%;--s:${7 + (i * 5) % 11}px;animation-delay:${-(i * .23).toFixed(2)}s"></i>`).join("")}${["a", "b"].map(k => `<span class="k-drop"${AL[k].poster ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(AL[k].poster)}')"` : ""}></span>`).join("")}</div>`;
-  const st = el.firstElementChild; $("#alchDlg").scrollTop = 0; st.scrollIntoView({ block: "nearest" });
-  st.querySelectorAll(".k-drop").forEach((d, i) => { const x = i ? 1 : -1; d.animate([
-    { transform: `translate(${x * 130}px,-50px) rotate(${x * 14}deg)`, opacity: 0 }, { transform: `translate(${x * 74}px,-66px) rotate(${x * -8}deg)`, opacity: 1, offset: .4 },
-    { transform: `translate(${x * 12}px,-22px) rotate(${x * -50}deg) scale(.6)`, opacity: 1, offset: .82 }, { transform: `translate(0,26px) rotate(${x * -80}deg) scale(.15)`, opacity: 0 }], { duration: 760, delay: 120 + i * 260, easing: "ease-in", fill: "both" }); });
-  let skip; const skipped = new Promise(r => skip = r); st.addEventListener("click", skip, { once: true });
-  return { st, wait: ms => Promise.race([new Promise(r => setTimeout(r, ms)), skipped]), skipped: () => Promise.race([skipped.then(() => true), Promise.resolve(false)]) };
+const AL_COL = ["#57c98a", "#8fbf4d", "#b06fe0"];
+const alchFill = () => (AL.a ? 1 : 0) + (AL.b ? 1 : 0);
+function alchFlask() {
+  const n = alchFill(), bub = [[76, 150, 5], [100, 160, 7], [126, 148, 5], [88, 142, 6], [114, 156, 6], [66, 138, 4]];
+  return `<button class="alfl s${n}" id="alPot" data-al="flask" style="--l:${AL_COL[n]}" title="${n < 2 ? "Glaskolben" : "Antippen = mischen"}"><svg viewBox="0 0 200 215" aria-hidden="true"><defs><clipPath id="alKc"><circle cx="100" cy="118" r="55"/></clipPath></defs>
+    <g class="kf-fire"><path class="kf-fl" fill="#ff7a2f" d="M70 212c-14-10-6-22 2-34 2 10 14 14 10 34z"/><path class="kf-fl" fill="#ffb03b" d="M96 212c-18-12-6-28 4-42 4 14 18 22 6 42z"/><path class="kf-fl" fill="#ff7a2f" d="M122 212c-6-14 6-20 8-32 10 12 14 22 2 32z"/></g>
+    <g class="kf-pot"><g clip-path="url(#alKc)"><path class="kf-liq" d="M-40 112q15-9 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0 30 0V190H-40z"/>${bub.map(([x, y, r], i) => `<circle class="kf-bu${i > 2 ? " x" : ""}" cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g>
+      <path fill="#ffffff12" stroke="#cfe3ffaa" stroke-width="3.5" d="M84 24v40a56 56 0 1 0 32 0V24M78 24h44"/><path fill="none" stroke="#fff8" stroke-width="4" stroke-linecap="round" d="M58 104a44 44 0 0 1 14-22"/></g>
+    <g fill="#c9d3e0">${[92, 100, 108].map(x => `<circle class="kf-sm" cx="${x}" cy="16" r="11"/>`).join("")}</g></svg></button>`;
 }
-async function alchBoom(st, wait) {
-  st.classList.add("hot"); await wait(420); if (!st.isConnected) return;
-  if ($("#alchDlg").open) buzz([15, 30, 70]);
-  st.classList.add("boom");
-  const cols = ["#b6ff5c", "#5fd44a", "#ffcf4d", "#b48cff", "#ffffff"];
-  for (let i = 0; i < 34; i++) { const p = document.createElement("i"), a = -Math.PI * (.04 + .92 * Math.random()), d = 70 + Math.random() * 130, z = 5 + Math.random() * 11; p.className = "k-bit"; p.style.cssText = `width:${z}px;height:${z}px;background:${cols[i % 5]};${i % 4 ? "" : "border-radius:2px;"}`; st.append(p);
-    p.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.9)`, opacity: 1, offset: .55 }, { transform: `translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d + 70}px) scale(.2)`, opacity: 0 }], { duration: 620 + Math.random() * 300, easing: "cubic-bezier(.15,.7,.4,1)", fill: "both" }); }
-  await wait(480);
+// Poster plumpst in den Kolben
+function alchDrop(s) {
+  const f = $("#alPot"), from = $(`#alchBody .alslot[data-s="${s}"] .alp`); if (!alchShow() || !f || !from) return;
+  const a = from.getBoundingClientRect(), b = f.getBoundingClientRect(), p = document.createElement("i"); p.className = "kf-drop"; if (AL[s]?.poster) p.style.backgroundImage = from.style.backgroundImage;
+  f.append(p); const x = a.left + a.width / 2 - b.left - b.width / 2;
+  p.animate([{ transform: `translate(${x}px,${a.top + a.height / 2 - b.top - 30}px)`, opacity: 1 }, { transform: `translate(${x * .35}px,-46px) rotate(${x > 0 ? 25 : -25}deg) scale(.6)`, opacity: 1, offset: .55 }, { transform: "translate(0,30px) scale(.12)", opacity: .3 }], { duration: 520, easing: "ease-in-out", fill: "both" }).finished.catch(() => {}).then(() => p.remove());
 }
-// Ergebnisse fliegen aus dem Kessel an ihren Platz
-function alchBurst(from) {
-  $$("#alOut .card").forEach((c, i) => { const b = c.getBoundingClientRect(), x = from.x - b.left - b.width / 2, y = from.y - b.top - b.height / 2;
-    c.animate([{ transform: `translate(${x}px,${y}px) scale(.1) rotate(${(i % 3 - 1) * 60}deg)`, opacity: 0 }, { transform: `translate(${x * .45}px,${Math.min(y * .5, 0) - 60}px) scale(.7) rotate(${(i % 3 - 1) * 18}deg)`, opacity: 1, offset: .45 }, { transform: "translateY(3px) scale(1.03)", opacity: 1, offset: .85 }, { transform: "none", opacity: 1 }], { duration: 620, delay: i * 45, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" }); });
+// Scherben aus der echten Kolbenform: zwei Ringe Glas + Hals
+function alchShards() {
+  const R = (a, b) => a + Math.random() * (b - a), n = 11, out = [], an = Array.from({ length: n }, (_, i) => (i + R(-.3, .3)) / n * 2 * Math.PI), pt = (a, r) => [100 + Math.cos(a) * r, 118 + Math.sin(a) * r], rm = an.map(() => R(18, 34));
+  an.forEach((a, i) => { const j = (i + 1) % n, b = an[j] + (j ? 0 : 2 * Math.PI); out.push([[100, 118], pt(a, rm[i]), pt(b, rm[j])], [pt(a, rm[i]), pt(a, 56), pt((a + b) / 2, 57), pt(b, 56), pt(b, rm[j])]); });
+  [[24, 38], [38, 52], [52, 66]].forEach(([y, z]) => { const m = R(94, 106); out.push([[83, y], [m, y + R(0, 4)], [100, z], [83, z - 3]], [[m, y + R(0, 4)], [117, y], [117, z - 2], [100, z]]); });
+  return out;
 }
-async function alchMix(again) {
-  const run = ++AL.run, mine = !state.opts.alchAll, out = () => $("#alOut"), show = alchShow(), t0 = Date.now(); let scene = null;
+// Knall: Riss → Scherben und Farbe fliegen quer über den Bildschirm, die besten drei steigen auf. Liefert deren Plätze.
+async function alchBoom(tops) {
+  const f = $("#alPot"), dlg = $("#alchDlg"); if (!f) return [];
+  const r = f.getBoundingClientRect(), ov = document.createElement("div"); ov.id = "alBoom"; $("#alBoom")?.remove(); dlg.append(ov);
+  const o = ov.getBoundingClientRect(), k = r.width / 200, cx = r.left - o.left + 100 * k, cy = r.top - o.top + 118 * k, sh = alchShards(), col = AL_COL[2];
+  ov.innerHTML = `<svg viewBox="0 0 200 215" style="left:${r.left - o.left}px;top:${r.top - o.top}px;width:${r.width}px;height:${r.height}px">${sh.map(p => { const my = p.reduce((a, q) => a + q[1], 0) / p.length; return `<path d="M${p.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L")}Z" fill="${my > 114 ? col + "cc" : "#dcebff40"}"/>`; }).join("")}</svg>`;
+  f.classList.add("gone"); await new Promise(z => setTimeout(z, 90)); if (!f.isConnected) { ov.remove(); return []; }   // kurz nur Risse
+  if (dlg.open) buzz([20, 20, 90]);
+  $("#alchDlg .dlg").animate([{ transform: "none" }, { transform: "translate(-9px,6px) rotate(-.6deg)" }, { transform: "translate(8px,-6px) rotate(.6deg)" }, { transform: "translate(-4px,3px)" }, { transform: "none" }], { duration: 300 });
+  const add = (cls, css) => { const e = document.createElement("i"); e.className = cls; e.style.cssText = `left:${cx}px;top:${cy}px;` + css; ov.append(e); return e; };
+  add("kf-flash", "").animate([{ transform: "scale(.4)", opacity: 1 }, { transform: "scale(9)", opacity: 0 }], { duration: 420, easing: "ease-out", fill: "both" });
+  add("kf-ring", "").animate([{ transform: "scale(.4)", opacity: 1 }, { transform: "scale(7)", opacity: 0 }], { duration: 560, easing: "cubic-bezier(.1,.7,.3,1)", fill: "both" });
+  [...ov.querySelectorAll("path")].forEach((p, i) => { const m = sh[i].reduce((a, q) => [a[0] + q[0] / sh[i].length, a[1] + q[1] / sh[i].length], [0, 0]), a = Math.atan2(m[1] - 118, m[0] - 100) + (Math.random() - .5) * .5, d = 80 + Math.random() * 150, x = Math.cos(a) * d, y = Math.sin(a) * d - 40, w = (Math.random() - .5) * 900, z = Math.random() < .25 ? 2 : 1.15;
+    p.animate([{ transform: "none", opacity: 1, easing: "cubic-bezier(.08,.7,.4,1)" }, { transform: `translate(${x}px,${y}px) rotate(${w}deg) scale(${z})`, opacity: 1, offset: .42, easing: "cubic-bezier(.5,0,.9,.6)" }, { transform: `translate(${x * 1.35}px,${y + 320}px) rotate(${w * 1.9}deg) scale(${z})`, opacity: 0 }], { duration: 950 + Math.random() * 250, fill: "both" }); });
+  for (let i = 0; i < 26; i++) { const a = -Math.PI * Math.random() * 1.1 + .15, d = 60 + Math.random() * 150, s = 5 + Math.random() * 11, x = Math.cos(a) * d, y = Math.sin(a) * d;
+    add("kf-bit", `width:${s}px;height:${s}px;background:${i % 4 ? col : AL_COL[i % 3]}`).animate([{ transform: "none", easing: "cubic-bezier(.1,.7,.4,1)" }, { transform: `translate(${x}px,${y}px)`, offset: .45, easing: "ease-in" }, { transform: `translate(${x * 1.3}px,${y + 240}px) scale(.5)`, opacity: 0 }], { duration: 800 + Math.random() * 300, fill: "both" }); }
+  const hits = tops.map((t, i) => { const e = add("kf-hit", t.poster ? `background-image:url('${IMG}${imgSz("w185")}${esc(t.poster)}')` : ""), s = i - (tops.length - 1) / 2;
+    e.animate([{ transform: "scale(.1)", opacity: 0 }, { transform: `translate(${s * 92}px,-34px) rotate(${s * 9}deg) scale(1)`, opacity: 1 }], { duration: 480, delay: 110 + i * 60, easing: "cubic-bezier(.2,1.35,.4,1)", fill: "both" }); return e; });
+  await new Promise(z => setTimeout(z, 1150)); const at = hits.map(e => e.getBoundingClientRect()); ov.classList.add("end"); setTimeout(() => ov.remove(), 400); return at;
+}
+// Ergebnisse an ihren Platz: die drei aus der Luft, der Rest aus dem Kolben
+function alchBurst(from, at) {
+  $$("#alOut .card").forEach((c, i) => { const b = c.getBoundingClientRect(), t = at[i], q = t ? { x: t.left + t.width / 2, y: t.top + t.height / 2 } : from, x = q.x - b.left - b.width / 2, y = q.y - b.top - b.height / 2;
+    c.animate([{ transform: `translate(${x}px,${y}px) scale(${t ? .7 : .1})`, opacity: t ? 1 : 0 }, { transform: "translateY(3px) scale(1.03)", opacity: 1, offset: .85 }, { transform: "none", opacity: 1 }], { duration: 460, delay: t ? 0 : 60 + i * 25, easing: "cubic-bezier(.2,.7,.3,1)", fill: "backwards" }); });
+}
+// tap = erst auf das Antippen des Kolbens warten (gesucht wird schon im Hintergrund)
+async function alchMix(again, tap) {
+  const run = ++AL.run, mine = !state.opts.alchAll, out = () => $("#alOut"), show = alchShow(); let t0 = Date.now(), go = null; AL.go = null;
   if (!again) AL.shown = new Set();
-  $("#alPot")?.classList.add("boil"); buzz([8, 60, 8]);
-  if (show) scene = alchStage(); else out().innerHTML = `<div class="help">Es brodelt …</div>`;
+  const shake = () => { t0 = Date.now(); AL.go = null; const p = $("#alPot"); p?.classList.add(show ? "s3" : "boil"); buzz([8, 60, 8]); if (out()) out().innerHTML = show ? "" : `<div class="help">Es brodelt …</div>`; };
+  if (show && tap) { out().innerHTML = `<div class="help alhint">👆 Kolben antippen</div>`; go = new Promise(r => AL.go = () => { shake(); r(); }); } else shake();
   try {
     await loadGenres();
     const [A, B] = await Promise.all([alchInfo(AL.a), alchInfo(AL.b)]); if (run !== AL.run) return;
@@ -8922,19 +9115,19 @@ async function alchMix(again) {
     if (rank.length < 3 && AL.shown.size) { AL.shown = new Set(); rank = await rate(left()); note = "Alles schon gezeigt – wieder von vorn."; if (run !== AL.run) return; }
     const rows = rank.slice(0, ALCH_N), infos = await Promise.all(rows.map(r => titleProviders(r.it.type, r.it.id).catch(() => null))); if (run !== AL.run) return;
     if (failed) note = (note ? note + " " : "") + "Ein Teil der Suche ist fehlgeschlagen.";
-    let from = null;
-    if (scene) {
-      await scene.wait(Math.max(0, (again ? 1500 : 2300) - (Date.now() - t0))); if (run !== AL.run) return;
-      if (rows.length && scene.st.isConnected && !(await scene.skipped())) await alchBoom(scene.st, scene.wait);
-      if (run !== AL.run) return;
-      const b = scene.st.getBoundingClientRect(); from = { x: b.left + b.width / 2, y: b.top + b.height * .55 };
+    let from = null, at = [];
+    if (go) { await go; if (run !== AL.run) return; }
+    if (show) {
+      rows.slice(0, 3).forEach(r => { if (r.it.poster) new Image().src = IMG + imgSz("w185") + r.it.poster; });
+      await new Promise(z => setTimeout(z, Math.max(0, 380 - (Date.now() - t0)))); if (run !== AL.run) return;
+      const b = $("#alPot")?.getBoundingClientRect(); if (rows.length && b?.width) { at = await alchBoom(rows.slice(0, 3).map(r => r.it)); if (run !== AL.run) return; from = { x: b.left + b.width / 2, y: b.top + b.height * .55 }; }
     }
     rows.forEach(r => AL.shown.add(r.it.k));
     AL.res = rows.length ? `${note ? `<div class="help">${note}</div>` : ""}<div class="grid mini alres">${rows.map((r, i) => cardHTML(r.it, infos[i], `<div class="alwhy">${alchWhy(A, B, r)}</div>`)).join("")}</div>`
       : `<div class="help">Diese beiden wollen sich nicht mischen – probier einen anderen Titel${mine ? " oder schalte „nur meine Dienste“ aus" : ""}.</div>`;
-    renderAlch(); if (from) alchBurst(from);
-  } catch (e) { if (run === AL.run && out()) out().innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
-  finally { if (run === AL.run) $("#alPot")?.classList.remove("boil"); }
+    renderAlch(); if (from) alchBurst(from, at);
+  } catch (e) { if (run === AL.run && out()) { AL.go = null; out().innerHTML = `<div class="help">${esc(errorText(e))}</div>`; } }
+  finally { if (run === AL.run) $("#alPot")?.classList.remove("boil", "s3"); }
 }
 
 // 🫙 Gefühls-Haufen: Titel mit demselben Gefühl sammeln → gemeinsame Merkmale → mehr davon finden.
@@ -8976,7 +9169,7 @@ const FEEL = [
 const FEEL_BY = new Map(FEEL.map(f => [f[0], f]));
 const FEEL_MOOD = new Set(["slow", "melan", "nostal", "poet", "intim", "warm", "play", "tense", "dark"]);
 let feels = store.get("sb_feels", []);
-const FE = { id: null, run: 0, add: false, sr: 0, hits: [], rows: [], shown: 12, note: "", busy: false, res: null };
+const FE = { id: null, run: 0, note: "", busy: false, more: false, end: false, res: null, prof: [], ctx: null };
 const feelCache = new Map();
 const feelSave = () => store.set("sb_feels", feels);
 const feelCur = () => feels.find(f => f.id === FE.id);
@@ -8997,17 +9190,49 @@ async function feelInfo(type, id) {
   if (!o.it.genres?.length) o.it.genres = (d.genres || []).map(g => g.id);
   feelCache.set(k, o); return o;
 }
-const feelBase = key => ({ g: 1.2, e: .8, c: .8, p: 2 })[key.split(":")[0]] && key.includes(":") ? { g: 1.2, e: .8, c: .8, p: 2 }[key[0]] : 3;
-// Gemeinsamkeiten des Haufens: Gewicht = wie viele Titel es teilen; ★ zählt dreifach, ⊘ schließt aus
+// Wikidata: Themen (📚 P921) und Schauplätze (📍 P840) aller Titel eines Haufens mit einer einzigen Abfrage, 60 Tage gemerkt
+let feelWdC = store.get("sb_feelwd", {});
+const feelWdOk = k => feelWdC[k] && Date.now() - feelWdC[k].ts < 60 * 864e5;
+async function feelWdLoad(keys) {
+  const need = keys.filter(k => !feelWdOk(k)); if (!need.length) return;
+  const ids = t => need.filter(k => k.startsWith(t + ":")).map(k => `"${Number(k.split(":")[1])}"`).join(" "), mv = ids("movie"), tv = ids("tv");
+  const who = [mv && `{ VALUES ?tm { ${mv} } ?i wdt:P4947 ?tm }`, tv && `{ VALUES ?tt { ${tv} } ?i wdt:P4983 ?tt }`].filter(Boolean).join(" UNION ");
+  const rows = await wdSparql(`SELECT ?tm ?tt ?p ?t ?tLabel WHERE { ${who} { ?i wdt:P921 ?t BIND("w" AS ?p) } UNION { ?i wdt:P840 ?t BIND("o" AS ?p) } SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". } }`);
+  const m = new Map(need.map(k => [k, []]));
+  rows.forEach(b => { const k = b.tm ? "movie:" + b.tm.value : "tv:" + b.tt.value, l = b.tLabel?.value || ""; if (m.has(k) && l && !/^Q\d+$/.test(l)) m.get(k).push([b.p.value + ":" + b.t.value.split("/").pop(), l]); });
+  m.forEach((t, k) => feelWdC[k] = { ts: Date.now(), t });
+  const all = Object.entries(feelWdC); if (all.length > 400) feelWdC = Object.fromEntries(all.sort((a, b) => b[1].ts - a[1].ts).slice(0, 400));
+  try { store.set("sb_feelwd", feelWdC); } catch {}
+}
+const feelWdPut = (k, o) => (feelWdC[k]?.t || []).forEach(([key, l]) => o.f.set(key, (key[0] === "w" ? "📚 " : "📍 ") + l));
+// Welche anderen Titel behandeln dieselben Themen? → Map(Titel → [Themen]), bekannte zuerst
+async function feelTopicHits(qs, types) {
+  const m = new Map(); if (!qs.length) return m;
+  const rows = await wdSparql(`SELECT ?tm ?tt ?t WHERE { VALUES ?t { ${qs.map(q => "wd:" + q).join(" ")} } ?i wdt:P921 ?t ; wikibase:sitelinks ?sl . OPTIONAL { ?i wdt:P4947 ?tm } OPTIONAL { ?i wdt:P4983 ?tt } FILTER(BOUND(?tm) || BOUND(?tt)) } ORDER BY DESC(?sl) LIMIT 500`);
+  rows.forEach(b => { const k = b.tm ? "movie:" + b.tm.value : "tv:" + b.tt.value; if (!types.includes(k.split(":")[0])) return; const q = "w:" + b.t.value.split("/").pop(); m.set(k, [...new Set([...(m.get(k) || []), q])]); });
+  return m;
+}
+const FEEL_BASE = { g: 1.2, e: .8, c: .8, p: 2, w: 2.5, o: 1 };
+const feelBase = key => key[1] === ":" ? FEEL_BASE[key[0]] || 1 : 3;
+const FEEL_W = [[1, "normal"], [2, "🔥 stark"], [.5, "schwach"]];
+const feelW = x => x.w || 1;
+// Gemeinsamkeiten des Haufens: Gewicht = Anteil der Titel, die es teilen (🔥 stark zählt doppelt, schwach halb); ★ zählt dreifach, ⊘ schließt aus
 function feelProfile(pile, infos) {
-  const n = infos.length, m = new Map(), st = pile.tr || {};
-  infos.forEach(o => o.f.forEach((label, key) => { const x = m.get(key) || { key, label, c: 0 }; x.c++; m.set(key, x); }));
-  Object.entries(pile.lab || {}).forEach(([key, label]) => { if (st[key] && !m.has(key)) m.set(key, { key, label, c: 0 }); });
+  const n = infos.length, tot = infos.reduce((a, o) => a + feelW(o.pw || {}), 0), m = new Map(), st = pile.tr || {};
+  infos.forEach(o => { const w = feelW(o.pw || {}); o.i.f.forEach((label, key) => { const x = m.get(key) || { key, label, c: 0, sw: 0, hot: false, src: [] }; x.c++; x.sw += w; x.hot = x.hot || w > 1; x.src.push(o.pw?.title || o.i.it.title); m.set(key, x); }); });
+  Object.entries(pile.lab || {}).forEach(([key, label]) => { if (st[key] && !m.has(key)) m.set(key, { key, label, c: 0, sw: 0, src: [] }); });
   const min = n <= 2 ? 1 : 2;
   return [...m.values()].map(x => {
-    const s = st[x.key] || 0, auto = x.c >= min && (!x.key.startsWith("p:") || x.c >= 2), solo = !auto && FEEL_BY.has(x.key);   // nur bei einem Titel: blass anbieten, zählt wenig
-    return { ...x, s, solo: solo && !s, w: s < 0 ? 0 : (s > 0 ? 3 : auto ? 1 : solo ? .5 : 0) * feelBase(x.key) * (s > 0 ? 1 : x.c / n) };
+    const s = st[x.key] || 0, theme = FEEL_BY.has(x.key) || x.key.startsWith("w:"), one = /^[po]:/.test(x.key);
+    const auto = x.c >= (one ? 2 : min) || (x.hot && theme), solo = !auto && theme;   // nur bei einem Titel: blass anbieten, zählt wenig
+    return { ...x, s, solo: solo && !s, w: s < 0 ? 0 : (s > 0 ? 3 : auto ? 1 : solo ? .5 : 0) * feelBase(x.key) * (s > 0 ? 1 : x.sw / tot) };
   }).filter(x => x.s || x.w).sort((a, b) => b.s - a.s || b.w - a.w);
+}
+// Was oft mit − aussortiert wurde und auf dem Haufen NICHT vorkommt, rutscht nach unten (nie ganz weg)
+function feelNeg(noInfos, has) {
+  const m = new Map();
+  noInfos.forEach(o => o.f.forEach((label, key) => { if (has.has(key) || /^[eco]:/.test(key)) return; const x = m.get(key) || { key, label, c: 0 }; x.c++; m.set(key, x); }));
+  return m;
 }
 function feelScore(o, prof, ctx) {
   let sc = 0; const hit = [], damp = o.nKw > 25 ? .6 : 1;   // Titel mit Unmengen Schlagwörtern „passen“ sonst zu allem
@@ -9019,14 +9244,14 @@ function feelScore(o, prof, ctx) {
   const rec = ctx.rec.get(o.it.k) || 0; sc += Math.min(3, rec) * 1.6;
   const stars = prof.filter(x => x.s > 0); if (stars.length && !stars.some(x => o.f.has(x.key))) sc -= 5;
   [...o.f.keys()].filter(x => x.startsWith("g:") && !ctx.genres.has(x)).forEach(() => sc -= 1.4);   // fremdes Genre stört das Gefühl
-  ctx.no.forEach(f => { let same = 0; o.f.forEach((_, key) => { if (f.has(key) && !ctx.has.has(key)) same++; }); sc -= Math.min(2, same * .5); });
+  let neg = 0; ctx.neg.forEach(x => { if (o.f.has(x.key)) neg += x.c > 1 ? Math.min(3, .7 * x.c) : .3; }); sc -= Math.min(5, neg);
   return { o, sc: sc + (o.it.votes ? (o.it.vote - 6) * .4 : -.5), rec, hit: hit.sort((a, b) => b.v - a.v) };
 }
 function openFeel(add) {
   FE.run++; FE.busy = false;
   if (add && !feels.length) { FE.id = feelNew([add]).id; add = null; } else if (add) { FE.give = add; FE.id = null; }
   else if (!feelCur()) FE.id = feels.length === 1 ? feels[0].id : null;
-  FE.add = false; FE.rows = []; FE.res = null; renderFeel(); raiseDlg($("#feelDlg")); if (FE.id) feelRun();
+  FE.res = null; FE.prof = []; renderFeel(); raiseDlg($("#feelDlg")); if (FE.id) feelRun();
 }
 function feelNew(items = []) {
   const f = { id: "f" + Date.now(), name: "", items: items.map(x => ({ type: x.type, id: x.id, title: x.title, poster: x.poster || null })), no: [], tr: {}, lab: {} };
@@ -9039,6 +9264,9 @@ function feelAddItem(x) {
   feelSave();
 }
 const feelPoster = x => `<span class="vwp"${x.poster ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(x.poster)}')"` : ""}>${x.poster ? "" : "🎬"}</span>`;
+const feelChip = x => `<button class="${x.s > 0 ? "on" : x.s < 0 ? "exc" : x.solo ? "solo" : ""}" data-fe="tr" data-k="${esc(x.key)}" data-l="${esc(x.label)}"${x.key.startsWith("p:") ? "" : ` data-help="${esc(x.src?.length ? "Aus: " + x.src.join(", ") : "Von dir hinzugefügt")}"`}>${x.s > 0 ? "★ " : x.s < 0 ? "⊘ " : ""}${esc(x.label)}${x.c > 1 && !x.s ? ` <small>${x.c}×</small>` : ""}</button>`;
+const feelFold = s => !!state.opts.feelFold?.[s];
+const feelHead = (s, t) => `<button class="fh foldb" data-fe="fold" data-s="${s}" aria-expanded="${!feelFold(s)}">${feelFold(s) ? "▸" : "▾"} ${t}</button>`;
 function renderFeel() {
   const f = feelCur(), b = $("#feelBody");
   if (!f) {
@@ -9048,115 +9276,245 @@ function renderFeel() {
       <button class="feelp new" data-fe="new"><span class="fst">＋</span><b>Neuer Haufen</b></button></div>`;
     return;
   }
-  const chips = (FE.prof || []).filter(x => x.s || !x.key.startsWith("p:") || x.c > 1).slice(0, 18);
-  const known = new Set((FE.prof || []).map(x => x.key));
+  const prof = FE.prof || [], main = prof.filter(x => !x.key.startsWith("w:")).slice(0, 18), topics = prof.filter(x => x.key.startsWith("w:")).slice(0, 24);
+  const known = new Set(prof.map(x => x.key));
   const extra = !FE.moreTr ? [] : [...FEEL.map(x => [x[0], x[1]]), ...(FE.people || []), ...(genreCache.movie || []).map(g => ["g:" + g.id, g.name])].filter(([key]) => !known.has(key));
   b.innerHTML = `<div class="feelhd"><button class="small" data-fe="list">‹ Haufen</button><input type="text" id="feelName" value="${esc(f.name)}" placeholder="${esc(f.auto || "Name für dieses Gefühl …")}" maxlength="40"><button class="small" data-fe="del" title="Haufen löschen" data-help="Diesen Haufen löschen">🗑</button></div>
-    <div class="alstrip">${f.items.map((x, i) => `<span class="vw" data-fe="title" data-type="${x.type}" data-id="${x.id}">${feelPoster(x)}<button class="fmin" data-fe="rm" data-i="${i}" title="Vom Haufen nehmen">−</button><span class="vwn">${esc(x.title)}</span></span>`).join("")}<button class="vw" data-fe="add"><span class="vwp fplus">＋</span><span class="vwn">Titel dazu</span></button></div>
-    ${FE.add ? `<div><input type="search" id="feelQ" placeholder="Titel suchen …" autocomplete="off" enterkeyhint="search"><div class="alstrip" id="feelHits"></div></div>` : ""}
-    ${chips.length ? `<h3 class="fh">Was sie verbindet</h3><div class="help" data-ex="graph">Antippen: ★ wichtig → ⊘ ohne → normal. Blass = bisher nur bei einem Titel.</div>
-      <div class="chips ftr">${chips.map(x => `<button class="${x.s > 0 ? "on" : x.s < 0 ? "exc" : x.solo ? "solo" : ""}" data-fe="tr" data-k="${esc(x.key)}">${x.s > 0 ? "★ " : x.s < 0 ? "⊘ " : ""}${esc(x.label)}${x.c > 1 && !x.s ? ` <small>${x.c}×</small>` : ""}</button>`).join("")}<button data-fe="moretr">${FE.moreTr ? "▴ weniger" : "＋ Merkmal"}</button></div>
-      ${FE.moreTr ? `<div class="help">Antippen = ★ wichtig für dieses Gefühl:</div><div class="chips ftr more">${extra.map(([key, l]) => `<button data-fe="tr" data-k="${esc(key)}" data-l="${esc(l)}">${esc(l)}</button>`).join("")}</div>` : ""}` : ""}
+    ${f.items.length ? `<div class="help" data-ex="graph">Lange auf einen Titel drücken: seine Merkmale und Themen. Darunter: wie stark er dieses Gefühl hat.</div>` : ""}
+    <div class="alstrip">${f.items.map((x, i) => `<span class="vw" data-fe="title" data-i="${i}">${feelPoster(x)}<button class="fmin" data-fe="rm" data-i="${i}" title="Vom Haufen nehmen">−</button><button class="fwt${feelW(x) > 1 ? " hot" : feelW(x) < 1 ? " low" : ""}" data-fe="wt" data-i="${i}" title="Wie stark hat dieser Titel das Gefühl?">${FEEL_W.find(w => w[0] === feelW(x))[1]}</button><span class="vwn">${esc(x.title)}</span></span>`).join("")}<button class="vw" data-fe="add"><span class="vwp fplus">＋</span><span class="vwn">Titel dazu</span></button></div>
+    ${main.length ? feelHead("tr", "Was sie verbindet") + (feelFold("tr") ? "" : `<div class="help" data-ex="graph">Antippen: ★ wichtig → ⊘ ohne → normal. Blass = nur bei einem Titel. Lange drücken: aus welchem Titel (bei Personen: wer das ist).</div>
+      <div class="chips ftr">${main.map(feelChip).join("")}<button data-fe="moretr">${FE.moreTr ? "▴ weniger" : "＋ Merkmal"}</button></div>
+      ${FE.moreTr ? `<div class="help">Antippen = ★ wichtig für dieses Gefühl:</div><div class="chips ftr more">${extra.map(([key, l]) => `<button data-fe="tr" data-k="${esc(key)}" data-l="${esc(l)}">${esc(l)}</button>`).join("")}<button data-fe="moretr">▴ weniger</button></div>` : ""}`) : ""}
+    ${topics.length ? feelHead("wd", `Themen laut Wikidata <small>${topics.length}</small>`) + (feelFold("wd") ? "" : `<div class="chips ftr">${topics.map(feelChip).join("")}</div>`) : ""}
     <div id="feelOut">${feelOutHTML()}</div>`;
-  if (FE.add) feelHits("");
+  feelWatchEnd();
 }
+const feelCard = r => `<div class="fcard" data-fk="${r.o.it.k}">${cardHTML(r.o.it, r.info, `<div class="alwhy">${feelWhy(r)}</div>`)}<div class="fbtn"><button data-fe="plus" title="Passt – auf den Haufen">＋ passt</button><button data-fe="minus" title="Passt nicht – nicht mehr zeigen">−</button></div></div>`;
+const feelNegHTML = () => { const l = [...(FE.ctx?.neg?.values() || [])].filter(x => x.c > 1).sort((a, b) => b.c - a.c).slice(0, 5); return l.length ? `<div class="help">↓ Rutscht nach unten, weil du es öfter mit − aussortiert hast: ${l.map(x => `${esc(x.label)} ${x.c}×`).join(" · ")}</div>` : ""; };
 function feelOutHTML() {
   const f = feelCur(); if (!f) return "";
   if (!f.items.length) return `<div class="help">Leg mit ＋ die ersten Titel drauf. Ab zwei wird es interessant.</div>`;
   if (FE.busy) return `<div class="help">🫙 Suche mehr mit diesem Gefühl …</div>`;
   if (!FE.res) return FE.note ? `<div class="help">${FE.note}</div>` : "";
-  return `<div class="btnrow"><h3 class="fh" style="margin:0">Mehr davon</h3><label class="tog"><input type="checkbox" id="feelMine" ${state.opts.feelMine ? "checked" : ""}> nur meine Dienste</label><label class="tog"><input type="checkbox" id="feelSeen" ${state.opts.feelSeen ? "checked" : ""}> 👁 auch Gesehenes</label></div>
-    ${FE.note ? `<div class="help">${FE.note}</div>` : ""}
-    <div class="grid mini">${FE.res.map((r, i) => `<div class="fcard">${cardHTML(r.o.it, r.info, `<div class="alwhy">${feelWhy(r)}</div>`)}<div class="fbtn"><button data-fe="plus" data-i="${i}" title="Passt – auf den Haufen">＋ passt</button><button data-fe="minus" data-i="${i}" title="Passt nicht – nicht mehr zeigen">−</button></div></div>`).join("") || `<div class="help">Nichts gefunden – nimm ein ★ oder ⊘ weg oder leg noch einen Titel dazu.</div>`}</div>
-    ${FE.rows.length > FE.shown ? `<button data-fe="more" style="margin-top:10px">Mehr zeigen</button>` : ""}`;
+  return feelHead("out", "Mehr davon") + (feelFold("out") ? "" : `<div class="btnrow"><label class="tog"><input type="checkbox" id="feelMine" ${state.opts.feelMine ? "checked" : ""}> nur meine Dienste</label><label class="tog"><input type="checkbox" id="feelSeen" ${state.opts.feelSeen ? "checked" : ""}> 👁 auch Gesehenes</label></div>
+    ${FE.note ? `<div class="help">${FE.note}</div>` : ""}<div id="feelNegBox">${feelNegHTML()}</div>
+    <div class="grid mini" id="feelGrid">${FE.res.map(feelCard).join("")}</div><div class="help" id="feelEnd">${feelEndTxt()}</div>`);
 }
-const feelWhy = r => [...r.hit.filter(x => !/^[ec]:/.test(x.key)).slice(0, 3).map(x => esc(x.label)), r.rec > 1 ? `zu ${r.rec} deiner Titel empfohlen` : ""].filter(Boolean).join(" · ");
-function feelHits(q, list) {
-  const f = feelCur(), el = $("#feelHits"); if (!el || !f) return; const have = new Set(f.items.map(x => keyOf(x.type, x.id)));
-  FE.hits = (list || [...Object.values(seen).sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 40), ...Object.values(watch).slice(0, 20)]).filter(x => !have.has(keyOf(x.type, x.id)));
-  el.innerHTML = FE.hits.map((x, i) => `<button class="vw" data-fe="pick" data-i="${i}">${feelPoster(x)}<span class="vwn">${esc(x.title)}${x.year ? ` (${esc(x.year)})` : ""}</span></button>`).join("") || `<span class="note">${q ? "Nichts gefunden." : "Oben einen Titel suchen."}</span>`;
+const feelEndTxt = () => FE.err ? `Verbindung fehlt. <button class="small" data-fe="retry">Weiter laden</button>` : FE.end ? (FE.res?.length ? "Das war alles, was passt." : "Nichts gefunden – nimm ein ★ oder ⊘ weg oder leg noch einen Titel dazu.") : "Lade weitere …";
+const feelWhy = r => [...r.hit.filter(x => !/^[eco]:/.test(x.key)).slice(0, 3).map(x => esc(x.label)), r.rec > 1 ? `zu ${r.rec} deiner Titel empfohlen` : ""].filter(Boolean).join(" · ");
+// Ende einer Liste in einem scrollenden Fenster erreicht → fn
+function onListEnd(el, fn) {
+  let root = el.parentElement; while (root && !/auto|scroll/.test(getComputedStyle(root).overflowY)) root = root.parentElement;
+  const o = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) fn(); }, { root: root || null, rootMargin: "500px" }); o.observe(el); return o;
+}
+let feelObs = null;
+function feelWatchEnd() { feelObs?.disconnect(); feelObs = null; const el = $("#feelEnd"); if (el && !FE.end && !FE.err) feelObs = onListEnd(el, feelMoreUI); }
+async function feelMoreUI() {
+  if (FE.more || FE.busy || FE.end || !FE.res) return;
+  FE.more = true; FE.err = false; const run = FE.run; let got = [];
+  try { got = await feelTake(12, () => run === FE.run) || []; } catch { if (run === FE.run) FE.err = true; }
+  if (run !== FE.run) return; FE.more = false;
+  const have = new Set($$("#feelGrid .fcard").map(x => x.dataset.fk)); $("#feelGrid")?.insertAdjacentHTML("beforeend", FE.res.filter(r => !have.has(r.o.it.k)).map(feelCard).join(""));
+  const e = $("#feelEnd"); if (e) e.innerHTML = feelEndTxt(); feelWatchEnd();
 }
 async function feelRun() {
+  clearTimeout(FE.t);
   const f = feelCur(), run = ++FE.run; if (!f) return;
-  FE.res = null; FE.rows = []; FE.note = ""; FE.shown = 12;
+  FE.res = null; FE.note = ""; FE.end = false; FE.more = false; FE.err = false; FE.ctx = null;
   if (!f.items.length) { FE.prof = []; FE.busy = false; renderFeel(); return; }
   FE.busy = true; if ($("#feelOut")) $("#feelOut").innerHTML = feelOutHTML();
   const ok = () => run === FE.run && feelCur() === f;
   try {
     await loadGenres();
-    const infos = []; let fail = 0;
-    await pool(f.items.slice(-20), 6, async x => { try { infos.push(await feelInfo(x.type, x.id)); } catch { fail++; } }); if (!ok()) return;
+    const infos = [], noI = []; let fail = 0; const its = f.items.slice(-30), keys = its.map(x => keyOf(x.type, x.id));
+    const wd = feelWdLoad(keys).then(() => true, () => false);
+    await pool(its, 6, async x => { try { infos.push({ i: await feelInfo(x.type, x.id), pw: x }); } catch { fail++; } });
+    await pool(f.no.slice(-30), 6, async k => { const [t, id] = k.split(":"); try { noI.push(await feelInfo(t, Number(id))); } catch {} });
+    const wdDone = await Promise.race([wd, new Promise(r => setTimeout(() => r(null), 5000))]); if (!ok()) return;
     if (!infos.length) throw new Error("Die Titel konnten gerade nicht geladen werden");
-    infos.sort((a, b) => a.it.id - b.it.id);
-    const prof = FE.prof = feelProfile(f, infos), pm = new Map(); infos.forEach(o => o.f.forEach((l, key) => { if (key.startsWith("p:")) pm.set(key, l); })); FE.people = [...pm];
-    f.auto = prof.filter(x => x.w && !/^[ecgp]:/.test(x.key)).slice(0, 2).map(x => x.label.replace(/^\S+ /, "")).join(" · ") || prof.filter(x => x.w && x.key.startsWith("g:")).slice(0, 2).map(x => x.label).join(" · "); feelSave();
-    if (!FE.add && document.activeElement?.id !== "feelName") renderFeel();
-    // Kandidaten: gemeinsam empfohlen + Suche nach den stärksten Merkmalen (jeweils in den Genres des Haufens) + Leute
-    const have = new Set([...f.items.map(x => keyOf(x.type, x.id)), ...f.no]), cand = new Map(), rec = new Map(), pre = new Map();
-    const put = (it, p) => { it.k = keyOf(it.type, it.id); if (have.has(it.k) || !it.poster || (seen[it.k] && !state.opts.feelSeen)) return; cand.set(it.k, it); pre.set(it.k, (pre.get(it.k) || 0) + p); };
-    infos.forEach(o => o.recs.forEach(it => { const k = keyOf(it.type, it.id); rec.set(k, (rec.get(k) || 0) + 1); put(it, 2.2); }));
-    const types = [...new Set(f.items.map(x => x.type))], gs = prof.filter(x => x.key.startsWith("g:") && x.w).slice(0, 3).map(x => Number(x.key.slice(2))), noG = prof.filter(x => x.s < 0 && x.key.startsWith("g:")).map(x => x.key.slice(2)), noK = prof.filter(x => x.s < 0 && FEEL_BY.has(x.key)).flatMap(x => FEEL_BY.get(x.key)[2]);
-    const srcType = f.items[0].type, jobs = [], base = t => ({ language: LANG, include_adult: false, ...(noG.length ? { without_genres: noG.join(",") } : {}), ...(noK.length ? { without_keywords: noK.join(",") } : {}), ...(state.opts.feelMine && state.selected.length ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) });
-    const ask = (t, p, w) => jobs.push(() => tmdb(`/discover/${t}`, { ...base(t), ...p }).then(r => (r.results || []).forEach(z => put(norm(z, t), w))).catch(() => {}));
-    for (const t of types) {
-      const g = alGenres(gs, types.length > 1 ? "movie" : srcType, t), gp = g.length ? { with_genres: g.join("|") } : {};
-      prof.filter(x => x.w && FEEL_BY.has(x.key)).slice(0, 6).forEach(x => { const kw = { with_keywords: FEEL_BY.get(x.key)[2].join("|"), ...gp }, w = Math.min(3, x.w);
-        ask(t, { ...kw, sort_by: "vote_count.desc", "vote_count.gte": 40 }, w); ask(t, { ...kw, sort_by: "vote_average.desc", "vote_count.gte": 60 }, w); });
-      if (t === "movie") prof.filter(x => x.w && x.key.startsWith("p:")).slice(0, 4).forEach(x => ask(t, { with_people: x.key.slice(2), ...gp, sort_by: "vote_count.desc" }, 2));
-    }
-    await pool(jobs, 8, j => j()); if (!ok()) return;
-    const genres = new Set(infos.flatMap(o => [...o.f.keys()].filter(x => x.startsWith("g:")))); prof.filter(x => x.s > 0 && x.key.startsWith("g:")).forEach(x => genres.add(x.key));
-    const gFit = it => (it.genres || []).reduce((a, g) => a + (genres.has("g:" + g) ? .5 : -1), 0);
-    const best = [...cand.values()].sort((a, b) => pre.get(b.k) + gFit(b) - pre.get(a.k) - gFit(a) || a.id - b.id).slice(0, 60), full = [];
-    await pool(best, 8, async it => { try { const o = await feelInfo(it.type, it.id); o.it.k = it.k; full.push(o); } catch {} }); if (!ok()) return;
-    const no = f.no.map(k => feelCache.get(k)?.f).filter(Boolean), has = new Set(infos.flatMap(o => [...o.f.keys()]));
-    FE.rows = full.map(o => feelScore(o, prof, { rec, genres, no, has })).filter(x => x && x.hit.length).sort((a, b) => b.sc - a.sc || a.o.it.id - b.o.it.id);
-    await feelInfosFill(ok); if (!ok()) return;
+    infos.sort((a, b) => a.i.it.id - b.i.it.id); infos.forEach(o => feelWdPut(keyOf(o.i.it.type, o.i.it.id), o.i));
+    const prof = FE.prof = feelProfile(f, infos), pm = new Map(); infos.forEach(o => o.i.f.forEach((l, key) => { if (key.startsWith("p:")) pm.set(key, l); })); FE.people = [...pm];
+    f.auto = prof.filter(x => x.w && !/^[ecgpwo]:/.test(x.key)).slice(0, 2).map(x => x.label.replace(/^\S+ /, "")).join(" · ") || prof.filter(x => x.w && x.key.startsWith("g:")).slice(0, 2).map(x => x.label).join(" · "); feelSave();
+    if (document.activeElement?.id !== "feelName") renderFeel();
+    const has = new Set(infos.flatMap(o => [...o.i.f.keys()])), genres = new Set([...has].filter(x => x.startsWith("g:"))); prof.filter(x => x.s > 0 && x.key.startsWith("g:")).forEach(x => genres.add(x.key));
+    const ctx = FE.ctx = { f, prof, rec: new Map(), genres, has, noI, neg: feelNeg(noI, has), cand: new Map(), pre: new Map(), used: new Set(), topics: new Map(), rows: [], pg: 0, dry: 0 };
+    infos.forEach(o => o.i.recs.forEach(it => { const k = keyOf(it.type, it.id); ctx.rec.set(k, (ctx.rec.get(k) || 0) + 1); feelPutCand(it, 2.2 * Math.min(1.5, feelW(o.pw))); }));
+    const types = [...new Set(f.items.map(x => x.type))], qs = prof.filter(x => x.w && x.key.startsWith("w:")).slice(0, 12);
+    const th = feelTopicHits(qs.map(x => x.key.slice(2)), types).then(m => { if (!ok()) return; ctx.topics = m; let n = 0; m.forEach((q, k) => { const [t, id] = k.split(":"); if (ctx.cand.has(k)) ctx.pre.set(k, ctx.pre.get(k) + q.length); else if (n < 60 || q.length > 1) { n++; feelPutCand({ type: t, id: Number(id), poster: "?", genres: null }, .8 * q.length + (q.some(x => prof.find(y => y.key === x)?.s > 0) ? 2.5 : 0)); } }); }).catch(() => {});
+    await Promise.all([feelFetch(ctx).catch(e => { if (!ctx.cand.size) throw e; }), Promise.race([th, new Promise(r => setTimeout(r, 3500))])]); if (!ok()) return;
+    await feelGrow(ctx, 60, ok); if (!ok()) return;
+    FE.res = []; await feelTake(12, ok); if (!ok()) return;
     if (fail) FE.note = `${plural(fail, "Titel", "Titel")} vom Haufen konnten gerade nicht geladen werden.`;
+    else if (wdDone === false) FE.note = "Wikidata antwortet gerade nicht – die Themen fehlen diesmal.";
     else if (f.items.length < 3) FE.note = "Mit drei oder mehr Titeln wird das Gefühl deutlich genauer.";
   } catch (e) { if (ok()) FE.note = esc(errorText(e)); }
   if (!ok()) return;
   FE.busy = false; feelPaint();
 }
-async function feelInfosFill(ok) {
-  const out = [];
-  for (let i = 0; i < FE.rows.length && out.length < FE.shown; i += 12) {
-    const part = FE.rows.slice(i, i + 12), inf = await Promise.all(part.map(r => titleProviders(r.o.it.type, r.o.it.id).catch(() => null))); if (!ok()) return;
-    part.forEach((r, n) => { r.info = inf[n]; if (!state.opts.feelMine || mineOf(r.info).length) out.push(r); });
-  }
-  FE.res = out.slice(0, FE.shown);
+function feelPutCand(it, p) {
+  const c = FE.ctx; it.k = keyOf(it.type, it.id);
+  if (!it.poster || c.f.no.includes(it.k) || c.f.items.some(x => keyOf(x.type, x.id) === it.k) || (seen[it.k] && !state.opts.feelSeen)) return;
+  if (!c.cand.has(it.k)) c.cand.set(it.k, it); c.pre.set(it.k, (c.pre.get(it.k) || 0) + p);
 }
-// nur den Ergebnis-Teil neu zeichnen, wenn gerade getippt wird
-function feelPaint() { const a = document.activeElement?.id; if (a === "feelQ" || a === "feelName") { if ($("#feelOut")) $("#feelOut").innerHTML = feelOutHTML(); } else renderFeel(); }
+// eine Seite Kandidaten: Suche nach den stärksten Merkmalen (jeweils in den Genres des Haufens) + Leute
+async function feelFetch(c) {
+  const { f, prof } = c, pg = ++c.pg, jobs = [], types = [...new Set(f.items.map(x => x.type))];
+  const gs = prof.filter(x => x.key.startsWith("g:") && x.w).slice(0, 3).map(x => Number(x.key.slice(2))), noG = prof.filter(x => x.s < 0 && x.key.startsWith("g:")).map(x => x.key.slice(2)), noK = prof.filter(x => x.s < 0 && FEEL_BY.has(x.key)).flatMap(x => FEEL_BY.get(x.key)[2]);
+  const base = { language: LANG, include_adult: false, page: pg, ...(noG.length ? { without_genres: noG.join(",") } : {}), ...(noK.length ? { without_keywords: noK.join(",") } : {}), ...(state.opts.feelMine && state.selected.length ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) };
+  let okN = 0, err = null;
+  const ask = (t, p, w) => jobs.push(() => tmdb(`/discover/${t}`, { ...base, ...p }).then(r => { okN++; if (FE.ctx === c) (r.results || []).forEach(z => feelPutCand(norm(z, t), w)); }).catch(e => { err = e; }));
+  for (const t of types) {
+    const g = alGenres(gs, types.length > 1 ? "movie" : f.items[0].type, t), gp = g.length ? { with_genres: g.join("|") } : {};
+    prof.filter(x => x.w && FEEL_BY.has(x.key)).slice(0, 6).forEach(x => { const kw = { with_keywords: FEEL_BY.get(x.key)[2].join("|"), ...gp }, w = Math.min(3, x.w);
+      ask(t, { ...kw, sort_by: "vote_count.desc", "vote_count.gte": 40 }, w); ask(t, { ...kw, sort_by: "vote_average.desc", "vote_count.gte": 60 }, w); });
+    if (t === "movie") prof.filter(x => x.w && x.key.startsWith("p:")).slice(0, 4).forEach(x => ask(t, { with_people: x.key.slice(2), ...(x.s > 0 ? {} : gp), sort_by: "vote_count.desc" }, x.s > 0 ? 4 : 2));
+  }
+  await pool(jobs, 8, j => j());
+  if (jobs.length && !okN) { c.pg--; throw err; }
+}
+// die n aussichtsreichsten Kandidaten genau ansehen und bewerten; reicht der Vorrat nicht, nächste Seite holen
+async function feelGrow(c, n, ok) {
+  const open = () => [...c.cand.values()].filter(x => !c.used.has(x.k));
+  while (open().length < n && c.pg < 8 && c.dry < 2) { const a = c.cand.size; try { await feelFetch(c); } catch (e) { if (!open().length) throw e; break; } if (!ok()) return; c.dry = c.cand.size > a ? 0 : c.dry + 1; }
+  const gFit = it => (it.genres || []).reduce((a, g) => a + (c.genres.has("g:" + g) ? .5 : -1), 0);
+  const best = open().sort((a, b) => c.pre.get(b.k) + gFit(b) - c.pre.get(a.k) - gFit(a) || a.id - b.id).slice(0, n);
+  best.forEach(x => c.used.add(x.k));
+  const full = []; let bad = null; await pool(best, 8, async it => { try { const o = await feelInfo(it.type, it.id); o.it.k = it.k; full.push(o); } catch (e) { bad = e; c.used.delete(it.k); } }); if (!ok()) return;
+  if (bad && !full.length) throw bad;
+  full.forEach(o => { feelWdPut(o.it.k, o); (c.topics.get(o.it.k) || []).forEach(q => { const x = c.prof.find(y => y.key === q); if (x) o.f.set(q, x.label); }); });
+  c.rows.push(...full.filter(o => o.it.poster).map(o => feelScore(o, c.prof, c)).filter(x => x && x.hit.length)); feelSort(c);
+}
+const feelSort = c => c.rows.sort((a, b) => b.sc - a.sc || a.o.it.id - b.o.it.id);
+async function feelTake(n, ok) {
+  const c = FE.ctx, got = []; let err = null, grown = 0;
+  while (got.length < n) {
+    if (c.rows.length < 12) {
+      if (grown++ > 2) break;   // sparsam: höchstens drei Runden, weiter erst beim nächsten Scrollen
+      const u = c.used.size; try { await feelGrow(c, 30, ok); } catch (e) { err = e; } if (!ok()) return;
+      if (!c.rows.length) { if (err) break; if (c.used.size === u) { FE.end = true; break; } }
+    }
+    const part = c.rows.splice(0, n - got.length), inf = await Promise.all(part.map(r => titleProviders(r.o.it.type, r.o.it.id).catch(() => null))); if (!ok()) return;
+    part.forEach((r, i) => { r.info = inf[i]; if (!state.opts.feelMine || mineOf(r.info).length) got.push(r); });
+    if (err) break;
+  }
+  FE.res.push(...got); if (err && !got.length) throw err; return got;
+}
+// nur den Ergebnis-Teil neu zeichnen, wenn gerade der Name getippt wird
+function feelPaint() { if (document.activeElement?.id === "feelName") { if ($("#feelOut")) { $("#feelOut").innerHTML = feelOutHTML(); feelWatchEnd(); } } else renderFeel(); }
+const feelLater = () => { clearTimeout(FE.t); FE.run++; FE.busy = false; const f = feelCur(); FE.t = setTimeout(() => { if (feelCur() === f && $("#feelDlg").open) feelRun(); }, 700); };
+function feelTr(k, label) {
+  const f = feelCur(), s0 = f.tr[k] || 0, x = (FE.prof || []).find(y => y.key === k);
+  f.tr[k] = s0 === 0 ? 1 : s0 > 0 ? -1 : 0; if (!f.tr[k]) { delete f.tr[k]; delete f.lab[k]; } else f.lab[k] = x?.label || label || k;
+  feelSave(); if (x) { x.s = f.tr[k] || 0; } else FE.prof.unshift({ key: k, label: f.lab[k] || label, c: 0, s: f.tr[k] || 0, w: 3, src: [] });
+  renderFeel(); feelLater();
+}
+// lange auf einen Titel: was bringt genau dieser mit?
+async function feelItem(i) {
+  const f = feelCur(), x = f?.items[i]; if (!x) return; const k = keyOf(x.type, x.id); FE.item = { f, x };
+  $("#feelItBody").innerHTML = `<h2>${esc(x.title)}</h2><div class="help">Lade Merkmale …</div>`; if (!$("#feelItDlg").open) $("#feelItDlg").showModal();
+  let o = null; try { o = await feelInfo(x.type, x.id); await Promise.race([feelWdLoad([k]).catch(() => {}), new Promise(r => setTimeout(r, 5000))]); feelWdPut(k, o); } catch (e) { if (FE.item?.x === x) $("#feelItBody").innerHTML = `<h2>${esc(x.title)}</h2><div class="help">${esc(errorText(e))}</div>`; return; }
+  if (FE.item?.x === x) feelItemPaint(o);
+}
+function feelItemPaint(o) {
+  const { f, x } = FE.item; FE.item.o = o;
+  const grp = (t, re) => { const l = [...o.f].filter(([key]) => re(key)); return l.length ? `<h3 class="fh">${t}</h3><div class="chips ftr">${l.map(([key, label]) => feelChip({ key, label, s: f.tr[key] || 0, c: 1, src: [x.title] })).join("")}</div>` : ""; };
+  const wd = grp("📚 Themen laut Wikidata", k => k.startsWith("w:")) + grp("📍 Schauplätze laut Wikidata", k => k.startsWith("o:"));
+  $("#feelItBody").innerHTML = `<h2>${esc(x.title)}</h2><div class="btnrow"><span class="note">Dieses Gefühl hat er</span>${FEEL_W.map(([w, l]) => `<button class="small${feelW(x) === w ? " on" : ""}" data-fe="setw" data-w="${w}">${l}</button>`).join("")}</div>
+    <div class="help" data-ex="graph">Antippen: ★ wichtig → ⊘ ohne → normal. Gilt für den ganzen Haufen.</div>
+    ${grp("Merkmale", k => FEEL_BY.has(k) || k.startsWith("g:"))}${wd || `<div class="help">Wikidata nennt hier keine Themen.</div>`}${grp("Leute <small>(lange drücken = wer ist das?)</small>", k => k.startsWith("p:"))}${grp("Zeit & Land", k => /^[ec]:/.test(k))}
+    <div class="actions"><button data-fe="itopen">🎬 Titel öffnen ›</button></div>`;
+}
+// ＋ Titel dazu: Suche, Gesehen, Merkliste und eigene Listen durchscrollen
+const FP = { tab: null, q: "", l: [], n: 0, sr: 0, dirty: false, obs: null };
+function openFeelPick() {
+  const has = Object.keys(seen).length; if (!FP.tab || (FP.tab !== "find" && FP.tab !== "seen" && FP.tab !== "watch" && !lists.some(l => l.id === FP.tab))) FP.tab = has ? "seen" : Object.keys(watch).length ? "watch" : "find";
+  FP.q = ""; FP.dirty = false; feelPickRender(); $("#feelPickDlg").showModal();
+}
+function feelPickRender() {
+  const tabs = [["find", "🔍 Suche"], ["seen", "👁 Gesehen"], ["watch", "☆ Merkliste"], ...lists.map(l => [l.id, "📂 " + l.name])];
+  $("#feelPickBody").innerHTML = `<div class="chips ftr">${tabs.map(([id, n]) => `<button class="${FP.tab === id ? "on" : ""}" data-fp="tab" data-id="${esc(id)}">${esc(n)}</button>`).join("")}</div>
+    <input type="search" id="feelQ" value="${esc(FP.q)}" placeholder="${FP.tab === "find" ? "Alle Titel durchsuchen …" : "In dieser Liste suchen …"}" autocomplete="off" enterkeyhint="search">
+    <div class="fpgrid" id="feelHits"></div><div id="feelHitEnd"></div>`;
+  feelPickList();
+}
+function feelPickList(found) {
+  const q = qaNormT(FP.q), t = x => qaNormT(x.title || "");
+  const src = FP.tab === "find" ? found || [] : FP.tab === "seen" ? Object.values(seen).sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0)) : Object.values(watch).filter(x => FP.tab === "watch" || (x.lists || []).includes(FP.tab)).sort((a, b) => (b.added || 0) - (a.added || 0));
+  FP.l = FP.tab === "find" ? src : src.filter(x => !q || t(x).includes(q)); FP.n = 0; FP.obs?.disconnect();
+  $("#feelHits").innerHTML = FP.l.length ? "" : `<span class="note">${FP.tab === "find" ? (q.length > 1 ? "Nichts gefunden." : "Oben einen Titel eintippen.") : q ? "Nichts in dieser Liste." : "Diese Liste ist leer."}</span>`;
+  feelPickMore(); if (FP.n < FP.l.length) FP.obs = onListEnd($("#feelHitEnd"), feelPickMore);
+}
+function feelPickMore() {
+  if (FP.n >= FP.l.length) { FP.obs?.disconnect(); return; }
+  const have = new Set((feelCur()?.items || []).map(x => keyOf(x.type, x.id))), a = FP.n; FP.n += 48;
+  $("#feelHits").insertAdjacentHTML("beforeend", FP.l.slice(a, FP.n).map((x, i) => `<button class="vw${have.has(keyOf(x.type, x.id)) ? " got" : ""}" data-fp="pick" data-i="${a + i}">${feelPoster(x)}<span class="vwn">${esc(x.title)}${x.rating ? ` <small>${"★".repeat(x.rating)}</small>` : ""}</span></button>`).join(""));
+}
 let feT = null;
-$("#feelBody").addEventListener("input", e => {
-  if (e.target.id === "feelName") { const f = feelCur(); if (f) { f.name = e.target.value.trim(); feelSave(); } return; }
+$("#feelPickDlg").addEventListener("input", e => {
   if (e.target.id !== "feelQ") return;
-  clearTimeout(feT); const q = e.target.value.trim(), run = ++FE.sr; if (q.length < 2) { feelHits(""); return; }
-  feT = setTimeout(async () => { try { const r = await tmdb("/search/multi", { query: q, language: LANG, region: REGION, include_adult: false }, true); if (run === FE.sr) feelHits(q, (r.results || []).filter(x => ["movie", "tv"].includes(x.media_type)).map(x => norm(x, x.media_type)).slice(0, 15)); } catch (err) { if (run === FE.sr) toast(errorText(err)); } }, 350);
+  FP.q = e.target.value.trim(); clearTimeout(feT); const run = ++FP.sr;
+  if (FP.tab !== "find") { feT = setTimeout(() => feelPickList(), 120); return; }
+  if (FP.q.length < 2) { feelPickList(); return; }
+  feT = setTimeout(async () => { try { const r = await tmdb("/search/multi", { query: FP.q, language: LANG, region: REGION, include_adult: false }, true); if (run === FP.sr) feelPickList((r.results || []).filter(x => ["movie", "tv"].includes(x.media_type)).map(x => norm(x, x.media_type))); } catch (err) { if (run === FP.sr) toast(errorText(err)); } }, 350);
 });
+$("#feelPickDlg").addEventListener("click", e => {
+  const b = e.target.closest("[data-fp]"), f = feelCur(); if (!b || !f) return;
+  if (b.dataset.fp === "tab") { FP.sr++; clearTimeout(feT); FP.tab = b.dataset.id; FP.q = ""; feelPickRender(); return; }
+  if (b.dataset.fp === "done") { dlgBack($("#feelPickDlg")); return; }
+  const x = FP.l[Number(b.dataset.i)]; if (!x) return; const k = keyOf(x.type, x.id), on = !b.classList.contains("got");
+  if (on) feelAddItem(x); else { f.items = f.items.filter(y => keyOf(y.type, y.id) !== k); feelSave(); }
+  b.classList.toggle("got", on); FP.dirty = true; buzz(10); if (on) hopWave([b], 0, 200, [{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }]);
+});
+$("#feelPickDlg").addEventListener("close", () => { FP.obs?.disconnect(); FP.sr++; clearTimeout(feT); if (FP.dirty) { FP.dirty = false; renderFeel(); feelRun(); } });
+$("#feelBody").addEventListener("input", e => { if (e.target.id === "feelName") { const f = feelCur(); if (f) { f.name = e.target.value.trim(); feelSave(); } } });
 $("#feelBody").addEventListener("change", e => { const o = { feelMine: "feelMine", feelSeen: "feelSeen" }[e.target.id]; if (o) { state.opts[o] = e.target.checked; saveOpts(); feelRun(); } });
+// lange drücken: Titel → seine Merkmale, Person → Personen-Fenster
+let feLong = false;
+["#feelBody", "#feelItBody"].forEach(sel => {
+  const box = $(sel); let tm = null, x0 = 0, y0 = 0;
+  box.addEventListener("pointerdown", e => {
+    feLong = false; clearTimeout(tm); x0 = e.clientX; y0 = e.clientY;
+    const p = e.target.closest('[data-k^="p:"]'), v = e.target.closest('[data-fe="title"]'); if (!p && !v) return;
+    tm = setTimeout(() => { feLong = true; buzz(15); if (p) openPerson(Number(p.dataset.k.slice(2)), true); else feelItem(Number(v.dataset.i)); }, 480);
+  });
+  box.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) clearTimeout(tm); });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(ev => box.addEventListener(ev, () => clearTimeout(tm)));
+  box.addEventListener("contextmenu", e => { if (e.target.closest("[data-fe]")) e.preventDefault(); });
+  box.addEventListener("click", e => { if (feLong) { feLong = false; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+});
+$("#feelItBody").addEventListener("click", e => {
+  const b = e.target.closest("[data-fe]"), it = FE.item; if (!b || !it || feelCur() !== it.f) return; const a = b.dataset.fe;
+  if (a === "tr") { feelTr(b.dataset.k, b.dataset.l); feelItemPaint(it.o); }
+  if (a === "setw") { it.x.w = Number(b.dataset.w); feelSave(); renderFeel(); feelLater(); feelItemPaint(it.o); }
+  if (a === "itopen") { $("#feelItDlg").close(); openDetail(it.x.type, it.x.id); }
+});
 $("#feelBody").addEventListener("click", async e => {
   const c = e.target.closest(".card"); if (c) { openDetail(c.dataset.type, Number(c.dataset.id)); return; }
   const b = e.target.closest("[data-fe]"); if (!b) return; const a = b.dataset.fe, f = feelCur();
-  if (a === "open" || a === "new") { if (a === "new") FE.id = feelNew().id; else FE.id = b.dataset.id; if (FE.give) { feelAddItem(FE.give); FE.give = null; } FE.prof = []; FE.moreTr = false; FE.add = a === "new" && !feelCur().items.length; FE.res = null; renderFeel(); feelRun(); return; }
-  if (a === "list") { FE.run++; FE.busy = false; FE.id = null; FE.give = null; renderFeel(); return; }
+  if (a === "open" || a === "new") {
+    if (a === "new") FE.id = feelNew().id; else FE.id = b.dataset.id;
+    if (FE.give) { feelAddItem(FE.give); FE.give = null; }
+    FE.prof = []; FE.moreTr = false; FE.res = null; renderFeel(); feelRun(); if (!feelCur().items.length) openFeelPick(); return;
+  }
+  if (a === "list") { clearTimeout(FE.t); FE.run++; FE.busy = false; FE.id = null; FE.give = null; renderFeel(); return; }
   if (!f) return;
-  if (a === "title") { openDetail(b.dataset.type, Number(b.dataset.id)); return; }
-  if (a === "add") { FE.add = !FE.add; FE.sr++; renderFeel(); if (FE.add) $("#feelQ").focus(); return; }
-  if (a === "pick") { const x = FE.hits[Number(b.dataset.i)]; if (!x) return; FE.sr++; feelAddItem(x); FE.add = false; renderFeel(); feelRun(); return; }
+  if (a === "title") { const x = f.items[Number(b.dataset.i)]; if (x) openDetail(x.type, x.id); return; }
+  if (a === "add") { openFeelPick(); return; }
+  if (a === "retry") { b.closest("#feelEnd").textContent = "Lade weitere …"; feelMoreUI(); return; }
+  if (a === "fold") { state.opts.feelFold = { ...(state.opts.feelFold || {}), [b.dataset.s]: !feelFold(b.dataset.s) }; saveOpts(); renderFeel(); return; }
+  if (a === "wt") { const x = f.items[Number(b.dataset.i)], i = FEEL_W.findIndex(w => w[0] === feelW(x)); x.w = FEEL_W[(i + 1) % FEEL_W.length][0]; feelSave(); buzz(8); const sl = b.closest(".alstrip").scrollLeft; renderFeel(); $("#feelBody .alstrip").scrollLeft = sl; feelLater(); return; }
   if (a === "rm") { const x = f.items.splice(Number(b.dataset.i), 1)[0]; feelSave(); renderFeel(); feelRun(); toastUndo(`${x.title} vom Haufen genommen`, () => { if (feels.includes(f)) { f.items.push(x); feelSave(); if (feelCur() === f && $("#feelDlg").open) feelRun(); } }); return; }
-  if (a === "tr") { const k = b.dataset.k, s0 = f.tr[k] || 0, x = (FE.prof || []).find(y => y.key === k); f.tr[k] = s0 === 0 ? 1 : s0 > 0 ? -1 : 0; if (!f.tr[k]) { delete f.tr[k]; delete f.lab[k]; } else f.lab[k] = x?.label || b.dataset.l || k; feelSave(); if (x) x.s = f.tr[k] || 0; else FE.prof.unshift({ key: k, label: f.lab[k], c: 0, s: 1, w: 3 }); renderFeel(); clearTimeout(FE.t); FE.run++; FE.t = setTimeout(() => { if ($("#feelDlg").open && feelCur() === f) feelRun(); }, 700); return; }
+  if (a === "tr") { feelTr(b.dataset.k, b.dataset.l); return; }
   if (a === "moretr") { FE.moreTr = !FE.moreTr; renderFeel(); return; }
   if (a === "plus" || a === "minus") {
-    const r = FE.res?.[Number(b.dataset.i)]; if (!r) return; const it = r.o.it, k = it.k; buzz(12);
-    if (a === "plus") feelAddItem(it); else { f.no.push(k); feelSave(); }
-    if (a === "plus") { renderFeel(); feelRun(); toast(`🫙 ${it.title} liegt jetzt auf dem Haufen`); return; }
-    FE.rows = FE.rows.filter(x => x !== r); const run = FE.run; await feelInfosFill(() => run === FE.run); if (run === FE.run) feelPaint();
-    toastUndo(`${it.title} passt nicht – wird hier nicht mehr gezeigt`, () => { f.no = f.no.filter(y => y !== k); feelSave(); if (feelCur() === f && $("#feelDlg").open) feelRun(); }); return;
+    const box = b.closest(".fcard"), r = FE.res?.find(x => x.o.it.k === box?.dataset.fk), ctx = FE.ctx; if (!r || !ctx) return; const it = r.o.it, k = it.k; buzz(12);
+    if (a === "plus") { feelAddItem(it); renderFeel(); feelRun(); toast(`🫙 ${it.title} liegt jetzt auf dem Haufen`); return; }
+    f.no.push(k); feelSave(); FE.res = FE.res.filter(x => x !== r); box.remove();
+    ctx.noI.push(r.o); ctx.neg = feelNeg(ctx.noI, ctx.has); ctx.rows = ctx.rows.map(x => { const n = feelScore(x.o, ctx.prof, ctx); return n && { ...n, info: x.info }; }).filter(Boolean); feelSort(ctx);
+    if ($("#feelNegBox")) $("#feelNegBox").innerHTML = feelNegHTML();
+    toastUndo(`${it.title} passt nicht – Ähnliches rutscht nach unten`, () => { f.no = f.no.filter(y => y !== k); feelSave(); if (feelCur() === f && $("#feelDlg").open) feelRun(); }); feelMoreUI(); return;
   }
-  if (a === "more") { FE.shown += 12; const run = FE.run; b.disabled = true; await feelInfosFill(() => run === FE.run); if (run === FE.run) feelPaint(); return; }
-  if (a === "del") { if (f.items.length && !confirm(`Haufen „${f.name || f.auto || "Ohne Namen"}“ löschen?`)) return; FE.run++; FE.busy = false; feels = feels.filter(x => x !== f); feelSave(); FE.id = null; renderFeel(); }
+  if (a === "del") { if (f.items.length && !confirm(`Haufen „${f.name || f.auto || "Ohne Namen"}“ löschen?`)) return; clearTimeout(FE.t); FE.run++; FE.busy = false; feels = feels.filter(x => x !== f); feelSave(); FE.id = null; renderFeel(); }
 });
 
 // ⚔️ Film-Duell: K.-o.-Runden mit der Merkliste
@@ -9237,7 +9595,7 @@ function duelWinner(x) {
     else { $("#duelDlg").close(); openDetail(x.w.type, x.w.id); }
   };
 }
-$("#duelDlg").addEventListener("close", () => { duel = null; });
+$("#duelDlg").addEventListener("close", () => { if (!$("#duelDlg").open) duel = null; });
 
 // 🍿 Filmabend: mehrere Leute, Lieblings-Kategorien + No-Gos (+ optional Lieblingsschauspieler) → Schnittmenge
 // Nutzt die App-Kategorien (inkl. eigener & Stichwort-Kategorien). Serien haben bei TMDB kein Horror-Genre → Stichwort „horror“.
@@ -10206,10 +10564,11 @@ async function pathAllRender() {
       ${head.kind === "p" ? `<span class="chips">${[["pop", "🔥 Bekannt"], ["new", "🆕 Neu"]].map(([v, l]) => `<button class="${(state.opts.pathAllSort || "pop") === v ? "on" : ""}" data-spa="pallsort" data-v="${v}">${l}</button>`).join("")}</span>` : ""}</div>
     <p class="phelp" data-ex="graph">Antippen oder ↑ hochwischen = nächster Schritt im Pfad · lange drücken = ${head.kind !== "t" ? "Titel" : "Person"} öffnen</p>
     <div class="strip">${P.allItems.map((c, i) => {
-      if (c.kind === "t") { const k = keyOf(c.type, c.id); return `<div class="pi${SP.byId.has("t:" + k) ? " inp" : ""}" data-pi="${i}" style="--d:${Math.min(i, 8) * .06}s"><i class="pup">︿<br>︿</i>${c.poster ? `<img src="${IMG}${imgSz("w92")}${esc(c.poster)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">🎬</div>`}${seen[k] ? '<b class="pb ok">✓</b>' : watch[k] ? '<b class="pb st">★</b>' : ""}<span>${esc(c.title)}</span><small>${esc(c.sub || "")}</small></div>`; }
-      return `<div class="pi per${SP.byId.has("p:" + c.id) ? " inp" : ""}" data-pi="${i}" style="--d:${Math.min(i, 8) * .06}s"><i class="pup">︿<br>︿</i>${c.img ? `<img src="${IMG}${imgSz("w92")}${esc(c.img)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">👤</div>`}<span>${esc(c.name)}</span><small>${esc(c.sub || "")}</small></div>`;
+      if (c.kind === "t") { const k = keyOf(c.type, c.id); return `<div class="pi${SP.byId.has("t:" + k) ? " inp" : ""}" data-pi="${i}">${c.poster ? `<img src="${IMG}${imgSz("w92")}${esc(c.poster)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">🎬</div>`}${seen[k] ? '<b class="pb ok">✓</b>' : watch[k] ? '<b class="pb st">★</b>' : ""}<span>${esc(c.title)}</span><small>${esc(c.sub || "")}</small></div>`; }
+      return `<div class="pi per${SP.byId.has("p:" + c.id) ? " inp" : ""}" data-pi="${i}">${c.img ? `<img src="${IMG}${imgSz("w92")}${esc(c.img)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">👤</div>`}<span>${esc(c.name)}</span><small>${esc(c.sub || "")}</small></div>`;
     }).join("") || `<span class="note">Nichts gefunden.</span>`}</div>`;
-  box.querySelectorAll(".pi").forEach(el => el.classList.add("hop"));
+  // ein paar Karten wippen einmal kurz und unregelmäßig – Hinweis aufs Hochwischen
+  if (motionOn()) shuffle([...box.querySelectorAll(".pi")].slice(0, 6)).slice(0, 4).forEach(el => { el.style.setProperty("--d", (.1 + Math.random() * .5).toFixed(2) + "s"); el.classList.add("hop"); });
   pathStageFit();
 }
 function pathPick(i, el) {
@@ -10635,7 +10994,7 @@ $("#studioDlg").addEventListener("click", e => {
   if (b.dataset.std === "mine") { stdS.mine = !stdS.mine; stdS.page = 0; stdS.keys = new Set(); stdS.run++; $("#stdGrid").innerHTML = skelHTML(); stdMore(); }
   stdTools();
 });
-$("#studioDlg").addEventListener("close", () => { stdS = null; $("#stdGrid").innerHTML = ""; });
+$("#studioDlg").addEventListener("close", () => { if ($("#studioDlg").open) return; stdS = null; $("#stdGrid").innerHTML = ""; });
 
 // 📶 Daten & Bilder
 $("#optHero").addEventListener("change", e => { state.opts.heroMax = Number(e.target.value); saveOpts(); toast(heroMax() ? `🖼 Bis zu ${heroMax()} Titelbild${heroMax() > 1 ? "er" : ""}` : "🖼 Titelbilder aus – spart am meisten Daten"); });
@@ -10662,7 +11021,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["sb_follow", "sb_news", "sb_newscheck", "sb_studios"], null, ""],
     ["📅 Kalender", ["sb_cal"], "sb_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["sb_recent"], "sb_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["sb_omdbcache", "sb_studiocache", "sb_castidx", "sb_pcol", "sb_providers", "sb_omdblimit", "sb_eprt", "sb_eptot", "sb_cards", "sb_cardvar", "sb_cardwd", "sb_cardcoll"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["sb_omdbcache", "sb_studiocache", "sb_castidx", "sb_pcol", "sb_providers", "sb_omdblimit", "sb_omdbuse", "sb_eprt", "sb_eptot", "sb_feelwd", "sb_cards", "sb_cardvar", "sb_cardwd", "sb_cardcoll"], null, ""],
     ["🔄 TMDB-Abgleich", ["sb_tmdbAcct", "sb_tmdbReq", "sb_tmdbSync"], null, ""],
   ];
   const used = new Set(G.flatMap(g => g[1]));
@@ -11727,7 +12086,7 @@ $("#kdDlg").addEventListener("change", e => {
 });
 let kdPQt = null;
 $("#kdDlg").addEventListener("input", e => { if (e.target.id !== "kdPQ") return; clearTimeout(kdPQt); const q = e.target.value.trim(); kdPQt = setTimeout(() => kdPeopleList(q.length >= 2 ? q : ""), 300); });
-$("#kdDlg").addEventListener("close", () => { KD.run++; KD.mode = "setup"; if (kdPend.length) toast(`❓ ${plural(kdPend.length, "Antwort", "Antworten")} noch nicht übernommen – beim nächsten Öffnen kurz prüfen`); });
+$("#kdDlg").addEventListener("close", () => { if ($("#kdDlg").open) return; KD.run++; KD.mode = "setup"; if (kdPend.length) toast(`❓ ${plural(kdPend.length, "Antwort", "Antworten")} noch nicht übernommen – beim nächsten Öffnen kurz prüfen`); });
 $("#btnKd").addEventListener("click", openKd);
 $("#kdResetNo").addEventListener("click", () => { kdMem.no = {}; saveKdMem(); $("#kdNoCount").textContent = ""; toast("❓ „Nicht gesehen“ vergessen – die Titel können wieder kommen"); });
 
@@ -11760,6 +12119,11 @@ async function renderDev() {
     <span>Aus dem Zwischenspeicher <span class="note">· Titel ${f(DEV.hit.d)} · Dienste ${f(DEV.hit.p)} · doppelt gespart ${f(DEV.hit.f)}</span></span><b>${f(hits)}${all ? ` (${Math.round(hits / all * 100)} %)` : ""}</b>
     <span>Fehler / Wiederholt (zu viele Anfragen)</span><b>${f(DEV.err)} / ${f(DEV.retry)}</b>
     <span></span><button class="small" data-dev="reset">Zähler auf 0</button>
+    ${(() => { const u = omdbUse(); return `<h4>🍅 IMDb/Rotten-Tomatoes-Abfragen (OMDb)</h4>
+      <span>Heute verbraucht <span class="note">· nur diese App auf diesem Gerät</span></span><b>${getOmdb() ? `${f(u.n)} von 1.000` : "kein Schlüssel"}</b>
+      <span>Seit App-Start</span><b>${f(DEV.omdb)}</b><span>Schon gemerkte Titel <span class="note">· kosten nichts</span></span><b>${f(omdbCache.size)}</b>
+      <span class="note" style="grid-column:1/-1">Neuer Tag ab ${new Date(Date.parse(utcDay()) + 864e5).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr. TMDB und Wikidata haben kein Tageslimit und zählen hier nicht.</span>
+      ${u.l.slice().reverse().slice(0, 25).map(x => `<span>${esc(x.w)} <span class="note">· ${new Date(x.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span></span><b>${x.n}</b>`).join("")}`; })()}
     <h4>⏱ Ladezeiten (neueste oben)</h4>
     ${DEV.loads.length ? DEV.loads.slice().reverse().slice(0, 25).map(x => `<span>${esc(x.l)} <span class="note">· ${x.n} Anfr. · ${new Date(x.t).toLocaleTimeString("de-DE")}</span></span><b>${(x.ms / 1000).toFixed(2).replace(".", ",")} s</b>`).join("") : `<span class="note">Noch nichts gemessen – Seite wechseln oder Titel öffnen.</span><span></span>`}
     <h4>🐞 Fehler-Protokoll (${errs.length})</h4>
@@ -11813,7 +12177,7 @@ const GO = {
   cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
   stats: () => { state.view = "stats"; },
 };
-const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev() };
@@ -11827,10 +12191,11 @@ function allAtGlanceHTML() {
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
+    ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
-    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
+    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
@@ -12111,6 +12476,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false;
   renderEx();
@@ -12254,7 +12620,43 @@ $("#settingsSave").addEventListener("click", async () => {
 
 // ================= Start =================
 // 📱 Kurzbefehle (App-Symbol lange drücken): ?go=… aus dem Manifest
+// 🪝 Teilen-Fänger: Text aus „Teilen → Streamingfilter“ in anderen Apps → Titel erkennen
+function shareParse(title, text, url) {
+  const all = [url, text, title].filter(Boolean).join("\n"); let m;
+  if ((m = all.match(/themoviedb\.org\/(movie|tv)\/(\d+)/))) return { open: [m[1], Number(m[2])], q: [] };
+  const q = [], add = x => { [true, false].forEach(z => { const c = shareClean(x, z); if (c.length > 1 && !q.includes(c)) q.push(c); }); }, bare = x => String(x || "").replace(/https?:\/\/\S+/g, " ").trim();
+  [text, title].forEach(x => { for (const z of bare(x).matchAll(/[„“”"»«]([^„“”"»«]{2,90})[„“”"»«]/g)) add(z[1]); });
+  [title, text].forEach(x => bare(x).split("\n").forEach(add));
+  if ((m = all.match(/justwatch\.com\/[a-z]{2}\/(?:film|serie|movie|tv-show|tv-series)\/([^/?#\s]+)/i)) || (m = all.match(/letterboxd\.com\/(?:[^/\s]+\/)?film\/([^/?#\s]+)/i))) add(shareDec(m[1]).replace(/-(19|20)\d\d$/, "").replace(/-/g, " "));
+  return { imdb: all.match(/imdb\.com\/(?:[a-z]{2}\/)?title\/(tt\d+)/)?.[1], q };
+}
+const shareDec = x => { try { return decodeURIComponent(x); } catch { return x; } };
+// dash = Gedankenstriche behalten („Dune – Part Two“); die gekürzte Fassung ist nur Ausweichlösung
+function shareClean(x, dash) {
+  let c = String(x || "").replace(/https?:\/\/\S+/g, " ").replace(/[„“”"»«]/g, " ").replace(/\s+/g, " ").trim();
+  const pre = /^(?:hey[,!]?|hi[,!]?|schau(?:e|t)?(?: dir)?(?: mal)?(?: doch)?|sieh(?: dir)?|guck(?: dir)?(?: mal)?|ich (?:schaue|gucke|sehe)(?: gerade)?|i['’]?m watching|watch(?:ing)?|check out|jetzt|mal|empfehlung:|film:|serie:)\s+/i;
+  while (pre.test(c)) c = c.replace(pre, "");
+  c = c.replace(/\s+(?:jetzt\s+)?(?:auf|bei|on|mit|via)\s+(?:netflix|prime(?: video)?|amazon.*|disney.*|apple tv.*|youtube|wow|sky.*|rtl.*|joyn|paramount.*|hbo.*|max|magenta.*|ard.*|zdf.*|arte.*|justwatch|imdb|letterboxd)\b.*$/i, "").replace(/\s+an[.!]?$/i, "");
+  c = c.split(dash ? /\s+[|•·]\s+/ : /\s+[|•·–—-]\s+/)[0];
+  c = c.replace(/\b(?:offizieller?|official|deutscher?|german|teaser|trailer|clip|hd|4k|ov|omu)\b/gi, " ").replace(/\s*[:,]?\s*(?:staffel|season)\s*\d+.*$/i, "").replace(/\((?:19|20)\d\d\)/g, " ").replace(/\(\s*\)/g, " ");
+  return c.replace(/\s+/g, " ").replace(/^[\s:,.!–—-]+|[\s:,!–—-]+$/g, "");
+}
+async function shareIn(title, text, url) {
+  const p = shareParse(title, text, url);
+  if (p.open) { openDetail(...p.open); toast("📤 Geteilter Titel – ☆ zum Merken"); return; }
+  openQuickAdd(); $("#qaRes").innerHTML = `<div class="help">📤 Geteiltes wird erkannt …</div>`;
+  try {
+    if (p.imdb) { const r = await tmdb(`/find/${p.imdb}`, { external_source: "imdb_id", language: LANG }), x = r.movie_results?.[0] || r.tv_results?.[0]; if (x) { $("#qaDlg").close(); openDetail(r.movie_results?.[0] ? "movie" : "tv", x.id); toast("📤 Geteilter Titel – ☆ zum Merken"); return; } }
+    for (const c of p.q.slice(0, 6)) {
+      const r = await tmdb("/search/multi", { query: c, language: LANG, region: REGION, include_adult: false }, true);
+      if ((r.results || []).some(x => x.media_type !== "person")) { $("#qaQ").value = c; $("#qaQ").blur(); await qaSearch(c); $("#qaRes").insertAdjacentHTML("afterbegin", `<div class="help">📤 Geteilt – ☆ antippen zum Merken. Falscher Titel? Oben ändern.</div>`); return; }
+    }
+    $("#qaQ").value = p.q[0] || ""; $("#qaRes").innerHTML = `<div class="help">${p.q.length ? `Zu „${esc(p.q[0])}“ habe ich nichts gefunden – kürz den Text oben.` : "Im Geteilten steht nur ein Link ohne Titel – tipp den Titel oben kurz ein."}</div>`;
+  } catch (e) { $("#qaRes").innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
+}
 function runShortcut() {
+  const sp = new URLSearchParams(location.search), sh = ["title", "text", "url"].map(x => sp.get(x) || "");
+  if (sh.some(Boolean)) { history.replaceState(history.state, "", location.pathname); return getKey() ? () => shareIn(...sh) : undefined; }
   const go = new URLSearchParams(location.search).get("go"); if (!go) return;
   history.replaceState(history.state, "", location.pathname);
   if (!getKey()) return;
@@ -12262,6 +12664,7 @@ function runShortcut() {
   if (go === "search") { state.view = "discover"; $("#btnSearch").click(); } else if (go === "watch") state.view = "watch";
 }
 (async function init() {
+  applyBtns();
   saveOpts(); store.set("sb_sort", state.sort); store.set("sb_gsel", state.gsel);
   applyAccent();
   $("#footVer").textContent = "v" + VERSION;
