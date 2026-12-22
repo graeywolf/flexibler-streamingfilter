@@ -756,6 +756,7 @@
   svg.epcurve .epline { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1; } svg.epcurve .epsep { stroke: rgba(255,255,255,.12); stroke-dasharray: 2 3; }
   svg.epcurve .epavgl { stroke-width: 2; opacity: .55; } svg.epcurve circle.epseen { stroke: #fff; stroke-width: 1.2; } svg.epcurve circle.sel { stroke: #fff; stroke-width: 2.5; r: 5; }
   svg.epcurve .cgrid { stroke: rgba(255,255,255,.07); } svg.epcurve .cax { font-size: 9px; fill: var(--muted); }
+  .card .via { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }   /* auch in der Kachelansicht sichtbar */
   #toast.undo { cursor: pointer; border-color: var(--accent); }
   /* v4.15 Kalender */
   #calGrid .day.has { cursor: pointer; } #calList .ce.sel { outline: 2px solid var(--accent); border-radius: 8px; }
@@ -2880,7 +2881,7 @@ function viaLine(mine) {
   const sg = selectedGroups(), on = BUNDLES.filter(b => { const gs = sg.filter(b.test); return gs.length >= 2 && gs.some(g => state.psel[g.key] === 1); });
   if (!on.length || !mine.length) return "";
   const n = [...new Set(mine.map(id => groupOf(id)).filter(g => g && on.some(b => b.test(g))).map(g => g.name.replace(/\s+(amazon|apple tv)\s+channel$/i, "")))];
-  return n.length ? `<div class="lx facts via">📡 ${esc(n.slice(0, 3).join(", "))}${n.length > 3 ? " …" : ""}</div>` : "";
+  return n.length ? `<div class="via">📡 ${esc(n.slice(0, 3).join(", "))}${n.length > 3 ? " …" : ""}</div>` : "";
 }
 function cardHTML(it, info, extra = "") {
   const k = keyOf(it.type, it.id);
@@ -3445,7 +3446,7 @@ async function loadWatch() {
     const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
     if (!rows.length) setStatus(ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
     else setStatus(`${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten`);
-  } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
+  } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE?.sen.isConnected) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
 }
 
 // ================= Ansicht: Gesehen =================
@@ -6683,11 +6684,11 @@ function gridClick(e) {
   if (nxok) {
     e.stopPropagation();
     const [k, ss, ee] = nxok.dataset.nx.split("|"), sN = Number(ss), eN = Number(ee);
-    if (!progress[k]) return;
-    const before = JSON.stringify(progress[k]), redraw = () => { if (state.view === "watch") loadWatch(); else renderHomeNext(); };
+    if (!progress[k] || (progress[k].eps[sN] || []).includes(eN)) return;   // schon abgehakt (Doppeltipp)
+    const redraw = () => { if (state.view === "watch") loadWatch(); else renderHomeNext(); };
     setSeasonEps(k, sN, [...(progress[k].eps[sN] || []), eN]); saveProgress();
     toastUndo(`✓ S${sN}E${eN} abgehakt`, () => {   // gegen Fehltipper: Fortschritt + Tagebuch-Eintrag zurück
-      progress[k] = JSON.parse(before); saveProgress();
+      const p = progress[k]; if (p) { const l = (p.eps[sN] || []).filter(x => x !== eN); if (l.length) p.eps[sN] = l; else delete p.eps[sN]; saveProgress(); }   // nur diese Folge zurück, andere Änderungen bleiben
       for (let i = diary.length - 1; i >= 0; i--) if (diary[i].k === k && diary[i].s === sN && diary[i].e === eN) { diary.splice(i, 1); store.set("sb_diary", diary); break; }
       toast(`↶ S${sN}E${eN} wieder offen`); redraw();
     });
