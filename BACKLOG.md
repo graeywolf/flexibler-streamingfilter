@@ -12,5 +12,5 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 4 | in Beta | 📡 Dienst-Hinweis auf Kacheln auch in der **normalen Suche**, wenn 🆓 aktiv ist | Bei „nur Gratis“ zeigt jede Kachel „📡 Arte“ o. ä. |
 | 5 | in Beta (teilweise, s. FRAGEN) | 🔍 **Zoom** auch für Personenfotos, Sammelkarten, Staffel-Plakate | Doppeltippen/Zwei-Finger-Zoom wie bei Bannern; Zurück schließt erst den Zoom |
 | 6 | in Beta | ⏳ **Nachladen beim Scrollen** für lange Merkliste/Gesehen/Filmografie | Start schneller bei >200 Titeln (Zeit vorher/nachher messen) |
-| 7 | bereit | 🍅 **Bewertungsquelle im Titel-Fenster** wählbar (TMDB/IMDb/🍅), gleiche Einstellung wie Karriere | Knopf wie bei der Karriere-Kurve; Einstellung wirkt an beiden Stellen |
+| 7 | in Beta (s. FRAGEN) | 🍅 **Bewertungsquelle im Titel-Fenster** wählbar (TMDB/IMDb/🍅), gleiche Einstellung wie Karriere | Knopf wie bei der Karriere-Kurve; Einstellung wirkt an beiden Stellen |
 | 8 | bereit | Bulk-Import ohne Datum (aus TODO, keine Priorität) | Importierte Gesehen-Einträge zählen als „nachgetragen“, nicht als „heute“ |

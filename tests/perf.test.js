@@ -19,6 +19,8 @@ const { start, check, finish } = require('./lib');
       const n = await p.evaluate(() => document.querySelectorAll('#grid .card').length);
       check('Nachladen beim Scrollen bis alle da', n === 600, String(n));
     }
+    const y0 = await p.evaluate(async () => { scrollTo(0, 4000); await new Promise(r => setTimeout(r, 300)); const y = scrollY; await loadSeen(); await new Promise(r => setTimeout(r, 100)); return [y, scrollY, document.querySelectorAll('#grid > .card').length]; });
+    check('Neuzeichnen behält Scrollposition', y0[0] > 1000 && Math.abs(y0[1] - y0[0]) < 50, JSON.stringify(y0));
     await p.evaluate(() => { scrollTo(0, 0); state.lsq = ''; loadSeen(); }); await p.waitForTimeout(500);
     await p.evaluate(() => { state.lsq = 'Testfilm 599'; applyLs(); });
     check('Listen-Suche findet auch noch nicht geladene Titel', await p.evaluate(() => [...document.querySelectorAll('#grid > .card')].filter(c => !c.hidden).length === 1));

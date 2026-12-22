@@ -185,6 +185,8 @@
   .detail .ratings { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; margin-bottom: 6px; height: 26px; overflow: hidden; white-space: nowrap; }
   .detail .ratings.two { height: 57px; }   /* mit IMDb-Schlüssel: 2 Zeilen fest reserviert */
   .detail .ratings::-webkit-scrollbar { display: none; }
+  .detail .ratings > span[data-rsrc] { cursor: pointer; } .detail .ratings > span.rpref { border-width: 2px; padding: 1px 6px; }
+  .detail .ratings > span.rpref[data-rsrc="tmdb"] { border-color: #01b4e4; } .detail .ratings > span.rpref[data-rsrc="imdb"] { border-color: #f5c518; } .detail .ratings > span.rpref[data-rsrc="rt"] { border-color: #fa320a; }
   .detail .ratings.ovf { mask-image: linear-gradient(90deg, #000 82%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); }
   .detail .ratings > span { flex: 0 0 auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 2px 7px; font-size: 13px; line-height: 20px; }
   .detail .ratings > span.rsk { width: 54px; height: 26px; box-sizing: border-box; border-color: transparent; background: linear-gradient(90deg, #ffffff10 25%, #ffffff22 50%, #ffffff10 75%) 0 0/200% 100%; animation: dshim 1.2s linear infinite; }
@@ -3881,7 +3883,7 @@ function renderDetail(type, d, prov) {
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, esc(fsk)].filter(Boolean).join(" · ")}</div>
           <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
-            <span data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
+            <span data-rsrc="tmdb" data-help="TMDB ★ ${d.vote_average ? d.vote_average.toFixed(1) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? d.vote_average.toFixed(1) : "–"}</span>${(() => {
               const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
               if (omdbCache.has(im)) return omdbParts(omdbCache.get(im));
               return localStorage.getItem("su_omdblimit") === utcDay() ? "" : `<span class="rsk omdbp"></span><span class="rsk omdbp"></span><span class="rsk omdbp"></span>`;
@@ -3951,13 +3953,18 @@ async function showCollection() {
 const shortNum = n => { n = Number(String(n || 0).replace(/[^\d]/g, "")); return n >= 1e6 ? fmt1(n / 1e6) + " Mio." : n >= 1000 ? Math.round(n / 1000) + " Tsd." : String(n); };
 function omdbParts(o) {
   const r = name => o.Ratings?.find(x => x.Source === name)?.Value, parts = [];
-  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(String(o.imdbVotes || "").replace(/,/g, "."))} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
-  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
+  if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-rsrc="imdb" data-help="IMDb ★ ${esc(o.imdbRating)} von ${esc(String(o.imdbVotes || "").replace(/,/g, "."))} Stimmen"><b class="rb imdb">IMDb</b>${esc(o.imdbRating)}</span>`);
+  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-rsrc="rt" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
   if (r("Metacritic")) { const m = parseInt(r("Metacritic"), 10); parts.push(`<span class="omdbp mcp" data-help="Metacritic: ${m} von 100 Punkten im Schnitt der Kritiken">${`<b class="rb mc ${m >= 61 ? "g" : m >= 40 ? "y" : "r"}">${m}</b>`}</span>`); }
   if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span class="omdbp" title="${esc(o.Awards)}" data-help="${esc(awardsDE(o.Awards))}">🏆 ${esc(awardsDE(o.Awards).split(" · ")[0])}</span>`);
   return parts.join("");
 }
-function ratingsFit() {}
+// 4.15: gewählte Bewertungsquelle (gleiche Einstellung wie Karriere-Kurve) steht vorn und ist farbig umrandet
+function ratingsFit() {
+  const box = $("#dRatings"); if (!box) return;
+  const cur = crSrc();
+  box.querySelectorAll("[data-rsrc]").forEach(x => { const on = x.dataset.rsrc === cur && !!getOmdb(); x.classList.toggle("rpref", on); x.style.order = on ? -1 : ""; });
+}
 function awardsDE(a) {
   const out = [];
   const big = a.match(/(Won|Nominated for) (\d+) (Oscars?|Primetime Emmys?|Golden Globes?|BAFTA Film Awards?)/i);
@@ -4034,6 +4041,12 @@ $("#detail").addEventListener("click", e => {
   if (e.target.id === "detail") { $("#detail").close(); return; }
   const star = e.target.closest(".stars span");
   if (star) { rateFromStar(star); return; }
+  const rs = e.target.closest("#dRatings [data-rsrc]");   // 4.15: Bewertung antippen = als Quelle wählen (auch Karriere-Kurve)
+  if (rs) {
+    if (!getOmdb()) { toast("Für IMDb/🍅 als Quelle erst in den Einstellungen den OMDb-Schlüssel eintragen", rs); return; }
+    state.opts.careerSrc = rs.dataset.rsrc; saveOpts(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = rs.dataset.rsrc;
+    toast(`Bewertungsquelle: ${{ tmdb: "TMDB", imdb: "IMDb", rt: "🍅 Rotten Tomatoes" }[rs.dataset.rsrc]} – gilt auch für die Karriere-Kurve`, rs); return;
+  }
   const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
   const ep = e.target.closest(".ep");
@@ -4459,12 +4472,16 @@ var lsLast = null, tqBack = new Map();
 // 4.15 ⏳ Lange Listen in Portionen: erst 60 Kacheln, der Rest kommt beim Scrollen (spart Zeit und Poster-Downloads)
 const GRID_CHUNK = 60;
 var GMORE = null;
+var GRID_VIEW = "";
 function gridChunked(prefix, parts) {
-  const g = $("#grid"); gridMoreStop();
-  g.innerHTML = prefix + parts.slice(0, GRID_CHUNK).join("");
-  if (parts.length <= GRID_CHUNK || qaNormT(state.lsq || "")) { if (parts.length > GRID_CHUNK) g.insertAdjacentHTML("beforeend", parts.slice(GRID_CHUNK).join("")); return; }
+  const g = $("#grid");
+  // Neuzeichnen derselben Liste (z. B. nach Bewerten): so viele Kacheln wie schon da waren, sonst springt die Scrollposition
+  const first = GRID_VIEW === state.view && scrollY > 0 ? Math.max(GRID_CHUNK, g.querySelectorAll(":scope > .card").length) : GRID_CHUNK;
+  gridMoreStop(); GRID_VIEW = state.view;
+  g.innerHTML = prefix + parts.slice(0, first).join("");
+  if (parts.length <= first || qaNormT(state.lsq || "")) { if (parts.length > first) g.insertAdjacentHTML("beforeend", parts.slice(first).join("")); return; }
   const sen = document.createElement("div"); sen.className = "gmore"; sen.style.cssText = "grid-column:1/-1;height:1px"; g.appendChild(sen);
-  const m = GMORE = { parts, i: GRID_CHUNK, sen, run: state.run, obs: null };
+  const m = GMORE = { parts, i: first, sen, run: state.run, obs: null };
   m.obs = new IntersectionObserver(es => {
     if (GMORE !== m || m.run !== state.run) { m.obs.disconnect(); return; }
     if (!es.some(x => x.isIntersecting)) return;
@@ -5605,7 +5622,7 @@ $("#credDlg").addEventListener("click", e => {
     case "csrc": {   // 4.13: Antippen schaltet weiter TMDB → IMDb → 🍅, gilt für alle Personen
       if (!getOmdb()) { crMenu(b); break; }
       const order = Object.keys(CR_SRC), nx = order[(order.indexOf(crSrc()) + 1) % order.length];
-      state.opts.careerSrc = nx; saveOpts(); crRerender(); const sel = $("#optCareerSrc"); if (sel) sel.value = nx;
+      state.opts.careerSrc = nx; saveOpts(); crRerender(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = nx;
       toast(`📈 Karriere-Kurve: ${CR_SRC[nx][1]}`); break;
     }
     case "csvg": {
@@ -7597,7 +7614,7 @@ function crMenu(anchor) {
   const close = () => { m.hidden = true; document.removeEventListener("pointerdown", out, true); };
   const out = e => { if (!m.contains(e.target)) close(); };
   setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
-  m.onclick = e => { const b = e.target.closest("[data-cr]"); if (!b || b.disabled) return; state.opts.careerSrc = b.dataset.cr; saveOpts(); close(); crRerender(); const sel = $("#optCareerSrc"); if (sel) sel.value = b.dataset.cr; };
+  m.onclick = e => { const b = e.target.closest("[data-cr]"); if (!b || b.disabled) return; state.opts.careerSrc = b.dataset.cr; saveOpts(); close(); crRerender(); ratingsFit(); const sel = $("#optCareerSrc"); if (sel) sel.value = b.dataset.cr; };
 }
 let crLong = false;
 (() => {

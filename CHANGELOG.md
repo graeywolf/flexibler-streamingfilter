@@ -17,6 +17,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Dienst-Hinweis (Korrekturen aus Code-Prüfung): 📡 erscheint auch bei teilweise gefiltertem Sammeldienst; lange Dienst-Listen werden nach 4 Namen mit „+N weitere“ gekürzt; schneller bei vielen Kacheln.
 - **⏳ Nachladen beim Scrollen:** Merkliste und Gesehen zeigen erst 60 Kacheln, der Rest kommt beim Scrollen. Gemessen mit 600 Titeln und Handy-ähnlich gebremster CPU: erste Anzeige ≈ 500–620 ms → 115–125 ms, Poster-Downloads beim Start 199 → 60. Die Suche in der Liste findet trotzdem alle Titel. (Filmografie war schon auf 80 Titel begrenzt.)
 - Zoom (Korrekturen aus Code-Prüfung): Doppeltipp auf Sammelkarten klappt auch während der Drehung; im Datensparmodus kleineres Bild; Dienst-Listen im CSV-Export und Titel-Fenster wieder ungekürzt (gekürzt nur in der Statuszeile).
+- **🍅 Bewertungsquelle im Titel-Fenster:** Die gewählte Quelle (TMDB / IMDb / 🍅) steht vorn und ist farbig umrandet; eine Bewertung antippen macht sie zur Quelle. Gleiche Einstellung wie der Karriere-Knopf – Änderung an einer Stelle wirkt an beiden.
+- Nachladen (Korrektur aus Code-Prüfung): Neuzeichnen der Liste (z. B. nach Bewerten) behält die Scrollposition.
 
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.
