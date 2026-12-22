@@ -677,7 +677,7 @@
   #rateMenu button.on { outline: 2px solid var(--accent, #4fb3ff); } #rateMenu button.on .note { color: inherit; opacity: .8; } #rateMenu b { display: inline-block; min-width: 1.4em; }
   #rateMenu button:disabled { opacity: .45; }
   .cleg .crsrc { padding: 4px 10px; font-size: 12px; font-weight: 700; border: 2px solid var(--crc, var(--accent)); color: var(--text); background: color-mix(in srgb, var(--crc, var(--accent)) 18%, transparent); border-radius: 999px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--crc, var(--accent)) 22%, transparent); }
-  .cleg .crsrc.tmdb { --crc: #01b4e4; } .cleg .crsrc.imdb { --crc: #f5c518; } .cleg .crsrc.rt { --crc: #fa320a; }
+  .cleg .crsrc small { font-size: 10px; letter-spacing: .3px; } .cleg .crsrc.tmdb { --crc: #01b4e4; } .cleg .crsrc.imdb { --crc: #f5c518; } .cleg .crsrc.rt { --crc: #fa320a; }
   #fskMenu button.on { outline: 2px solid var(--accent, #4fb3ff); }
   #fskMenu b { display: inline-block; width: 1.2em; }
   #fskMenu button.on .note { color: inherit; opacity: .8; }
@@ -1974,7 +1974,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.13.1";
+const VERSION = "4.14";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4639,6 +4639,23 @@ function cardList() {
   res.forEach(c => { c.holo = c.done && c.lead && cardRank(c.pid, cnt[c.pid] || 0) >= 2; });
   return res;
 }
+// 4.14: 👀 Bekannte Gesichter – ungefähre Zeit, die du die Person auf dem Bildschirm hattest
+// Film gesehen = Laufzeit · Serie = ihre Folgen × Folgenlänge × Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 %)
+function cardFaceMin() {
+  const min = {};
+  for (const k of cardSources()) {
+    const e = cardIdx[k]; if (!e) continue;
+    const tv = k.startsWith("tv:"), run = e.run || (tv ? 40 : 110), aired = e.aired || 10;
+    const frac = seen[k] ? 1 : tv ? Math.min(1, cardWatched(k) / aired) : 0; if (!frac) continue;
+    const mainEps = new Map(e.main.map(m => [m[0], m[4] || 0]));
+    for (const p of new Set([...(e.all || []), ...e.main.map(m => m[0])])) {
+      const eps = !tv ? 1 : mainEps.has(p) ? (mainEps.get(p) || aired * .6) : aired * .15;
+      min[p] = (min[p] || 0) + eps * run * frac;
+    }
+  }
+  return min;
+}
+const faceTime = m => m < 60 ? "< 1 Std." : m < 600 ? `≈ ${Math.round(m / 6) / 10} Std.`.replace(".", ",") : `≈ ${Math.round(m / 60)} Std.`;
 // Gezählt wird, was du mit der Person gesehen hast: Gesehen oder Serie mindestens zur Hälfte
 function cardCounts() {
   const cnt = {};
@@ -4719,20 +4736,20 @@ var cardQ = "";
 const cardNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
 const cardFolded = key => !cardQ && !!(cardOpt.closed || {})[key];
 function cardMatch(c, q) { return !q || cardNorm(c.char + " " + c.name + " " + c.e.t + " " + (c.collName || "")).includes(q); }
-function cardGroupHTML(pid, cards, cnt) {
+function cardGroupHTML(pid, cards, cnt, fm) {
   const rank = cardRank(pid, cnt[pid] || 0), miss = cardMissing(pid, cards), onlyMiss = cardOpt.miss;
   const tot = miss ? cards.length + miss.length : 0;
   const q = cardNorm(cardQ), pm = !q || cardNorm(cards[0].name).includes(q);
   const missV = miss && !pm ? miss.filter(v => cardNorm(v[1] + " " + v[2]).includes(q)) : miss;
   const tiles = (onlyMiss ? "" : cards.map(c => cardTile(c, rank)).join("")) + (missV ? missV.map(cardMissTile).join("") : "");
   return `<div class="cgh" data-cfold="p${pid}"><span class="cfa">▾</span><b>${esc(cards[0].name)}</b><span class="rk r${rank}">${CARD_RANK[rank]}</span>
-    <span class="note">${plural(cnt[pid] || 0, "Titel", "Titel")} gesehen · ${miss ? `${cards.length} von ${tot} Rollen` : "Rollen werden geladen …"}</span></div>
+    <span class="note">${fm ? `👀 ${faceTime(fm[pid] || 0)} · ` : ""}${plural(cnt[pid] || 0, "Titel", "Titel")} gesehen · ${miss ? `${cards.length} von ${tot} Rollen` : "Rollen werden geladen …"}</span></div>
     <div class="cgrid">${tiles || (onlyMiss && miss ? `<div class="note">Alle Rollen gesammelt ✓</div>` : "")}</div>`;
 }
 async function loadCards() { const run = ++state.run; $("#more").hidden = true; await bigReady; if (run !== state.run) return; renderCards(); if (cardKnown === null || cardSources().some(k => cardStale(k, cardIdx[k]))) cardCheck(true).catch(() => {}); }
 function renderCards() {
-  const g = $("#grid"), so = cardOpt.sort, grouped = so === "person" || so === "title" || cardOpt.miss;
-  const SORT = { person: "Nach Person", title: "Nach Titel", rare: "Seltenheit", new: "Neueste" };
+  const g = $("#grid"), so = cardOpt.sort, grouped = so === "person" || so === "faces" || so === "title" || cardOpt.miss;
+  const SORT = { person: "Nach Person", faces: "👀 Bekannte Gesichter", title: "Nach Titel", rare: "Seltenheit", new: "Neueste" };
   g.innerHTML = `<div class="block"><div class="cbar"><div class="seg">${Object.entries(SORT).map(([k, l]) => `<button data-csort="${k}" class="${so === k && !cardOpt.miss ? "on" : ""}">${l}</button>`).join("")}
     <button data-cmiss class="${cardOpt.miss ? "on" : ""}">? Nur fehlende</button>${grouped && !cardOpt.wall ? `<button data-cfoldall id="cFoldAll"></button>` : ""}
     <button data-cwall class="${cardOpt.wall ? "on" : ""}" title="Posterwand: nur Bilder, dicht an dicht">▦ Wand</button><button data-cstat class="${cardOpt.stat ? "on" : ""}" title="Zahlen &amp; Sammelziele">📊</button></div>
@@ -4756,7 +4773,8 @@ function renderCardList() {
   const sb = $("#cStat"); if (sb) sb.innerHTML = cardOpt.stat ? cardStatsHTML(all, cnt) : "";
   if (cardOpt.wall && list.length) {
     const sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0);
-    const arr = [...list].sort(so === "new" ? (a, b) => b.ts - a.ts : so === "title" ? (a, b) => b.ts - a.ts || a.k.localeCompare(b.k) : so === "person" ? (a, b) => (cnt[b.pid] || 0) - (cnt[a.pid] || 0) || a.pid - b.pid : (a, b) => sc(b) - sc(a) || b.ts - a.ts);
+    const fmW = so === "faces" ? cardFaceMin() : null;
+    const arr = [...list].sort(fmW ? (a, b) => (fmW[b.pid] || 0) - (fmW[a.pid] || 0) || a.pid - b.pid : so === "new" ? (a, b) => b.ts - a.ts : so === "title" ? (a, b) => b.ts - a.ts || a.k.localeCompare(b.k) : so === "person" ? (a, b) => (cnt[b.pid] || 0) - (cnt[a.pid] || 0) || a.pid - b.pid : (a, b) => sc(b) - sc(a) || b.ts - a.ts);
     cardShown = arr;
     g.innerHTML = `<div class="cwall">${arr.map(c => { const r = cardRank(c.pid, cnt[c.pid] || 0); return `<div class="ccard wt r${r}${c.holo ? " holo" : ""}" data-cid="${esc(c.id)}" title="${esc(c.char + " · " + c.name)}"><div class="cim" ${ph(c.img, imgSz("w185", true))}>${c.img ? "" : "👤"}</div></div>`; }).join("")}</div>`;
     setStatus(`▦ ${plural(arr.length, "Karte", "Karten")} als Wand${q ? ` für „${cardQ.trim()}“` : ""}`); return;
@@ -4766,9 +4784,11 @@ function renderCardList() {
     setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy ? "🃏 Lese deine Titel …" : "🃏 Noch keine Karten"); cardFoldBtn(); return;
   }
   const byPid = new Map(); for (const c of list) { if (!byPid.has(c.pid)) byPid.set(c.pid, []); byPid.get(c.pid).push(c); }
-  if (so === "person" || cardOpt.miss) {
-    const pids = [...byPid.keys()].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0) || byPid.get(b).length - byPid.get(a).length || byPid.get(a)[0].name.localeCompare(byPid.get(b)[0].name));
-    for (const p of pids) { const cs = byPid.get(p).sort((a, b) => b.ts - a.ts); cardShown.push(...cs); html += `<div class="cgrp${cardFolded("p" + p) ? " fold" : ""}" data-cpid="${p}">${cardGroupHTML(p, cs, cnt)}</div>`; }
+  if (so === "person" || so === "faces" || cardOpt.miss) {
+    const fm = so === "faces" && !cardOpt.miss ? cardFaceMin() : null;
+    const pids = [...byPid.keys()].sort((a, b) => (fm ? (fm[b] || 0) - (fm[a] || 0) : 0) || (cnt[b] || 0) - (cnt[a] || 0) || byPid.get(b).length - byPid.get(a).length || byPid.get(a)[0].name.localeCompare(byPid.get(b)[0].name));
+    if (fm) html += `<p class="help" data-ex="list" style="margin:8px 0 0">👀 Wen kennst du am besten? Geschätzte Zeit mit der Person auf dem Bildschirm: Filme mit ganzer Laufzeit, Serien nach ihren Folgen und wie viel du davon geschaut hast.</p>`;
+    for (const p of pids) { const cs = byPid.get(p).sort((a, b) => b.ts - a.ts); cardShown.push(...cs); html += `<div class="cgrp${cardFolded("p" + p) ? " fold" : ""}" data-cpid="${p}">${cardGroupHTML(p, cs, cnt, fm)}</div>`; }
   } else if (so === "title") {
     const byK = new Map(); for (const c of list) { if (!byK.has(c.k)) byK.set(c.k, []); byK.get(c.k).push(c); }
     for (const [k, cs] of [...byK.entries()].sort((a, b) => b[1][0].ts - a[1][0].ts)) {
@@ -4784,7 +4804,7 @@ function renderCardList() {
   g.innerHTML = html; cardFoldBtn();
   const nH = list.filter(c => c.holo).length;
   setStatus(q ? `🃏 ${list.length} von ${all.length} Karten für „${cardQ.trim()}“` : `🃏 ${plural(list.length, "Karte", "Karten")} · ${plural(byPid.size, "Person", "Personen")}${nH ? ` · ✨ ${nH} Holo` : ""}`);
-  if (so === "person" || cardOpt.miss) {
+  if (so === "person" || so === "faces" || cardOpt.miss) {
     cardIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cardIO.unobserve(en.target); const p = Number(en.target.dataset.cpid); if (!cardVar[p] || cardVar[p].vv !== 3 || Date.now() - cardVar[p].ts > 30 * 864e5) cardQueueVar(p, en.target); }), { rootMargin: "300px" });
     g.querySelectorAll(".cgrp[data-cpid]").forEach(el => cardIO.observe(el));
   }
@@ -4823,7 +4843,7 @@ function cardQueueVar(pid, el) {
     const [p, node] = cardVarQ.shift(); cardVarRun++;
     loadCardVar(p).catch(() => {}).finally(() => {
       cardVarRun--;
-      if (node.isConnected) { const cs = cardList().filter(c => c.pid === p).sort((a, b) => b.ts - a.ts); if (cs.length) node.innerHTML = cardGroupHTML(p, cs, cardCounts()); }
+      if (node.isConnected) { const cs = cardList().filter(c => c.pid === p).sort((a, b) => b.ts - a.ts); if (cs.length) node.innerHTML = cardGroupHTML(p, cs, cardCounts(), cardOpt.sort === "faces" && !cardOpt.miss ? cardFaceMin() : null); }
       run();
     });
   };
@@ -7476,7 +7496,7 @@ function careerHTML() {
     pts = all.map(q => ({ ...q, v: crVal(q.k, src) })).filter(q => q.v != null);
     nMiss = all.length - pts.length;
   }
-  const srcBtn = `<button class="small crsrc ${src}" data-cact="csrc" data-help="Antippen wechselt die Bewertung: TMDB → IMDb → 🍅 Rotten Tomatoes. Gilt dann für alle Personen. Lange auf die Kurve drücken = Auswahl mit Erklärung.">${{ tmdb: "★ TMDB", imdb: "IMDb", rt: "🍅" }[src]} ⟳</button>`;
+  const srcBtn = `<button class="small crsrc ${src}" data-cact="csrc" data-help="Antippen wechselt die Bewertung: TMDB → IMDb → 🍅 Rotten Tomatoes. Gilt dann für alle Personen. Lange auf die Kurve drücken = Auswahl mit Erklärung.">${{ tmdb: `<small>TMDB</small>`, imdb: `<small>IMDb</small>`, rt: "🍅" }[src]} ⟳</button>`;
   const loadNote = loading ? ` <span class="note">Bewertungen <span id="crProg">lade …</span></span>` : "";
   if (pts.length < 3) return `<div class="cleg">${srcBtn}${loadNote}</div><div class="help">${loading ? "Sobald die Werte da sind, erscheint die Kurve." : src === "tmdb" ? "Zu wenige bewertete Titel für eine Karriere-Kurve." : `Zu wenige Titel mit ${CR_SRC[src][1]}-Wert.${crOmdbLimit() ? " OMDb-Tageslimit erreicht – morgen wieder." : ""}`}</div>`;
   const W = 340, H = 190, L = 24, R = 8, T = 10, B = 20;
@@ -10049,6 +10069,8 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.14": ["🃏 Neue Sortierung „👀 Bekannte Gesichter“: wen du am besten kennst, nach geschätzter Zeit mit der Person auf dem Bildschirm (Filme mit Laufzeit, Serien nach ihren Folgen und wie viel du geschaut hast)",
+           "📈 Karriere-Knopf noch kürzer: klein „TMDB“ / „IMDb“ oder 🍅"],
   "4.13.1": ["📈 Karriere-Knopf kürzer: nur 🍅 statt „🍅 Rotten Tomatoes“, IMDb nicht mehr doppelt"],
   "4.13": ["🎚 Zahlen-Filter in Entdecken (★-Knopf): Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=), wie bei FSK",
            "❓ Kennst du das?: neue Quelle 🌠 Universen – Titel aus denselben Franchises und Universen wie deine gesehenen (z. B. Marvel → auch die Serien)",
@@ -10849,7 +10871,7 @@ function allAtGlanceHTML() {
   return `<div class="goall">
     <h4>Reiter</h4>
     ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts", "studio")}
-    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · ▦ Wand · 📊 Sammlung", "cards")}
+    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung", "cards")}
     ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand", "seen")}
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}

@@ -29,7 +29,7 @@
 
 ## Gemerkt nach 4.4.5 – für den nächsten Plan
 - [x] **Zurück-Taste (Android)** *(4.5)*: Zurück soll immer auf die zuletzt angeklickte Seite führen – auch zwischen Reitern, Unterseiten und Ansichten, nicht nur bei offenen Fenstern.
-- [ ] **🃏 Sortierung „Bekannte Gesichter“** *(Idee: Daten aus „Wer ist wann dabei“ mitnutzen)* (Name offen): Karten nach „wie gut kenne ich die Person“ sortieren – wer in mehr gesehenen Serien/Filmen vorkommt (evtl. auch nach Folgen gewichtet), steht weiter oben.
+- [x] **🃏 Sortierung „Bekannte Gesichter“** *(4.14: nach geschätzter Bildschirmzeit)* (Name offen): Karten nach „wie gut kenne ich die Person“ sortieren – wer in mehr gesehenen Serien/Filmen vorkommt (evtl. auch nach Folgen gewichtet), steht weiter oben.
 - [x] **❓ „Kennst du das?“ – Gesehen-Liste nachpflegen** *(4.5; TMDB-Abgleich braucht keinen eigenen Schalter: gesehen ohne Sterne wird nicht abgeglichen, ↓ Merken wie sonst auch)*:
   - Große Karte (Bild, Titel, Jahr); bei Serien alle Staffeln mit Folgenzahl und Status (läuft / abgeschlossen / abgesetzt) plus **Direktlink** zum Anbieter, um den eigenen Stand nachzusehen.
   - **Serien (Skizze 2026-12):** oben ca. ⅓ Titelbild, Name, Jahre, Staffeln/Folgen, Status-Chip (abgeschlossen/läuft/abgesetzt), „heute bei …“ (Anbieter-Hinweis: unwahrscheinlich, wenn man den Dienst nie hatte) und Direktlink. Darunter Staffel-Plakate (TMDB hat eigene Plakate pro Staffel, w154 ≈ 10–20 KB) mit Jahr und Folgenzahl, antippen = gesehen; lange drücken = Kurzbeschreibung der Staffel (gibt TMDB meist auf Deutsch, keine KI nötig). Hochformat bleibt Standard.

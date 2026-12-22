@@ -5,6 +5,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.14 – Bekannte Gesichter
+- **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.
+- **📈 Karriere-Knopf:** zeigt klein „TMDB“, klein „IMDb“ oder 🍅 (für TMDB und IMDb gibt es kein Emoji).
+
 ## v4.13.1 – Karriere-Knopf kürzer
 - 📈 Der Bewertungs-Knopf zeigt bei Rotten Tomatoes nur noch 🍅 (statt „🍅 Rotten Tomatoes“). Bei IMDb stand der Name doppelt („IMDb IMDb“) – behoben.
 
