@@ -5,7 +5,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## Unveröffentlicht (Beta)
+## v4.20 – Entdecken, Decks und Nebelkarte
 - **☆ Merkliste ruhiger:** „Neu bei …“ steht nicht mehr auf den Postern, nur noch unter 🔔. „Nicht mehr bei …“ bleibt als kleine Zeile.
 - **👤 Personen-Fenster:** Sonnensystem links, Pfad daneben, Karriere ganz rechts – immer in einer eigenen Zeile.
 - **🗺 Nebelkarte** (🎲-Menü und Statistik): deine gesehenen Filme als Karte aus Genre × Jahrzehnt. Bekanntes Gebiet ist frei, über Lücken liegt Nebel. Antippen deckt die bekanntesten Filme dort auf, 🔦 springt zu Lücken neben gut bekanntem Gebiet.
