@@ -10,6 +10,9 @@ const { start, fresh, check, finish, OUT, BASE, PAGE } = require('./lib');
     // 🍅 Zähler
     await p.evaluate(() => { state.opts.dev = true; saveOpts(); return openDetail('movie', 603); }); await p.waitForFunction(() => omdbUse().n === 1, null, { timeout: 20000 }); await p.waitForTimeout(400);
     check('🍅 Zähler: 1 Abfrage pro neuem Titel, über dem Fenster sichtbar', await p.evaluate(() => /🍅 1\/1000/.test(document.querySelector('#devHud').textContent) && document.querySelector('#devHud').closest('dialog')?.id === 'detail'), await p.textContent('#devHud'));
+    // Zähler ohne Entwicklermodus
+    await p.evaluate(() => { state.opts.dev = false; saveOpts(); return openDetail('movie', 604); }); await p.waitForFunction(() => omdbUse().n === 2, null, { timeout: 20000 }); check('🍅 zählt auch bei ausgeschaltetem Entwicklermodus, mit Verlauf', await p.evaluate(() => document.querySelector('#devHud').hidden !== false && omdbUse().l.length === 2));
+    await fresh(p); await p.evaluate(() => openSettings('#secDev')); await p.waitForTimeout(300); check('🍅 Stand in ⚙ → Entwickler', /Heute 2 von 1000/.test(await p.textContent('#omdbLine')), await p.textContent('#omdbLine')); await fresh(p); await p.evaluate(() => { state.opts.dev = true; saveOpts(); return openDetail('movie', 603); }); await p.waitForTimeout(1500);
     // 🧵 Spur
     await p.evaluate(() => openPerson(6384)); await p.waitForSelector('#credBody .bio, #personGrid', { timeout: 20000 }); await p.evaluate(() => openDetail('movie', 245891)); await p.waitForTimeout(1500);
     await p.evaluate(() => { document.querySelector('#credDlg').close(); }); await p.waitForTimeout(200); await p.evaluate(() => openPerson(5293)); await p.waitForTimeout(1500);
@@ -53,6 +56,13 @@ const { start, fresh, check, finish, OUT, BASE, PAGE } = require('./lib');
     const st = await p.evaluate(() => [ST.i, ST.l.length, new Set(ST.l.map(x => x.k)).size, document.querySelectorAll('#strmBox img').length]); check('🌫 endlos, nichts doppelt, Speicher begrenzt', st[0] === 9 && st[1] > 12 && st[1] === st[2] && st[3] <= 16, st.join('/'));
     await p.click('[data-st="open"]'); await p.waitForTimeout(1200); const k = await top(); await p.goBack(); await p.waitForTimeout(600); check('🌫 Titel öffnen und zurück in den Strom', k.startsWith('detail') && (await top()) === 'strmDlg' && await p.evaluate(() => ST.i === 9 && ST.l.length > 9), k + ' → ' + await top());
     await p.click('[data-st="mark"]'); check('🌫 Merken', await p.evaluate(() => !!watch[ST.l[9].k])); await p.evaluate(() => { watch[ST.l[9].k].lists = ['L']; }); await p.waitForTimeout(200); await p.click('[data-st="mark"]'); check('🌫 schon Gemerktes bleibt samt Liste', await p.evaluate(() => watch[ST.l[9].k]?.lists?.[0] === 'L'));
+    // ⊘ Knöpfe aus, Titel öffnen
+    await p.click('#strmBare'); const box = () => p.evaluate(() => [...document.querySelector('#strmDlg').children].filter(e => getComputedStyle(e).display !== 'none' && e.id !== 'toast').map(e => e.id).join());
+    check('🌫 ⊘ blendet alles andere aus', (await box()) === 'strmBox,strmBare', await box()); await p.evaluate(() => { const b = document.querySelector('#strmBox'); b.scrollTo(0, b.clientHeight * 10); }); await p.waitForTimeout(2500); await p.screenshot({ path: OUT + '/l4-strom3.png' });
+    await p.mouse.move(180, 300); await p.mouse.down(); await p.waitForTimeout(500); await p.mouse.up(); await p.waitForTimeout(700); check('🌫 Halten öffnet noch nichts', (await top()) === 'strmDlg'); await p.screenshot({ path: OUT + '/l4-strom4.png' });
+    await p.click('#strmBox section[data-i="10"] .stt b'); await p.waitForTimeout(1200); check('🌫 Titel antippen öffnet ihn', (await top()) === 'detail ' + await p.evaluate(() => ST.l[10].k), await top()); await p.goBack(); await p.waitForTimeout(600);
+    const tb = await (await p.$('#strmBox section[data-i="10"] .stt b')).boundingBox(); await p.mouse.move(tb.x + 20, tb.y + 8); await p.mouse.down(); await p.waitForTimeout(520); await p.mouse.up(); await p.waitForTimeout(900); check('🌫 lange auf den Titel öffnet ihn auch', (await top()).startsWith('detail')); await p.goBack(); await p.waitForTimeout(600);
+    await p.click('#strmBare'); check('🌫 ⊘ holt die Knöpfe zurück', /stbtn/.test(await p.evaluate(() => [...document.querySelector('#strmDlg').children].filter(e => getComputedStyle(e).display !== 'none').map(e => e.className).join())));
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
   await browser.close();

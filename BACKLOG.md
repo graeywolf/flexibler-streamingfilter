@@ -65,6 +65,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 47 | in Beta | 🙈 Knöpfe einzeln ausblendbar, 📈 Serien-Kurve und „fertig um“ Standard aus | bleibt nach Neustart |
 | 48 | in Beta | ☑ Gesehen: Serien mit nicht abgehakten Folgen, eingeklappt | nur Serien mit Lücken, ↶ stellt genau wieder her |
 | 49 | in Beta | 📈 Karriere-Kurve: Info direkt unter dem Diagramm | – |
+| 51 | in Beta | 🌫 Szenen-Strom: ⊘ blendet Knöpfe aus, Titel antippbar | bleibt gemerkt, Titel öffnet ohne Knöpfe |
+| 52 | in Beta | ⚗️ „2 Merkmale je Titel“ als Haken | je zwei zuerst, dann 2+1 mit Hinweis |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
@@ -73,7 +75,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 32 | in Beta | 🧵 **Spur-Leiste:** lange auf ← drücken zeigt den Weg aus Mini-Postern und Gesichtern, Antippen springt zurück | 4/3/4/M |
 | 33 | in Beta | 🪝 **Teilen-Fänger:** in Netflix, YouTube oder Chat „Teilen → Streamingfilter“ öffnet den Titel zum Merken | 5/3/3/M – am Handy testen, was die Apps mitschicken |
 | 34 | in Beta | 🌫 **Szenen-Strom:** bildschirmfüllende Szenenbilder ohne Titel, hochwischen = nächstes, halten = Titel lüften | 3/5/3/L – Datenverbrauch |
-| 35 | erklärt, wartet auf Entscheidung | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
+| 35 | abgelehnt (Besitzer) | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
 | 36 | später, aktuell nicht relevant | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
 | 37 | wichtig, komplex – nur gemeinsam mit dem Besitzer | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
 | 38 | vorschlag (KI) | 🎛 **Entdecken mit weniger Knopfreihen,** nur im 🧭 Übersichtlich-Modus | 4/1/4/M |
@@ -81,5 +83,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 40 | vorschlag (KI) | 🗺 **Nebelkarte:** Jahrzehnt × Genre, Lücken im eigenen Filmwissen aufdecken | 3/4/2/M |
 | 41 | vorschlag (KI) | ⚖️ **Geschmacks-Waage:** gesehene Titel paarweise vergleichen → echte Rangliste | 3/3/2/M |
 | 42 | vorschlag (KI) | ✎ **Zettel beim Merken:** „Warum gemerkt?“, taucht später im Titel wieder auf | 3/3/2/S |
+| 53 | vorschlag (KI) | 🌫🫙 **Strom aus einem Gefühls-Haufen:** Szenenbilder nur von Titeln, die zum Haufen passen; Passendes direkt drauflegen | noch nicht bewertet |
+| 54 | vorschlag (KI) | 📖 **Rezeptbuch der Alchemie:** gelungene Mischungen speichern und wieder öffnen | noch nicht bewertet |
+| 55 | vorschlag (KI) | 🎞 **Szenen-Rätsel:** Bild aus gesehenen Titeln, vier Antworten, Serie richtiger Antworten | noch nicht bewertet (❓ Kennst du das? ist kein Rätsel, sondern Nachtragen) |
 
 Verworfen u. a.: Poster-Flug 2.0, Fenster nach unten wegziehen, Handy umdrehen, Klang des Jahres, Abendfarben (zu unzuverlässig, zu unruhig oder schon vorhanden).

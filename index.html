@@ -802,6 +802,8 @@
   #strmDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000; overflow: hidden; } #strmBox { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
   #strmBox section { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; user-select: none; -webkit-user-select: none; } .stpan { height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } .stpan img { display: block; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .5s; } .stpan img.in { opacity: 1; }
   .stt { position: absolute; left: 0; right: 76px; bottom: 0; padding: 60px 18px 56px; pointer-events: none; text-shadow: 0 2px 10px #000; } .stt b { display: block; font-size: 25px; line-height: 1.15; } .stt span { display: block; font-size: 13.5px; margin-top: 4px; opacity: .92; } .stload { height: 100%; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); }
+  .stt.on b::after { content: " ›"; } .stt.on { pointer-events: auto; cursor: pointer; } #strmBare { position: absolute; right: 17px; bottom: 8px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; box-shadow: none; opacity: .45; filter: drop-shadow(0 0 2px #000); z-index: 2; }
+  #strmDlg.bare > :not(#strmBox):not(#strmBare):not(#toast):not(#spur) { display: none !important; } #strmDlg.bare #strmBare { opacity: .32; }
   .stbtn { position: absolute; right: 12px; bottom: 60px; display: flex; flex-direction: column; gap: 12px; } .stbtn button { width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 19px; line-height: 1; background: #0009; color: #fff; border-color: #fff4; } .stbtn small { display: block; font-size: 9.5px; margin-top: 2px; } .sttop { position: absolute; top: 12px; right: 12px; background: #0009; } .sthint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: #fffc; text-shadow: 0 1px 6px #000; pointer-events: none; }
   .decide button[data-dec="strm"] { background: linear-gradient(120deg, #1f3b57, #4f6f8f); border: 0; } .decide button[data-dec="strm"] small { color: #ffffffcc; }
   .gapr { display: flex; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); } .gapt { flex: 1; min-width: 0; display: flex; gap: 10px; align-items: center; text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .gapt img, .gapt .noimg { width: 38px; height: 57px; border-radius: 6px; object-fit: cover; display: grid; place-items: center; background: #222; flex: none; } .gapt small { display: block; color: var(--muted); font-size: 12px; } .cinfo { min-height: 3.2em; }
@@ -1627,6 +1629,7 @@
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
+      <div class="note" id="omdbLine"></div>
       <label class="tog"><input type="checkbox" id="optDev"> 🛠 Entwicklermodus <span class="note">(Standard: aus)</span></label>
       <div class="help" data-ex="set">An: unten links ein kleiner Zähler (TMDB-Anfragen, letzte Ladezeit, 🍅 verbrauchte IMDb-Abfragen von 1000 heute) – antippen öffnet das Entwickler-Fenster. Im Titel-Fenster stehen IDs &amp; Rohdaten. Es wird nichts verschickt, alles bleibt auf diesem Gerät.</div>
       <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
@@ -1831,7 +1834,8 @@
 <dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div>
   <label class="tog sttop"><input type="checkbox" id="strmMine"> nur meine Dienste</label>
   <div class="stbtn"><button data-st="tell" title="Titel lüften">👁<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
-  <div class="sthint" data-ex="graph">hoch = nächste Szene · seitlich = umsehen · halten = Titel</div></dialog>
+  <button id="strmBare" aria-label="Knöpfe aus- und einblenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg></button>
+  <div class="sthint" data-ex="graph">hoch = weiter · seitlich = umsehen · halten = Titel</div></dialog>
 <dialog id="feelItDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="feelItBody"></div></div></dialog>
 <dialog id="feelPickDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>＋ Titel dazu</h2><div id="feelPickBody"></div>
   <div class="fpdone"><button class="on" data-fp="done">✓ Fertig</button></div></div></dialog>
@@ -4712,7 +4716,7 @@ function applyEx() { const h = document.documentElement; ["detail", "list", "gra
 function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
-  $("#optDev").checked = !!state.opts.dev;
+  $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
   $("#optCardDeath").checked = !!state.opts.cardDeath;
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
   $("#optTidy").checked = tidy();
@@ -8882,7 +8886,7 @@ $("#decideDlg").addEventListener("click", e => {
 const ST = { l: [], used: new Set(), pages: {}, busy: false, run: 0, obs: null, fail: 0 };
 function openStrm() {
   ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
-  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").showModal(); strmMore();
+  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmMore();
 }
 async function strmMore() {
   if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected.length; let got = [];
@@ -8915,12 +8919,16 @@ const strmCur = () => ST.l[ST.i || 0];
 function strmReveal(i) {
   const x = ST.l[i], el = $(`#strmBox section[data-i="${i}"] .stt`); if (!x || !el || x.open) return; x.open = true; buzz(20);
   const it = x.it, w = watch[x.k];
-  el.innerHTML = `<b>${esc(it.title)}</b><span>${[it.year, it.type === "tv" ? "Serie" : "Film", (it.genres || []).slice(0, 2).map(g => (genreCache[it.type] || []).find(y => y.id === g)?.name).filter(Boolean).join(", "), it.vote ? "★ " + fmt1(it.vote) : ""].filter(Boolean).map(esc).join(" · ")}</span>`;
+  el.classList.add("on"); $("#strmDlg .sthint").hidden = true; el.innerHTML = `<b>${esc(it.title)}</b><span>${[it.year, it.type === "tv" ? "Serie" : "Film", (it.genres || []).slice(0, 2).map(g => (genreCache[it.type] || []).find(y => y.id === g)?.name).filter(Boolean).join(", "), it.vote ? "★ " + fmt1(it.vote) : ""].filter(Boolean).map(esc).join(" · ")}</span>`;
   if (!isRM()) el.animate([{ filter: "blur(14px)", opacity: 0, letterSpacing: ".25em" }, { filter: "blur(0)", opacity: 1, letterSpacing: "0" }], { duration: 480, easing: "ease-out" });
   titleProviders(it.type, it.id).then(p => { const m = uniqGroups(mineOf(p)); if (m.length && el.isConnected) el.insertAdjacentHTML("beforeend", `<span>▶ ${esc(namesOf(m))}</span>`); }).catch(() => {});
 }
 const strmStar = () => { const x = strmCur(), b = $('#strmDlg [data-st="mark"]'); b.firstChild.textContent = x && watch[x.k] ? "★" : "☆"; b.querySelector("small").textContent = x && watch[x.k] ? "gemerkt" : "merken"; };
+let stHeld = false;
+const strmOpen = i => { const x = ST.l[i]; if (x) openDetail(x.it.type, x.it.id); };
 $("#strmDlg").addEventListener("click", e => {
+  if (e.target.closest("#strmBare")) { state.opts.strmBare = $("#strmDlg").classList.toggle("bare"); saveOpts(); buzz(8); return; }
+  const tt = e.target.closest(".stt.on"); if (tt) { if (!stHeld) strmOpen(Number(tt.parentElement.dataset.i)); return; }
   const b = e.target.closest("[data-st]"); if (!b) return; const x = strmCur(); if (!x) return;
   if (b.dataset.st === "tell") strmReveal(ST.i || 0);
   if (b.dataset.st === "open") openDetail(x.it.type, x.it.id);
@@ -8933,7 +8941,7 @@ $("#strmDlg").addEventListener("click", e => {
 $("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.checked; saveOpts(); ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; strmMore(); });
 (() => {
   let tm = null, x0 = 0, y0 = 0; const box = $("#strmBox"), stop = () => clearTimeout(tm);
-  box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); if (s) tm = setTimeout(() => strmReveal(Number(s.dataset.i)), 380); });
+  box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); stHeld = false; if (s) tm = setTimeout(() => { stHeld = true; const i = Number(s.dataset.i); if (e.target.closest(".stt.on")) { buzz(15); strmOpen(i); } else strmReveal(i); }, 380); });
   box.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
   ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", stop, true); box.addEventListener("contextmenu", e => e.preventDefault());
 })();
@@ -8969,7 +8977,14 @@ function alchWhy(A, B, r) {
   const nm = me => { const t = me.title.split(/ [-–] |: /)[0]; return esc(t.length > 3 ? t : me.title); };
   const part = (me, x) => { const w = x.hit.find(h => h.de && !KW_WEAK.test(h.de)) || x.hit.find(h => h.de), g = x.own.map(i => gName(r.it.type, i)).filter(Boolean)[0] || x.both.map(i => gName(r.it.type, i)).filter(Boolean)[0];
     return w ? `<b>${esc(w.de)}</b> aus ${nm(me)}` : g ? `<b>${esc(g)}</b> wie ${nm(me)}` : me.recs.has(r.it.k) ? `oft empfohlen zu ${nm(me)}` : ""; };
+  if (r.two) return [[A, r.two.a], [B, r.two.b]].map(([me, l]) => `${l.map(x => `<b>${esc(x)}</b>`).join(" &amp; ")} aus ${nm(me)}`).join(" + ");
   return [part(A, r.a), part(B, r.b)].filter(Boolean).join(" + ");
+}
+// „2 Merkmale“: welche Eigenschaften bringt jeder der beiden Titel ein? Gemeinsame Genres bekommt, wem noch etwas fehlt.
+function alchTwo(r) {
+  const gn = id => (genreCache[r.it.type] || []).find(g => g.id === id)?.name, f = x => { const t = x.hit.filter(h => h.de); return [...new Set([...t.filter(h => !KW_WEAK.test(h.de)), ...t.filter(h => KW_WEAK.test(h.de))].map(h => h.de)), ...x.own.map(gn).filter(Boolean)]; };
+  const a = f(r.a), b = f(r.b); r.a.both.map(gn).filter(Boolean).forEach(n => { const l = a.length <= b.length ? a : b; if (l.length < 2) l.push(n); });
+  return { a: a.slice(0, 2), b: b.slice(0, 2), n: Math.min(2, a.length) + Math.min(2, b.length) };
 }
 function openAlch(a) {
   if (a) { if (!AL.a || (AL.a && AL.b)) { AL.a = a; AL.b = null; } else if (keyOf(AL.a.type, AL.a.id) !== keyOf(a.type, a.id)) AL.b = a; }
@@ -8983,7 +8998,7 @@ function renderAlch() {
   $("#alchBody").innerHTML = `<div class="help" data-ex="graph">Themen des einen Titels treffen auf die Genres des anderen – in beide Richtungen. Du siehst bei jedem Ergebnis, was woher kommt.</div>
     <div class="alrow${alchShow() ? " fl" : ""}">${slot("a")}${alchShow() ? alchFlask() : `<span class="alpot" id="alPot">⚗️</span>`}${slot("b")}</div>
     ${AL.slot ? `<div id="alPick"><input type="search" id="alQ" placeholder="Titel suchen …" autocomplete="off" enterkeyhint="search"><div class="alstrip" id="alHits"></div></div>`
-      : `<div class="btnrow"><button class="on" data-al="again">${AL.res ? "🔄 Neu mischen" : "⚗️ Mischen"}</button><label class="tog"><input type="checkbox" id="alMine" ${state.opts.alchAll ? "" : "checked"}> nur meine Dienste</label><button class="small" data-al="reset" title="Leeren" data-help="Beide Titel wieder herausnehmen" style="margin-left:auto">✕</button></div>`}
+      : `<div class="btnrow"><button class="on" data-al="again">${AL.res ? "🔄 Neu mischen" : "⚗️ Mischen"}</button><label class="tog"><input type="checkbox" id="alMine" ${state.opts.alchAll ? "" : "checked"}> nur meine Dienste</label><label class="tog"><input type="checkbox" id="alTwo" ${state.opts.alchTwo ? "checked" : ""}> 2 Merkmale je Titel</label><button class="small" data-al="reset" title="Leeren" data-help="Beide Titel wieder herausnehmen" style="margin-left:auto">✕</button></div>`}
     <div id="alOut">${AL.res && !AL.slot ? AL.res : ""}</div>`;
   if (AL.slot) alchHits("");
 }
@@ -9004,7 +9019,7 @@ $("#alchBody").addEventListener("input", e => {
       alchHits(q, (r.results || []).filter(x => x.media_type === "movie" || x.media_type === "tv").map(x => norm(x, x.media_type)).slice(0, 15)); } catch (err) { if (run === AL.sr) toast(errorText(err)); }
   }, 350);
 });
-$("#alchBody").addEventListener("change", e => { if (e.target.id === "alMine") { state.opts.alchAll = !e.target.checked; saveOpts(); if (AL.a && AL.b) alchMix(0); } });
+$("#alchBody").addEventListener("change", e => { if (e.target.id === "alTwo") { state.opts.alchTwo = e.target.checked; saveOpts(); if (AL.a && AL.b) alchMix(0); } if (e.target.id === "alMine") { state.opts.alchAll = !e.target.checked; saveOpts(); if (AL.a && AL.b) alchMix(0); } });
 $("#alchBody").addEventListener("click", e => {
   const c = e.target.closest(".card"); if (c) { openDetail(c.dataset.type, Number(c.dataset.id)); return; }
   const b = e.target.closest("[data-al]"); if (!b) return;
@@ -9068,7 +9083,7 @@ function alchBurst(from, at) {
 }
 // tap = erst auf das Antippen des Kolbens warten (gesucht wird schon im Hintergrund)
 async function alchMix(again, tap) {
-  const run = ++AL.run, mine = !state.opts.alchAll, out = () => $("#alOut"), show = alchShow(); let t0 = Date.now(), go = null; AL.go = null;
+  const run = ++AL.run, mine = !state.opts.alchAll, two = !!state.opts.alchTwo, out = () => $("#alOut"), show = alchShow(); let t0 = Date.now(), go = null; AL.go = null;
   if (!again) AL.shown = new Set();
   const shake = () => { t0 = Date.now(); AL.go = null; const p = $("#alPot"); p?.classList.add(show ? "s3" : "boil"); buzz([8, 60, 8]); if (out()) out().innerHTML = show ? "" : `<div class="help">Es brodelt …</div>`; };
   if (show && tap) { out().innerHTML = `<div class="help alhint">👆 Kolben antippen</div>`; go = new Promise(r => AL.go = () => { shake(); r(); }); } else shake();
@@ -9085,18 +9100,28 @@ async function alchMix(again, tap) {
     };
     const useMine = mine && state.selected.length, left = () => [...pool0.values()].filter(x => !AL.shown.has(x.k));
     let note = "";
+    if (two) {   // gezielt suchen: zwei Themen des einen zugleich bzw. zwei Genres des anderen zugleich
+      const jobs = types.flatMap(t => [[A, B], [B, A]].flatMap(([x, y]) => {
+        const g = alGenres(y.genres, y.type, t), th = x.kws.filter(w => w.de).slice(0, 4), q = [], ask = p => q.push({ t, x, p });
+        if (g.length > 1 && x.kws.length) [1, 2].forEach(page => ask({ with_keywords: x.kws.map(w => w.id).join("|"), with_genres: g.slice(0, 2).join(","), page }));
+        th.forEach((w, i) => th.slice(i + 1).forEach(v => ask({ with_keywords: w.id + "," + v.id, ...(g.length ? { with_genres: g.join("|") } : {}) }))); return q; }));
+      await pool(jobs, 8, async ({ t, x, p }) => { try { ((await tmdb(`/discover/${t}`, { language: LANG, include_adult: false, sort_by: "vote_count.desc", "vote_count.gte": 25, ...p, ...(mine && state.selected.length ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) })).results || []).map(z => ({ ...norm(z, t), dir: x.k })).forEach(it => { it.k = keyOf(it.type, it.id); if (it.k === A.k || it.k === B.k || seen[it.k] || !it.poster) return; const o = pool0.get(it.k); if (!o) pool0.set(it.k, { ...it, dirs: 1, _d: it.dir }); else if (o._d !== it.dir) o.dirs = 2; }); } catch {} });
+      if (run !== AL.run) return;
+    }
     for (let pg = 1; pg <= 6 && left().length < 24; pg++) { const n = pool0.size; await fetchSet(useMine, false, pg); if (pool0.size === n) break; }
     if (left().length < 9) { const n = left().length; await fetchSet(useMine, true, 1); if (left().length > n) note = "Seltene Mischung – auch weniger bekannte Titel dabei."; }
     if (useMine && !again && left().length < 6) { await fetchSet(false, false, 1); note = "Auf deinen Diensten gibt es zu wenig – auch andere dabei (abgedunkelt)."; }
     if (asked && failed === asked) throw err;
     if (run !== AL.run) return;
     // Vorauswahl nach Genres & Empfehlungen, dann für die besten Kandidaten die Themen nachladen
-    const kw = new Map(), rate = async list => { const pre = alchRank(A, B, list).slice(0, 36);
+    const kw = new Map(), rate = async list => { const pre = alchRank(A, B, list).slice(0, two ? 90 : 36);
       await pool(pre, 8, async r => { try { const q = await tmdb(`/${r.it.type}/${r.it.id}/keywords`); kw.set(r.it.k, new Set((q.keywords || q.results || []).map(w => w.id))); } catch {} });
-      return alchRank(A, B, pre.map(r => r.it), kw).filter(r => alchWhy(A, B, r)); };
+      const l = alchRank(A, B, pre.map(r => r.it), kw).filter(r => alchWhy(A, B, r)); if (!two) return l;
+      l.forEach(r => r.two = alchTwo(r)); return l.filter(r => r.two.n > 2 && r.two.a.length && r.two.b.length).sort((x, y) => y.two.n - x.two.n || y.s - x.s || x.it.id - y.it.id); };
     let rank = await rate(left()); if (run !== AL.run) return;
     if (rank.length < 3 && AL.shown.size) { AL.shown = new Set(); rank = await rate(left()); note = "Alles schon gezeigt – wieder von vorn."; if (run !== AL.run) return; }
     const rows = rank.slice(0, ALCH_N), infos = await Promise.all(rows.map(r => titleProviders(r.it.type, r.it.id).catch(() => null))); if (run !== AL.run) return;
+    if (two && rows.length) { const n = rows.filter(r => r.two.n > 3).length; if (n < rows.length) note = (note ? note + " " : "") + (n ? `Die ersten ${n} haben je zwei Merkmale, danach zwei vom einen und eins vom anderen.` : "Je zwei gab es hier nicht – dafür zwei vom einen und eins vom anderen."); }
     if (failed) note = (note ? note + " " : "") + "Ein Teil der Suche ist fehlgeschlagen.";
     let from = null, at = [];
     if (go) { await go; if (run !== AL.run) return; }
@@ -9107,7 +9132,7 @@ async function alchMix(again, tap) {
     }
     rows.forEach(r => AL.shown.add(r.it.k));
     AL.res = rows.length ? `${note ? `<div class="help">${note}</div>` : ""}<div class="grid mini alres">${rows.map((r, i) => cardHTML(r.it, infos[i], `<div class="alwhy">${alchWhy(A, B, r)}</div>`)).join("")}</div>`
-      : `<div class="help">Diese beiden wollen sich nicht mischen – probier einen anderen Titel${mine ? " oder schalte „nur meine Dienste“ aus" : ""}.</div>`;
+      : `<div class="help">Diese beiden wollen sich nicht mischen – probier einen anderen Titel${two ? ", schalte „2 Merkmale“ aus" : ""}${mine ? " oder schalte „nur meine Dienste“ aus" : ""}.</div>`;
     renderAlch(); if (from) alchBurst(from, at);
   } catch (e) { if (run === AL.run && out()) { AL.go = null; out().innerHTML = `<div class="help">${esc(errorText(e))}</div>`; } }
   finally { if (run === AL.run) $("#alPot")?.classList.remove("boil", "s3"); }
@@ -9189,11 +9214,12 @@ async function feelWdLoad(keys) {
 }
 const feelWdPut = (k, o) => (feelWdC[k]?.t || []).forEach(([key, l]) => o.f.set(key, (key[0] === "w" ? "📚 " : "📍 ") + l));
 // Welche anderen Titel behandeln dieselben Themen? → Map(Titel → [Themen]), bekannte zuerst
+const feelTopicC = new Map();
 async function feelTopicHits(qs, types) {
-  const m = new Map(); if (!qs.length) return m;
+  const m = new Map(); if (!qs.length) return m; const ck = [...qs].sort().join() + "|" + types.join(); if (feelTopicC.has(ck)) return feelTopicC.get(ck);
   const rows = await wdSparql(`SELECT ?tm ?tt ?t WHERE { VALUES ?t { ${qs.map(q => "wd:" + q).join(" ")} } ?i wdt:P921 ?t ; wikibase:sitelinks ?sl . OPTIONAL { ?i wdt:P4947 ?tm } OPTIONAL { ?i wdt:P4983 ?tt } FILTER(BOUND(?tm) || BOUND(?tt)) } ORDER BY DESC(?sl) LIMIT 500`);
   rows.forEach(b => { const k = b.tm ? "movie:" + b.tm.value : "tv:" + b.tt.value; if (!types.includes(k.split(":")[0])) return; const q = "w:" + b.t.value.split("/").pop(); m.set(k, [...new Set([...(m.get(k) || []), q])]); });
-  return m;
+  if (feelTopicC.size > 40) feelTopicC.clear(); feelTopicC.set(ck, m); return m;
 }
 const FEEL_BASE = { g: 1.2, e: .8, c: .8, p: 2, w: 2.5, o: 1 };
 const feelBase = key => key[1] === ":" ? FEEL_BASE[key[0]] || 1 : 3;
@@ -9324,7 +9350,7 @@ async function feelRun() {
     infos.forEach(o => o.i.recs.forEach(it => { const k = keyOf(it.type, it.id); ctx.rec.set(k, (ctx.rec.get(k) || 0) + 1); feelPutCand(it, 2.2 * Math.min(1.5, feelW(o.pw))); }));
     const types = [...new Set(f.items.map(x => x.type))], qs = prof.filter(x => x.w && x.key.startsWith("w:")).slice(0, 12);
     const th = feelTopicHits(qs.map(x => x.key.slice(2)), types).then(m => { if (!ok()) return; ctx.topics = m; let n = 0; m.forEach((q, k) => { const [t, id] = k.split(":"); if (ctx.cand.has(k)) ctx.pre.set(k, ctx.pre.get(k) + q.length); else if (n < 60 || q.length > 1) { n++; feelPutCand({ type: t, id: Number(id), poster: "?", genres: null }, .8 * q.length + (q.some(x => prof.find(y => y.key === x)?.s > 0) ? 2.5 : 0)); } }); }).catch(() => {});
-    await Promise.all([feelFetch(ctx).catch(e => { if (!ctx.cand.size) throw e; }), Promise.race([th, new Promise(r => setTimeout(r, 3500))])]); if (!ok()) return;
+    await Promise.all([feelFetch(ctx).catch(e => { if (!ctx.cand.size) throw e; }), Promise.race([th, new Promise(r => setTimeout(r, qs.some(x => x.s > 0) ? 10000 : 3500))])]); if (!ok()) return;
     await feelGrow(ctx, 60, ok); if (!ok()) return;
     FE.res = []; await feelTake(12, ok); if (!ok()) return;
     if (fail) FE.note = `${plural(fail, "Titel", "Titel")} vom Haufen konnten gerade nicht geladen werden.`;
