@@ -5,6 +5,22 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.24 – Startbild, Kartenpackungen und neue Ansichten
+- **🌲 Startbild:** Einmal am Tag öffnet sich die App mit einer selbst gezeichneten Waldlichtung (Morgen, Tag, Abend oder Nacht, je nach Uhrzeit). Antippen fliegt ins Licht und in die App. In ⚙ → 🎨 Farbe & App-Symbol: einmal am Tag, alle 2 Stunden, bei jedem Öffnen oder aus, dazu Knöpfe zum Ansehen.
+- **🎴 Kartenpackungen:** Neue Sammelkarten warten in Packungen zu fünft. Mehrere Packungen werden ausgeteilt, die ausgewählte reißt man oben auf, die Karten dreht man einzeln um. Seltene Karten zittern und leuchten stärker. In der Sammlung sind die Karten sofort.
+- **🎲 Zufallsmenü:** klappt direkt am Würfel über der App auf, daneben tippen klappt es ein. Die angetippte Karte wächst zum neuen Fenster, auch bei den Farbkarten in der Statistik.
+- **🌫 Szenen-Strom, zweite Ansicht:** „〰 vorbeiziehen“ lässt viele Szenenbilder gleichzeitig durchs Bild ziehen. Antippen hält an und holt eins groß nach vorn.
+- **🔎 Lupe in der Posterwand** (Merkliste & Gesehen): alle Titel als dichter Haufen, unter dem Finger werden sie groß. Sortierung wie bei der Wand, bei 🌈 Farbe als Farbkreis.
+- **🧮 Abo-Optimierer:** Dienste antippen stellt eine eigene Mischung zusammen, der Ring füllt sich flüssig mit dem Anteil der Merkliste. „Beste Kombi“ antippen übernimmt sie.
+- **🧭 Stimmungs-Kompass:** Poster schubsen sich auseinander und weichen dem Finger aus, dazu ein Echolot beim Suchen.
+- **🗺 Nebelkarte:** Nebel mit dem Finger wegwischen, er zieht nach ein paar Sekunden wieder zu.
+- **🫙 Gefühls-Haufen:** Die Titel liegen als Kugeln in einem Einmachglas, antippen schüttelt.
+- **🪐 Serien-Galaxie:** Die angetippte Serie kommt groß nach vorn. **🌌 Universum:** Die Titel einer 👤 Person leuchten als Sternbild auf.
+- **📅 Dein Leben in Filmen:** Balken wölben sich unter dem Finger, ein Jahrzehnt zoomt beim Antippen auf.
+- **📌 Studios:** In der Übersicht lange drücken pinnt an, die Stecknadel fällt.
+- **Behoben:** In der Merkliste rutschte der Umschalter Kacheln/Liste auf schmalen Bildschirmen in eine eigene Zeile.
+- Alle Bewegungen einzeln abschaltbar: ⚙ → 🎨 Farbe & App-Symbol → 🪄 Bewegungen & Animationen.
+
 ## v4.23 – Entwirrtes Universum und neue Bewegungen
 - **🌌 Titel-Universum entwirrt:** Alle Titel stoßen sich ab, auch über größere Entfernung. Beim Aufbau sind die Linien zuerst lang und locker, danach ziehen sie sich zusammen. Titel mit vielen gemeinsamen Leuten bilden Inseln, Einzelgänger schweben außen. 🎛 stellt Abstand, Linienlänge, Federung und Zug zur Mitte ein, 🕳 sortiert alles neu.
 - **🪄 Neue Bewegungen:** Häkchen zeichnet sich, Schalter in den Einstellungen, Glocke schwingt bei Neuigkeiten, Lupe wird zum Suchfeld, Poster verweht beim Entfernen von der Merkliste zu Staub (etwa jedes fünfte Mal schluckt es ein schwarzes Loch), Poster schmelzen beim Weiterwürfeln.
