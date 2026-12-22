@@ -1,5 +1,7 @@
 # TODO / Notizen
 
+> Ideen sammeln hier. Was gebaut werden soll, steht mit Abnahme-Kriterium in `BACKLOG.md`; Regeln für Claude in `CLAUDE.md`.
+
 ## Wenn das Repository öffentlich wird
 - [x] Repository auf **öffentlich** gestellt. Vorher geprüft: keine Schlüssel und keine E-Mail-Adressen in der Geschichte.
 - [x] **GitHub Pages** eingeschaltet (Branch `main`, root)

@@ -7,7 +7,8 @@ self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;   // TMDB & Co. nie zwischenspeichern
-  if (url.search) return;   // Update-Prüfung (version.json?u=…) immer frisch aus dem Netz, nie speichern
+  if (url.search) return;
+  if (url.pathname.includes("/beta/")) return;   // Beta nie zwischenspeichern (eigener Test-Kanal)   // Update-Prüfung (version.json?u=…) immer frisch aus dem Netz, nie speichern
   const net = fetch(e.request, { cache: "no-cache" }).then(   // immer beim Server nachfragen (kostet bei gleicher Datei nur ein paar Bytes)
   res => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }

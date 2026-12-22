@@ -1,0 +1,81 @@
+# CLAUDE.md – Arbeitsregeln für den Flexiblen Streamingfilter
+
+Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält alles, was man braucht, um ohne Rückfrage sinnvoll weiterzuarbeiten.
+
+## Das Projekt
+- Persönliche Web-App (PWA) in **einer Datei**: `index.html` (Vanilla JS, kein Build-Schritt). Daten von TMDB, optional OMDb (IMDb/Rotten Tomatoes) und Wikidata.
+- Live: https://graeywolf.github.io/flexibler-streamingfilter/ (GitHub Pages, Branch `main`, Ordner `/`).
+- Genutzt vor allem als installierte App auf einem Android-Handy im **Hochformat**.
+- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), `archiv/` (alte Versionen).
+
+## Kommunikation mit dem Besitzer
+- Deutsch, mit „du“, kurz und strukturiert. Fragen immer **am Ende** der Antwort.
+- Ergebnisse, die man sehen kann, als Screenshot mitschicken.
+- Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
+
+## Datenschutz – wichtigste Regel
+- **Keine personenbezogenen Daten des Besitzers** in Dateien, Commits, Commit-Texten, Tests oder Anfragen an fremde Dienste: kein Name, keine E-Mail, kein Wohnort, keine Kinos/Orte aus seinem Alltag, keine Namen anderer eigener Repositories.
+- Die private Wortliste steht **nicht** im Repository. Ist die Umgebungsvariable `PRIVATE_TERMS` gesetzt, prüft `tools/check.sh` sie mit. Ist sie nicht gesetzt: besonders sorgfältig sein.
+- Commits enthalten **keine** Zeile `Claude-Session:` und keine Links zu Sitzungen. Als Fußzeile nur `Co-Authored-By: …` (Name des Modells laut Sitzungsvorgabe, Adresse `noreply@anthropic.com`).
+- Als User-Agent für eigene Anfragen etwas Allgemeines wie `streamingfilter-test/1.0`, nie persönliche Angaben.
+
+## Schlüssel & Netz
+- API-Schlüssel kommen **nie** in Dateien oder Commits. Der Besitzer trägt sie in der App ein (Browser-Speicher). In der Cloud-Umgebung setzt der Netz-Proxy den TMDB-Zugang selbst ein; Tests verwenden den Platzhalter `eyJ.proxy-injected`.
+- Für curl-Tests gegen TMDB: `-H "Authorization: Bearer eyJ.proxy-injected"`.
+- Nur Hosts nutzen, die die Umgebung erlaubt. Scheitert eine Anfrage vermutlich an fehlender Freigabe: **den Besitzer direkt fragen**, nicht umgehen.
+- Verboten: CORS-Proxys, um gesperrte Seiten zu erreichen; Bot-Schutz umgehen (z. B. Letterboxd); IMDb-Seiten auslesen; echte Markenlogos im App-Symbol.
+- Wikidata sperrt Browser-Anfragen aus Rechenzentren (429). Die App fragt einmal erneut; Tests leiten Wikidata über curl um (`tests/lib.js`). OMDb wird in Tests nur simuliert.
+
+## Aufbau von index.html (Kurzüberblick)
+- Speicher: `localStorage` mit Präfix `su_`, Helfer `store.get/set`, Optionen in `state.opts` + `saveOpts()`. Neue Apps unter derselben Domain brauchen ein eigenes Präfix.
+- Wichtige Helfer: `tmdb(path, params)`, `norm(r, type)`, `cardHTML(it, info, extra)`, `pool(list, n, fn)`, `toast()`, `keyOf(type, id)`, `today()`, `wdSparql()`.
+- Version: `const VERSION` und `const WHATSNEW = { "x.y": [...] }` (neuer Eintrag **vor** dem bisherigen) + `version.json`. Versionsvergleich ist semantisch (4.10 > 4.9).
+- `const`-Definitionen, die schon beim Start gebraucht werden (z. B. in `renderNav`), **vor** ihrer ersten Nutzung definieren – sonst Fehler beim Start (TDZ). Bewährte Stelle: vor `const baseName`.
+- Neues CSS vor `  /* v4.0 Sammelkarten */` einfügen.
+- Menüs in offenen Fenstern (`<dialog>`) ins Fenster hängen, nicht an `body`, sonst liegen sie dahinter.
+
+## Oberflächen-Regeln
+- Bedienknöpfe müssen im **Hochformat ohne seitliches Scrollen** sichtbar sein (Test prüft die Filterzeile).
+- Erklärtexte sind abschaltbar (`data-ex="…"`); lange drücken auf Knöpfe zeigt `data-help`.
+- Übersichtlich-Modus (Standard aus): Was neu in eine Umschaltleiste kommt, braucht einen zweiten erreichbaren Ort.
+- **Jede neue Funktion** kommt in ⓘ → „Alles auf einen Blick“ (`allAtGlanceHTML`, bei Bedarf `GO_FN`).
+- Zahlen-Filter folgen dem Muster ≥ ab / ≤ bis / = genau.
+
+## Branches & Kanäle
+| Kanal | Wo | Zweck |
+|---|---|---|
+| Live | `main` → `index.html` | Was der Besitzer täglich nutzt. **Nur nach seiner Freigabe ändern.** |
+| Beta | `main` → `beta/` (`…/flexibler-streamingfilter/beta/`) | Zum Testen am Handy. Eigener Speicher (`sb_`), eigene Datenbank, kein Offline-Cache; kopiert beim ersten Start die Live-Daten. |
+| Entwicklung | Branch `dev` | Hier wird gebaut. |
+
+- Beta veröffentlichen: `tools/publish_beta.sh` (nimmt `dev:index.html`, erzeugt `beta/` mit `tools/make_beta.py`, prüft, committet nur `beta/` auf `main`, pusht). Fußzeile über `COAUTHOR="Co-Authored-By: …"`.
+- Live-Release (nur nach Freigabe): `dev` nach `main` mergen, dann Release-Schritte unten.
+
+## Ablauf pro Aufgabe
+1. Code lesen, Änderung klein und gezielt machen (Python-Skripte mit exakten Ersetzungen haben sich bewährt).
+2. `tools/check.sh` (Syntax, keine E-Mails/Schlüssel/Sitzungs-Links, Versionen).
+3. `tests/run.sh` (mit `SLOW=1` inklusive Wikidata). Für neue Funktionen eine Prüfung in `tests/smoke.test.js` ergänzen oder eine eigene `tests/<name>.test.js` anlegen.
+4. Screenshot ansehen (`tests/out/`), bei Oberflächen-Änderungen dem Besitzer schicken.
+5. Commit auf `dev`. Dokumentation (`CHANGELOG.md`, `ANLEITUNG.md`, ⓘ-Übersicht) gleich mitpflegen.
+
+## Release-Schritte (Live)
+1. Alte Version archivieren: `git show <letzter-release-commit>:index.html > archiv/flexibler-streamingfilter-v<alt>.html`.
+2. `VERSION`, `WHATSNEW`, `version.json`, `CHANGELOG.md` (neuer Abschnitt `## vX.Y – Titel` oben), `ANLEITUNG.md`, `TODO.md`/`BACKLOG.md` abhaken.
+3. `tools/check.sh` und `tests/run.sh` grün.
+4. Commit auf `main` (Text: `vX.Y: …`), pushen, nach ~1 Minute `version.json` live prüfen.
+
+## Autonomer Lauf („Lange Schicht“)
+Wenn der Besitzer einen Lauf mit Zeitbudget freigibt (z. B. „2–3 Stunden, Punkte aus BACKLOG“):
+- Nur Punkte mit Status **bereit** aus `BACKLOG.md`, in der angegebenen Reihenfolge.
+- Gearbeitet wird auf `dev`, veröffentlicht nur in die **Beta**. **Nie** live releasen.
+- Fragen nicht stellen, sondern in `FRAGEN.md` eintragen (Punkt, Frage, gewählte Standardlösung) und weitermachen.
+- Hilfs-Agenten sinnvoll nutzen: Recherche, unabhängige Code-Prüfung, Tests. Nicht zwei Agenten gleichzeitig an `index.html` ändern lassen.
+- Scheitert ein Punkt nach drei ernsthaften Versuchen: zurücksetzen, in `FRAGEN.md` notieren, nächster Punkt.
+- Nach jedem fertigen Punkt: Tests, Commit auf `dev`, Beta veröffentlichen, Punkt in `BACKLOG.md` auf **in Beta** setzen.
+- Am Ende: kurze Zusammenfassung (was ist in der Beta, Screenshots, offene Fragen) und auf die Freigabe warten.
+- Zeitbudget einhalten; lieber einen Punkt sauber fertig als drei halb.
+
+## Bekannte Stolperfallen
+- Programmgesteuertes Schließen vieler Fenster in Tests kann den Verlauf bis `about:blank` zurückspringen lassen → zwischen Testteilen neu laden (`fresh()` in `tests/lib.js`).
+- Beim Start erscheint ggf. „Neu in Version“ – in Tests offene Fenster schließen.
+- Wird ein Git-Befehl einmalig von einer automatischen Prüfung abgelehnt, denselben Befehl einmal wiederholen.

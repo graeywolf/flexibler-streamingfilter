@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Stellt den Stand eines Branches (Standard: dev) als Beta unter /beta/ online.
+# Ändert auf main NUR den Ordner beta/ – die echte App (index.html) bleibt unberührt.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+SRC=${1:-dev}
+back=$(git rev-parse --abbrev-ref HEAD)
+[ -z "$(git status --porcelain)" ] || { echo "Arbeitskopie nicht sauber – erst committen."; exit 1; }
+tmp=$(mktemp --suffix=.html)
+git show "$SRC:index.html" > "$tmp"
+git fetch -q origin main && git checkout -q main && git merge -q --ff-only origin/main
+python3 tools/make_beta.py "$tmp" beta/index.html
+tools/check.sh
+git add beta
+if git diff --cached --quiet; then echo "Beta unverändert."; else
+  git commit -q -m "Beta: Stand von $SRC ($(git rev-parse --short "$SRC"))" ${COAUTHOR:+-m "$COAUTHOR"}
+  for i in 1 2 3 4; do git push -q origin main && break; sleep $((i*2)); done
+  echo "Beta veröffentlicht: https://graeywolf.github.io/flexibler-streamingfilter/beta/"
+fi
+git checkout -q "$back"
+rm -f "$tmp"
