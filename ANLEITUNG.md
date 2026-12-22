@@ -46,7 +46,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | Dienst-Logo ✓ / ⊘ | 1× nur dieser Dienst · 2× diesen ausblenden · 3× normal |
 | Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne) |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
-| 📅 / ★ | Zeitraum (Erscheinungsdatum) und Mindestbewertung (bis ★ 9+) |
+| 📅 | Zeitraum (zuletzt erschienen: 30 Tage bis 1 Jahr) |
+| ★ (🎚 Zahlen-Filter) | Bewertung, Erscheinungsjahr, Laufzeit – jeweils ≥ ab / ≤ bis / = genau |
 | FSK | Altersfreigabe für Filme & Serien: aus → 0 → 6 → 12 → 16 → 18. Standard: genau diese Stufe. Lange drücken: = genau / ≤ bis / ≥ ab |
 | 🌐 Alle | Auch Titel zeigen, die nicht auf deinen Diensten laufen |
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
@@ -60,7 +61,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
 | ⊞ Alle | In der Bildergalerie: alle Bilder als Raster (oder mit zwei Fingern zusammenziehen) |
 | 🆓 | Gratis-Dienste & Mediatheken als ein Knopf in der Leiste. Auswahl: ⚙ → Meine Dienste ganz oben |
-| 📈 Bewertung | Karriere-Kurve: Knopf über der Kurve oder lange drücken → TMDB / IMDb / 🍅 Rotten Tomatoes |
+| 📈 Bewertung | Karriere-Kurve: farbigen Knopf über der Kurve antippen = TMDB → IMDb → 🍅 Rotten Tomatoes (gilt für alle); lange auf die Kurve drücken = Auswahl |
 | 🌠 Universum | Im Titel-Fenster: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
 | 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |

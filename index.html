@@ -53,6 +53,7 @@
   .tog:has(input:checked) { color: var(--text); border-color: var(--accent); }
   button.cyc { font-size: 13px; padding: 5px 10px; color: var(--muted); }
   #optFsk { min-width: 4.9em; padding: 5px 6px; }
+  #optNum { min-width: 4.4em; padding: 5px 6px; white-space: nowrap; }
   /* Filterzeile in Entdecken: nie umbrechen – Auswahlfelder schrumpfen, ☰ bleibt rechts */
   .filters.frow { flex-wrap: nowrap; }
   .filters.frow > * { flex: 0 1 auto; min-width: 0; }
@@ -62,7 +63,7 @@
   .filters.frow .tog input { display: none; }
   .filters.frow #optDays { flex-shrink: 4; }
   .filters.frow .tog:has(input:checked) { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 600; }
-  .filters.frow #optFsk, .filters.frow #btnLayout, .filters.frow .tog { flex-shrink: 0; }
+  .filters.frow #optFsk, .filters.frow #optNum, .filters.frow #btnLayout, .filters.frow .tog { flex-shrink: 0; }
   @media (max-width: 400px) { .filters.frow .tog { font-size: 12px; gap: 3px; } #optFsk { min-width: 4.4em; } }
   button.cyc.c1 { color: var(--text); border-color: var(--accent); }
   button.cyc.c2 { color: var(--good); border-color: var(--good); }
@@ -100,7 +101,7 @@
   .badges span { background: rgba(0,0,0,.75); border-radius: 6px; padding: 1px 6px; font-size: 13px; }
   .badges .b-seen { color: var(--good); }
   .badges .b-fav { color: #ff5d7a; }
-  #fskMenu, #tileMenu, #rateMenu { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 80vw; padding: 8px; border-radius: 12px; background: #20242d; border: 1px solid #3a3f4b; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
+  #fskMenu, #tileMenu, #rateMenu, #numMenu { position: fixed; z-index: 60; display: flex; flex-direction: column; gap: 4px; min-width: 210px; max-width: 80vw; padding: 8px; border-radius: 12px; background: #20242d; border: 1px solid #3a3f4b; box-shadow: 0 10px 30px rgba(0,0,0,.55); }
   #tileMenu[hidden] { display: none; }
   #tileMenu b { font-size: 13px; padding: 2px 4px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #tileMenu button { text-align: left; }
@@ -675,7 +676,8 @@
   #fskMenu button, #rateMenu button { text-align: left; }
   #rateMenu button.on { outline: 2px solid var(--accent, #4fb3ff); } #rateMenu button.on .note { color: inherit; opacity: .8; } #rateMenu b { display: inline-block; min-width: 1.4em; }
   #rateMenu button:disabled { opacity: .45; }
-  .cleg .crsrc { padding: 2px 8px; font-size: 11px; }
+  .cleg .crsrc { padding: 4px 10px; font-size: 12px; font-weight: 700; border: 2px solid var(--crc, var(--accent)); color: var(--text); background: color-mix(in srgb, var(--crc, var(--accent)) 18%, transparent); border-radius: 999px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--crc, var(--accent)) 22%, transparent); }
+  .cleg .crsrc.tmdb { --crc: #01b4e4; } .cleg .crsrc.imdb { --crc: #f5c518; } .cleg .crsrc.rt { --crc: #fa320a; }
   #fskMenu button.on { outline: 2px solid var(--accent, #4fb3ff); }
   #fskMenu b { display: inline-block; width: 1.2em; }
   #fskMenu button.on .note { color: inherit; opacity: .8; }
@@ -692,7 +694,7 @@
   #whoBody .wface small { display: block; color: var(--muted); }
   #whoBody h4 { margin: 10px 0 4px; font-size: 13px; color: var(--muted); font-weight: 600; }
   #whoBody .wscroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px 6px; }
-  #whoBody .wgrid { display: grid; gap: 3px; align-items: center; width: max-content; min-width: 100%; }
+  #whoBody .wgrid { display: grid; gap: 3px; align-items: center; width: max-content; min-width: 100%; touch-action: pan-x pan-y; overflow: visible; flex: none; padding: 0; }   /* 4.13: die allgemeine .wgrid-Regel erlaubte nur senkrechtes Wischen */
   #whoBody .wname { position: sticky; left: 0; z-index: 1; background: var(--card, #161b22); display: flex; align-items: center; gap: 6px; padding-right: 6px; height: 30px; cursor: pointer; overflow: hidden; }
   #whoBody .wname img, #whoBody .wname .wph { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: 0 0 26px; background: #222; display: grid; place-items: center; font-size: 12px; }
   #whoBody .wname span { font-size: 12px; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -739,6 +741,13 @@
   #exForm .exmem img { width: 20px; height: 20px; border-radius: 5px; }
   #exForm .exrt input[type=range] { flex: 1; min-width: 140px; }
   .decide button[data-dec="explore"] { background: linear-gradient(120deg, #2b5876, #4e4376); border: 0; } .decide button[data-dec="explore"] small { color: #ffffffcc; }
+  /* v4.13 Zahlen-Filter */
+  #numMenu { min-width: 260px; max-width: 92vw; max-height: 80vh; overflow-y: auto; gap: 2px; }
+  #numMenu h5 { margin: 8px 2px 4px; font-size: 13px; } #numMenu h5:first-of-type { margin-top: 2px; } #numMenu h5 .note { font-weight: 400; }
+  #numMenu .nmr { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  #numMenu .nmr button { padding: 4px 9px; font-size: 13px; text-align: center; } #numMenu .nmr button.on { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 700; }
+  #numMenu .nmr.ops button { min-width: 3.6em; } #numMenu .nmr input { width: 5.2em; padding: 4px 6px; }
+  #numMenu .nmreset { margin-top: 8px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1326,14 +1335,7 @@
         <option value="180">≤ 6 Mon.</option>
         <option value="365">≤ 1 Jahr</option>
       </select>
-      <select id="optMin" title="Mindestbewertung (TMDB)">
-        <option value="0">★ alle</option>
-        <option value="5">★ 5+</option>
-        <option value="6">★ 6+</option>
-        <option value="7">★ 7+</option>
-        <option value="8">★ 8+</option>
-        <option value="9">★ 9+</option>
-      </select>
+      <button class="cyc" id="optNum" title="Zahlen-Filter" data-help="Zahlen-Filter: Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=). Antippen öffnet die Auswahl.">★ alle</button>
       <button class="cyc" id="optFsk" title="Altersfreigabe: antippen = Stufe, lange drücken = genau / bis / ab"></button>
       <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> 🌐 Alle</label>
       <button class="icon push" id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
@@ -1481,11 +1483,13 @@
         <div class="help">
           Für IMDb-, Rotten-Tomatoes- und Metacritic-Werte und Auszeichnungen. Kostenlos auf
           <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com</a> („FREE“, 1000 Abfragen/Tag), per Mail aktivieren.
-          Ist das Tageslimit erreicht, blendet die App IMDb bis zum nächsten Tag aus. Schon geladene Werte bleiben 7 Tage gespeichert und kosten keine Abfrage.
+          Ist das Tageslimit erreicht, blendet die App IMDb bis zum nächsten Tag aus. Schon geladene Werte bleiben gespeichert (Dauer unten einstellbar) und kosten keine Abfrage.
         </div>
       </div>
+      <div class="row"><label class="tog">💾 Werte merken für <select id="optOmdbDays"><option value="7">7 Tage</option><option value="30">30 Tage</option><option value="90">90 Tage</option><option value="365">1 Jahr</option><option value="0">immer</option></select></label></div>
+      <div data-ex="set" class="help">Länger merken spart Abfragen von deinen 1000 pro Tag. Dafür können sich Werte neuer Titel inzwischen etwas geändert haben – bei älteren Titeln ändert sich kaum noch etwas.</div>
       <div class="row"><label class="tog">📈 Karriere-Kurve zeigt <select id="optCareerSrc"><option value="tmdb">★ TMDB</option><option value="imdb">IMDb</option><option value="rt">🍅 Rotten Tomatoes</option></select></label></div>
-      <div data-ex="set" class="help">Auch direkt in der Kurve: lange draufdrücken oder den Knopf über der Kurve antippen. IMDb/🍅 kosten beim ersten Mal eine OMDb-Abfrage pro Titel (höchstens 80 pro Person).</div>
+      <div data-ex="set" class="help">Auch direkt in der Kurve: den farbigen Knopf über der Kurve antippen (wechselt TMDB → IMDb → 🍅) oder lange auf die Kurve drücken. IMDb/🍅 kosten beim ersten Mal eine OMDb-Abfrage pro Titel (höchstens 80 pro Person).</div>
     </details>
     <details class="sset" id="secProv"><summary>📺 Meine Dienste <span class="note" id="provCount"></span></summary>
       <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
@@ -1970,7 +1974,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.12";
+const VERSION = "4.13";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2340,6 +2344,67 @@ async function tmdb(path, params = {}, prio = false) {
 const FREE_RE = /mediathek|^zdf$|^arte$|3sat|pluto|^netzkino$|youtube free|justwatch tv free|filmzie|servus|tele 5|^funk$|wedo|^plex$|free with ads|prime video free|^joyn$|^kika$|^toggo$/i;
 const isFreeGroup = g => FREE_RE.test(String(g?.name || "").trim());
 const freeGroups = () => (state.groups || []).filter(isFreeGroup);
+// 4.13: 🎚 Zahlen-Filter – wie FSK: ab (≥) / bis (≤) / genau (=), für Bewertung, Erscheinungsjahr und Laufzeit
+const NUM_DEF = { vote: ["minVote", "voteMode", "gte"], year: ["yearVal", "yearMode", "gte"], rt: ["rtVal", "rtMode", "lte"] };
+const numV = f => Number(state.opts[NUM_DEF[f][0]]) || 0;
+const numM = f => state.opts[NUM_DEF[f][1]] || NUM_DEF[f][2];
+const NUM_SYM = { gte: "≥", lte: "≤", eq: "=" };
+const numActive = () => ["vote", "year", "rt"].filter(f => numV(f) > 0).length;
+function numText() {
+  return [numV("vote") ? `★ ${NUM_SYM[numM("vote")]} ${numV("vote")}` : "", numV("year") ? `Jahr ${NUM_SYM[numM("year")]} ${numV("year")}` : "", numV("rt") ? `${NUM_SYM[numM("rt")]} ${numV("rt")} Min.` : ""].filter(Boolean).join(" · ");
+}
+function numLabel() {
+  const v = numV("vote"), y = numV("year"), r = numV("rt"), sym = f => numM(f) === "gte" ? "≥" : NUM_SYM[numM(f)];
+  if (!v && !y && !r) return "★ alle";
+  if (numActive() === 1) return v ? (numM("vote") === "gte" ? `★ ${v}+` : `★${sym("vote")}${v}`) : y ? `📅${sym("year")}${y}` : `⏱${sym("rt")}${r}`;
+  return (v ? `★${numM("vote") === "gte" ? v + "+" : sym("vote") + v}` : "") + (y ? "📅" : "") + (r ? "⏱" : "");
+}
+function numParams(t, p) {
+  const v = numV("vote"), y = numV("year"), r = numV("rt"), df = dateField(t);
+  if (v) { const m = numM("vote"); p["vote_average.gte"] = m === "lte" ? 0.1 : v; if (m !== "gte") p["vote_average.lte"] = m === "eq" ? v + 0.99 : v; }
+  if (y) { const m = numM("year"), lo = m === "lte" ? "" : `${y}-01-01`, hi = m === "gte" ? "" : `${y}-12-31`;
+    if (lo && !(p[df + ".gte"] > lo)) p[df + ".gte"] = lo;
+    if (hi && !(p[df + ".lte"] && p[df + ".lte"] < hi)) p[df + ".lte"] = hi; }
+  if (r) { const m = numM("rt"); p["with_runtime.gte"] = m === "lte" ? 1 : m === "eq" ? Math.max(1, r - 10) : r; if (m !== "gte") p["with_runtime.lte"] = m === "eq" ? r + 10 : r; }
+}
+function numOk(it) {   // dasselbe lokal (z. B. „nur gesehene“)
+  const cmp = (f, x, tol = 0) => { const m = numM(f), v = numV(f); return m === "gte" ? x >= v : m === "lte" ? x <= v : Math.abs(x - v) <= tol; };
+  if (numV("vote")) { const x = it.vote || 0; if (!x || (numM("vote") === "eq" ? !(x >= numV("vote") && x < numV("vote") + 1) : !cmp("vote", x))) return false; }
+  if (numV("year")) { const x = Number(String(it.date || "").slice(0, 4)); if (!x || !cmp("year", x)) return false; }
+  if (numV("rt")) { const x = it.type === "movie" ? it.minutes : it.epMin; if (x && !cmp("rt", x, 10)) return false; }
+  return true;
+}
+let numT = null;
+function numApply() { saveOpts(); renderNav(); clearTimeout(numT); numT = setTimeout(() => loadView(true), 450); }
+function numMenu() {
+  let m = $("#numMenu");
+  if (!m) { m = document.createElement("div"); m.id = "numMenu"; m.className = "popmenu"; document.body.append(m); }
+  const ops = f => `<div class="nmr ops">${["gte", "lte", "eq"].map(k => `<button class="${numM(f) === k ? "on" : ""}" data-nmo="${f}:${k}">${NUM_SYM[k]} ${{ gte: "ab", lte: "bis", eq: "genau" }[k]}</button>`).join("")}</div>`;
+  const vals = (f, list, unit = "") => `<div class="nmr">${[0, ...list].map(x => `<button class="${numV(f) === x ? "on" : ""}" data-nmv="${f}:${x}">${x ? x + unit : "aus"}</button>`).join("")}${f === "vote" ? "" : `<input type="number" inputmode="numeric" data-nmi="${f}" placeholder="${f === "year" ? "Jahr" : "Min."}" value="${numV(f) && !list.includes(numV(f)) ? numV(f) : ""}">`}</div>`;
+  const paint = () => {
+    m.innerHTML = `<h5>★ Bewertung <span class="note">(TMDB · genau 7 = 7,0–7,9)</span></h5>${ops("vote")}${vals("vote", [5, 6, 7, 8, 9])}
+      <h5>📅 Erscheinungsjahr</h5>${ops("year")}${vals("year", [2020, 2010, 2000, 1990, 1980])}
+      <h5>⏱ Laufzeit <span class="note">(Serien: pro Folge · genau = ±10 Min.)</span></h5>${ops("rt")}${vals("rt", [30, 45, 60, 90, 120, 150], "′")}
+      <button class="small nmreset" data-nmr>Alle Zahlen-Filter aus</button>`;
+  };
+  paint(); m.hidden = false;
+  const r = $("#optNum").getBoundingClientRect(), mr = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(innerWidth - mr.width - 8, r.left + r.width / 2 - mr.width / 2)) + "px";
+  m.style.top = Math.max(8, Math.min(innerHeight - mr.height - 8, r.bottom + 6)) + "px";
+  const close = () => { m.hidden = true; document.removeEventListener("pointerdown", out, true); };
+  const out = e => { if (!m.contains(e.target) && e.target !== $("#optNum")) close(); };
+  setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
+  m.onclick = e => {
+    const o = e.target.closest("[data-nmo]"), v = e.target.closest("[data-nmv]");
+    if (o) { const [f, k] = o.dataset.nmo.split(":"); state.opts[NUM_DEF[f][1]] = k; }
+    else if (v) { const [f, x] = v.dataset.nmv.split(":"); state.opts[NUM_DEF[f][0]] = Number(x); }
+    else if (e.target.closest("[data-nmr]")) Object.values(NUM_DEF).forEach(([k]) => state.opts[k] = 0);
+    else return;
+    paint(); numApply();
+  };
+  m.onchange = e => { const i = e.target.closest("[data-nmi]"); if (!i) return; const f = i.dataset.nmi, x = Math.round(Number(i.value) || 0);
+    state.opts[NUM_DEF[f][0]] = f === "year" ? (x >= 1880 && x <= 2100 ? x : 0) : (x > 0 && x < 1000 ? x : 0); paint(); numApply(); };
+}
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
 async function loadAllProviders() {
   const [m, t] = await Promise.all([
@@ -2818,7 +2883,7 @@ function discoverSpecs(extra = {}) {
       if (state.sort.key !== "rating") params["vote_count.gte"] = 0;
     }
     if (!showAll) params.with_watch_providers = activeProviders().join("|");
-    if (state.opts.minVote > 0) params["vote_average.gte"] = state.opts.minVote;
+    numParams(t, params);   // 4.13: ★ / 📅 / ⏱ mit ≥ ≤ =
     if (state.opts.fsk != null) { params.certification_country = REGION; params[{ lte: "certification.lte", gte: "certification.gte" }[state.opts.fskMode] || "certification"] = String(state.opts.fsk); }   // 4.8: auch Serien, Standard = genau diese Stufe
     Object.assign(params, extra);
     return { key: t, path: "/discover/" + t, params, map: rs => rs.map(r => norm(r, t)).filter(it => !gf.excluded(it)) };
@@ -2830,6 +2895,7 @@ function selectionText() {
   let s = SORTS[state.sort.key].label(state.sort.dir);
   if (state.opts.days) s += ` · ≤ ${state.opts.days} Tage`;
   if (state.opts.fsk != null) s += " · " + fskLabel();
+  if (numActive()) s += " · " + numText();
   if (inc.length) s += " · " + inc.join(" + ");
   if (exc.length) s += " · ohne " + exc.join(", ");
   return s;
@@ -2865,7 +2931,7 @@ async function loadSeenOnly() {
   const rows = items.map((s, i) => ({ it: { ...s, genres: s.genreIds || [], vote: s.vote || 0, votes: s.votes || 0, date: s.date || "", pop: s.seenAt }, info: infos[i] }))
     .filter(({ it, info }) => {
       if (!state.opts.showAll && !activeOf(info).length) return false;
-      if (state.opts.minVote && it.vote < state.opts.minVote) return false;
+      if (!numOk(it)) return false;
       if (state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days)) return false;
       for (const [id, st] of Object.entries(state.gsel)) {
         const c = catById(id); if (!c) continue;
@@ -3085,14 +3151,15 @@ function fskOf(type, d) {
   const c = d.content_ratings?.results?.find(r => r.iso_3166_1 === REGION)?.rating;
   return c ? "FSK " + c : "";
 }
-// OMDb: Werte 7 Tage auf dem Gerät merken; ist das Tageslimit erreicht, bis zum nächsten Tag (UTC) nicht mehr fragen
-const OMDB_DAYS = 7;
+// OMDb: Werte auf dem Gerät merken (4.13: Dauer in ⚙ einstellbar, Standard 30 Tage, 0 = für immer); ist das Tageslimit erreicht, bis zum nächsten Tag (UTC) nicht mehr fragen
+const omdbDays = () => { const d = Number(state.opts.omdbDays ?? 30); return d > 0 ? d : Infinity; };
+const omdbFresh = v => v && Date.now() - v.at < omdbDays() * 86400000;
 const utcDay = () => new Date().toISOString().slice(0, 10);
-const omdbCache = new Map(Object.entries(store.get("su_omdbcache", {})).filter(([, v]) => v && Date.now() - v.at < OMDB_DAYS * 86400000).map(([k, v]) => [k, v.d]));
+const omdbCache = new Map(Object.entries(store.get("su_omdbcache", {})).filter(([, v]) => omdbFresh(v)).map(([k, v]) => [k, v.d]));
 function saveOmdb(imdb, d) {
   const all = store.get("su_omdbcache", {});
   all[imdb] = { at: Date.now(), d: { imdbRating: d.imdbRating, imdbVotes: d.imdbVotes, Ratings: d.Ratings, Awards: d.Awards, totalSeasons: d.totalSeasons } };
-  const keep = Object.entries(all).filter(([, v]) => Date.now() - v.at < OMDB_DAYS * 86400000).sort((a, b) => b[1].at - a[1].at).slice(0, 400);
+  const keep = Object.entries(all).filter(([, v]) => omdbFresh(v)).sort((a, b) => b[1].at - a[1].at).slice(0, 2500);   // ~0,6 MB
   try { store.set("su_omdbcache", Object.fromEntries(keep)); } catch {}
 }
 async function omdbData(imdb) {
@@ -5454,7 +5521,12 @@ $("#credDlg").addEventListener("click", e => {
     case "career": personState.career = !personState.career; renderPerson(); break;
     case "path": { const p = personState.p; openPath({ kind: "p", id: p.id, name: p.name, img: p.profile_path }); break; }
     case "solar": { const p = personState.p; openSolar({ kind: "person", id: p.id, name: p.name, img: p.profile_path }); break; }
-    case "csrc": crMenu(b); break;
+    case "csrc": {   // 4.13: Antippen schaltet weiter TMDB → IMDb → 🍅, gilt für alle Personen
+      if (!getOmdb()) { crMenu(b); break; }
+      const order = Object.keys(CR_SRC), nx = order[(order.indexOf(crSrc()) + 1) % order.length];
+      state.opts.careerSrc = nx; saveOpts(); crRerender(); const sel = $("#optCareerSrc"); if (sel) sel.value = nx;
+      toast(`📈 Karriere-Kurve: ${CR_SRC[nx][1]}`); break;
+    }
     case "csvg": {
       const pt = b.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(b.getScreenCTM().inverse());
       let best = null, bd = 1e9; careerPts.forEach(p => { const dd = (p.sx - q.x) ** 2 + (p.sy - q.y) ** 2; if (dd < bd) { bd = dd; best = p; } });
@@ -5685,7 +5757,7 @@ function renderRndFrom() {
   const cats = [inc.join(" + "), exc.length ? "ohne " + exc.join(", ") : ""].filter(Boolean).join(" · ") || "alle";
   const prov = state.opts.showAll ? "alle Anbieter" : (namesOf(activeProviders()) || "–");
   $("#rndFrom").innerHTML = `⚠ <b class="hl">Übernimmt deine Auswahl aus „Entdecken“:</b><br>
-    Dienste: <b>${esc(prov)}</b> · Kategorien: <b>${esc(cats)}</b> · ${esc(typeName(state.type))}${state.opts.fsk != null ? " · " + esc(fskLabel()) : ""}
+    Dienste: <b>${esc(prov)}</b> · Kategorien: <b>${esc(cats)}</b> · ${esc(typeName(state.type))}${state.opts.fsk != null ? " · " + esc(fskLabel()) : ""}${numActive() ? " · " + esc(numText()) : ""}
     <button class="small" id="rndChange">ändern</button>`;
 }
 function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
@@ -6189,7 +6261,7 @@ function renderNav() {
     + (hasSel ? `<button class="add" data-cat="__reset" data-help="Kategorie-Auswahl zurücksetzen">✕${emo ? "" : " zurücksetzen"}</button>` : "")
     + `<button class="add" data-cat="__add" data-help="Eigene Kategorie anlegen">+${emo ? "" : " Kategorie"}</button>`;
   if (state.groups.length) { renderProvBar(); fillWorthProviders(); }
-  $("#optMin").value = String(state.opts.minVote);
+  { const nb = $("#optNum"); nb.textContent = numLabel(); nb.className = "cyc" + (numActive() ? " c1" : ""); }
   $("#optDays").value = String(state.opts.days);
   $("#optAll").checked = state.opts.showAll;
   const fb = $("#optFsk");
@@ -6364,6 +6436,7 @@ function fskMenu() {
   setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
   m.onclick = e => { const b = e.target.closest("[data-fm]"); if (!b) return; state.opts.fskMode = b.dataset.fm; if (state.opts.fsk == null) state.opts.fsk = 12; saveOpts(); close(); renderNav(); loadView(true); };
 }
+$("#optNum").addEventListener("click", () => { const m = $("#numMenu"); if (m && !m.hidden) { m.hidden = true; return; } numMenu(); });
 $("#btnLayoutMore").addEventListener("click", () => $("#btnLayout").click());
 $("#btnLayout").addEventListener("click", () => {
   state.opts.layout = state.opts.layout === "list" ? "grid" : "list";
@@ -6376,7 +6449,6 @@ $("#worthFind").addEventListener("input", () => {
   if (state.opts.worthProv !== before) { saveOpts(); loadView(true); }
 });
 const optChange = (id, fn) => $(id).addEventListener("change", e => { fn(e.target); saveOpts(); renderNav(); loadView(true); });
-optChange("#optMin", t => state.opts.minVote = Number(t.value));
 optChange("#optDays", t => state.opts.days = Number(t.value));
 optChange("#optAll", t => state.opts.showAll = t.checked);
 optChange("#listSort", t => { if (state.view === "watch") state.opts.watchSort = t.value; else state.opts.listSort = t.value; });
@@ -7333,7 +7405,7 @@ function worldHTML(items) {
 
 // 📈 Karriere-Kurve einer Person: Jahr × Bewertung, Größe = Bekanntheit
 let careerPts = [];
-// Bewertungsquelle: TMDB (sofort) oder IMDb / Rotten Tomatoes über OMDb (1 Abfrage pro Titel, 7 Tage gemerkt)
+// Bewertungsquelle: TMDB (sofort) oder IMDb / Rotten Tomatoes über OMDb (1 Abfrage pro Titel, danach gemerkt)
 const CR_SRC = { tmdb: ["★", "TMDB", "Durchschnitt der TMDB-Nutzer · 0–10 · sofort da"], imdb: ["IMDb", "IMDb", "IMDb-Nutzer · 0–10 · über OMDb"], rt: ["🍅", "Rotten Tomatoes", "Anteil positiver Kritiken · 0–100 % · über OMDb"] };
 const crSrc = () => (state.opts.careerSrc && state.opts.careerSrc !== "tmdb" && getOmdb()) ? state.opts.careerSrc : "tmdb";
 const crFmt = (v, src = crSrc()) => src === "rt" ? `🍅 ${v} %` : src === "imdb" ? `IMDb ${fmt1(v)}` : `★ ${fmt1(v)}`;
@@ -7371,7 +7443,7 @@ function crMenu(anchor) {
   const cur = crSrc(), key = !!getOmdb();
   m.innerHTML = `<div class="note" style="padding:2px 4px 6px">Welche Bewertung soll die Kurve zeigen? Die Punkte verschieben sich dann.</div>`
     + Object.entries(CR_SRC).map(([k, [sym, l, ex]]) => `<button class="${cur === k ? "on" : ""}" data-cr="${k}"${k !== "tmdb" && !key ? " disabled" : ""}><b>${sym}</b> ${l} <span class="note">· ${ex}</span></button>`).join("")
-    + (key ? `<div class="note" style="padding:6px 4px 0">IMDb/🍅: beim ersten Mal 1 OMDb-Abfrage pro Titel (höchstens 80 pro Person), danach 7 Tage gemerkt.</div>` : `<div class="note" style="padding:6px 4px 0">Für IMDb und 🍅 braucht es einen OMDb-Schlüssel: ⚙ → 🍅 IMDb &amp; Rotten Tomatoes.</div>`);
+    + (key ? `<div class="note" style="padding:6px 4px 0">IMDb/🍅: beim ersten Mal 1 OMDb-Abfrage pro Titel (höchstens 80 pro Person), danach gemerkt (⚙ → 🍅, Standard 30 Tage).</div>` : `<div class="note" style="padding:6px 4px 0">Für IMDb und 🍅 braucht es einen OMDb-Schlüssel: ⚙ → 🍅 IMDb &amp; Rotten Tomatoes.</div>`);
   m.hidden = false;
   const r = anchor.getBoundingClientRect(), mr = m.getBoundingClientRect();
   m.style.left = Math.max(8, Math.min(innerWidth - mr.width - 8, r.left + r.width / 2 - mr.width / 2)) + "px";
@@ -7404,7 +7476,7 @@ function careerHTML() {
     pts = all.map(q => ({ ...q, v: crVal(q.k, src) })).filter(q => q.v != null);
     nMiss = all.length - pts.length;
   }
-  const srcBtn = `<button class="small crsrc" data-cact="csrc" data-help="Bewertung wählen: TMDB, IMDb oder Rotten Tomatoes (auch: lange auf die Kurve drücken)">${CR_SRC[src][0]} ${CR_SRC[src][1]} ▾</button>`;
+  const srcBtn = `<button class="small crsrc ${src}" data-cact="csrc" data-help="Antippen wechselt die Bewertung: TMDB → IMDb → 🍅 Rotten Tomatoes. Gilt dann für alle Personen. Lange auf die Kurve drücken = Auswahl mit Erklärung.">${CR_SRC[src][0]} ${CR_SRC[src][1]} ⟳</button>`;
   const loadNote = loading ? ` <span class="note">Bewertungen <span id="crProg">lade …</span></span>` : "";
   if (pts.length < 3) return `<div class="cleg">${srcBtn}${loadNote}</div><div class="help">${loading ? "Sobald die Werte da sind, erscheint die Kurve." : src === "tmdb" ? "Zu wenige bewertete Titel für eine Karriere-Kurve." : `Zu wenige Titel mit ${CR_SRC[src][1]}-Wert.${crOmdbLimit() ? " OMDb-Tageslimit erreicht – morgen wieder." : ""}`}</div>`;
   const W = 340, H = 190, L = 24, R = 8, T = 10, B = 20;
@@ -9977,6 +10049,11 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelBody").addEventListener("change", e => { if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); } });
 
 const WHATSNEW = {
+  "4.13": ["🎚 Zahlen-Filter in Entdecken (★-Knopf): Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=), wie bei FSK",
+           "❓ Kennst du das?: neue Quelle 🌠 Universen – Titel aus denselben Franchises und Universen wie deine gesehenen (z. B. Marvel → auch die Serien)",
+           "📈 Karriere-Kurve: der Bewertungs-Knopf ist farbig umrandet. Antippen wechselt TMDB → IMDb → 🍅 und gilt für alle Personen",
+           "🍅 IMDb-/Rotten-Tomatoes-Werte werden jetzt 30 Tage gemerkt statt 7. Einstellbar in ⚙ → 🍅 (7 Tage bis immer), spart Abfragen von deinen 1000 pro Tag",
+           "📺 Wer ist wann dabei?: das Raster lässt sich jetzt überall seitlich wischen, nicht nur am unteren Rand"],
   "4.12": ["🆓 Gratis & Mediatheken als Sammeldienst: ⚙ → Meine Dienste ganz oben. Ein Haken = alle 18 (ARD, ZDF, Arte, 3sat, Pluto TV, Joyn, Netzkino …), „▾ einzeln“ zum Auswählen. Oben in der Leiste erscheinen sie als ein 🆓-Knopf",
            "📈 Karriere-Kurve mit IMDb oder 🍅 Rotten Tomatoes: Knopf über der Kurve antippen oder lange auf die Kurve drücken. Auch in ⚙ → 🍅 IMDb & Rotten Tomatoes einstellbar (braucht OMDb-Schlüssel)",
            "🌠 Universum: findet Wikidata nichts, steht das jetzt rot und deutlich da",
@@ -10252,7 +10329,7 @@ let kdPend = store.get("su_kdpend", []);
 const saveKdMem = () => store.set("su_kd", kdMem);
 const saveKdPend = () => store.set("su_kdpend", kdPend);
 const kdO = () => (state.opts.kd = Object.assign({ src: "guess", type: "all", down: false, every: 20, late: true, wl: "", cat: "", from: "", to: "", fame: "votes", people: [], ptab: "known" }, state.opts.kd || {}));
-const KD_SRC = { guess: "🎲 App rät", cat: "🏷 Kategorie", person: "👤 Person", coll: "🎬 Reihen & Ableger", top: "🔥 Top-Listen", unsure: "❓ Unsichere" };
+const KD_SRC = { guess: "🎲 App rät", cat: "🏷 Kategorie", person: "👤 Person", coll: "🎬 Reihen & Ableger", fran: "🌠 Universen", top: "🔥 Top-Listen", unsure: "❓ Unsichere" };
 const KD_DEC = { yes: ["✓", "Gesehen"], no: ["✕", "Nein"], unsure: ["?", "Unsicher"], watch: ["☆", "Merken"] };
 const KD_LBL = { yes: "✓ Gesehen", no: "✕ Nein", unsure: "? Unsicher", watch: "☆ Merken" };
 const kdTypeOk = t => { const o = kdO(); return o.type === "all" || o.type === t; };
@@ -10284,6 +10361,7 @@ function kdSetup() {
   } else panel = `<p class="help">${{
     guess: "Die App sucht Titel, die du sehr wahrscheinlich kennst: fehlende Teile deiner Filmreihen, Empfehlungen zu deinen Lieblingen, Titel mit Leuten, die du oft siehst, und alte Einträge deiner Merkliste.",
     coll: "Filmreihen, von denen du schon Teile kennst, und verwandte Titel mit gleichem Namen – Spin-offs, Serie zum Film und umgekehrt (z. B. The Witcher → Blood Origin).",
+    fran: "Titel aus denselben Franchises und Universen wie deine gesehenen und angefangenen (Wikidata) – z. B. Marvel → auch die Serien, The Boys → Gen V. Je mehr du aus einem Universum schon kennst, desto weiter vorn.",
     top: "Die bekanntesten Filme und Serien bei TMDB – gut für den Anfang, wenn deine Liste noch leer ist.",
     unsure: nU ? `${plural(nU, "Titel", "Titel")}, bei denen du dir unsicher warst.` : "Gerade keine unsicheren Titel." }[o.src]}</p>`;
   $("#kdBody").className = "kdbody scroll";
@@ -10374,6 +10452,43 @@ const KD_BUILD = {
     return [...sc.values()].map(x => ({ ...x, why: [`mit ${x.ppl.join(" & ")}`], score: x.score + Math.log10(1 + (x.it.votes || 0)) }));
   },
   async unsure() { return Object.values(kdMem.unsure).map(it => ({ it, score: 0, why: ["da warst du dir unsicher"] })); },
+  // 4.13: 🌠 Universen – Wikidata in Paketen zu 40 eigenen Titeln (statt einer Abfrage pro Titel)
+  async fran(o, st) {
+    const rate = k => (seen[k]?.rating || 0) * 2 + (progress[k] ? 3 : 0) + (seen[k] ? 1 : 0);
+    const mine = [...new Set([...Object.keys(seen), ...Object.keys(progress)])].filter(k => /^(movie|tv):\d+$/.test(k)).sort((a, b) => rate(b) - rate(a)).slice(0, 200);
+    const groups = new Map(); let fails = 0, parts = 0;
+    for (let i = 0; i < mine.length; i += 40) {
+      const chunk = mine.slice(i, i + 40), mv = chunk.filter(k => k[0] === "m").map(k => `"${k.split(":")[1]}"`), tv = chunk.filter(k => k[0] === "t").map(k => `"${k.split(":")[1]}"`);
+      st(`Frage Wikidata nach Universen … ${Math.min(i + 40, mine.length)}/${mine.length}`); parts++;
+      const br = [mv.length ? `{ VALUES ?mm { ${mv.join(" ")} } ?me wdt:P4947 ?mm }` : "", tv.length ? `{ VALUES ?mt { ${tv.join(" ")} } ?me wdt:P4983 ?mt }` : ""].filter(Boolean).join(" UNION ");
+      let rows;
+      try { rows = await wdSparql(`SELECT ?grp ?grpLabel ?mm ?mt ?tm ?tt ?itemLabel WHERE { ${br}
+        VALUES ?p { wdt:P8345 wdt:P1434 wdt:P179 } ?me ?p ?grp . ?item ?p ?grp .
+        OPTIONAL { ?item wdt:P4947 ?tm } OPTIONAL { ?item wdt:P4983 ?tt } FILTER(BOUND(?tm) || BOUND(?tt))
+        SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". } } LIMIT 8000`); }
+      catch { fails++; continue; }
+      for (const b of rows) {
+        const name = b.grpLabel?.value || "", gk = name.toLowerCase(); if (!name || /^Q\d+$/.test(name)) continue;
+        if (!groups.has(gk)) groups.set(gk, { name, mine: new Set(), items: new Map() });
+        const g = groups.get(gk); g.mine.add(b.mm ? "movie:" + b.mm.value : "tv:" + b.mt.value);
+        const t = b.tm ? "movie" : "tv", id = Number((b.tm || b.tt).value), lab = b.itemLabel?.value || "";
+        if (id) g.items.set(keyOf(t, id), { type: t, id, title: /^Q\d+$/.test(lab) ? "" : lab });
+      }
+    }
+    if (parts && fails === parts) { toast("Wikidata ist gerade überlastet oder nicht erreichbar – später nochmal versuchen."); return []; }
+    const sc = new Map();
+    for (const g of groups.values()) {
+      const n = g.mine.size, size = g.items.size; if (size < 2) continue;
+      g.items.forEach((it, k) => {
+        if (g.mine.has(k)) return;
+        const x = sc.get(k) || { it: { ...it, title: it.title || "…" }, score: 0, why: [] };
+        x.score += 6 + 2 * Math.min(n, 5) - (size > 150 ? 3 : 0);
+        if (x.why.length < 2) x.why.push(`aus „${g.name}“ – davon kennst du ${n}`);
+        sc.set(k, x);
+      });
+    }
+    return [...sc.values()];
+  },
 };
 function kdFeeder(o) {
   if (o.src === "cat" || o.src === "top") {
@@ -10469,6 +10584,7 @@ async function kdShow(keepSel) {
   const [d, prov] = await Promise.all([titleDetails(c.it.type, c.it.id).catch(() => null), titleProviders(c.it.type, c.it.id).catch(() => null)]);
   if (run !== KD.run || KD.i !== idx || KD.mode !== "card") return;
   c.d = d;
+  if (d && (!c.it.poster || !c.it.year)) c.it = { ...c.it, ...norm(d, c.it.type) };   // 4.13: z. B. 🌠 Universen kennen nur den Namen
   const dt = d?.release_date || d?.first_air_date || "";
   if (d && (!dt || dt > today())) { KD.i++; return kdShow(); }   // noch nicht erschienen → überspringen
   body.innerHTML = kdCardHTML(c, d, prov) + kdBtnsHTML();
@@ -10725,6 +10841,7 @@ const GO = {
 };
 const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
+  num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), dev: () => openDev() };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
@@ -10734,12 +10851,13 @@ function allAtGlanceHTML() {
     ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · ▦ Wand · 📊 Sammlung", "cards")}
     ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, ▦ Posterwand", "seen")}
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
+    ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     <h4>Kopfzeile</h4>
     ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
-    ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
+    ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤", "hop")}
     <h4>Im Titel-Fenster</h4>
     ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     <h4>Im Personen-Fenster</h4>
@@ -11035,6 +11153,7 @@ async function openSettings(section) {
   $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
   $("#omdbInput").value = getOmdb();
   $("#optCareerSrc").value = state.opts.careerSrc || "tmdb";
+  $("#optOmdbDays").value = String(state.opts.omdbDays ?? 30);
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
@@ -11053,6 +11172,7 @@ async function openSettings(section) {
   await showProvidersInDialog();
 }
 $("#keyChange").addEventListener("click", () => { $("#keySaved").hidden = true; $("#keyEdit").hidden = false; $("#keyInput").focus(); });
+$("#optOmdbDays").addEventListener("change", e => { state.opts.omdbDays = Number(e.target.value); saveOpts(); });
 $("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
 $("#omdbChange").addEventListener("click", () => { $("#omdbSaved").hidden = true; $("#omdbEdit").hidden = false; $("#omdbInput").focus(); });
 $("#accentPick").addEventListener("click", e => { const b = e.target.closest("[data-accent]"); if (!b) return; state.opts.accent = b.dataset.accent; saveOpts(); applyAccent(); renderLook(); });

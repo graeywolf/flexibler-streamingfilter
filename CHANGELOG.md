@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.13 – Zahlen-Filter, Universen in „Kennst du das?“, Karriere-Knopf
+- **🎚 Zahlen-Filter** (Entdecken, der ★-Knopf ersetzt die ★-Auswahl):
+  - ★ Bewertung, 📅 Erscheinungsjahr und ⏱ Laufzeit, jeweils **≥ ab**, **≤ bis** oder **= genau** – dieselbe Logik wie beim FSK-Knopf.
+  - „Genau“ heißt bei der Bewertung 7,0–7,9 und bei der Laufzeit ±10 Minuten. Bei Serien zählt die Laufzeit pro Folge.
+  - Jahr und Laufzeit auch frei eintippbar. Der Knopf zeigt, was aktiv ist (z. B. „★ 7+“, „📅≤1999“, „★=7📅⏱“). Gilt auch für „nur gesehene“.
+- **❓ Kennst du das? → 🌠 Universen:** Fragt Wikidata in Paketen nach Franchises und fiktiven Universen deiner gesehenen und angefangenen Titel und schlägt die übrigen Titel daraus vor. Je mehr du aus einem Universum kennst, desto weiter vorn („aus „Marvel Cinematic Universe“ – davon kennst du 3“).
+- **📈 Karriere-Kurve:** Der Bewertungs-Knopf ist farbig umrandet (TMDB blau, IMDb gelb, 🍅 rot). Antippen wechselt TMDB → IMDb → 🍅 und gilt danach für alle Personen. Lange auf die Kurve drücken öffnet weiterhin die Auswahl mit Erklärung. Geladen wird erst, wenn die Kurve aufgeklappt ist.
+- **🍅 OMDb-Werte länger gemerkt:** Standard jetzt 30 Tage statt 7, einstellbar in ⚙ → 🍅 IMDb & Rotten Tomatoes (7 Tage, 30 Tage, 90 Tage, 1 Jahr, immer). Es werden bis zu 2500 Titel gespeichert (vorher 400).
+- **Fehler behoben:** „📺 Wer ist wann dabei?“ ließ sich nur am unteren Rand seitlich wischen – jetzt überall im Raster.
+
 ## v4.12 – Gratis-Sammeldienst, Karriere-Kurve mit IMDb/🍅
 - **🆓 Gratis & Mediatheken als Sammeldienst** (⚙ → 📺 Meine Dienste, ganz oben):
   - Ein Haken wählt alle 18 Gratis-Dienste und Mediatheken (ARD Mediathek, ZDF, Arte, 3sat, KiKA, Funk, Pluto TV, Joyn, Netzkino, Plex, ServusTV, TELE 5, YouTube Free, Prime Video Free …). „▾ einzeln“ klappt die Liste zum Einzeln-Wählen auf.

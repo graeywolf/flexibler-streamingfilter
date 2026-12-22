@@ -5,7 +5,7 @@
 - [x] **GitHub Pages** eingeschaltet (Branch `main`, root)
   - [x] Die App als `index.html` ausliefern, alte Versionen in `archiv/`
   - [x] Web-App-Manifest, App-Symbol, Service Worker (offline, Update-Hinweis)
-  - [ ] Auf dem Handy testen: installieren, Trailer in der App, Update-Hinweis
+  - [x] Auf dem Handy testen: installieren, Trailer in der App, Update-Hinweis *(geprüft nach 4.12)*
 - [x] In den GitHub-E-Mail-Einstellungen „Keep my email addresses private“ und „Block command line pushes that expose my email“ aktivieren
 - [ ] **`.github/FUNDING.yml`** für den GitHub-Sponsor-Knopf anlegen, sobald die echten Links feststehen (Ko-fi, Buy Me a Coffee, PayPal)
 - [ ] **Impressum** prüfen, sobald die App öffentlich mit Unterstützen-Knopf angeboten wird
@@ -29,7 +29,7 @@
 
 ## Gemerkt nach 4.4.5 – für den nächsten Plan
 - [x] **Zurück-Taste (Android)** *(4.5)*: Zurück soll immer auf die zuletzt angeklickte Seite führen – auch zwischen Reitern, Unterseiten und Ansichten, nicht nur bei offenen Fenstern.
-- [ ] **🃏 Sortierung „Bekannte Gesichter“** (Name offen): Karten nach „wie gut kenne ich die Person“ sortieren – wer in mehr gesehenen Serien/Filmen vorkommt (evtl. auch nach Folgen gewichtet), steht weiter oben.
+- [ ] **🃏 Sortierung „Bekannte Gesichter“** *(Idee: Daten aus „Wer ist wann dabei“ mitnutzen)* (Name offen): Karten nach „wie gut kenne ich die Person“ sortieren – wer in mehr gesehenen Serien/Filmen vorkommt (evtl. auch nach Folgen gewichtet), steht weiter oben.
 - [x] **❓ „Kennst du das?“ – Gesehen-Liste nachpflegen** *(4.5; TMDB-Abgleich braucht keinen eigenen Schalter: gesehen ohne Sterne wird nicht abgeglichen, ↓ Merken wie sonst auch)*:
   - Große Karte (Bild, Titel, Jahr); bei Serien alle Staffeln mit Folgenzahl und Status (läuft / abgeschlossen / abgesetzt) plus **Direktlink** zum Anbieter, um den eigenen Stand nachzusehen.
   - **Serien (Skizze 2026-12):** oben ca. ⅓ Titelbild, Name, Jahre, Staffeln/Folgen, Status-Chip (abgeschlossen/läuft/abgesetzt), „heute bei …“ (Anbieter-Hinweis: unwahrscheinlich, wenn man den Dienst nie hatte) und Direktlink. Darunter Staffel-Plakate (TMDB hat eigene Plakate pro Staffel, w154 ≈ 10–20 KB) mit Jahr und Folgenzahl, antippen = gesehen; lange drücken = Kurzbeschreibung der Staffel (gibt TMDB meist auf Deutsch, keine KI nötig). Hochformat bleibt Standard.
