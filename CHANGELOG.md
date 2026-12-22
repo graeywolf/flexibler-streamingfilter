@@ -23,6 +23,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Korrekturen aus Code-Prüfung: Merkliste behält beim Neuzeichnen die Scrollposition; Bewertungsquelle aus den Einstellungen wirkt sofort im offenen Titel-Fenster.
 - **Aus der Ideenrunde (von Hilfs-Agenten vorgeschlagen und bewertet):** 📋 Filmabend-Rad aus einer eigenen Liste drehen · ↶ „✓ gesehen“ bei „Als Nächstes“ lässt sich zurücknehmen (Meldung antippen) · 📅 Kalender startet immer beim aktuellen Monat, Knopf „Heute“ nach dem Blättern, Tag mit Termin antippen hebt ihn in der Liste hervor.
 - Merkliste: Ladefehler beim Neuzeichnen lässt die alte Liste vollständig stehen.
+- 📡-Zeile auf Kacheln war nur in der Listenansicht sichtbar (beim Durchsehen der Screenshots aufgefallen, Test prüft jetzt die Sichtbarkeit).
+- Rückgängig (Korrekturen aus Code-Prüfung): Doppeltipp auf „✓ gesehen“ wird ignoriert; ↶ nimmt nur genau diese Folge zurück und lässt andere Änderungen stehen.
 
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.

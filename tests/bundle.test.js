@@ -17,6 +17,7 @@ const { start, check, finish, OUT } = require('./lib');
     check('📦 einzeln aufklappbar', await p.evaluate(() => document.querySelectorAll('.provfreeList label').length) >= 5);
     await p.evaluate(() => document.querySelector('#provList input[value="__chan"]').click()); await p.waitForTimeout(300);
     check('📦-Haken wählt alle Channels', await p.evaluate(() => { const s = new Set(dialogSelection); return bundleGroups(bundleByKey('__chan')).every(g => g.ids.some(id => s.has(id))); }));
+    await p.evaluate(() => { const d = document.querySelector('#provList').closest('details'); if (d) d.open = true; document.querySelector('#provList input[value="__chan"]').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(400);
     await p.screenshot({ path: OUT + '/bundle-settings.png' });
     await p.evaluate(() => document.querySelector('#settingsSave').click()); await p.waitForTimeout(1500);
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));

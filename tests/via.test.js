@@ -13,7 +13,7 @@ const { start, check, finish, OUT } = require('./lib');
     await p.evaluate(() => document.querySelector('#provBar [data-gkey="__free"]').click());
     await p.waitForFunction(() => document.querySelectorAll('#grid .card').length >= 10, null, { timeout: 60000 });
     await p.waitForTimeout(3000);
-    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('#grid .card')]; return { n: c.length, via: c.filter(x => x.querySelector('.via')).length, t: c.map(x => x.querySelector('.via')?.textContent).filter(Boolean).slice(0, 3).join(' | ') }; });
+    const r = await p.evaluate(() => { const c = [...document.querySelectorAll('#grid .card')]; return { n: c.length, via: c.filter(x => x.querySelector('.via')?.offsetHeight > 0).length, t: c.map(x => x.querySelector('.via')?.textContent).filter(Boolean).slice(0, 3).join(' | ') }; });
     check('mit 🆓-Filter: Kacheln nennen den Dienst', r.via >= r.n * .6, `${r.via}/${r.n} – ${r.t}`);
     await p.screenshot({ path: OUT + '/via.png' });
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
