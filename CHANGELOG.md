@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **☆ Merkliste ruhiger:** „Neu bei …“ steht nicht mehr auf den Postern, nur noch unter 🔔. „Nicht mehr bei …“ bleibt als kleine Zeile.
+- **👤 Personen-Fenster:** Sonnensystem links, Pfad daneben, Karriere ganz rechts – immer in einer eigenen Zeile.
 - **🗺 Nebelkarte** (🎲-Menü und Statistik): deine gesehenen Filme als Karte aus Genre × Jahrzehnt. Bekanntes Gebiet ist frei, über Lücken liegt Nebel. Antippen deckt die bekanntesten Filme dort auf, 🔦 springt zu Lücken neben gut bekanntem Gebiet.
 - **⚖️ Geschmacks-Waage** (Statistik): zwei gesehene Titel vergleichen, daraus wächst eine Rangliste. Auch als Sortierung in „Gesehen“.
 - **🗂 Kartendecks:** Sammelkarten → „🗂 Decks“: fertige Stapel nach Kategorie und eigene Decks, mit dem Finger durchblättern. Auch die große Karte lässt sich wischen.
