@@ -75,7 +75,10 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln (auch aus deinen Listen), Merkmale und Themen mit ★/⊘ gewichten, unter dem Poster 🔥 stark/schwach, Vorschläge mit ＋/− sortieren. Lange auf einen Titel oder eine Person drücken zeigt mehr |
 | 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Antippen zeigt die bekanntesten Filme dort |
 | ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
-| 🌿 Rezeptbuch | in ⚗️ oben rechts: 1. Tipp = notieren, 2. Tipp = nachschlagen |
+| 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
+| 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Genauer“ = heller/dunkler/blasser |
+| 🏛 Kinofoyer | beim Öffnen: Tür antippen = Vorschläge, daneben tippen = weg · aus: ⚙ → 🧫 Experimente |
+| 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
 | 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. Hoch = weiter, seitlich = umsehen, halten = Titel |

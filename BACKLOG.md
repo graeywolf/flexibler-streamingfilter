@@ -69,9 +69,14 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 52 | live (4.20) | ⚗️ Stärke der Mischung per Zufall (1, 2 + 1, je 2 Merkmale), kein Haken | wechselt bei jedem Mischen |
 | 56 | live (4.20) | 📅 Zeitstrahl: Jahrzehnt antippen, relative Lücken | 50–20–50 → Mitte |
 | 57 | live (4.20) | 🃏 Hauptfiguren: Szene ohne Schriftzug statt Titelbild; „Nur meine Karten“ | tests/lauf5.test.js |
-| 58 | Idee, Besitzer entscheidet | 🖼 Kartenbild selbst wählen („anderes Bild“) und Auswahl als Datei exportieren → feste Liste im Repository | – |
-| 59 | Idee, Besitzer entscheidet | 🃏 Serienkarten: Figurenbild von TVmaze (kein Schlüssel, vom Browser abrufbar; Stichprobe 9 Serien: 54 von 54 Hauptrollen mit Bild). Vorher Lizenz und Quellenangabe prüfen | – |
-| 60 | erst überlegen, nichts bauen | ✨ Bewegungs-Effekte aus einer Vorlage des Besitzers (33 Stück, 1–19 angekommen). Favoriten: gleitende Markierung, Poster fliegt in die Merkliste, Zähler rollt, Liste wird Raster, Ladekreis | gemeinsam auswählen |
+| 58 | live (4.21) | 🖼 Kartenbild selbst wählen und Auswahl als Datei exportieren → `CARD_FIX` in index.html | tests/lauf6.test.js |
+| 59 | live (4.21) | 🃏 Serienkarten: Figurenbild von TVmaze (CC BY-SA, Quelle verlinkt) | tests/lauf6.test.js |
+| 60 | live (4.21) | ✨ Bewegungs-Effekte: Nr. 2, 5, 6, 7, 14, 15, 17, 18, 19 der Vorlage; 20–33 fehlen noch | tests/lauf6.test.js |
+| 61 | live (4.21) | 🎨 Farbsuche mit Pixel-Feld | tests/lauf6.test.js |
+| 62 | live (4.21) | 🏛 Kinofoyer beim Öffnen (Besitzer testet, evtl. wieder raus) | tests/lauf6.test.js |
+| 63 | live (4.21) | 🌿 Rezeptbuch: Öffnen und Eintragen getrennt, Entfernen sichtbar | tests/lauf5.test.js |
+| 64 | später (Besitzer) | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Besitzer entscheidet |
+| 65 | Idee, bevorzugt vor Neuem | 🌌 Titel-Universum ausbauen: alle gesehenen Titel statt 60/120 | Ladezeit und Flüssigkeit vorher messen |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
