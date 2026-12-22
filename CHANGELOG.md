@@ -5,7 +5,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## Unveröffentlicht (Beta)
+## v4.21 – Farbsuche, Kinofoyer und Bewegungen
 - **🎨 Farbsuche** (🎲-Menü): Farbe auf dem Regenbogen wählen, oben landen die Titel mit den passendsten Postern. „Genauer“ klappt ein Pixel-Feld für hell/dunkel und blass/kräftig auf. Die Farben berechnet das Handy selbst.
 - **🏛 Kinofoyer:** Startbild beim Öffnen, passend zu Tages- und Jahreszeit, mit drei Türen zu Vorschlägen. Ein Tipp daneben und es ist weg. Abschaltbar im Foyer selbst und in ⚙ → 🧫 Experimente.
 - **📺 Serienkarten:** Bild der Figur von TVmaze (CC BY-SA, Quelle steht auf der Karte und unten in der App). Gesendet wird nur die IMDb-Nummer der Serie. Abschaltbar in ⚙ → 🃏 Sammelkarten.
