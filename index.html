@@ -801,7 +801,7 @@
   .dback { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
   #strmDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000; overflow: hidden; } #strmBox { height: 100%; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; }
   #strmBox section { position: relative; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; user-select: none; -webkit-user-select: none; } .stpan { height: 100%; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; } .stpan img { display: block; height: 100%; width: auto; min-width: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity .5s; } .stpan img.in { opacity: 1; }
-  #strmDlg .stt { position: absolute; left: 0; right: 76px; bottom: 0; padding: 60px 18px 56px; pointer-events: none; text-shadow: 0 2px 10px #000; } #strmDlg .stt b { display: block; font-size: 25px; line-height: 1.15; } #strmDlg .stt span { display: block; font-size: 13.5px; margin-top: 4px; opacity: .92; } .stload { height: 100%; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); }
+  #strmDlg .stt { white-space: normal; border-radius: 0; font-weight: 400; position: absolute; left: 0; right: 76px; bottom: 0; padding: 60px 18px 56px; pointer-events: none; text-shadow: 0 2px 10px #000; } #strmDlg .stt b { display: block; font-size: 25px; line-height: 1.15; } #strmDlg .stt span { display: block; font-size: 13.5px; margin-top: 4px; opacity: .92; } .stload { height: 100%; display: grid; place-items: center; padding: 30px; text-align: center; color: var(--muted); }
   #strmDlg .stt.on b::after { content: " ›"; } #strmDlg .stt.on { pointer-events: auto; cursor: pointer; } #strmBare { position: absolute; right: 17px; bottom: 8px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; box-shadow: none; opacity: .45; filter: drop-shadow(0 0 2px #000); z-index: 2; }
   #strmDlg.bare > :not(#strmBox):not(#strmBare):not(#toast):not(#spur) { display: none !important; } #strmDlg.bare #strmBare { opacity: .32; }
   .stbtn { position: absolute; right: 12px; bottom: 60px; display: flex; flex-direction: column; gap: 12px; } .stbtn button { width: 54px; height: 54px; padding: 0; border-radius: 50%; font-size: 19px; line-height: 1; background: #0009; color: #fff; border-color: #fff4; } .stbtn small { display: block; font-size: 9.5px; margin-top: 2px; } .sttop { position: absolute; top: 12px; right: 12px; background: #0009; } .sthint { position: absolute; left: 0; right: 0; bottom: 14px; text-align: center; font-size: 12px; color: #fffc; text-shadow: 0 1px 6px #000; pointer-events: none; }
@@ -838,7 +838,8 @@
   /* Lauf 6: Farbsuche */
   .decide button[data-dec="col"] { background: linear-gradient(120deg, #a8324a, #b8862b 35%, #2c8a5b 65%, #3558a8); border: 0; } .decide button[data-dec="col"] small { color: #ffffffdd; }
   #colDlg { --cq: #c33; } #colDlg .dlg { background: radial-gradient(120% 320px at 50% 0, color-mix(in srgb, var(--cq) 34%, transparent), transparent 75%); transition: background .3s; }
-  .cqtop { position: sticky; top: -18px; z-index: 3; margin: 0 -18px; padding: 10px 18px 8px; background: color-mix(in srgb, var(--card) 90%, var(--cq)); } .cqtop b { font-size: 16px; }
+  #colDlg { overflow: hidden; } #colDlg .dlg { display: flex; flex-direction: column; height: calc(100dvh - 70px); box-sizing: border-box; } #colDlg .dlg > * { flex: none; } #colDlg #cqScroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; margin: 8px -6px 0; padding: 0 6px 10px; }
+  .cqtop { padding: 4px 0 0; } #cqN { display: inline-block; min-height: 1.2em; } #cqFine { position: relative; } #cqReset { position: absolute; right: 0; top: -5px; } #cqReset[disabled] { visibility: hidden; } .cqh { grid-column: 1/-1; font-size: 12.5px; color: var(--muted); padding: 4px 0 0; } #cqGrid.wait { opacity: .55; } #cqGrid { transition: opacity .15s; } .cqsk { aspect-ratio: 2/3; border-radius: 10px; background: #ffffff0d; } .cqtop b { font-size: 16px; }
   #cqHue { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 8px 0; border-radius: 999px; border: 0; padding: 0; background: linear-gradient(90deg, #e33, #e93 8.3%, #ed3 16.6%, #9d3 25%, #3c4 33.3%, #3c9 41.6%, #3cc 50%, #39d 58.3%, #35d 66.6%, #83d 75%, #d3c 83.3%, #d37 91.6%, #e33); }
   #cqHue::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; border-radius: 50%; background: var(--cq); border: 4px solid #fff; box-shadow: 0 2px 10px #000a; } #cqHue::-moz-range-thumb { width: 32px; height: 32px; border-radius: 50%; background: var(--cq); border: 4px solid #fff; }
   #cqDot { display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: -5px; border-radius: 50%; background: var(--cq); border: 2px solid #fff; box-sizing: border-box; } #cqFine { margin-top: 8px; } #cqFine summary { font-size: 13px; color: var(--muted); padding: 4px 0; cursor: pointer; } #cqPix { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin: 6px 0; touch-action: none; } #cqPix button { height: 25px; min-height: 0; padding: 0; border: 0; border-radius: 3px; box-shadow: none; } #cqPix button.on { outline: 3px solid #fff; z-index: 1; position: relative; }
@@ -865,6 +866,12 @@
   .cscene.tall { aspect-ratio: 5/4; }
   .csrc { display: block; text-align: right; font-size: 10.5px; color: var(--muted); margin: -4px 2px 6px; } #cPk { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; } #cPk[hidden] { display: none; } #cPk span { min-width: 92px; text-align: center; font-size: 13px; }
   .cpl { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); } .cpl i { flex: 0 0 64px; height: 40px; border-radius: 6px; background: #1f2430 center 20%/cover no-repeat; } .cpl div { flex: 1; min-width: 0; font-size: 13px; overflow-wrap: anywhere; } .cpl small { display: block; color: var(--muted); font-size: 11px; }
+  .stpan { touch-action: pan-x pan-y; } #strmBox.zo section::before { content: ""; position: absolute; inset: -30px; background: var(--bg, none) center/cover; filter: blur(22px) brightness(.4); } #strmBox.zo .stpan { position: relative; display: flex; align-items: center; } #strmBox.zo .stpan img { flex: none; min-width: 0; margin: 0 auto; height: calc(min(100vw * var(--r, .5625), 100%) * (1 - var(--z, 0)) + 100% * var(--z, 0)); }
+  #strmBox.rot .stpan { overflow: hidden; } #strmBox.rot .stpan img { position: absolute; left: 50%; top: 50%; width: 100dvh; height: 100vw; object-fit: contain; transform: translate(-50%, -50%) rotate(90deg); }
+  #strmFull { position: absolute; left: 8px; bottom: 8px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; box-shadow: none; opacity: .6; filter: drop-shadow(0 0 2px #000); z-index: 2; } #strmDlg .sthint { left: 54px; right: 66px; bottom: 12px; line-height: 1.3; }
+  .stbtn .ic { display: block; font-style: normal; } .stbtn .ic.blink { animation: blink .7s ease-in-out; } .stbtn button.on { background: color-mix(in srgb, var(--good) 45%, #000a); border-color: var(--good); }
+  .duelsrc { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; } .duelsrc button { font-size: 12.5px; padding: 6px 11px; border-radius: 999px; } .duelsrc button small { opacity: .7; } .duell { font-size: 12px; color: var(--muted); margin: 8px 0 2px; }
+  #spWorld.far .spl { display: none; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1900,9 +1907,10 @@
 </dialog>
 <dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div>
   <label class="tog sttop"><input type="checkbox" id="strmMine"> nur meine Dienste</label>
-  <div class="stbtn"><button data-st="tell" title="Titel lüften">👁<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
+  <div class="stbtn"><button data-st="seen" title="Gesehen"><i class="ic">👁</i><small>gesehen</small></button><button data-st="tell" title="Titel lüften">🏷<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
   <button id="strmBare" aria-label="Knöpfe aus- und einblenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg></button>
-  <div class="sthint" data-ex="graph">hoch = weiter · seitlich = umsehen · halten = Titel</div></dialog>
+  <button id="strmFull" aria-label="Ganzes Bild, quer oder groß"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h5M20 9V5h-5M4 15v4h5M20 15v4h-5"/></svg></button>
+  <div class="sthint" data-ex="graph">hoch = weiter · seitlich = umsehen · halten = Titel · zwei Finger = ganzes Bild</div></dialog>
 <dialog id="recDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🌿 Rezeptbuch</h2><div id="recBody"></div></div></dialog>
 <dialog id="fogDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🗺 Nebelkarte</h2>
   <div class="fogtop"><span id="fogPct"></span><button class="small" id="fogTip" data-help="Springt zu einer Lücke direkt neben gut bekanntem Gebiet. Nochmal antippen = die nächste.">🔦 Zeig mir eine Lücke</button></div>
@@ -1914,8 +1922,8 @@
 <dialog id="colDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎨 Farbsuche</h2>
   <div class="help" data-ex="graph">Zieh den Punkt über den Regenbogen. Oben landen die Titel, deren Poster am stärksten in dieser Farbe leuchten.</div>
   <div class="cqtop"><i id="cqDot"></i><b id="cqName"></b> <span class="note" id="cqN"></span><input type="range" id="cqHue" min="0" max="355" step="5" aria-label="Farbe"><div class="cqrow"><button class="small" data-cq="dark" title="Dunkle Poster">⚫</button><button class="small" data-cq="light" title="Helle Poster">⚪</button><button class="small" data-cq="rnd">🎲 Zufall</button><label class="tog"><input type="checkbox" id="cqMine"> nur meine Dienste</label></div>
-  <details id="cqFine"><summary>🎚 Genauer: heller, dunkler, blasser</summary><div id="cqPix" role="group" aria-label="Farbton genauer wählen"></div><button class="small" id="cqReset" hidden>↺ wieder alle Töne</button></details></div>
-  <div id="cqGrid"></div><button id="cqMore">Mehr Poster mischen</button></div></dialog>
+  <details id="cqFine"><summary>🎚 Heller, dunkler, blasser</summary><div id="cqPix" role="group" aria-label="Farbton genauer wählen"></div><button class="small" id="cqReset" disabled>↺ alle Töne</button></details></div>
+  <div id="cqScroll"><div id="cqGrid"></div><button id="cqMore">Mehr Poster mischen</button></div></div></dialog>
 <dialog id="foyDlg"><div class="foy" id="foyBox"></div></dialog>
 <dialog id="feelItDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="feelItBody"></div></div></dialog>
 <dialog id="feelPickDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>＋ Titel dazu</h2><div id="feelPickBody"></div>
@@ -2167,7 +2175,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.21";
+const VERSION = "4.22";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -9078,7 +9086,7 @@ $("#decideDlg").addEventListener("click", e => {
 const ST = { l: [], used: new Set(), pages: {}, busy: false, run: 0, obs: null, fail: 0 };
 function openStrm() {
   ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
-  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmMore();
+  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmMore();
 }
 async function strmMore() {
   if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected.length; let got = [];
@@ -9105,9 +9113,17 @@ async function strmLoad(i) {
   if (!x.img) { try { const r = await titleImages(x.it.type, x.it.id), l = r.scenes.filter(p => p !== x.it.backdrop).slice(0, 14); x.img = shuffle(l)[0] || x.it.backdrop; } catch { x.img = x.it.backdrop; } }
   if (!sec.isConnected || !x.on) return; const im = new Image(); im.alt = "Szenenbild"; im.draggable = false;
   im.onload = () => { const p = sec.firstChild; p.scrollLeft = (p.scrollWidth - p.clientWidth) / 2; im.classList.add("in"); };
+  im.addEventListener("load", () => im.style.setProperty("--r", im.naturalHeight / im.naturalWidth)); sec.style.setProperty("--bg", `url("${IMG}w300${x.img}")`);
   im.src = IMG + imgSz("w1280") + x.img; sec.firstChild.replaceChildren(im);
 }
 const strmCur = () => ST.l[ST.i || 0];
+// Bildgröße im Strom: z = 1 füllt den Schirm, z = 0 zeigt das ganze Bild; rot = quer gedreht über den ganzen Schirm
+function strmZoom(z, rot = false) {
+  const box = $("#strmBox"), ps = $$("#strmBox .stpan").filter(p => p.firstChild), c = ps.map(p => (p.scrollLeft + p.clientWidth / 2) / (p.scrollWidth || 1));
+  ST.z = z = Math.max(0, Math.min(1, z)); ST.rot = rot; box.classList.toggle("zo", z < 1 || rot); box.classList.toggle("rot", rot); box.style.setProperty("--z", z.toFixed(3));
+  ps.forEach((p, i) => p.scrollLeft = c[i] * p.scrollWidth - p.clientWidth / 2);
+}
+const strmKeep = () => { state.opts.strmZ = ST.z; state.opts.strmRot = ST.rot; saveOpts(); };
 function strmReveal(i) {
   const x = ST.l[i], el = $(`#strmBox section[data-i="${i}"] .stt`); if (!x || !el || x.open) return; x.open = true; buzz(20);
   const it = x.it, w = watch[x.k];
@@ -9115,14 +9131,22 @@ function strmReveal(i) {
   if (!isRM()) el.animate([{ filter: "blur(14px)", opacity: 0, letterSpacing: ".25em" }, { filter: "blur(0)", opacity: 1, letterSpacing: "0" }], { duration: 480, easing: "ease-out" });
   titleProviders(it.type, it.id).then(p => { const m = uniqGroups(mineOf(p)); if (m.length && el.isConnected) el.insertAdjacentHTML("beforeend", `<span>▶ ${esc(namesOf(m))}</span>`); }).catch(() => {});
 }
-const strmStar = () => { const x = strmCur(), b = $('#strmDlg [data-st="mark"]'); b.firstChild.textContent = x && watch[x.k] ? "★" : "☆"; b.querySelector("small").textContent = x && watch[x.k] ? "gemerkt" : "merken"; };
+const strmStar = () => { const x = strmCur(), sb = $('#strmDlg [data-st="seen"]'); sb.classList.toggle("on", !!(x && seen[x.k])); const b = $('#strmDlg [data-st="mark"]'); b.firstChild.textContent = x && watch[x.k] ? "★" : "☆"; b.querySelector("small").textContent = x && watch[x.k] ? "gemerkt" : "merken"; };
 let stHeld = false;
 const strmOpen = i => { const x = ST.l[i]; if (x) openDetail(x.it.type, x.it.id); };
 $("#strmDlg").addEventListener("click", e => {
+  if (e.target.closest("#strmFull")) { if (ST.rot) strmZoom(1); else if (ST.z < .5) strmZoom(0, true); else strmZoom(0); strmKeep(); buzz(8); if (ST.rot) toast("↻ Quer – Handy drehen"); return; }
   if (e.target.closest("#strmBare")) { state.opts.strmBare = $("#strmDlg").classList.toggle("bare"); saveOpts(); buzz(8); return; }
   const tt = e.target.closest(".stt.on"); if (tt) { if (!stHeld) strmOpen(Number(tt.parentElement.dataset.i)); return; }
   const b = e.target.closest("[data-st]"); if (!b) return; const x = strmCur(); if (!x) return;
   if (b.dataset.st === "tell") strmReveal(ST.i || 0);
+  if (b.dataset.st === "seen") {
+    strmReveal(ST.i || 0); const ic = b.querySelector(".ic"); if (!isRM()) { ic.classList.remove("blink"); void ic.offsetWidth; ic.classList.add("blink"); }
+    const put = () => { saveSeen(); saveWatch(); updateCounts(); if (["watch", "seen"].includes(state.view)) dirty = true; strmStar(); };
+    if (seen[x.k]) { toast(`👁 „${x.it.title}“ ist schon als gesehen markiert`); return; }
+    const w0 = watch[x.k]; markSeenQuick(x.it, null, true); put();
+    toastUndo(`👁 „${x.it.title}“ als gesehen nachgetragen`, () => { delete seen[x.k]; if (w0) watch[x.k] = w0; put(); });
+  }
   if (b.dataset.st === "open") openDetail(x.it.type, x.it.id);
   if (b.dataset.st === "mark") {
     strmReveal(ST.i || 0); if (watch[x.k]) { toast(`★ „${x.it.title}“ steht schon auf deiner Merkliste`); return; }
@@ -9132,11 +9156,20 @@ $("#strmDlg").addEventListener("click", e => {
 });
 $("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.checked; saveOpts(); ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; strmMore(); });
 (() => {
-  let tm = null, x0 = 0, y0 = 0; const box = $("#strmBox"), stop = () => clearTimeout(tm);
+  let tm = null, x0 = 0, y0 = 0, d0 = 0, z0 = 1, tap = 0, two = false; const box = $("#strmBox"), stop = () => clearTimeout(tm);
+  const gap = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  box.addEventListener("touchstart", e => { if (e.touches.length === 1) two = false; if (e.touches.length === 2) { stop(); two = true; if (ST.rot) strmZoom(0); d0 = gap(e.touches); z0 = ST.z; e.preventDefault(); } }, { passive: false });
+  box.addEventListener("touchmove", e => { if (e.touches.length !== 2 || !d0) return; if (e.cancelable) e.preventDefault(); strmZoom(z0 + Math.log2(gap(e.touches) / d0) * .9); }, { passive: false });
+  box.addEventListener("touchend", e => { if (d0 && e.touches.length < 2) { d0 = 0; if (ST.z < .08) strmZoom(0); if (ST.z > .92) strmZoom(1); strmKeep(); } });
+  box.addEventListener("pointerup", e => {   // Doppeltipp: ganzes Bild ↔ groß
+    if (two || stHeld || e.target.closest(".stt.on") || Math.hypot(e.clientX - x0, e.clientY - y0) > 10) { tap = 0; return; }
+    if (Date.now() - tap < 300) { tap = 0; strmZoom(ST.z > .5 && !ST.rot ? 0 : 1); strmKeep(); buzz(8); } else tap = Date.now();
+  });
   box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); stHeld = false; if (s) tm = setTimeout(() => { stHeld = true; const i = Number(s.dataset.i); if (e.target.closest(".stt.on")) { buzz(15); strmOpen(i); } else strmReveal(i); }, 380); });
   box.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
   ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", stop, true); box.addEventListener("contextmenu", e => e.preventDefault());
 })();
+$("#detail").addEventListener("close", () => { if ($("#strmDlg").open) strmStar(); });
 $("#strmDlg").addEventListener("close", () => setTimeout(() => { if (!$("#strmDlg").open && !trail.some(t => t.d === "strmDlg")) { ST.run++; ST.l = []; $("#strmBox").innerHTML = ""; } }, 50));
 
 // ⚗️ Titel-Alchemie: Themen des einen × Genres des anderen Titels, in beide Richtungen. Feste, nachvollziehbare Punkte – kein Lernen.
@@ -9965,32 +9998,50 @@ $("#deckPickDlg").addEventListener("close", deckRef);
 
 // ⚔️ Film-Duell: K.-o.-Runden mit der Merkliste
 let duel = null;
-const ROUND_NAMES = { 2: "Finale", 4: "Halbfinale", 8: "Viertelfinale", 16: "Achtelfinale" };
+const ROUND_NAMES = { 2: "Finale", 4: "Halbfinale", 8: "Viertelfinale", 16: "Achtelfinale", 32: "Sechzehntelfinale" };
+const animeW = d => isAnimeIt((d?.genres || []).map(g => g.id), d?.original_language);
 async function openDuel() {
   $("#duelDlg").showModal();
-  const body = $("#duelBody");
-  const all = Object.values(watch).filter(w => !seen[keyOf(w.type, w.id)]);
+  const body = $("#duelBody"), all = Object.values(watch).filter(w => !seen[keyOf(w.type, w.id)]), run = {}; body._run = run;
   if (all.length < 2) { body.innerHTML = `<p class="help">Für ein Duell brauchst du mindestens 2 Titel auf der Merkliste.</p>`; return; }
-  const onlyMine = state.opts.duelMine !== false, type = state.opts.duelType || "all";
+  const o = state.opts, src = o.duelSrc = { list: "", g: [], ...(o.duelSrc || {}) }, own = lists.filter(l => all.some(w => (w.lists || []).includes(l.id)));
+  if (!own.some(l => l.id === src.list)) src.list = "";
+  const size = () => o.duelSize || 16; let infos = null, dets = null, more = false;
   body.innerHTML = `<div data-ex="graph" class="help">Zwei Titel treten gegeneinander an – du tippst, was du lieber schauen willst. Bis einer übrig bleibt.</div>
-    <div class="nopts"><div class="seg" id="duelType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small ${type === k ? "on" : ""}" data-dt="${k}">${l}</button>`).join("")}</div>
-    <label class="tog"><input type="checkbox" id="duelMine" ${onlyMine ? "checked" : ""}> nur auf meinen Diensten</label></div>
-    <div class="help" id="duelInfo">Prüfe Verfügbarkeit …</div><button class="on" id="duelStart" disabled style="width:100%;margin-top:6px">⚔️ Los geht's</button>`;
-  const infos = await pool(all, 8, w => titleProviders(w.type, w.id));
-  const pick = () => {
-    const t = state.opts.duelType || "all", mine = state.opts.duelMine !== false;
-    return all.map((w, i) => ({ w, info: infos[i] })).filter(x => (t === "all" || x.w.type === t) && (!mine || mineOf(x.info).length));
+    <div class="nopts"><div class="seg" id="duelType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small" data-dt="${k}">${l}</button>`).join("")}</div>
+    <label class="tog"><input type="checkbox" id="duelMine" ${o.duelMine !== false ? "checked" : ""}> nur auf meinen Diensten</label></div>
+    <div id="duelSrc"></div>
+    <div class="nopts"><span class="duell" style="margin:0">Teilnehmer</span><div class="seg" id="duelSize">${[4, 8, 16, 32].map(n => `<button class="small" data-dn="${n}">${n}</button>`).join("")}</div></div>
+    <div class="help" id="duelInfo"></div><button class="on" id="duelStart" disabled style="width:100%;margin-top:6px">⚔️ Los geht's</button>`;
+  const names = i => dets?.[i] ? [...(animeW(dets[i]) ? ["🎌 Anime"] : []), ...(dets[i].genres || []).map(g => g.name)] : [];
+  // ohne = Filter, der beim Zählen nicht mitgilt (damit die Zahl am Knopf zeigt, was er bringen würde)
+  const pick = ohne => all.map((w, i) => ({ w, i, info: infos?.[i] })).filter(x => (!o.duelType || o.duelType === "all" || x.w.type === o.duelType) && (o.duelMine === false || mineOf(x.info).length)
+    && (ohne === "list" || !src.list || (x.w.lists || []).includes(src.list)) && (ohne === "g" || !src.g.length || names(x.i).some(n => src.g.includes(n))));
+  const upd = () => {
+    if (body._run !== run || !$("#duelSrc")) return;
+    $$("#duelType button").forEach(b => b.classList.toggle("on", b.dataset.dt === (o.duelType || "all"))); $$("#duelSize button").forEach(b => b.classList.toggle("on", Number(b.dataset.dn) === size()));
+    const L = pick("list"), cnt = new Map(); pick("g").forEach(x => names(x.i).forEach(n => cnt.set(n, (cnt.get(n) || 0) + 1))); src.g.forEach(n => cnt.has(n) || cnt.set(n, 0));
+    const gs = [...cnt].sort((a, b) => (b[0] === "🎌 Anime") - (a[0] === "🎌 Anime") || b[1] - a[1]), top = more ? gs : gs.filter((g, i) => i < 9 || src.g.includes(g[0]));
+    $("#duelSrc").innerHTML = (own.length ? `<div class="duell">Aus welcher Merkliste?</div><div class="duelsrc">${[["", "★ Ganze Merkliste", L.length], ...own.map(l => [l.id, l.name, L.filter(x => (x.w.lists || []).includes(l.id)).length])].map(([id, n, c]) => `<button data-dl="${esc(id)}" class="${src.list === id ? "on" : ""}">${esc(n)}${infos ? ` <small>${c}</small>` : ""}</button>`).join("")}</div>` : "")
+      + `<div class="duell">Nur bestimmte Arten? <span class="note">(mehrere = eins davon reicht)</span></div><div class="duelsrc">${dets ? `<button data-dg="" class="${src.g.length ? "" : "on"}">Alle</button>` + top.map(([n, c]) => `<button data-dg="${esc(n)}" class="${src.g.includes(n) ? "on" : ""}">${esc(n)} <small>${c}</small></button>`).join("") + (top.length < gs.length ? `<button data-dm>mehr …</button>` : "") : `<span class="note">Lade Genres …</span>`}</div>`;
+    const ready = infos && (dets || !src.g.length), n = ready ? pick().length : 0;
+    $("#duelInfo").innerHTML = !ready ? "Prüfe Verfügbarkeit …" : n >= 2 ? `<b>${n}</b> Titel passen${n > size() ? ` – <b>${size()}</b> davon werden ausgelost` : ""}.` : "Zu wenige Titel – Auswahl lockern."; $("#duelStart").disabled = n < 2;
   };
-  const upd = () => { const n = pick().length; $("#duelInfo").innerHTML = n >= 2 ? `<b>${n}</b> Titel im Rennen${n > 16 ? " – 16 davon werden ausgelost" : ""}.` : "Zu wenige Titel – Filter lockern."; $("#duelStart").disabled = n < 2; };
-  upd();
   body.onclick = e => {
-    const t = e.target.closest("[data-dt]"); if (t) { state.opts.duelType = t.dataset.dt; saveOpts(); $$("#duelType button").forEach(b => b.classList.toggle("on", b === t)); upd(); }
-    if (e.target.id === "duelStart") startDuel(pick());
+    const t = e.target.closest("[data-dt], [data-dn], [data-dl], [data-dg], [data-dm]");
+    if (t) {
+      const d = t.dataset; if (d.dt) o.duelType = d.dt; if (d.dn) o.duelSize = Number(d.dn); if (d.dl != null) src.list = d.dl; if (d.dm != null) more = true;
+      if (d.dg != null) src.g = !d.dg ? [] : src.g.includes(d.dg) ? src.g.filter(x => x !== d.dg) : [...src.g, d.dg];
+      saveOpts(); upd();
+    }
+    if (e.target.id === "duelStart") startDuel(pick(), size());
   };
-  $("#duelMine").onchange = e => { state.opts.duelMine = e.target.checked; saveOpts(); upd(); };
+  $("#duelMine").onchange = e => { o.duelMine = e.target.checked; saveOpts(); upd(); };
+  upd(); infos = await pool(all, 8, w => titleProviders(w.type, w.id).catch(() => null)); upd();
+  dets = await pool(all, 8, w => body._run === run ? titleDetails(w.type, w.id).catch(() => null) : null); if (!duel) upd();
 }
-function startDuel(list) {
-  const pool_ = [...list].sort(() => Math.random() - .5).slice(0, 16);
+function startDuel(list, size = 16) {
+  $("#duelBody")._run = null; const pool_ = shuffle([...list]).slice(0, size);
   duel = { round: pool_, next: [], i: 0, path: [], total: pool_.length - 1, done: 0 };
   renderDuel();
 }
@@ -10041,7 +10092,7 @@ function duelWinner(x) {
     else { $("#duelDlg").close(); openDetail(x.w.type, x.w.id); }
   };
 }
-$("#duelDlg").addEventListener("close", () => { if (!$("#duelDlg").open) duel = null; });
+$("#duelDlg").addEventListener("close", () => { if (!$("#duelDlg").open) { duel = null; $("#duelBody")._run = null; } });
 
 // 🍿 Filmabend: mehrere Leute, Lieblings-Kategorien + No-Gos (+ optional Lieblingsschauspieler) → Schnittmenge
 // Nutzt die App-Kategorien (inkl. eigener & Stichwort-Kategorien). Serien haben bei TMDB kein Horror-Genre → Stichwort „horror“.
@@ -10208,7 +10259,7 @@ async function findNight(more) {
 const SP = { nodes: [], links: [], byId: new Map(), raf: 0, cam: { x: 0, y: 0, s: 1 }, W: 360, H: 600, o: {}, calm: 0, drag: null, ptrs: new Map(), follow: null };
 function spOpen(title, o = {}) {
   spStop(); const prev = SP.o; SP.o = {}; prev.onClose?.();
-  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.calm = 0; SP.follow = null;
+  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.many = false; SP.calm = 0; SP.follow = null;
   $("#spNodes").innerHTML = ""; $("#spLinks").innerHTML = ""; $("#spPop").hidden = true; $("#spFoot").innerHTML = ""; $("#spChips").innerHTML = ""; $("#spTools").innerHTML = "";
   $("#spTitle").textContent = title; $("#spStatus").textContent = ""; $("#spStatus").hidden = false;
   $("#spaceDlg").dataset.mode = o.mode || "";
@@ -10218,7 +10269,7 @@ function spOpen(title, o = {}) {
 }
 function spCam(ease) {
   const w = $("#spWorld");
-  w.classList.toggle("ease", !!ease);
+  w.classList.toggle("ease", !!ease); w.classList.toggle("far", !!SP.many && SP.cam.s < .75);
   w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`;
 }
 // n: {id, x, y, r, html, cls, m?, fixed?, g? (eigene Schwerkraft), q? (Abstoßung)}
@@ -10728,7 +10779,8 @@ $("#btnGalaxy").addEventListener("click", openGalaxy);
 // Cluster bilden sich von selbst („Nolan-Welt“), ungesehene Titel deiner Lieblingsleute leuchten als Tipp.
 let castIdx = store.get("su_castidx", {});
 let uni = null;
-function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 600) ks.slice(0, ks.length - 600).forEach(k => delete castIdx[k]); store.set("su_castidx", castIdx); }
+function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 1000) ks.slice(0, ks.length - 1000).forEach(k => delete castIdx[k]); store.set("su_castidx", castIdx); }
+const UNI_ALL = 600;   // mehr wird am Handy zäh
 async function openUniverse() {
   const me = uni = { cap: state.opts.uniCap || 60, labels: [], ty: state.type || "all" };
   spOpen("🌌 Titel-Universum", { mode: "uni", grav: .0012, rep: 5.5, pad: 34, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
@@ -10739,7 +10791,7 @@ async function uniBuild(me) {
   const all = Object.values(seen).filter(s => me.ty === "all" || s.type === me.ty)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0));
   const items = all.slice(0, me.cap).map(s => ({ k: keyOf(s.type, s.id), type: s.type, id: s.id, title: s.title, poster: s.poster, year: s.year, rating: s.rating || 0 }));
-  $("#spChips").innerHTML = [["all", "Alle"], ["movie", "🎬 Filme"], ["tv", "📺 Serien"]].map(([v, l]) => `<button class="${me.ty === v ? "on" : ""}" data-spa="utype" data-v="${v}">${l}</button>`).join("") + [60, 120].map(c => `<button class="${me.cap === c ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : "bis 120"}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
+  $("#spChips").innerHTML = [["all", "Alle"], ["movie", "🎬 Filme"], ["tv", "📺 Serien"]].map(([v, l]) => `<button class="${me.ty === v ? "on" : ""}" data-spa="utype" data-v="${v}">${l}</button>`).join("") + [60, 120, ...(all.length > 120 ? [UNI_ALL] : [])].map(c => `<button class="${me.cap === c || c === 60 && me.cap === UNI_ALL && all.length <= 120 ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : c === 120 ? "bis 120" : all.length > c ? `beste ${c}` : `alle ${all.length}`}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
   $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
   if (items.length < 3) { $("#spStatus").textContent = "Markiere ein paar mehr Titel als gesehen – dann entsteht hier dein Universum."; return; }
   const todo = items.filter(t => !castIdx[t.k]); let done = 0;
@@ -10771,7 +10823,8 @@ async function uniBuild(me) {
   me.hubs = [...who.values()].filter(p => p.ts.length >= 3).sort((a, b) => b.ts.length - a.ts.length).slice(0, 8);
   me.labels = [];
   $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join(""));
-  spSettle(220); spFit(16, 1.3); spKick();
+  const many = SP.many = items.length > 150; SP.o.gy = many ? .3 : undefined;
+  spSettle(many ? 160 : 220); spFit(16, 1.3); if (many) spStop(); else spKick();   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
   const lone = items.filter(t => !deg.get(t.k)).length;
   $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · Linien = gemeinsame Schauspieler oder Regie · ${lone ? `${lone} ohne Verbindung schweben außen · ` : ""}👤 oben = deine Knotenpunkte (antippen hebt ihre Titel hervor)`;
   if (state.opts.uniTips !== false) uniTips(me);
@@ -11366,7 +11419,7 @@ document.addEventListener("click", e => { const q = ['[data-cact="follow"]', "#s
 
 // 🎨 Farbsuche: Farbanteile je Poster, nur auf diesem Gerät berechnet: 24 Farbtöne + dunkel + hell (je eine Stelle 0–z), dahinter die 20 häufigsten Farben (2 Stellen Farbe aus 8×8×8, 1 Stelle Menge)
 const pmix = store.get("su_pmix", {}); let pmixT = null;
-const CQ = { pool: new Map(), hue: 210, mode: "", fine: null, run: 0, busy: false, pages: {} };
+const CQ = { pool: new Map(), hue: 210, mode: "", fine: null, run: 0, busy: false, pages: {}, auto: 0 };
 const CQ_NAMES = ["Rot", "Orange", "Gelb", "Gelbgrün", "Grün", "Smaragd", "Türkis", "Himmelblau", "Blau", "Violett", "Magenta", "Pink"];
 function posterMix(path) {
   if (path in pmix) return Promise.resolve(pmix[path]);
@@ -11378,7 +11431,7 @@ function posterMix(path) {
       for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]) / 255, mn = Math.min(d[i], d[i + 1], d[i + 2]) / 255, ch = mx - mn, q = (d[i] >> 5) * 64 + (d[i + 1] >> 5) * 8 + (d[i + 2] >> 5); pal[q] = (pal[q] || 0) + 1;
         if (mx < .2) b[24]++; else if (mn > .75) b[25]++; else if (ch > .12) b[Math.floor(rgb2hsl(d[i], d[i + 1], d[i + 2])[0] * 24) % 24] += Math.min(1, ch * 1.8); }
       const out = b.map(v => Math.min(35, Math.round(v / 600 * 35)).toString(36)).join("") + Object.entries(pal).sort((a, z) => z[1] - a[1]).slice(0, 20).map(([q, n]) => Number(q).toString(36).padStart(2, "0") + Math.min(35, Math.ceil(n / 600 * 70)).toString(36)).join(""); pmix[path] = out;
-      clearTimeout(pmixT); pmixT = setTimeout(() => { const ks = Object.keys(pmix); if (ks.length > 2000) ks.slice(0, ks.length - 2000).forEach(k => delete pmix[k]); store.set("su_pmix", pmix); }, 1200); res(out);
+      clearTimeout(pmixT); pmixT = setTimeout(() => { const ks = Object.keys(pmix); if (ks.length > 3000) ks.slice(0, ks.length - 3000).forEach(k => delete pmix[k]); store.set("su_pmix", pmix); }, 1200); res(out);
     } catch { res(null); } };
     im.src = IMG + imgSz("w92") + path;
   }));
@@ -11394,53 +11447,76 @@ function cqFineScore(m) {
   }
   return s;
 }
+// Anteil des Farbtons am Poster (± 30°), egal ob hell, dunkel, blass oder kräftig; other = alle anderen Farben
+function cqHueOf(m) { const p = CQ.hue / 15; let s = 0, o = 0; for (let i = 0; i < 24; i++) { const v = parseInt(m[i], 36); let d = Math.abs(i + .5 - p); d = Math.min(d, 24 - d); if (d < 2) s += v * (1 - d / 5); else o += v; } return [s, o]; }
+// Punkte eines Posters, 0 = passt nicht. Das Pixel-Feld sucht nur innerhalb der Poster, die oben beim Farbton dabei sind.
 function cqScore(m) {
-  if (CQ.fine != null && !CQ.mode) return cqFineScore(m);
-  const v = [...m.slice(0, 26)].map(c => parseInt(c, 36)); if (CQ.mode) return v[CQ.mode === "dark" ? 24 : 25] - (CQ.mode === "dark" ? .4 : .6) * v.slice(0, 24).reduce((a, b) => a + b, 0);
-  const p = CQ.hue / 15; let s = 0, o = 0; for (let i = 0; i < 24; i++) { let d = Math.abs(i + .5 - p); d = Math.min(d, 24 - d); if (d < 2) s += v[i] * (1 - d / 2.6); else o += v[i]; } return s - o * .3;
+  if (CQ.mode) { const c = [...m.slice(0, 24)].reduce((a, x) => a + parseInt(x, 36), 0), v = parseInt(m[CQ.mode === "dark" ? 24 : 25], 36), z = v - (CQ.mode === "dark" ? .4 : .6) * c; return z > .8 ? z : 0; }
+  const [s, o] = cqHueOf(m); if (s < 1.4) return 0; if (CQ.fine == null) return s - Math.min(o * .12, s * .5);
+  const f = cqFineScore(m); return f > .8 ? 100 + f : .01 + s / 100;   // ab 100 = genau dieser Ton, darunter = anderer Ton derselben Farbe
 }
 function cqPix() {
   const box = $("#cqPix"); if (!box.childElementCount) box.innerHTML = Array.from({ length: 36 }, (_, i) => `<button data-px="${i}" aria-label="${["hell", "mittel", "dunkel", "sehr dunkel"][Math.floor(i / 9)]}, Kraft ${i % 9 + 1} von 9"></button>`).join("");
-  [...box.children].forEach((b, i) => { b.style.background = `rgb(${cqRGB(i).map(x => Math.round(x * 255)).join()})`; b.classList.toggle("on", i === CQ.fine && !CQ.mode); }); $("#cqReset").hidden = CQ.fine == null;
+  [...box.children].forEach((b, i) => { b.style.background = `rgb(${cqRGB(i).map(x => Math.round(x * 255)).join()})`; b.classList.toggle("on", i === CQ.fine && !CQ.mode); }); $("#cqReset").disabled = CQ.fine == null;
 }
-function cqPaint() {
+function cqHead() {
   const col = CQ.mode === "dark" ? "#20242e" : CQ.mode === "light" ? "#dfe3ea" : CQ.fine != null ? "#" + cqRGB(CQ.fine).map(x => hex2(x * 255)).join("") : hsl2hex(CQ.hue / 360, .72, .5); $("#colDlg").style.setProperty("--cq", col);
   $("#cqName").textContent = CQ.mode === "dark" ? "Dunkel" : CQ.mode === "light" ? "Hell" : (CQ.fine == null ? "" : ["Helles ", "", "Dunkles ", "Sehr dunkles "][Math.floor(CQ.fine / 9)]) + CQ_NAMES[Math.round(CQ.hue / 30) % 12]; cqPix(); $$("#colDlg [data-cq]").forEach(b => b.classList.toggle("on", b.dataset.cq === CQ.mode));
-  const l = [...CQ.pool.values()].map(it => [cqScore(it.mix), it]).filter(x => x[0] > .8).sort((a, b) => b[0] - a[0]).slice(0, 24);
-  $("#cqN").textContent = CQ.pool.size ? `aus ${CQ.pool.size} Postern${CQ.busy ? " …" : ""}` : CQ.busy ? "Poster werden gemischt …" : "";
-  const g = $("#cqGrid"), sig = l.map(x => x[1].id).join(); if (g.dataset.sig === sig && g.childElementCount) return; g.dataset.sig = sig;
-  g.innerHTML = l.map(([, it]) => { const k = keyOf(it.type, it.id); return `<button class="cqp" data-ck="${k}" title="${esc(it.title)}" aria-label="${esc(it.title)}" style="background-image:url('${IMG}${imgSz("w185")}${esc(it.poster)}')">${seen[k] ? "<span>👁</span>" : watch[k] ? "<span>★</span>" : ""}</button>`; }).join("") || (CQ.busy ? "" : `<div class="help" style="grid-column:1/-1">${CQ.fine != null ? "In genau diesem Ton ist noch nichts dabei – nimm ein Feld daneben oder misch mehr Poster dazu." : "In dieser Farbe ist noch nichts dabei – misch mehr Poster dazu."}</div>`);
 }
+const cqHits = () => [...CQ.pool.values()].map(it => [cqScore(it.mix), it]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+const cqInfo = n => { $("#cqN").textContent = CQ.busy ? `mische … ${CQ.pool.size} Poster` : CQ.pool.size ? `${n} von ${CQ.pool.size} Postern` : ""; };
+// add = nur Neues hinten anhängen, nichts verschieben (beim Nachladen)
+function cqPaint(add) {
+  cqHead(); const g = $("#cqGrid"), hits = cqHits(), have = new Map([...g.querySelectorAll(".cqp")].map(b => [b.dataset.ck, b])); cqInfo(CQ.fine != null && !CQ.mode ? hits.filter(x => x[0] >= 100).length : hits.length); g.classList.remove("wait");
+  const old = add ? [...have.keys()] : [], all = hits.map(x => keyOf(x[1].type, x[1].id)), fresh = all.filter(k => !old.includes(k)).slice(0, add ? 24 : 36), exact = k => CQ.fine != null && !CQ.mode && cqScore(CQ.pool.get(k).mix) >= 100, keys = [...old, ...fresh].filter(k => CQ.pool.has(k)).sort((a, b) => exact(b) - exact(a)), map = CQ.pool;
+  const els = keys.map(k => { const it = map.get(k), b = have.get(k) || Object.assign(document.createElement("button"), { className: "cqp" }); if (!b.dataset.ck) { b.dataset.ck = k; b.title = it.title; b.setAttribute("aria-label", it.title); b.style.backgroundImage = `url("${IMG}${imgSz("w185")}${it.poster}")`; }
+    const m = seen[k] ? "👁" : watch[k] ? "★" : ""; if ((b.firstChild?.textContent || "") !== m) b.innerHTML = m ? `<span>${m}</span>` : ""; return b; });
+  if (els.length && CQ.fine != null && !CQ.mode) {   // genaue Treffer oben, andere Töne derselben Farbe darunter
+    const n = els.filter(b => cqScore(map.get(b.dataset.ck).mix) >= 100).length, h = Object.assign(document.createElement("div"), { className: "cqh", textContent: n ? `Andere Töne von ${CQ_NAMES[Math.round(CQ.hue / 30) % 12]}` : `Genau so ist noch keins dabei – andere Töne von ${CQ_NAMES[Math.round(CQ.hue / 30) % 12]}:` });
+    if (n < els.length) els.splice(n, 0, h); }
+  if (els.length) g.replaceChildren(...els); else g.innerHTML = CQ.busy ? `<div class="cqsk"></div>`.repeat(9) : `<div class="help" style="grid-column:1/-1">In dieser Farbe ist noch nichts dabei – misch mehr Poster dazu.</div>`;
+  if (!add) $("#cqScroll").scrollTop = 0;
+}
+// Farbe gewechselt: Kopf sofort, Poster erst nach kurzer Ruhe – sonst flackert es beim Ziehen
+let cqT = null, cqA = null;
+function cqPick(ms = 130) { cqHead(); $("#cqGrid").classList.add("wait"); clearTimeout(cqT); cqT = setTimeout(() => { cqPaint(); cqAuto(); }, ms); }
+// Zu wenig Treffer? Von selbst nachmischen, höchstens viermal je Öffnen
+function cqAuto() { clearTimeout(cqA); cqA = setTimeout(() => { if ($("#colDlg").open && !CQ.busy && CQ.auto < 4 && CQ.pool.size < 1500 && cqHits().length < 18) { CQ.auto++; cqMore(); } }, 700); }
+const cqSave = () => store.set("su_cqp", { sig: CQ.sig, t: CQ.t ||= Date.now(), l: [...CQ.pool.values()].slice(-1500).map(z => [z.type === "tv" ? 1 : 0, z.id, z.title, z.poster]) });
 async function cqMore() {
-  if (CQ.busy) return; CQ.busy = true; const run = CQ.run, mine = state.opts.cqAll !== true && state.selected?.length, end = ringBtn($("#cqMore")); if (!$("#cqMore").classList.contains("ringing") || !CQ.end) CQ.end = end; let err = null; cqPaint();
+  if (CQ.busy) return; CQ.busy = true; const run = CQ.run, mine = state.opts.cqAll !== true && state.selected?.length, end = ringBtn($("#cqMore")), had = CQ.pool.size; if (!$("#cqMore").classList.contains("ringing") || !CQ.end) CQ.end = end; let err = null; if (had) cqInfo(); else cqPaint();
   try {
-    const jobs = []; for (const t of ["movie", "tv"]) { const key = t + !!mine, first = !(key in CQ.pages), max = Math.min(80, CQ.pages[key] || 1); (first ? [1] : shuffle(Array.from({ length: max }, (_, i) => i + 1)).slice(0, t === "movie" ? 5 : 3)).forEach(page => jobs.push([t, key, page])); }
+    const jobs = []; for (const t of ["movie", "tv"]) { const key = t + !!mine, first = !(key in CQ.pages), max = Math.min(80, CQ.pages[key] || 1); (first ? [1] : shuffle(Array.from({ length: max }, (_, i) => i + 1)).slice(0, t === "movie" ? 6 : 4)).forEach(page => jobs.push([t, key, page])); }
     const load = async ([t, key, page]) => {
       const r = await tmdb(`/discover/${t}`, { language: LANG, include_adult: false, sort_by: "popularity.desc", "vote_count.gte": t === "movie" ? 150 : 60, page, ...(t === "tv" ? { without_genres: [...NOSHOW].join(",") } : {}), ...(mine ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) });
       if (run !== CQ.run) return; CQ.pages[key] = r.total_pages || 1;
-      await pool((r.results || []).map(z => norm(z, t)).filter(z => z.poster && !CQ.pool.has(keyOf(t, z.id))), 6, async z => { const mx = await posterMix(z.poster); if (mx && run === CQ.run) { z.mix = mx; const k = keyOf(t, z.id); itemCache.set(k, itemCache.get(k) || z); CQ.pool.set(k, z); } });
-      if (run === CQ.run) cqPaint();
+      await pool((r.results || []).map(z => norm(z, t)).filter(z => z.poster && !CQ.pool.has(keyOf(t, z.id))), 6, async z => { const mx = await posterMix(z.poster); if (mx && run === CQ.run) { const k = keyOf(t, z.id); itemCache.set(k, itemCache.get(k) || z); CQ.pool.set(k, { type: t, id: z.id, title: z.title, poster: z.poster, mix: mx }); } });
+      if (run === CQ.run) cqInfo();
     };
     await Promise.all(jobs.map(load));
-    if (run === CQ.run && jobs.length === 2) { const more = []; for (const [t, key] of jobs) shuffle(Array.from({ length: Math.min(60, CQ.pages[key]) - 1 }, (_, i) => i + 2)).slice(0, 4).forEach(p => more.push([t, key, p])); await Promise.all(more.map(load)); }
-  } catch (e) { err = e; } finally { if (run === CQ.run) { CQ.end?.(!err); CQ.end = null; CQ.busy = false; if ($("#colDlg").open) { cqPaint(); if (err) toast(errorText(err)); } } }
+    if (run === CQ.run && jobs.length === 2) { const more = []; for (const [t, key] of jobs) shuffle(Array.from({ length: Math.max(0, Math.min(60, CQ.pages[key]) - 1) }, (_, i) => i + 2)).slice(0, 5).forEach(p => more.push([t, key, p])); await Promise.all(more.map(load)); }
+  } catch (e) { err = e; } finally { if (run === CQ.run) { CQ.end?.(!err); CQ.end = null; CQ.busy = false; if (CQ.pool.size > had) cqSave(); if ($("#colDlg").open) { cqPaint(had > 0); if (err) toast(errorText(err)); else cqAuto(); } } }
 }
-function openColq() { $("#cqMine").checked = state.opts.cqAll !== true; $("#cqHue").value = CQ.hue; const sig = JSON.stringify([state.selected, state.opts.cqAll]); if (CQ.sig !== sig) { CQ.sig = sig; CQ.run++; CQ.busy = false; CQ.pool.clear(); CQ.pages = {}; } raiseDlg($("#colDlg")); $("#cqGrid").dataset.sig = "-"; cqPaint(); if (!CQ.pool.size) cqMore(); }
-let cqRaf = 0, cqDrag = false;
-const cqPickAt = e => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-px]"); if (!b || (CQ.fine === Number(b.dataset.px) && !CQ.mode)) return; CQ.fine = Number(b.dataset.px); CQ.mode = ""; buzz(7); cancelAnimationFrame(cqRaf); cqRaf = requestAnimationFrame(cqPaint); };
+function cqFresh() {   // Poster früherer Besuche übernehmen (gleiche Dienste, höchstens 14 Tage alt)
+  CQ.run++; CQ.busy = false; CQ.pool.clear(); CQ.pages = {}; CQ.t = 0; $("#cqGrid").replaceChildren(); const o = store.get("su_cqp", null); if (o?.sig !== CQ.sig || !Array.isArray(o.l) || Date.now() - o.t > 14 * 864e5) return;
+  CQ.t = o.t; o.l.forEach(([tv, id, title, poster]) => { const t = tv ? "tv" : "movie"; if (pmix[poster]) CQ.pool.set(keyOf(t, id), { type: t, id, title, poster, mix: pmix[poster] }); });
+}
+function openColq() { $("#cqMine").checked = state.opts.cqAll !== true; $("#cqHue").value = CQ.hue; CQ.auto = 0; const sig = JSON.stringify([state.selected, state.opts.cqAll]); if (CQ.sig !== sig) { CQ.sig = sig; cqFresh(); } raiseDlg($("#colDlg")); cqPaint(); if (CQ.pool.size < 60) cqMore(); else cqAuto(); }
+let cqDrag = false;
+const cqPickAt = e => { const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.("[data-px]"); if (!b || (CQ.fine === Number(b.dataset.px) && !CQ.mode)) return; CQ.fine = Number(b.dataset.px); CQ.mode = ""; buzz(7); cqPick(); };
 $("#cqPix").addEventListener("pointerdown", e => { cqDrag = true; cqPickAt(e); }); $("#cqPix").addEventListener("pointermove", e => { if (cqDrag) cqPickAt(e); });
 ["pointerup", "pointercancel"].forEach(ev => addEventListener(ev, () => { cqDrag = false; }));
-$("#cqReset").addEventListener("click", () => { CQ.fine = null; cqPaint(); });
-$("#cqHue").addEventListener("input", e => { CQ.hue = Number(e.target.value); CQ.mode = ""; cancelAnimationFrame(cqRaf); cqRaf = requestAnimationFrame(cqPaint); });
-$("#colDlg").addEventListener("change", e => { if (e.target.id !== "cqMine") return; state.opts.cqAll = !e.target.checked; saveOpts(); CQ.sig = JSON.stringify([state.selected, state.opts.cqAll]); CQ.run++; CQ.busy = false; CQ.pool.clear(); cqMore(); });
+$("#cqReset").addEventListener("click", () => { CQ.fine = null; cqPick(0); });
+$("#cqHue").addEventListener("input", e => { CQ.hue = Number(e.target.value); CQ.mode = ""; cqPick(); });
+$("#colDlg").addEventListener("change", e => { if (e.target.id !== "cqMine") return; state.opts.cqAll = !e.target.checked; saveOpts(); CQ.sig = JSON.stringify([state.selected, state.opts.cqAll]); cqFresh(); if (CQ.pool.size < 60) cqMore(); else cqPaint(); });
 $("#colDlg").addEventListener("click", e => {
-  const x = e.target.closest("[data-px]"); if (x) { CQ.fine = Number(x.dataset.px); CQ.mode = ""; cqPaint(); return; }
+  const x = e.target.closest("[data-px]"); if (x) { if (CQ.fine !== Number(x.dataset.px) || CQ.mode) { CQ.fine = Number(x.dataset.px); CQ.mode = ""; cqPick(0); } return; }
   const p = e.target.closest(".cqp"); if (p) { const [t, id] = p.dataset.ck.split(":"); openDetail(t, Number(id)); return; }
   if (e.target.closest("#cqMore")) { cqMore(); return; }
   const b = e.target.closest("[data-cq]"); if (!b) return;
-  if (b.dataset.cq === "rnd") { CQ.mode = ""; CQ.hue = Math.floor(Math.random() * 72) * 5; $("#cqHue").value = CQ.hue; } else CQ.mode = CQ.mode === b.dataset.cq ? "" : b.dataset.cq; cqPaint();
+  if (b.dataset.cq === "rnd") { CQ.mode = ""; CQ.hue = Math.floor(Math.random() * 72) * 5; $("#cqHue").value = CQ.hue; } else CQ.mode = CQ.mode === b.dataset.cq ? "" : b.dataset.cq; cqPick(0);
 });
-$("#detail").addEventListener("close", () => { if ($("#colDlg").open) { $("#cqGrid").dataset.sig = "-"; cqPaint(); } });
+$("#detail").addEventListener("close", () => { if ($("#colDlg").open) { const y = $("#cqScroll").scrollTop; cqPaint(true); $("#cqScroll").scrollTop = y; } });
 
 // 🏛 Kinofoyer: Startbild nach Tages- und Jahreszeit, drei Türen. Ein Tipp daneben = weg.
 const FOY = { run: 0, doors: [], d: new Date() }; let provReady = Promise.resolve();
@@ -11666,7 +11742,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
     ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
     ["🖼 Eigene Kartenbilder", ["su_cardpick"], "su_cardpick", "Karten"],
     ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
   ];
@@ -12025,6 +12101,10 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.22": ["🎨 Farbsuche überarbeitet: Fenster steht still, mehr Treffer bei seltenen Farben wie Grün, andere Töne stehen darunter",
+           "⚔️ Film-Duell: vorher Merkliste und Arten wählen (z. B. nur Anime), 4 bis 32 Teilnehmer",
+           "🌫 Szenen-Strom: 👁 gesehen als eigener Knopf · ganzes Bild mit zwei Fingern, Doppeltipp oder dem Rahmen unten links, auch quer",
+           "🌌 Titel-Universum: auf Wunsch alle gesehenen Titel (bis 600)"],
   "4.21": ["🎨 Farbsuche (🎲-Menü): Farbe wählen und Titel finden, deren Poster so leuchten – „Genauer“ für hell, dunkel, blass",
            "🏛 Kinofoyer beim Öffnen: drei Türen passend zu Tages- und Jahreszeit, ein Tipp daneben und es ist weg – abschaltbar in ⚙ → 🧫 Experimente",
            "📺 Serienkarten zeigen die Figur (Bilder von TVmaze) · 🖼 anderes Kartenbild selbst aussuchen",
@@ -12760,7 +12840,7 @@ const DEV_CACHES = [
   ["👥 Besetzungs-Index (Kennst du das, Personen)", () => localStorage.getItem("su_castidx")?.length || 0, () => { Object.keys(castIdx).forEach(k => delete castIdx[k]); localStorage.removeItem("su_castidx"); }],
   ["🏢 Studios & Sender", () => localStorage.getItem("su_studiocache")?.length || 0, () => { Object.keys(studioCache).forEach(k => delete studioCache[k]); localStorage.removeItem("su_studiocache"); }],
   ["🎨 Posterfarben", () => localStorage.getItem("su_pcol")?.length || 0, () => { Object.keys(pcol).forEach(k => delete pcol[k]); localStorage.removeItem("su_pcol"); }],
-  ["🎨 Farbanteile der Farbsuche", () => localStorage.getItem("su_pmix")?.length || 0, () => { Object.keys(pmix).forEach(k => delete pmix[k]); localStorage.removeItem("su_pmix"); }],
+  ["🎨 Farbanteile der Farbsuche", () => (localStorage.getItem("su_pmix")?.length || 0) + (localStorage.getItem("su_cqp")?.length || 0), () => { Object.keys(pmix).forEach(k => delete pmix[k]); CQ.sig = null; localStorage.removeItem("su_pmix"); localStorage.removeItem("su_cqp"); }],
   ["📺 Figurenbilder (TVmaze)", () => Object.keys(cardWd).filter(k => k.startsWith("mtv:")).reduce((a, k) => a + JSON.stringify(cardWd[k]).length, 0), () => { Object.keys(cardWd).filter(k => k.startsWith("mtv:")).forEach(k => delete cardWd[k]); cardWdSave(); }],
   ["📺 Folgen-Zahlen & -Längen", () => (localStorage.getItem("su_eptot")?.length || 0) + (localStorage.getItem("su_eprt")?.length || 0), () => { Object.keys(epRt).forEach(k => delete epRt[k]); if (epTotStore) Object.keys(epTotStore).forEach(k => delete epTotStore[k]); localStorage.removeItem("su_eptot"); localStorage.removeItem("su_eprt"); }],
   ["📋 Merkliste-Schnellansicht", () => null, async () => { if (bigIdb) await idb.del("su_watchsnap").catch(() => {}); }],
@@ -12971,7 +13051,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (gezählt: aktive Zeit, Pausen über 30 Minuten zählen nicht)
-const DEV_TIME = { from: "18.12.2026", to: "22.12.2026", hours: 30 };
+const DEV_TIME = { from: "18.12.2026", to: "22.12.2026", hours: 39 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {

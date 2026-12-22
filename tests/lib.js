@@ -4,7 +4,7 @@
 // Wikidata blockt Browser-Anfragen aus Rechenzentren → Anfragen laufen über curl.
 // OMDb wird nie echt gefragt (kein Schlüssel im Repository) → feste Testwerte.
 const { chromium, devices } = require('playwright');
-const { execFileSync } = require('child_process');
+const execFile = require('util').promisify(require('child_process').execFile);   // nicht wartend: sonst steht der ganze Test, wenn Wikidata langsam ist
 const path = require('path');
 
 const BASE = process.env.BASE || 'http://localhost:8769/';
@@ -17,9 +17,10 @@ async function start({ omdb = true, seen = null } = {}) {
   const ctx = await browser.newContext({ ...devices['Pixel 7'], serviceWorkers: 'block' });
   await ctx.route('https://query.wikidata.org/**', async route => {
     try {
-      const out = execFileSync('curl', ['-s', '-m', '60', '-A', UA, '-H', 'Accept: application/sparql-results+json', route.request().url()]);
-      route.fulfill({ status: 200, body: out, headers: { 'content-type': 'application/sparql-results+json', 'access-control-allow-origin': '*' } });
-    } catch { route.abort(); }
+      const t0 = Date.now(); const { stdout: out } = await execFile('curl', ['-s', '-m', '60', '-A', UA, '-H', 'Accept: application/sparql-results+json', route.request().url()], { maxBuffer: 64e6 });
+      if (Date.now() - t0 > 15000 || out[0] !== '{') console.log('  (Wikidata: ' + Math.round((Date.now() - t0) / 1000) + ' s, ' + out.slice(0, 60).replace(/\s+/g, ' ') + ')');
+      await route.fulfill({ status: 200, body: out, headers: { 'content-type': 'application/sparql-results+json', 'access-control-allow-origin': '*' } });
+    } catch { await route.abort().catch(() => {}); }
   });
   await ctx.route('https://www.omdbapi.com/**', route => {
     const id = new URL(route.request().url()).searchParams.get('i') || ''; let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) % 1000;

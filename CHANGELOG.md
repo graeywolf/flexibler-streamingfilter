@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.22 – Farbsuche in Ruhe, Duell mit Vorauswahl
+- **⚔️ Film-Duell mit Vorauswahl:** Merkliste wählen (ganze oder eine eigene), dazu Arten wie Anime, Horror oder Komödie, jeweils mit Anzahl. 4 bis 32 Teilnehmer werden ausgelost.
+- **🌫 Szenen-Strom:** neuer Knopf 👁 „gesehen“ (Auge blinzelt, ↶ möglich); „lüften“ hat jetzt das Zeichen 🏷. Ganzes Bild: zwei Finger, Doppeltipp oder der Rahmen-Knopf unten links (ganz → quer über den ganzen Schirm → groß).
+- **Behoben:** Lange Titel im Szenen-Strom brechen wieder um, statt rechts abgeschnitten zu sein.
+- **🎨 Farbsuche überarbeitet:** Das Fenster steht still und das Pixel-Feld klappt nicht mehr von selbst zu. Eine Farbe umfasst jetzt alle ihre Töne; beim genauen Ton stehen die exakten Treffer oben und die anderen Töne darunter. Beim Nachladen kommt Neues hinten dazu, nichts springt mehr um. Bei seltenen Farben wie Grün wird von selbst nachgemischt, und gemischte Poster bleiben 14 Tage gemerkt.
+- **🌌 Titel-Universum:** auf Wunsch alle gesehenen Titel (höchstens 600). Beim Herauszoomen verschwinden die Namen, damit es lesbar bleibt.
+
 ## v4.21 – Farbsuche, Kinofoyer und Bewegungen
 - **🎨 Farbsuche** (🎲-Menü): Farbe auf dem Regenbogen wählen, oben landen die Titel mit den passendsten Postern. „Genauer“ klappt ein Pixel-Feld für hell/dunkel und blass/kräftig auf. Die Farben berechnet das Handy selbst.
 - **🏛 Kinofoyer:** Startbild beim Öffnen, passend zu Tages- und Jahreszeit, mit drei Türen zu Vorschlägen. Ein Tipp daneben und es ist weg. Abschaltbar im Foyer selbst und in ⚙ → 🧫 Experimente.
