@@ -72,6 +72,24 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
 | ▦ Wand / 📊 | In den Sammelkarten: ▦ zeigt alle Karten als Bilderwand, 📊 zeigt Zahlen zu deiner Sammlung und 🏅 Sammelziele |
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
+| 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln (auch aus deinen Listen), Merkmale und Themen mit ★/⊘ gewichten, unter dem Poster 🔥 stark/schwach, Vorschläge mit ＋/− sortieren. Lange auf einen Titel oder eine Person drücken zeigt mehr |
+| 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Antippen zeigt die bekanntesten Filme dort |
+| ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
+| 🌿 Rezeptbuch | in ⚗️ oben rechts: 1. Tipp = notieren, 2. Tipp = nachschlagen |
+| 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
+| ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
+| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. Hoch = weiter, seitlich = umsehen, halten = Titel |
+| 🧵 Spur-Leiste | In jedem Fenster lange auf ← drücken und zu einer früheren Station springen |
+| 🪝 Teilen-Fänger | In einer anderen App „Teilen → Streamingfilter“ (Android, installierte App; nach dem Update kann es etwas dauern oder eine Neuinstallation brauchen – vorher Sicherung machen) |
+| 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |
+| ⚗️ Titel-Alchemie | 🎲 → ⚗️ oder lange auf eine Kachel drücken: zwei Titel mischen, die Begründung steht unter jedem Ergebnis |
+| 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 🧫 Experimente |
+| 👋 Meldung wegwischen | Meldung unten zur Seite oder nach unten schieben |
+| 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
+| 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |
+| 📤 Teilen | Knopf im Titel-Fenster, einschaltbar unter ⚙ → 🎬 Titel-Fenster |
+| 📱 App-Symbol lange drücken | Kurzbefehle: Suchen, Was schauen?, Schnell merken, Merkliste (Android, installierte App) |
+| 📅 Rückblick | In der Statistik: was du heute vor einem Jahr, einem halben Jahr oder einem Monat geschaut hast |
 | 🗓 Letzte 30 Tage | Oben in der Statistik: was du im letzten Monat geschaut hast, ▲/▼ im Vergleich zum Monat davor |
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
 | 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
@@ -157,7 +175,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 7. **🎨 Farbe & App-Symbol:** Akzentfarbe (wirkt sofort) und App-Symbol. Dazu: Titel-Fenster in Posterfarbe, ✨ Lebendiges Design (Hauptschalter für alle Effekte, darunter jeder Effekt einzeln), 🌈 Genre-Farben ansehen & ändern, 📳 Vibration und 🐢 Bewegung reduzieren. Das Symbol übernimmt das Handy beim Installieren. Ist die App schon installiert: sichern → deinstallieren → Symbol wählen → neu installieren.
 8. **📶 Daten & Bilder:** Kleinere Bilder (automatisch bei mobilen Daten), wie viele Titelbilder oben im Titel-Fenster (aus bis alle), unterschiedliche Szenen statt doppelter Plakate, Speicheranzeige und „App-Speicher aufräumen“.
 9. **🔒 Deine Daten:** Was gespeichert ist und wo, wann zuletzt gesichert wurde.
-10. **Sichern & Laden:** Sicherung als Datei oder Text, CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
+10. **Sichern & Laden:** Sicherung als Datei oder Text (mit Warnung, wenn eine ältere Sicherung Neueres überschreiben würde), CSV-Export, 📥 Import aus Letterboxd, IMDb, Trakt und Netflix, 📤 Export für Letterboxd.
 
 ---
 

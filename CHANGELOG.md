@@ -5,6 +5,70 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.20 – Entdecken, Decks und Nebelkarte
+- **☆ Merkliste ruhiger:** „Neu bei …“ steht nicht mehr auf den Postern, nur noch unter 🔔. „Nicht mehr bei …“ bleibt als kleine Zeile.
+- **👤 Personen-Fenster:** Sonnensystem links, Pfad daneben, Karriere ganz rechts – immer in einer eigenen Zeile.
+- **🗺 Nebelkarte** (🎲-Menü und Statistik): deine gesehenen Filme als Karte aus Genre × Jahrzehnt. Bekanntes Gebiet ist frei, über Lücken liegt Nebel. Antippen deckt die bekanntesten Filme dort auf, 🔦 springt zu Lücken neben gut bekanntem Gebiet.
+- **⚖️ Geschmacks-Waage** (Statistik): zwei gesehene Titel vergleichen, daraus wächst eine Rangliste. Auch als Sortierung in „Gesehen“.
+- **🗂 Kartendecks:** Sammelkarten → „🗂 Decks“: fertige Stapel nach Kategorie und eigene Decks, mit dem Finger durchblättern. Auch die große Karte lässt sich wischen.
+- **🃏 Fehlende Karten ausblenden:** Der Knopf wechselt zwischen allen Karten, nur meinen und nur fehlenden.
+- **🃏 Bild auf Hauptfiguren-Karten:** Statt des Titelbilds mit Schriftzug ein Szenenbild ohne Text, je Karte ein eigenes; sonst Plakat der Person oder Porträt. Markierte Bilder gehen weiter vor.
+- **✎ Zettel beim Merken:** kurze Notiz „Warum gemerkt?“ im Titel-Fenster und auf der Kachel der Merkliste.
+- **🌿 Rezeptbuch** in der Titel-Alchemie: Tipp aufs Buch notiert die Mischung, zweiter Tipp blättert darin. Die Stärke der Mischung (1, 2 + 1 oder je 2 Merkmale) entscheidet der Zufall.
+- **📅 Dein Leben in Filmen:** Jedes Jahrzehnt ist antippbar und zeigt Vorschläge; Lücken werden im Vergleich zu den Nachbar-Jahrzehnten erkannt; „🔄 Andere zeigen“.
+- **🧵 Spur-Leiste:** In jedem Fenster lange auf ← drücken zeigt deinen Weg als kleine Poster und Gesichter; antippen springt dorthin zurück.
+- **🪝 Teilen-Fänger:** In anderen Apps „Teilen → Streamingfilter“ wählen – die App erkennt den Titel (TMDB- und IMDb-Links direkt, sonst aus dem Text) und bietet ihn zum Merken an. Nur Android, installierte App.
+- **🌫 Szenen-Strom** (🎲-Menü, abschaltbar in 🧫 Experimente): bildschirmfüllende Szenenbilder ohne Titel. Hochwischen = nächste Szene, seitlich = umsehen, halten = Titel lüften, ☆ merken. Gesehenes bleibt draußen. Das blasse ⊘ unten rechts blendet alle Knöpfe aus; der gelüftete Titel lässt sich antippen und öffnet das Titel-Fenster.
+- **🫙 Gefühls-Haufen, zweite Runde:** Titel aus Gesehen, Merkliste und eigenen Listen auswählen; je Titel 🔥 stark/normal/schwach; Themen aus Wikidata; lange auf einen Titel = seine Merkmale, lange auf eine Person = Personen-Fenster; alles einklappbar; oft mit − Aussortiertes rutscht nach unten; lädt am Ende von selbst weiter.
+- **☑ Nicht abgehakte Folgen:** Aufklappbarer Abschnitt in „Gesehen“ mit Serien, bei denen noch Haken fehlen, mit „alle ✓“ (rückgängig möglich).
+- **🙈 Knöpfe ausblenden:** ⚙ → 🎬 Titel-Fenster – Ensemble-Radar, Pfad, Universum, Karten, Heatmap, Serien-Netz und weitere einzeln. Die 📈 Serien-Kurve ist jetzt standardmäßig aus.
+- **🍅 Zähler für IMDb-Abfragen:** Die Entwickler-Anzeige zeigt, wie viele der 1000 Tages-Abfragen weg sind, und liegt jetzt über allen Fenstern. Im Entwickler-Fenster steht, wofür. Gezählt wird immer, auch bei ausgeschaltetem Entwicklermodus (Stand unter ⚙ → 🛠 Entwickler).
+- **🧵 Entdeckungspfad:** In der Liste unten sind die Pfeile weg; statt der langen Welle wippen nur ein paar Karten einmal kurz.
+- **📈 Karriere-Kurve:** Infos zum angetippten Punkt stehen direkt unter dem Diagramm.
+- **🧫 Experimente** (⚙ → 🧫 Experimente, einzeln abschaltbar):
+  - **🔀 Türen im Entdeckungspfad:** Von einem Titel geht es nicht mehr nur über Gesichter weiter, sondern auch über 🎥 Kamera, 🎼 Musik, Themen (z. B. Zeitschleife), 🏢 Studio/Sender, 📚 Reihe oder 🎲 Zufall.
+  - **🫙 Gefühls-Haufen:** Titel zusammenwerfen, die sich gleich anfühlen (🎲-Menü oder lange auf eine Kachel drücken). Die App zeigt, was sie verbindet (z. B. Natur, Kindheit, ruhig, gemeinsame Leute), und findet mehr davon. Merkmale antippen: ★ wichtig oder ⊘ ohne. Vorschläge mit ＋ auf den Haufen legen oder mit − ausschließen. Mehrere Haufen, eigene Namen, in der Sicherung enthalten.
+  - **⚗️ Titel-Alchemie:** Zwei Titel mischen (🎲-Menü oder lange auf eine Kachel drücken). Themen des einen treffen auf Genres des anderen; jedes Ergebnis sagt, was woher kommt. Feste Regeln. Zwischen den Titeln steht ein Glaskolben: Beim ersten Film blubbert er, beim zweiten raucht er, beim Antippen wackelt er kurz und zerspringt in Scherben, die besten drei steigen auf (eigener Schalter). Haken „2 Merkmale je Titel“ sucht Treffer, die von beiden Titeln je zwei Eigenschaften haben.
+- **🪄 Kleine Bewegungen** (⚙ → 🎨, abschaltbar): Sterne hüpfen beim Bewerten, neu abgehakte Folgen laufen als Welle durch, Würfel-Ergebnisse fallen nacheinander herein. „Bewegung reduzieren“ schaltet alles ab.
+- **👋 Meldungen wegwischen:** zur Seite oder nach unten; löst nie „Rückgängig“ aus.
+- **Reiterleiste:** Der aktive Reiter rutscht immer ins Bild, ein weicher Rand zeigt, dass es rechts weitergeht.
+- **📚 Nächsten Teil merken?** Nach „👁 gesehen“ bei einem Film aus einer Reihe bietet eine Meldung den nächsten Teil an. Gemerkt wird nur mit Tipp auf „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster.
+- **🕘 Zuletzt angesehen:** Unter dem leeren Suchfeld stehen die letzten 12 geöffneten Titel und Personen (mit „leeren“).
+- **📅 Rückblick in der Statistik:** Was du heute vor einem Jahr (vor mehreren Jahren, einem halben Jahr, einem Monat) geschaut hast. Nachgetragenes und Importe zählen nicht.
+- **📱 Kurzbefehle am App-Symbol:** Symbol lange drücken → Suchen, Was schauen?, Schnell merken, Merkliste (fest vorgegeben).
+- **⚠️ Warnung bei älterer Sicherung:** Würde eine Sicherung Neueres überschreiben, zeigt die App, wie viel verloren geht, und bietet an, vorher den jetzigen Stand zu sichern.
+- **📦 Prime-Channels:** Die 22 bekanntesten stehen direkt in der Liste, der Rest ist eingeklappt.
+- **📤 Teilen-Knopf** ist jetzt standardmäßig aus (⚙ → 🎬 Titel-Fenster).
+- **🍅 Bewertungsquelle** gibt es wieder nur in der Karriere-Kurve; im Titel-Fenster ist nichts mehr umrandet oder antippbar.
+- **Fertig um …:** Bei Filmen steht neben der Laufzeit, wann er zu Ende wäre, wenn du jetzt startest (Standard aus: ⚙ → 🎬 Titel-Fenster).
+- **⏳ Restzeit bei Serien:** Fortschritt zeigt „noch 59 ≈ 55 Std.“ (wenn TMDB die Folgenlänge kennt).
+- **📤 Teilen:** Knopf im Titel-Fenster teilt Name, Jahr und TMDB-Link (sonst Zwischenablage).
+- Korrekturen aus Code-Prüfung: Meldung bleibt sichtbar, wenn ihr Fenster geschlossen wird; Würfel zeigt beim Neustart des Durchlaufs weiter „lädt“; Hinweis, wenn Universum-Titel nicht geladen werden konnten.
+- **🎲 Würfeln ohne Wiederholung:** Solange das Würfel-Fenster offen ist, kommt kein Titel doppelt; ist alles durch, fängt er von vorn an.
+- **🌐 Ähnliche Titel – Alle:** Haken zeigt auch ähnliche Titel außerhalb deiner Dienste (abgedunkelt, hinten), Standard wie bisher.
+- **🆕 Studio/Sender: Beliebt ↔ Neueste:** Knopf oben schaltet die Sortierung um (nur Erschienenes, wird gemerkt).
+- Korrekturen aus Code-Prüfung: ↶-Meldung war innerhalb von Fenstern nicht antippbar (betraf auch „Als Nächstes“); Universum-Titel werden vor dem Merken mit Titel und Poster geladen.
+- **🙈 Nur Ungesehene im Personen-Fenster:** Haken blendet gesehene Titel aus (gilt für alle Personen, wird gemerkt), die Zeile darunter nennt, wie viele ausgeblendet sind.
+- **☆ Fehlende Teile merken:** Bei Filmreihe und Universum ein Knopf „☆ N fehlende Teile merken“ – nur erschienene, ungesehene, noch nicht gemerkte Titel. Meldung antippen = rückgängig.
+- **📺 Wer ist wann dabei? – jetzt auch für Filmreihen:** Im Titel-Fenster eines Films aus einer Reihe. Raster Person × Teil (1., 2., … mit Jahr), „Immer dabei“-Gesichter oben, kleinere Rollen zuschaltbar, Feld antippen zeigt die Rolle im jeweiligen Film.
+- **📈 Serien-Kurve:** Neuer Knopf bei Serien. Jede Folge ist ein Punkt (TMDB-Bewertung), Staffeln farbig mit Durchschnittslinie, beste Folge und beste/schwächste Staffel. Punkt antippen zeigt Titel und Datum. Im selben Fenster zwischen 🟩 Heatmap und 📈 Kurve umschaltbar.
+- **Wer ist wann dabei (Verbesserungen nach Code-Prüfung):** Doppelrollen zählen einmal; bei langen Reihen werden erst die Wichtigsten ausgewählt; Ladefehler werden angezeigt und beim nächsten Öffnen neu versucht.
+- **📦 Prime-Channels als Sammeldienst:** In „Meine Dienste“ ganz oben neben 🆓 Gratis – ein Haken für alle Prime-Video-Channels, einzeln aufklappbar. In der Dienste-Leiste ein 📦-Knopf statt vieler Logos; in Hinweisen „📦 N Prime-Channels“.
+- Serien-Kurve: Staffel-Beschriftung farbig, Überschrift und Hilfetext passen sich an (Heatmap/Kurve).
+- **📡 Dienst im Klartext auf Kacheln:** Ist 🆓 (oder 📦) in der Dienste-Leiste aktiv, nennt jede Kachel den Dienst („📡 Arte, ZDF“) – auch in der normalen Suche, nicht nur beim Stöbern.
+- Prime-Channels (Korrekturen aus Code-Prüfung): 📦-Knopf zeigt ◐, wenn nur einzelne Channels gefiltert sind (antippen = zurücksetzen); in „nur bei …“ werden Channels weiter einzeln genannt, damit man weiß, welchen man braucht.
+- **🔍 Zoom für Sammelkarten:** Doppeltippen auf die Vorderseite öffnet das Bild groß und gleich gezoomt (zwei Finger / Doppeltipp wie bei Bannern, Zurück schließt erst den Zoom). Personenfotos waren schon über die Foto-Galerie zoombar.
+- Dienst-Hinweis (Korrekturen aus Code-Prüfung): 📡 erscheint auch bei teilweise gefiltertem Sammeldienst; lange Dienst-Listen werden nach 4 Namen mit „+N weitere“ gekürzt; schneller bei vielen Kacheln.
+- **⏳ Nachladen beim Scrollen:** Merkliste und Gesehen zeigen erst 60 Kacheln, der Rest kommt beim Scrollen. Gemessen mit 600 Titeln und Handy-ähnlich gebremster CPU: erste Anzeige ≈ 500–620 ms → 115–125 ms, Poster-Downloads beim Start 199 → 60. Die Suche in der Liste findet trotzdem alle Titel. (Filmografie war schon auf 80 Titel begrenzt.)
+- Zoom (Korrekturen aus Code-Prüfung): Doppeltipp auf Sammelkarten klappt auch während der Drehung; im Datensparmodus kleineres Bild; Dienst-Listen im CSV-Export und Titel-Fenster wieder ungekürzt (gekürzt nur in der Statuszeile).
+- Nachladen (Korrektur aus Code-Prüfung): Neuzeichnen der Liste (z. B. nach Bewerten) behält die Scrollposition.
+- **📥 Import ohne Datum = „nachgetragen“:** Datei-Importe (Letterboxd, IMDb, Trakt, Netflix) ohne Datum zählen nicht mehr als „heute gesehen“, sondern als nachgetragen – die Vorschau zeigt, wie viele das sind. Gleiches gilt für „alle 👁“ bei der Listen-Übernahme (ab 2 Titeln). Einzeln als gesehen markieren bleibt „heute“.
+- Korrekturen aus Code-Prüfung: Merkliste behält beim Neuzeichnen die Scrollposition.
+- **Aus der Ideenrunde (von Hilfs-Agenten vorgeschlagen und bewertet):** 📋 Filmabend-Rad aus einer eigenen Liste drehen · ↶ „✓ gesehen“ bei „Als Nächstes“ lässt sich zurücknehmen (Meldung antippen) · 📅 Kalender startet immer beim aktuellen Monat, Knopf „Heute“ nach dem Blättern, Tag mit Termin antippen hebt ihn in der Liste hervor.
+- Merkliste: Ladefehler beim Neuzeichnen lässt die alte Liste vollständig stehen.
+- 📡-Zeile auf Kacheln war nur in der Listenansicht sichtbar (beim Durchsehen der Screenshots aufgefallen, Test prüft jetzt die Sichtbarkeit).
+- Rückgängig (Korrekturen aus Code-Prüfung): Doppeltipp auf „✓ gesehen“ wird ignoriert; ↶ nimmt nur genau diese Folge zurück und lässt andere Änderungen stehen.
+
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.
 - **📈 Karriere-Knopf:** zeigt klein „TMDB“, klein „IMDb“ oder 🍅 (für TMDB und IMDb gibt es kein Emoji).

@@ -10,6 +10,7 @@ tmp=$(mktemp --suffix=.html)
 git show "$SRC:index.html" > "$tmp"
 git fetch -q origin main && git checkout -q main && git merge -q --ff-only FETCH_HEAD
 python3 tools/make_beta.py "$tmp" beta/index.html
+git checkout -q "$SRC" -- beta/manifest.webmanifest beta/icons   # App-Manifest + Symbole der Kurzbefehle
 tools/check.sh
 git add beta
 if git diff --cached --quiet; then echo "Beta unverändert."; else

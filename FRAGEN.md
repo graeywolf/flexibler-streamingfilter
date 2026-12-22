@@ -6,7 +6,11 @@ Format:
 - **[Datum] Punkt #N – Frage?** Gewählt: … · Antwort: _offen_
 
 ## Offen
-_(noch keine)_
+_(nichts offen)_
 
 ## Erledigt
-_(noch keine)_
+- **Punkt #5 – Staffel-Plakate zoomen?** Entfällt, normale Plakate sind schon zoombar.
+- **Punkt #3 – Prime-Channels:** Die rund 20 bekanntesten direkt zeigen, den Rest einklappen (gebaut als #26).
+- **Punkt #7 – Bewertungsquelle:** Im Titel-Fenster wieder entfernen, nur in der Karriere-Kurve durchtippen. Keine OMDb-Abfragen für Kacheln.
+- **Punkt #8 – Alte Importe korrigieren?** Nicht nötig.
+- **Ideenrunde 2:** #20, #22, #23 (in der Statistik), #24 ja · #21 nein.
