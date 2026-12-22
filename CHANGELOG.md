@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## Unveröffentlicht (Beta)
+- **🎨 Farbsuche** (🎲-Menü): Farbe auf dem Regenbogen wählen, oben landen die Titel mit den passendsten Postern. „Genauer“ klappt ein Pixel-Feld für hell/dunkel und blass/kräftig auf. Die Farben berechnet das Handy selbst.
+- **🏛 Kinofoyer:** Startbild beim Öffnen, passend zu Tages- und Jahreszeit, mit drei Türen zu Vorschlägen. Ein Tipp daneben und es ist weg. Abschaltbar im Foyer selbst und in ⚙ → 🧫 Experimente.
+- **📺 Serienkarten:** Bild der Figur von TVmaze (CC BY-SA, Quelle steht auf der Karte und unten in der App). Gesendet wird nur die IMDb-Nummer der Serie. Abschaltbar in ⚙ → 🃏 Sammelkarten.
+- **🖼 Anderes Kartenbild:** Knopf unter der großen Karte, mit ‹ › durchblättern. Die Auswahl steht in ⚙ → 🃏 Sammelkarten, lässt sich exportieren und ist Teil der Sicherung. Knopf abschaltbar.
+- **🌿 Rezeptbuch:** Ein Tipp aufs Buch schlägt es nur noch auf. Eintragen und wieder streichen geht mit „✎ Ins Buch“, entfernen mit ✕ (mit Rückgängig).
+- **📺 Wer ist wann dabei?:** Der Name der Figur steht immer da: Schauspieler klein in der ersten Zeile, Figur größer in der zweiten.
+- **🪄 Neue Bewegungen**, einzeln abschaltbar in ⚙ → 🎨 Farbe & App-Symbol: gleitende Markierung, Kategorie-Farbe breitet sich aus, Zähler und Stufen rollen, Listen-Symbol wird Raster, Ladekreis, Poster fliegt beim Merken, Funken beim Merken und Folgen, federnder Würfel.
+
 ## v4.20 – Entdecken, Decks und Nebelkarte
 - **☆ Merkliste ruhiger:** „Neu bei …“ steht nicht mehr auf den Postern, nur noch unter 🔔. „Nicht mehr bei …“ bleibt als kleine Zeile.
 - **👤 Personen-Fenster:** Sonnensystem links, Pfad daneben, Karriere ganz rechts – immer in einer eigenen Zeile.
