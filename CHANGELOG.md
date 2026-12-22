@@ -19,6 +19,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Zoom (Korrekturen aus Code-Prüfung): Doppeltipp auf Sammelkarten klappt auch während der Drehung; im Datensparmodus kleineres Bild; Dienst-Listen im CSV-Export und Titel-Fenster wieder ungekürzt (gekürzt nur in der Statuszeile).
 - **🍅 Bewertungsquelle im Titel-Fenster:** Die gewählte Quelle (TMDB / IMDb / 🍅) steht vorn und ist farbig umrandet; eine Bewertung antippen macht sie zur Quelle. Gleiche Einstellung wie der Karriere-Knopf – Änderung an einer Stelle wirkt an beiden.
 - Nachladen (Korrektur aus Code-Prüfung): Neuzeichnen der Liste (z. B. nach Bewerten) behält die Scrollposition.
+- **📥 Import ohne Datum = „nachgetragen“:** Datei-Importe (Letterboxd, IMDb, Trakt, Netflix) ohne Datum zählen nicht mehr als „heute gesehen“, sondern als nachgetragen – die Vorschau zeigt, wie viele das sind. Gleiches gilt für „alle 👁“ bei der Listen-Übernahme (ab 2 Titeln). Einzeln als gesehen markieren bleibt „heute“.
+- Korrekturen aus Code-Prüfung: Merkliste behält beim Neuzeichnen die Scrollposition; Bewertungsquelle aus den Einstellungen wirkt sofort im offenen Titel-Fenster.
 
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.
