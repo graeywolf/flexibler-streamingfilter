@@ -2451,7 +2451,8 @@ const namesOf = ids => {
   let n = [...new Set(ids.map(provName))];
   const tail = [];
   for (const b of BUNDLES.filter(b => b.k === "__free")) { const m = n.filter(x => b.test({ name: x })); if (m.length >= 2) { n = n.filter(x => !m.includes(x)); tail.push(`${b.ic} ${m.length} ${b.k === "__free" ? "Gratis-Dienste & Mediatheken" : b.name}`); } }
-  return [...n, ...tail].join(", ");
+  const all = [...n, ...tail];
+  return (all.length > 5 ? [...all.slice(0, 4), `+${all.length - 4} weitere`] : all).join(", ");
 };
 // „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ schon dabei ist
 const CH = /\s+(amazon|apple tv)\s+channel$/i;
@@ -2846,7 +2847,8 @@ function langName(c) { try { return langNames?.of(c) || c; } catch { return c; }
 const badgesHTML = k => `${favs[k] ? '<span class="b-fav" title="Liebling – steht oben">❤</span>' : ""}${seen[k] ? '<span class="b-seen" title="Gesehen">✓</span>' : ""}${watch[k] ? '<span class="b-watch" title="Auf der Merkliste">★</span>' : ""}${progress[k] ? '<span class="b-prog" title="Am Schauen">▶</span>' : ""}`;
 // 4.15: 🆓/📦 in der Leiste aktiv → Kachel nennt den Dienst im Klartext („📡 Arte, ZDF“)
 function viaLine(mine) {
-  const on = BUNDLES.filter(b => { const gs = selectedGroups().filter(b.test); return gs.length >= 2 && state.psel[gs[0].key] === 1; });
+  if (!mine.length || !Object.values(state.psel || {}).includes(1)) return "";
+  const sg = selectedGroups(), on = BUNDLES.filter(b => { const gs = sg.filter(b.test); return gs.length >= 2 && gs.some(g => state.psel[g.key] === 1); });
   if (!on.length || !mine.length) return "";
   const n = [...new Set(mine.map(id => groupOf(id)).filter(g => g && on.some(b => b.test(g))).map(g => g.name.replace(/\s+(amazon|apple tv)\s+channel$/i, "")))];
   return n.length ? `<div class="lx facts via">📡 ${esc(n.slice(0, 3).join(", "))}${n.length > 3 ? " …" : ""}</div>` : "";
@@ -5219,8 +5221,14 @@ $("#cardDlg").addEventListener("click", e => {
   const nC = cardShown.length;
   if (e.target.closest("#cPrev")) { if (nC > 1) openCard((cardCur - 1 + nC) % nC); return; }
   if (e.target.closest("#cNext")) { if (nC > 1) openCard((cardCur + 1) % nC); return; }
-  if (e.target.closest("#cTurn") || (e.target.closest(".cface") && !e.target.closest("button, a"))) { $("#cFlip").classList.toggle("back"); buzz?.(8); }
+  if (e.target.closest("#cTurn") || (e.target.closest(".cface") && !e.target.closest("button, a"))) {
+    // 4.15: Doppeltippen auf die Vorderseite = Bild groß + Zoom (die erste Drehung wird zurückgenommen)
+    const now = Date.now();
+    if (!e.target.closest("#cTurn") && now - (cardTap0 || 0) < 320) { cardTap0 = 0; $("#cFlip").classList.toggle("back"); const c = cardShown[cardCur]; if (c) openImgBig([cardImgURL(c)], 0, true); return; }
+    cardTap0 = now; $("#cFlip").classList.toggle("back"); buzz?.(8);
+  }
 });
+var cardTap0 = 0;
 // 4.7: Karten eines Titels als Raster (3 nebeneinander) – antippen = groß, zurück = wieder das Raster
 let tcardKey = null, tcardList = [];
 function openTitleCards(k) {
@@ -5610,6 +5618,19 @@ async function openPersonGallery(pid) {
     strip.innerHTML = loopStripHTML(all);
     setupLoop(strip, $("#gCount"), all.length, 0);
   } catch (e) { $("#gCount").textContent = errorText(e); }
+}
+// 4.15: beliebiges Bild groß in der Galerie – dort Doppeltipp / zwei Finger = Zoom
+function openImgBig(urls, start = 0, zoom = false) {
+  urls = (urls || []).filter(Boolean); if (!urls.length) return;
+  const strip = $("#gStrip"); strip.onscroll = null; galSet([]);
+  if (urls.length > 1) { galSet(urls); strip.innerHTML = loopStripHTML(urls); setupLoop(strip, $("#gCount"), urls.length, start); }
+  else { strip.innerHTML = `<img src="${esc(urls[0])}" data-i="0" alt="">`; $("#gCount").textContent = "Doppeltippen oder zwei Finger = zoomen"; }
+  $("#gallery").showModal();
+  if (zoom) setTimeout(() => zoomOpen(innerWidth / 2, innerHeight / 2, 2.2), 120);
+}
+function cardImgURL(c) {
+  const scene = cardWd["i" + c.id]?.path, img = scene || cardAltBd(c) || c.e?.bd;
+  return img ? IMG + "original" + img : c.img ? IMG + "original" + c.img : "";
 }
 function openPosterBig() {
   const d = detailCache.get(detailKey), p = d?.poster_path || itemCache.get(detailKey)?.poster; if (!p) return;

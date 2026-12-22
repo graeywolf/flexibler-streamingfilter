@@ -6,7 +6,8 @@ Format:
 - **[Datum] Punkt #N – Frage?** Gewählt: … · Antwort: _offen_
 
 ## Offen
-_(noch keine)_
+- **[22.12.] Punkt #5 – Wo genau sollen Staffel-Plakate zoombar sein?** Im Titel-Fenster werden keine Staffel-Plakate einzeln gezeigt (nur klein in „Kennst du das?“, dort ist Antippen = Auswählen). Gewählt: Personenfotos (gingen schon über die Galerie) + Sammelkarten (neu: Doppeltippen) – Staffel-Plakate erst nach deiner Antwort. · Antwort: _offen_
+- **[22.12.] Punkt #3 – Prime-Channels: 112 Stück bei TMDB.** Ein Haken wählt alle – auch exotische (z. B. Anime-, Sport-Channels). Gewählt: alle, einzeln abwählbar über „▾ einzeln“. Lieber nur die bekanntesten ~20 vorauswählen? · Antwort: _offen_
 
 ## Erledigt
 _(noch keine)_

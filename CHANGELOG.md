@@ -13,6 +13,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Serien-Kurve: Staffel-Beschriftung farbig, Überschrift und Hilfetext passen sich an (Heatmap/Kurve).
 - **📡 Dienst im Klartext auf Kacheln:** Ist 🆓 (oder 📦) in der Dienste-Leiste aktiv, nennt jede Kachel den Dienst („📡 Arte, ZDF“) – auch in der normalen Suche, nicht nur beim Stöbern.
 - Prime-Channels (Korrekturen aus Code-Prüfung): 📦-Knopf zeigt ◐, wenn nur einzelne Channels gefiltert sind (antippen = zurücksetzen); in „nur bei …“ werden Channels weiter einzeln genannt, damit man weiß, welchen man braucht.
+- **🔍 Zoom für Sammelkarten:** Doppeltippen auf die Vorderseite öffnet das Bild groß und gleich gezoomt (zwei Finger / Doppeltipp wie bei Bannern, Zurück schließt erst den Zoom). Personenfotos waren schon über die Foto-Galerie zoombar.
+- Dienst-Hinweis (Korrekturen aus Code-Prüfung): 📡 erscheint auch bei teilweise gefiltertem Sammeldienst; lange Dienst-Listen werden nach 4 Namen mit „+N weitere“ gekürzt; schneller bei vielen Kacheln.
 
 ## v4.14 – Bekannte Gesichter
 - **🃏 Sortierung „👀 Bekannte Gesichter“** (Sammelkarten): Personen nach der geschätzten Zeit, die du sie auf dem Bildschirm hattest. Filme zählen mit ihrer Laufzeit, Serien mit den Folgen der Person × Folgenlänge × dem Anteil, den du geschaut hast (Nebenrollen ohne Folgenzahl: geschätzt 15 % der Folgen). Jede Gruppe zeigt „👀 ≈ 152 Std.“. Auch in der ▦ Wand.
