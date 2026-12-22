@@ -70,6 +70,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 56 | in Beta | 📅 Zeitstrahl: Jahrzehnt antippen, relative Lücken | 50–20–50 → Mitte |
 | 57 | in Beta | 🃏 Hauptfiguren: Szene ohne Schriftzug statt Titelbild; „Nur meine Karten“ | tests/lauf5.test.js |
 | 58 | Idee, Besitzer entscheidet | 🖼 Kartenbild selbst wählen („anderes Bild“) und Auswahl als Datei exportieren → feste Liste im Repository | – |
+| 59 | Idee, Besitzer entscheidet | 🃏 Serienkarten: Figurenbild von TVmaze (kein Schlüssel, vom Browser abrufbar; Stichprobe 9 Serien: 54 von 54 Hauptrollen mit Bild). Vorher Lizenz und Quellenangabe prüfen | – |
+| 60 | erst überlegen, nichts bauen | ✨ Bewegungs-Effekte aus einer Vorlage des Besitzers (33 Stück, 1–19 angekommen). Favoriten: gleitende Markierung, Poster fliegt in die Merkliste, Zähler rollt, Liste wird Raster, Ladekreis | gemeinsam auswählen |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
