@@ -6,7 +6,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Persönliche Web-App (PWA) in **einer Datei**: `index.html` (Vanilla JS, kein Build-Schritt). Daten von TMDB, optional OMDb (IMDb/Rotten Tomatoes) und Wikidata.
 - Live: https://graeywolf.github.io/flexibler-streamingfilter/ (GitHub Pages, Branch `main`, Ordner `/`).
 - Genutzt vor allem als installierte App auf einem Android-Handy im **Hochformat**.
-- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), `archiv/` (alte Versionen).
+- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), `ZEIT.md` (Entwicklungszeit zum Weiterzählen), `archiv/` (alte Versionen).
 
 ## Kommunikation mit dem Besitzer
 - Deutsch, mit „du“, kurz und strukturiert. Fragen immer **am Ende** der Antwort.
