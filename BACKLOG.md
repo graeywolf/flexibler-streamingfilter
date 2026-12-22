@@ -27,3 +27,16 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 14 | in Beta | 🆕 Studio-/Sender-Seite **„Beliebt / Neueste“** | „Neueste“ sortiert nach Datum, auch nach Nachladen | 3/3/M – nur Vorschlag |
 | 15 | in Beta | 🎲 Nochmal würfeln **ohne Wiederholung** | 5× würfeln ohne Doppelte; enger Pool fällt zurück | 3/2/S – nur Vorschlag |
 | 16 | in Beta | 🌐 „Ähnliche Titel“ auch **außerhalb deiner Dienste** (abgedunkelt) | Haken „Alle“ zeigt auch fremde; Standard wie heute | 3/2/S – nur Vorschlag (Geschmackssache) |
+
+## Ideenrunde Lauf 2 (vorgeschlagen von einem Hilfs-Agenten, bewertet von einem zweiten)
+
+| # | Status | Punkt | Abnahme-Kriterium | Bewertung (Nutzen/Risiko/Aufwand) |
+|---|---|---|---|---|
+| 17 | in Beta | 🕙 Titel-Fenster: **„fertig um 22:47“** (jetzt gestartet) bei der Laufzeit | Filme mit Laufzeit zeigen die Endzeit | 2/1/S – gebaut |
+| 18 | in Beta | ⏳ Serien-Fortschritt: **Restzeit** („noch 59 ≈ 55 Std.“) | Erscheint nur, wenn TMDB eine Folgenlänge kennt | 2/1/S – gebaut |
+| 19 | in Beta | 📤 **Titel teilen** (Name, Jahr, TMDB-Link; sonst Zwischenablage) | Knopf im Titel-Fenster öffnet das Teilen-Menü | 2/1/S – gebaut |
+| 20 | vorschlag (KI) | 📚 Nach „gesehen“ bei Filmreihen: **„Nächsten Teil merken?“** | Meldung mit Knopf, nur wenn es einen erschienenen, ungesehenen nächsten Teil gibt | 2/2/M – teilweise durch #13 abgedeckt |
+| 21 | vorschlag (KI) | 🕸 Filmabend-Rad: **„nur Ladenhüter“** (über 6 Monate gemerkt) | Rad enthält nur alte Merklisten-Titel | 1/1/S – lohnt erst, wenn die Merkliste älter ist |
+| 22 | vorschlag (KI) | 🕘 **„Zuletzt angesehen“** unter dem leeren Suchfeld | Bis zu 8 zuletzt geöffnete Titel | 2/2/M |
+| 23 | vorschlag (KI) | 📅 **„Heute vor einem Jahr gesehen“** oben bei Gesehen | Nur echte (nicht nachgetragene) Einträge | 1/1/S – frühestens in einem Jahr sichtbar |
+| 24 | vorschlag (KI) | 📱 **App-Kurzbefehle** bei langem Druck aufs Icon (Würfeln, Rad, Schnell merken) | Android zeigt die Kurzbefehle | 2/2/M – 3 Manifeste + Beta, Offline-Start prüfen |

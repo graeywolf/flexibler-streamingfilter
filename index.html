@@ -2147,6 +2147,13 @@ document.addEventListener("pointerdown", e => { const t = document.getElementByI
 document.addEventListener("scroll", () => { const t = document.getElementById("toast"); if (t?.classList.contains("at")) hideToast(); }, true);
 const toastTop = !!HTMLElement.prototype.showPopover;
 if (!toastTop) document.getElementById("toast").hidden = true;
+// 4.15: schließt das Fenster, in dem die Meldung hängt, zieht sie ins nächste offene Fenster um (bleibt sichtbar, ↶ bleibt antippbar)
+document.addEventListener("close", e => {
+  const t = document.getElementById("toast"); if (!t || !e.target.contains?.(t)) return;
+  let vis = false; try { vis = t.matches(":popover-open"); } catch {}
+  (topDialog() || document.body).appendChild(t);
+  if (vis && toastTop) { try { t.showPopover(); } catch {} }
+}, true);
 function toast(text, at) {
   const t = $("#toast"); t.textContent = text; t._undo = null; t.classList.remove("undo");
   { const host = topDialog() || document.body; if (t.parentElement !== host) { if (toastTop) { try { t.hidePopover(); } catch {} } host.appendChild(t); } }   // 4.15: sonst ist ↶ in Fenstern nicht antippbar
@@ -3860,7 +3867,7 @@ function renderDetail(type, d, prov) {
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
-    ? (d.runtime ? d.runtime + " Min." : "")
+    ? (d.runtime ? d.runtime + " Min." + endAt(d.runtime) : "")   // 4.15: 🕙 jetzt gestartet = fertig um …
     : [d.number_of_seasons && `${d.number_of_seasons} Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
        d.number_of_episodes && `${d.number_of_episodes} Folgen`].filter(Boolean).join(" · ");
   const stTag = type === "tv" ? statusTag(d.status) : "";
@@ -3912,6 +3919,7 @@ function renderDetail(type, d, prov) {
         <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen"><i class="ic">📅</i></button>
         <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)"><i class="ic">👁</i></button>
         <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen"><i class="ic">${watch[k] ? "★" : "☆"}</i></button>
+        <button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>
         ${trailerBtn}
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
@@ -3952,7 +3960,7 @@ const missingOf = items => items.filter(x => x.date && x.date <= today() && !see
 const missBtnHTML = (items, attr) => { const n = missingOf(items).length; return n ? `<button class="small" ${attr} data-help="Alle erschienenen Teile, die du noch nicht gesehen und nicht gemerkt hast, auf die Merkliste">☆ ${plural(n, "fehlenden Teil", "fehlende Teile")} merken</button>` : ""; };
 async function merkMissing(items, after) {
   let add = missingOf(items); if (!add.length) return;
-  if (add.some(x => !x.title)) { toast(`Lade ${add.length} Titel …`); add = (await Promise.all(add.map(x => x.title ? x : exItem(x.type, x.id).catch(() => null)))).filter(x => x && x.title); }
+  if (add.some(x => !x.title)) { toast(`Lade ${add.length} Titel …`); const n0 = add.length; add = (await Promise.all(add.map(x => x.title ? x : exItem(x.type, x.id).catch(() => null)))).filter(x => x && x.title); if (add.length < n0) toast(`${n0 - add.length} Titel konnten nicht geladen werden`); }
   add = add.filter(x => !watch[keyOf(x.type, x.id)]); if (!add.length) return;
   const now = Date.now(), ks = add.map(x => { const k = keyOf(x.type, x.id); watch[k] = { ...record(x), added: now }; return k; });
   saveWatch(); updateCounts?.(); after?.();
@@ -4104,6 +4112,12 @@ $("#detail").addEventListener("click", e => {
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": openCalAdd(); break;
+    case "share": {   // 4.15: 📤 Titel teilen
+      const it = itemCache.get(detailKey); if (!it) break;
+      const url = tmdbUrl(it.type, it.id), text = `${it.title}${it.year ? ` (${it.year})` : ""}`;
+      (async () => { try { if (navigator.share) await navigator.share({ title: text, text, url }); else { await navigator.clipboard.writeText(`${text} – ${url}`); toast("📋 Titel und Link kopiert"); } } catch {} })();
+      break;
+    }
     case "ensemble": openEnsemble(detailKey, detailCache.get(detailKey)); break;
     case "tcards": openTitleCards(k); break;
     case "path": { const d = detailCache.get(detailKey), [t, pid] = detailKey.split(":"); openPath({ kind: "t", type: t, id: Number(pid), title: d?.title || d?.name || "", poster: d?.poster_path }); break; }
@@ -5896,7 +5910,7 @@ async function rollDice(_again) {
         if (state.opts.showAll || activeOf(info).length) { picks.push({ it, info }); used.add(keyOf(it.type, it.id)); }
       }
     }
-    if (!picks.length && RND_SHOWN.size && _again !== true) { RND_SHOWN.clear(); return rollDice(true); }   // Auswahl erschöpft → von vorn
+    if (!picks.length && RND_SHOWN.size && _again !== true) { RND_SHOWN.clear(); return await rollDice(true); }   // Auswahl erschöpft → von vorn
     picks.forEach(p => RND_SHOWN.add(keyOf(p.it.type, p.it.id)));
     out.innerHTML = picks.map(p => cardHTML(p.it, p.info)).join("");
     status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
@@ -6755,12 +6769,16 @@ function progressStats(k, d) {
   const nx = flat.slice(lastW + 1).find(f => !f.w);
   return { per, aired: flat.length, watched: flat.filter(f => f.w).length, next: nx ? { s: nx.s, e: nx.e } : null };
 }
+// 4.15: „fertig um 22:47“ (jetzt gestartet) und Restzeit-Schätzung für Serien
+const endAt = min => { const t = new Date(Date.now() + min * 60000); return ` · 🕙\u00a0fertig\u00a0um\u00a0${String(t.getHours()).padStart(2, "0")}:${String(t.getMinutes()).padStart(2, "0")}`; };
+const durTxt = min => min < 90 ? `${Math.round(min)} Min.` : `${fmt1(Math.round(min / 30) / 2).replace(",0", "")} Std.`;
 function progressSummary(k, d) {
   const st = progressStats(k, d);
   if (!st.aired) return "📺 Fortschritt – noch keine Folgen erschienen";
   if (!st.watched) return `📺 Fortschritt – ${st.aired} Folgen zum Abhaken`;
   if (st.watched >= st.aired) return `📺 Alle ${st.aired} Folgen gesehen ✓`;
-  return `📺 ${st.watched}/${st.aired} gesehen · noch ${st.aired - st.watched}${st.next ? ` · weiter mit S${st.next.s}E${st.next.e}` : ""}`;
+  const rt = d.episode_run_time?.[0] || d.last_episode_to_air?.runtime || 0, left = st.aired - st.watched;
+  return `📺 ${st.watched}/${st.aired} gesehen · noch ${left}${rt ? ` ≈ ${durTxt(left * rt)}` : ""}${st.next ? ` · weiter mit S${st.next.s}E${st.next.e}` : ""}`;
 }
 function progressHTML(k, d) {
   const p = progress[k];

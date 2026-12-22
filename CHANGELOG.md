@@ -6,6 +6,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🕙 Fertig um …:** Bei Filmen steht neben der Laufzeit, wann er zu Ende wäre, wenn du jetzt startest.
+- **⏳ Restzeit bei Serien:** Fortschritt zeigt „noch 59 ≈ 55 Std.“ (wenn TMDB die Folgenlänge kennt).
+- **📤 Teilen:** Knopf im Titel-Fenster teilt Name, Jahr und TMDB-Link (sonst Zwischenablage).
+- Korrekturen aus Code-Prüfung: Meldung bleibt sichtbar, wenn ihr Fenster geschlossen wird; Würfel zeigt beim Neustart des Durchlaufs weiter „lädt“; Hinweis, wenn Universum-Titel nicht geladen werden konnten.
 - **🎲 Würfeln ohne Wiederholung:** Solange das Würfel-Fenster offen ist, kommt kein Titel doppelt; ist alles durch, fängt er von vorn an.
 - **🌐 Ähnliche Titel – Alle:** Haken zeigt auch ähnliche Titel außerhalb deiner Dienste (abgedunkelt, hinten), Standard wie bisher.
 - **🆕 Studio/Sender: Beliebt ↔ Neueste:** Knopf oben schaltet die Sortierung um (nur Erschienenes, wird gemerkt).

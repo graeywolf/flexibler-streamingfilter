@@ -59,6 +59,8 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     const r2 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length, opt: state.opts.recAll }));
     check('Ähnliche: Standard nur eigene, 🌐 Alle zeigt mehr (fremde abgedunkelt)', r1.dim === 0 && r2.n > r1.n && r2.dim > 0 && r2.opt === true, JSON.stringify([r1, r2]));
     await p.screenshot({ path: OUT + '/recs-all.png' });
+    const tv = await p.evaluate(async () => { toast('Test-Meldung'); $('#detail').close(); await new Promise(r => setTimeout(r, 200)); const t = $('#toast'); return { open: t.matches(':popover-open'), h: t.offsetHeight, inDlg: !!t.closest('dialog:not([open])') }; });
+    check('Meldung bleibt sichtbar, wenn ihr Fenster schließt', tv.open && tv.h > 0 && !tv.inDlg, JSON.stringify(tv));
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
   await browser.close();
