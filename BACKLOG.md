@@ -22,8 +22,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 9 | in Beta | 📋 Filmabend-Rad aus einer **eigenen Liste** drehen | Bei Auswahl einer Liste liegen nur deren ungesehene Titel auf dem Rad | 4/1/S – bauen |
 | 10 | in Beta | ↶ **Rückgängig** nach „✓ gesehen“ bei „Als Nächstes“ | Nach ✓ erscheint ↶; antippen stellt Fortschritt und Tagebuch wieder her | 4/2/S – bauen |
 | 11 | in Beta | 📅 Kalender: Knopf **„Heute“**, Tag antippen springt zu dessen Terminen | Nach Blättern führt „Heute“ zurück; Tag mit Punkt hebt Einträge hervor | 3/1/S – bauen |
-| 12 | vorschlag (KI) | 🙈 **„Nur Ungesehene“** im Personen-Fenster | Haken an: kein gesehener Titel im Raster | 3/1/S – nur Vorschlag |
-| 13 | vorschlag (KI) | ☆ **„N fehlende Teile merken“** bei Filmreihe/Universum | Ein Tipp merkt nur erschienene, ungesehene, ungemerkte Titel | 3/3/M – nur Vorschlag (Massenänderung) |
-| 14 | vorschlag (KI) | 🆕 Studio-/Sender-Seite **„Beliebt / Neueste“** | „Neueste“ sortiert nach Datum, auch nach Nachladen | 3/3/M – nur Vorschlag |
-| 15 | vorschlag (KI) | 🎲 Nochmal würfeln **ohne Wiederholung** | 5× würfeln ohne Doppelte; enger Pool fällt zurück | 3/2/S – nur Vorschlag |
-| 16 | vorschlag (KI) | 🌐 „Ähnliche Titel“ auch **außerhalb deiner Dienste** (abgedunkelt) | Haken „Alle“ zeigt auch fremde; Standard wie heute | 3/2/S – nur Vorschlag (Geschmackssache) |
+| 12 | in Beta | 🙈 **„Nur Ungesehene“** im Personen-Fenster | Haken an: kein gesehener Titel im Raster | 3/1/S – nur Vorschlag |
+| 13 | in Beta | ☆ **„N fehlende Teile merken“** bei Filmreihe/Universum | Ein Tipp merkt nur erschienene, ungesehene, ungemerkte Titel | 3/3/M – nur Vorschlag (Massenänderung) |
+| 14 | bereit | 🆕 Studio-/Sender-Seite **„Beliebt / Neueste“** | „Neueste“ sortiert nach Datum, auch nach Nachladen | 3/3/M – nur Vorschlag |
+| 15 | bereit | 🎲 Nochmal würfeln **ohne Wiederholung** | 5× würfeln ohne Doppelte; enger Pool fällt zurück | 3/2/S – nur Vorschlag |
+| 16 | bereit | 🌐 „Ähnliche Titel“ auch **außerhalb deiner Dienste** (abgedunkelt) | Haken „Alle“ zeigt auch fremde; Standard wie heute | 3/2/S – nur Vorschlag (Geschmackssache) |

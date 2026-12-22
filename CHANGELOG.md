@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## Unveröffentlicht (Beta)
+- **🙈 Nur Ungesehene im Personen-Fenster:** Haken blendet gesehene Titel aus (gilt für alle Personen, wird gemerkt), die Zeile darunter nennt, wie viele ausgeblendet sind.
+- **☆ Fehlende Teile merken:** Bei Filmreihe und Universum ein Knopf „☆ N fehlende Teile merken“ – nur erschienene, ungesehene, noch nicht gemerkte Titel. Meldung antippen = rückgängig.
 - **📺 Wer ist wann dabei? – jetzt auch für Filmreihen:** Im Titel-Fenster eines Films aus einer Reihe. Raster Person × Teil (1., 2., … mit Jahr), „Immer dabei“-Gesichter oben, kleinere Rollen zuschaltbar, Feld antippen zeigt die Rolle im jeweiligen Film.
 - **📈 Serien-Kurve:** Neuer Knopf bei Serien. Jede Folge ist ein Punkt (TMDB-Bewertung), Staffeln farbig mit Durchschnittslinie, beste Folge und beste/schwächste Staffel. Punkt antippen zeigt Titel und Datum. Im selben Fenster zwischen 🟩 Heatmap und 📈 Kurve umschaltbar.
 - **Wer ist wann dabei (Verbesserungen nach Code-Prüfung):** Doppelrollen zählen einmal; bei langen Reihen werden erst die Wichtigsten ausgewählt; Ladefehler werden angezeigt und beim nächsten Öffnen neu versucht.
