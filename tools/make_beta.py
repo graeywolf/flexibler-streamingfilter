@@ -34,6 +34,9 @@ sub1('fetch("./version.json?u="', 'fetch("./beta/version.json?u="')
 # 3) Bilder/Manifeste liegen eine Ebene höher
 sub1("<head>", '<head>\n<base href="../">')
 s = re.sub(r"<title>(.*?)</title>", r"<title>BETA · \1</title>", s, count=1)
+# 3b) eigene installierbare App: eigenes Manifest + Symbole mit BETA-Band (icons/beta/)
+sub1('setLink("manifest", v === "dark" ? "manifest.webmanifest" : `manifest-${v}.webmanifest`);', 'setLink("manifest", "beta/manifest.webmanifest");')
+sub1('const iconDir = v => (v && v !== "dark" ? `icons/${v}/` : "icons/");', 'const iconDir = v => "icons/beta/";')
 # 4) einmalige Kopie der Live-Daten + Banner
 copy_js = """<script>
 // BETA: beim ersten Start die Live-Daten kopieren (nur lesen, nie zurückschreiben)
@@ -57,6 +60,11 @@ if not m:
 s = s[:m.end()] + "\n" + copy_js + "\n" + banner + s[m.end():]
 
 dst.parent.mkdir(parents=True, exist_ok=True)
+manifest = {"name": "Streamingfilter BETA", "short_name": "SF Beta", "description": "Test-Version des Flexiblen Streamingfilters (eigene Datenkopie).",
+  "lang": "de", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#121419", "theme_color": "#7c3aed",
+  "icons": [{"src": "../icons/beta/icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "../icons/beta/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            {"src": "../icons/beta/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
+(dst.parent / "manifest.webmanifest").write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 dst.write_text(s, encoding="utf-8")
 ver = re.search(r'const VERSION = "([^"]+)"', s).group(1)
 (dst.parent / "version.json").write_text(json.dumps({"version": ver}) + "\n", encoding="utf-8")

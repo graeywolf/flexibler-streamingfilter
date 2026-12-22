@@ -45,7 +45,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 | Kanal | Wo | Zweck |
 |---|---|---|
 | Live | `main` → `index.html` | Was der Besitzer täglich nutzt. **Nur nach seiner Freigabe ändern.** |
-| Beta | `main` → `beta/` (`…/flexibler-streamingfilter/beta/`) | Zum Testen am Handy. Eigener Speicher (`sb_`), eigene Datenbank, kein Offline-Cache; kopiert beim ersten Start die Live-Daten. |
+| Beta | `main` → `beta/` (`…/flexibler-streamingfilter/beta/`) | Zum Testen am Handy, als eigene App installierbar (Symbol mit lila BETA-Band, `icons/beta/`). Eigener Speicher (`sb_`), eigene Datenbank, kein Offline-Cache; kopiert beim ersten Start die Live-Daten. |
 | Entwicklung | Branch `dev` | Hier wird gebaut. |
 
 - Beta veröffentlichen: `tools/publish_beta.sh` (nimmt `dev:index.html`, erzeugt `beta/` mit `tools/make_beta.py`, prüft, committet nur `beta/` auf `main`, pusht). Fußzeile über `COAUTHOR="Co-Authored-By: …"`.
@@ -53,7 +53,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 
 ## Ablauf pro Aufgabe
 1. Code lesen, Änderung klein und gezielt machen (Python-Skripte mit exakten Ersetzungen haben sich bewährt).
-2. `tools/check.sh` (Syntax, keine E-Mails/Schlüssel/Sitzungs-Links, Versionen).
+2. `tools/check.sh` (Syntax, keine E-Mails/Schlüssel/Sitzungs-Links, Versionen). Gelegentlich und vor Releases zusätzlich `tools/check_history.sh` (ganze Git-Geschichte inkl. Commit-Texte).
 3. `tests/run.sh` (mit `SLOW=1` inklusive Wikidata). Für neue Funktionen eine Prüfung in `tests/smoke.test.js` ergänzen oder eine eigene `tests/<name>.test.js` anlegen.
 4. Screenshot ansehen (`tests/out/`), bei Oberflächen-Änderungen dem Besitzer schicken.
 5. Commit auf `dev`. Dokumentation (`CHANGELOG.md`, `ANLEITUNG.md`, ⓘ-Übersicht) gleich mitpflegen.

@@ -12,8 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: tools/check.sh
         run: bash tools/check.sh
+      - name: tools/check_history.sh (ganze Git-Geschichte)
+        run: bash tools/check_history.sh
