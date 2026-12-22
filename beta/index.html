@@ -1831,8 +1831,8 @@
 </dialog>
 <dialog id="epDlg">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🟩 <span id="epTitle"></span></h2>
-    <div data-ex="graph" class="help">Jede Folge als Kästchen, gefärbt nach TMDB-Bewertung. Grün = Highlight, Rot = eher schwach.</div>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2><span id="epIc">🟩</span> <span id="epTitle"></span></h2>
+    <div data-ex="graph" class="help" id="epHelp">Jede Folge als Kästchen, gefärbt nach TMDB-Bewertung. Grün = Highlight, Rot = eher schwach.</div>
     <div id="epBody"></div>
   </div>
 </dialog>
@@ -2366,6 +2366,15 @@ async function tmdb(path, params = {}, prio = false) {
 const FREE_RE = /mediathek|^zdf$|^arte$|3sat|pluto|^netzkino$|youtube free|justwatch tv free|filmzie|servus|tele 5|^funk$|wedo|^plex$|free with ads|prime video free|^joyn$|^kika$|^toggo$/i;
 const isFreeGroup = g => FREE_RE.test(String(g?.name || "").trim());
 const freeGroups = () => (state.groups || []).filter(isFreeGroup);
+// 4.15: Sammeldienste – mehrere Dienste als ein Haken / ein Knopf (🆓 Gratis, 📦 Prime-Channels)
+const isChanGroup = g => /\samazon channel$/i.test(String(g?.name || "").trim()) && !isFreeGroup(g);
+const BUNDLES = [
+  { k: "__free", ic: "🆓", name: "Gratis & Mediatheken", long: "Alle Gratis-Dienste &amp; Mediatheken", hint: "ARD, ZDF, Arte, Pluto TV …", sub: "kann jeder ohne Abo nutzen", test: isFreeGroup },
+  { k: "__chan", ic: "📦", name: "Prime-Channels", long: "Alle Prime-Video-Channels", hint: "z. B. Arthaus+, MGM+, Paramount+ …", sub: "Zusatz-Abos, die man in Prime Video bucht", test: isChanGroup }];
+const bundleOf = g => BUNDLES.find(b => b.test(g));
+const bundleByKey = k => BUNDLES.find(b => b.k === k);
+const bundleGroups = b => (state.groups || []).filter(b.test);
+const provBundleOpen = {};
 // 4.13: 🎚 Zahlen-Filter – wie FSK: ab (≥) / bis (≤) / genau (=), für Bewertung, Erscheinungsjahr und Laufzeit
 const NUM_DEF = { vote: ["minVote", "voteMode", "gte"], year: ["yearVal", "yearMode", "gte"], rt: ["rtVal", "rtMode", "lte"] };
 const numV = f => Number(state.opts[NUM_DEF[f][0]]) || 0;
@@ -2456,8 +2465,10 @@ const groupOf = id => state.groups.find(g => g.ids.includes(id));
 const groupByKey = k => state.groups.find(g => g.key === k);
 const provName = id => groupOf(id)?.name || "?";
 const namesOf = ids => {
-  const n = [...new Set(ids.map(provName))], fr = n.filter(x => FREE_RE.test(x.trim()));
-  return (fr.length >= 2 ? [...n.filter(x => !fr.includes(x)), `🆓 ${fr.length} Gratis-Dienste & Mediatheken`] : n).join(", ");
+  let n = [...new Set(ids.map(provName))];
+  const tail = [];
+  for (const b of BUNDLES) { const m = n.filter(x => b.test({ name: x })); if (m.length >= 2) { n = n.filter(x => !m.includes(x)); tail.push(`${b.ic} ${m.length} ${b.k === "__free" ? "Gratis-Dienste & Mediatheken" : b.name}`); } }
+  return [...n, ...tail].join(", ");
 };
 // „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ schon dabei ist
 const CH = /\s+(amazon|apple tv)\s+channel$/i;
@@ -6235,10 +6246,10 @@ function updateCounts() {
 function renderProvBar() {
   const gs = selectedGroups();
   for (const k of Object.keys(state.psel)) if (!gs.some(g => g.key === k)) delete state.psel[k];
-  const fr = gs.filter(isFreeGroup), many = fr.length >= 2;
-  const fst = many ? state.psel[fr[0].key] : 0;
-  $("#provBar").innerHTML = (many ? `<button data-gkey="__free" class="pfree${fst === 1 ? " p-inc" : fst === 2 ? " p-exc" : ""}" title="Gratis &amp; Mediatheken: ${esc(fr.map(g => g.name).join(", "))}">🆓<small>${fr.length}</small><i>${fst === 1 ? "✓" : fst === 2 ? "⊘" : ""}</i></button>` : "")
-    + gs.filter(g => !many || !isFreeGroup(g)).map(g => {
+  const big = BUNDLES.map(b => ({ b, gs: gs.filter(b.test) })).filter(x => x.gs.length >= 2), inBig = g => big.some(x => x.b.test(g));
+  $("#provBar").innerHTML = big.map(({ b, gs: bg }) => { const st = state.psel[bg[0].key];
+      return `<button data-gkey="${b.k}" class="pfree${st === 1 ? " p-inc" : st === 2 ? " p-exc" : ""}" title="${esc(b.name)}: ${esc(bg.map(g => g.name).join(", "))}">${b.ic}<small>${bg.length}</small><i>${st === 1 ? "✓" : st === 2 ? "⊘" : ""}</i></button>`; }).join("")
+    + gs.filter(g => !inBig(g)).map(g => {
     const st = state.psel[g.key];
     return `<button data-gkey="${esc(g.key)}" class="${st === 1 ? "p-inc" : st === 2 ? "p-exc" : ""}" title="${esc(g.name)}">
       <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="${esc(g.name)}"><i>${st === 1 ? "✓" : st === 2 ? "⊘" : ""}</i></button>`;
@@ -6426,7 +6437,7 @@ $("#sortSeg").addEventListener("click", e => {
 });
 $("#provBar").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  const k = b.dataset.gkey, keys = k === "__free" ? selectedGroups().filter(isFreeGroup).map(g => g.key) : [k], st = state.psel[keys[0]] || 0;
+  const k = b.dataset.gkey, bu = bundleByKey(k), keys = bu ? selectedGroups().filter(bu.test).map(g => g.key) : [k], st = state.psel[keys[0]] || 0;
   keys.forEach(x => { if (st === 2) delete state.psel[x]; else state.psel[x] = st + 1; });
   store.set("sb_psel", state.psel);
   renderNav(); loadView(true);
@@ -7325,7 +7336,9 @@ async function openEpHeat(id, d) {
     (EPV === "curve" ? renderEpCurve : renderEpHeat)(id, seasons);
   } catch (e) { body.innerHTML = `<p>${esc(errorText(e))}</p>`; }
 }
-const epSwitchHTML = () => `<div class="chips epsw"><button class="${EPV === "heat" ? "on" : ""}" data-epv="heat">🟩 Heatmap</button><button class="${EPV === "curve" ? "on" : ""}" data-epv="curve">📈 Kurve</button></div>`;
+const EP_HELP = { heat: ["🟩", "Jede Folge als Kästchen, gefärbt nach TMDB-Bewertung. Grün = Highlight, Rot = eher schwach."], curve: ["📈", "Jede Folge als Punkt: links die erste, rechts die neueste. Je höher, desto besser bewertet. Staffeln farbig."] };
+const epSwitchHTML = () => { const [ic, t] = EP_HELP[EPV] || EP_HELP.heat; $("#epIc").textContent = ic; $("#epHelp").textContent = t; return epSwitchHTMLx(); };
+const epSwitchHTMLx = () => `<div class="chips epsw"><button class="${EPV === "heat" ? "on" : ""}" data-epv="heat">🟩 Heatmap</button><button class="${EPV === "curve" ? "on" : ""}" data-epv="curve">📈 Kurve</button></div>`;
 function epSwitchBind(id, seasons) {
   $("#epBody").querySelectorAll("[data-epv]").forEach(b => b.onclick = ev => { ev.stopPropagation(); EPV = b.dataset.epv; (EPV === "curve" ? renderEpCurve : renderEpHeat)(id, seasons); });
 }
@@ -7349,7 +7362,7 @@ function renderEpCurve(id, seasons) {
   segs.forEach((sg, i) => {
     const col = EP_COL[sg.si % EP_COL.length];
     if (i) g += `<line x1="${sx(sg.x0 - .5)}" x2="${sx(sg.x0 - .5)}" y1="${T}" y2="${H - B}" class="epsep"/>`;
-    if (i % step === 0) g += `<text x="${sx((sg.x0 + sg.x1) / 2)}" y="${H - 8}" class="cax" text-anchor="middle" fill="${col}">S${sg.n}</text>`;
+    if (i % step === 0) g += `<text x="${sx((sg.x0 + sg.x1) / 2)}" y="${H - 8}" class="cax" text-anchor="middle" style="fill:${col}">S${sg.n}</text>`;
     if (sg.avg && sg.x1 >= sg.x0) g += `<line x1="${sx(sg.x0)}" x2="${sx(sg.x1)}" y1="${sy(sg.avg)}" y2="${sy(sg.avg)}" stroke="${col}" class="epavgl"/>`;
   });
   const line = pts.map(p => `${sx(p.x).toFixed(1)},${sy(p.v).toFixed(1)}`).join(" ");
@@ -11215,20 +11228,23 @@ function renderProviderList() {
   const q = $("#provFilter").value.trim().toLowerCase();
   const chosen = new Set(dialogSelection || []);
   if (!provSnap) buildProvSnap();
-  const fg = freeGroups(), fOn = fg.filter(g => g.ids.some(id => chosen.has(id))).length;
   const row = g => `
       <label class="prov">
         <input type="checkbox" value="${esc(g.key)}" ${g.ids.some(id => chosen.has(id)) ? "checked" : ""}>
         <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="" loading="lazy">
         <span>${esc(g.name)}${g.ids.length > 1 ? ' <span class="note">(+ mit Werbung)</span>' : ""}</span>
       </label>`;
-  const freeHTML = !q && fg.length ? `<div class="provsec">🆓 Gratis &amp; Mediatheken <span class="note">– kann jeder ohne Abo nutzen</span></div>
-      <label class="prov provfree"><input type="checkbox" value="__free" ${fOn === fg.length ? "checked" : ""}${fOn && fOn < fg.length ? ' data-part="1"' : ""}><span class="freeic">🆓</span>
-        <span>Alle Gratis-Dienste &amp; Mediatheken <span class="note">(${fOn ? `${fOn} von ${fg.length}` : fg.length} – ARD, ZDF, Arte, Pluto TV …)</span></span>
-        <button type="button" class="small" data-freeopen>${provFreeOpen ? "▴" : "▾"} einzeln</button></label>
-      ${provFreeOpen ? `<div class="provfreeList">${fg.map(row).join("")}</div>` : ""}` : "";
+  const freeHTML = q ? "" : BUNDLES.map(b => {
+    const fg = bundleGroups(b), fOn = fg.filter(g => g.ids.some(id => chosen.has(id))).length; if (fg.length < 2) return "";
+    const open = b.k === "__free" ? provFreeOpen : provBundleOpen[b.k];
+    return `<div class="provsec">${b.ic} ${esc(b.name)} <span class="note">– ${esc(b.sub)}</span></div>
+      <label class="prov provfree"><input type="checkbox" value="${b.k}" ${fOn === fg.length ? "checked" : ""}${fOn && fOn < fg.length ? ' data-part="1"' : ""}><span class="freeic">${b.ic}</span>
+        <span>${b.long} <span class="note">(${fOn ? `${fOn} von ${fg.length}` : fg.length} – ${esc(b.hint)})</span></span>
+        <button type="button" class="small" ${b.k === "__free" ? "data-freeopen" : `data-bopen="${b.k}"`}>${open ? "▴" : "▾"} einzeln</button></label>
+      ${open ? `<div class="provfreeList">${fg.map(row).join("")}</div>` : ""}`;
+  }).join("");
   $("#provList").innerHTML = freeHTML + provSnap.map(([title, gs]) => {
-    const list = gs.filter(g => (q || !isFreeGroup(g)) && (!q || g.name.toLowerCase().includes(q)));
+    const list = gs.filter(g => (q || !bundleOf(g) || bundleGroups(bundleOf(g)).length < 2) && (!q || g.name.toLowerCase().includes(q)));
     return list.length ? `<div class="provsec">${title}</div>` + list.map(row).join("") : "";
   }).join("") || `<div class="help">Kein Dienst gefunden.</div>`;
   $("#provCount").textContent = chosen.size ? `(${state.groups.filter(g => g.ids.some(id => chosen.has(id))).length} gewählt)` : "";
@@ -11348,12 +11364,15 @@ $("#btnSettings").addEventListener("click", () => openSettings());
 $("#settingsClose").addEventListener("click", () => $("#settings").close());
 $("#keyToggle").addEventListener("click", () => { $("#keyInput").classList.toggle("secret"); });
 $("#provFilter").addEventListener("input", renderProviderList);
-$("#provList").addEventListener("click", e => { if (e.target.closest("[data-freeopen]")) { e.preventDefault(); provFreeOpen = !provFreeOpen; renderProviderList(); } });
+$("#provList").addEventListener("click", e => {
+  if (e.target.closest("[data-freeopen]")) { e.preventDefault(); provFreeOpen = !provFreeOpen; renderProviderList(); return; }
+  const bo = e.target.closest("[data-bopen]"); if (bo) { e.preventDefault(); provBundleOpen[bo.dataset.bopen] = !provBundleOpen[bo.dataset.bopen]; renderProviderList(); }
+});
 $("#provList").addEventListener("change", e => {
-  const gs = e.target.value === "__free" ? freeGroups() : [groupByKey(e.target.value)].filter(Boolean); if (!gs.length) return;
+  const bu = bundleByKey(e.target.value), gs = bu ? bundleGroups(bu) : [groupByKey(e.target.value)].filter(Boolean); if (!gs.length) return;
   const set = new Set(dialogSelection);
   gs.forEach(g => g.ids.forEach(id => (e.target.checked ? set.add(id) : set.delete(id))));
-  if (e.target.value === "__free" || isFreeGroup(gs[0])) { dialogSelection = [...set]; renderProviderList(); }
+  if (bu || bundleOf(gs[0])) { dialogSelection = [...set]; renderProviderList(); }
   dialogSelection = [...set];
   const n = state.groups.filter(x => x.ids.some(id => set.has(id))).length;
   $("#provCount").textContent = n ? `(${n} gewählt)` : "";
