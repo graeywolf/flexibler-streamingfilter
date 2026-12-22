@@ -846,23 +846,6 @@
   #cqDot { display: inline-block; width: 22px; height: 22px; margin-right: 8px; vertical-align: -5px; border-radius: 50%; background: var(--cq); border: 2px solid #fff; box-sizing: border-box; } #cqFine { margin-top: 8px; } #cqFine summary { font-size: 13px; color: var(--muted); padding: 4px 0; cursor: pointer; } #cqPix { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; margin: 6px 0; touch-action: none; } #cqPix button { height: 25px; min-height: 0; padding: 0; border: 0; border-radius: 3px; box-shadow: none; } #cqPix button.on { outline: 3px solid #fff; z-index: 1; position: relative; }
   .cqrow { display: flex; gap: 8px; align-items: center; } .cqrow .tog { margin-left: auto; }
   #cqGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; } .cqp { position: relative; padding: 0; border: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 2/3; background: #1f2430 center/cover no-repeat; } .cqp span { position: absolute; right: 4px; top: 4px; background: #000a; border-radius: 99px; padding: 1px 6px; font-size: 12px; } #cqMore { display: block; margin: 0 auto; }
-  /* Lauf 6: Kinofoyer */
-  #foyDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #120a10; overflow: hidden; } #foyDlg.bye { opacity: 0; transform: scale(1.12); transition: opacity .38s, transform .42s ease-in; }
-  .foy { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(90% 45% at 50% 58%, var(--glow), transparent 70%), linear-gradient(var(--wall1), var(--wall2) 72%); color: #f6e7c8; }
-  .foy::before { content: ""; position: absolute; inset: 0 0 24% 0; background: repeating-linear-gradient(90deg, #ffffff07 0 2px, transparent 2px 34px); }
-  .fsky { position: absolute; left: 50%; top: 4.5%; width: min(74vw, 340px); aspect-ratio: 1.5; translate: -50% 0; border-radius: 50% 50% 10px 10px / 78% 78% 6px 6px; overflow: hidden; background: linear-gradient(var(--sky1), var(--sky2)); border: 6px solid #a67c38; box-shadow: inset 0 0 30px #0006, 0 0 40px var(--glow); }
-  .fsky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(33.3% - 2px), #a67c38 0 calc(33.3% + 2px), transparent 0 calc(66.6% - 2px), #a67c38 0 calc(66.6% + 2px), transparent 0), linear-gradient(transparent calc(58% - 2px), #a67c38 0 calc(58% + 2px), transparent 0); }
-  .fsun { position: absolute; width: 46px; height: 46px; border-radius: 50%; } .fcity { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 36%; fill: var(--city); } .fcity .w { fill: var(--win); }
-  .fsky b { position: absolute; font-weight: 400; animation: foyfall linear infinite; } .fsky em { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; animation: foytw 3s ease-in-out infinite alternate; } @keyframes foyfall { from { transform: translate(0, -30px) rotate(0); } to { transform: translate(26px, 260px) rotate(200deg); } } @keyframes foytw { to { opacity: .15; } }
-  .fsign { position: absolute; left: 50%; top: calc(4.5% + min(49.4vw, 227px) + 20px); translate: -50% 0; width: min(80vw, 360px); box-sizing: border-box; text-align: center; padding: 9px 12px; border-radius: 10px; background: #f8eed6; color: #3a1c16; border: 5px solid #8f2230; outline: 3px dotted #ffd873; outline-offset: -4px; box-shadow: 0 0 26px #ffcf6a55; } .fsign b { display: block; font-size: 18px; letter-spacing: .04em; } .fsign span { font-size: 12.5px; }
-  .fdoors { position: absolute; left: 4%; right: 4%; bottom: 23%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; height: min(31%, 270px); perspective: 900px; } .fdoor { position: relative; padding: 0; border: 0; background: none; color: inherit; height: 100%; }
-  .fdoor .fin { position: absolute; inset: 0; border-radius: 46% 46% 4px 4px / 26% 26% 2px 2px; background: radial-gradient(circle at 50% 60%, #fff3c4, #ffb84d 45%, #7a3410); box-shadow: 0 0 0 5px #a67c38, 0 0 22px var(--glow); }
-  .fleaf { position: absolute; inset: 0; border-radius: inherit; border-radius: 46% 46% 4px 4px / 26% 26% 2px 2px; background: linear-gradient(100deg, color-mix(in srgb, var(--d) 78%, #fff 6%), var(--d) 40%, color-mix(in srgb, var(--d) 60%, #000)); transform-origin: left; transition: transform .6s cubic-bezier(.5,0,.3,1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px 5px 6px; } .fleaf::after { content: ""; position: absolute; right: 8px; top: 76%; width: 7px; height: 20px; border-radius: 6px; background: #e9c067; } .fdoor.open .fleaf { transform: rotateY(-98deg); }
-  .fleaf span { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; font-size: 26px; background: #0004; box-shadow: 0 0 0 2px #e9c06799; } .fleaf b { font-size: 12.5px; line-height: 1.2; hyphens: manual; }
-  .ffloor { position: absolute; left: 0; right: 0; bottom: 0; height: 23%; background: linear-gradient(#0007, transparent 30%), linear-gradient(#4b2b1f, #21110c); } .ffloor::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #d9a94a 0 2%, #8f1f2e 2% 98%, #d9a94a 98%); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
-  .fhint { position: absolute; left: 0; right: 0; bottom: max(9%, 60px); text-align: center; font-size: 13.5px; text-shadow: 0 1px 4px #000; } .foff { position: absolute; left: 50%; translate: -50% 0; bottom: 10px; background: #0005; border: 0; color: #f6e7c8cc; font-size: 12px; padding: 8px 12px; min-height: 36px; white-space: nowrap; }
-  .froom { position: absolute; inset: 0; overflow-y: auto; padding: 14px 14px 30px; background: radial-gradient(100% 300px at 50% 0, color-mix(in srgb, var(--d) 70%, transparent), transparent), var(--bg); color: var(--text); } .froom h2 { margin: 0; padding-left: 52px; min-height: 40px; display: flex; align-items: center; } .frh { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; } .froom .actions { margin-top: 14px; } .rm .fsky b { display: none; }
-  @media (max-height: 690px) { .fsky { width: min(54vw, 210px); top: 2.5%; } .fsign { top: calc(2.5% + min(36vw, 140px) + 14px); padding: 5px 12px; } .fdoors { height: 30%; } .fleaf span { width: 38px; height: 38px; font-size: 20px; } }
   /* Lauf 6: Kartenbild */
   .cscene.tall { aspect-ratio: 5/4; }
   .csrc { display: block; text-align: right; font-size: 10.5px; color: var(--muted); margin: -4px 2px 6px; } #cPk { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; } #cPk[hidden] { display: none; } #cPk span { min-width: 92px; text-align: center; font-size: 13px; }
@@ -872,7 +855,16 @@
   #strmFull { position: absolute; left: 8px; bottom: 8px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; background: none; border: 0; box-shadow: none; opacity: .6; filter: drop-shadow(0 0 2px #000); z-index: 2; } #strmDlg .sthint { left: 54px; right: 66px; bottom: 12px; line-height: 1.3; }
   .stbtn .ic { display: block; font-style: normal; } .stbtn .ic.blink { animation: blink .7s ease-in-out; } .stbtn button.on { background: color-mix(in srgb, var(--good) 45%, #000a); border-color: var(--good); }
   .duelsrc { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; } .duelsrc button { font-size: 12.5px; padding: 6px 11px; border-radius: 999px; } .duelsrc button small { opacity: .7; } .duell { font-size: 12px; color: var(--muted); margin: 8px 0 2px; }
-  #spWorld.far .spl { display: none; }
+  #spWorld.far .spl { display: none; } .spk.weit { opacity: .28; stroke-dasharray: 3 4; }
+  .fxsub details { border-top: 1px solid var(--line); padding: 7px 0; } .fxsub details:first-child { border-top: 0; } .fxsub summary { cursor: pointer; font-size: 14px; } .fxsub summary .note { margin-left: 4px; } .fxsub .tog { display: flex; border: 0; background: none; padding: 5px 0; box-shadow: none; gap: 8px; } .fxh { font-size: 12px; color: var(--muted); margin: 10px 0 2px; } .fxall { display: flex; gap: 8px; margin: 8px 0 2px; }
+  .tk { display: none; } .fx-tick #cats .inc .tk { display: inline-block; width: 14px; height: 14px; margin-right: 4px; vertical-align: -2px; } .tk path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+  .fx-sw #settings .tog input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 42px; height: 25px; margin: 1px 5px 1px 0; border: 0; border-radius: 99px; background: #3a3f4d; transition: background .3s; cursor: pointer; } .fx-sw #settings .tog input[type=checkbox]::before { content: ""; position: absolute; left: 3px; top: 3px; width: 19px; height: 19px; border-radius: 99px; background: #fff; transition: transform .42s cubic-bezier(.4, 1.7, .5, 1), width .18s; }
+  .fx-sw #settings .tog input[type=checkbox]:active::before { width: 25px; } .fx-sw #settings .tog input[type=checkbox]:checked { background: var(--accent); } .fx-sw #settings .tog input[type=checkbox]:checked::before { transform: translateX(17px); } .fx-sw #settings .tog input[type=checkbox]:checked:active::before { transform: translateX(11px); } .rm.fx-sw #settings .tog input[type=checkbox], .rm.fx-sw #settings .tog input[type=checkbox]::before { transition: none; }
+  .bell { display: inline-block; font-style: normal; transform-origin: 50% 8%; }
+  #navMini { position: fixed; left: 12px; top: calc(env(safe-area-inset-top) + 6px); z-index: 6; max-width: calc(100vw - 24px); padding: 7px 14px; border-radius: 99px; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: color-mix(in srgb, var(--card) 92%, transparent); border: 1px solid var(--line); box-shadow: 0 6px 20px #0009; opacity: 0; transform: translateY(-140%); pointer-events: none; transition: transform .35s cubic-bezier(.3, 1.2, .4, 1), opacity .2s; visibility: hidden; } #navMini.auf { opacity: 1; transform: none; pointer-events: auto; visibility: visible; } #navMini b { color: var(--accent); font-weight: 600; }
+  .fxcv { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; overflow: hidden; } .meltc { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; z-index: 2; pointer-events: none; }
+  .unihole { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px; border-radius: 50%; background: radial-gradient(circle, #000 0 42%, #ffb84d 46%, #ff7a2ccc 54%, #ff7a2c33 64%, transparent 70%); pointer-events: none; z-index: 3; }
+  .unif { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: center; font-size: 13px; } .unif input { width: 100%; height: 30px; } .unif .btnrow { grid-column: 1/-1; margin: 4px 0 0; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1429,12 +1421,13 @@
   <h1>Flexibler Streamingfilter</h1>
   <div class="hbtns">
     <button id="btnHelp" data-help="Hilfe: Was die App kann und was die Symbole bedeuten.">ⓘ</button>
-    <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst.">🔔<span class="badge" id="newsBadge" hidden></span></button>
+    <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst."><i class="bell">🔔</i><span class="badge" id="newsBadge" hidden></span></button>
     <button id="btnRandom" data-help="Was schauen wir heute? Zufall, Film-Duell oder Filmabend mit mehreren Leuten.">🎲</button>
     <button id="btnSettings" data-help="Schlüssel, Dienste, Sichern & Laden">⚙</button>
   </div>
 </header>
 
+<button id="navMini" aria-label="Filter wieder zeigen"></button>
 <nav id="nav">
   <div class="tabs" id="tabs">
     <button data-view="discover" data-help="Titel auf deinen Diensten entdecken, filtern und suchen.">Entdecken</button>
@@ -1707,10 +1700,8 @@
       <label class="tog"><input type="checkbox" id="optAlch"> ⚗️ Titel-Alchemie <span class="note">(im 🎲-Menü und beim langen Drücken auf eine Kachel)</span></label>
       <label class="tog"><input type="checkbox" id="optStrm"> 🌫 Szenen-Strom <span class="note">(im 🎲-Menü)</span></label>
       <label class="tog"><input type="checkbox" id="optColq"> 🎨 Farbsuche <span class="note">(im 🎲-Menü)</span></label>
-      <label class="tog"><input type="checkbox" id="optFoyer"> 🏛 Kinofoyer beim Öffnen der App <span class="note">(antippen = weg)</span></label>
-      <div class="btnrow chips"><span class="note">Foyer ansehen:</span><button class="small" data-foy="">jetzt</button><button class="small" data-foy="2026-04-20T08:00">🌸 Morgen</button><button class="small" data-foy="2026-07-10T14:00">☀️ Mittag</button><button class="small" data-foy="2026-10-20T19:00">🍂 Abend</button><button class="small" data-foy="2026-12-20T23:00">❄️ Nacht</button></div>
       <label class="tog"><input type="checkbox" id="optAlAnim"> 💥 Glaskolben bei der Alchemie <span class="note">(blubbert, raucht, zerspringt)</span></label>
-      <div class="help" data-ex="set">Die kleinen Bewegungen schaltest du unter ⚙ → 🎨 Farbe &amp; App-Symbol.</div>
+      <div class="help" data-ex="set">Die kleinen Bewegungen schaltest du unter ⚙ → 🎨 Farbe &amp; App-Symbol → 🪄 Bewegungen &amp; Animationen.</div>
     </details>
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
@@ -1941,7 +1932,7 @@
   <div class="cqtop"><i id="cqDot"></i><b id="cqName"></b> <span class="note" id="cqN"></span><input type="range" id="cqHue" min="0" max="355" step="5" aria-label="Farbe"><div class="cqrow"><button class="small" data-cq="dark" title="Dunkle Poster">⚫</button><button class="small" data-cq="light" title="Helle Poster">⚪</button><button class="small" data-cq="rnd">🎲 Zufall</button><label class="tog"><input type="checkbox" id="cqMine"> nur meine Dienste</label></div>
   <details id="cqFine"><summary>🎚 Heller, dunkler, blasser</summary><div id="cqPix" role="group" aria-label="Farbton genauer wählen"></div><button class="small" id="cqReset" disabled>↺ alle Töne</button></details></div>
   <div id="cqScroll"><div id="cqGrid"></div><button id="cqMore">Mehr Poster mischen</button></div></div></dialog>
-<dialog id="foyDlg"><div class="foy" id="foyBox"></div></dialog>
+
 <dialog id="feelItDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="feelItBody"></div></div></dialog>
 <dialog id="feelPickDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>＋ Titel dazu</h2><div id="feelPickBody"></div>
   <div class="fpdone"><button class="on" data-fp="done">✓ Fertig</button></div></div></dialog>
@@ -2192,7 +2183,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.22";
+const VERSION = "4.23";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2442,7 +2433,7 @@ function raiseDlg(d) { if (d.open && topDialog() !== d) d.close(); if (!d.open) 
 function ensureDlgEntry() { if (!dlgEntry) { try { history.pushState({ sfDlg: 1 }, ""); dlgEntry = true; } catch {} } }
 const origShowModal = HTMLDialogElement.prototype.showModal;
 // 4.5: Seiten-Verlauf der Fenster – Zurück öffnet wieder, was vorher zu sehen war (auch wenn es inzwischen ersetzt/geschlossen wurde)
-const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg", "foyDlg"]);
+const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg"]);
 let trailCred = null;   // welche Person gerade im Personen-Fenster steht
 function trailPush(d, k, re) {
   if (TRAIL_SKIP.has(d)) return;
@@ -2463,7 +2454,7 @@ function trailBack(id) {
   if (!l || l.d !== id) return;
   trail.pop();
   const e = trail[trail.length - 1], top = topDialog();
-  if (top && top.id !== "foyDlg" && TRAIL_SKIP.has(top.id)) return;   // Zwischenfenster (z. B. Merkmale eines Titels) liegt noch offen
+  if (top && TRAIL_SKIP.has(top.id)) return;   // Zwischenfenster (z. B. Merkmale eines Titels) liegt noch offen
   if (e && !trailShowing(e)) { trail.pop(); try { e.re(); } catch {} }
 }
 // 🧵 Spur-Leiste: lange auf ← zeigt den ganzen Weg als kleine Poster, Antippen springt dorthin zurück
@@ -2727,6 +2718,8 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
 function applyBtns() { let el = document.getElementById("btnHide"); if (!el) { el = document.createElement("style"); el.id = "btnHide"; document.head.append(el); } const off = BTNS.filter(b => !btnOn(b)); el.textContent = off.length ? off.map(b => b[2]).join(", ") + " { display: none !important; }" : ""; }
+let bellN = null;
+const TICK = `<svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l5 5 9-11" pathLength="1"/></svg>`;
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
 async function loadAllProviders() {
   const [m, t] = await Promise.all([
@@ -4501,7 +4494,8 @@ $("#detail").addEventListener("click", e => {
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "note": noteEdit(k); break;
     case "watch": {
-      const w0 = watch[k]; if (watch[k]) delete watch[k];
+      const w0 = watch[k]; if (w0) vanish($("#detailBody .pthumb"), w0.poster || it.poster, true);
+      if (watch[k]) delete watch[k];
       else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
       saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); refreshActs(k); if (watch[k]) { animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
       if (!watch[k] && w0?.memo) memoUndo(k, w0); break; }
@@ -4828,7 +4822,7 @@ function renderEx() {
   $("#optDevWd").checked = !!state.opts.devWd;
   $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
   $("#optCardDeath").checked = !!state.opts.cardDeath;
-  $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optFoyer").checked = state.opts.foyer !== false;
+  $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false;
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
   $("#optTidy").checked = tidy();
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
@@ -5858,7 +5852,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         else seenMilestone?.();
       }
       if (a === "unseen") { if (seen[k].wasWatch && !watch[k]) { watch[k] = seen[k].wasWatch; saveWatch(); } delete seen[k]; saveSeen(); toast(`${title}: nicht mehr gesehen`, c); }
-      if (a === "watch") { const w0 = watch[k]; if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen", c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); }
+      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen", c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
       QA.dirty = true; updateCounts();
@@ -6379,9 +6373,10 @@ async function rollDice(_again) {
     }
     if (!picks.length && RND_SHOWN.size && _again !== true) { RND_SHOWN.clear(); return await rollDice(true); }   // Auswahl erschöpft → von vorn
     picks.forEach(p => RND_SHOWN.add(keyOf(p.it.type, p.it.id)));
-    out.classList.remove("busy");
+    out.classList.remove("busy"); const old = fxOn("melt") ? [...out.querySelectorAll(".card .poster")].map(e => (/url\("(.+?)"\)/.exec(getComputedStyle(e).backgroundImage) || [])[1]) : [];
     out.innerHTML = picks.map(p => cardHTML(p.it, p.info)).join("");
-    [...out.children].forEach((c, i) => hopWave([c], 0, 340 + i * 90, [{ transform: `translateY(-26px) rotate(${[-5, 4, -3][i % 3]}deg)`, opacity: 0 }, { transform: `translateY(4px) rotate(${[2, -2, 1][i % 3]}deg)`, opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }]));
+    if (old.some(Boolean)) [...out.querySelectorAll(".card .poster")].forEach((e, i) => meltIn(e, old[i], i * 130));
+    else [...out.children].forEach((c, i) => hopWave([c], 0, 340 + i * 90, [{ transform: `translateY(-26px) rotate(${[-5, 4, -3][i % 3]}deg)`, opacity: 0 }, { transform: `translateY(4px) rotate(${[2, -2, 1][i % 3]}deg)`, opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }]));
     status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
   } catch (e) { status.textContent = errorText(e); }
   finally { out.classList.remove("busy"); }
@@ -6847,7 +6842,7 @@ function updateCounts() {
   rollText($("#cntSeen"), ns ? `(${ns})` : "", true);
   const unread = news.filter(n => !n.read).length;
   $("#newsBadge").textContent = unread > 99 ? "99+" : unread;
-  $("#newsBadge").hidden = !unread;
+  $("#newsBadge").hidden = !unread; if (unread > (bellN ?? 0)) bellRun(bellN == null ? 1800 : 200); bellN = unread;
 }
 function renderProvBar() {
   const gs = selectedGroups();
@@ -6918,7 +6913,7 @@ function renderNav() {
   const rank = c => (state.gsel[c.id] ? 0 : 1);   // aktive (grün/rot) zuerst
   $("#cats").innerHTML = visibleCats().map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([c]) => {
     const st = state.gsel[c.id], nm = catName(c);
-    return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}" title="${esc(nm)}" data-help="${esc(nm)}: 1× = nur das (grün), 2× = ohne das (rot), 3× = aus. Mehrere grüne müssen alle passen.">${esc(emo && c.emoji ? c.emoji : nm)}</button>`;
+    return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}" title="${esc(nm)}" data-help="${esc(nm)}: 1× = nur das (grün), 2× = ohne das (rot), 3× = aus. Mehrere grüne müssen alle passen.">${st === 1 ? TICK : ""}${esc(emo && c.emoji ? c.emoji : nm)}</button>`;
   }).join("")
     + (hasSel ? `<button class="add" data-cat="__reset" data-help="Kategorie-Auswahl zurücksetzen">✕${emo ? "" : " zurücksetzen"}</button>` : "")
     + `<button class="add" data-cat="__add" data-help="Eigene Kategorie anlegen">+${emo ? "" : " Kategorie"}</button>`;
@@ -7063,7 +7058,7 @@ $("#cats").addEventListener("click", e => {
   store.set("sb_gsel", state.gsel);
   requestAnimationFrame(() => $("#cats").scrollTo({ left: 0, behavior: "smooth" }));
   state.query = ""; $("#search").value = ""; state.searchOpen = false;
-  renderNav(); loadView(true); inkRun(id);
+  renderNav(); loadView(true); inkRun(id); tickRun([...$$("#cats button.inc")].find(x => x.dataset.cat === id));
 });
 $("#optSeenMode").addEventListener("click", () => {
   const order = ["hide", "show", "only"];
@@ -7405,7 +7400,7 @@ $("#peopleSearch").addEventListener("input", e => {
 });
 
 // ================= Suche, Studio folgen, Scrollen =================
-$("#btnSearch").addEventListener("click", () => { state.searchOpen = true; renderNav(); $("#search").focus(); });
+$("#btnSearch").addEventListener("click", () => { const a = $("#btnSearch").getBoundingClientRect(); state.searchOpen = true; renderNav(); $("#search").focus(); lensRun(a); });
 $("#searchClose").addEventListener("click", () => {
   const had = state.query;
   state.searchOpen = false; state.query = ""; $("#search").value = "";
@@ -7429,12 +7424,19 @@ $("#studioFollow").addEventListener("click", () => {
 });
 // Beim Runterscrollen verschwindet die Reiter-Zeile, beim Hochscrollen kommt sie wieder
 let lastY = 0, navToggled = 0;
+// Kleine Leiste statt ganz ausgeblendeter Filter: zeigt, was gerade eingestellt ist, antippen holt alles zurück
+function navMini() {
+  const b = $("#navMini"), on = $("#nav").classList.contains("scrolled") && fx("head"); b.classList.toggle("auf", on); if (!on) return;
+  const vis = e => e && e.offsetWidth, tx = e => e.textContent.trim().replace(/\s+/g, " "), l = [...$$("#typeSeg .on, #sortSeg .on")].filter(vis).map(tx), c = [...$$("#cats .inc, #cats .exc")].filter(vis).map(e => (e.classList.contains("exc") ? "ohne " : "") + (e.title || tx(e)));
+  b.innerHTML = `<b>${esc(tx($("#tabs .on") || $("#tabs button")))}</b>${[...l, ...c].map(x => " · " + esc(x)).join("")} ▾`;
+}
+$("#navMini").addEventListener("click", () => { $("#nav").classList.remove("scrolled"); navToggled = Date.now(); lastY = scrollY; navMini(); });
 addEventListener("scroll", () => {
   const y = scrollY, nav = $("#nav"), now = Date.now();
   if (now - navToggled < 400) { lastY = y; return; }   // Seite springt beim Ein-/Ausblenden kurz – das ignorieren
   const hidden = nav.classList.contains("scrolled");
-  if (!hidden && y > lastY + 12 && y > 260) { nav.classList.add("scrolled"); navToggled = now; }
-  else if (hidden && (y < lastY - 24 || y < 160)) { nav.classList.remove("scrolled"); navToggled = now; }
+  if (!hidden && y > lastY + 12 && y > 260) { nav.classList.add("scrolled"); navToggled = now; navMini(); }
+  else if (hidden && (y < lastY - 24 || y < 160)) { nav.classList.remove("scrolled"); navToggled = now; navMini(); }
   if (Math.abs(y - lastY) > 12 || y < 120) lastY = y;
 }, { passive: true });
 
@@ -7764,6 +7766,7 @@ function renderNews() {
     : "<div class='help'>Noch nichts Neues. Folge Personen oder Studios (👤 bzw. 🏢), hake bei Serien Folgen ab oder merke dir Titel – dann melde ich hier, wenn sich etwas tut.</div>";
 }
 $("#btnNews").addEventListener("click", () => {
+  bellRun(0);
   renderNews(); $("#newsDlg").showModal();
   news.forEach(n => (n.read = true)); saveNews();
 });
@@ -8392,8 +8395,6 @@ $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.che
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
 $("#optColq").addEventListener("change", e => { state.opts.expColq = e.target.checked; saveOpts(); });
-$("#optFoyer").addEventListener("change", e => { state.opts.foyer = e.target.checked; saveOpts(); });
-$("#secExp").addEventListener("click", e => { const b = e.target.closest("[data-foy]"); if (b) openFoyer(b.dataset.foy ? new Date(b.dataset.foy) : new Date()); });
 $("#optStrm").addEventListener("change", e => { state.opts.expStrm = e.target.checked; saveOpts(); });
 $("#optAlAnim").addEventListener("change", e => { state.opts.alchAnim = e.target.checked; saveOpts(); });
 $("#optFeel").addEventListener("change", e => { state.opts.expFeel = e.target.checked; saveOpts(); });
@@ -10320,9 +10321,10 @@ function spLink(a, b, l = {}) {
 }
 function spUnlink(L) { SP.links = SP.links.filter(x => x !== L); L.el.remove(); L.hit?.remove(); }
 function spClearLinks(pred = () => true) { SP.links.filter(pred).forEach(spUnlink); }
-function spKick() { SP.calm = 0; if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); }
+function spKick() { SP.calm = 0; if (SP.o.phys) SP.alpha = Math.max(SP.alpha || 0, .22); if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); }
 function spStop() { if (SP.raf) cancelAnimationFrame(SP.raf); SP.raf = 0; }
 function spPhys(dt) {
+  if (SP.o.phys) return SP.o.phys();
   let energy = 0;
   {
     const N = SP.nodes, G = SP.o.grav ?? .012, REP = SP.o.rep ?? 1;
@@ -10358,11 +10360,12 @@ function spTick(t) {
   SP.raf = 0;
   const dt = Math.min(.05, (t - (spLast || t)) / 1000) || .016; spLast = t;
   let energy = 0;
-  if (SP.o.step) SP.o.step(dt, t); else energy = spPhys(dt);
+  SP.raf0 = 1; if (SP.o.step) SP.o.step(dt, t); else energy = spPhys(dt); SP.raf0 = 0;
   spRender();
   if (SP.follow) { const f = SP.follow; SP.cam.x += (-f.x * SP.cam.s - SP.cam.x) * .08; SP.cam.y += (-f.y * SP.cam.s - SP.cam.y) * .08; spCam(); if (Math.abs(-f.x * SP.cam.s - SP.cam.x) + Math.abs(-f.y * SP.cam.s - SP.cam.y) > 1) energy += 1; }
   SP.calm = energy < .02 * Math.max(1, SP.nodes.length) && !SP.drag ? SP.calm + 1 : 0;
-  if (SP.fitWhenCalm && (SP.calm > 25 || t - SP.fitWhenCalm > 4000)) { SP.fitWhenCalm = 0; spFit(); }
+  if (SP.fitWhenCalm && SP.o.phys) { if (!SP.drag && t - (SP.fitAt || 0) > 350 && !SP.o.step) { SP.fitAt = t; spFit(16, 1.3); } if (SP.calm > 2) { SP.fitWhenCalm = 0; spFit(16, 1.3); } }   // Ansicht läuft mit, bis alles ruht
+  else if (SP.fitWhenCalm && (SP.calm > 25 || t - SP.fitWhenCalm > 4000)) { SP.fitWhenCalm = 0; spFit(); }
   if ($("#spaceDlg").open && !document.hidden && (SP.o.step || SP.calm < 40)) SP.raf = requestAnimationFrame(spTick);
 }
 function spRender() {
@@ -10372,7 +10375,7 @@ function spRender() {
 }
 // Alles ins Bild holen
 function spFit(pad = 30, maxS = 1.6) {
-  if (!SP.nodes.length) return;
+  if (!SP.nodes.length) return; const st = $("#spStage"); if (st.clientWidth) { SP.W = st.clientWidth; SP.H = st.clientHeight; }   // Textzeilen darunter ändern die Höhe
   let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   SP.nodes.forEach(n => { x0 = Math.min(x0, n.x - n.r); x1 = Math.max(x1, n.x + n.r); y0 = Math.min(y0, n.y - n.r); y1 = Math.max(y1, n.y + n.r + 14); });
   const s = Math.min(maxS, (SP.W - pad * 2) / Math.max(1, x1 - x0), (SP.H - pad * 2) / Math.max(1, y1 - y0));
@@ -10383,7 +10386,7 @@ function spSettle(n = 120) { if (SP.o.step) return; for (let i = 0; i < n; i++) 
 function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="small x" data-spa="popx">✕</button>` + html; p.hidden = false; p.style.animation = "none"; void p.offsetWidth; p.style.animation = ""; }
 // Bedienung: Knoten ziehen (Schwung beim Loslassen), Hintergrund verschieben, zwei Finger zoomen, Mausrad zoomt
 (() => {
-  const st = $("#spStage");
+  const st = $("#spStage"); ["pointerdown", "wheel"].forEach(v => st.addEventListener(v, () => { if (SP.o.phys) SP.fitWhenCalm = 0; }, { capture: true, passive: true }));   // wer selbst schiebt oder zoomt, behält seine Ansicht
   const world = (cx, cy) => { const r = st.getBoundingClientRect(); return { x: (cx - r.left - SP.W / 2 - SP.cam.x) / SP.cam.s, y: (cy - r.top - SP.H / 2 - SP.cam.y) / SP.cam.s }; };
   let pinch = null, pan = null, longT = 0;
   st.addEventListener("pointerdown", e => {
@@ -10798,18 +10801,72 @@ let castIdx = store.get("sb_castidx", {});
 let uni = null;
 function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 1000) ks.slice(0, ks.length - 1000).forEach(k => delete castIdx[k]); store.set("sb_castidx", castIdx); }
 const UNI_ALL = 600;   // mehr wird am Handy zäh
+// Kräfte wie in Notiz-Graphen: alle stoßen sich ab (auch weit entfernte), Linien sind Federn, dazu ein leichter Zug zur Mitte. Alles kühlt ab und bleibt dann stehen.
+const UNI_F = { rep: 1, len: 1, k: 1, grav: 1 };
+const uniF = () => ({ ...UNI_F, ...(state.opts.uniF || {}) });
+function uniPhys() {
+  const N = SP.nodes, F = uniF(), a = SP.alpha = (SP.alpha ?? 1) * (SP.loose > 0 ? 1 : SP.many && SP.raf0 ? .93 : .975); if (a < .006) return 0;
+  const lo = SP.loose > 0; if (lo) SP.loose--;   // erste Phase: Federn fast lose und lang, damit jeder Knoten seinen Platz findet
+  const REP = 95 * F.rep * (lo ? 2.2 : 1) * a, GX = .05 * F.grav * (lo ? .5 : 1) * a, GY = SP.H > SP.W * 1.2 ? GX * .55 : GX;
+  for (let i = 0; i < N.length; i++) { const p = N[i]; for (let j = i + 1; j < N.length; j++) {
+    const q = N[j]; let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy; if (d2 < 1) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = 1; }
+    let f = REP * (p.com === q.com ? 1 : 1.7) / Math.max(d2, 500); const min = p.r + q.r + 12; if (d2 < min * min) { const d = Math.sqrt(d2); f += (min - d) / d * .35; }
+    p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
+  } }
+  for (const L of SP.links) {
+    const p = L.a, q = L.b, dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1, f = (d - L.len * F.len * (lo ? 1.8 : 1)) / d * L.k * F.k * (lo ? .12 : 1) * a, w = (q.deg || 1) / ((p.deg || 1) + (q.deg || 1));
+    p.vx += dx * f * w; p.vy += dy * f * w; q.vx -= dx * f * (1 - w); q.vy -= dy * f * (1 - w);
+  }
+  for (const n of N) {
+    if (n.fixed || n === SP.drag?.n) { n.vx = n.vy = 0; continue; }
+    const g = n.g || 1; n.vx = (n.vx - n.x * GX * g) * .6; n.vy = (n.vy - n.y * GY * g) * .6; const sp = Math.hypot(n.vx, n.vy); if (sp > 45) { n.vx *= 45 / sp; n.vy *= 45 / sp; } n.x += n.vx; n.y += n.vy;
+  }
+  return 1e9;
+}
+// Gruppen finden: Titel, die untereinander besonders viele Verbindungen haben. Zwischen Gruppen werden die Federn weich, so entstehen Inseln statt eines Klumpens.
+function uniGroups() {
+  const N = SP.nodes, W = new Map(N.map(n => [n, new Map()])), tot = new Map(); let m = 0;
+  SP.links.forEach(l => { const w = l.ppl?.length || 1; m += w; W.get(l.a).set(l.b, w); W.get(l.b).set(l.a, w); });
+  const kd = new Map(N.map(n => [n, [...W.get(n).values()].reduce((x, y) => x + y, 0)])); N.forEach((n, i) => { n.com = i; tot.set(i, kd.get(n)); });
+  for (let it = 0, moved = 1; it < 20 && moved; it++) { moved = 0; for (const n of N) {
+    const k = kd.get(n); if (!k) continue; const to = new Map(); W.get(n).forEach((w, o) => to.set(o.com, (to.get(o.com) || 0) + w)); tot.set(n.com, tot.get(n.com) - k);
+    let best = n.com, bg = (to.get(n.com) || 0) - tot.get(n.com) * k / (2 * m); to.forEach((w, c) => { const g = w - (tot.get(c) || 0) * k / (2 * m); if (g > bg + 1e-9) { bg = g; best = c; } });
+    if (best !== n.com) { n.com = best; moved++; } tot.set(best, (tot.get(best) || 0) + k);
+  } }
+  N.forEach(n => (n.deg = 0)); SP.links.forEach(l => { l.a.deg++; l.b.deg++; });
+  SP.links.forEach(l => { const c = l.ppl?.length || 1, same = l.a.com === l.b.com; l.len = same ? 58 + 42 / c : 190; l.k = same ? Math.min(.7, .28 + c * .08) : .035; l.el.classList.toggle("weit", !same); });
+}
+const uniLoose = () => { SP.alpha = 1; SP.loose = SP.many ? 40 : 70; };
+// 🕳 Alles ins schwarze Loch und neu sortiert wieder heraus
+function uniHole() {
+  if (SP.o.step || !SP.nodes.length) return; const me = uni, back = () => { if (uni !== me) return; delete SP.o.step; uniLoose(); SP.calm = 0; SP.fitWhenCalm = performance.now(); spKick(); };
+  if (!fxOn("hole")) { back(); return; }
+  buzz(20); const h = document.createElement("div"); h.className = "unihole"; $("#spWorld").append(h); const z = 1 / SP.cam.s, N = SP.nodes.map(n => [n, Math.hypot(n.x, n.y), Math.atan2(n.y, n.x)]), M = Math.max(1, ...N.map(x => x[1])); let t = 0; $("#spPop").hidden = true;
+  h.style.transform = "scale(0)";
+  SP.o.step = dt => { t += dt; h.style.transform = `scale(${(z * 1.1 * Math.sin(Math.min(1, t / 1.5) * Math.PI)).toFixed(3)})`;
+    for (const [n, l, w] of N) { const q = Math.min(1, Math.max(0, t / 1.1 * 1.7 - l / M * .7)), k = q * q * q; n.x = Math.cos(w + k * 5) * l * (1 - k); n.y = Math.sin(w + k * 5) * l * (1 - k); n.vx = n.vy = 0; n.el.style.opacity = k > .97 ? 0 : ""; }
+    if (t > 1.3) { N.forEach(([n], i) => { const w = i * 2.39996, R = 8 + Math.sqrt(i) * 5; n.x = Math.cos(w) * R; n.y = Math.sin(w) * R; n.el.style.opacity = ""; }); h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = () => h.remove(); back(); } };
+  spKick();
+}
+function uniPanel() {
+  const f = $("#spFoot"); if (f.childElementCount) { f.innerHTML = ""; spFit(16, 1.3); return; } const F = uniF(), row = (k, l, a, b) => `<span>${l}</span><input type="range" data-uf="${k}" min="${a}" max="${b}" step=".05" value="${F[k]}" aria-label="${l}">`;
+  f.innerHTML = `<div class="unif">${row("rep", "Abstand", .3, 4)}${row("len", "Linienlänge", .4, 3)}${row("k", "Federung", .1, 2.5)}${row("grav", "Zug zur Mitte", .1, 3)}<div class="btnrow"><button class="small" data-spa="ureset">↺ Standard</button><span class="note">Federung links = locker, rechts = straff</span></div></div>`; spFit(16, 1.3);
+}
+$("#spFoot").addEventListener("input", e => { const k = e.target.dataset?.uf; if (!k || !uni) return; state.opts.uniF = { ...uniF(), [k]: Number(e.target.value) }; SP.alpha = Math.max(SP.alpha || 0, .6); spKick(); });
+$("#spFoot").addEventListener("change", e => { if (e.target.dataset?.uf && uni) { saveOpts(); SP.fitWhenCalm = performance.now(); } });
 async function openUniverse() {
   const me = uni = { cap: state.opts.uniCap || 60, labels: [], ty: state.type || "all" };
-  spOpen("🌌 Titel-Universum", { mode: "uni", grav: .0012, rep: 5.5, pad: 34, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
+  spOpen("🌌 Titel-Universum", { mode: "uni", phys: uniPhys, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
   await uniBuild(me);
 }
 async function uniBuild(me) {
+  me.pos ||= new Map(); SP.nodes.forEach(n => me.pos.set(n.id, [n.x, n.y])); delete SP.o.step; $$("#spWorld .unihole").forEach(x => x.remove());   // gleiche Titel starten dort, wo sie waren
   [...SP.nodes].forEach(spDel); spClearLinks(); $("#spNodes").querySelectorAll(".unil").forEach(x => x.remove());
   const all = Object.values(seen).filter(s => me.ty === "all" || s.type === me.ty)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0));
   const items = all.slice(0, me.cap).map(s => ({ k: keyOf(s.type, s.id), type: s.type, id: s.id, title: s.title, poster: s.poster, year: s.year, rating: s.rating || 0 }));
   $("#spChips").innerHTML = [["all", "Alle"], ["movie", "🎬 Filme"], ["tv", "📺 Serien"]].map(([v, l]) => `<button class="${me.ty === v ? "on" : ""}" data-spa="utype" data-v="${v}">${l}</button>`).join("") + [60, 120, ...(all.length > 120 ? [UNI_ALL] : [])].map(c => `<button class="${me.cap === c || c === 60 && me.cap === UNI_ALL && all.length <= 120 ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : c === 120 ? "bis 120" : all.length > c ? `beste ${c}` : `alle ${all.length}`}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
-  $("#spTools").innerHTML = `<button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
+  $("#spTools").innerHTML = `<button class="icon" data-spa="uhole" title="Neu sortieren" data-help="Alles zieht sich zusammen und verteilt sich neu.">${fxOn("hole") ? "🕳" : "🌬"}</button><button class="icon" data-spa="uset" title="Kräfte einstellen" data-help="Abstand, Linienlänge, Federung und Zug zur Mitte einstellen.">🎛</button><button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
   if (items.length < 3) { $("#spStatus").textContent = "Markiere ein paar mehr Titel als gesehen – dann entsteht hier dein Universum."; return; }
   const todo = items.filter(t => !castIdx[t.k]); let done = 0;
   if (todo.length) $("#spStatus").textContent = `Schaue Besetzungen nach … 0/${todo.length}`;
@@ -10827,7 +10884,7 @@ async function uniBuild(me) {
   items.forEach((t, i) => {
     const d = deg.get(t.k) || 0, a = i * 2.39996, R = d ? 60 + i * 3 : 260 + Math.random() * 60;
     const n = spNode({ id: t.k, x: Math.cos(a) * R, y: Math.sin(a) * R, r: 10 + Math.min(7, d) + (t.rating >= 5 ? 3 : 0), cls: "t uni" + (d ? "" : " lone") + (t.rating >= 5 ? " fav" : ""), html: `<div class="spf">${spImg(t.poster, "w92") || `<span class="spi">${esc(t.title[0])}</span>`}</div><span class="spl">${esc(t.title)}</span>` });
-    n.t = t; if (!d) n.g = .02;
+    n.t = t; if (!d) n.g = .8; const o = me.pos.get(t.k); if (o) [n.x, n.y] = o;
   });
   const per = new Map();
   [...pair.values()].sort((x, y) => y.ppl.length - x.ppl.length).forEach(e => {
@@ -10840,8 +10897,8 @@ async function uniBuild(me) {
   me.hubs = [...who.values()].filter(p => p.ts.length >= 3).sort((a, b) => b.ts.length - a.ts.length).slice(0, 8);
   me.labels = [];
   $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join(""));
-  const many = SP.many = items.length > 150; SP.o.gy = many ? .3 : undefined;
-  spSettle(many ? 160 : 220); spFit(16, 1.3); if (many) spStop(); else spKick();   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
+  const many = SP.many = items.length > 150; uniGroups(); uniLoose();
+  spSettle(many ? 270 : 110); spFit(16, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
   const lone = items.filter(t => !deg.get(t.k)).length;
   $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · Linien = gemeinsame Schauspieler oder Regie · ${lone ? `${lone} ohne Verbindung schweben außen · ` : ""}👤 oben = deine Knotenpunkte (antippen hebt ihre Titel hervor)`;
   if (state.opts.uniTips !== false) uniTips(me);
@@ -10860,11 +10917,11 @@ async function uniTips(me) {
       const far = anchor.reduce((b, a) => Math.hypot(a.x, a.y) > Math.hypot(b.x, b.y) ? a : b), dd = Math.hypot(far.x, far.y) || 1;
       const n = spNode({ id: tip.k, x: far.x + far.x / dd * 60, y: far.y + far.y / dd * 60, r: 16, q: 2.5, cls: "t tip", html: `<div class="spf">${spImg(tip.poster, "w92")}</div><b class="spb tipb">✨</b><span class="spl">${esc(tip.title)}</span>` });
       n.t = { ...tip }; n.tipFrom = p;
-      spLink(far, n, { len: 75, k: .01, w: 1.5, cls: "tipk" });
-      spKick();
+      spLink(far, n, { len: 70, k: .3, w: 1.5, cls: "tipk" }); n.com = far.com; n.deg = 1; far.deg++;
+      SP.alpha = Math.max(SP.alpha || 0, .45); spKick();
     } catch {}
   });
-  if (uni === me) setTimeout(() => uni === me && spFit(16, 1.3), 1500);
+  if (uni === me) { SP.fitWhenCalm = performance.now(); spKick(); }
 }
 function uniLabels() {
   if (!uni?.labels) return;
@@ -10897,6 +10954,9 @@ function uniAct(a, b) {
   if (!uni) return;
   if (a === "ucap") { uni.cap = Number(b.dataset.c); state.opts.uniCap = uni.cap; saveOpts(); uniBuild(uni); }
   if (a === "utype") { uni.ty = b.dataset.v; uniBuild(uni); }
+  if (a === "uhole") { uniHole(); return; }
+  if (a === "uset") { uniPanel(); return; }
+  if (a === "ureset") { delete state.opts.uniF; saveOpts(); $("#spFoot").innerHTML = ""; uniPanel(); SP.alpha = 1; SP.fitWhenCalm = performance.now(); spKick(); return; }
   if (a === "hub") {
     const on = !b.classList.contains("on"), hub = uni.hubs[Number(b.dataset.i)];
     document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on);
@@ -11269,25 +11329,33 @@ function dnaHTML(it) {
 const sysRM = matchMedia("(prefers-reduced-motion: reduce)");
 const isRM = () => state.opts.reduceMotion ?? sysRM.matches;
 const FX = [
-  ["dna", "🌈 Genre-Streifen unten am Poster", true],
-  ["gtext", "🖍 Genre-Namen auf den Karten in Genre-Farbe", true],
-  ["dgen", "🖍 Genres im Titel-Fenster in Genre-Farbe", true],
-  ["known", "👁 „Kennst du aus …“ im Titel-Fenster", true],
-  ["bounce", "🫧 Federnde Knöpfe, Glühen, sanft öffnende Fenster", true],
-  ["glide", "🧭 Gleitende Reiter-Markierung & hochzählende Zahlen", true],
-  ["shimmer", "⏳ Schimmernde Platzhalter beim Laden", true],
-  ["confetti", "🎉 Konfetti bei fertigen Serien & Meilensteinen", true],
-  ["motion", "🪄 Kleine Bewegungen: Sternenwelle, Folgen-Welle, fallende Würfel-Karten", true],
-  ["seg", "🎚 Markierung gleitet bei Alle / Filme / Serien und Sortierung", true],
-  ["ink", "🖋 Kategorie-Farbe breitet sich aus", true],
-  ["roll", "🔢 Zähler und Stufen-Knöpfe rollen", true],
-  ["layic", "▦ Listen-Symbol wird zum Raster", true],
-  ["ring", "⭕ Knopf wird beim Laden zum Kreis", true],
-  ["mark", "🎞 Poster fliegt beim Merken in die Merkliste", true],
-  ["spark", "✨ Funken beim Merken und Folgen", true],
-  ["gum", "🎲 Würfel federt wie Gummi", true],
-  ["fly", "✈️ Poster fliegt ins Titel-Fenster", false],
-  ["ambient", "🕯 Genre-Ambiente im ersten Bild (Nebel, Sterne …)", false],
+  ["dna", "🌈 Genre-Streifen unten am Poster", true, "x"],
+  ["gtext", "🖍 Genre-Namen auf den Karten in Genre-Farbe", true, "x"],
+  ["dgen", "🖍 Genres im Titel-Fenster in Genre-Farbe", true, "x"],
+  ["known", "👁 „Kennst du aus …“ im Titel-Fenster", true, "x"],
+  ["bounce", "🫧 Federnde Knöpfe, Glühen, sanft öffnende Fenster", true, "k"],
+  ["glide", "🧭 Gleitende Reiter-Markierung & hochzählende Zahlen", true, "k"],
+  ["seg", "🎚 Markierung gleitet bei Alle / Filme / Serien und Sortierung", true, "k"],
+  ["ink", "🖋 Kategorie-Farbe breitet sich aus", true, "k"],
+  ["tick", "✅ Häkchen zeichnet sich bei Kategorien und Diensten", true, "k"],
+  ["sw", "🔘 Schalter mit Schwung in den Einstellungen (statt Kästchen)", true, "k"],
+  ["roll", "🔢 Zähler und Stufen-Knöpfe rollen", true, "k"],
+  ["layic", "▦ Listen-Symbol wird zum Raster", true, "k"],
+  ["ring", "⭕ Knopf wird beim Laden zum Kreis", true, "k"],
+  ["bell", "🔔 Glocke schwingt bei Neuigkeiten", true, "k"],
+  ["lens", "🔍 Lupe wird zum Suchfeld", true, "k"],
+  ["gum", "🎲 Würfel federt wie Gummi", true, "k"],
+  ["head", "🗂 Filter klappen beim Runterscrollen zu einer kleinen Leiste ein", true, "k"],
+  ["mark", "🎞 Poster fliegt beim Merken in die Merkliste", true, "p"],
+  ["spark", "✨ Funken beim Merken und Folgen", true, "p"],
+  ["dust", "🌬 Poster verweht zu Staub, wenn du es von der Merkliste nimmst", true, "p"],
+  ["hole", "🕳 Schwarzes Loch: manchmal statt Staub, und im Titel-Universum", true, "p"],
+  ["melt", "🫠 Poster schmelzen beim Weiterwürfeln (🎲 Zufall)", true, "p"],
+  ["fly", "✈️ Poster fliegt ins Titel-Fenster", false, "p"],
+  ["shimmer", "⏳ Schimmernde Platzhalter beim Laden", true, "s"],
+  ["confetti", "🎉 Konfetti bei fertigen Serien & Meilensteinen", true, "s"],
+  ["motion", "🪄 Kleine Bewegungen: Sternenwelle, Folgen-Welle, fallende Würfel-Karten", true, "s"],
+  ["ambient", "🕯 Genre-Ambiente im ersten Bild (Nebel, Sterne …)", false, "s"],
 ];
 const fx = n => state.opts.fx !== false && (state.opts["fx_" + n] ?? FX.find(f => f[0] === n)[2]);
 function applyMotion() {
@@ -11295,19 +11363,24 @@ function applyMotion() {
   const rm = isRM(), h = document.documentElement;
   h.classList.toggle("rm", rm);
   h.classList.toggle("amb", fx("ambient") && !rm);
-  ["bounce", "glide", "dna", "gtext", "dgen"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (["dna", "gtext", "dgen"].includes(n) || !rm)));
+  ["bounce", "glide", "dna", "gtext", "dgen", "tick", "sw"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (["dna", "gtext", "dgen", "tick", "sw"].includes(n) || !rm)));
 }
 function renderFxSub() {
   const box = $("#fxSub"); if (!box) return;
   box.classList.toggle("off", state.opts.fx === false);
-  box.innerHTML = FX.map(([n, l]) => `<label class="tog"><input type="checkbox" data-fx="${n}" ${state.opts["fx_" + n] ?? FX.find(f => f[0] === n)[2] ? "checked" : ""}> ${l}</label>`).join("");
+  const isOpen = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.fg)), on = f => state.opts["fx_" + f[0]] ?? f[2], row = f => `<label class="tog"><input type="checkbox" data-fx="${f[0]}" ${on(f) ? "checked" : ""}> ${f[1]}</label>`;
+  const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["s", "Sonstiges"]];
+  box.innerHTML = `<details data-fg="m" ${isOpen.has("m") ? "open" : ""}><summary>🪄 Bewegungen &amp; Animationen ${n(mov)}</summary><div class="fxall"><button class="small" data-fxall="1">alle an</button><button class="small" data-fxall="0">alle aus</button></div>${G.map(([g, l]) => `<div class="fxh">${l}</div>${FX.filter(f => f[3] === g).map(row).join("")}`).join("")}</details>
+    <details data-fg="x" ${isOpen.has("x") ? "open" : ""}><summary>🖍 Farben &amp; Zusätze ${n(col)}</summary>${col.map(row).join("")}</details>`;
 }
 function refreshFxViews() { if (["watch", "seen", "discover", "more", "worth"].includes(state.view)) loadView(true); glide(); }
 document.addEventListener("change", e => {
   const n = e.target.dataset?.fx; if (!n) return;
   state.opts["fx_" + n] = e.target.checked; saveOpts(); applyMotion();
-  if (n === "gtext") refreshFxViews(); if (n === "glide") glide();
+  if (n === "gtext") refreshFxViews(); if (n === "glide") glide(); if (n === "head") navMini();
+  e.target.closest("details").querySelector("summary .note").textContent = (l => `${l.filter(x => x.checked).length}/${l.length} an`)([...e.target.closest("details").querySelectorAll("[data-fx]")]);
 });
+document.addEventListener("click", e => { const b = e.target.closest("[data-fxall]"); if (!b) return; FX.forEach(f => { if (f[3] !== "x") state.opts["fx_" + f[0]] = b.dataset.fxall === "1" && (f[2] || state.opts["fx_" + f[0]] === true); }); saveOpts(); applyMotion(); renderFxSub(); glide(); navMini(); });
 const genreCol = id => state.opts.genreCol?.[id] || DNA_COL[id];
 function renderGcols() {
   const box = $("#gcols"); if (!box) return;
@@ -11403,6 +11476,57 @@ function rollText(el, txt, digits) {
   Promise.all(an).catch(() => {}).then(() => { if (w.isConnected) el.textContent = txt; });
 }
 document.addEventListener("close", () => setTimeout(() => { if (!topDialog()) ["#cntWatch", "#cntSeen"].forEach(q => { const el = $(q); if (el._old != null) { const t = el.textContent, o = el._old; el._old = undefined; el.dataset.rt = o; el.textContent = o; rollText(el, t, true); } }); }, 60), true);
+// Häkchen zeichnet sich selbst (Kategorie: bleibt stehen · Dienst: Haken im kleinen Kreis)
+function tickRun(b) {
+  if (!b || !fxOn("tick")) return; let t = b.querySelector(".tk"); if (!t) return;
+  t.firstElementChild.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 340, delay: 130, easing: "ease-out", fill: "backwards" }); t.animate([{ width: 0, marginRight: 0 }, { width: "14px", marginRight: "4px" }], { duration: 320, easing: "cubic-bezier(.3,1.5,.5,1)" });
+}
+document.addEventListener("click", e => { const k = e.target.closest("#provBar [data-gkey]")?.dataset.gkey; if (k && fxOn("tick")) setTimeout(() => { const i = [...$$("#provBar .p-inc")].find(b => b.dataset.gkey === k)?.querySelector("i"); if (!i || i.textContent !== "✓") return; i.innerHTML = `<svg viewBox="0 0 20 20" width="11" height="11" class="tkp" style="display:block"><path d="M3 10.5l5 5 9-11" pathLength="1" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1"/></svg>`; i.querySelector("path").animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 340, delay: 120, easing: "ease-out", fill: "backwards" }); i.animate([{ transform: "scale(0)" }, { transform: "scale(1.25)", offset: .6 }, { transform: "none" }], { duration: 380 }); setTimeout(() => { if (i.isConnected) i.textContent = "✓"; }, 1200); }, 30); }, true);
+function bellRun(ms) { const go = () => { if (!fxOn("bell") || document.hidden) return; $("#btnNews .bell")?.animate([0, 24, -20, 14, -9, 5, -2, 0].map(d => ({ transform: `rotate(${d}deg)` })), { duration: 1250, easing: "ease-in-out" }); }; ms ? setTimeout(go, ms) : go(); }
+function lensRun(a) {
+  const b = $("#searchBox"), z = b.getBoundingClientRect(); if (!fxOn("lens") || !a.width || !z.width) return; const w = Math.min(a.width, z.width), left = Math.max(0, a.left - z.left), right = Math.max(0, z.width - left - w);
+  b.animate([{ clipPath: `inset(0 ${right}px 0 ${left}px round 99px)`, opacity: .4 }, { clipPath: "inset(0 0 0 0 round 10px)", opacity: 1 }], { duration: 430, easing: "cubic-bezier(.3,1.1,.4,1)" }); $("#search").animate([{ textIndent: "60px", opacity: 0 }, { textIndent: "0", opacity: 1 }], { duration: 430, easing: "ease-out" });
+}
+// Leinwand über allem (auch über offenen Fenstern), räumt sich selbst weg
+function fxStage(draw) {
+  const c = document.createElement("canvas"), q = Math.min(2, devicePixelRatio || 1), w = innerWidth, h = innerHeight; c.width = w * q; c.height = h * q; c.className = "fxcv"; c.popover = "manual"; document.body.append(c); try { c.showPopover(); } catch {}
+  const x = c.getContext("2d"); let last = 0, t = 0; requestAnimationFrame(function f(n) { t += Math.min(.034, (n - (last || n)) / 1000); last = n; x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, w, h); let go = false; try { go = draw(x, t); } catch {} if (go) requestAnimationFrame(f); else c.remove(); });
+}
+function fxDust(im, r) {
+  const nx = 40, ny = Math.round(nx * r.height / r.width), o = document.createElement("canvas"); o.width = nx; o.height = ny; const g = o.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, nx, ny); const D = g.getImageData(0, 0, nx, ny).data, c = r.width / nx, P = [];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const k = (j * nx + i) * 4; P.push({ x: r.left + i * c, y: r.top + j * c, s: i / nx * .55 + Math.random() * .25 + j / ny * .12, f: `rgb(${D[k]},${D[k + 1]},${D[k + 2]})`, a: Math.random() * 6.3, v: .6 + Math.random() }); }
+  fxStage((x, t) => { for (const p of P) { const u = Math.max(0, t - p.s), a = 1 - u / .95; if (a <= 0) continue; x.globalAlpha = a; x.fillStyle = p.f; const z = c * (1 - u * .45) + .5; x.fillRect(p.x + u * u * 150 * p.v + Math.sin(p.a + u * 5) * 14 * u, p.y - u * u * 95 * p.v + Math.cos(p.a * 2 + u * 4) * 16 * u, z, z); } return t < 1.9; });
+}
+// Poster als Gitter in das Loch ziehen: Außenrand folgt später als die Mitte, dabei dreht sich alles
+function fxHole(im, r) {
+  const A = 7, B = 10, X = r.left + r.width / 2, Y = r.top + r.height / 2, W = im.naturalWidth, H = im.naturalHeight, M = Math.hypot(r.width, r.height), S = Math.max(.6, Math.min(1.6, r.width / 120));
+  const tri = (x, s, d) => { const [a, b, c] = s, [p, q, z] = d, n = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]), f = k => [((q[k] - p[k]) * (c[1] - a[1]) - (z[k] - p[k]) * (b[1] - a[1])) / n, ((z[k] - p[k]) * (b[0] - a[0]) - (q[k] - p[k]) * (c[0] - a[0])) / n], u = f(0), v = f(1); x.save(); x.beginPath(); x.moveTo(...p); x.lineTo(...q); x.lineTo(...z); x.closePath(); x.clip(); x.transform(u[0], v[0], u[1], v[1], p[0] - u[0] * a[0] - u[1] * a[1], p[1] - v[0] * a[0] - v[1] * a[1]); x.drawImage(im, 0, 0); x.restore(); };
+  fxStage((x, t) => {
+    const p = Math.min(1, t / 1.25), V = []; for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) { const dx = r.left + i / A * r.width - X, dy = r.top + j / B * r.height - Y, l = Math.hypot(dx, dy), q = Math.min(1, Math.max(0, p * 1.9 - l / M * .9)), k = q * q * q, w = Math.atan2(dy, dx) + k * 5.5 + p * p * .8; V.push([X + Math.cos(w) * l * (1 - k), Y + Math.sin(w) * l * (1 - k)]); }
+    if (p < 1) for (let j = 0; j < B; j++) for (let i = 0; i < A; i++) { const k = j * (A + 1) + i, s = (m, n) => [m / A * W, n / B * H]; tri(x, [s(i, j), s(i + 1, j), s(i, j + 1)], [V[k], V[k + 1], V[k + A + 1]]); tri(x, [s(i + 1, j), s(i + 1, j + 1), s(i, j + 1)], [V[k + 1], V[k + A + 2], V[k + A + 1]]); }
+    const R = 20 * S * Math.sin(Math.min(1, t / 1.65) * Math.PI) + .01, v = x.createRadialGradient(X, Y, R * .8, X, Y, R * 2.2); v.addColorStop(0, "rgba(254,184,28,.95)"); v.addColorStop(.3, "rgba(255,120,40,.4)"); v.addColorStop(1, "rgba(255,120,40,0)"); x.fillStyle = v; x.beginPath(); x.arc(X, Y, R * 2.2, 0, 7); x.fill(); x.fillStyle = "#000"; x.beginPath(); x.arc(X, Y, R, 0, 7); x.fill(); return t < 1.65;
+  });
+}
+// Titel von der Merkliste genommen: meist Staub, etwa jedes fünfte Mal das schwarze Loch
+let vanishN = 0;
+function vanish(el, poster, dim) {
+  const r = el?.getBoundingClientRect(), d = fxOn("dust"), h = fxOn("hole"); if (!r?.width || !poster || r.bottom < 0 || r.top > innerHeight || !(d || h)) return;
+  vanishN++; const hole = h && (vanishN % 5 === 3 || Math.random() < .1); if (!hole && !d) return;
+  const im = new Image(); im.crossOrigin = "anonymous"; const t0 = Date.now();
+  im.onload = () => { if (Date.now() - t0 > 1500) return; if (dim && el.isConnected) el.animate([{ opacity: 0 }, { opacity: 0, offset: .75 }, { opacity: 1 }], { duration: 1900 }); try { hole ? fxHole(im, r) : fxDust(im, r); } catch {} };
+  im.src = IMG + "w185" + poster;
+}
+// Altes Poster schmilzt in Streifen herunter und gibt das neue frei
+function meltIn(el, url, delay = 0) {
+  const w = el.clientWidth, h = el.clientHeight; if (!url || !w || !fxOn("melt")) return; const c = document.createElement("canvas"), n = 44, im = new Image(), nu = new Image(); c.width = w; c.height = h; c.className = "meltc"; if (getComputedStyle(el).position === "static") el.style.position = "relative"; el.append(c); const x = c.getContext("2d");
+  const cover = () => { const k = Math.max(w / im.naturalWidth, h / im.naturalHeight); return [(im.naturalWidth - w / k) / 2, (im.naturalHeight - h / k) / 2, w / k, h / k]; };
+  im.onerror = () => c.remove(); im.onload = () => {
+    const [sx, sy, sw, sh] = cover(); x.drawImage(im, sx, sy, sw, sh, 0, 0, w, h); const d = [Math.random() * .3]; for (let k = 1; k < n; k++) d.push(Math.min(.4, Math.max(0, d[k - 1] + (Math.random() - .5) * .14)));
+    const url2 = (/url\("(.+?)"\)/.exec(getComputedStyle(el).backgroundImage) || [])[1]; nu.src = url2 || ""; Promise.race([nu.decode().catch(() => {}), new Promise(z => setTimeout(z, 900))]).then(() => setTimeout(() => { let last = 0, t = 0; requestAnimationFrame(function f(m) {
+      if (!c.isConnected) return; t += Math.min(.034, (m - (last || m)) / 1000); last = m; x.clearRect(0, 0, w, h); let go = false; for (let k = 0; k < n; k++) { const u = Math.max(0, t - d[k]), y = u * u * h * 2.4 + u * 30; if (y < h) { go = true; x.drawImage(im, sx + k / n * sw, sy, sw / n, sh, k * w / n, y, w / n + .6, h + y * .25); } } if (go) requestAnimationFrame(f); else c.remove(); }); }, delay));
+  };
+  im.src = url;
+}
 function layIcon(b, list) {
   if (!b.querySelector(".layic")) b.innerHTML = `<svg class="layic" viewBox="0 0 24 24" aria-hidden="true"><rect/><rect/><rect/><rect/></svg>`;
   b.setAttribute("aria-label", list ? "Als Kacheln zeigen" : "Als Liste zeigen"); const s = b.firstElementChild; s.classList.toggle("g", list); s.querySelectorAll("rect").forEach(r => (r.style.transition = fxOn("layic") ? "" : "none"));
@@ -11534,61 +11658,6 @@ $("#colDlg").addEventListener("click", e => {
   if (b.dataset.cq === "rnd") { CQ.mode = ""; CQ.hue = Math.floor(Math.random() * 72) * 5; $("#cqHue").value = CQ.hue; } else CQ.mode = CQ.mode === b.dataset.cq ? "" : b.dataset.cq; cqPick(0);
 });
 $("#detail").addEventListener("close", () => { if ($("#colDlg").open) { const y = $("#cqScroll").scrollTop; cqPaint(true); $("#cqScroll").scrollTop = y; } });
-
-// 🏛 Kinofoyer: Startbild nach Tages- und Jahreszeit, drei Türen. Ein Tipp daneben = weg.
-const FOY = { run: 0, doors: [], d: new Date() }; let provReady = Promise.resolve();
-const foySlot = h => h < 5 || h >= 22 ? "nacht" : h < 11 ? "morgen" : h < 17 ? "tag" : "abend", foySeas = m => m === 11 || m < 2 ? "winter" : m < 5 ? "frühling" : m < 8 ? "sommer" : "herbst";
-const FOY_LOOK = { morgen: ["Guten Morgen", "#7fb4e8", "#ffd9a0", "#5d3a44", "#3a2230", "#ffd08a55", "#6d7f9a", "#ffe9a8"], tag: ["Matinee", "#3f8fdc", "#bfe3f7", "#6b3640", "#40222c", "#ffe1a055", "#58799c", "#cfe6f5"],
-  abend: ["Heute Abend", "#3b2a6b", "#f08a5d", "#4d1a2a", "#2a0f1c", "#ff9d4d55", "#2a2038", "#ffcf6a"], nacht: ["Spätvorstellung", "#070b22", "#1f2c5c", "#2c1428", "#150a16", "#7a7cff3d", "#0b0f20", "#ffd56a"] };
-function foyDoors(d) {
-  const h = foySlot(d.getHours()), m = d.getMonth(), s = foySeas(m), n = Object.keys(watch).length;
-  const time = { morgen: ["☕", "Sanft wach werden", "#3f7d6e", { with_genres: "35|10751|16", "with_runtime.lte": 100 }], tag: ["🧭", "Auf ins Abenteuer", "#2f6f9f", { with_genres: "12" }], abend: ["🎬", "Die große Leinwand", "#8c2437", { with_genres: "28|878|12", "vote_count.gte": 3000 }], nacht: ["🌙", "Nur für Nachteulen", "#35306f", { with_genres: "53|27|9648" }] }[h];
-  const seas = m === 11 && d.getDate() < 27 ? ["🎄", "Weihnachts­zeit", "#2c6b3f", { with_keywords: "207317", "vote_count.gte": 80 }] : m === 9 ? ["🎃", "Grusel im Oktober", "#a8551c", { with_genres: "27", "vote_count.gte": 400 }]
-    : { winter: ["❄️", "Schnee vorm Fenster", "#3a6c93", { with_keywords: "10794|1442", "vote_count.gte": 100 }], frühling: ["🌸", "Frühlings­gefühle", "#a34f78", { with_genres: "10749" }], sommer: ["🌞", "Sommer­kino", "#c07a1e", { with_keywords: "13088|14714|966|7312|5767", "vote_count.gte": 100 }], herbst: ["🍂", "Nebel und Rätsel", "#7d4a24", { with_genres: "9648" }] }[s];
-  const last = n >= 6 && d.getDate() % 2 ? ["★", "Wartet auf dich", "#8a6a1c", null] : ["🔑", "Die Geheim­tür", "#5b3a7a", { "vote_average.gte": 7.2, "vote_count.gte": 150, "vote_count.lte": 1200 }];
-  return [time, seas, last];
-}
-function foyPaint(d) {
-  const h = foySlot(d.getHours()), s = foySeas(d.getMonth()), L = FOY_LOOK[h], R = (a, b) => (a + Math.random() * (b - a)).toFixed(1), night = h === "nacht"; FOY.d = d; FOY.doors = foyDoors(d);
-  const sun = { morgen: "left:14%;top:44%;background:#fff1b8;box-shadow:0 0 34px 12px #ffd98a", tag: "left:62%;top:12%;background:#fffbe0;box-shadow:0 0 40px 16px #fff3a8", abend: "left:42%;top:46%;background:#ffb35c;box-shadow:0 0 40px 16px #ff8a4d", nacht: "left:66%;top:14%;width:36px;height:36px;box-shadow:inset -10px -4px 0 1px #f3efd2;background:transparent" }[h];
-  const fall = { winter: "❄", frühling: "🌸", herbst: "🍂", sommer: "" }[s], N = fall ? (s === "winter" ? 14 : 7) : 0;
-  const bg = $("#foyBox"); [["--sky1", 1], ["--sky2", 2], ["--wall1", 3], ["--wall2", 4], ["--glow", 5], ["--city", 6], ["--win", 7]].forEach(([k, i]) => bg.style.setProperty(k, L[i]));
-  let city = "", x = 0; while (x < 300) { const w = 18 + (x * 7) % 17, t = 14 + (x * 13) % 34; city += `<path d="M${x} 60V${t}h${w}V60z"/>`; if (night || h === "abend") for (let y = t + 5; y < 54; y += 9) if ((x + y) % 3) city += `<rect class="w" x="${x + 4}" y="${y}" width="3" height="4"/><rect class="w" x="${x + 11}" y="${y + ((x + y) % 2) * 9}" width="3" height="4"/>`; x += w; }
-  bg.innerHTML = `<div class="fsky">${night || h === "abend" ? Array.from({ length: night ? 26 : 8 }, () => `<em style="left:${R(2, 97)}%;top:${R(3, night ? 60 : 30)}%;animation-delay:-${R(0, 3)}s"></em>`).join("") : ""}<div class="fsun" style="${sun}"></div><svg class="fcity" viewBox="0 0 300 60" preserveAspectRatio="none">${city}</svg>${Array.from({ length: N }, () => `<b style="left:${R(-5, 95)}%;top:0;font-size:${R(8, 15)}px;color:#fff;animation-duration:${R(5, 10)}s;animation-delay:-${R(0, 10)}s">${fall}</b>`).join("")}</div>
-    <div class="fsign"><b>${L[0]}</b><span>${d.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}</span></div>
-    <div class="ffloor"></div><div class="fdoors">${FOY.doors.map((x, i) => `<button class="fdoor" data-fd="${i}" style="--d:${x[2]}"><div class="fin"></div><div class="fleaf"><span>${x[0]}</span><b>${x[1]}</b></div></button>`).join("")}</div>
-    <div class="fhint">Tür öffnen – oder irgendwo tippen und loslegen</div><button class="foff" data-foff>beim Öffnen nicht mehr zeigen</button>`;
-}
-function openFoyer(d = new Date()) { FOY.run++; $("#foyDlg").classList.remove("bye"); foyPaint(d); raiseDlg($("#foyDlg")); }
-function foyBye() { const dl = $("#foyDlg"); if (!dl.open || dl.classList.contains("bye")) return; if (isRM()) { dl.close(); return; } dl.classList.add("bye"); setTimeout(() => { if (dl.open && dl.classList.contains("bye")) dl.close(); }, 400); }
-const foyCards = () => FOY.l.map(([z, inf]) => cardHTML(z, inf)).join("");
-$("#detail").addEventListener("close", () => { const g = $("#foyBox .froom .grid"); if (g && FOY.l) g.innerHTML = foyCards(); });
-async function foyRoom(i) {
-  const x = FOY.doors[i], run = ++FOY.run, box = $("#foyBox"), b = box.querySelector(`[data-fd="${i}"]`); if (!x || !b) return; b.classList.add("open"); buzz(15);
-  const wait = new Promise(z => setTimeout(z, isRM() ? 0 : 560)); let l = [], err = "";
-  const get = async () => {
-    await provReady;   // sonst wüssten die Kacheln noch nichts von deinen Diensten
-    if (!x[3]) return shuffle(Object.values(watch).filter(w => w.poster && !seen[keyOf(w.type, w.id)])).slice(0, 9).map(w => itemCache.get(keyOf(w.type, w.id)) || { genres: [], vote: 0, votes: 0, date: "", overview: "", ...w });
-    const mine = state.selected?.length ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}, q = { language: LANG, include_adult: false, sort_by: "popularity.desc", "vote_count.gte": 800, "vote_average.gte": 6, "primary_release_date.lte": today(), ...x[3], ...mine };
-    const a = await tmdb("/discover/movie", q, true), n = Math.min(a.total_pages || 1, 8), c = n > 1 ? await tmdb("/discover/movie", { ...q, page: 2 + Math.floor(Math.random() * (n - 1)) }, true) : { results: [] }; const got = new Set();
-    return shuffle([...(a.results || []), ...(c.results || [])].map(z => norm(z, "movie")).filter(z => z.poster && !seen[keyOf("movie", z.id)] && !got.has(z.id) && got.add(z.id))).slice(0, 9);
-  };
-  const p = get().catch(e => { err = errorText(e); return []; }); await wait; if (run !== FOY.run || !$("#foyDlg").open) return;
-  const room = document.createElement("div"); room.className = "froom"; room.style.setProperty("--d", x[2]); room.innerHTML = `<div class="frh"><button class="dback" data-fback title="Zurück ins Foyer">←</button><h2>${x[0]} ${x[1]}</h2></div><div class="help">Das Licht geht aus …</div>`; box.append(room); if (!isRM()) room.animate([{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: 300, easing: "ease-out" });
-  l = await p; const infos = await Promise.all(l.map(z => titleProviders(z.type, z.id).catch(() => null))); if (run !== FOY.run || !room.isConnected) return;
-  l.forEach(z => { const k = keyOf(z.type, z.id); itemCache.set(k, itemCache.get(k) || z); });
-  FOY.l = l.map((z, j) => [z, infos[j]]); let cards = ""; try { cards = foyCards(); } catch (e) { err = errorText(e); }
-  room.querySelector(".help").outerHTML = `${cards ? `<div class="grid mini">${cards}</div>` : `<div class="help">${esc(err || "Hinter dieser Tür ist gerade nichts, was du nicht schon kennst.")}</div>`}<div class="actions"><button data-fgo>Weiter zu Entdecken</button></div>`;
-}
-$("#foyDlg").addEventListener("click", e => {
-  const c = e.target.closest(".card"); if (c) { openDetail(c.dataset.type, Number(c.dataset.id)); return; }
-  if (e.target.closest("[data-foff]")) { state.opts.foyer = false; saveOpts(); $("#optFoyer").checked = false; foyBye(); toast("🏛 Foyer ist aus – wieder an: ⚙ → 🧫 Experimente"); return; }
-  if (e.target.closest("[data-fback]")) { FOY.run++; $("#foyBox .froom")?.remove(); $$("#foyBox .fdoor").forEach(x => x.classList.remove("open")); return; }
-  if (e.target.closest("[data-fgo]")) { foyBye(); return; }
-  const d = e.target.closest("[data-fd]"); if (d) { if (!$("#foyBox .fdoor.open")) foyRoom(Number(d.dataset.fd)); return; }
-  if (!e.target.closest(".froom")) foyBye();
-});
-$("#foyDlg").addEventListener("close", () => { setTimeout(() => { if (!$("#foyDlg").open) { FOY.run++; $("#foyBox").innerHTML = ""; } }, 50); });
 
 let flyFrom = null;
 function flyPrep(card) {
@@ -12118,6 +12187,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.23": ["🌌 Titel-Universum entwirrt: Titel stoßen sich ab und bilden Inseln · 🎛 Abstand, Linien und Federung einstellbar · 🕳 sortiert neu",
+           "🪄 Neue Bewegungen: Häkchen, Schalter, Glocke, Lupe, schmelzende Poster, Staub und manchmal ein schwarzes Loch",
+           "🗂 Beim Runterscrollen bleibt eine kleine Leiste mit deinen Filtern, antippen klappt sie auf",
+           "⚙ Alle Bewegungen einzeln abschaltbar: 🎨 Farbe & App-Symbol → 🪄 Bewegungen & Animationen",
+           "🏛 Das Kinofoyer beim Öffnen ist wieder weg"],
   "4.22": ["🎨 Farbsuche überarbeitet: Fenster steht still, mehr Treffer bei seltenen Farben wie Grün, andere Töne stehen darunter",
            "⚔️ Film-Duell: vorher Merkliste und Arten wählen (z. B. nur Anime), 4 bis 32 Teilnehmer",
            "🌫 Szenen-Strom: 👁 gesehen als eigener Knopf · ganzes Bild mit zwei Fingern, Doppeltipp oder dem Rahmen unten links, auch quer",
@@ -12286,7 +12360,7 @@ const WHATSNEW = {
     "🔧 „Öffnen“ in Pfad & Sonnensystem klappt jetzt immer, Gruppen stoßen sich deutlicher ab"],
   "3.2": ["🌞 Sonnensystem für Studios & Personen: Titel an Fäden, gruppierbar nach Genre, Jahrzehnt, Regie … – zum Anfassen und Schleudern",
     "🕸 Serien-Netz mit Staffel-Regler: Wer spielt mit wem, und wie wächst die Serie? · 🪐 Serien-Galaxie in der Merkliste",
-    "🌌 Titel-Universum in der Statistik: deine Titel, verbunden über gemeinsame Leute, mit ✨ Tipps · 🧵 Entdeckungspfad im Titel- und Personen-Fenster",
+    "🌌 Titel-Universum in der Statistik: deine Titel, verbunden über gemeinsame Leute, mit ✨ Tipps, 🎛 Kräften und 🕳 Neusortieren · 🧵 Entdeckungspfad im Titel- und Personen-Fenster",
     "🧭 Stimmungs-Kompass im 🎲-Menü: leicht ↔ schwer, ruhig ↔ spannend antippen",
     "🎯 Ensemble-Radar: lange auf eine Person drücken zeigt, woher du sie kennst"],
   "3.1.1": ["🍿 Filmabend: deine Kategorien statt fester Genres – mit „＋ Kategorie“, und 👻 Horror gibt es jetzt auch bei Serien",
@@ -12940,7 +13014,7 @@ const GO = {
   cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
   stats: () => { state.view = "stats"; },
 };
-const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), col: () => openColq(), foy: () => openFoyer(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+const GO_FN = { rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev() };
@@ -12958,7 +13032,7 @@ function allAtGlanceHTML() {
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
-    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🏛 Kinofoyer", "beim Öffnen der App · an/aus: ⚙ → 🧫 Experimente", "foy")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
+    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("📅 Kalender", "🔔 oben → Kalender", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check", "opti")}
@@ -13438,13 +13512,12 @@ function runShortcut() {
   updateCounts();
   const bare = !location.search, goDlg = runShortcut();
   renderNav(); goDlg?.();
-  if (!goDlg && getKey() && state.opts.foyer !== false && localStorage.getItem("sb_lastver") === VERSION && bare && !topDialog()) openFoyer();
   try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("sb_lastver");
   localStorage.setItem("sb_lastver", VERSION);
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
-  try { await (provReady = Promise.all([loadAllProviders(), loadGenres().catch(() => {})])); } catch (e) { setStatus(errorText(e), true); return; }
+  try { await Promise.all([loadAllProviders(), loadGenres().catch(() => {})]); } catch (e) { setStatus(errorText(e), true); return; }
   saveOpts();
   renderNav();
   loadView(true);
