@@ -912,6 +912,7 @@
   html.fx-dev .skel .sp { background-image: linear-gradient(115deg, #341411 35%, #55261d 50%, #341411 65%); }
   .iris { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: none; pointer-events: none; overflow: hidden; } dialog.irisw, dialog.irisw::backdrop { opacity: 0 !important; animation: none !important; transition: none !important; }
   .clap { display: inline-block; position: relative; width: 1.45em; height: 1.35em; vertical-align: -.28em; margin-right: .4em; font-style: normal; } .clap b { position: absolute; left: 0; right: 0; top: .12em; height: .34em; border-radius: .08em; background: repeating-linear-gradient(115deg, #f3eee2 0 .25em, #17181c .25em .5em); transform: rotate(-20deg); transform-origin: .1em 100%; } .clap s { position: absolute; left: 0; right: 0; top: .46em; bottom: 0; border-radius: .1em .1em .2em .2em; background: #f3eee2; color: #17181c; text-decoration: none; text-align: center; font: 800 .72em/1.22em system-ui; }
+  .dacts .clap { margin-right: 0; font-size: .82em; vertical-align: -.2em; }
   .tick1 { position: fixed; inset: 0; z-index: 98; display: grid; place-content: center; pointer-events: none; } .tick1 .k { position: relative; display: flex; width: 300px; height: 128px; color: #2b1b0a; filter: drop-shadow(0 10px 18px #000a); pointer-events: auto; touch-action: none; user-select: none; -webkit-user-select: none; } .tick1 .l, .tick1 .r { background: #f4dfae; } .tick1 .l { width: 228px; box-sizing: border-box; display: flex; gap: 12px; padding: 12px 12px 12px 20px; align-items: center; -webkit-mask: radial-gradient(circle at 0 50%, #0000 11px, #000 12px); mask: radial-gradient(circle at 0 50%, #0000 11px, #000 12px); } .tick1 img { width: 66px; height: 99px; object-fit: cover; border-radius: 6px; } .tick1 .l b { font-size: 17px; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } .tick1 p { margin: 2px 0; font-size: 13px; } .tick1 .l > div { min-width: 0; overflow-wrap: anywhere; }
   .tick1 .r { width: 73px; margin-left: -1px; display: grid; place-items: center; transform-origin: 0 100%; clip-path: polygon(0 0,100% 0,100% 100%,0 100%,5% 95%,0 90%,5% 85%,0 80%,5% 75%,0 70%,5% 65%,0 60%,5% 55%,0 50%,5% 45%,0 40%,5% 35%,0 30%,5% 25%,0 20%,5% 15%,0 10%,5% 5%); } .tick1 .r b { writing-mode: vertical-rl; font-size: 18px; letter-spacing: .06em; } .tick1 .k > i { position: absolute; left: 60px; top: 38px; font: 800 28px/1 system-ui; color: #c42b22; border: 4px solid; border-radius: 9px; padding: 7px 11px; rotate: -13deg; opacity: 0; }
   dialog.kino { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: #000; color: #e8e9ed; overflow: hidden; text-align: center; user-select: none; -webkit-user-select: none; touch-action: none; } dialog.kino > .dback { position: absolute; left: 14px; top: 14px; z-index: 3; } #endDlg .roll { position: absolute; left: 0; right: 0; top: 0; padding: 0 16px; will-change: transform; } #endDlg .roll > b { display: block; font-size: 27px; margin-bottom: 28px; } #endDlg .roll div { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 5px 0; } #endDlg .roll span:first-child { text-align: right; color: #8f95a3; } #endDlg .roll span:last-child { text-align: left; font-weight: 600; } #endDlg .roll p { margin: 40px 0 0; color: #8f95a3; } #endDlg .hint { position: absolute; bottom: 14px; left: 0; right: 0; margin: 0; font-size: 12px; color: #7d828f; } #endDlg.ende .hint { display: none; }
@@ -2171,7 +2172,7 @@
 </dialog>
 <dialog id="calAddDlg">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📅 In den Kalender</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="calAddH"><span></span>In den Kalender</h2>
     <div class="help" id="calAddTitle"></div>
     <input type="date" id="calAddDate" style="width:100%;margin:8px 0">
     <input type="text" id="calAddNote" placeholder="Notiz (optional), z. B. „mit Freunden“" style="width:100%">
@@ -2245,7 +2246,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.25";
+const VERSION = "4.26";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4202,7 +4203,7 @@ function detailSkel(k) {
   const it = itemCache.get(k) || detailCache.get(k) && norm(detailCache.get(k), k.split(":")[0]);
   const top = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div>`;
   if (!it) return top + `<div class='dbody'>Lade …</div>`;
-  const bt = ["👥", "📅", "👁", "☆"].map(e => `<button disabled>${e}</button>`).join("");
+  const bt = ["👥", clapHTML(), "👁", "☆"].map(e => `<button disabled>${e}</button>`).join("");
   return top + `<div class="dbody dsk"><div class="detail">
       ${it.poster ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(it.poster)}" alt="">` : ""}
       <div class="info"><h2>${esc(it.title)} <span class="year">${esc(it.year || "")}</span></h2>
@@ -4373,7 +4374,7 @@ function renderDetail(type, d, prov) {
       <div class="dacts">
         <button data-act="credits" title="Mitwirkende" data-help="Mitwirkende: Schauspiel, Regie, Sprecher">👥</button>
         ${watch[k] ? `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen"><i class="ic">📂</i>${watch[k].lists?.length ? `<span class="cnt">${watch[k].lists.length}</span>` : ""}</button>` : ""}
-        <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen"><i class="ic">📅</i></button>
+        <button data-act="caladd" class="${calEntries.some(c => c.k === k) ? "on" : ""}" title="In den Kalender" data-help="In den eigenen Kalender eintragen"><i class="ic">${clapHTML()}</i></button>
         <button data-act="seen" class="${s ? "on" : ""}" title="Gesehen" data-help="Als gesehen markieren (dann kannst du Sterne vergeben)"><i class="ic">👁</i></button>
         <button data-act="watch" class="${watch[k] ? "on" : ""}" title="Merken" data-help="Auf die Merkliste setzen"><i class="ic">${watch[k] ? "★" : "☆"}</i></button>
         ${state.opts.shareBtn ? `<button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>` : ""}
@@ -4557,7 +4558,7 @@ $("#detail").addEventListener("click", e => {
     case "coll": { animIc("coll", "a-fold"); const box = $("#collBox"); if (box.innerHTML) { box.innerHTML = ""; break; } showCollection(); break; }
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
-    case "caladd": openCalAdd(); break;
+    case "caladd": { const k = detailKey; if (clap(b)) setTimeout(() => { if (detailKey === k && $("#detail").open && !$("#calAddDlg").open) openCalAdd(); }, 300); else openCalAdd(); break; }
     case "share": {   // 4.15: 📤 Titel teilen
       const it = itemCache.get(detailKey); if (!it) break;
       const url = tmdbUrl(it.type, it.id), text = `${it.title}${it.year ? ` (${it.year})` : ""}`;
@@ -7744,7 +7745,7 @@ function openCalAdd() {
   const k = detailKey, it = itemCache.get(k) || {};
   $("#calAddTitle").textContent = it.title || "";
   $("#calAddDate").value = isoD(new Date()); $("#calAddNote").value = "";
-  $("#calAddDlg").showModal();
+  $("#calAddH span").innerHTML = clapHTML(); $("#calAddDlg").showModal();
 }
 $("#calAddSave").addEventListener("click", () => {
   const k = detailKey, it = itemCache.get(k) || {}, date = $("#calAddDate").value; if (!date) return;
@@ -11649,7 +11650,7 @@ const FX = [
   ["credits", "🎬 Abspann mit Extraszene, wenn du eine Serie zu Ende geschaut hast", true, "s"],
   ["eyes", "👀 Jemand hinter der App: ganz oben weit nach unten ziehen", true, "s"],
   ["hall", "🍿 Leerer Kinosaal bei leerer Merkliste oder Liste", true, "s"],
-  ["clap", "🎬 Filmklappe am Kalender klappt zu", true, "k"],
+  ["clap", "🎬 Filmklappe am Kalender klappt zu (Merkliste und Titel-Fenster)", true, "k"],
   ["shimmer", "⏳ Schimmernde Platzhalter beim Laden", true, "s"],
   ["confetti", "🎉 Konfetti bei fertigen Serien & Meilensteinen", true, "s"],
   ["motion", "🪄 Kleine Bewegungen: Sternenwelle, Folgen-Welle, fallende Würfel-Karten", true, "s"],
@@ -12726,6 +12727,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.26": ["🎬 Auch im Film- und Serienfenster ist der Kalender jetzt eine Filmklappe: antippen, sie klappt zu, dann trägst du ein"],
   "4.25": ["🔗 „Wie viele Schritte?“ verbindet jetzt auch Filme und Serien. Name entfallen? Film eingeben, Gesicht antippen",
            "🔎 Lupe: Farben von innen nach außen, Rot in der Mitte · ＋ und − zoomen jetzt hinein und heraus",
            "🎟 Film als gesehen markiert: Die Kinokarte wird abgerissen · 🎬 Serie zu Ende: Abspann mit Extraszene",
@@ -13584,7 +13586,7 @@ function allAtGlanceHTML() {
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
     ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
-    ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag", "cal")}
+    ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti")}
     ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt", "hop")}
