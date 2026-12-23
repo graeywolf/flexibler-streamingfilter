@@ -3,7 +3,7 @@ import * as g from "./g3.js"; import * as THREE from "three"; import { sticker }
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 const R = Math.PI / 180, blatt = (n, c, w) => { const d = document.createElement("div"); d.className = "blatt"; d.dataset.n = n; d.style.cssText = `width:${w}px;padding:0;background:none`; c.style.cssText = "width:100%;display:block"; d.append(c); document.body.append(d); }, want = window.ARG || "";
 document.body.style.background = "transparent"; document.documentElement.style.background = "transparent"; document.querySelectorAll(".blatt").forEach(x => x.remove());
-if (!want || want === "begleiter") for (const n of ["Axolotl", "Kinokatze", "Waschbär", "Drache", "Projektor", "Klappe"]) blatt("b-" + n, sticker(n, true), 200);
+if (!want || want === "begleiter") for (const n of ["Axolotl", "Kinokatze", "Waschbär", "Drache", "Projektor", "Klappe", "Wolf", "Kuschelhai"]) blatt("b-" + n, sticker(n, true), 200);
 
 /* ---------- Fundstücke ---------- */
 const o = "#f4b942", hol = "#9a6238", dk = "#2b2d3d", w = "#f7f3ea", rt = "#e5484d", bl = "#4c8dff", gr = "#45b97c";

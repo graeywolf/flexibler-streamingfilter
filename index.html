@@ -1038,7 +1038,8 @@
   .krz { position: absolute; top: 26%; display: flex; gap: 6px; transform: rotate(14deg); pointer-events: none; } .krz u { width: 3px; height: 40px; border-radius: 3px; background: #ffffffb0; transform-origin: 50% 0; animation: krz 2.6s .1s ease-out both; } .krz u:nth-child(2) { animation-delay: .35s; } .krz u:nth-child(3) { animation-delay: .6s; } @keyframes krz { 0% { transform: scaleY(0); } 25%, 75% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
   .room .pet { transform: translateX(-50%) !important; } .room .pet img { height: 100%; display: block; transform-origin: 50% 100%; } html:not(.rm) .room .pet { animation: petatem 3.6s ease-in-out infinite; transform-origin: 50% 100%; } @keyframes petatem { 50% { scale: 1.015 .975; } }
   .room .schild { position: absolute; left: 21%; bottom: 3%; width: 13%; } .petsay { position: absolute; transform: translateX(-50%); background: #fff; color: #1c1a22; font-size: 14px; font-weight: 600; padding: 6px 12px; border-radius: 14px; white-space: nowrap; z-index: 2; } .petsay[hidden] { display: none; }
-  .pets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .pets button { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 14px; } .pets img { height: 74px; } .pets span { font-size: 13px; } .fxst .segs.petat { grid-template-columns: repeat(4, 1fr); } .fxst .segs.petat button { font-size: 12px; padding: 8px 0; min-width: 0; }
+  .pets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .pets button { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border-radius: 14px; } .pets button { min-width: 0; } .pets img { height: 62px; max-width: 100%; object-fit: contain; } .pets span { font-size: 12px; }
+  .room .himmel { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .himmel .st { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; } html:not(.rm) .himmel .st { animation: funkel 9s ease-in-out infinite; } @keyframes funkel { 0%, 78%, 100% { opacity: 0; transform: scale(.2) rotate(0); } 86% { opacity: 1; transform: scale(1) rotate(20deg); } 90% { opacity: .35; transform: scale(.6) rotate(28deg); } 94% { opacity: .95; transform: scale(.9) rotate(38deg); } } .himmel .sn { opacity: 0; } .fxst .segs.petat { grid-template-columns: repeat(4, 1fr); } .fxst .segs.petat button { font-size: 12px; padding: 8px 0; min-width: 0; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -13173,7 +13174,7 @@ function achCheck() {
 let achT = null; const achSoon = () => { clearTimeout(achT); achT = setTimeout(achCheck, 1500); };
 document.addEventListener("click", achSoon, true); setTimeout(achCheck, 4000);
 const achBadge = () => $("#tabPeople").lastElementChild?.classList.toggle("neu", !!ach().n.length);   // Punkt am 🏆: neue Erfolge
-const PETS = { klappe: "Filmklappe", katze: "Kinokatze", axolotl: "Axolotl", waschbaer: "Waschbär", drache: "Drache", projektor: "Projektor" };
+const PETS = { klappe: "Filmklappe", katze: "Kinokatze", axolotl: "Axolotl", waschbaer: "Waschbär", drache: "Drache", projektor: "Projektor", wolf: "Wolf", hai: "Kuschelhai" };
 const PET_AT = { tisch: ["Tisch", 50.6, 74, 16.5], sofa: ["Sofa", 71, 67.5, 15], kissen: ["Kissen", 87.4, 88.5, 17.5], pult: ["Schreibtisch", 66.8, 52, 11] };   // Mitte x, Füße y, Höhe in % des Raums
 const PET_SAY = { tisch: ["Film ab!", "Die Tasse war schon leer.", "Von hier sieht man am besten."], sofa: ["Rutsch mal ein Stück.", "Nur noch eine Folge.", "Hier bleibe ich."], kissen: ["Gleich. Fünf Minuten.", "Weich.", "Zzz … was?"], pult: ["asdfghjkl", "Ich arbeite.", "Das war so, als ich kam."] };
 const ROOM = { tab: "a", sel: null }, achPos = i => [10.43 + i % 4 * 7.92 + (i / 4 | 0) * (.436 - i % 4 * .087), [14.01, 22.24, 30.28, 38.14, 45.82, 53.34][i / 4 | 0]];
@@ -13219,6 +13220,15 @@ function scrLos() {   // läuft nur, solange der Raum offen ist, mit etwa 12 Bil
     if (n - v > 80) { v = n; const w = a.parentElement.clientWidth; for (const [c, k, P] of [[a, "tv", TV], [p, "pc", PC]]) { if (w !== b) { c.width = 320; c.height = 180; scrForm(c, SCR_ECK[k]); } const g = c.getContext("2d"); g.save(); P[SCR[k].k](g, isRM() ? 2.5 : Math.max(0, n - SCR[k].t) / 1000, 320, 180); g.restore(); } b = w; }
     if (!isRM()) SCR.raf = requestAnimationFrame(f); }; SCR.raf = requestAnimationFrame(f);
 }
+// 🌠 Nachthimmel: Maße in Bildpunkten / 10 (Raumbild 1000 × 1160). Die Funkelsterne sitzen genau auf den gemalten Sternen
+const HIM_ST = [[87.3, 14], [70, 14.3], [60.6, 15.5], [64.8, 16.2], [86.6, 17.1], [67.6, 23], [85, 23.2], [71.7, 23.7], [62.8, 25.3], [66.9, 26], [71, 26.7], [88.3, 26.9], [79.1, 28.1], [62.1, 28.3], [83.2, 28.8], [87.3, 29.4], [70.2, 29.7]];
+const HIM_SN = [[60, 13.5, 72, 19.5], [73, 13.5, 63, 28], [89, 13.8, 90.5, 26], [77, 22.3, 89, 28.5], [90, 22, 77, 29], [62, 22.5, 73, 29.5], [66, 13, 79, 29]];   // von, nach; am Mond vorbei
+const himmelSVG = () => `<svg class="himmel" viewBox="0 0 100 116" aria-hidden="true"><defs><clipPath id="himC"><path d="M58.3 12.9H74.4V20.8H58.3ZM75.6 12.9H91.4V20.8H75.6ZM60.8 21.8H73.8V30.5H58.2V27L60.8 24.8ZM75 21.8H91.1V31H75Z"/></clipPath><linearGradient id="himG"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><g clip-path="url(#himC)">${HIM_ST.map(([x, y], i) => `<path class="st" style="animation-duration:${6 + i * 5 % 7}s;animation-delay:-${(i * 3.7 % 9).toFixed(1)}s" d="M${x} ${y - 1.3}l.26 1.04 1.04.26-1.04.26-.26 1.04-.26-1.04-1.04-.26 1.04-.26Z"/>`).join("")}<g class="sn"><path d="M-7 -.05L0 -.28V.28L-7 .05Z" fill="url(#himG)"/><circle r=".42" fill="#fff"/></g></g></svg>`;
+function schnuppe() {
+  const g = $(".himmel .sn"); if (!g || isRM()) return; const [a, b, c, d] = HIM_SN[Math.random() * HIM_SN.length | 0], w = Math.atan2(d - b, c - a), t = (x, y) => `translate(${x}px, ${y}px) rotate(${w}rad)`;
+  g.animate([{ transform: t(a, b), opacity: 0 }, { opacity: 1, offset: .18 }, { opacity: 1, offset: .7 }, { transform: t(c, d), opacity: 0 }], { duration: 750 + Math.random() * 350, easing: "ease-in" });
+}
+let snT = 0; function schnuppenLos(ms = 2500 + Math.random() * 3500) { clearTimeout(snT); if (!$(".himmel") || isRM()) return; snT = setTimeout(() => { if (!document.hidden && (!topDialog() || topDialog().id === "roomDlg")) schnuppe(); schnuppenLos(7000 + Math.random() * 13000); }, ms); }
 // 🐾 Der Begleiter läuft ab und zu durchs Bild. Wie oft am Tag: state.opts.petW (0 = nie, Standard 1). su_petw: { d: Tag, n: schon gelaufen }
 const PETW = [1, 2, 5, 10], petwN = () => fx("petgeht") ? state.opts.petW ?? 1 : 0;
 const petwHTML = () => `<div class="fxst"><b>🐾 Begleiter-Besuche am Tag</b><span class="note" data-ii>Ab und zu kommt dein Begleiter unten vorbei, schaut um die Ecke oder kratzt am Rand. Antippen streichelt ihn. Nie beim Tippen oder in Vollbild-Ansichten.</span><div class="segs gfxp">${PETW.map(n => `<button class="small${petwN() === n ? " on" : ""}" data-petw="${n}">${n}×</button>`).join("")}<button class="small${petwN() ? "" : " on"}" data-petw="0">nie</button><button class="small" data-petw="zeig">▶</button></div></div>`;
@@ -13259,7 +13269,7 @@ function renderRoom(neu) {
     <div class="achh"><b>${n} von ${ACH.length}</b><span class="achbar"><i style="width:${n / ACH.length * 100}%"></i></span></div>
     <div class="achg">${ACH.map(([id, name, , , , geheim], i) => { const da = a.d[id]; return `<button data-ach="${id}" class="${da ? "da" : geheim ? "zu geh" : "zu"}${a.n.includes(id) ? " neu" : ""}">${!da && geheim ? "<i>?</i>" : `<i class="ding" style="${dingCss(i)}"></i>`}<span>${!da && geheim ? "Geheim" : name}</span></button>`; }).join("")}</div><div class="achbig" id="achBig" hidden></div>` : `
     <div class="room"><img src="${R}${roomZeit()}.webp" alt="Gemütliches Zimmer mit Regal, Fenster, Sofa, Fernseher und Schreibtisch" draggable="false">
-      <canvas class="scr" id="scrTv"></canvas><canvas class="scr" id="scrPc"></canvas><button class="scrb" data-scr="tv" style="left:2%;top:55%;width:20%;height:17%" aria-label="Fernseher umschalten"></button><button class="scrb" data-scr="pc" style="left:66%;top:38%;width:18.5%;height:9.5%" aria-label="Bildschirm umschalten"></button>
+      <canvas class="scr" id="scrTv"></canvas><canvas class="scr" id="scrPc"></canvas><button class="scrb" data-scr="tv" style="left:2%;top:55%;width:20%;height:17%" aria-label="Fernseher umschalten"></button><button class="scrb" data-scr="pc" style="left:66%;top:38%;width:18.5%;height:9.5%" aria-label="Bildschirm umschalten"></button>${roomZeit() === "nacht" ? himmelSVG() + `<button class="scrb" data-scr="sky" style="left:58%;top:11%;width:33.5%;height:22%" aria-label="Fenster: Sternschnuppe"></button>` : ""}
       <button class="regal" data-rt="a" aria-label="Regal: Erfolge ansehen"></button>${ACH.map(([id], i) => a.d[id] ? `<i class="ding" style="${dingCss(i)};left:${achPos(i)[0].toFixed(2)}%;top:${achPos(i)[1]}%"></i>` : "").join("")}
       <button class="pet" data-pet style="left:${px}%;bottom:${100 - py}%;height:${ph}%" aria-label="${PETS[pet]} streicheln"><img src="${R}${pet}.webp" alt="" draggable="false"></button>
       <img class="schild" src="${R}schild.webp" alt="Schild: Umbauarbeiten"><span class="petsay" id="petSay" style="left:${Math.min(74, Math.max(26, px))}%;bottom:${100 - py + ph + 1}%" hidden></span></div>
@@ -13268,7 +13278,7 @@ function renderRoom(neu) {
     <div class="fxst"><b>Lieblingsplatz</b><div class="segs petat">${Object.entries(PET_AT).map(([k, [t]]) => `<button class="small${k === at ? " on" : ""}" data-petat="${k}">${t}</button>`).join("")}</div></div>
     <div class="fxst"><b>Draußen vor dem Fenster</b><div class="segs">${Object.entries(ROOM_ZEIT).map(([k, t]) => `<button class="small${(ROOM_ZEIT[state.opts.roomZeit] ? state.opts.roomZeit : "echt") === k ? " on" : ""}" data-rzeit="${k}">${t}</button>`).join("")}</div></div>
     ${petwHTML()}`) + (dlg ? "" : "</div>");
-  if (ROOM.tab === "r") scrLos();
+  if (ROOM.tab === "r") { scrLos(); schnuppenLos(); }
   if (ROOM.tab === "a" && a.n.length) { a.n = []; store.set("su_ach", a); achBadge(); }
   if (neu && ROOM.tab === "a") achShow(neu); else if (neu) { const i = ACH.findIndex(x => x[0] === neu); toast(`🏆 Erfolg: ${ACH[i][1]}`); }
 }
@@ -13282,7 +13292,7 @@ function achShow(id) {
   if (h.id === "grid" && !roomPage()) return;
   const q = s => e.target.closest(s), t = q("[data-rt]"), c = q("[data-ach]"), g = q("[data-achgo]")?.dataset.achgo, p = q("[data-petset]"), at = q("[data-petat]");
   const scr = q("[data-scr]"), rz = q("[data-rzeit]");
-  if (scr) { buzz(8); scrNeu(scr.dataset.scr); scrLos(); } else if (rz) { buzz(8); state.opts.roomZeit = rz.dataset.rzeit; saveOpts(); roomStay(); }
+  if (scr?.dataset.scr === "sky") { buzz(8); schnuppe(); } else if (scr) { buzz(8); scrNeu(scr.dataset.scr); scrLos(); } else if (rz) { buzz(8); state.opts.roomZeit = rz.dataset.rzeit; saveOpts(); roomStay(); }
   else if (t) { buzz(8); ROOM.tab = t.dataset.rt; renderRoom(); $("#roomBody").scrollTop = 0; if (h.id === "grid") scrollTo({ top: 0 }); } else if (g) { if ($("#roomDlg").open) $("#roomDlg").close(); if (GO[g]) { GO[g](); renderNav(); loadView(true); scrollTo({ top: 0 }); } else GO_FN[g]?.(); }
   else if (c) achShow(c.dataset.ach); else if (q("[data-achzu]") || e.target.id === "achBig") $("#achBig").hidden = true;
   else if (p || at) { buzz(8); if (p) state.opts.pet = p.dataset.petset; else state.opts.petAt = at.dataset.petat; saveOpts(); roomStay(); }
@@ -14124,7 +14134,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.41": ["🏆 Erfolge & Raum sitzen jetzt mit im Reiter 👤/🃏/🏆: nochmal antippen schaltet weiter. Ein Punkt am Pokal zeigt neue Erfolge"],
+  "4.41": ["🏆 Erfolge & Raum sitzen jetzt mit im Reiter 👤/🃏/🏆: nochmal antippen schaltet weiter. Ein Punkt am Pokal zeigt neue Erfolge",
+           "🌠 Nachts funkeln im Raum die Sterne, und ab und zu fliegt eine Sternschnuppe vorbei. Fenster antippen schickt sofort eine",
+           "🐺 Zwei neue Begleiter: Wolf und Kuschelhai"],
   "4.40": ["🐾 Dein Begleiter läuft ab und zu durchs Bild, einmal am Tag. Öfter, seltener oder nie: ⚙ → 🎨 oder unter deinem Raum",
            "🪟 Der Raum hat ein großes Fenster. Draußen ist es so spät wie bei dir, und abends gehen die Lampen an",
            "📺 Fernseher und Bildschirm zeigen jedes Mal etwas anderes. Antippen schaltet um",
@@ -15044,7 +15056,7 @@ function allAtGlanceHTML() {
   return `<div class="goall">
     <h4>Reiter</h4>
     ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts · lange drücken = 📌 anpinnen", "studio")}
-    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, antippen zeigt sie groß", "room")}${R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Regal, Figur, Lieblingsplatz, Tageszeit im Fenster, Fernseher und Bildschirm antippen (noch im Umbau)", "raum")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards")}${R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🃏 Sammelkarten", "cards")}
+    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, antippen zeigt sie groß", "room")}${R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Regal, Figur, Lieblingsplatz, Tageszeit im Fenster, nachts Sternschnuppen, Fernseher und Bildschirm antippen (noch im Umbau)", "raum")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards")}${R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🃏 Sammelkarten", "cards")}
     ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand mit 🔎 Lupe, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen")}
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
