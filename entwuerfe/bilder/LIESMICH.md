@@ -7,4 +7,4 @@ Zeichnet die Musterblätter für „Personen ohne Foto“ (16 Genres, 11 Stile) 
 - `lade-muster.js` vier Lade-Animationen für Poster als Video (braucht vier Poster als `<TMDB-Nummer>.jpg` daneben, nicht im Projekt)
 - Stil 2 (Klötzchen) ist verworfen, der Code bleibt nur als Ablage
 
-`raum.js` zeichnet Raum, Fundstücke, Umbau-Schild und die Begleiter ohne Hintergrund: `node run.js raum.js <ausgabe>- [raum|dinge|schild|begleiter]`. Es gibt auch die Plätze im Bild in Prozent aus (`POS`). Danach als webp nach `bilder/raum/`.
+`raum.js` zeichnet Raum, Fundstücke, Umbau-Schild und die Begleiter ohne Hintergrund: `node run.js raum.js <ausgabe>- [morgen|tag|abend|nacht|raum|dinge|schild|begleiter]`. Es gibt auch die Plätze im Bild in Prozent aus (`POS`). Danach als webp nach `bilder/raum/`. Die vier Tageszeiten sind derselbe Raum mit anderem Himmel und Licht. Fernseher und Bildschirm bleiben schwarz, ihren Inhalt zeichnet die App (`TV`, `PC`, Ecken in `SCR_ECK`).

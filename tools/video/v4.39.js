@@ -14,7 +14,7 @@ module.exports = {
       await cap('Offenes: „Hinbringen“ führt direkt hin'); await tap('[data-ach="kolben"]'); await w(1700); await tap('[data-achzu]'); await w(300);
     });
     await step('raum', async cut => { await ev(() => openRoom('a')); await w(500); cut(); await cap('Jeder Erfolg stellt sein Fundstück ins Regal'); await w(500); await tap('.roomseg [data-rt="r"]'); await w(2400); await cap('Der Begleiter mag es, angetippt zu werden'); await tap('[data-pet]'); await w(1700); await tap('[data-pet]'); await w(1700); });
-    await step('begleiter', async cut => { await ev(() => { openRoom('r'); $('#roomDlg').scrollTop = 170; }); await w(500); await cap('Sechs Begleiter, vier Lieblingsplätze'); cut(); await w(900); for (const s of ['[data-petset="katze"]', '[data-petat="pult"]', '[data-pet]', '[data-petset="axolotl"]', '[data-petat="sofa"]', '[data-petset="drache"]', '[data-petat="kissen"]']) { await tap(s); await w(1150); } await shut(); });
+    await step('begleiter', async cut => { await ev(() => { openRoom('r'); $('#roomBody').scrollTop = 170; }); await w(500); await cap('Sechs Begleiter, vier Lieblingsplätze'); cut(); await w(900); for (const s of ['[data-petset="katze"]', '[data-petat="pult"]', '[data-pet]', '[data-petset="axolotl"]', '[data-petat="sofa"]', '[data-petset="drache"]', '[data-petat="kissen"]']) { await tap(s); await w(1150); } await shut(); });
     await titel('horror', 694, 'Ab und zu: Genre-Animation im Titel-Fenster');
     await titel('fantasy', 120, 'Fantasy');
     await titel('scifi', 157336, 'Sci-Fi');

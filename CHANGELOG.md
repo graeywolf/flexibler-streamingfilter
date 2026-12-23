@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.40 – Der Raum lebt
+- **🐾 Begleiter läuft durchs Bild:** quer am unteren Rand, schaut um die Ecke oder kratzt am Rand. Von Haus aus einmal am Tag, einstellbar auf 1, 2, 5, 10 oder nie (⚙ → 🎨 und unter dem Raum). Nicht beim Tippen und nicht in Vollbild-Ansichten.
+- **🪟 Großes Fenster** mit vier Tageszeiten nach Datum und Uhr des Geräts, ohne Standort. Das Licht im Raum folgt, abends gehen die Lampen an. Auch fest einstellbar.
+- **📺 Fernseher** (steht höher) und **Bildschirm** zeigen je acht selbst gezeichnete Programme, zum Beispiel Kamin, Aquarium, Pausenbild, blauer Bildschirm und Zeichenregen. Antippen schaltet um.
+- **🦈 Kuschelhai** auf dem Sofa, **Gelenklampe** am Regal, das Regal hat unten einen Schrank.
+
 ## v4.39 – Erfolge, Raum und Genre-Animationen
 - **🏆 Erfolge:** 24 Fundstücke als Tafel (4 nebeneinander). Offene sind grau, geheime zeigen ein Fragezeichen, Antippen macht groß und bringt zur Funktion. Knopf bei 👤 Personen und 🃏 Sammelkarten. Abgelesen aus dem, was schon gespeichert ist. Kein Zufall, nichts verfällt, nichts ist gesperrt.
 - **🛋 Raum (im Umbau):** Zimmer mit Regal, Sofa, Tisch, Fernseher, Schreibtisch und Monstera. Jeder Erfolg stellt sein Fundstück ins Regal. Sechs Begleiter und vier Lieblingsplätze zur Wahl.
