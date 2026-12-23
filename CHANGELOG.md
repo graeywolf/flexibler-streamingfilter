@@ -5,6 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.26 – Filmklappe auch im Titel-Fenster
+- **🎬 Kalender-Knopf im Film- und Serienfenster:** dieselbe Filmklappe mit dem heutigen Tag wie in der Merkliste. Beim Antippen klappt sie zu, dann öffnet sich das Eintragen.
+
 ## v4.25 – Schritte mit Titeln, Lupe mit Zoom und Kinomomente
 - **🔗 Wie viele Schritte?** verbindet Personen, Filme und Serien in jeder Mischung. Unter jedem Film und jeder Serie stehen die bekanntesten Gesichter: antippen wählt die Person, wenn einem der Name nicht einfällt.
 - **🔎 Lupe in der Posterwand:** Bei 🌈 Farbe liegen die Farben von innen nach außen (Rot in der Mitte, Schwarz-Weiß am Rand). ＋ und − zoomen hinein und heraus, am Rand wandert der Ausschnitt mit dem Finger mit.
