@@ -10,6 +10,7 @@ const { start, check, finish, OUT } = require('./lib');
   await part('👀', async () => {
     const t = s => ev(s => { setStatus(s); return new Promise(r => setTimeout(() => r($('#status').className), 30)); }, s);
     check('👀 Wartesatz schimmert', /ladw.*ladt/.test(await t('Prüfe Verfügbarkeit …'))); await w(2300); await ev(() => scrollTo(0, 0)); await shot('l11-lade');
+    check('👀 auch „Rechne …“', /ladt/.test(await t('Rechne …')));
     check('👀 mit Emoji ohne Schimmer', /ladw/.test(await t('⚡ Lade Merkliste …')) && !/ladt/.test(await t('⚡ Lade Merkliste …')));
     check('👀 fertiger Satz ist wieder normal', !/lad[wt]|leert/.test(await t('Suche „Matrix“ · deine Dienste hervorgehoben'))); check('👀 normaler Satz mit … bleibt', !/lad[wt]/.test(await t('Ladezeiten und mehr …')));
     check('🔍 Nichts gefunden bekommt Augen', /leert/.test(await t('Nichts gefunden für „Frierenn“.'))); await w(700); await shot('l11-nichts'); check('🔍 andere Sätze nicht', !/leert/.test(await t('Keine neuen Folgen.')));
