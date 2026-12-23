@@ -109,9 +109,21 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ☰ / ▦ | Liste oder Kacheln |
 | 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt |
 | 🌲 | Startbild einmal am Tag (Lichtung, Videothek oder abwechselnd), antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
+| 🖼 | Poster laden: fünf Animationen oder abwechselnd, mit Vorschau: ⚙ → 🎨 Farbe & App-Symbol |
+| 👤 Personen ohne Foto | ⚙ → 🎨: Bild-Stile mit Vorschau, mehrere gleichzeitig. Eigene Auswahl für den Kindermodus |
+| 🎛 | Animations-Stil Clean, Verspielt oder Eigene und 🧸 Kindermodus: ⚙ → 🎨 Farbe & App-Symbol |
+| 🎃 | Saison-Schmuck auf Entdecken; zum Testen vorspielen: ⚙ → 🎨 Farbe & App-Symbol |
+| 🗂 | Startbild „Übersicht“: ⚙ → 🎨 Farbe & App-Symbol → Welches Bild |
+| 🔍 | Ganz oben in ⚙: Einstellung suchen und gleich umschalten |
+| 🎚 | Umfang der App: Einfach, Normal oder Eigene (⚙ ganz oben) |
+| 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |
+| ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
+| 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → 📺 Fortschritt |
+| 🏁 | Alle Folgen der Staffel sind erschienen |
+| 🖋 | Unsichtbare Handschrift in der Statistik: Kamera, Musik, Buch und Schnitt hinter deinen Titeln |
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
-| 🟡 ● ● ● | Bilder im Titel-Fenster: der gelbe Punkt zeigt, wo du bist (ab elf Bildern steht stattdessen eine Zahl) |
+| ⚪ ● ● ● | Bilder im Titel-Fenster: der helle, breite Punkt zeigt, wo du bist; im Kindermodus hüpft eine gelbe Figur mit (ab elf Bildern steht stattdessen eine Zahl) |
 | 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
 | 🌞 | Sonnensystem eines Studios oder einer Person |

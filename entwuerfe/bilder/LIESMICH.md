@@ -1,0 +1,8 @@
+# Bildvorlagen (Entwürfe, nicht Teil der App)
+Zeichnet die Musterblätter für „Personen ohne Foto“ (16 Genres, 11 Stile) und die Begleiter (6 Wesen, 7 Macharten).
+- `npm i three@0.170 esbuild` in einem Ordner außerhalb des Projekts, diese Dateien dazulegen
+- `node run.js sheet.js a- 1,2` (Stil-Nummern, `alle` = Vergleich) · `node run.js pets.js pet- ABCDEFG`
+- `data.js` Genres und Figuren, `st2.js` gezeichnete Stile, `g3.js` 3D-Stile, `pets.js` Begleiter
+- `data2.js` zweite Runde: neue Figuren (Zombie, Werwolf, Geist, Kürbismann, zwei Dramas, zwei Mysterys), Requisiten und Kulissen
+- `lade-muster.js` vier Lade-Animationen für Poster als Video (braucht vier Poster als `<TMDB-Nummer>.jpg` daneben, nicht im Projekt)
+- Stil 2 (Klötzchen) ist verworfen, der Code bleibt nur als Ablage

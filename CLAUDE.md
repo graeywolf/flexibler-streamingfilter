@@ -11,6 +11,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 ## Kommunikation mit dem Besitzer
 - Deutsch, mit „du“, kurz und strukturiert. Fragen immer **am Ende** der Antwort.
 - Ergebnisse, die man sehen kann, als Screenshot mitschicken.
+- Fragen zu Sichtbarem (welche Animation, welches Bild?): je Frage ein eigenes Bild direkt darunter, mit den beschrifteten Fassungen A/B als kleine Bildfolge. Nicht auf frühere Blätter oder Nummern verweisen.
 - Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
 
 ## Datenschutz – wichtigste Regel

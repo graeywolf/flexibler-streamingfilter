@@ -5,6 +5,55 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.34 – Mehr Abwechslung bei Personenbildern
+- **👤 Bessere Mischung:** in einer Besetzung wechseln sich jetzt die Motive der bis zu drei Genres, ihre Mischungen und die gewählten Stile sichtbar ab. In einer Liste bekommt jede Person ein anderes Bild; erst wenn alle Kombinationen verbraucht sind, wiederholt sich eines mit möglichst viel Abstand.
+- **🎭 Ernste Themen:** ist Krieg, Historie oder Horror dabei, gibt es keine Komödien-Bilder daneben.
+- **⚪ Schlichte Bildpunkte:** im Titel-Fenster ist die gelbe Figur über den Punkten jetzt normalerweise aus. Im Kindermodus ist sie da, sonst einschaltbar unter ⚙ → 🎨.
+
+## v4.33 – Bilder für Personen ohne Foto
+- **👤 Motiv nach Genre:** wer kein Foto hat, bekommt ein Bild passend zu den Genres der Person, bei zwei Genres auch gemischt. Gilt überall, auch auf Sammelkarten. Ohne Netz erscheint die bisherige einfache Figur.
+- **🎨 Zehn Stile zur Wahl**, mehrere gleichzeitig: Standard Scherenschnitt und Tusche im Wechsel. Unter ⚙ → 🎨 mit Vorschaubildern.
+- **🧸 Eigene Auswahl für den Kindermodus:** Standard Knete und Papiertheater, passende Stile sind gekennzeichnet, dort keine gruseligen Motive.
+
+## v4.32 – Poster laden
+- **🖼 Lade-Animation der Poster wählbar:** Farbe steigt (Standard), Sofortbild aus dem Dunkeln, Lichtstrahl, Mosaik, Dunkelkammer oder abwechselnd. Unter ⚙ → 🎨 mit Vorschau. Nur bei Postern, die neu aus dem Netz kommen, und nicht bei „Bewegung reduzieren“.
+
+## v4.31 – Einstellungen mit Suche
+- **🔍 Suche in den Einstellungen:** findet Schalter auch über englische und umgangssprachliche Wörter, schaltet direkt im Ergebnis um und führt mit „zeigen ›“ an die Stelle. Darunter passende Funktionen der App.
+- **🗂 Sieben Gruppen** statt 19 Einzelpunkten: Dienste & Inhalte, Aussehen, Bedienung, Hinweise, Daten, Zugänge, Extras. Kein Schalter ist weggefallen. Der Import aus anderen Apps hat einen eigenen Platz unter 💾 Daten.
+- **🎚 Umfang der App:** Einfach, Normal oder Eigene. Stellt nur vorhandene Schalter und merkt sich die eigene Auswahl.
+- **🃏 Karten einer Person:** kleiner Knopf im Personen-Fenster, sobald es Karten gibt.
+- **📈 Karriere-Kurve:** Mit IMDb oder 🍅 zeigt sie einen Ladebalken, bis alle Werte da sind, statt einer halben Kurve.
+- **ℹ️ IMDb-Abfragen:** Hinweis nach 250 und 750 von 1000 am Tag, Erklärung unter ⓘ. Abschaltbar unter ⚙ → 🔑 Zugänge → 🍅.
+- **🌍 Schalter:** Weltkugel und Affe kugeln, der Affe öffnet die Augen erst am Ende. Bisher sprangen sie auf der Personen-Seite nur um.
+
+## v4.30 – Blättern und Was bisher geschah
+- **📑 Blättern im Titel-Fenster:** ‹ › oben rechts geht durch die Liste, aus der du kommst. Eine Zurück-Geste führt immer zur Liste, und die steht dort, wo du aufgehört hast. Abschaltbar unter ⚙ → 🎬 Titel-Fenster.
+- **📖 Was bisher geschah:** die letzten drei gesehenen Folgen mit Bild und Text, auf Wunsch frühere. Von der nächsten Folge steht dort nur die Nummer. Nach drei Wochen Pause erscheint der Knopf groß über dem Fortschritt.
+- **🏁 Staffel ist komplett:** Meldung unter 🔔, sobald das Finale erschienen ist, und 60 Tage lang ein Hinweis bei „Weiterschauen“.
+- **🙂 Tage dabei:** einmal am Tag eine kurze Meldung. Der Zähler fällt nie zurück, abschaltbar unter ⚙ → 🔔.
+
+## v4.29 – Animations-Stil, Kindermodus und Filmfiguren
+- **🎛 Animations-Stil:** Clean, Verspielt oder Eigene über allen Einzelschaltern. Wer einen Schalter ändert, ist bei „Eigene“; diese Auswahl bleibt gemerkt.
+- **🧸 Kindermodus:** aus / bei Kinder & Familie / immer. Raupe als Folgen-Fortschritt, Rakete statt Pfeil, Meldungen als Toastbrot, Filmklappe und höchste Säule mit Gesicht, Heatmap-Kästchen hüpfen höher. Gesichter auf Planeten gibt es nur noch hier, die Sonne behält ihres.
+- **🕵️ Filmfiguren:** zwölf frei erfundene Figuren im Scheinwerferlicht für Personen ohne Foto.
+- **🖋 Unsichtbare Handschrift:** Kamera, Musik, Buch und Schnitt, die hinter mehreren deiner Titel stecken.
+- **🗂 Startbild „Übersicht“:** drei Serien zum Weiterschauen, dazu der zuletzt benutzte und die meistbenutzten Bereiche. Leere Stelle antippen schließt. Gezählt wird nur im Browser.
+- **🎃 Saison-Schmuck:** Advent, Silvester, Fasching, Ostern und Halloween, von selbst nur auf Entdecken. Unter ⚙ → 🎨 lässt sich jede Saison zum Testen vorspielen, dann überall.
+- **⚡ Schneller, vor allem im langsamen Netz:**
+  - Dienste, Genres und Verfügbarkeiten (6 Stunden) werden gemerkt, Kacheln erscheinen einzeln statt alle auf einmal.
+  - Die Merkliste braucht nur noch halb so viele Anfragen und zeigt den letzten Stand sofort, auch nach neuem Merken.
+  - Lange Listen laden nur noch Poster in der Nähe des Bildschirms, das große Universum friert nicht mehr ein.
+  - Hängende Anfragen brechen nach 15 Sekunden ab und werden einmal wiederholt. Bei Fehlern gibt es „↻ Nochmal“, und sobald das Netz zurück ist, geht es von selbst weiter.
+- **🔧 Behoben:**
+  - „↶ rückgängig“ bleibt jetzt die vollen sechs Sekunden stehen, andere Meldungen warten.
+  - ↶ gibt es auch, wenn du im Titel-Fenster 👁 oder ★ wieder wegnimmst: Sterne, Datum und Listen kommen zurück.
+  - Ein zweiter Finger beim Herunterziehen lässt die Seite nicht mehr verschoben stehen.
+  - Zurück von einer Person: Die Knöpfe gelten wieder für die gezeigte Person.
+  - Bei langsamem Netz überschreibt eine späte Antwort nicht mehr das neue Fenster.
+  - 👁 zurückgenommen zählt nicht mehr in der Statistik mit.
+  - Esc geht einen Schritt zurück, das Startbild reagiert auf Enter.
+
 ## v4.28.1 – Videothek ohne Blitz
 - **🎞 Startbild:** Beim Antippen der Videothek wird es nicht mehr kurz dunkel.
 

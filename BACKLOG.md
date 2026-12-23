@@ -75,7 +75,6 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 61 | live (4.21) | 🎨 Farbsuche mit Pixel-Feld | tests/lauf6.test.js |
 | 62 | entfernt (4.23, Besitzer) | 🏛 Kinofoyer beim Öffnen (Besitzer testet, evtl. wieder raus) | tests/lauf6.test.js |
 | 63 | live (4.21) | 🌿 Rezeptbuch: Öffnen und Eintragen getrennt, Entfernen sichtbar | tests/lauf5.test.js |
-| 64 | später (Besitzer) | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Besitzer entscheidet |
 | 65 | live (4.22) | 🌌 Titel-Universum: alle gesehenen Titel statt 60/120 (höchstens 600) | gemessen mit 259 Titeln |
 | 66 | live (4.22) | ⚔️ Film-Duell: Merkliste und Arten vorauswählen, Teilnehmerzahl | – |
 | 67 | live (4.22) | 🌫 Szenen-Strom: 👁 gesehen, ganzes Bild und quer | – |
@@ -92,8 +91,27 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 78 | live 4.26 | 🎬 Filmklappe auch im Titel-Fenster (Bewegungs-Labor 5, Nr. 8) | – |
 | 79 | live 4.27 | 🪄 Bewegungs-Labor 5, Gruppe 1 und 2: Lade-Sätze, Ladekreis, Bildpunkte, Auge, Figuren, Nichts gefunden, Meldungen, Karriere-Kurve, Säulen, Heatmap, Fortschritt, Schalter, Weltraum-Zeichen, Aufklapper, Augen je Reiter | – |
 | 80 | live 4.28 | 🪄 Bewegungs-Labor 5, Rest: Fenster kennt seinen Knopf, Planeten mit Gefühl, Pfeil nach oben, Faden im Pfad | – |
-| 81 | nur notiert | 🧸 **Süße Übergänge auflisten** und gemeinsam entscheiden: zuschaltbarer Süß-/Kinder-Modus, oder süße Animationen nur bei Genre Kinder/Familie und sonst eher nicht | – |
-| 82 | nur notiert | 🎭 **Genre-Animationen:** jedes oder die beliebtesten Genres bekommen eigene Animationen (baut auf #81 auf) | – |
+
+## Lauf 7 (vom Besitzer freigegeben am 23.12.2026: bis zu 2 Stunden, nur Beta, NICHT live)
+
+Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schaltet Bewegungen ab, jede Funktion bleibt erhalten, kein Schnee, nichts läuft dauerhaft.
+
+| # | Status | Punkt | Abnahme-Kriterium |
+|---|---|---|---|
+| 83 | in Beta (4.29) | 🔧 **Prüflauf:** Fehler suchen; messen, was die Animationen auf einem langsamen Handy kosten (CPU gedrosselt); wackelige Tests festigen (lauf7 unter Last) | Liste der Funde mit Messwerten vorher/nachher; klare Fehler behoben und mit Test abgesichert; keine Funktion entfernt |
+| 84 | in Beta (4.29) | 🎛 **Animations-Stil:** eine Auswahl über allen Einzelschaltern: Clean (nur ruhige Übergänge) / Verspielt (heutiger Stand) / Eigene Auswahl. Einzelschalter bleiben darunter und lassen sich weiter anpassen | Umschalten setzt alle Einzelschalter passend; wer einen Schalter ändert, landet bei „Eigene Auswahl“; bisherige Einstellungen bleiben beim Update unverändert |
+| 81 | in Beta (4.29) | 🧸 **Kindermodus** mit Schalter: aus / nur bei Kinder & Familie / immer. „Nur bei“ gilt nur im jeweiligen Bereich: Titel-Fenster eines Familientitels, oder Liste mit Genre-Filter Familie bzw. Kinder (nicht Animation). Inhalt: Gesichter auf Planeten beim Ziehen (heute immer an, auf der Sonne bleibt das Gesicht immer) und neu aus Bewegungs-Labor 5: 🐛 Raupe als Folgen-Fortschritt, 🚀 Rakete statt Pfeil nach oben, 🍞 Meldung als Toastbrot, Säulen mit Gesichtern, Filmklappe mit Gesicht, Heatmap-Kästchen hüpfen | Alle drei Stufen geprüft; außerhalb des Bereichs kein Unterschied zu heute; Standard „nur bei Kinder & Familie“ (Annahme, Besitzer kann ändern) |
+| 85 | Auswahl offen | 🎭 **Figuren mit Film-Look** für Personen ohne Foto: eigene, frei erfundene Filmtypen (z. B. Detektiv, Cowboy, Astronautin, Pirat, Vampir, Regisseurin, Superheld, Ritterin). Keine echten Figuren, keine Marken | Mindestens 8 Typen, je Person immer derselbe; auch klein gut erkennbar; Vergleichsbild alt/neu |
+| 82 | Entwurf fertig | 🎭 **Genre-Animationen:** Entwürfe für 6 Genres (Horror, Sci-Fi, Krimi, Romantik, Fantasy, Western), nur im Bereich des Genres (Titel-Fenster, gefilterte Liste) | Testseite außerhalb der App und Video; Besitzer wählt aus |
+| 86 | in Beta (4.29) | 🎃 **Saison-Schmuck nur auf Entdecken:** Lichterkette im Advent, Fledermäuse fliegen an Halloween selten vorbei, Luftschlangen an Fasching, evtl. Silvester und Ostern | Testseite und Video mit Datumsschalter; selten und kurz, Knöpfe bleiben frei; später abschaltbar |
+| 36 | in Beta (4.29) | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
+| 64 | nur gemeinsam mit dem Besitzer | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
+| 87 | in Beta (4.29) | 📶 **Schlechtes Netz und Ladetest:** Lädt alles in allen Netzen schnell (WLAN, 4G, schwaches 3G, offline)? Wenn nicht: Wo ist der Engpass? Hängende Ansichten finden und beheben | Messtabelle je Netz und Ansicht mit benanntem Engpass; jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
+| 88 | in Beta (4.29) | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
+| 89 | vorschlag | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
+| 90 | vorschlag | ✏️ **Texte-Durchgang:** Erklärtexte und Meldungen kürzer und einheitlich | Liste alt/neu zum Abnicken, nichts ohne Freigabe geändert |
+| 91 | vorschlag | ⚡ **Schnellerer Start:** messen, was beim Öffnen bremst | Messwerte vorher/nachher, keine sichtbare Änderung |
+| 92 | erledigt | 💡 **Neue Ideenrunde:** ein Agent schlägt vor, ein zweiter bewertet unabhängig | Höchstens 8 Ideen mit Bewertung, nichts gebaut |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
@@ -103,7 +121,6 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 33 | live (4.20) | 🪝 **Teilen-Fänger:** in Netflix, YouTube oder Chat „Teilen → Streamingfilter“ öffnet den Titel zum Merken | 5/3/3/M – am Handy testen, was die Apps mitschicken |
 | 34 | live (4.20) | 🌫 **Szenen-Strom:** bildschirmfüllende Szenenbilder ohne Titel, hochwischen = nächstes, halten = Titel lüften | 3/5/3/L – Datenverbrauch |
 | 35 | abgelehnt (Besitzer) | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
-| 36 | später, aktuell nicht relevant | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
 | 37 | wichtig, komplex – nur gemeinsam mit dem Besitzer | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
 | 38 | vorschlag (KI) | 🎛 **Entdecken mit weniger Knopfreihen,** nur im 🧭 Übersichtlich-Modus | 4/1/4/M |
 | 39 | live (4.20) | 🃏 **Sammelkarten mit dem Finger blättern** | 3/4/3/M |
@@ -115,3 +132,40 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 55 | abgelehnt (Besitzer) | 🎞 **Szenen-Rätsel:** Bild aus gesehenen Titeln, vier Antworten, Serie richtiger Antworten | noch nicht bewertet (❓ Kennst du das? ist kein Rätsel, sondern Nachtragen) |
 
 Verworfen u. a.: Poster-Flug 2.0, Fenster nach unten wegziehen, Handy umdrehen, Klang des Jahres, Abendfarben (zu unzuverlässig, zu unruhig oder schon vorhanden).
+
+## Vorschläge aus der Ideenrunde (23.12.2026)
+Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Ideen, 8 übrig). Nutzen/Wow/Risiko 1–5, bei Risiko ist 5 schlecht. Nichts davon ist gebaut.
+
+| Nr. | Status | Punkt | Bewertung | Kleinste sinnvolle Fassung |
+|---|---|---|---|---|
+| 93 | in Beta (4.30) (Besitzer, 23.12.2026) | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
+| 94 | in Beta (4.30) (Besitzer, 23.12.2026) | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
+| 95 | in Beta (4.30) (Besitzer, 23.12.2026) | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
+| 96 | vorschlag | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
+| 97 | vorschlag | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
+| 98 | vorschlag | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
+| 99 | vorschlag | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
+| 100 | vorschlag | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
+
+Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu prüfen), Film-Leiter, Bingo, Merklisten-Treffen.
+
+## Große nächste Punkte (Besitzer-Ideen vom 23.12.2026, noch nicht freigegeben)
+| Nr. | Status | Punkt | Notiz |
+|---|---|---|---|
+| 101 | in Beta (4.31) | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Suche findet auch englische Begriffe; kein Schalter fällt weg; Import besser sichtbar; Grundlage für 102 und 103 |
+| 102 | in Beta (4.31) | 🎚 **Umfang der App:** Einfach / Normal (= alles wie heute) / Eigene, als große Knöpfe oben in ⚙ | stellt nur vorhandene Schalter, nichts wird gelöscht; Bestandsnutzer bleiben auf „Normal“ |
+| 103 | Idee | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
+| 104 | Idee | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens 1 bis 2 Hinweise pro Tag, abschaltbar, nichts gesperrt. Zwei Arten: a) Knopf ist da, aber nie benutzt → leuchtet; b) Funktion ist aus → erscheint kurz als Neon-Umriss: „Ausprobieren?“, danach „Behalten?“ stellt den Schalter in ⚙ |
+| 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
+| 106 | Idee | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; abschaltbar. Favoriten: Axolotl, Kinokatze, Waschbär, Drache, Projektor, Klappe; in 7 Macharten geschickt (`entwuerfe/bilder/`), Auswahl offen. Läuft selten durchs Bild, schläft/gähnt/isst im Regal (107) · Rückmeldung 23.12.: am liebsten Faltpapier und Aufkleber, Pixel nur wenn sehr klein in der Ecke; Filmklappe als Aufkleber besonders gern |
+| 107 | Idee | 🏠 **Regal mit Erfolgen:** Wer eine Funktion erstmals nutzt, bekommt ihr Fundstück (z. B. Gefühlsglas, Alchemie-Trank) aufs Regal | klein halten, kein ganzes Haus. Tippen = Erfolg ansehen, lange drücken oder „Hingehen“ = zur Funktion; mehrere zusammen schalten Regalbretter frei; Schlafplatz für 106 |
+| 108 | Idee | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
+| 110 | in Beta | 👤 **Personen ohne Foto nach Genre** (ersetzt die Figuren aus 85) | Baukasten Figur + Szene + Farben je Genre, Mischungen bei mehreren Genres; 16 Genres, Familie = kleiner Teddy statt Bär; 11 Stile als Musterblätter geschickt (`entwuerfe/bilder/`), Auswahl offen; gilt auch für Sammelkarten · Rückmeldung 23.12.: alle Stile außer Klötzchen gefallen (Neon sehr, Knete vor allem für Kindertitel). Zweite Runde mit neuen Figuren geschickt (4× Horror, 2× Drama, 2× Mystery, Doku mit Savanne); Dritte Runde: Raumschiff = Jäger, Geist kleiner. **In Beta (4.33, mehr Abwechslung 4.34)**, Standard Scherenschnitt und Tusche im Wechsel, Kindermodus Knete und Papiertheater |
+| 111 | in Beta (4.32) | 🖼 **Poster-Ladeanimation wählbar:** neben „Entwickeln“ 2 bis 3 weitere (z. B. Farbe steigt von unten nach oben) | Auswahl oder Abwechseln in ⚙; erst Muster zeigen, Besitzer schaut noch in Bewegungslabor 6 · vier Muster als Video geschickt (Farbe steigt, Sofortbild, Lichtstrahl, Mosaik), alle eingebaut, Standard „Farbe steigt“, Sofortbild beginnt dunkel |
+| 112 | Idee | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |
+| 113 | gewünscht (Besitzer, 23.12.2026) | 👀 **Probemodus ohne Schlüssel:** App mit festen Beispieldaten ansehen, danach Hilfe beim eigenen Schlüssel | Beispieldaten höchstens 6 Monate alt; kein mitgelieferter Schlüssel |
+| 114 | in Beta (4.30) (Besitzer, 23.12.2026) | 🙂 **„An 24 Tagen dabei“** | kleiner Zähler, einmal am Tag beim ersten Öffnen; fällt nie zurück, abschaltbar |
+| 115 | in Beta (4.31) | 🃏📈ℹ️🌍 **Wünsche vom 23.12.:** Karten-Knopf bei Personen, Ladebalken in der Karriere-Kurve, Hinweis bei 250/750 IMDb-Abfragen, kugelnde Schalter | |
+| 116 | geprüft, nicht gebaut | 📷 **Personenfotos über TVmaze** | Stichprobe aus 80 beliebten Serien: von 125 Personen ohne TMDB-Foto hat TVmaze nur 5 |
+| 109 | Idee | 📥 **Import aus TV Time** (gespeicherte Export-Dateien) | Dienst seit 15.07.2026 eingestellt; Beispieldatei nötig |
+| 117 | Idee | 🪄 **Bewegungs-Labor 6** (20 Stücke) | Vorschlag geschickt, je Animations-Stil eine Fassung, **Entschieden 23.12.:** Süßes, das für alle gedacht ist (Schwein, Küken, Ordner, Schläfer, Augen, Kartenstapel) in „Verspielt“; Pfeil mit Gesicht und lachender Stern nur Kindermodus; kein Popcorn, kein Lorbeer; Trailer bleibt normal wie heute, nur im Kindermodus Röhrenfernseher; Partyhut nur am Geburtstag. Sieben Entweder-oder-Fragen mit Bildern gestellt, Antwort offen. Clean / Verspielt / Kindermodus: Suchtext clean/Glanz/Monster · Dienste clean überall · Zeitwahl Uhr/Popcorn/Bär · Reihenende dehnen/Augen/Augen · Sterne clean/Glanz/Gesichter · Folgen abhaken clean/Kino/Frosch · Nächste Folge clean/Stapel/Stapel · Liste clean/Ordner/Ordner · Folgen einer Person Ring/roter Teppich, Partyhut nur am Geburtstag · Raster zu Liste clean · Trailer clean/Leinwand/Röhrenfernseher · Kalender clean · Plakette heute/Lorbeer/Stern · Zurück Schwung/Schwung/Pfeil mit Gesicht · lange drücken clean/Glanz/Augen · Kopfknöpfe heute/Glanz/Gesichter · Listenende clean/Schläfer/Schläfer · Update clean/Küken/Küken · Sicherung clean/Schwein/Schwein · Löschen halten clean/Glanz/Gesicht |

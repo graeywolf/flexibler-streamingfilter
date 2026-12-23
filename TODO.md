@@ -42,7 +42,7 @@
   - Nachgetragenes als „nachgetragen, ohne Datum“ speichern (zählt nicht in Zeit-Statistiken); Karten-Freischaltungen gesammelt am Rundenende melden; „nicht gesehen“ merken + Knopf zum Zurücksetzen in den Einstellungen; nächste Titel im Hintergrund vorladen; TMDB-Konto-Abgleich dafür extra schaltbar.
 - [x] **Langes Drücken überall** *(4.5)*: jede Titel-Kachel → schon gesehen (früher/heute), merken, Liebling; Serien: alle Folgen / jetzt nicht / Folgen einzeln.
 - [x] **🧵 Entdeckungspfad** *(4.5)*: Person nochmal antippen = Fenster mit allen Filmen & Serien.
-- [ ] **Bulk-Import ohne Datum (keine Priorität):** Per Import hinzugefügte Gesehen-Einträge als „nachgetragen, ohne Datum“ statt „heute geschaut“; prüfen, ob die Herkunft alter Einträge gespeichert ist, um sie nachträglich herauszurechnen.
+- [x] _(Import seit 4.15 gebaut; alte Einträge korrigieren laut Besitzer nicht nötig)_ **Bulk-Import ohne Datum:** Per Import hinzugefügte Gesehen-Einträge als „nachgetragen, ohne Datum“ statt „heute geschaut“; prüfen, ob die Herkunft alter Einträge gespeichert ist, um sie nachträglich herauszurechnen.
 - [ ] **Bilderkennung – Neben-Projekt, auf später verschoben.** Schritte, falls es losgeht:
   1. TMDB-API-Bedingungen (Stand 20.10.2023) beachten: verbieten wörtlich, TMDB-Inhalte „in connection with … a machine learning (ML) or artificial intelligence (AI) based Application“ zu nutzen; Cache max. 6 Monate. Gesichtserkennung fällt wohl darunter → **vorher schriftlich bei TMDB nachfragen** (API-Support-Forum), ohne Antwort nichts veröffentlichen.
   2. Datenschutz klären: Gesichtserkennung = biometrische Verarbeitung (DSGVO); nur Bild-Pfade ↔ Personen-IDs speichern, keine Gesichtsdaten.
