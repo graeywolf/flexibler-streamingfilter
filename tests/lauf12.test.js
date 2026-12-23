@@ -45,6 +45,7 @@ const { start, check, finish, fresh, OUT } = require('./lib');
   });
   await part('🎞', async () => {
     await ev(() => { state.opts.gladeArt = 'gang'; openGlade(); }); await p.waitForFunction(() => GL.gang?.ok && $('#gangBox').style.backgroundImage, null, { timeout: 15000 }); await w(500); await shot('l12-gang'); check('🎞 Videothek steht da', await ev(() => $('#gladeDlg').open && getComputedStyle($('#gladeCv')).display === 'none'));
+    check('🎞 startet hinter der Aufblendung', await ev(() => $('#gangBox video').currentTime > .3));
     const film = await ev(() => $('#gangBox video').canPlayType('video/mp4; codecs="avc1.64001f"')); await p.click('#gladeDlg'); await w(film ? 5600 : 1200); check('🎞 endet in der App', await ev(() => !$('#gladeDlg').open && !GL.gang && !$('#gladeDlg').classList.contains('gang')), film ? 'Film' : 'Browser ohne H.264');
     await ev(() => openGlade('gang')); await w(600); await ev(() => { $('#gladeDlg').click(); $('#gladeDlg').click(); }); await w(700); check('🎞 zweimal tippen überspringt', await ev(() => !$('#gladeDlg').open));
     const L = await ev(async () => { state.opts.gladeArt = 'mix'; const o = []; for (let i = 0; i < 4; i++) { openGlade(); o.push(GL.gang ? 'v' : 'l'); $('#gladeDlg').close(); await new Promise(r => setTimeout(r, 150)); } return o.join(''); }); check('🎞 abwechselnd', L === 'vlvl' || L === 'lvlv', L);
