@@ -35,10 +35,20 @@ const { start, OUT, BASE, PAGE } = require('./lib');
   await part('📅', async () => {
     check('📅 Originaljahr in Suche und Entdecken', await ev(async () => { const r = await tmdb('/search/multi', { query: 'Chihiros Reise', language: LANG }); return norm(r.results[0]).year === '2001' && discoverSpecs().every(x => !('region' in x.params)); }));
     await ev(() => { seen['movie:129'] = { type: 'movie', id: 129, title: 'Chihiro', year: '2003', date: '2003-06-19', genreIds: [16, 10751], rating: 4, seenAt: 1 }; detailCache.delete('movie:129'); openDetail('movie', 129); }); await p.waitForSelector('#detailBody .provleg', { timeout: 30000 }); await w(600); check('📅 altes Jahr wird berichtigt', await ev(() => seen['movie:129'].year === '2001'));
+    check('🇩🇪 deutscher Kinostart steht im Titel dabei', await ev(() => /🇩🇪 im Kino ab 2003/.test($('#detailBody .sub').textContent)));
+    check('📅 Hintergrund gleicht Altes an, ohne Öffnen', await ev(async () => { localStorage.removeItem('su_yearfix'); watch['movie:8392'] = { type: 'movie', id: 8392, title: 'Totoro', year: '2007', added: 1 }; await yearSweep(); const j = watch['movie:8392'].year; delete watch['movie:8392']; saveWatch(); return j === '1988' && localStorage.su_yearfix === '1'; }));
     check('⭐ Kinderstern nur beim Familientitel', await ev(() => { seen['movie:1'] = { genreIds: [18] }; const a = starsHTML('movie:1', 4), b = starsHTML('movie:129', 4); delete seen['movie:1']; return !/ ges/.test(a) && / ges/.test(b); }));
     check('▶ Erklärung nur zu dem, was da ist', await ev(() => ['deep', 'srch', 'jw'].every(k => !!document.querySelector('#dProvLinks .lk.' + k) === (getComputedStyle(document.querySelector('.provleg .l-' + k)).display !== 'none')))); await shot('titel');
     check('🗣 (Stimme)', await ev(() => personTile({ id: 1, name: 'x', role: 'Bär (voice)' }).includes('Bär (Stimme)')));
     await ev(() => { syncDisconnect(); }); await w(300); check('🔄 TMDB trennen fragt in der App', await ev(() => $('#dangerDlg').open && /TMDB-Konto trennen/.test($('#dangerTitle').textContent))); await shot('trennen');
+  });
+  await part('🎬', async () => {
+    await ev(() => { state.view = 'more'; state.more = 'kino'; renderNav(); loadView(true); }); await p.waitForSelector('#grid .card .note', { timeout: 40000 }); await w(1500);
+    const z = await ev(async () => { const l = [...document.querySelectorAll('#grid .card')].slice(0, 12).map(c => [+c.dataset.id, c.querySelector('.meta')?.textContent || '']); let ok = 0; for (const [id, t] of l) { const d = await titleDetails('movie', id); if (t.includes(d.release_date.slice(0, 4))) ok++; } return [ok, l.length]; }); check('🎬 Kino zeigt dasselbe Jahr wie das Titel-Fenster', z[0] === z[1] && z[1] > 5, z.join(' von '));
+  });
+  await part('ⓘ', async () => {
+    await ev(() => openExplore()); await w(500); const t = () => ev(() => { const h = document.querySelector('#exDlg [data-i]'); return !h.hidden; }); const a = await t(); await p.click('#exDlg .ibt'); const b = await t(); await p.click('#exDlg .ibt'); check('ⓘ Stöbern: zu, auf, zu', !a && b && !(await t()));
+    await ev(() => { document.querySelector('#exDlg').close(); openSettings('#secLang'); }); await w(700); const on = await ev(() => $('#langOn').checked); await p.click('#secLang .ibt'); check('ⓘ Sprachen: zeigt Text, schaltet nichts um', await ev(on => $('#langOn').checked === on && !document.querySelector('#secLang [data-i]').hidden, on)); await shot('sprachen');
   });
   await part('🃏', async () => {
     await ev(() => { state.view = 'people'; state.pcards = true; renderNav(); loadView(true); }); await p.waitForSelector('#cSort'); await w(2500); check('🃏 Auswahl statt Knopfreihen, Text hinter ⓘ', await ev(() => $('#cHelp').hidden && $('#cSort').options.length === 6)); await p.click('[data-chelp]'); check('🃏 ⓘ zeigt den Text', await ev(() => !$('#cHelp').hidden)); await p.selectOption('#cSort', 'rare'); await w(300); check('🃏 Sortierung gemerkt', await ev(() => cardOpt.sort === 'rare' && $('#cSort').value === 'rare')); await shot('karten');

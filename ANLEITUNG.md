@@ -165,6 +165,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
 - **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht.
 - **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
+- **Welches Jahr steht am Titel?** Das Jahr, in dem der Film zuerst regulär ins Kino kam, meist im Herkunftsland. Bei Serien die erste Ausstrahlung. Kam er in Deutschland erst in einem späteren Jahr ins Kino, steht das im Titel-Fenster dabei (🇩🇪).
 - **Welche Horrorfilme habe ich gesehen?** Gesehen → 🏷 → „Horror“ antippen.
 - **Poster-Regenbogen:** Gesehen → 🖼 → „🌈 Farbe“.
 - **Lohnt sich die Serie bis zum Ende?** Serie öffnen → „🟩 Folgen-Heatmap“.
