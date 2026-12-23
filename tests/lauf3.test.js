@@ -45,8 +45,8 @@ const { start, fresh, closeDialogs, check, finish, OUT, BASE, PAGE } = require('
     check('⚠️ ältere Sicherung: Warnung mit Zahlen', /vor 40 Tagen/.test(old) && /verloren/.test(old), String(old).replace(/\s+/g, ' ').slice(0, 150));
     await p.waitForTimeout(300); await p.screenshot({ path: OUT + '/l3-backup.png' });
     await p.click('#bkOldDlg [data-dclose]'); check('⚠️ Abbrechen ändert nichts', await p.evaluate(() => !!seen['movie:603'] && !document.querySelector('#bkOldDlg').open));
-    let msg = ''; p.once('dialog', d => { msg = d.message(); d.dismiss(); });
-    await p.evaluate(() => restoreBackup(backupText())); check('Aktuelle Sicherung: normale Nachfrage', /laden\?/.test(msg));
+    await p.evaluate(() => restoreBackup(backupText())); await p.waitForTimeout(200); check('Aktuelle Sicherung: Nachfrage mit Zahlen, halten', await p.evaluate(() => document.querySelector('#dangerDlg').open && /ersetzt/.test(document.querySelector('#dangerText').textContent) && document.querySelector('#dangerOk').matches('.halt')));
+    await p.click('#dangerNo'); await p.waitForTimeout(200); check('Sicherung: Abbrechen ändert nichts', await p.evaluate(() => !!seen['movie:603']));
     // 📱 Kurzbefehle
     for (const [go, test] of [['search', () => !document.querySelector('#searchBox').hidden], ['decide', () => document.querySelector('#decideDlg').open], ['add', () => document.querySelector('#qaDlg').open], ['watch', () => state.view === 'watch']]) {
       await p.goto(BASE + PAGE + '?go=' + go); await p.waitForTimeout(1500);

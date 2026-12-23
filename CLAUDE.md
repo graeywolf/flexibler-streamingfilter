@@ -15,6 +15,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
   - **Alle** Fassungen zeigen, die er gesternt hat, auch die süßen/verspielten, dazu die eigene Empfehlung (Goldrand).
   - An jede Fassung schreiben: Stilname (Clean, Kino, Glanz, Süß), ★ falls von ihm gesternt, und wo sie landen würde (Clean / Verspielt = Standard / Kindermodus / nur zur Auswahl in ⚙). Einen Satz Begründung zur Empfehlung.
   - Die Frage selbst gehört in den Antworttext, nicht nur in die Bildunterschrift.
+- **Zu jeder Live-Version ein Video, ohne dass er danach fragt.** Es zeigt alle sichtbaren Neuerungen dieser Version. Gab es zu früheren Versionen noch keins, nachliefern. Werkzeug: `tools/video.js` mit einer Szenen-Datei `tools/video/vX.Y.js` (nur Demo-Daten). Vor dem Schicken das Kontrollbild ansehen. Videos nicht committen.
 - Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
 
 ## Datenschutz – wichtigste Regel
@@ -43,6 +44,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Erklärtexte sind abschaltbar (`data-ex="…"`); lange drücken auf Knöpfe zeigt `data-help`.
 - Übersichtlich-Modus (Standard aus): Was neu in eine Umschaltleiste kommt, braucht einen zweiten erreichbaren Ort.
 - **Jede neue Funktion** kommt in ⓘ → „Alles auf einen Blick“ (`allAtGlanceHTML`, bei Bedarf `GO_FN`).
+- **Löschen von Eigenem** immer über `askDel()` (Warnung mit Inhalt, dann gedrückt halten), nie `confirm()`. Einzelne Titel stattdessen mit ↶ in der Meldung.
 - Zahlen-Filter folgen dem Muster ≥ ab / ≤ bis / = genau.
 
 ## Branches & Kanäle
@@ -72,6 +74,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 2. `VERSION`, `WHATSNEW`, `version.json`, `CHANGELOG.md` (neuer Abschnitt `## vX.Y – Titel` oben), `ANLEITUNG.md`, `TODO.md`/`BACKLOG.md` abhaken.
 3. `tools/check.sh` und `tests/run.sh` grün.
 4. Commit auf `main` (Text: `vX.Y: …`), pushen, nach ~1 Minute `version.json` live prüfen.
+5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“).
 
 ## Autonomer Lauf („Lange Schicht“)
 Wenn der Besitzer einen Lauf mit Zeitbudget freigibt (z. B. „2–3 Stunden, Punkte aus BACKLOG“):

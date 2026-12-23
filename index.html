@@ -1013,6 +1013,7 @@
   .halt { position: relative; overflow: hidden; border: 2px solid #e5302b !important; background: #2a1517 !important; color: #fff !important; border-radius: 99px; min-height: 48px; padding: 0 20px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .halt i { position: absolute; inset: 0; background: #e5302b; transform-origin: 0 50%; transform: scaleX(var(--p, 0)); } .halt span { position: relative; display: inline-flex; align-items: center; gap: 8px; font-weight: 650; } .halt svg { width: 30px; height: 30px; overflow: visible; }
   .halt.h-leucht { box-shadow: 0 0 calc(5px + var(--p, 0) * 34px) calc(var(--p, 0) * 4px) #ff3b30; } .halt.h-leucht i { background: linear-gradient(90deg, #8c1512, #ff5a4a); filter: brightness(calc(.8 + var(--p, 0) * .7)); } #dangerHint { text-align: right; margin-top: 8px; }
   .labv { display: flex; flex-wrap: wrap; gap: 5px; margin: -2px 0 8px 52px; } .labv button { font-size: 12px; padding: 4px 9px; }
+  #dangerDlg .actions { flex-wrap: wrap; } #dangerDlg .tog { margin-top: 8px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1820,6 +1821,10 @@
       <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
       <div style="margin-top:10px"><button class="small" id="kdResetNo" data-help="❓ Kennst du das? merkt sich, was du nicht gesehen hast, damit es nicht wieder kommt. Hier vergisst die App das wieder.">❓ „Nicht gesehen“ vergessen</button> <span class="note" id="kdNoCount"></span></div>
     </details>
+    <details class="sset" id="secDel">
+      <summary>🗑 Löschen</summary>
+      <label class="tog" data-help="Vor dem Löschen einer Liste, eines Haufens, eines Decks oder einer Kategorie steht erst da, was noch drin ist."><input type="checkbox" id="optDelWarn"> ⚠️ Beim Löschen warnen, wenn noch etwas drin ist</label>
+    </details>
     <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
       <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: aus)</span></label>
       <div class="help" data-ex="set">An: unter 🔥/🎬/🏢 und 👤/🃏 erscheint eine Umschaltleiste, die Statistik hat oben eine Sprungleiste. Aus: alles wie bis Version 4.3 – umschalten nur durch nochmaliges Antippen des Reiters. „🧭 Alles auf einen Blick“ in ⓘ gibt es immer.</div>
@@ -2364,7 +2369,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.35";
+const VERSION = "4.36";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -6209,7 +6214,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
       if (a === "again") (async () => {
         const n = Object.values(progress[k]?.eps || {}).reduce((x, l) => x + l.length, 0);
-        if (!await askDanger(`${title} nochmal schauen?`, `<ul><li>Die <b>${n} abgehakten Folgen</b> werden auf 0 gesetzt – du fängst im 📺 Fortschritt neu an.</li><li>Der Titel <b>bleibt unter Gesehen</b> (mit deinen Sternen) und kommt zusätzlich auf die Merkliste.</li><li>Dein Tagebuch bleibt, wie es ist.</li></ul>`, "Auf 0 setzen")) return;
+        if (!await askDanger(`${title} nochmal schauen?`, `<ul><li>Die <b>${n} abgehakten Folgen</b> werden auf 0 gesetzt – du fängst im 📺 Fortschritt neu an.</li><li>Der Titel <b>bleibt unter Gesehen</b> (mit deinen Sternen) und kommt zusätzlich auf die Merkliste.</li><li>Dein Tagebuch bleibt, wie es ist.</li></ul>`, "Auf 0 setzen", true)) return;
         delete progress[k]; saveProgress();
         if (!watch[k]) watch[k] = { ...record(seen[k]), added: Date.now(), lastMine: mineOf(providerCache.get(k)) };
         saveWatch(); toast(`🔄 ${title}: Folgen auf 0 – steht auf der Merkliste`); loadView(false);
@@ -6226,28 +6231,44 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
   $("#listChips").addEventListener("pointerdown", e => {
     const b = e.target.closest("[data-lf]"), l = b && lists.find(x => x.id === b.dataset.lf); if (!l) return;
     clearTimeout(lt);
-    lt = setTimeout(async () => {
+    lt = setTimeout(() => {
       clearTimeout(pressTimer); pressFired = true; buzz(15);
-      const n = Object.values(watch).filter(w => (w.lists || []).includes(l.id)).length;
-      const ok = await askDanger(`Liste „${l.name}“ löschen?`, `<ul><li>${n ? `Sie enthält <b>${plural(n, "Titel", "Titel")}</b>.` : "Sie ist leer."}</li><li>Die Titel bleiben auf der Merkliste – nur die Liste verschwindet.</li></ul>`, "Liste löschen");
-      if (!ok) return;
-      lists = lists.filter(x => x.id !== l.id);
-      Object.values(watch).forEach(w => { if (w.lists) w.lists = w.lists.filter(x => x !== l.id); });
-      saveWatch(); saveLists(); if (state.opts.watchFilter === l.id) state.opts.watchFilter = "all"; saveOpts();
-      toast(`🗑 Liste „${l.name}“ gelöscht`); renderNav(); loadView(true);
+      delList(l);
     }, 500);
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(ev => $("#listChips").addEventListener(ev, () => clearTimeout(lt)));
 })();
 
 // ❗ Rückfrage vor Löschen: rot umrandet, „Abbrechen“ ist vorausgewählt
-function askDanger(title, html, ok) {
+// steps: [{title, html, ok, hold}] nacheinander im selben Fenster. true erst nach dem letzten Schritt.
+function askSteps(steps) {
   return new Promise(res => {
-    const d = $("#dangerDlg"); $("#dangerTitle").textContent = title; $("#dangerText").innerHTML = html;
-    let r = false; labHalten($("#dangerOk"), ok, () => { r = true; d.close(); });
-    d.addEventListener("close", () => { $("#dangerOk")._halt?.(); res(r); }, { once: true });
-    d.showModal(); $("#dangerNo").focus();
+    const d = $("#dangerDlg"); if (d.open) { res(false); return; } let r = false;
+    const show = i => {
+      const s = steps[i], t0 = performance.now(); d.dataset.step = i; $("#dangerTitle").textContent = s.title; $("#dangerText").innerHTML = s.html;
+      labHalten($("#dangerOk"), s.ok, () => { if (i && performance.now() - t0 < 350) return; s.done?.(); if (steps[i + 1]) show(i + 1); else { r = true; d.close(); } }, s.hold);   // schneller Doppeltipp überspringt nichts
+      $("#dangerNo").focus();
+    };
+    show(0); d.addEventListener("close", () => { $("#dangerOk")._halt?.(); res(r); }, { once: true }); d.showModal(); $("#dangerNo").focus();
   });
+}
+const askDanger = (title, html, ok, hold) => askSteps([{ title, html, ok, hold }]);
+// Löschen von Eigenem, überall gleich: Ist noch etwas drin, kommt erst die Warnung mit Zahlen (abschaltbar), danach der Knopf zum Halten.
+// o: { title, what: „Liste „X““, n, has: "12 Filme und 3 Serien", names: [], stays: Was bleibt?, ok }
+function askDel(o) {
+  const l = (o.names || []).filter(Boolean).slice(0, 3), stays = o.stays ? `<li>${o.stays}</li>` : "", last = { title: o.title, html: `<ul><li>${o.n ? `Enthält <b>${o.has}</b>.` : "Leer, es geht nichts verloren."}</li>${o.n ? stays : ""}</ul>`, ok: o.ok || "Löschen", hold: true };
+  if (!o.n || state.opts.delWarn === false) return askSteps([last]);
+  return askSteps([{ title: "Vorsicht, nicht leer!", hold: false, ok: "Verstanden, weiter", html: `<p>${esc(o.what)} enthält noch <b>${o.has}</b>${l.length ? `, z. B. ${l.map(x => `„${esc(x)}“`).join(", ")}` : ""}.</p>${o.stays ? `<p class="help">${o.stays}</p>` : ""}<label class="tog"><input type="checkbox" id="delNever"> Nicht nochmal anzeigen</label>`,
+    done: () => { if ($("#delNever")?.checked) { state.opts.delWarn = false; saveOpts(); } } }, last]);
+}
+const plUnd = l => l.filter(Boolean).join(" und ");
+const titHas = l => plUnd([["movie", "Film", "Filme"], ["tv", "Serie", "Serien"]].map(([t, a, b]) => { const n = l.filter(x => x.type === t).length; return n && plural(n, a, b); }));
+// eigene Merkliste löschen (langes Drücken und „umbenennen → leer“)
+async function delList(l) {
+  const t = Object.values(watch).filter(w => (w.lists || []).includes(l.id)).sort((a, b) => (b.added || 0) - (a.added || 0));
+  if (!await askDel({ title: `Liste „${l.name}“ löschen?`, what: `Die Liste „${l.name}“`, n: t.length, has: titHas(t), names: t.map(x => x.title), stays: "Die Titel bleiben auf der Merkliste, nur die Liste verschwindet.", ok: "Liste löschen" })) return;
+  lists = lists.filter(x => x.id !== l.id); Object.values(watch).forEach(w => { if (w.lists) w.lists = w.lists.filter(x => x !== l.id); });
+  saveWatch(); saveLists(); if (state.opts.watchFilter === l.id) state.opts.watchFilter = "all"; saveOpts(); toast(`🗑 Liste „${l.name}“ gelöscht`); renderNav(); loadView(true);
 }
 function ovToggle() {
   const o = $("#dOv"), b = $("#dOvMore"); if (!o || !b) return;
@@ -6908,8 +6929,10 @@ $("#kwChosen").addEventListener("click", e => {
   const b = e.target.closest("[data-kwdel]"); if (!b) return;
   kwChosen = kwChosen.filter(k => k.id !== Number(b.dataset.kwdel)); renderKwChosen(); markResults();
 });
-$("#catExisting").addEventListener("click", e => {
-  const b = e.target.closest("[data-del]"); if (!b) return;
+$("#catExisting").addEventListener("click", async e => {
+  const b = e.target.closest("[data-del]"), c = b && customCats.find(x => x.id === b.dataset.del); if (!c) return;
+  const kw = (c.keywords || []).length, gn = (c.genres || []).length;
+  if (!await askDel({ title: `Kategorie „${c.name}“ löschen?`, what: `Die Kategorie „${c.name}“`, n: kw + gn, has: plUnd([kw && plural(kw, "Stichwort", "Stichwörter"), gn && plural(gn, "Genre", "Genres")]), names: (c.keywords || []).map(x => x?.name), stays: "Gemerkte und gesehene Titel bleiben.", ok: "Kategorie löschen" })) return;
   customCats = customCats.filter(c => c.id !== b.dataset.del);
   store.set("su_customcats", customCats);
   delete state.gsel[b.dataset.del]; store.set("su_gsel", state.gsel);
@@ -6964,11 +6987,12 @@ function restoreBackup(text) {
       <ul>${li.map(([n, t]) => `<li><b>${n}</b> ${t}</li>`).join("")}</ul>
       <div class="bkcmp"><span></span><b>Sicherung</b><b>Jetzt</b><span>☆ Gemerkt</span><span>${count(obj.data.su_watch)}</span><span>${Object.keys(watch).length}</span><span>👁 Gesehen</span><span>${count(obj.data.su_seen)}</span><span>${Object.keys(seen).length}</span></div>`;
     $("#bkOldSave").onclick = () => { $("#bkDownload").click(); const b = $("#bkOldSave"); b.textContent = "✓ Gesichert – jetzt laden"; b.onclick = apply; };
-    $("#bkOldSave").textContent = "⬇ Erst jetzigen Stand sichern"; $("#bkOldGo").onclick = apply;
+    $("#bkOldSave").textContent = "⬇ Erst jetzigen Stand sichern"; $("#bkOldGo").onclick = async () => { if (await askDanger("Neueres wirklich verlieren?", `<ul><li>${plural(nw.sum, "neuer Eintrag geht", "neue Einträge gehen")} verloren.</li></ul>`, "Jetzigen Stand ersetzen", true)) apply(); };
     $("#bkOldDlg").showModal(); return;
   }
-  if (!confirm(`Sicherung vom ${new Date(obj.exported).toLocaleString("de-DE")} laden?\n${count(obj.data.su_watch)} gemerkt, ${count(obj.data.su_seen)} gesehen.\nDeine aktuellen Listen werden dabei ersetzt.`)) return;
-  apply();
+  const nun = Object.keys(watch).length + Object.keys(seen).length, dat = exp ? new Date(exp).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" }) : "unbekannt";
+  const neu = `<ul><li>Sicherung vom <b>${dat}</b>: ${count(obj.data.su_watch)} gemerkt, ${count(obj.data.su_seen)} gesehen.</li><li>Jetzt hier: ${Object.keys(watch).length} gemerkt, ${Object.keys(seen).length} gesehen. Das wird <b>ersetzt</b>.</li></ul>`;
+  askSteps([{ title: "Sicherung laden?", html: neu, ok: nun ? "Jetzigen Stand ersetzen" : "Laden", hold: !!nun }]).then(ok => ok && apply());
 }
 $("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); localStorage.setItem("su_lastbackup", String(Date.now())); $("#bkNag").hidden = true; labSicher($("#bkDownload")); });
 $("#bkCopy").addEventListener("click", async () => {
@@ -7479,11 +7503,8 @@ $("#listChips").addEventListener("click", e => {
     const v = prompt("Liste umbenennen – leer lassen zum Löschen:", l.name);
     if (v === null) return;
     if (!v.trim()) {
-      if (!confirm(`Liste „${l.name}“ löschen? Die Titel bleiben auf der Merkliste.`)) return;
-      lists = lists.filter(x => x.id !== l.id);
-      Object.values(watch).forEach(w => { if (w.lists) w.lists = w.lists.filter(x => x !== l.id); });
-      saveWatch(); state.opts.watchFilter = "all";
-    } else l.name = v.trim().slice(0, 40);
+      delList(l); return;
+    } l.name = v.trim().slice(0, 40);
     saveLists();
   } else state.opts[key] = (state.opts[key] === id && id !== "all") ? "all" : id;   // nochmal antippen = zurück auf „Alle“
   saveOpts(); renderNav(); loadView(true);
@@ -7711,6 +7732,7 @@ function toggleSeason(s) {
   const all = range(1, x.aired).every(e => cur.includes(e));
   setSeasonEps(k, s, all ? [] : range(1, x.aired));
   afterProg(k);
+  if (all) toastUndo(`Staffel ${s}: ${plural(cur.length, "Haken", "Haken")} entfernt`, () => { setSeasonEps(k, s, cur); if (detailKey === k) afterProg(k); else saveProgress(); });
 }
 function markUpTo(s, e) {
   const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d);
@@ -8136,7 +8158,7 @@ $("#btnNews").addEventListener("click", () => {
   news.forEach(n => (n.read = true)); saveNews();
 });
 $("#newsClose").addEventListener("click", () => $("#newsDlg").close());
-$("#newsClear").addEventListener("click", () => { news = []; saveNews(); renderNews(); });
+$("#newsClear").addEventListener("click", async () => { if (!news.length || !await askDel({ title: "Neuigkeiten leeren?", what: "Die Liste der Neuigkeiten", n: news.length, has: plural(news.length, "Meldung", "Meldungen"), stays: "Wem du folgst und was du schaust, bleibt.", ok: "Liste leeren" })) return; news = []; saveNews(); renderNews(); });
 $("#newsCheck").addEventListener("click", async () => {
   $("#newsCheck").disabled = true; $("#newsCheck").textContent = "Prüfe …";
   providerCache.clear(); provForget(); detailCache.clear();
@@ -10274,7 +10296,7 @@ $("#feelBody").addEventListener("click", async e => {
     if ($("#feelNegBox")) $("#feelNegBox").innerHTML = feelNegHTML();
     toastUndo(`${it.title} passt nicht – Ähnliches rutscht nach unten`, () => { f.no = f.no.filter(y => y !== k); feelSave(); if (feelCur() === f && $("#feelDlg").open) feelRun(); }); feelMoreUI(); return;
   }
-  if (a === "del") { if (f.items.length && !confirm(`Haufen „${f.name || f.auto || "Ohne Namen"}“ löschen?`)) return; clearTimeout(FE.t); FE.run++; FE.busy = false; feels = feels.filter(x => x !== f); feelSave(); FE.id = null; renderFeel(); }
+  if (a === "del") { const nm = f.name || f.auto || "Ohne Namen"; if (!await askDel({ title: `Haufen „${nm}“ löschen?`, what: `Der Haufen „${nm}“`, n: f.items.length, has: plural(f.items.length, "Titel", "Titel"), names: f.items.map(x => x.title), stays: "Merkliste und Gesehen bleiben, wie sie sind.", ok: "Haufen löschen" })) return; clearTimeout(FE.t); FE.run++; FE.busy = false; feels = feels.filter(x => x !== f); feelSave(); FE.id = null; renderFeel(); }
 });
 
 // 🌿 Rezeptbuch der Alchemie: Tipp aufs Buch = aufschlagen, „✎ Ins Buch“ unter den Titeln = Mischung notieren, nochmal = wieder streichen
@@ -10495,12 +10517,12 @@ function deckRender() {
 })();
 const deckRef = () => { const d = deckOwn().find(x => x.id === DK.id); if (d) { const by = new Map(cardList().map(c => [c.id, c])), cur = DK.cards[DK.i]?.id, old = DK.cards.map(c => c.id).filter(i => d.ids.includes(i)); DK.cards = [...old, ...d.ids.filter(i => !old.includes(i))].map(i => by.get(i)).filter(Boolean); DK.i = Math.max(0, DK.cards.findIndex(c => c.id === cur)); DK.name = d.name; DK.i = Math.min(DK.i, Math.max(0, DK.cards.length - 1)); } if ($("#deckDlg").open) deckRender(); if (state.view === "people" && state.pcards && cardOpt.sort === "deck") renderCardList(); };
 function deckNew(first) { const n = (prompt("Name für das neue Deck:") || "").trim().slice(0, 40); if (!n) return null; const d = { id: "d" + Date.now(), name: n, ids: first ? [first] : [] }; cardOpt.decks = [...deckOwn(), d]; deckSave(); return d; }
-$("#deckDlg").addEventListener("click", e => {
+$("#deckDlg").addEventListener("click", async e => {
   const a = e.target.closest("[data-dkb]")?.dataset.dkb, d = deckOwn().find(x => x.id === DK.id); if (!a) return;
   if (a === "put") openDeckPut(deckAt(0)); if (a === "shuf") { DK.cards = shuffle([...DK.cards]); DK.i = 0; deckRender(); }
   if (a === "pick") openDeckPick(DK.id);
   if (a === "name" && d) { const n = (prompt("Name des Decks:", d.name) || "").trim().slice(0, 40); if (n) { d.name = n; deckSave(); deckRef(); } }
-  if (a === "del" && d) { const i = deckOwn().indexOf(d); cardOpt.decks = deckOwn().filter(x => x !== d); deckSave(); $("#deckDlg").close(); deckRef(); toastUndo(`Deck „${d.name}“ gelöscht`, () => { cardOpt.decks = [...deckOwn()]; cardOpt.decks.splice(i, 0, d); deckSave(); deckRef(); }); }
+  if (a === "del" && d) { if (!await askDel({ title: `Deck „${d.name}“ löschen?`, what: `Das Deck „${d.name}“`, n: d.ids.length, has: plural(d.ids.length, "Karte", "Karten"), stays: "Die Karten bleiben in deiner Sammlung.", ok: "Deck löschen" })) return; const i = deckOwn().indexOf(d); cardOpt.decks = deckOwn().filter(x => x !== d); deckSave(); $("#deckDlg").close(); deckRef(); toastUndo(`Deck „${d.name}“ gelöscht`, () => { cardOpt.decks = [...deckOwn()]; cardOpt.decks.splice(i, 0, d); deckSave(); deckRef(); }); }
 });
 // eine Karte Decks zuordnen
 let dkPut = null;
@@ -13161,8 +13183,8 @@ async function labSicher(at) {
 }
 
 // 🗑 Löschen braucht einen Moment: gedrückt halten statt tippen. Warntext bleibt. Tastatur und Vorlesehilfen bestätigen normal (click ohne Finger, detail 0).
-function labHalten(b, ok, fertig) {
-  const v = labV("halt"), z = $("#dangerHint"); b._halt?.(); b._halt = null; b.className = ""; b.style.removeProperty("--p"); b.textContent = ok; b.removeAttribute("aria-label"); z.hidden = true; b.onclick = fertig; if (!v || !/lösch|leeren/i.test(ok)) return;
+function labHalten(b, ok, fertig, hold = /lösch|leeren/i.test(ok)) {
+  const v = labV("halt"), z = $("#dangerHint"); b._halt?.(); b._halt = null; b.className = ""; b.style.removeProperty("--p"); b.textContent = ok; b.removeAttribute("aria-label"); z.hidden = true; b.onclick = fertig; if (!v || !hold) return;
   b.className = "halt h-" + v; b.setAttribute("aria-label", ok); z.hidden = false; z.textContent = "Loslassen bricht ab"; b.innerHTML = `<i></i><span>${v === "suess" ? '<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#ff8f86"/><g fill="#17130a"><ellipse cx="12" cy="16" rx="2.6" ry="3.8"/><ellipse cx="24" cy="16" rx="2.6" ry="3.8"/></g><path class="m" fill="none" stroke="#17130a" stroke-width="2.4" stroke-linecap="round"/><path class="tr" d="M30 6c4 6 3 9 0 9s-4-3 0-9z" fill="#8fd6ff" opacity="0"/></svg>' : ""}${esc(ok)}: halten</span>`;
   let p = 0, an = false, raf = 0, alt = 0, zu = false; const m = b.querySelector(".m"), mal = () => { b.style.setProperty("--p", p.toFixed(3)); if (m) { m.setAttribute("d", `M12 ${25 + p * 2}Q18 ${29 - p * 11} 24 ${25 + p * 2}`); b.querySelector(".tr").setAttribute("opacity", p > .3 ? 1 : 0); b.style.transform = an && p > .05 ? `translate(${((Math.random() - .5) * p * 7).toFixed(1)}px,${((Math.random() - .5) * p * 5).toFixed(1)}px)` : ""; } };
   const f = t => { raf = 0; if (zu) return; const dt = Math.min(.034, (t - (alt || t)) / 1000); alt = t; p = Math.max(0, Math.min(1, p + (an ? dt / 1.2 : -dt * 2.6))); mal(); if (p >= 1) { zu = true; buzz(30); fertig(); return; } if (p > 0 || an) raf = requestAnimationFrame(f); };
@@ -13469,7 +13491,7 @@ async function syncNow(manual = false) {
       for (const type of ["movie", "tv"]) for (const r of await syncPages(`/watchlist/${type === "movie" ? "movies" : "tv"}`)) remote.set(keyOf(type, r.id), syncItem(r, type));
       const base = syncState.w ? new Set(syncState.w) : null, local = new Set(Object.keys(watch));
       const toDelLocal = [...local].filter(k => !remote.has(k) && base?.has(k));
-      if (toDelLocal.length > 10 && toDelLocal.length > local.size / 2 && !confirm(`Bei TMDB fehlen ${toDelLocal.length} Titel deiner Merkliste. Hier auch entfernen?\n(Abbrechen = bei TMDB wieder hinzufügen)`)) toDelLocal.length = 0;
+      if (toDelLocal.length > 10 && toDelLocal.length > local.size / 2 && !await askDanger("Merkliste kürzen?", `<ul><li>Bei TMDB fehlen <b>${toDelLocal.length} Titel</b> deiner Merkliste.</li><li>Löschen entfernt sie auch hier. Abbrechen fügt sie bei TMDB wieder hinzu.</li></ul>`, "Auch hier löschen", true)) toDelLocal.length = 0;
       for (const [k, it] of remote) if (!local.has(k)) {
         if (base?.has(k)) { await syncWatchSet(it.type, it.id, false); st.delR++; }   // hier entfernt → dort auch
         else if (!seen[k]) { watch[k] = { ...it, added: Date.now() }; st.addL++; }
@@ -13706,6 +13728,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.36": ["🗑 Löschen überall gleich abgesichert: Erst steht da, was noch drin ist, dann hältst du den Knopf gedrückt. Gilt für Listen, Haufen, Decks, eigene Kategorien, Neuigkeiten, Folgen auf 0 und das Laden einer Sicherung",
+           "⚠️ Die Warnung ist mit „Nicht nochmal anzeigen“ abschaltbar und kommt über ⚙ → Bedienung zurück"],
   "4.35": ["🪄 20 neue Animationen aus dem Bewegungs-Labor 6: Frosch hakt Folgen ab, Sparschwein sichert, Küken bringt neue Versionen, Schläfer am Listenende und mehr",
            "⏱ 🎲 Zufall: Eine Uhr zeigt, wie viel Zeit du hast. Was über eine Stunde geht, liegt dunkler darüber",
            "🗑 Endgültiges Löschen: Knopf gedrückt halten statt tippen",
@@ -14499,7 +14523,7 @@ let kdPQt = null;
 $("#kdDlg").addEventListener("input", e => { if (e.target.id !== "kdPQ") return; clearTimeout(kdPQt); const q = e.target.value.trim(); kdPQt = setTimeout(() => kdPeopleList(q.length >= 2 ? q : ""), 300); });
 $("#kdDlg").addEventListener("close", () => { if ($("#kdDlg").open) return; KD.run++; KD.mode = "setup"; if (kdPend.length) toast(`❓ ${plural(kdPend.length, "Antwort", "Antworten")} noch nicht übernommen – beim nächsten Öffnen kurz prüfen`); });
 $("#btnKd").addEventListener("click", openKd);
-$("#kdResetNo").addEventListener("click", () => { kdMem.no = {}; saveKdMem(); $("#kdNoCount").textContent = ""; toast("❓ „Nicht gesehen“ vergessen – die Titel können wieder kommen"); });
+$("#kdResetNo").addEventListener("click", async () => { const n = Object.keys(kdMem.no || {}).length; if (n && !await askDel({ title: "„Nicht gesehen“ vergessen?", what: "Die Liste „Nicht gesehen“", n, has: plural(n, "Titel", "Titel"), stays: "Merkliste und Gesehen bleiben.", ok: "Vergessen" })) return; kdMem.no = {}; saveKdMem(); $("#kdNoCount").textContent = ""; toast("❓ „Nicht gesehen“ vergessen – die Titel können wieder kommen"); });
 
 // ================= 🛠 Entwickler-Fenster =================
 const DEV_CACHES = [
@@ -14620,7 +14644,7 @@ function allAtGlanceHTML() {
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
     <h4>Lange drücken</h4>
-    ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
+    ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken; ist sie nicht leer, kommt erst eine Warnung")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
     <h4>Einstellungen</h4>
     ${R("🌲 Startbild", "⚙ → 🎨 Farbe &amp; App-Symbol – Lichtung, Videothek oder Übersicht, wie oft es kommt, und zum Ansehen", "look")}${R("🖼 Poster laden", "⚙ → 🎨 Farbe &amp; App-Symbol – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "look")}${R("👤 Personen ohne Foto", "⚙ → 🎨 Farbe &amp; App-Symbol – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "look")}${R("🪄 Fassungen der Animationen", "⚙ → 🎨 → Bewegungen &amp; Animationen – z. B. Frosch oder Umklappen, Leuchtrand oder graue Sprechblase", "look")}${R("🎃 Saison-Schmuck", "⚙ → 🎨 Farbe &amp; App-Symbol – jede Saison zum Testen vorspielen", "look")}${R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub")}${R("⬆️ Nach oben", "Pfeil unten rechts, sobald du weit gescrollt hast")}${R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Farbe &amp; App-Symbol – Clean, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "look")}${R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Farbe &amp; App-Symbol – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus", "look")}${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
   </div>`;
@@ -14991,6 +15015,7 @@ function renderMode() {
 $("#setMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) { buzz(8); setMode(b.dataset.mode); } });
 ["change", "click"].forEach(ev => $("#settings").addEventListener(ev, e => { if (e.target.closest("#secExp, #secTidy, #btnChips, #setHits")) setTimeout(renderMode, 0); }));
 // 🍅 Hinweis auf den Tagesverbrauch der IMDb-Abfragen
+$("#optDelWarn").addEventListener("change", e => { state.opts.delWarn = e.target.checked; saveOpts(); });
 $("#optOmNote").addEventListener("change", e => { state.opts.omNote = e.target.checked; saveOpts(); });
 function omdbNote() {
   if (state.opts.omNote === false) return; document.getElementById("omNote")?.remove(); const n = omdbUse().n, el = document.createElement("div"), top = topDialog(); el.id = "omNote"; el.setAttribute("role", "status");
@@ -15013,7 +15038,7 @@ async function openSettings(section) {
   dialogSelection = [...(state.selected || [])];
   provSnap = null; $("#provFilter").value = "";
   const noKey = !getKey();
-  $("#setQ").value = ""; setSearch(); renderMode(); $("#optOmNote").checked = state.opts.omNote !== false;
+  $("#setQ").value = ""; setSearch(); renderMode(); $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
   $$("#settings details.sset, #settings details.sgrp").forEach(d => (d.open = false));
   $("#secKey").open = $("#grpKey").open = noKey;
   $("#secProv").open = noKey || !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
