@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.31 – Einstellungen mit Suche
+- **🔍 Suche in den Einstellungen:** findet Schalter auch über englische und umgangssprachliche Wörter, schaltet direkt im Ergebnis um und führt mit „zeigen ›“ an die Stelle. Darunter passende Funktionen der App.
+- **🗂 Sieben Gruppen** statt 19 Einzelpunkten: Dienste & Inhalte, Aussehen, Bedienung, Hinweise, Daten, Zugänge, Extras. Kein Schalter ist weggefallen. Der Import aus anderen Apps hat einen eigenen Platz unter 💾 Daten.
+- **🎚 Umfang der App:** Einfach, Normal oder Eigene. Stellt nur vorhandene Schalter und merkt sich die eigene Auswahl.
+- **🃏 Karten einer Person:** kleiner Knopf im Personen-Fenster, sobald es Karten gibt.
+- **📈 Karriere-Kurve:** Mit IMDb oder 🍅 zeigt sie einen Ladebalken, bis alle Werte da sind, statt einer halben Kurve.
+- **ℹ️ IMDb-Abfragen:** Hinweis nach 250 und 750 von 1000 am Tag, Erklärung unter ⓘ. Abschaltbar unter ⚙ → 🔑 Zugänge → 🍅.
+- **🌍 Schalter:** Weltkugel und Affe kugeln, der Affe öffnet die Augen erst am Ende. Bisher sprangen sie auf der Personen-Seite nur um.
+
 ## v4.30 – Blättern und Was bisher geschah
 - **📑 Blättern im Titel-Fenster:** ‹ › oben rechts geht durch die Liste, aus der du kommst. Eine Zurück-Geste führt immer zur Liste, und die steht dort, wo du aufgehört hast. Abschaltbar unter ⚙ → 🎬 Titel-Fenster.
 - **📖 Was bisher geschah:** die letzten drei gesehenen Folgen mit Bild und Text, auf Wunsch frühere. Von der nächsten Folge steht dort nur die Nummer. Nach drei Wochen Pause erscheint der Knopf groß über dem Fortschritt.

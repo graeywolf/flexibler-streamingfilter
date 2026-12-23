@@ -152,8 +152,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 ## Große nächste Punkte (Besitzer-Ideen vom 23.12.2026, noch nicht freigegeben)
 | Nr. | Status | Punkt | Notiz |
 |---|---|---|---|
-| 101 | Idee | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Suche findet auch englische Begriffe; kein Schalter fällt weg; Import besser sichtbar; Grundlage für 102 und 103 |
-| 102 | Idee | 🎚 **Umfang der App:** Einfach / Normal (= alles wie heute) / Eigene, als große Knöpfe oben in ⚙ | stellt nur vorhandene Schalter, nichts wird gelöscht; Bestandsnutzer bleiben auf „Normal“ |
+| 101 | in Beta (4.31) | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Suche findet auch englische Begriffe; kein Schalter fällt weg; Import besser sichtbar; Grundlage für 102 und 103 |
+| 102 | in Beta (4.31) | 🎚 **Umfang der App:** Einfach / Normal (= alles wie heute) / Eigene, als große Knöpfe oben in ⚙ | stellt nur vorhandene Schalter, nichts wird gelöscht; Bestandsnutzer bleiben auf „Normal“ |
 | 103 | Idee | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
 | 104 | Idee | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens 1 bis 2 Hinweise pro Tag, abschaltbar, nichts gesperrt. Zwei Arten: a) Knopf ist da, aber nie benutzt → leuchtet; b) Funktion ist aus → erscheint kurz als Neon-Umriss: „Ausprobieren?“, danach „Behalten?“ stellt den Schalter in ⚙ |
 | 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
@@ -165,4 +165,6 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 112 | Idee | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |
 | 113 | gewünscht (Besitzer, 23.12.2026) | 👀 **Probemodus ohne Schlüssel:** App mit festen Beispieldaten ansehen, danach Hilfe beim eigenen Schlüssel | Beispieldaten höchstens 6 Monate alt; kein mitgelieferter Schlüssel |
 | 114 | in Beta (4.30) (Besitzer, 23.12.2026) | 🙂 **„An 24 Tagen dabei“** | kleiner Zähler, einmal am Tag beim ersten Öffnen; fällt nie zurück, abschaltbar |
+| 115 | in Beta (4.31) | 🃏📈ℹ️🌍 **Wünsche vom 23.12.:** Karten-Knopf bei Personen, Ladebalken in der Karriere-Kurve, Hinweis bei 250/750 IMDb-Abfragen, kugelnde Schalter | |
+| 116 | geprüft, nicht gebaut | 📷 **Personenfotos über TVmaze** | Stichprobe aus 80 beliebten Serien: von 125 Personen ohne TMDB-Foto hat TVmaze nur 5 |
 | 109 | Idee | 📥 **Import aus TV Time** (gespeicherte Export-Dateien) | Dienst seit 15.07.2026 eingestellt; Beispieldatei nötig |

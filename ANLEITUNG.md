@@ -112,6 +112,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎛 | Animations-Stil Clean, Verspielt oder Eigene und 🧸 Kindermodus: ⚙ → 🎨 Farbe & App-Symbol |
 | 🎃 | Saison-Schmuck auf Entdecken; zum Testen vorspielen: ⚙ → 🎨 Farbe & App-Symbol |
 | 🗂 | Startbild „Übersicht“: ⚙ → 🎨 Farbe & App-Symbol → Welches Bild |
+| 🔍 | Ganz oben in ⚙: Einstellung suchen und gleich umschalten |
+| 🎚 | Umfang der App: Einfach, Normal oder Eigene (⚙ ganz oben) |
+| 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
 | 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → 📺 Fortschritt |
 | 🏁 | Alle Folgen der Staffel sind erschienen |

@@ -933,8 +933,11 @@
   .fx-flow .impbar div:not([style*="100%"]) { background: linear-gradient(100deg, var(--accent) 38%, #fffc 50%, var(--accent) 62%) 0 0/220px 100% repeat-x; animation: impg 1.3s linear infinite; } @keyframes impg { to { background-position: 220px 0; } } .progbar.flw { position: relative; overflow: visible; background: none; } .progbar.flw > div { opacity: 0; } .progbar.flw canvas { position: absolute; left: 0; top: -9px; width: 100%; height: 24px; pointer-events: none; }
   .career circle, .epcurve circle { transform-box: fill-box; transform-origin: 50% 50%; } .cols .c .bar { transform-origin: 50% 100%; }
   .fx-sw label.tog input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0 2px 0 0; border: 0; border-radius: 99px; background: #3a3f4d; transition: background .3s; cursor: pointer; } .fx-sw label.tog input[type=checkbox]::before { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform .42s cubic-bezier(.4, 1.7, .5, 1), width .18s; } .fx-sw label.tog input[type=checkbox]:active::before { width: 20px; } .fx-sw label.tog input[type=checkbox]:checked { background: var(--accent); } .fx-sw label.tog input[type=checkbox]:checked::before { transform: translateX(14px); } .fx-sw label.tog input[type=checkbox]:checked:active::before { transform: translateX(10px); }
-  .fx-sw label.tog input[data-e] { width: 44px; height: 24px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 20px; height: 20px; background: none; font-size: 17px; line-height: 20px; text-align: center; transition: transform .55s cubic-bezier(.35, 1.5, .5, 1); } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(20px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
-  .fx-sw label.tog input.swin::before { animation: swon .5s cubic-bezier(.35, 1.5, .5, 1); } .fx-sw label.tog input.swin:not(:checked)::before { animation-name: swoff; } @keyframes swon { from { transform: none; } } @keyframes swoff { from { transform: translateX(20px) rotate(360deg); } } .rm.fx-sw label.tog input[type=checkbox], .rm.fx-sw label.tog input[type=checkbox]::before { transition: none; animation: none; }
+  .fx-sw label.tog input[data-e] { width: 60px; height: 27px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 23px; height: 23px; background: none; font-size: 20px; line-height: 23px; text-align: center; transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw label.tog input[data-e="🌐"]::before { content: "🌍"; } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(33px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
+  .fx-sw label.tog input.swin[data-e]::before { animation: swon .85s linear; } .fx-sw label.tog input.swin[data-e]:not(:checked)::before { animation-name: swoff; } .fx-sw label.tog input.swin[data-e="🙈"]::before { animation: swon .85s linear, affe .85s; } .fx-sw label.tog input.swin[data-e="🙈"]:not(:checked)::before { animation: swoff .85s linear, affe2 .85s; }
+  @keyframes swon { 0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(35px) rotate(382deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(32px) rotate(349deg); animation-timing-function: ease-in-out; } 100% { transform: translateX(33px) rotate(360deg); } }
+  @keyframes swoff { 0% { transform: translateX(33px) rotate(360deg); animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(-2px) rotate(-22deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(1px) rotate(11deg); animation-timing-function: ease-in-out; } 100% { transform: none; } }
+  @keyframes affe { 0%, 70% { content: "🙈"; } 71%, 100% { content: "🐵"; } } @keyframes affe2 { 0%, 70% { content: "🐵"; } 71%, 100% { content: "🙈"; } } .rm.fx-sw label.tog input[type=checkbox], .rm.fx-sw label.tog input[type=checkbox]::before { transition: none; animation: none; }
   .lbz { width: 1.35em; height: 1.35em; vertical-align: -.3em; overflow: visible; } .lbz .d { transform-origin: 32px 32px; } .storybtn .lbz { width: 36px; height: 36px; display: block; margin: -3px; }
   .eyes i { --e1: #ffe48a; --e2: #feb81c; } .eyes i::before, .eyes i::after { background: var(--pu, radial-gradient(circle at calc(50% + var(--bx, 0px)) calc(50% + var(--by, 0px)), #0a0806 0 5px, #0000 6px)), radial-gradient(var(--e1), var(--e2) 70%); }
   .eyes[data-v=watch] i { --e1: #ffd0de; --e2: #ff6f9c; --pu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l3 8 9 .5-7 5.500 2.500 8.500L12 18.500 4.500 23.500 7 15 0 9.500 9 9z' fill='%23170a10'/%3E%3C/svg%3E") calc(50% + var(--bx, 0px)) calc(50% + var(--by, 0px))/17px no-repeat; }
@@ -974,6 +977,15 @@
   .dnav { position: absolute; top: 8px; right: 8px; display: flex; gap: 8px; } .dnav button { width: 40px; height: 40px; padding: 0 0 3px; border-radius: 50%; font-size: 26px; line-height: 1; background: rgba(18,20,25,.8); border-color: rgba(255,255,255,.28); backdrop-filter: blur(4px); } .dnav button:disabled { opacity: .35; }
   .bisb { margin: 0 0 10px; } .bisl { display: grid; gap: 12px; margin-top: 12px; } .bise { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: start; } .bise .st { aspect-ratio: 16/9; border-radius: 10px; background: var(--line) center/cover; } .bise b { display: block; line-height: 1.25; } .bise p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); } .bisw { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--accent); }
   .fint { color: #7fd37f; white-space: nowrap; }
+  /* v4.31 Einstellungen: Gruppen, Suche, Umfang */
+  #setQ { width: 100%; box-sizing: border-box; margin: 4px 0 10px; }
+  details.sgrp { border: 1px solid var(--line); border-radius: 14px; margin: 8px 0; padding: 0 7px; background: color-mix(in srgb, var(--line) 18%, transparent); } details.sgrp > summary { padding: 11px 4px; cursor: pointer; font-size: 17px; font-weight: 650; display: flex; align-items: center; gap: 8px; list-style: none; } details.sgrp > summary::-webkit-details-marker { display: none; } details.sgrp > summary::after { content: "›"; margin-left: auto; font-size: 24px; line-height: 1; color: var(--muted); transition: rotate .2s; } details.sgrp[open] > summary::after { rotate: 90deg; } details.sgrp > summary small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; } details.sgrp details.sset { background: var(--bg, #14161c); } details.sgrp > details.sset:last-child { margin-bottom: 12px; }
+  .smode { display: grid; gap: 7px; margin: 2px 0 12px; } .smode .segs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .smode .segs button { padding: 11px 4px; font-size: 16px; } .smode .segs button.on { background: var(--accent); color: #0b1118; border-color: var(--accent); font-weight: 650; } .smode .segs button:disabled { opacity: .45; }
+  .shit { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--line); } .shit small { grid-column: 1; color: var(--muted); font-size: 12.5px; } .shit > button { grid-row: 1/3; grid-column: 2; } .shith { margin: 12px 0 2px; font-weight: 650; }
+  .sfind { animation: sfind 1.8s ease-out; border-radius: 8px; } @keyframes sfind { 0%, 60% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); background: color-mix(in srgb, var(--accent) 22%, transparent); } }
+  .shit label.tog { border: 0; padding: 0; background: none; box-shadow: none; } #settings:has(#setHits:not([hidden])) .dlg { min-height: 78vh; box-sizing: border-box; } #settings label.tog { max-width: 100%; box-sizing: border-box; } #settings label.tog select { min-width: 0; width: auto; flex: 0 1 auto; text-overflow: ellipsis; } details.helpsec { scroll-margin-top: 56px; }
+  .crw { display: grid; gap: 7px; padding: 14px 0; } .crw i { display: block; height: 8px; border-radius: 9px; background: var(--line); overflow: hidden; } .crw i::before { content: ""; display: block; height: 100%; width: var(--p, 0%); background: var(--accent); border-radius: 9px; transition: width .25s; }
+  #omNote { position: fixed; z-index: 70; left: 50%; bottom: 22px; translate: -50% 0; width: min(360px, calc(100vw - 28px)); box-sizing: border-box; padding: 14px 16px; border-radius: 16px; background: #20242d; border: 1px solid var(--accent); box-shadow: 0 12px 34px rgba(0,0,0,.6); font-size: 15px; line-height: 1.45; } #omNote .btnrow { margin-top: 10px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1685,6 +1697,160 @@
 <dialog id="settings">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Einstellungen</h2>
+    <input id="setQ" type="search" placeholder="🔍 Einstellung suchen …" autocomplete="off" enterkeyhint="search"><div id="setHits" hidden></div>
+    <div id="setMode"></div>
+    <div id="setGrps">
+    <details class="sgrp" id="grpServ"><summary><span>📺 Dienste &amp; Inhalte<small>Streamingdienste, Kategorien, Sprachen, Kino</small></span></summary>
+    <details class="sset" id="secProv"><summary>📺 Meine Dienste <span class="note" id="provCount"></span></summary>
+      <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
+      <div class="row" id="provFilterRow" hidden>
+        <input id="provFilter" type="search" placeholder="Dienst suchen …">
+      </div>
+      <div id="provList" class="provlist"></div>
+      <div data-ex="set" class="help">Varianten „mit Werbung“ sind zusammengefasst (z. B. Netflix = Netflix + Netflix mit Werbung). „Amazon Video“ ist der Leih-/Kauf-Shop – fürs Prime-Abo „Amazon Prime Video“ anhaken.</div>
+    </details>
+    <details class="sset" id="secCats"><summary>🏷 Kategorien &amp; Emoji</summary>
+      <label class="tog"><input type="checkbox" id="catEmoji"> Kategorien als Emoji anzeigen</label>
+      <div data-ex="set" class="help">Haken = sichtbar, mit ↑ ↓ sortieren, aufs Emoji tippen = eigenes Emoji wählen. Langes Drücken auf einen Kategorie-Knopf zeigt immer den Namen.</div>
+      <div id="catManage"></div>
+      <div class="row" style="margin-top:6px"><button class="small" id="catRestore">Standard wiederherstellen (eigene bleiben)</button></div>
+    </details>
+    <details class="sset" id="secLang"><summary>🗣 Sprachen <span class="note" id="langCount"></span></summary>
+      <label class="tog"><input type="checkbox" id="langOn"> 🗣 Nach Originalsprache filtern</label>
+      <div data-ex="set" class="help">Aus = alle Sprachen werden gezeigt. An = nur Titel, deren <b>Originalsprache</b> unten angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ausnahmen: Ist die Kategorie „Anime“ grün, ist Japanisch erlaubt. Das gilt für jede Kategorie mit eigener Originalsprache – z. B. eine eigene „J-Drama“ (Genre Drama + Originalsprache Japanisch).</div>
+      <div id="langBody" class="exsub">
+        <div class="langpick" id="langPick"></div>
+        <label class="tog" style="flex-wrap:wrap">🌍 Andere Sprachen trotzdem zeigen ab
+          <select id="langMin"><option value="0">nie</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="500">500</option></select> Bewertungen bei TMDB</label>
+        <div data-ex="set" class="note">Bekannte Titel gibt es fast immer auch auf Deutsch. TMDB hat aber wenige Bewertungen – viele gute Serien liegen unter 500.</div>
+      </div>
+    </details>
+    <details class="sset" id="secKino"><summary>🎟 Mein Kino <span class="note" id="kinoCount"></span></summary>
+      <div data-ex="set" class="help">Name deines Kinos mit Ort, z. B. „CinemaxX Stuttgart“. Bei Filmen im Kino erscheint dann ein Knopf, der Spielzeiten &amp; Tickets dort sucht.</div>
+      <input id="kinoName" type="text" placeholder="z. B. CinemaxX Stuttgart" autocomplete="off" style="width:100%">
+    </details>
+    </details>
+    <details class="sgrp" id="grpLook"><summary><span>🎨 Aussehen<small>Farben, Animationen, Startbild, Sammelkarten</small></span></summary>
+    <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
+      <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
+      <div class="accents" id="accentPick"></div>
+      <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
+      <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
+      <div class="fxsub" id="fxSub"></div>
+      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen führt hinein: ins Licht der Lichtung oder durch den Gang der Videothek.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
+      <label class="tog" data-help="Welches Startbild kommt. Die Übersicht zeigt, wo du weiterschauen kannst, und deine meistbenutzten Bereiche. Die Videothek lädt einmal knapp 1 MB und ist danach auch offline da.">🖼 Welches Bild <select id="optGladeArt"><option value="glade">🌲 Lichtung</option><option value="gang">🎞 Videothek</option><option value="mix">Lichtung und Videothek im Wechsel</option><option value="hub">🗂 Übersicht</option></select></label>
+      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="hub">🗂 Übersicht</button> <button class="small" data-glade="gang">🎞 Videothek</button><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
+      <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div data-ex="set" class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
+      <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
+      <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
+      <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
+      <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
+      <div class="iconpick" id="iconPick"></div>
+      <div data-ex="set" class="help">Erst wählen, dann installieren – das Handy übernimmt das Symbol beim Installieren. Im Browser-Tab wechselt es sofort.
+        Ist die App schon installiert, bleibt dort meist das alte Symbol: sichern → App deinstallieren → hier wählen → neu installieren.</div>
+    </details>
+    <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
+      <label class="tog"><input type="checkbox" id="optHoloGlare"> ✨ Holo-Karten: wandernder Glanz</label>
+      <label class="tog"><input type="checkbox" id="optHoloDots"> ✨ Holo-Karten: Glitzer-Punkte <span class="note">(der Regenbogen-Rahmen bleibt immer)</span></label>
+      <label class="tog"><input type="checkbox" id="optTvm"> 📺 Serienkarten: Bild der Figur von TVmaze <span class="note">(sendet nur die IMDb-Nummer der Serie)</span></label>
+      <label class="tog"><input type="checkbox" id="optCardImg"> 🖼 Knopf „Anderes Bild“ unter der Karte</label>
+      <details id="cpBox"><summary>🖼 Meine Bildauswahl <span class="note" id="cpN"></span></summary><div id="cpList"></div></details>
+      <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
+      <div class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
+      <button class="small" id="packTry" data-help="Fünf deiner Karten in einer Packung, nur zum Ausprobieren.">🎴 Packung ausprobieren</button>
+      <button class="small" id="cardReset">🃏 Karten neu einlesen</button>
+    </details>
+    </details>
+    <details class="sgrp" id="grpUse"><summary><span>👆 Bedienung<small>Titel-Fenster, Gesehen, Umschaltleiste</small></span></summary>
+    <details class="sset" id="secTitle"><summary>🎬 Titel-Fenster</summary>
+      <label class="tog"><input type="checkbox" id="optShare"> 📤 Teilen-Knopf anzeigen <span class="note">(Standard: aus)</span></label>
+      <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
+      <label class="tog"><input type="checkbox" id="optNextPart"> 📚 Nach einem Film aus einer Reihe den nächsten Teil anbieten</label>
+      <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
+      <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
+      <label class="tog"><input type="checkbox" id="optEndAt"> „fertig um 22:47“ neben der Laufzeit <span class="note">(Standard: aus)</span></label>
+      <div style="margin-top:10px"><b>Knöpfe im Titel- und Personen-Fenster</b></div>
+      <div class="help" data-ex="set">Antippen blendet einen Knopf aus oder ein. Blau = sichtbar.</div>
+      <div class="chips wrap" id="btnChips"></div>
+    </details>
+    <details class="sset" id="secSeen"><summary>👁 Gesehen &amp; Fortschritt</summary>
+      <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
+      <div data-ex="set" class="help">Hakt auf Wunsch alle bisher erschienenen Folgen im 📺 Fortschritt ab. Kommt später eine neue Staffel, siehst du das dann unter ▶ Weiterschauen und in 🔔. Diese Folgen zählen nicht im Tagebuch als heute geschaut.</div>
+      <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
+      <div style="margin-top:10px"><button class="small" id="kdResetNo" data-help="❓ Kennst du das? merkt sich, was du nicht gesehen hast, damit es nicht wieder kommt. Hier vergisst die App das wieder.">❓ „Nicht gesehen“ vergessen</button> <span class="note" id="kdNoCount"></span></div>
+    </details>
+    <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
+      <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: aus)</span></label>
+      <div class="help" data-ex="set">An: unter 🔥/🎬/🏢 und 👤/🃏 erscheint eine Umschaltleiste, die Statistik hat oben eine Sprungleiste. Aus: alles wie bis Version 4.3 – umschalten nur durch nochmaliges Antippen des Reiters. „🧭 Alles auf einen Blick“ in ⓘ gibt es immer.</div>
+    </details>
+    </details>
+    <details class="sgrp" id="grpNote"><summary><span>🔔 Hinweise<small>Benachrichtigungen, Erklärtexte</small></span></summary>
+    <details class="sset" id="secNotify"><summary>🔔 Benachrichtigungen</summary>
+      <div data-ex="set" class="help">Wird beim Öffnen der App geprüft (höchstens alle 6 Stunden) und unter 🔔 gesammelt.</div>
+      <div class="togcol">
+        <label class="tog"><input type="checkbox" id="optDays"> 🙂 Einmal am Tag: „An 24 Tagen dabei“</label>
+        <label class="tog"><input type="checkbox" id="nEp"> Neue Folgen, Staffelstart &amp; 🏁 Staffel komplett bei Serien, die du schaust oder gemerkt hast</label>
+        <label class="tog"><input type="checkbox" id="nFollow"> Neues von Personen &amp; Studios, denen du folgst</label>
+        <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
+        <label class="tog"><input type="checkbox" id="nPush"> 📲 Zusätzlich als Mitteilung aufs Handy <span class="note">(wenn die App geöffnet wird und etwas Neues findet)</span></label>
+        <label class="tog"><input type="checkbox" id="nBackup"> Erinnerung ans Sichern, wenn die letzte Sicherung über 30 Tage her ist</label>
+      </div>
+    </details>
+    <details class="sset" id="secEx"><summary>💬 Erklärtexte</summary>
+      <div class="help">Die kleinen Anleitungstexte („Antippen = …“, „Grün bedeutet …“) kannst du ausblenden, wenn du die App kennst. Meldungen wie „4 Titel gefunden“ bleiben immer. Langes Drücken auf einen Knopf erklärt ihn weiterhin.</div>
+      <label class="tog"><input type="checkbox" id="exAll"> 💬 Erklärtexte anzeigen</label>
+      <div class="exsub" id="exSub">
+        <label class="tog"><input type="checkbox" data-exa="detail"> 🎬 Titel- &amp; Personenfenster</label>
+        <label class="tog"><input type="checkbox" data-exa="list"> ★ Merkliste, Gesehen &amp; Schnell merken</label>
+        <label class="tog"><input type="checkbox" data-exa="graph"> 🌌 Grafiken &amp; Extras <span class="note">(Sonnensystem, Netz, Radar, Heatmap, Abo-Optimierer, Duell, Filmabend …)</span></label>
+        <label class="tog"><input type="checkbox" data-exa="set"> ⚙ Einstellungen</label>
+      </div>
+    </details>
+    </details>
+    <details class="sgrp" id="grpData"><summary><span>💾 Daten<small>Sichern, Import, Speicher, Bilder</small></span></summary>
+    <details class="sset" id="secBackup"><summary>💾 Sichern &amp; Laden</summary>
+      <div data-ex="set" class="help">Sichert Merkliste, Listen, Gesehen, Bewertungen, Fortschritt, eigene Kategorien, Studios und Einstellungen – z. B. für ein neues Handy.</div>
+      <div class="row">
+        <button id="bkDownload">⬇ Sicherung herunterladen</button>
+        <button id="bkCopy">📋 Sicherung kopieren</button>
+        <label class="tog"><input type="checkbox" id="bkKeys"> Schlüssel mitsichern</label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button id="bkLoadFile">⬆ Sicherung laden (Datei)</button>
+        <input type="file" id="bkFile" accept=".json,application/json" hidden>
+      </div>
+      <div class="help">Oder Sicherungstext hier einfügen:</div>
+      <textarea id="bkText" placeholder="{ … }"></textarea>
+      <div class="row"><button id="bkLoadText" class="small">Aus Text laden</button></div>
+      <div class="row" style="margin-top:8px">
+        <button id="csvSeen" class="small">Gesehen als CSV</button>
+        <button id="csvWatch" class="small">Merkliste als CSV</button>
+      </div>
+      <h3 style="margin-top:14px">📤 Für Letterboxd</h3>
+      <div data-ex="set" class="help">CSV im Letterboxd-Format (nur Filme – Letterboxd kennt keine Serien). Bei Letterboxd unter Einstellungen → Import hochladen.</div>
+      <div class="row"><button id="lbSeen" class="small">Gesehen + Sterne</button><button id="lbWatch" class="small">Merkliste</button></div>
+    </details>
+    <details class="sset" id="secImport"><summary>📥 Aus anderen Apps übernehmen <span class="note">(Letterboxd, IMDb, Trakt, Netflix)</span></summary>
+      <div class="help">Export-Datei der anderen App wählen – wird nur hier im Browser gelesen:
+        <b>Letterboxd</b> (ZIP oder watchlist/watched/ratings/diary.csv) · <b>IMDb</b> (Watchlist- oder Bewertungen-CSV) · <b>Trakt</b> (JSON aus dem Export) · <b>Netflix</b> (Sehaktivität „ViewingActivity.csv“).
+        Bestehendes bleibt erhalten, es kommt nur dazu.</div>
+      <div class="row"><button id="impBtn">⬆ Datei wählen</button><input type="file" id="impFile" accept=".csv,.json,.zip,text/csv,application/json,application/zip" multiple hidden></div>
+    </details>
+    <details class="sset" id="secData"><summary>🔒 Deine Daten</summary>
+      <div class="datainfo" id="dataInfo"></div>
+    </details>
+    <details class="sset" id="secImg"><summary>📶 Daten &amp; Bilder</summary>
+      <div data-ex="set" class="help">Wie viele Bilder die App lädt – wichtig bei mobilen Daten.</div>
+      <label class="tog" data-help="Lädt kleinere Bilder – spart mobile Daten und lädt schneller. „Automatisch“ greift bei mobilen Daten und im Datensparmodus des Handys.">📶 Kleinere Bilder <select id="optSaver"><option value="auto">automatisch bei mobilen Daten</option><option value="on">immer</option><option value="off">nie</option></select></label>
+      <label class="tog" data-help="Die großen Bilder oben im Titel-Fenster. Mehr Bilder = mehr Daten, aber erst beim Wischen geladen.">🖼 Titelbilder oben <select id="optHero"><option value="0">aus</option><option value="1">nur eins</option><option value="3">bis zu 3</option><option value="5">bis zu 5</option><option value="15">alle (bis 15)</option></select></label>
+      <label class="tog" data-help="TMDB hat oft dasselbe Plakat-Motiv mehrfach – einmal ohne Schrift, einmal mit deutschem und englischem Titel. An = solche Doppelungen weglassen, echte Szenenbilder zuerst."><input type="checkbox" id="optHeroScenes"> 🎬 Unterschiedliche Szenen statt Doppelungen</label>
+      <div class="help" id="imgUse" style="margin-top:8px"></div>
+      <div id="stReport"></div>
+      <div class="row"><button class="small" id="stCheck" data-help="Zeigt genau, was die App wo speichert und wie viel Platz es braucht.">🔍 Speicher genau anschauen</button>
+        <button class="small" id="imgCacheClear" data-help="Löscht die gespeicherte App-Datei und die zwischengespeicherten Titeldaten – nicht deine Listen. Beides wird bei Bedarf frisch geladen.">🧹 App-Speicher aufräumen</button></div>
+    </details>
+    </details>
+    <details class="sgrp" id="grpKey"><summary><span>🔑 Zugänge<small>TMDB, TMDB-Konto, IMDb &amp; Rotten Tomatoes</small></span></summary>
     <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel</summary>
       <div class="keysaved" id="keySaved" hidden>✅ Gespeichert <code id="keyMask"></code> <button class="small" id="keyChange">Ändern</button></div>
       <div id="keyEdit">
@@ -1719,75 +1885,12 @@
       </div>
       <div class="row"><label class="tog">💾 Werte merken für <select id="optOmdbDays"><option value="7">7 Tage</option><option value="30">30 Tage</option><option value="90">90 Tage</option><option value="365">1 Jahr</option><option value="0">immer</option></select></label></div>
       <div data-ex="set" class="help">Länger merken spart Abfragen von deinen 1000 pro Tag. Dafür können sich Werte neuer Titel inzwischen etwas geändert haben – bei älteren Titeln ändert sich kaum noch etwas.</div>
+      <label class="tog"><input type="checkbox" id="optOmNote"> ℹ️ Kurzer Hinweis nach 250 und 750 Abfragen am Tag</label>
       <div class="row"><label class="tog">📈 Karriere-Kurve zeigt <select id="optCareerSrc"><option value="tmdb">★ TMDB</option><option value="imdb">IMDb</option><option value="rt">🍅 Rotten Tomatoes</option></select></label></div>
       <div data-ex="set" class="help">Auch direkt in der Kurve: den farbigen Knopf über der Kurve antippen (wechselt TMDB → IMDb → 🍅) oder lange auf die Kurve drücken. IMDb/🍅 kosten beim ersten Mal eine OMDb-Abfrage pro Titel (höchstens 80 pro Person).</div>
     </details>
-    <details class="sset" id="secProv"><summary>📺 Meine Dienste <span class="note" id="provCount"></span></summary>
-      <div id="provHint" class="help">Erst Schlüssel speichern, dann erscheint hier die Liste der Dienste in Deutschland.</div>
-      <div class="row" id="provFilterRow" hidden>
-        <input id="provFilter" type="search" placeholder="Dienst suchen …">
-      </div>
-      <div id="provList" class="provlist"></div>
-      <div data-ex="set" class="help">Varianten „mit Werbung“ sind zusammengefasst (z. B. Netflix = Netflix + Netflix mit Werbung). „Amazon Video“ ist der Leih-/Kauf-Shop – fürs Prime-Abo „Amazon Prime Video“ anhaken.</div>
     </details>
-    <details class="sset" id="secCats"><summary>🏷 Kategorien &amp; Emoji</summary>
-      <label class="tog"><input type="checkbox" id="catEmoji"> Kategorien als Emoji anzeigen</label>
-      <div data-ex="set" class="help">Haken = sichtbar, mit ↑ ↓ sortieren, aufs Emoji tippen = eigenes Emoji wählen. Langes Drücken auf einen Kategorie-Knopf zeigt immer den Namen.</div>
-      <div id="catManage"></div>
-      <div class="row" style="margin-top:6px"><button class="small" id="catRestore">Standard wiederherstellen (eigene bleiben)</button></div>
-    </details>
-    <details class="sset" id="secLang"><summary>🗣 Sprachen <span class="note" id="langCount"></span></summary>
-      <label class="tog"><input type="checkbox" id="langOn"> 🗣 Nach Originalsprache filtern</label>
-      <div data-ex="set" class="help">Aus = alle Sprachen werden gezeigt. An = nur Titel, deren <b>Originalsprache</b> unten angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ausnahmen: Ist die Kategorie „Anime“ grün, ist Japanisch erlaubt. Das gilt für jede Kategorie mit eigener Originalsprache – z. B. eine eigene „J-Drama“ (Genre Drama + Originalsprache Japanisch).</div>
-      <div id="langBody" class="exsub">
-        <div class="langpick" id="langPick"></div>
-        <label class="tog" style="flex-wrap:wrap">🌍 Andere Sprachen trotzdem zeigen ab
-          <select id="langMin"><option value="0">nie</option><option value="50">50</option><option value="100">100</option><option value="200">200</option><option value="500">500</option></select> Bewertungen bei TMDB</label>
-        <div data-ex="set" class="note">Bekannte Titel gibt es fast immer auch auf Deutsch. TMDB hat aber wenige Bewertungen – viele gute Serien liegen unter 500.</div>
-      </div>
-    </details>
-    <details class="sset" id="secKino"><summary>🎟 Mein Kino <span class="note" id="kinoCount"></span></summary>
-      <div data-ex="set" class="help">Name deines Kinos mit Ort, z. B. „CinemaxX Stuttgart“. Bei Filmen im Kino erscheint dann ein Knopf, der Spielzeiten &amp; Tickets dort sucht.</div>
-      <input id="kinoName" type="text" placeholder="z. B. CinemaxX Stuttgart" autocomplete="off" style="width:100%">
-    </details>
-    <details class="sset" id="secNotify"><summary>🔔 Benachrichtigungen</summary>
-      <div data-ex="set" class="help">Wird beim Öffnen der App geprüft (höchstens alle 6 Stunden) und unter 🔔 gesammelt.</div>
-      <div class="togcol">
-        <label class="tog"><input type="checkbox" id="optDays"> 🙂 Einmal am Tag: „An 24 Tagen dabei“</label>
-        <label class="tog"><input type="checkbox" id="nEp"> Neue Folgen, Staffelstart &amp; 🏁 Staffel komplett bei Serien, die du schaust oder gemerkt hast</label>
-        <label class="tog"><input type="checkbox" id="nFollow"> Neues von Personen &amp; Studios, denen du folgst</label>
-        <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
-        <label class="tog"><input type="checkbox" id="nPush"> 📲 Zusätzlich als Mitteilung aufs Handy <span class="note">(wenn die App geöffnet wird und etwas Neues findet)</span></label>
-        <label class="tog"><input type="checkbox" id="nBackup"> Erinnerung ans Sichern, wenn die letzte Sicherung über 30 Tage her ist</label>
-      </div>
-    </details>
-    <details class="sset" id="secSeen"><summary>👁 Gesehen &amp; Fortschritt</summary>
-      <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
-      <div data-ex="set" class="help">Hakt auf Wunsch alle bisher erschienenen Folgen im 📺 Fortschritt ab. Kommt später eine neue Staffel, siehst du das dann unter ▶ Weiterschauen und in 🔔. Diese Folgen zählen nicht im Tagebuch als heute geschaut.</div>
-      <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
-      <div style="margin-top:10px"><button class="small" id="kdResetNo" data-help="❓ Kennst du das? merkt sich, was du nicht gesehen hast, damit es nicht wieder kommt. Hier vergisst die App das wieder.">❓ „Nicht gesehen“ vergessen</button> <span class="note" id="kdNoCount"></span></div>
-    </details>
-    <details class="sset" id="secTitle"><summary>🎬 Titel-Fenster</summary>
-      <label class="tog"><input type="checkbox" id="optShare"> 📤 Teilen-Knopf anzeigen <span class="note">(Standard: aus)</span></label>
-      <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
-      <label class="tog"><input type="checkbox" id="optNextPart"> 📚 Nach einem Film aus einer Reihe den nächsten Teil anbieten</label>
-      <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
-      <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
-      <label class="tog"><input type="checkbox" id="optEndAt"> „fertig um 22:47“ neben der Laufzeit <span class="note">(Standard: aus)</span></label>
-      <div style="margin-top:10px"><b>Knöpfe im Titel- und Personen-Fenster</b></div>
-      <div class="help" data-ex="set">Antippen blendet einen Knopf aus oder ein. Blau = sichtbar.</div>
-      <div class="chips wrap" id="btnChips"></div>
-    </details>
-    <details class="sset" id="secEx"><summary>💬 Erklärtexte</summary>
-      <div class="help">Die kleinen Anleitungstexte („Antippen = …“, „Grün bedeutet …“) kannst du ausblenden, wenn du die App kennst. Meldungen wie „4 Titel gefunden“ bleiben immer. Langes Drücken auf einen Knopf erklärt ihn weiterhin.</div>
-      <label class="tog"><input type="checkbox" id="exAll"> 💬 Erklärtexte anzeigen</label>
-      <div class="exsub" id="exSub">
-        <label class="tog"><input type="checkbox" data-exa="detail"> 🎬 Titel- &amp; Personenfenster</label>
-        <label class="tog"><input type="checkbox" data-exa="list"> ★ Merkliste, Gesehen &amp; Schnell merken</label>
-        <label class="tog"><input type="checkbox" data-exa="graph"> 🌌 Grafiken &amp; Extras <span class="note">(Sonnensystem, Netz, Radar, Heatmap, Abo-Optimierer, Duell, Filmabend …)</span></label>
-        <label class="tog"><input type="checkbox" data-exa="set"> ⚙ Einstellungen</label>
-      </div>
-    </details>
+    <details class="sgrp" id="grpMore"><summary><span>🧪 Extras<small>Experimente, Entwickler</small></span></summary>
     <details class="sset" id="secExp"><summary>🧫 Experimente</summary>
       <div class="help" data-ex="set">Neue Ideen zum Ausprobieren. Gefällt dir etwas nicht, einfach ausschalten.</div>
       <label class="tog"><input type="checkbox" id="optDoors"> 🔀 Türen im Entdeckungspfad <span class="note">(Kamera, Musik, Themen, Studio, Reihe, Zufall)</span></label>
@@ -1806,79 +1909,8 @@
       <div class="help" data-ex="set">An: unten links ein kleiner Zähler (TMDB-Anfragen, letzte Ladezeit, 🍅 verbrauchte IMDb-Abfragen von 1000 heute) – antippen öffnet das Entwickler-Fenster. Im Titel-Fenster stehen IDs &amp; Rohdaten. Es wird nichts verschickt, alles bleibt auf diesem Gerät.</div>
       <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
     </details>
-    <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
-      <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: aus)</span></label>
-      <div class="help" data-ex="set">An: unter 🔥/🎬/🏢 und 👤/🃏 erscheint eine Umschaltleiste, die Statistik hat oben eine Sprungleiste. Aus: alles wie bis Version 4.3 – umschalten nur durch nochmaliges Antippen des Reiters. „🧭 Alles auf einen Blick“ in ⓘ gibt es immer.</div>
     </details>
-    <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
-      <label class="tog"><input type="checkbox" id="optHoloGlare"> ✨ Holo-Karten: wandernder Glanz</label>
-      <label class="tog"><input type="checkbox" id="optHoloDots"> ✨ Holo-Karten: Glitzer-Punkte <span class="note">(der Regenbogen-Rahmen bleibt immer)</span></label>
-      <label class="tog"><input type="checkbox" id="optTvm"> 📺 Serienkarten: Bild der Figur von TVmaze <span class="note">(sendet nur die IMDb-Nummer der Serie)</span></label>
-      <label class="tog"><input type="checkbox" id="optCardImg"> 🖼 Knopf „Anderes Bild“ unter der Karte</label>
-      <details id="cpBox"><summary>🖼 Meine Bildauswahl <span class="note" id="cpN"></span></summary><div id="cpList"></div></details>
-      <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
-      <div class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
-      <button class="small" id="packTry" data-help="Fünf deiner Karten in einer Packung, nur zum Ausprobieren.">🎴 Packung ausprobieren</button>
-      <button class="small" id="cardReset">🃏 Karten neu einlesen</button>
-    </details>
-    <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
-      <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
-      <div class="accents" id="accentPick"></div>
-      <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
-      <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
-      <div class="fxsub" id="fxSub"></div>
-      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen führt hinein: ins Licht der Lichtung oder durch den Gang der Videothek.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
-      <label class="tog" data-help="Welches Startbild kommt. Die Übersicht zeigt, wo du weiterschauen kannst, und deine meistbenutzten Bereiche. Die Videothek lädt einmal knapp 1 MB und ist danach auch offline da.">🖼 Welches Bild <select id="optGladeArt"><option value="glade">🌲 Lichtung</option><option value="gang">🎞 Videothek</option><option value="mix">Lichtung und Videothek im Wechsel</option><option value="hub">🗂 Übersicht</option></select></label>
-      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="hub">🗂 Übersicht</button> <button class="small" data-glade="gang">🎞 Videothek</button><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
-      <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div data-ex="set" class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
-      <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
-      <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
-      <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
-      <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
-      <div class="iconpick" id="iconPick"></div>
-      <div data-ex="set" class="help">Erst wählen, dann installieren – das Handy übernimmt das Symbol beim Installieren. Im Browser-Tab wechselt es sofort.
-        Ist die App schon installiert, bleibt dort meist das alte Symbol: sichern → App deinstallieren → hier wählen → neu installieren.</div>
-    </details>
-    <details class="sset" id="secImg"><summary>📶 Daten &amp; Bilder</summary>
-      <div data-ex="set" class="help">Wie viele Bilder die App lädt – wichtig bei mobilen Daten.</div>
-      <label class="tog" data-help="Lädt kleinere Bilder – spart mobile Daten und lädt schneller. „Automatisch“ greift bei mobilen Daten und im Datensparmodus des Handys.">📶 Kleinere Bilder <select id="optSaver"><option value="auto">automatisch bei mobilen Daten</option><option value="on">immer</option><option value="off">nie</option></select></label>
-      <label class="tog" data-help="Die großen Bilder oben im Titel-Fenster. Mehr Bilder = mehr Daten, aber erst beim Wischen geladen.">🖼 Titelbilder oben <select id="optHero"><option value="0">aus</option><option value="1">nur eins</option><option value="3">bis zu 3</option><option value="5">bis zu 5</option><option value="15">alle (bis 15)</option></select></label>
-      <label class="tog" data-help="TMDB hat oft dasselbe Plakat-Motiv mehrfach – einmal ohne Schrift, einmal mit deutschem und englischem Titel. An = solche Doppelungen weglassen, echte Szenenbilder zuerst."><input type="checkbox" id="optHeroScenes"> 🎬 Unterschiedliche Szenen statt Doppelungen</label>
-      <div class="help" id="imgUse" style="margin-top:8px"></div>
-      <div id="stReport"></div>
-      <div class="row"><button class="small" id="stCheck" data-help="Zeigt genau, was die App wo speichert und wie viel Platz es braucht.">🔍 Speicher genau anschauen</button>
-        <button class="small" id="imgCacheClear" data-help="Löscht die gespeicherte App-Datei und die zwischengespeicherten Titeldaten – nicht deine Listen. Beides wird bei Bedarf frisch geladen.">🧹 App-Speicher aufräumen</button></div>
-    </details>
-    <details class="sset" id="secData"><summary>🔒 Deine Daten</summary>
-      <div class="datainfo" id="dataInfo"></div>
-    </details>
-    <details class="sset" id="secBackup"><summary>💾 Sichern &amp; Laden</summary>
-      <div data-ex="set" class="help">Sichert Merkliste, Listen, Gesehen, Bewertungen, Fortschritt, eigene Kategorien, Studios und Einstellungen – z. B. für ein neues Handy.</div>
-      <div class="row">
-        <button id="bkDownload">⬇ Sicherung herunterladen</button>
-        <button id="bkCopy">📋 Sicherung kopieren</button>
-        <label class="tog"><input type="checkbox" id="bkKeys"> Schlüssel mitsichern</label>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <button id="bkLoadFile">⬆ Sicherung laden (Datei)</button>
-        <input type="file" id="bkFile" accept=".json,application/json" hidden>
-      </div>
-      <div class="help">Oder Sicherungstext hier einfügen:</div>
-      <textarea id="bkText" placeholder="{ … }"></textarea>
-      <div class="row"><button id="bkLoadText" class="small">Aus Text laden</button></div>
-      <div class="row" style="margin-top:8px">
-        <button id="csvSeen" class="small">Gesehen als CSV</button>
-        <button id="csvWatch" class="small">Merkliste als CSV</button>
-      </div>
-      <h3 style="margin-top:14px">📥 Aus anderen Apps übernehmen</h3>
-      <div class="help">Export-Datei der anderen App wählen – wird nur hier im Browser gelesen:
-        <b>Letterboxd</b> (ZIP oder watchlist/watched/ratings/diary.csv) · <b>IMDb</b> (Watchlist- oder Bewertungen-CSV) · <b>Trakt</b> (JSON aus dem Export) · <b>Netflix</b> (Sehaktivität „ViewingActivity.csv“).
-        Bestehendes bleibt erhalten, es kommt nur dazu.</div>
-      <div class="row"><button id="impBtn">⬆ Datei wählen</button><input type="file" id="impFile" accept=".csv,.json,.zip,text/csv,application/json,application/zip" multiple hidden></div>
-      <h3 style="margin-top:14px">📤 Für Letterboxd</h3>
-      <div data-ex="set" class="help">CSV im Letterboxd-Format (nur Filme – Letterboxd kennt keine Serien). Bei Letterboxd unter Einstellungen → Import hochladen.</div>
-      <div class="row"><button id="lbSeen" class="small">Gesehen + Sterne</button><button id="lbWatch" class="small">Merkliste</button></div>
-    </details>
+    </div>
     <div class="actions">
       <button id="settingsClose" hidden>Schließen</button>
       <button id="settingsSave" class="on">Speichern</button>
@@ -2290,7 +2322,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.30";
+const VERSION = "4.31";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2882,7 +2914,7 @@ function numMenu() {
 // 4.15: Knöpfe im Titel- und Personen-Fenster einzeln ausblenden: [Schlüssel, Name, CSS-Ziel, Standard]
 const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], ["ensemble", "🎯 Ensemble-Radar", '#detail [data-act="ensemble"]', 1], ["path", "🧵 Pfad", '#detail [data-act="path"], #credDlg [data-cact="path"]', 1], ["fran", "🌠 Universum", '#detail [data-act="fran"]', 1], ["tcards", "🃏 Karten", '#detail [data-act="tcards"]', 1],
   ["ephm", "🟩 Folgen-Heatmap", '#detail [data-act="ephm"]', 1], ["epcurve", "📈 Serien-Kurve", '#detail [data-act="epcurve"], #epDlg .epsw', 0], ["snet", "🕸 Serien-Netz", '#detail [data-act="snet"]', 1], ["who", "📺 Wer ist wann dabei?", '#detail [data-act="who"]', 1], ["recs", "Ähnliche Titel", '#detail [data-act="recs"]', 1],
-  ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1]];
+  ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
 function applyBtns() { let el = document.getElementById("btnHide"); if (!el) { el = document.createElement("style"); el.id = "btnHide"; document.head.append(el); } const off = BTNS.filter(b => !btnOn(b)); el.textContent = off.length ? off.map(b => b[2]).join(", ") + " { display: none !important; }" : ""; }
 let bellN = null;
@@ -3701,7 +3733,7 @@ const omdbUse = () => { const u = store.get("su_omdbuse", null); return u?.d ===
 function omdbCount(what) {
   const u = omdbUse(), l = u.l[u.l.length - 1]; u.n++;
   if (l && l.w === what && Date.now() - l.t < 6e5) { l.n++; l.t = Date.now(); } else u.l.push({ w: what, n: 1, t: Date.now() });
-  u.l = u.l.slice(-60); try { store.set("su_omdbuse", u); } catch {}
+  u.l = u.l.slice(-60); try { store.set("su_omdbuse", u); } catch {} if (u.n === 250 || u.n === 750) setTimeout(omdbNote, 0);
   DEV.omdb++; DEV.omdbPlus++; clearTimeout(DEV.omdbT); DEV.omdbT = setTimeout(() => { DEV.omdbPlus = 0; devHud(); }, 5000); devHud();
 }
 async function omdbData(imdb, what = "Sonstiges") {
@@ -6037,14 +6069,17 @@ function openTitleCards(k) {
   $("#tcardGrid").innerHTML = tcardList.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("");
   raiseDlg($("#tcardDlg"));
 }
+function cardsOf(q) {   // Sammelkarten mit dieser Suche öffnen
+  cardQ = q; cardOpt.miss = false; cardOpt.wall = false; if (cardOpt.sort === "deck") cardOpt.sort = "person";
+  document.querySelectorAll("dialog[open]").forEach(x => x.close());
+  state.view = "people"; state.pcards = true; renderNav(); loadView(true); scrollTo({ top: 0 });
+}
 $("#tcardDlg").addEventListener("click", e => {
   const c = e.target.closest(".ccard[data-cid]");
   if (c) { const i = tcardList.findIndex(x => x.id === c.dataset.cid); if (i >= 0) { cardShown = tcardList; openCard(i); } return; }
   if (e.target.closest("#tcardAll")) {
     const k = tcardKey, d = detailCache.get(k);
-    cardQ = tcardList[0]?.collName || d?.title || d?.name || ""; cardOpt.miss = false; cardOpt.wall = false;
-    document.querySelectorAll("dialog[open]").forEach(x => x.close());
-    state.view = "people"; state.pcards = true; renderNav(); loadView(true);
+    cardsOf(tcardList[0]?.collName || d?.title || d?.name || "");
   }
 });
 $("#cardDlg").addEventListener("close", () => { if (state.view === "people" && state.pcards) renderCardList(); });
@@ -6352,6 +6387,7 @@ function renderPerson() {
       <label class="tog" data-help="Titel ausblenden, die du schon gesehen hast – gilt für alle Personen"><input type="checkbox" data-cact="unseentoggle" ${unseen ? "checked" : ""}> 🙈 nur Ungesehene</label>
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
+      ${(personState.nc ||= cardList().filter(c => c.pid === p.id).length) ? `<button class="small" data-cact="pcards" data-help="Alle deine Sammelkarten von dieser Person" aria-label="Sammelkarten">🃏 ${personState.nc}</button>` : ""}
       <div class="prow">
       <button class="small" data-cact="solar" data-help="Sonnensystem: die Person als Sonne, ihre Titel an Fäden">${wz(0)} Sonnensystem</button>
       <button class="small" data-cact="path" data-help="Entdeckungspfad: von dieser Person aus weitertippen">🧵 Pfad</button>
@@ -6384,6 +6420,7 @@ $("#credDlg").addEventListener("click", e => {
       personState.career = !personState.career; renderPerson(); const cb = $("#careerBox"); if (!cb || !fxOn("draw")) break;
       cb.style.overflow = "hidden"; cb.animate([{ height: "0px" }, { height: cb.offsetHeight + "px" }], { duration: 320, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => (cb.style.overflow = ""); drawCurve(cb.querySelector("svg")); break; }
     case "path": { const p = personState.p; openPath({ kind: "p", id: p.id, name: p.name, img: p.profile_path }); break; }
+    case "pcards": cardsOf(personState.p.name); break;
     case "solar": { const p = personState.p; openSolar({ kind: "person", id: p.id, name: p.name, img: p.profile_path }); break; }
     case "csrc": {   // 4.13: Antippen schaltet weiter TMDB → IMDb → 🍅, gilt für alle Personen
       if (!getOmdb()) { crMenu(b); break; }
@@ -8471,22 +8508,22 @@ function crVal(k, src) {
   if (src === "imdb") { const v = parseFloat(o.imdbRating); return isNaN(v) ? null : v; }
   const v = parseInt(o.Ratings?.find(x => x.Source === "Rotten Tomatoes")?.Value, 10); return isNaN(v) ? null : v;
 }
-let crLoading = null;
+let crLoading = null, crP = null;
 async function careerLoad(pid, all) {
   if (crLoading === pid || crOmdbLimit()) return; crLoading = pid;
   const open = all.filter(q => !crResolved(q.k)).sort((a, b) => b.c - a.c), todo = open.slice(0, 80);
   open.slice(80).forEach(q => crTried.add(q.k));   // höchstens 80 Abfragen pro Person – Rest bleibt ohne Wert
-  let done = 0; const pname = personState.p?.name || "Person";
+  let done = 0; const pname = personState.p?.name || "Person", say = () => { const el = $("#crProg"); crP = { pid, done, n: todo.length }; if (el && personState.p?.id === pid) { el.textContent = `${done} von ${todo.length}`; $("#crBar")?.style.setProperty("--p", done / Math.max(1, todo.length) * 100 + "%"); } }; say();
   await pool(todo, 4, async q => {
     try {
       const [t, id] = q.k.split(":");
       if (!(q.k in imdbIdMap)) { const r = await tmdb(`/${t}/${id}/external_ids`).catch(() => null); imdbIdMap[q.k] = r?.imdb_id || ""; }
       if (imdbIdMap[q.k] && !crOmdbLimit()) await omdbData(imdbIdMap[q.k], "📈 Karriere: " + pname).catch(() => {});
-    } finally { crTried.add(q.k); done++; const el = $("#crProg"); if (el) el.textContent = `lade ${done} / ${todo.length} …`; }
+    } finally { crTried.add(q.k); done++; say(); }
   });
   try { store.set("su_imdbids", imdbIdMap); } catch {}
-  crLoading = null;
-  if (personState.p?.id === pid && personState.career) crRerender();
+  if (crLoading === pid) crLoading = null;
+  if (personState.p?.id === pid && personState.career) { crRerender(); if (fxOn("draw")) drawCurve($("#careerBox svg")); }
 }
 function crRerender() { const b = $("#careerBox"); if (b) b.innerHTML = careerHTML(); }
 function crMenu(anchor) {
@@ -8530,8 +8567,9 @@ function careerHTML() {
     nMiss = all.length - pts.length;
   }
   const srcBtn = `<button class="small crsrc ${src}" data-cact="csrc" data-help="Antippen wechselt die Bewertung: TMDB → IMDb → 🍅 Rotten Tomatoes. Gilt dann für alle Personen. Lange auf die Kurve drücken = Auswahl mit Erklärung.">${{ tmdb: `<small>TMDB</small>`, imdb: `<small>IMDb</small>`, rt: "🍅" }[src]} ⟳</button>`;
-  const loadNote = loading ? ` <span class="note">Bewertungen <span id="crProg">lade …</span></span>` : "";
-  if (pts.length < 3) return `<div class="cleg">${srcBtn}${loadNote}</div><div class="help">${loading ? "Sobald die Werte da sind, erscheint die Kurve." : src === "tmdb" ? "Zu wenige bewertete Titel für eine Karriere-Kurve." : `Zu wenige Titel mit ${CR_SRC[src][1]}-Wert.${crOmdbLimit() ? " OMDb-Tageslimit erreicht – morgen wieder." : ""}`}</div>`;
+  if (loading) { const x = crP?.pid === p.id && crLoading === p.id ? crP : null; return `<div class="cleg">${srcBtn}</div><div class="crw"><span class="note">${CR_SRC[src][1]}-Werte werden geholt: <span id="crProg">${x ? `${x.done} von ${x.n}` : "…"}</span></span><i id="crBar" style="--p:${x ? x.done / Math.max(1, x.n) * 100 : 0}%"></i></div>`; }   // erst die ganze Kurve zeigen, keine halbe
+  const loadNote = "";
+  if (pts.length < 3) return `<div class="cleg">${srcBtn}${loadNote}</div><div class="help">${src === "tmdb" ? "Zu wenige bewertete Titel für eine Karriere-Kurve." : `Zu wenige Titel mit ${CR_SRC[src][1]}-Wert.${crOmdbLimit() ? " OMDb-Tageslimit erreicht – morgen wieder." : ""}`}</div>`;
   const W = 340, H = 190, L = 24, R = 8, T = 10, B = 20;
   const y0 = Math.floor(pts[0].y), y1 = Math.max(y0 + 1, Math.ceil(pts[pts.length - 1].y + .01));
   const rt = src === "rt", vlo = Math.min(...pts.map(q => q.v)), vhi = Math.max(...pts.map(q => q.v));
@@ -12477,7 +12515,8 @@ function labTog(l) {
   const n = i.nextSibling; if (!i.dataset.e && n?.nodeType === 3) { const m = /^\s*(🌐|🙈)\s*/u.exec(n.data); if (m) { i.dataset.e = m[1]; const s = document.createElement("span"); s.className = "eg"; s.textContent = m[0]; n.data = n.data.slice(m[0].length); n.before(s); } }
   if (LAB_T.sw && Date.now() - LAB_T.swT < 900 && LAB_T.sw === l.textContent && i !== LAB_T.el) { i.classList.add("swin"); LAB_T.sw = ""; }
 }
-document.addEventListener("change", e => { const l = e.target.closest?.("label.tog"); if (l) Object.assign(LAB_T, { sw: l.textContent, swT: Date.now(), el: e.target }); }, true);
+// click statt change: manche Listen zeichnen schon beim Klick neu, dann käme change zu spät
+document.addEventListener("click", e => { const l = e.target.matches?.("input[type=checkbox]") && e.target.closest("label.tog"); if (l) Object.assign(LAB_T, { sw: l.textContent, swT: Date.now(), el: e.target }); }, true);
 // 📊 Säulen wachsen, wenn sie zum ersten Mal zu sehen sind
 const colIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; colIO.unobserve(e.target);
@@ -13300,6 +13339,13 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.31": ["🔍 Einstellungen mit Suche: „Farbe“, „Import“ oder auch „backup“ tippen und gleich dort umschalten",
+           "🗂 Einstellungen in sieben Gruppen. Es fehlt nichts, der Import hat jetzt einen eigenen Platz unter 💾 Daten",
+           "🎚 Umfang der App: Einfach, Normal oder Eigene, ganz oben in ⚙",
+           "🃏 Bei Personen führt ein kleiner Knopf zu allen ihren Sammelkarten",
+           "📈 Karriere-Kurve mit IMDb oder 🍅: erst ein Ladebalken, dann die ganze Kurve",
+           "ℹ️ Kurzer Hinweis, wenn 250 oder 750 der 1000 IMDb-Abfragen am Tag verbraucht sind",
+           "🌍 Weltkugel und Affe kugeln beim Umschalten"],
   "4.30": ["📑 Blättern im Titel-Fenster: Mit ‹ › oben rechts zum nächsten Titel der Liste. Zurück führt direkt zur Liste",
            "📖 Was bisher geschah: die letzten gesehenen Folgen mit Bild und Text, nach drei Wochen Pause gleich oben im Titel",
            "🏁 Staffel ist komplett: Meldung unter 🔔, wenn das Finale erschienen ist, und Hinweis bei „Weiterschauen“",
@@ -14167,7 +14213,7 @@ const GO = {
   cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
   stats: () => { state.view = "stats"; },
 };
-const GO_FN = { hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+const GO_FN = { omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev() };
@@ -14181,7 +14227,7 @@ function allAtGlanceHTML() {
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
-    ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
+    ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq")}${R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset")}${R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
@@ -14213,6 +14259,12 @@ function openHelp() {
       "<b>Abo-Check</b> – lohnt sich ein Monat bei einem Dienst, den du nicht hast?",
       "<b>Statistik</b> – geschaute Zeit, Lieblingsgenres, Bewertungen"]))}
     ${helpSec("🧭 Alles auf einen Blick", allAtGlanceHTML())}
+    ${helpSec("🍅 IMDb-Abfragen: 1000 am Tag", `<div id="omHelp">${ul([
+      "<b>Warum nur 1000?</b> IMDb- und Rotten-Tomatoes-Werte kommen von OMDb. Der kostenlose Schlüssel dort erlaubt 1000 Abfragen am Tag. TMDB und Wikidata haben kein solches Limit.",
+      "<b>Was kostet wie viel?</b> Einen Titel öffnen: 1. Karriere-Kurve mit IMDb oder 🍅: 1 pro Titel, höchstens 80 pro Person. Mit ★ TMDB kostet die Kurve nichts.",
+      "<b>Schon Geladenes ist gratis:</b> Jeder Wert bleibt gemerkt, normalerweise 30 Tage.",
+      "<b>Aufgebraucht?</b> Dann fehlen nur die IMDb-Werte bis zum nächsten Tag. Alles andere läuft weiter."])}
+      <div class="btnrow">${getOmdb() ? `<span class="note">Heute: ${omdbUse().n} von 1000</span>` : ""}<button class="small" data-go="omset">⚙ Kurve, Merkdauer &amp; Hinweis ändern</button><button class="small" data-go="omdev">🛠 Wofür heute?</button></div></div>`)}
     ${helpSec("🔣 Symbole", `<div class="symtab">
       <b>🔍</b><span>Titel oder Person suchen</span>
       <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
@@ -14495,6 +14547,80 @@ function renderDataInfo() {
     const el = $("#persistState"); if (el) el.textContent = p === true ? "✅ vom Browser zugesichert" : p === false ? "nicht zugesichert (normal bei Websites – Sichern hilft)" : "unbekannt";
   }).catch(() => {});
 }
+// 🔍 Suche in den Einstellungen: liest die vorhandenen Schalter, kennt auch englische und umgangssprachliche Wörter
+const setNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
+const SET_SYN = [["color", "colour", "farbe", "theme", "akzent"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
+  ["season", "saison", "weihnachten", "christmas", "halloween", "ostern", "easter", "advent"], ["kids", "kinder", "family", "familie"], ["haptic", "vibration", "vibrieren", "rumble"], ["cinema", "theater", "kino"], ["image", "picture", "photo", "foto", "bild"], ["storage", "speicher", "cache"], ["privacy", "datenschutz", "daten"], ["seen", "watched", "gesehen"], ["share", "teilen"], ["button", "knopf", "knopfe"], ["card", "karte", "sammelkarte"], ["icon", "symbol"], ["category", "kategorie", "genre"], ["splash", "startbild"], ["rating", "bewertung", "imdb", "tomatoes", "omdb"], ["account", "konto", "login", "anmelden"], ["sync", "abgleichen"], ["delete", "clear", "loschen", "leeren", "vergessen", "aufraumen"], ["mobile", "datensparen", "datenvolumen", "volumen"], ["help", "hilfe", "erklartexte", "erklarung"], ["simple", "einfach", "ubersichtlich"], ["next", "blattern", "swipe", "wischen"], ["developer", "entwickler", "debug"], ["slow", "langsam", "bewegung reduzieren"], ["sound", "ton", "vibration"]];
+const SET = { hits: [], t: null };
+const setText = el => { const c = el.cloneNode(true); c.querySelectorAll("select, .note, small, input").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
+function setIndex() {
+  const out = [];
+  document.querySelectorAll("#settings .sset").forEach(sec => {
+    const sum = setText(sec.querySelector("summary")), path = setText(sec.closest(".sgrp").querySelector("summary > span")) + " › " + sum; out.push({ el: sec, t: sum, path: setText(sec.closest(".sgrp").querySelector("summary > span")), sec: "", h: sec.id === "secProv" ? "netflix disney prime wow sky joyn" : sec.id === "secImport" ? "letterboxd imdb trakt netflix" : "" });
+    sec.querySelectorAll("label.tog, button, h3, details > summary").forEach(el => {
+      if (el === sec.querySelector("summary") || el.closest("#provList, #catManage, #langPick, #gcols, #stReport, #syncBody, #accentPick, #cpList, #dataInfo") || el.matches("label button")) return;
+      const t = setText(el); if (t.replace(/\P{L}/gu, "").length < 3) return; const nx = el.nextElementSibling;
+      const inp = el.matches("label") && el.querySelector("input[type=checkbox]"), kopf = el.closest(".fxst")?.querySelector("b")?.textContent || (el.dataset.btn ? "Knopf im Titel-Fenster" : el.dataset.glade ? "Startbild ansehen" : "");
+      out.push({ el, inp, t: kopf ? `${kopf}: ${t}` : t, path, sec: sum, h: (el.dataset.help || "") + " " + (el.querySelector(".note")?.textContent || "") + " " + (nx?.matches(".help") ? nx.textContent : "") });
+    });
+  });
+  return out;
+}
+function setScore(x, tok) {
+  let sum = 0; const T = setNorm(x.t + (x.el.matches(".sset") ? " " + x.h : "")), P = setNorm(x.sec), H = setNorm(x.h), at = (h, q) => h.startsWith(q) || h.includes(" " + q);
+  for (const q of tok) {
+    let v = at(T, q) ? 12 : q.length > 2 && T.includes(q) ? 8 : at(P, q) ? 4 : q.length > 2 && H.includes(q) ? 3 : 0;
+    if (!v && q.length > 2) { const syn = SET_SYN.filter(g => g.some(w => w.startsWith(q) || (w.length > 3 && q.startsWith(w)))).flat(); if (syn.some(w => at(T, w) || (w.length > 4 && T.includes(w)))) v = 6; else if (syn.some(w => at(P, w))) v = 2; else if (syn.some(w => w.length > 4 && H.includes(w))) v = 1; }
+    if (!v) return 0; sum += v;
+  }
+  return sum + (x.el.matches(".sset") ? 1 : 0);
+}
+function setSearch() {
+  const tok = setNorm($("#setQ").value).split(" ").filter(x => x.length > 1), on = tok.length > 0, B = $("#setHits"); B.hidden = !on; $("#setMode").hidden = $("#setGrps").hidden = on; if (!on) { B.innerHTML = ""; SET.hits = []; return; }
+  const rank = l => l.map(x => [x, setScore(x, tok)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]); SET.hits = rank(setIndex()).slice(0, 25);
+  const tp = document.createElement("template"); tp.innerHTML = allAtGlanceHTML(); const fn = rank([...tp.content.querySelectorAll("[data-go]")].filter(b => !/^(look|store|backup|lang)$|set$/.test(b.dataset.go)).map(b => { const s = b.previousElementSibling, sm = s.querySelector("small"); return { el: b, go: b.dataset.go, t: setText(s), h: sm?.textContent || "", sec: "" }; })).slice(0, 6);
+  B.innerHTML = SET.hits.map((x, i) => `<div class="shit">${x.inp ? `<label class="tog"><input type="checkbox" data-sm="${i}"${x.inp.checked ? " checked" : ""}${x.inp.disabled ? " disabled" : ""}> ${esc(x.t)}</label>` : `<span>${esc(x.t)}</span>`}<small>${esc(x.path)}</small><button class="small" data-sz="${i}">zeigen ›</button></div>`).join("")
+    + (fn.length ? `<div class="shith">In der App</div>` + fn.map(x => `<div class="shit"><span>${esc(x.t)}</span><small>${esc(x.h)}</small><button class="small" data-sgo="${esc(x.go)}">hinbringen ›</button></div>`).join("") : "")
+    || `<div class="help">Nichts gefunden. Versuch ein kürzeres Wort, z. B. „Farbe“ oder „Import“.</div>`;
+}
+function setShow(el) {
+  $("#setQ").value = ""; setSearch(); $$("#settings details.sset, #settings details.sgrp").forEach(d => (d.open = false));
+  for (let d = el.closest("details"); d; d = d.parentElement?.closest("details")) d.open = true;
+  setTimeout(() => { el.scrollIntoView({ block: el.matches(".sset") ? "start" : "center" }); el.classList.remove("sfind"); void el.offsetWidth; el.classList.add("sfind"); setTimeout(() => el.classList.remove("sfind"), 1900); }, 60);
+}
+$("#setQ").addEventListener("input", () => { clearTimeout(SET.t); SET.t = setTimeout(setSearch, 90); });
+$("#setQ").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); clearTimeout(SET.t); setSearch(); e.target.blur(); } });
+$("#setHits").addEventListener("click", e => {
+  const b = e.target.closest("[data-sz]"); if (b) { setShow(SET.hits[b.dataset.sz].el); return; }
+  const g = e.target.closest("[data-sgo]")?.dataset.sgo; if (g) { $("#settings").close(); if (GO[g]) { GO[g](); renderNav(); loadView(true); scrollTo({ top: 0 }); } else GO_FN[g]?.(); }
+});
+$("#setHits").addEventListener("change", e => { const i = e.target.dataset.sm; if (i == null) return; e.stopPropagation(); SET.hits[i].inp.click(); setTimeout(() => { if ($("#setQ").value) setSearch(); }, 120); });
+$("#settings").addEventListener("toggle", e => { if (e.target.open && e.target.matches?.(".sset")) { const g = e.target.closest(".sgrp"); if (g && !g.open) g.open = true; } }, true);
+// 🎚 Umfang: Einfach · Normal · Eigene. Stellt nur vorhandene Schalter, gelöscht wird nichts. optsMine merkt sich die eigene Auswahl
+const MODE_ON = ["expDoors", "expFeel", "expAlch", "expStrm", "expColq"], MODE_BTN = new Set(["coll", "recs", "career", "pcards"]);
+const modeNow = () => ({ ...Object.fromEntries(MODE_ON.map(k => [k, state.opts[k] !== false])), tidy: tidy(), btns: Object.fromEntries(BTNS.map(b => [b[0], btnOn(b)])) });
+const modeOf = m => ({ ...Object.fromEntries(MODE_ON.map(k => [k, m === "normal"])), tidy: m === "easy", btns: Object.fromEntries(BTNS.map(b => [b[0], m === "normal" ? !!b[3] : MODE_BTN.has(b[0])])) });
+const appMode = () => { const n = JSON.stringify(modeNow()); return ["normal", "easy"].find(m => JSON.stringify(modeOf(m)) === n) || "mine"; };
+function modePut(o) { MODE_ON.forEach(k => (state.opts[k] = o[k] !== false)); state.opts.tidy = !!o.tidy; state.opts.btns = { ...(o.btns || {}) }; saveOpts(); applyBtns(); renderNav(); renderLook(); $("#optTidy").checked = tidy(); $("#optColq").checked = state.opts.expColq !== false; renderMode(); if (state.view === "stats") loadView(false); }
+function setMode(m) {
+  const was = appMode(), alt = modeNow(); if (m === was) return; if (was === "mine") state.opts.optsMine = alt; if (m === "mine" && !state.opts.optsMine) return;
+  modePut(m === "mine" ? state.opts.optsMine : modeOf(m)); toastUndo(`🎚 Umfang: ${{ easy: "Einfach", normal: "Normal", mine: "Eigene" }[m]}`, () => modePut(alt));
+}
+function renderMode() {
+  const m = appMode(); $("#setMode").innerHTML = `<div class="smode"><b>🎚 Umfang der App</b><div class="segs">${[["easy", "Einfach"], ["normal", "Normal"], ["mine", "Eigene"]].map(([k, l]) => `<button data-mode="${k}" class="${m === k ? "on" : ""}"${k === "mine" && m !== "mine" && !state.opts.optsMine ? " disabled" : ""}>${l}</button>`).join("")}</div><span class="note">${{ easy: "Weniger Knöpfe im Titel- und Personen-Fenster, keine Experimente, dafür eine Umschaltleiste. Alles lässt sich einzeln wieder einschalten.", normal: "Alles da, so wie die App gedacht ist.", mine: "Deine eigene Auswahl. Sie bleibt gemerkt, auch wenn du die anderen ausprobierst." }[m]}</span></div>`;
+}
+$("#setMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) { buzz(8); setMode(b.dataset.mode); } });
+["change", "click"].forEach(ev => $("#settings").addEventListener(ev, e => { if (e.target.closest("#secExp, #secTidy, #btnChips, #setHits")) setTimeout(renderMode, 0); }));
+// 🍅 Hinweis auf den Tagesverbrauch der IMDb-Abfragen
+$("#optOmNote").addEventListener("change", e => { state.opts.omNote = e.target.checked; saveOpts(); });
+function omdbNote() {
+  if (state.opts.omNote === false) return; document.getElementById("omNote")?.remove(); const n = omdbUse().n, el = document.createElement("div"), top = topDialog(); el.id = "omNote"; el.setAttribute("role", "status");
+  el.innerHTML = `ℹ️ <b>Nur zur Info:</b> Heute sind schon <b>${n} von 1000</b> IMDb-Abfragen verbraucht. Keine Sorge, du hast noch ${Math.max(0, 1000 - n)}.<div class="btnrow"><button class="small" data-om="info">Was verbraucht das?</button><button class="small on" data-om="ok">Alles klar</button></div>`;
+  (top || document.body).append(el); top?.addEventListener("close", () => { if (el.isConnected) (topDialog() || document.body).append(el); }, { once: true });
+  if (motionOn()) el.animate([{ transform: "translateY(30px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+  el.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-om]"); if (!b) return; el.remove(); if (b.dataset.om === "info") omdbHelp(); });
+}
+function omdbHelp() { openHelp(); const d = $("#omHelp")?.closest("details"); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); } }
 async function openSettings(section) {
   $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
   $("#omdbInput").value = getOmdb();
@@ -14508,11 +14634,12 @@ async function openSettings(section) {
   dialogSelection = [...(state.selected || [])];
   provSnap = null; $("#provFilter").value = "";
   const noKey = !getKey();
-  $$("#settings details.sset").forEach(d => (d.open = false));
-  $("#secKey").open = noKey;
-  $("#secProv").open = noKey || !(state.selected || []).length;
+  $("#setQ").value = ""; setSearch(); renderMode(); $("#optOmNote").checked = state.opts.omNote !== false;
+  $$("#settings details.sset, #settings details.sgrp").forEach(d => (d.open = false));
+  $("#secKey").open = $("#grpKey").open = noKey;
+  $("#secProv").open = noKey || !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
   if (typeof section !== "string") section = null;
-  if (section && $(section)) $(section).open = true;
+  if (section && $(section)) { $(section).open = true; const g = $(section).closest(".sgrp"); if (g) g.open = true; }
   $("#settings").showModal();
   if (section && $(section)) setTimeout(() => $(section).scrollIntoView({ block: "start" }), 50);
   await showProvidersInDialog();
