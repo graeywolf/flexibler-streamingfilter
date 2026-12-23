@@ -18,7 +18,7 @@ const { start, check, finish, OUT } = require('./lib'); const path = require('pa
     const b = document.createElement('div'); b.id = 'pr'; b.style.cssText = 'position:fixed;inset:0;z-index:99;background:#111;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start';
     for (const P of [TV, PC]) for (const k in P) { const c = document.createElement('canvas'); c.width = 320; c.height = 180; c.style.width = '100%'; P[k](c.getContext('2d'), 3.2, 320, 180); b.append(c); } $('#roomDlg').append(b);
   }); await shot('programme');
-  check('je acht Programme', await page.evaluate(() => { const n = $$('#pr canvas').length; $('#pr').remove(); return n === 16; }));
+  check('über hundert Programme zeichnen', await page.evaluate(() => { const n = $$('#pr canvas').length; $('#pr').remove(); return n >= 100; }));
   check('läuft nur bei offenem Raum', await page.evaluate(async () => { $('#roomDlg').close(); await new Promise(r => setTimeout(r, 200)); let n = 0; const k = SCR.tv.k, o = TV[k]; TV[k] = (...x) => { n++; o(...x); }; await new Promise(r => setTimeout(r, 400)); TV[k] = o; return n === 0; }));
   check('öffnet immer oben', await page.evaluate(() => { openRoom('r'); $('#roomBody').scrollTo({ top: 400, behavior: 'instant' }); const u = $('#roomBody').scrollTop; $('#roomDlg').close(); openRoom('r'); const o = $('#roomBody').scrollTop; $('#roomDlg').close(); return u > 100 && o === 0; }));
   // ---- Begleiter
