@@ -75,7 +75,6 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 61 | live (4.21) | 🎨 Farbsuche mit Pixel-Feld | tests/lauf6.test.js |
 | 62 | entfernt (4.23, Besitzer) | 🏛 Kinofoyer beim Öffnen (Besitzer testet, evtl. wieder raus) | tests/lauf6.test.js |
 | 63 | live (4.21) | 🌿 Rezeptbuch: Öffnen und Eintragen getrennt, Entfernen sichtbar | tests/lauf5.test.js |
-| 64 | später (Besitzer) | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Besitzer entscheidet |
 | 65 | live (4.22) | 🌌 Titel-Universum: alle gesehenen Titel statt 60/120 (höchstens 600) | gemessen mit 259 Titeln |
 | 66 | live (4.22) | ⚔️ Film-Duell: Merkliste und Arten vorauswählen, Teilnehmerzahl | – |
 | 67 | live (4.22) | 🌫 Szenen-Strom: 👁 gesehen, ganzes Bild und quer | – |
@@ -92,8 +91,27 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 78 | live 4.26 | 🎬 Filmklappe auch im Titel-Fenster (Bewegungs-Labor 5, Nr. 8) | – |
 | 79 | live 4.27 | 🪄 Bewegungs-Labor 5, Gruppe 1 und 2: Lade-Sätze, Ladekreis, Bildpunkte, Auge, Figuren, Nichts gefunden, Meldungen, Karriere-Kurve, Säulen, Heatmap, Fortschritt, Schalter, Weltraum-Zeichen, Aufklapper, Augen je Reiter | – |
 | 80 | live 4.28 | 🪄 Bewegungs-Labor 5, Rest: Fenster kennt seinen Knopf, Planeten mit Gefühl, Pfeil nach oben, Faden im Pfad | – |
-| 81 | nur notiert | 🧸 **Süße Übergänge auflisten** und gemeinsam entscheiden: zuschaltbarer Süß-/Kinder-Modus, oder süße Animationen nur bei Genre Kinder/Familie und sonst eher nicht | – |
-| 82 | nur notiert | 🎭 **Genre-Animationen:** jedes oder die beliebtesten Genres bekommen eigene Animationen (baut auf #81 auf) | – |
+
+## Lauf 7 (Wünsche des Besitzers, Start erst mit Zeitbudget; nur Beta)
+
+Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schaltet Bewegungen ab, jede Funktion bleibt erhalten, kein Schnee, nichts läuft dauerhaft.
+
+| # | Status | Punkt | Abnahme-Kriterium |
+|---|---|---|---|
+| 83 | bereit | 🔧 **Prüflauf:** Fehler suchen; messen, was die Animationen auf einem langsamen Handy kosten (CPU gedrosselt); wackelige Tests festigen (lauf7 unter Last) | Liste der Funde mit Messwerten vorher/nachher; klare Fehler behoben und mit Test abgesichert; keine Funktion entfernt |
+| 84 | bereit | 🎛 **Animations-Stil:** eine Auswahl über allen Einzelschaltern: Clean (nur ruhige Übergänge) / Verspielt (heutiger Stand) / Eigene Auswahl. Einzelschalter bleiben darunter und lassen sich weiter anpassen | Umschalten setzt alle Einzelschalter passend; wer einen Schalter ändert, landet bei „Eigene Auswahl“; bisherige Einstellungen bleiben beim Update unverändert |
+| 81 | bereit | 🧸 **Kindermodus** mit Schalter: aus / nur bei Kinder & Familie / immer. „Nur bei“ gilt nur im jeweiligen Bereich: Titel-Fenster eines Familientitels, oder Liste mit Genre-Filter Familie bzw. Kinder (nicht Animation). Inhalt: Gesichter auf Planeten beim Ziehen (heute immer an, auf der Sonne bleibt das Gesicht immer) und neu aus Bewegungs-Labor 5: 🐛 Raupe als Folgen-Fortschritt, 🚀 Rakete statt Pfeil nach oben, 🍞 Meldung als Toastbrot, Säulen mit Gesichtern, Filmklappe mit Gesicht, Heatmap-Kästchen hüpfen | Alle drei Stufen geprüft; außerhalb des Bereichs kein Unterschied zu heute; Standard „nur bei Kinder & Familie“ (Annahme, Besitzer kann ändern) |
+| 85 | bereit | 🎭 **Figuren mit Film-Look** für Personen ohne Foto: eigene, frei erfundene Filmtypen (z. B. Detektiv, Cowboy, Astronautin, Pirat, Vampir, Regisseurin, Superheld, Ritterin). Keine echten Figuren, keine Marken | Mindestens 8 Typen, je Person immer derselbe; auch klein gut erkennbar; Vergleichsbild alt/neu |
+| 82 | bereit (nur Entwürfe) | 🎭 **Genre-Animationen:** Entwürfe für 6 Genres (Horror, Sci-Fi, Krimi, Romantik, Fantasy, Western), nur im Bereich des Genres (Titel-Fenster, gefilterte Liste) | Testseite außerhalb der App und Video; Besitzer wählt aus |
+| 86 | bereit (nur Entwürfe) | 🎃 **Saison-Schmuck nur auf Entdecken:** Lichterkette im Advent, Fledermäuse fliegen an Halloween selten vorbei, Luftschlangen an Fasching, evtl. Silvester und Ostern | Testseite und Video mit Datumsschalter; selten und kurz, Knöpfe bleiben frei; später abschaltbar |
+| 36 | bereit | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
+| 64 | nur gemeinsam mit dem Besitzer | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
+| 87 | vorschlag | 📶 **Schlechtes Netz:** Was passiert offline oder bei langsamer Verbindung? Hängende Ansichten finden und beheben | Jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
+| 88 | vorschlag | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
+| 89 | vorschlag | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
+| 90 | vorschlag | ✏️ **Texte-Durchgang:** Erklärtexte und Meldungen kürzer und einheitlich | Liste alt/neu zum Abnicken, nichts ohne Freigabe geändert |
+| 91 | vorschlag | ⚡ **Schnellerer Start:** messen, was beim Öffnen bremst | Messwerte vorher/nachher, keine sichtbare Änderung |
+| 92 | vorschlag | 💡 **Neue Ideenrunde:** drei Agenten schlagen vor, ein vierter bewertet | Höchstens 8 Ideen mit Bewertung, nichts gebaut |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
@@ -103,7 +121,6 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 33 | live (4.20) | 🪝 **Teilen-Fänger:** in Netflix, YouTube oder Chat „Teilen → Streamingfilter“ öffnet den Titel zum Merken | 5/3/3/M – am Handy testen, was die Apps mitschicken |
 | 34 | live (4.20) | 🌫 **Szenen-Strom:** bildschirmfüllende Szenenbilder ohne Titel, hochwischen = nächstes, halten = Titel lüften | 3/5/3/L – Datenverbrauch |
 | 35 | abgelehnt (Besitzer) | 🔮 **Weissagung:** App sagt deine Sterne versiegelt voraus, nach dem Bewerten Auflösung und Trefferquote (offene Formel) | 3/5/3/M |
-| 36 | später, aktuell nicht relevant | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | 4/4/2/M |
 | 37 | wichtig, komplex – nur gemeinsam mit dem Besitzer | 🧩 **Titel-Fenster aufräumen:** Knöpfe in Gruppen (Leute, Weiter entdecken, Folgen), nur im 🧭 Übersichtlich-Modus | 4/2/4/M |
 | 38 | vorschlag (KI) | 🎛 **Entdecken mit weniger Knopfreihen,** nur im 🧭 Übersichtlich-Modus | 4/1/4/M |
 | 39 | live (4.20) | 🃏 **Sammelkarten mit dem Finger blättern** | 3/4/3/M |
