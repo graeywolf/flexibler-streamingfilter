@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.37 – Aufgeräumt
+- **⚙ Einstellungen ohne „Speichern“:** Jeder Haken gilt sofort, die Liste dahinter lädt einmal beim Schließen neu. TMDB- und OMDb-Schlüssel haben einen eigenen Knopf „Prüfen & übernehmen“. Der alte Schlüssel bleibt, bis der neue funktioniert. Beim ersten Start führt „Fertig, los geht’s“ weiter.
+- **👁 Gesehen:** 🏷 klappt die Kategorien auf, ☑ die Serien mit offenen Folgen. Eine gewählte Kategorie bleibt unter der Sortierung sichtbar.
+- **📊 Statistik:** Universum, Nebelkarte, Handschrift und Waage als ruhige Kästen mit farbiger Kante, „Dein Jahr“ bleibt bunt.
+- **🃏 Sammelkarten:** Sortierung als eine Auswahl, Erklärung hinter ⓘ.
+- **📅 Originaljahr** überall statt des deutschen Starts. Schon Gemerktes wird beim Öffnen berichtigt.
+- **🎟 Kinokarte** beim Abhaken entfernt, das Auge bleibt (geschlossen jetzt mit hängendem Lid).
+- **Behoben:** Durchschnitt mit Komma (4,1 statt 41), Schalter „Tage dabei“, abgeschnittener fünfter Stern, lachende Sterne bei falschen Titeln, widersprüchlicher Lücken-Text in der Zeitleiste.
+- **Kleinkram:** Schalter in ⚙ gleich breit, Bewertungen mit Komma, „(Stimme)“ statt „(voice)“, „Science Fiction“ einheitlich, Erklärung zu Diensten nur zu dem, was da ist, eigene Warnung beim Trennen des TMDB-Kontos.
+
 ## v4.36 – Sicheres Löschen
 - **🗑 Überall gleich:** Ist noch etwas drin, kommt zuerst „Vorsicht, nicht leer!“ mit Anzahl und Beispielen. Danach den roten Knopf gedrückt halten. Gilt für eigene Listen (beide Wege), Haufen, Decks, eigene Kategorien, Neuigkeiten und „Nicht gesehen“.
 - **⚠️ Abschaltbar:** „Nicht nochmal anzeigen“ überspringt die Warnung, das Halten bleibt. Wieder an unter ⚙ → Bedienung → 🗑 Löschen.
