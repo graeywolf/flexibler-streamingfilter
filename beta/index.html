@@ -2496,7 +2496,7 @@ function toastRun(ms) { const t = $("#toast"); t.style.setProperty("--ms", ms + 
 // 4.15: Meldung mit „↶ Rückgängig“ – Meldung antippen nimmt die Aktion zurück
 function toastUndo(text, fn) {
   toast(text + " · ↶ antippen = rückgängig");
-  const t = $("#toast"); t._undo = fn; t.classList.add("undo");
+  const t = $("#toast"); t._undo = fn; t.classList.add("undo"); t.tabIndex = 0;
   toastRun(6000);
 }
 // 4.15: Meldung mit eigenem Knopf – nur der Knopf löst die Aktion aus
@@ -2506,6 +2506,9 @@ function toastAct(text, label, fn, ms = 8000) {
   b.className = "small tbtn"; b.textContent = label; b.onclick = e => { e.stopPropagation(); hideToast(); fn(); };
   t.append(" ", b); toastRun(ms);
 }
+// Hintergrund-Meldungen warten, bis die laufende weg ist – sonst wäre ein „↶ rückgängig“ zu früh verschwunden
+async function toastLater(fn) { for (let n = 0; n < 60 && toastOpen(); n++) await new Promise(r => setTimeout(r, 250)); fn(); }
+const undoOpen = () => toastOpen() && !!$("#toast")._undo;
 const toastOpen = () => { const t = $("#toast"); return toastTop ? t.matches(":popover-open") : !t.hidden; };
 // 📚 Nach „gesehen“: nächsten Teil der Reihe anbieten (erschienen, ungesehen, noch nicht gemerkt)
 async function offerNextPart(k) {
@@ -2527,6 +2530,7 @@ async function offerNextPart(k) {
     });
   } catch {}
 }
+$("#toast").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); e.currentTarget.click(); } });
 $("#toast").addEventListener("click", () => { const t = $("#toast"), fn = t._undo; if (!fn) return; t._undo = null; t.classList.remove("undo"); hideToast(); fn(); });
 function norm(r, type) {
   return {
@@ -2542,6 +2546,13 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const record = it => ({ type: it.type, id: it.id, title: it.title, year: it.year, poster: it.poster });
 // 📔 Tagebuch: jede Sichtung (Film oder Folge) mit Zeitpunkt – Grundlage für Heatmap & Rückblick
 let diary = store.get("sb_diary", []);
+function diaryOut(k) {   // 👁 zurückgenommen: der heutige Eintrag des Titels gehört mit weg (Folgen und Älteres bleiben)
+  const d = new Date().toDateString(); for (let i = diary.length - 1; i >= 0; i--) { const x = diary[i]; if (x.k === k && x.s == null && !x.imp && new Date(x.t).toDateString() === d) { diary.splice(i, 1); store.set("sb_diary", diary); return x; } } return null;
+}
+function unsee(k, text, after) {   // nicht mehr gesehen – mit ↶ kommen Sterne, Datum und Tagebuch zurück
+  const s0 = seen[k], back = s0.wasWatch && !watch[k]; if (back) { watch[k] = s0.wasWatch; saveWatch(); } delete seen[k]; const di = diaryOut(k); saveSeen();
+  toastUndo(text, () => { if (seen[k]) return; seen[k] = s0; if (back) { delete watch[k]; saveWatch(); } if (di) { diary.push(di); store.set("sb_diary", diary); } saveSeen(); updateCounts(); after?.(); refreshActs(k); });
+}
 function logDiary(k, extra = {}) { diary.push({ t: Date.now(), k, ...extra }); if (diary.length > 20000) diary = diary.slice(-20000); store.set("sb_diary", diary); }
 const itemCache = new Map();
 
@@ -2620,6 +2631,8 @@ function trailJump(i) {
   }, true);
 })();
 // ← in einem Fenster wirkt wie die Zurück-Taste
+document.addEventListener("cancel", e => { const d = e.target; if ((d.id === "detail" || d.id === "credDlg") && e.cancelable && dlgEntry && topDialog() === d) { e.preventDefault(); history.back(); } }, true);
+addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && topDialog()?.id === "gladeDlg") { e.preventDefault(); $("#gladeDlg").click(); } });
 function dlgBack(d) { if (dlgEntry && topDialog() === d) history.back(); else d.close(); }
 const origDlgClose = HTMLDialogElement.prototype.close;
 HTMLDialogElement.prototype.close = function (...a) { if (this.open) try { dlgHome(this); } catch {} return origDlgClose.apply(this, a); };
@@ -4334,6 +4347,7 @@ async function openDetail(type, id) {
     tintDetail(keyOf(type, id), d.poster_path);
     loadDetailExtras(type, d, prov);
   } catch (e) {
+    if (detailKey !== k0) return;
     $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button></div><div class="dbody"><p>${esc(errorText(e))}</p></div>`;
   }
 }
@@ -4682,16 +4696,16 @@ $("#detail").addEventListener("click", e => {
       if (watch[k]) delete watch[k];
       else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
       saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); refreshActs(k); if (watch[k]) { animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
-      if (!watch[k] && w0?.memo) memoUndo(k, w0); break; }
+      if (!watch[k] && w0) memoUndo(k, w0); break; }
     case "seen":
-      if (seen[k]) { if (seen[k].wasWatch && !watch[k]) { watch[k] = seen[k].wasWatch; saveWatch(); } delete seen[k]; }
+      if (seen[k]) { unsee(k, "Nicht mehr als gesehen markiert", () => { dirty = true; }); dirty = true; refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink"); break; }
       else {
         const d = detailCache.get(k);
         seen[k] = { ...record(it), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(it.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
         if (it.type === "movie") { logDiary(k); if (fxOn("auge") && fxOn("ticket")) setTimeout(() => { if (seen[k]) ticket(it); }, 620); else ticket(it); }   // erst das Auge, dann die Karte
         delete watch[k]; saveWatch();
       }
-      saveSeen(); dirty = true; toast(seen[k] ? "👁 Als gesehen markiert – jetzt Sterne vergeben" : "Nicht mehr als gesehen markiert"); refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
+      saveSeen(); dirty = true; toast("👁 Als gesehen markiert – jetzt Sterne vergeben"); refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
       if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
       if (seen[k]) { seenMilestone(); offerNextPart(k); } break;
     case "trailer": {
@@ -4861,7 +4875,7 @@ $("#qaRes").addEventListener("click", e => {
   const sn = e.target.closest(".qasn");
   if (sn) {
     const k = sn.dataset.qs, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
-    if (seen[k]) { if (seen[k].wasWatch && !watch[k]) { watch[k] = seen[k].wasWatch; saveWatch(); } delete seen[k]; QA.dirty = true; saveSeen(); toast("Nicht mehr als gesehen markiert", sn); qaMarkStars(); return; }
+    if (seen[k]) { if (seen[k].wasWatch && !watch[k]) { watch[k] = seen[k].wasWatch; saveWatch(); } delete seen[k]; diaryOut(k); QA.dirty = true; saveSeen(); toast("Nicht mehr als gesehen markiert", sn); qaMarkStars(); return; }
     markSeenQuick(it); saveSeen(); saveWatch(); qaMarkStars(); buzz(10);
     toast(`👁 Gesehen${it.type === "movie" ? "" : ""} – nicht mehr auf der Merkliste`, sn);
     if (fx("bounce") && !isRM()) sn.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], { duration: 350 });
@@ -5364,7 +5378,7 @@ async function cardCheck(show) {
       if (fresh.length || holo.length) {
         const txt = [fresh.length ? (fresh.length === 1 ? `🃏 Neue Karte: ${fresh[0].char} (${fresh[0].name})` : `🃏 ${fresh.length} neue Karten: ${nm(fresh)}`) : "",
           holo.length ? `✨ Holo: ${nm(holo)}` : ""].filter(Boolean).join(" · ");
-        if (fx("pack")) { packQ = [...new Set([...packQ, ...fresh, ...holo].map(c => c.id || c))].slice(-200); store.set("sb_pack", packQ); packBar(); toastAct(txt, "🎴 Aufreißen", () => openPack()); } else toast(txt);
+        if (fx("pack")) { packQ = [...new Set([...packQ, ...fresh, ...holo].map(c => c.id || c))].slice(-200); store.set("sb_pack", packQ); packBar(); toastLater(() => { if (packQ.length) toastAct(txt, "🎴 Aufreißen", () => openPack()); }); } else toastLater(() => toast(txt));
         buzz?.(20);
       }
     }
@@ -6038,7 +6052,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         if (type === "tv") titleDetails("tv", id).then(dd => askAllEps(k, dd, true)).catch(() => {});
         else seenMilestone?.();
       }
-      if (a === "unseen") { if (seen[k].wasWatch && !watch[k]) { watch[k] = seen[k].wasWatch; saveWatch(); } delete seen[k]; saveSeen(); toast(`${title}: nicht mehr gesehen`, c); }
+      if (a === "unseen") unsee(k, `${title}: nicht mehr gesehen`, () => $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))));
       if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen", c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
@@ -6201,7 +6215,7 @@ const personTile = p => `<div class="person" data-pid="${p.id}"><div class="ph" 
 const deptName = d => ({ Acting: "Schauspiel", Directing: "Regie", Writing: "Drehbuch", Production: "Produktion", Sound: "Musik", Camera: "Kamera", Editing: "Schnitt", Art: "Ausstattung", Creator: "Serienschöpfer" }[d] || d || "");
 async function openCredits() {
   const [type, id] = detailKey.split(":");
-  credStack = []; trailCred = null;
+  credStack = []; trailCred = null; personRun++;
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
   $("#credDlg").showModal();
   try {
@@ -6231,19 +6245,19 @@ async function openCredits() {
 // Einen Schritt zurück innerhalb des Mitwirkenden-Fensters; false = nichts mehr zurück
 function credBack() {
   const prev = credStack.pop();
-  if (!prev) return false;
+  if (!prev) return false; personRun++;
   if (trail[trail.length - 1]?.d === "credDlg") trail.pop();
   { const l = trail[trail.length - 1]; trailCred = l?.d === "credDlg" ? l.k : null; }
-  $("#credBody").innerHTML = prev; $("#credBody").scrollTop = 0;
+  $("#credBody").innerHTML = prev.html; personState = prev.st; if (!prev.full && prev.st?.infos) { renderPerson(); fillEpTotals(prev.st.p.id); } $("#credBody").scrollTop = 0;
   return true;
 }
-let personState = null;
+let personState = null, personRun = 0;
 async function openPerson(pid, fresh = false) {
   if (fresh || !$("#credDlg").open || topDialog() !== $("#credDlg")) { credStack = []; raiseDlg($("#credDlg")); }
-  else credStack.push($("#credBody").innerHTML);
+  else credStack.push({ html: $("#credBody").innerHTML, st: personState, full: !!personState?.infos });
   trailCred = "p:" + pid; trailPush("credDlg", trailCred, () => openPerson(pid, true));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
-  $("#credBody").scrollTop = 0;
+  $("#credBody").scrollTop = 0; const run = ++personRun, weg = () => run !== personRun;   // inzwischen etwas anderes offen? Dann nichts mehr anzeigen
   try {
     let p = await tmdb(`/person/${pid}`, { language: LANG, append_to_response: "combined_credits,external_ids" });
     if (!p.biography) { try { const en = await tmdb(`/person/${pid}`, { language: "en-US" }); p.biography = en.biography ? en.biography + " (englisch)" : ""; } catch {} }
@@ -6262,12 +6276,12 @@ async function openPerson(pid, fresh = false) {
       if (r.job) { const j = jobDe(r.job); if (!x.jobs.includes(j)) x.jobs.push(j); }
       roles.set(k, x);
     }
-    personState = { p, items, infos: null, all: false, sort: "pop", roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
+    if (weg()) return; personState = { p, items, infos: null, all: false, sort: "pop", roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
     renderPerson();
     viewedPut("p:" + p.id, p.name, "", p.profile_path);
     personState.infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
-    renderPerson(); fillEpTotals(p.id);
-  } catch (e) { $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody"><p>${esc(errorText(e))}</p></div>`; }
+    if (weg()) return; renderPerson(); fillEpTotals(p.id);
+  } catch (e) { if (weg()) return; $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody"><p>${esc(errorText(e))}</p></div>`; }
 }
 function renderPerson() {
   const { p, items, infos, all, sort } = personState;
@@ -6352,13 +6366,14 @@ $("#credDlg").addEventListener("click", e => {
 
 // ================= Bildergalerie (Vollbild) =================
 // Fotos einer Person – erst beim Antippen von TMDB geladen
+let galRun = 0;
 async function openPersonGallery(pid) {
-  galSet([]);
+  const run = ++galRun; galSet([]);
   const strip = $("#gStrip");
   strip.innerHTML = ""; strip.onscroll = null; $("#gCount").textContent = "Lade Fotos …";
   $("#gallery").showModal();
   try {
-    const r = await tmdb(`/person/${pid}/images`);
+    const r = await tmdb(`/person/${pid}/images`); if (run !== galRun) return;
     const all = (r.profiles || []).map(x => IMG + "h632" + x.file_path);
     if (!all.length) { $("#gCount").textContent = "Keine Fotos vorhanden"; return; }
     galSet(all);
@@ -6388,13 +6403,13 @@ function openPosterBig() {
   $("#gallery").showModal();
 }
 async function openGallery(start = 0, postersFirst = false, startPath = "") {
-  galSet([]);
+  const run = ++galRun; galSet([]);
   const [type, id] = detailKey.split(":");
   const strip = $("#gStrip");
   strip.innerHTML = ""; strip.onscroll = null; $("#gCount").textContent = "Lade Bilder …";
   $("#gallery").showModal();
   try {
-    const imgs = await titleImages(type, id);
+    const imgs = await titleImages(type, id); if (run !== galRun) return;
     const back = imgs.backdrops.map(p => IMG + imgSz("w1280") + p), post = imgs.posters.map(p => IMG + imgSz("w780") + p);
     const all = postersFirst ? [...post, ...back] : [...back, ...post];
     if (!all.length) { $("#gCount").textContent = "Keine Bilder vorhanden"; return; }
@@ -9468,13 +9483,13 @@ $("#strmDlg").addEventListener("click", e => {
   if (b.dataset.st === "seen") {
     strmReveal(ST.i || 0); const ic = b.querySelector(".ic"); if (!isRM()) { ic.classList.remove("blink"); void ic.offsetWidth; ic.classList.add("blink"); }
     const put = () => { saveSeen(); saveWatch(); updateCounts(); if (["watch", "seen"].includes(state.view)) dirty = true; strmStar(); };
-    if (seen[x.k]) { toast(`👁 „${x.it.title}“ ist schon als gesehen markiert`); return; }
+    if (seen[x.k]) { if (!undoOpen()) toast(`👁 „${x.it.title}“ ist schon als gesehen markiert`); return; }
     const w0 = watch[x.k]; markSeenQuick(x.it, null, true); put();
     toastUndo(`👁 „${x.it.title}“ als gesehen nachgetragen`, () => { delete seen[x.k]; if (w0) watch[x.k] = w0; put(); });
   }
   if (b.dataset.st === "open") openDetail(x.it.type, x.it.id);
   if (b.dataset.st === "mark") {
-    strmReveal(ST.i || 0); if (watch[x.k]) { toast(`★ „${x.it.title}“ steht schon auf deiner Merkliste`); return; }
+    strmReveal(ST.i || 0); if (watch[x.k]) { if (!undoOpen()) toast(`★ „${x.it.title}“ steht schon auf deiner Merkliste`); return; }
     const put = () => { saveWatch(); updateCounts(); if (state.view === "watch") dirty = true; strmStar(); }; watch[x.k] = { ...record(x.it), added: Date.now() }; put();
     toastUndo(`★ „${x.it.title}“ gemerkt`, () => { delete watch[x.k]; put(); });
   }
@@ -10142,7 +10157,7 @@ $("#recDlg").addEventListener("click", e => {
 // ✎ Zettel: Warum habe ich das gemerkt? Liegt am Merklisten-Eintrag (und bleibt nach „gesehen“ lesbar)
 const noteOf = k => (watch[k] || seen[k]?.wasWatch)?.memo || "";
 const noteHTML = k => { const n = noteOf(k); return watch[k] ? `<button class="notel${n ? " has" : ""}" data-act="note">✎ ${n ? esc(n) : "Warum gemerkt?"}</button>` : n ? `<div class="notel has">✎ ${esc(n)}</div>` : ""; };
-const memoUndo = (k, w0, after) => toastUndo("Von der Merkliste genommen, samt Zettel", () => {
+const memoUndo = (k, w0, after) => toastUndo("Von der Merkliste genommen" + (w0.memo ? ", samt Zettel" : ""), () => {
   if (watch[k] || seen[k]) return; watch[k] = w0; saveWatch(); after?.(); refreshActs(k);
   if ($("#detail").open) dirty = true; else if ($("#qaDlg").open) QA.dirty = true; else if (state.view === "watch") loadView(false);
 });
@@ -12601,7 +12616,7 @@ document.addEventListener("scroll", e => { if (e.target === document || e.target
   const set = v => { y = v; document.body.style.transform = v ? `translateY(${v}px)` : ""; if (!box) return; box.querySelectorAll("i").forEach((e, i) => e.classList.toggle("auf", !!g && v > [70, 96, 118][i] && !e._zu)); box.querySelector("p").classList.toggle("on", !!g && g.d > 330); };
   const blink = () => { clearTimeout(uhr); if (!g?.on || !box) return; const e = box.querySelectorAll("i")[Math.floor(Math.random() * 3)]; e._zu = 1; set(y); setTimeout(() => { e._zu = 0; if (box) set(y); }, 130); uhr = setTimeout(blink, 500 + Math.random() * 1100); };
   const end = () => { if (!g) return; const o = g; g = null; clearTimeout(uhr); if (!o.on) return; if (o.d > 330) { location.reload(); return; } const b = box, a = document.body.animate([{ transform: `translateY(${y}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.3,1.3,.5,1)" }); set(0); a.onfinish = a.oncancel = () => { if (g?.on) return; b?.remove(); if (box === b) box = null; H.classList.remove("pull"); }; };
-  addEventListener("touchstart", e => { g = null; if (e.touches.length !== 1 || !on() || e.target.closest("canvas, input, select, textarea, dialog, .blob")) return; g = { x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false }; }, { passive: true });
+  addEventListener("touchstart", e => { if (g?.on) { g.d = 0; end(); } g = null; if (e.touches.length !== 1 || !on() || e.target.closest("canvas, input, select, textarea, dialog, .blob")) return; g = { x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false }; }, { passive: true });
   document.addEventListener("touchmove", e => {
     if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
     if (!g.on) { if (e.touches.length > 1 || dy <= 0 || dy < Math.abs(dx) * 1.3 || scrollY > 0 || !e.cancelable) { if (Math.hypot(dx, dy) > 6) g = null; return; } if (dy < 6) { e.preventDefault(); return; }
