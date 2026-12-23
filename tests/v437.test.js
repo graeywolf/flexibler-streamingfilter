@@ -30,7 +30,7 @@ const { start, OUT, BASE, PAGE } = require('./lib');
   });
   await part('📊', async () => {
     await ev(() => { state.view = 'stats'; renderNav(); loadView(true); }); await w(2200); check('📊 Durchschnitt mit Komma', await ev(() => [...document.querySelectorAll('.tile .v')].some(x => /^4,\d ★$/.test(x.textContent))), await ev(() => [...document.querySelectorAll('.tile .v')].map(x => x.textContent).join(' | ')));
-    check('📊 fünf Sterne passen', await ev(() => [...document.querySelectorAll('.grid.mini .stars')].every(x => x.scrollWidth <= x.clientWidth))); await shot('statistik');
+    check('📊 fünf Sterne passen', await ev(() => [...document.querySelectorAll('.grid.mini .stars')].every(x => x.scrollWidth <= x.clientWidth))); await shot('statistik'); check('✨ Dein Jahr ruhig', await ev(() => getComputedStyle(document.querySelector('[data-story]')).backgroundImage === 'none')); await ev(() => $('#optYearBox').click()); await w(1200); check('✨ Dein Jahr ausblendbar', await ev(() => !document.querySelector('[data-story]') && !!document.querySelector('.tiles'))); await ev(() => $('#optYearBox').click()); await w(300);
   });
   await part('📅', async () => {
     check('📅 Originaljahr in Suche und Entdecken', await ev(async () => { const r = await tmdb('/search/multi', { query: 'Chihiros Reise', language: LANG }); return norm(r.results[0]).year === '2001' && discoverSpecs().every(x => !('region' in x.params)); }));
