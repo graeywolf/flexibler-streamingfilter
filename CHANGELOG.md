@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.38 – Erklärungen hinter ⓘ
+- **ⓘ 30 lange Erklärungen** in Fenstern (Universum, Nebelkarte, Handschrift, Farbsuche, Alchemie, Wer ist wann dabei, Wie viele Schritte, Abo-Optimierer, Gefühls-Haufen, eigene Kategorie, Folgen abhaken) und in den Einstellungen klappen erst auf Antippen auf.
+- **Offen bleiben** Schritt-für-Schritt-Anleitungen, Datenschutz-Hinweise, „Schnell merken“, kurze Bedien-Hinweise und die Legenden der Grafiken.
+- **🇩🇪 Deutscher Kinostart** im Titel-Fenster ist jetzt eine Option und von Haus aus aus (⚙ → Bedienung → 🎬 Titel-Fenster). Der 🎬 Kino-Reiter zeigt den Start weiterhin.
+
 ## v4.37.2 – Ein Jahr für alles
 - **📅 Überall dasselbe Jahr:** Auch die Kino-Kacheln zeigen das Originaljahr, der deutsche Start steht darunter. Früher gemerkte und gesehene Filme werden einmal im Hintergrund angeglichen, ohne sie öffnen zu müssen.
 - **🇩🇪 Deutscher Kinostart:** Lag er in einem späteren Jahr, steht er im Titel-Fenster neben der FSK, z. B. „🇩🇪 im Kino ab 2003“.
