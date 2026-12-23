@@ -70,6 +70,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 💬 Erklärtexte | ⚙ → kleine Anleitungstexte je Bereich ausblenden |
 | 👤 → 🃏 | Im Reiter Personen nochmal auf 👤 tippen: deine Sammelkarten. Jede Hauptrolle aus gesehenen Titeln wird eine Karte; antippen = groß, nochmal = umdrehen. Bronze/Silber/Gold nach gemeinsam gesehenen Titeln, ✨ Holo bei kompletter Serie oder Filmreihe. Filmreihen ergeben eine Karte pro Figur für die ganze Reihe. 🔍 sucht nach Figur, Person oder Titel; Namen antippen klappt eine Gruppe zu |
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
+| 🏆 Erfolge & Raum | Knopf bei 👤 Personen und 🃏 Sammelkarten: 24 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt) |
+| 🎭 Genre-Animationen | ⚙ → 🎨 Farbe & App-Symbol: wie oft sie im Titel-Fenster und unter der Filterleiste kommen, aus, ansehen |
+| 💡 Roter Faden | Leuchtpunkt an etwas, das du noch nie benutzt hast, höchstens einmal am Tag. Aus: ⚙ → 🎨 |
 | ▦ Wand / 📊 | In den Sammelkarten: ▦ zeigt alle Karten als Bilderwand, 📊 zeigt Zahlen zu deiner Sammlung und 🏅 Sammelziele |
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
 | 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln (auch aus deinen Listen), Merkmale und Themen mit ★/⊘ gewichten, unter dem Poster 🔥 stark/schwach, Vorschläge mit ＋/− sortieren. Lange auf einen Titel oder eine Person drücken zeigt mehr |

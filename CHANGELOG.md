@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.39 – Erfolge, Raum und Genre-Animationen
+- **🏆 Erfolge:** 24 Fundstücke als Tafel (4 nebeneinander). Offene sind grau, geheime zeigen ein Fragezeichen, Antippen macht groß und bringt zur Funktion. Knopf bei 👤 Personen und 🃏 Sammelkarten. Abgelesen aus dem, was schon gespeichert ist. Kein Zufall, nichts verfällt, nichts ist gesperrt.
+- **🛋 Raum (im Umbau):** Zimmer mit Regal, Sofa, Tisch, Fernseher, Schreibtisch und Monstera. Jeder Erfolg stellt sein Fundstück ins Regal. Sechs Begleiter und vier Lieblingsplätze zur Wahl.
+- **🎭 Genre-Animationen:** Horror, Sci-Fi, Krimi, Romantik, Fantasy und Western, über dem Bild im Titel-Fenster (5 %) und unter der Filterleiste (10 %). Häufigkeit, aus und Vorschau in ⚙ → 🎨. Mehrere Genres können zugleich laufen.
+- **👤 Personen ohne Foto:** Pfad, Personen-Netze, Ensemble-Radar und „Wer ist wann dabei?“ zeigen Bilder statt Anfangsbuchstaben.
+- **💡 Roter Faden:** Leuchtpunkt an einer noch nie benutzten Funktion, höchstens einer am Tag, zuerst auf oft besuchten Seiten. Abschaltbar.
+
 ## v4.38 – Erklärungen hinter ⓘ
 - **ⓘ 30 lange Erklärungen** in Fenstern (Universum, Nebelkarte, Handschrift, Farbsuche, Alchemie, Wer ist wann dabei, Wie viele Schritte, Abo-Optimierer, Gefühls-Haufen, eigene Kategorie, Folgen abhaken) und in den Einstellungen klappen erst auf Antippen auf.
 - **Offen bleiben** Schritt-für-Schritt-Anleitungen, Datenschutz-Hinweise, „Schnell merken“, kurze Bedien-Hinweise und die Legenden der Grafiken.

@@ -1,0 +1,94 @@
+// Begleiter ohne Hintergrund, Raum und Fundstücke für die App. node run.js raum.js <ausgabe>- [begleiter|raum|dinge]
+import * as g from "./g3.js"; import * as THREE from "three"; import { sticker } from "./pets.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+const R = Math.PI / 180, blatt = (n, c, w) => { const d = document.createElement("div"); d.className = "blatt"; d.dataset.n = n; d.style.cssText = `width:${w}px;padding:0;background:none`; c.style.cssText = "width:100%;display:block"; d.append(c); document.body.append(d); }, want = window.ARG || "";
+document.body.style.background = "transparent"; document.documentElement.style.background = "transparent"; document.querySelectorAll(".blatt").forEach(x => x.remove());
+if (!want || want === "begleiter") for (const n of ["Axolotl", "Kinokatze", "Waschbär", "Drache", "Projektor", "Klappe"]) blatt("b-" + n, sticker(n, true), 200);
+
+/* ---------- Fundstücke ---------- */
+const o = "#f4b942", hol = "#9a6238", dk = "#2b2d3d", w = "#f7f3ea", rt = "#e5484d", bl = "#4c8dff", gr = "#45b97c";
+const st5 = (c, x, y, z, s) => [0, 1, 2, 3, 4].map(i => ["c", c, x + Math.sin(i * 1.2566) * s * .5, y + Math.cos(i * 1.2566) * s * .5, z, s * .36, s * .5, .16, 0, 0, -i * 72]).concat([["e", c, x, y, z, s * .45, s * .45, .19]]);
+export const DING = {
+  ticket: [["b", o, 0, 0, 0, .95, .5, .07, 0, 0, 14], ["b", w, .1, .02, .06, .55, .33, .04, 0, 0, 14], ["e", rt, .1, .02, .1, .17, .17, .05], ["e", dk, -.62, -.16, .05, .06, .06, .06], ["e", dk, -.66, .02, .05, .06, .06, .06], ["e", dk, -.7, .2, .05, .06, .06, .06]],
+  fernb: [["b", dk, 0, 0, 0, .36, .95, .15, 0, 0, -16], ["y", rt, .19, .67, .17, .1, .05, .1, 90, 0, 0], ...[-.18, .02, .22].flatMap((x, i) => [.25, 0, -.25].map((y, j) => ["y", [w, o, bl][j], x - .05 + y * .28, y - .05 - x * .28, .17, .075, .04, .075, 90, 0, 0])), ["y", "#565a72", -.13, -.55, .15, .18, .05, .18, 90, 0, 0]],
+  stern: st5(o, 0, 0, 0, 1),
+  popcorn: [["b", rt, 0, -.4, 0, .55, .55, .4], ...[-.36, 0, .36].map(x => ["b", w, x, -.4, .05, .09, .56, .4]), ...[[-.4, .25], [-.1, .32], [.25, .28], [.45, .2], [-.25, .55], [.1, .62], [.35, .5], [-.05, .8]].flatMap(([x, y], i) => [["e", "#fff1c9", x, y, .05, .22, .19, .2], ["e", "#ffe08a", x + .09, y + .08, .16, .11, .1, .1]])],
+  medaille: [["b", bl, -.2, .55, -.05, .16, .5, .05, 0, 0, 18], ["b", rt, .2, .55, -.02, .16, .5, .05, 0, 0, -18], ["y", o, 0, -.35, .05, .55, .08, .55, 90, 0, 0], ["y", "#ffd977", 0, -.35, .13, .42, .05, .42, 90, 0, 0], ...st5("#fff3c4", 0, -.35, .2, .3)],
+  brett: [["b", hol, 0, -.05, 0, .68, .9, .07], ["b", w, 0, -.12, .08, .55, .74, .03], ["b", "#9aa4b5", 0, .82, .1, .28, .11, .1], ...[.3, 0, -.3, -.6].flatMap((y, i) => [["b", i < 2 ? gr : "#c9ccd6", -.36, y, .13, .08, .08, .03], ["b", "#8b90a3", .1, y, .12, .28, .04, .02]])],
+  tv: [["b", "#c9683f", 0, -.1, 0, .85, .62, .35], ["b", "#bfe8f5", -.14, -.1, .34, .53, .43, .06], ["y", w, .6, .12, .36, .1, .05, .1, 90, 0, 0], ["y", w, .6, -.16, .36, .1, .05, .1, 90, 0, 0], ["y", "#c9ccd6", -.25, .72, 0, .03, .32, .03, 0, 0, 30], ["y", "#c9ccd6", .25, .72, 0, .03, .32, .03, 0, 0, -30], ["c", rt, -.17, -.1, .42, .16, .18, .05, 0, 0, -90], ["y", dk, -.5, -.82, 0, .06, .14, .06], ["y", dk, .5, -.82, 0, .06, .14, .06]],
+  rahmen: [["b", o, 0, 0, 0, .72, .9, .08], ["b", "#5b4b8a", 0, 0, .06, .55, .73, .05], ["e", "#b9a7ea", 0, .15, .1, .25, .28, .08], ["e", "#b9a7ea", 0, -.5, .1, .42, .3, .08]],
+  karte: [["b", bl, -.18, 0, -.08, .5, .78, .04, 0, 0, 14], ["b", w, .12, 0, .05, .52, .8, .05, 0, 0, -8], ["b", "#7a5bd0", .12, .08, .1, .4, .5, .03, 0, 0, -8], ...st5(o, .13, .1, .17, .42)],
+  klappe: [["b", dk, 0, -.3, 0, .85, .52, .12], ["b", w, 0, .32, 0, .85, .13, .13], ...[-.55, -.05, .45].map(x => ["b", dk, x, .32, .02, .12, .14, .13, 0, 0, -20]), ["b", w, .05, .72, 0, .85, .13, .12, 0, 0, 20], ...[-.45, .05, .55].map(x => ["b", dk, x + .05, .72 + x * .36, .02, .12, .14, .12, 0, 0, 0]), ["b", "#8b90a3", -.1, -.15, .13, .5, .035, .02], ["b", "#8b90a3", -.1, -.4, .13, .5, .035, .02]],
+  wuerfel: [["b", rt, 0, -.05, 0, .62, .62, .62, 28, 38, 0], ...[]],
+  pokal: [["h", o, 0, .75, 0, .55, .95, .5, 180, 0, 0], ["y", "#ffd977", 0, .75, 0, .57, .05, .52], ["o", o, -.58, .42, 0, .22, .06], ["o", o, .58, .42, 0, .22, .06], ["y", o, 0, -.35, 0, .09, .25, .09], ["y", o, 0, -.6, 0, .3, .07, .3], ["b", hol, 0, -.82, 0, .45, .17, .35]],
+  kompass: [["y", o, 0, 0, 0, .85, .12, .85, 90, 0, 0], ["y", w, 0, 0, .1, .7, .06, .7, 90, 0, 0], ["c", rt, .15, .22, .22, .13, .3, .05, 0, 0, -35], ["c", dk, -.15, -.22, .22, .13, .3, .05, 0, 0, 145], ["e", o, 0, 0, .25, .1, .1, .08], ["o", o, 0, .98, 0, .14, .05]],
+  kolben: [["e", "#8ce3c4", 0, -.35, 0, .66, .58, .6], ["y", "#d8eef5", 0, .4, 0, .2, .42, .2], ["y", hol, 0, .88, 0, .19, .13, .19], ["y", "#eef8fb", 0, .78, 0, .26, .05, .26], ["e", w, -.24, -.15, .5, .1, .17, .05, 0, 0, -25], ["e", "#c9fff0", .22, -.35, .56, .08, .08, .05], ["e", "#c9fff0", .05, -.6, .55, .06, .06, .05], ["e", "#c9fff0", .1, .1, .2, .07, .07, .05]],
+  garn: [["y", hol, 0, .68, 0, .55, .09, .55], ["y", hol, 0, -.68, 0, .55, .09, .55], ...[-.5, -.3, -.1, .1, .3, .5].map((y, i) => ["y", i % 2 ? "#ffc85c" : o, 0, y, 0, .44, .1, .44]), ["o", o, .62, -.72, .3, .24, .035, 0, 80, 0, 0]],
+  farbe: [["e", hol, 0, 0, 0, .9, .68, .1, 0, 0, 12], ...[[-.5, .1, rt], [-.22, .38, o], [.18, .42, gr], [.52, .26, bl], [-.4, -.25, "#b06be0"]].map(([x, y, c]) => ["e", c, x, y, .1, .16, .15, .09]), ["e", dk, .4, -.25, .07, .13, .12, .06], ["y", w, .55, -.35, .22, .05, .6, .05, 0, 0, 45], ["e", rt, .1, .1, .22, .1, .17, .09, 0, 0, 45]],
+  lupe: [["o", o, -.18, .22, 0, .52, .1], ["y", "#cfeaf5", -.18, .22, 0, .48, .03, .48, 90, 0, 0], ["y", hol, .45, -.48, 0, .12, .42, .12, 0, 0, 45], ["e", w, -.35, .42, .08, .1, .16, .03, 0, 0, -35]],
+  kiste: [["b", hol, 0, -.35, 0, .82, .4, .5], ["y", "#b5763f", 0, .08, 0, .5, .82, .4, 0, 0, 90], ["b", o, -.5, -.12, .05, .08, .66, .54], ["b", o, .5, -.12, .05, .08, .66, .54], ["b", o, 0, -.02, .52, .16, .18, .07], ["e", dk, 0, -.04, .6, .05, .07, .03]],
+  schluessel: [["o", o, 0, .52, 0, .32, .1], ["y", o, 0, -.25, 0, .09, .52, .09], ["b", o, .2, -.6, 0, .18, .07, .07], ["b", o, .17, -.35, 0, .14, .07, .07]],
+  rolle: [["y", "#9aa4b5", 0, 0, -.12, .9, .05, .9, 90, 0, 0], ["y", dk, 0, 0, 0, .7, .12, .7, 90, 0, 0], ["y", "#c9ccd6", 0, 0, .14, .9, .05, .9, 90, 0, 0], ...[0, 1, 2, 3, 4].map(i => ["y", dk, Math.sin(i * 1.2566) * .52, Math.cos(i * 1.2566) * .52, .18, .2, .03, .2, 90, 0, 0]), ["y", dk, 0, 0, .18, .1, .03, .1, 90, 0, 0]],
+  planet: [["e", "#e0885a", 0, 0, 0, .58, .58, .58], ["e", "#f2b27e", -.08, .2, .1, .5, .12, .5], ["o", "#ffd9a0", 0, 0, 0, .9, .07, 0, 72, 12, 0], ["e", w, -.75, .72, 0, .07, .07, .07], ["e", w, .7, -.7, 0, .05, .05, .05]],
+  tasse: [["y", bl, -.1, -.25, 0, .52, .52, .52], ["y", "#5a3220", -.1, .26, 0, .44, .03, .44], ["o", bl, .52, -.22, 0, .25, .08], ["e", w, -.22, .62, 0, .09, .18, .05, 0, 0, 20], ["e", w, .05, .75, 0, .08, .2, .05, 0, 0, -20], ["e", "#ff8fa3", -.1, -.25, .5, .17, .16, .06]],
+  mond: [["e", "#ffe9a8", 0, 0, 0, .78, .78, .3], ["e", "#e9cc7c", -.25, .22, .25, .16, .16, .06], ["e", "#e9cc7c", .28, -.05, .26, .11, .11, .05], ["e", "#e9cc7c", -.1, -.38, .23, .13, .13, .05], ...st5("#ffffff", .8, .72, .1, .2), ...st5("#ffffff", -.82, -.6, .1, .15)],
+  herz: [["e", rt, -.3, .2, 0, .44, .56, .34, 0, 0, 36], ["e", rt, .3, .2, 0, .44, .56, .34, 0, 0, -36], ["c", rt, 0, -.33, 0, .62, .56, .33, 180, 0, 0], ["e", rt, 0, 0, 0, .5, .4, .33], ["e", "#ffb3bd", -.42, .4, .28, .09, .15, .05, 0, 0, 36]],
+  pfote: [["e", "#ff9f68", 0, -.3, 0, .5, .42, .24], ["e", "#ff9f68", -.55, .15, 0, .19, .26, .17, 0, 0, 18], ["e", "#ff9f68", -.2, .48, 0, .19, .27, .17], ["e", "#ff9f68", .2, .48, 0, .19, .27, .17], ["e", "#ff9f68", .55, .15, 0, .19, .26, .17, 0, 0, -18]],
+};
+export const DINGE = ["ticket", "fernb", "stern", "popcorn", "medaille", "brett", "tv", "rahmen", "karte", "klappe", "wuerfel", "pokal", "kompass", "kolben", "garn", "farbe", "lupe", "kiste", "schluessel", "rolle", "planet", "tasse", "mond", "herz"];
+const toon = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5, envMap: g.getEnv(), envMapIntensity: .35 });
+const augen = () => { const G = new THREE.Group(), q = g.prims([["b", rt, 0, 0, 0, .62, .62, .62]], toon); G.add(q); const p = (x, y, z) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 16), toon(w)); m.position.set(x, y, z); G.add(m); }; for (const [a, b] of [[-.3, -.3], [.3, .3], [0, 0], [-.3, .3], [.3, -.3]]) p(a, b, .57); for (const [a, b] of [[-.27, -.27], [.27, .27], [0, 0]]) p(.57, a, b); p(0, .57, 0); G.rotation.set(28 * R, -38 * R, 0); return G; };
+const dingObj = n => n === "wuerfel" ? augen() : g.prims(DING[n], toon);
+if (!want || want === "dinge") { const S = 176, c = document.createElement("canvas"); c.width = S * 6; c.height = S * 4; const x = c.getContext("2d"); DINGE.forEach((n, i) => { g.rend(S * 2, S * 2); const s = new THREE.Scene(); g.lights(s); const ob = dingObj(n); ob.rotation.y += -.3; s.add(ob); x.imageSmoothingQuality = "high"; x.drawImage(g.shot(s, S * 2, S * 2, 2.5, 0, 0, .5), i % 6 * S, (i / 6 | 0) * S, S, S); }); blatt("dinge", c, S * 3); }
+
+/* ---------- Raum ---------- */
+if (!want || want === "raum") {
+  const W = 1000, H = 1160, r = g.rend(W * 1.6, H * 1.6), s = new THREE.Scene(); s.background = new THREE.Color("#15121f");
+  const M = c => { const e = c[0] === "*"; const k = e ? c.slice(1) : c; return new THREE.MeshStandardMaterial(e ? { color: "#000", emissive: k, emissiveIntensity: 1 } : { color: k, roughness: .82 }); };
+  const add = (l, x = 0, y = 0, z = 0, ry = 0) => { const G = g.prims(l, M); G.position.set(x, y, z); G.rotation.y = ry * R; s.add(G); return G; };
+  const wand = "#4a4268", bod = "#7b5236";
+  add([["b", wand, 0, 4.8, -4.1, 4.6, 5, .1], ["b", wand, -4.5, 4.8, 0, .1, 5, 4.2], ["b", wand, 4.5, 4.8, 0, .1, 5, 4.2], ["b", "#5d5480", 0, .14, -3.97, 4.5, .14, .06]]);
+  for (let i = 0; i < 12; i++) add([["b", i % 3 ? bod : "#6f4a30", -4.2 + i * .765, -.1, 0, .375, .1, 4.4]]);
+  // Teppich
+  add([["y", "#3f5f8a", .1, .02, .9, 2.55, .03, 1.95], ["y", "#5a7fae", .1, .035, .9, 2.25, .03, 1.68], ["y", "#3f5f8a", .1, .05, .9, 1.95, .03, 1.42]]);
+  // Regal: 6 Bretter, 4 Fächer
+  const RX = -2.62, RB = 1.5, RZ = -3.45, RH = 1.0, rg = [["b", "#8a5a38", RX - RB, 3.2, RZ, .07, 3.2, .42], ["b", "#8a5a38", RX + RB, 3.2, RZ, .07, 3.2, .42], ["b", "#5c3a25", RX, 3.2, RZ - .4, RB, 3.2, .04]];
+  for (let i = 0; i <= 6; i++) rg.push(["b", "#9c6942", RX, .2 + i * 1.02, RZ, RB, .06, .44]); add(rg);
+  // Fenster mit Nacht
+  add([["b", "#efe6d6", 1.15, 4.75, -3.95, .95, 1.25, .08], ["b", "*#16244d", 1.15, 4.75, -3.88, .83, 1.13, .06], ["e", "*#fff0bd", 1.5, 5.3, -3.82, .2, .2, .03], ...[[.6, 5.5], [.85, 4.9], [1.65, 4.6], [.65, 4.3], [1.3, 4.15]].map(([x, y]) => ["e", "*#cfdcff", x, y, -3.81, .028, .028, .02]), ["b", "#efe6d6", 1.15, 4.75, -3.8, .04, 1.15, .04], ["b", "#efe6d6", 1.15, 4.75, -3.8, .85, .04, .04], ["b", "#efe6d6", 1.15, 3.45, -3.75, 1.1, .07, .2]]);
+  // Schreibtisch, Bildschirm, Rechner, Stuhl
+  add([["b", "#a8744a", 2.65, 1.75, -3.2, 1.55, .08, .72], ["b", dk, 1.2, .85, -3.2, .06, .85, .6], ["b", dk, 4.08, .85, -3.2, .06, .85, .6],
+    ["b", "#1b1c28", 2.5, 2.75, -3.45, .92, .56, .06], ["b", "*#6a4fd6", 2.5, 2.75, -3.38, .85, .49, .02], ["b", "*#ff7ab8", 2.2, 2.62, -3.35, .28, .1, .01], ["b", "*#7be0ff", 2.7, 2.88, -3.35, .35, .08, .01], ["b", "*#ffd45e", 2.95, 2.55, -3.35, .16, .16, .01], ["b", "#1b1c28", 2.5, 2.05, -3.45, .08, .25, .06], ["b", "#1b1c28", 2.5, 1.85, -3.4, .35, .03, .2],
+    ["b", "#23242f", 2.4, 1.87, -2.8, .55, .04, .18], ...[0, 1, 2, 3, 4, 5].map(i => ["b", ["*#ff5d8f", "*#ffb84d", "*#6be08a", "*#4fc3ff", "*#8a7bff", "*#ff7ae0"][i], 1.97 + i * .17, 1.92, -2.8, .065, .015, .13]), ["e", "#23242f", 3.2, 1.89, -2.78, .1, .06, .15],
+    ["b", "#1b1c28", 3.75, 2.45, -3.25, .26, .6, .42], ["b", "#2c2f45", 3.75, 2.45, -2.82, .21, .53, .02], ["o", "*#ff5db1", 3.75, 2.73, -2.79, .13, .025], ["o", "*#5dd6ff", 3.75, 2.4, -2.79, .13, .025], ["b", "*#8a7bff", 3.75, 2.08, -2.79, .15, .02, .01]]);
+  // Pflanze (Monstera)
+  { const P = [["y", "#d9825b", 0, .38, 0, .4, .36, .4], ["y", "#e79a74", 0, .72, 0, .45, .07, .45], ["y", "#3b2a20", 0, .75, 0, .38, .05, .38]]; add(P, .22, 0, -3.1);
+    const blatt3 = (a, h, l, k, c) => { const f = new THREE.Shape(); f.moveTo(0, -.1); f.bezierCurveTo(-.25, -.42, -.75, -.3, -.72, .2); f.lineTo(-.42, .22); f.lineTo(-.7, .36); f.bezierCurveTo(-.66, .56, -.58, .66, -.5, .76); f.lineTo(-.26, .56); f.lineTo(-.4, .88); f.bezierCurveTo(-.25, 1.08, -.1, 1.2, 0, 1.3); f.bezierCurveTo(.1, 1.2, .25, 1.08, .4, .88); f.lineTo(.26, .56); f.lineTo(.5, .76); f.bezierCurveTo(.58, .66, .66, .56, .7, .36); f.lineTo(.42, .22); f.lineTo(.72, .2); f.bezierCurveTo(.75, -.3, .25, -.42, 0, -.1);
+      const m = new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: .03, bevelSize: .02, bevelThickness: .02 }), M(c)); m.scale.setScalar(k); m.castShadow = m.receiveShadow = true; const G = new THREE.Group(); G.position.set(.22 + Math.sin(a) * l, h, -3.1 + Math.cos(a) * l * .7 + .1); G.rotation.set(.35, a * .35, -a * .62); G.add(m); s.add(G);
+      const q = new THREE.QuadraticBezierCurve3(new THREE.Vector3(.22, .75, -3.1), new THREE.Vector3(.22 + Math.sin(a) * l * .2, h * .75, -3.1), G.position.clone()); const t = new THREE.Mesh(new THREE.TubeGeometry(q, 14, .035, 8), M("#3f7a48")); t.castShadow = true; s.add(t); };
+    blatt3(-1.5, 1.55, .62, .62, "#3e9a5b"); blatt3(1.45, 1.45, .55, .58, "#378f55"); blatt3(-.75, 2.15, .5, .72, "#4bae69"); blatt3(.8, 2.05, .48, .66, "#43a361"); blatt3(0, 2.55, .12, .74, "#57bd76"); }
+  // Sofa rechts, schräg zum Fernseher
+  add([["b", "#c9605a", 0, .55, 0, 1.45, .32, .72], ["b", "#d97068", -.68, .95, .1, .66, .17, .62], ["b", "#d97068", .68, .95, .1, .66, .17, .62], ["b", "#c9605a", 0, 1.35, -.62, 1.45, .75, .22, -8, 0, 0], ["b", "#b8544f", -1.55, .85, .02, .24, .58, .76], ["b", "#b8544f", 1.55, .85, .02, .24, .58, .76], ["b", o, -.95, 1.4, -.2, .36, .34, .13, -18, 0, 12], ["b", "#5fb0a8", .95, 1.38, -.2, .34, .32, .13, -18, 0, -10], ...[[-1.4, .6], [1.4, .6], [-1.4, -.55], [1.4, -.55]].map(([x, z]) => ["y", "#5c3a25", x, .12, z, .08, .14, .08])], 2.55, 0, .35, -48);
+  // Tisch
+  add([["y", "#b8824f", 0, .72, 0, .98, .07, .66], ["y", "#8a5a38", -.55, .35, .25, .06, .36, .06], ["y", "#8a5a38", .55, .35, .25, .06, .36, .06], ["y", "#8a5a38", 0, .35, -.4, .06, .36, .06], ["y", w, .66, .9, .1, .11, .12, .11], ["y", "#5a3220", .66, 1.01, .1, .09, .01, .09], ["b", dk, -.62, .82, .22, .09, .03, .24, 0, 25, 0]], .1, 0, 1.0);
+  // Fernseher links, schräg zum Sofa
+  add([["b", "#8a5a38", 0, .42, 0, 1.25, .3, .4], ["b", "#a06b43", -.6, .42, .4, .56, .23, .03], ["b", "#a06b43", .6, .42, .4, .56, .23, .03], ["e", o, -.15, .42, .45, .04, .04, .03], ["e", o, .15, .42, .45, .04, .04, .03], ["b", "#14151d", 0, 1.62, 0, 1.18, .7, .06], ["b", "*#2f6fae", 0, 1.62, .065, 1.1, .62, .01], ["b", "#14151d", 0, .82, 0, .4, .1, .2], ["e", "*#ffd98a", .45, 1.85, .075, .2, .2, .01], ["e", "*#1d4a7c", -.5, 1.2, .078, .62, .32, .01], ["e", "*#17406c", .45, 1.12, .08, .72, .26, .01]], -3.3, 0, 1.75, 52).scale.setScalar(.8);
+  // Hundekissen
+  add([["y", "#6f5aa8", 0, .14, 0, .82, .13, .62], ["o", "#8a74c6", 0, .26, 0, .68, .17, 0, 90, 0, 0], ["y", "#cbbdf0", 0, .24, 0, .55, .04, .5]], 2.75, 0, 3.0);
+  // Stehlampe
+  add([["y", dk, 0, .04, 0, .3, .04, .3], ["y", dk, 0, 1.6, 0, .035, 1.6, .035], ["y", "*#ffdca0", 0, 3.3, 0, .38, .32, .38]], 3.95, 0, -1.35);
+  const li = (c, i, d, x, y, z, sh) => { const p = new THREE.PointLight(c, i, d, 1.6); p.position.set(x, y, z); if (sh) { p.castShadow = true; p.shadow.mapSize.set(1024, 1024); p.shadow.radius = 6; p.shadow.bias = -.002; p.shadow.normalBias = .04; } s.add(p); };
+  s.add(new THREE.HemisphereLight("#b9b4e8", "#5a4038", .95)); const d = new THREE.DirectionalLight("#ffd9b0", 1.15); d.position.set(2.5, 8, 7); d.castShadow = true; d.shadow.mapSize.set(2048, 2048); Object.assign(d.shadow.camera, { left: -7, right: 7, top: 8, bottom: -6, near: .1, far: 26 }); d.shadow.radius = 8; d.shadow.bias = -.0008; d.shadow.normalBias = .04; s.add(d);
+  li("#ffb566", 26, 9, 3.7, 3.35, -1.1); li("#5fa8ff", 7, 5, -2.2, 1.4, 2.4); li("#a06bff", 7, 4, 2.6, 2.7, -2.5); li("#ffc37a", 10, 6, RX + .3, 5.2, -1.9);
+  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 80); cam.position.set(0, 7.6, 17.5); cam.lookAt(0, 2.62, -.6); cam.updateMatrixWorld(); r.render(s, cam);
+  const c = document.createElement("canvas"); c.width = W * 1.6; c.height = H * 1.6; c.getContext("2d").drawImage(r.domElement, 0, 0); blatt("raum", c, W / 2);
+  const P = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [+((v.x + 1) * 50).toFixed(2), +((1 - v.y) * 50).toFixed(2)]; }, slots = [];
+  for (let i = 5; i >= 0; i--) for (let j = 0; j < 4; j++) slots.push(P(RX - RB + (j + .5) * RB / 2, .26 + i * 1.02, RZ + .15));
+  console.log("POS " + JSON.stringify({ slots, fach: P(RX - RB + RB / 2, .26, RZ)[0] - P(RX - RB, .26, RZ)[0], tisch: P(.05, .8, 1.05), sofa: P(2.1, 1.12, .75), kissen: P(2.75, .3, 3.05), pult: P(2.35, 1.9, -2.7), regal: [P(RX - RB, 6.4, RZ), P(RX + RB, .2, RZ)], schild: P(-1.75, 0, 3.5) }));
+}
+/* ---------- Schild ---------- */
+if (!want || want === "schild") { const S = 420, s = new THREE.Scene(); g.rend(S, S); g.lights(s); const t = document.createElement("canvas"); t.width = 400; t.height = 560; const x = t.getContext("2d"); x.fillStyle = "#ffcf33"; x.fillRect(0, 0, 400, 560); x.fillStyle = "#1c1a22"; x.textAlign = "center"; x.font = "900 74px Inter, system-ui, sans-serif"; x.fillText("UMBAU", 200, 112); x.font = "800 44px Inter, system-ui, sans-serif"; x.fillText("ARBEITEN", 200, 166);
+  x.lineJoin = "round"; x.lineWidth = 20; x.strokeStyle = "#1c1a22"; x.beginPath(); x.moveTo(200, 215); x.lineTo(345, 465); x.lineTo(55, 465); x.closePath(); x.stroke(); x.save(); x.translate(200, 380); x.rotate(.7); x.fillRect(-10, -52, 20, 130); x.fillRect(-46, -78, 92, 40); x.restore();
+  const T = new THREE.CanvasTexture(t); T.colorSpace = THREE.SRGBColorSpace; const G = new THREE.Group(), m = c => new THREE.MeshStandardMaterial({ color: c, roughness: .5 });
+  for (const v of [1, -1]) { const q = new THREE.Group(), b = new THREE.Mesh(new RoundedBoxGeometry(1.5, 2.2, .1, 4, .05), m("#ffcf33")); q.add(b); if (v > 0) { const f = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 1.95), new THREE.MeshStandardMaterial({ map: T, roughness: .5 })); f.position.z = .056; q.add(f); } q.position.z = v * .36; q.rotation.x = -v * .3; b.castShadow = true; G.add(q); } G.add(new THREE.Mesh(new RoundedBoxGeometry(.7, .16, .2, 4, .06), m("#e0ad14")).translateY(1.08)); G.rotation.y = .42; s.add(G); blatt("schild", g.shot(s, S, S, 2.75, 0, 0, .9), S / 2); }
+window.FERTIG = 1;
