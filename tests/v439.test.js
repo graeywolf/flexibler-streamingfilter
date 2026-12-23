@@ -26,7 +26,7 @@ const path = require('path');
   check('Raum: je Erfolg ein Fundstück, Begleiter und Schild da, Bilder geladen', r.dinge === r.da && r.drin && r.bilder && r.schild && r.breit, JSON.stringify(r)); await shot('raum');
   for (const k of ['sofa', 'kissen', 'pult']) { await page.click(`[data-petat="${k}"]`); await w(150); check('Lieblingsplatz ' + k + ' liegt im Bild', await page.evaluate(() => { const b = $('.room').getBoundingClientRect(), p = $('.room .pet').getBoundingClientRect(); return p.left >= b.left - 1 && p.right <= b.right + 1 && p.bottom <= b.bottom; })); }
   await page.click('[data-petset="katze"]'); await w(300); await shot('raum-katze');
-  await page.evaluate(() => $('#roomDlg').scrollTop = 0); for (let i = 0; i < 5; i++) { await page.locator('[data-pet]').click({ force: true }); await w(80); }
+  await page.evaluate(() => $('#roomBody').scrollTop = 0); for (let i = 0; i < 5; i++) { await page.locator('[data-pet]').click({ force: true }); await w(80); }
   check('Streicheln: Sprechblase, danach geheimer Erfolg', await page.evaluate(() => { const s = !$('#petSay').hidden; achCheck(); return s && !!ach().d.herz && state.opts.pet === 'katze'; }));
   // ---- Genre-Animationen
   await fresh(page);
