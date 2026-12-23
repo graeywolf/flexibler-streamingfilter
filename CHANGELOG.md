@@ -11,6 +11,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🕵️ Filmfiguren:** zwölf frei erfundene Figuren im Scheinwerferlicht für Personen ohne Foto.
 - **🖋 Unsichtbare Handschrift:** Kamera, Musik, Buch und Schnitt, die hinter mehreren deiner Titel stecken.
 - **🗂 Startbild „Übersicht“:** drei Serien zum Weiterschauen, dazu der zuletzt benutzte und die meistbenutzten Bereiche. Leere Stelle antippen schließt. Gezählt wird nur im Browser.
+- **🔧 Behoben:**
+  - „↶ rückgängig“ bleibt jetzt die vollen sechs Sekunden stehen, andere Meldungen warten.
+  - ↶ gibt es auch, wenn du im Titel-Fenster 👁 oder ★ wieder wegnimmst: Sterne, Datum und Listen kommen zurück.
+  - Ein zweiter Finger beim Herunterziehen lässt die Seite nicht mehr verschoben stehen.
+  - Zurück von einer Person: Die Knöpfe gelten wieder für die gezeigte Person.
+  - Bei langsamem Netz überschreibt eine späte Antwort nicht mehr das neue Fenster.
+  - 👁 zurückgenommen zählt nicht mehr in der Statistik mit.
+  - Esc geht einen Schritt zurück, das Startbild reagiert auf Enter.
 
 ## v4.28.1 – Videothek ohne Blitz
 - **🎞 Startbild:** Beim Antippen der Videothek wird es nicht mehr kurz dunkel.
