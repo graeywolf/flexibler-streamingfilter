@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.27 – Mehr Leben beim Warten und Antippen
+- **👁 Auge geht auf:** Beim Markieren als gesehen öffnet sich das Auge und schaut sich um, erst danach kommt die Kinokarte. Auch der Filterknopf „aus / mit / nur“ zeigt ein geschlossenes, halbes oder offenes Auge.
+- **🟡 Punkte statt „1 / 5“** bei den Bildern im Titel-Fenster und in der Galerie. Sie folgen dem Finger. Bei mehr als zehn Bildern bleibt die Zahl.
+- **👀 Warten:** „Lade …“ und ähnliche Sätze schimmern, nach gut eineinhalb Sekunden schauen zwei Augen mit. **🔍 Nichts gefunden** bekommt suchende Augen.
+- **⭕ Ladekreis** in Gelb, jetzt auch bei „Ähnliche Titel auf meinen Diensten“.
+- **👤 Personen ohne Foto** sind kleine Figuren mit fester Farbe und Frisur: Mitwirkende, Sammelkarten, Pfad, Schritte, Zuletzt angesehen.
+- **💬 Meldungen** federn herein. Bei Meldungen zum Antippen läuft im Hintergrund die verbleibende Zeit ab.
+- **📈 Karriere- und Serien-Kurve** zeichnen sich von links nach rechts · **📊 Säulen** in der Statistik wachsen beim ersten Ansehen · **🟩 Folgen-Heatmap** taucht als Welle auf und antwortet beim Antippen.
+- **〰 Folgen-Fortschritt** schlägt beim Abhaken kurz eine Welle, der Balken beim Import glänzt.
+- **🔘 Schalter statt Kästchen** überall, 🌐 und 🙈 rollen als Knopf mit · **📂 Aufklapper** schieben sich auf und zu, in den Einstellungen ruhiger.
+- **🪐 Eigene Zeichen** für Sonnensystem, Serien-Galaxie, Titel-Universum und Universum · **👀 Hinter der App** wohnt je nach Reiter jemand anderes.
+- Alles einzeln abschaltbar: ⚙ → 🎨 Farbe & App-Symbol → 🪄 Bewegungen & Animationen.
+
 ## v4.26 – Filmklappe auch im Titel-Fenster
 - **🎬 Kalender-Knopf im Film- und Serienfenster:** dieselbe Filmklappe mit dem heutigen Tag wie in der Merkliste. Beim Antippen klappt sie zu, dann öffnet sich das Eintragen.
 

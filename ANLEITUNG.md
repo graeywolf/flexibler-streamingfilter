@@ -109,6 +109,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ☰ / ▦ | Liste oder Kacheln |
 | 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt |
 | 🌲 | Startbild einmal am Tag, antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
+| 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
+| 🟡 ● ● ● | Bilder im Titel-Fenster: der gelbe Punkt zeigt, wo du bist (ab elf Bildern steht stattdessen eine Zahl) |
 | 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
 | 🌞 | Sonnensystem eines Studios oder einer Person |
