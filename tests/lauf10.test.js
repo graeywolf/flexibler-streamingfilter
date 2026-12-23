@@ -1,4 +1,4 @@
-// Lauf 10 (4.25): Schritte mit Titeln, Lupe (Farbe, Zoom), Kinokarte, Abspann, Blende, Augen, Laufschrift, Dunkelkammer, Kinosaal, Klappe
+// Lauf 10 (4.25): Schritte mit Titeln, Lupe (Farbe, Zoom), Abspann, Blende, Augen, Laufschrift, Dunkelkammer, Kinosaal, Klappe
 const fs = require('fs');
 const { start, check, finish, OUT } = require('./lib');
 (async () => {
@@ -24,7 +24,7 @@ const { start, check, finish, OUT } = require('./lib');
     await p.click('[data-wl]'); await w(900); const k0 = await ev(() => wall.cols); await p.click('[data-wz="1"]'); check('🖼 Wand: − ändert weiter die Spalten', await ev(k => wall.cols === k + 1, k0)); await ev(() => { state.opts.wallIn_seen = false; state.opts.wallBlob = false; });
   });
   await part('🎟', async () => {
-    await ev(() => openDetail('movie', 862)); await p.waitForSelector('#detailBody [data-act="seen"]', { timeout: 30000 }); await w(600); await p.click('#detailBody [data-act="seen"]'); await w(1150); await shot('l10-kinokarte'); check('🎟 Karte erscheint', await ev(() => !!document.querySelector('.tick1') && !!seen['movie:862'])); await w(950); await shot('l10-kinokarte2'); await p.waitForFunction(() => !document.querySelector('.tick1'), null, { timeout: 6000 }); check('🎟 reißt und verschwindet von selbst', true);
+    await ev(() => openDetail('movie', 862)); await p.waitForSelector('#detailBody [data-act="seen"]', { timeout: 30000 }); await w(600); await p.click('#detailBody [data-act="seen"]'); await w(900); check('👁 gesehen, ohne Kinokarte', await ev(() => !document.querySelector('.tick1') && !!seen['movie:862']));
   });
   await part('📷', async () => { await ev(() => openDetail('movie', 603)); await p.waitForSelector('#detailBody .pthumb', { timeout: 30000 }); await w(500); await ev(() => openPosterBig()); await w(150); check('📷 Blende läuft', await ev(() => !!document.querySelector('.iris'))); await shot('l10-blende'); await w(1000); check('📷 Bild danach frei', await ev(() => !document.querySelector('.iris') && document.querySelector('#gallery').open && !document.querySelector('.irisw'))); });
   await part('🎬 Abspann', async () => {
@@ -52,6 +52,6 @@ const { start, check, finish, OUT } = require('./lib');
     check('👀 Augen schauen heraus', await ev(() => document.querySelectorAll('.eyes i.auf').length >= 2 && /translateY/.test(document.body.style.transform))); await T('touchEnd'); await w(900); check('👀 danach alles wie vorher', await ev(() => !document.querySelector('.eyes') && !document.body.style.transform && !document.documentElement.classList.contains('pull')));
     await T('touchStart', 600); for (let y = 590; y >= 300; y -= 15) { await T('touchMove', y); await w(12); } await T('touchEnd'); await w(400); check('👀 normales Scrollen geht', await ev(() => scrollY > 100)); await ev(() => scrollTo(0, 0));
   });
-  await part('⚙', async () => { check('⚙ alles einzeln abschaltbar, Schlüssel eindeutig', await ev(() => new Set(FX.map(f => f[0])).size === FX.length && ['ticket', 'dev', 'iris', 'credits', 'eyes', 'hall', 'clap', 'fill'].every(k => FX.some(f => f[0] === k)))); check('⚙ aus = keine Karte, keine Blende', await ev(() => { state.opts.fx = false; ticket({ title: 'x' }); iris(); const z = !document.querySelector('.tick1, .iris'); delete state.opts.fx; return z; })); });
+  await part('⚙', async () => { check('⚙ alles einzeln abschaltbar, Schlüssel eindeutig', await ev(() => new Set(FX.map(f => f[0])).size === FX.length && ['dev', 'iris', 'credits', 'eyes', 'hall', 'clap', 'fill'].every(k => FX.some(f => f[0] === k)))); check('⚙ aus = keine Blende', await ev(() => { state.opts.fx = false; iris(); const z = !document.querySelector('.iris'); delete state.opts.fx; return z; })); });
   finish(errors); await browser.close();
 })();

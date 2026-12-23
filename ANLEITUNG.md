@@ -15,8 +15,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 2. **TMDB-Schlüssel holen** (kostenlos):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
-   - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Speichern**.
-3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“) → **Speichern**.
+   - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Prüfen & übernehmen**.
+3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“, jeder Haken gilt sofort) → **Fertig, los geht’s**.
    Danach kommt der Hinweis „Letzter Schritt: als App installieren“. Wer ein anderes App-Symbol möchte (Dunkel, Gelb, Weiß), wählt es **vorher** unter ⚙ → „🎨 Farbe & App-Symbol“.
 4. Optional: einen **OMDb-Schlüssel** für IMDb, Rotten Tomatoes und Auszeichnungen ([omdbapi.com](https://www.omdbapi.com/apikey.aspx), „FREE“).
 
@@ -165,7 +165,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
 - **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht.
 - **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
-- **Welche Horrorfilme habe ich gesehen?** Gesehen → Kategorie „Horror“ antippen.
+- **Welche Horrorfilme habe ich gesehen?** Gesehen → 🏷 → „Horror“ antippen.
 - **Poster-Regenbogen:** Gesehen → 🖼 → „🌈 Farbe“.
 - **Lohnt sich die Serie bis zum Ende?** Serie öffnen → „🟩 Folgen-Heatmap“.
 - **Welches Abo als Nächstes?** Abo-Check → „🧮 Optimierer“ → Abo-Hopping-Plan.
@@ -187,7 +187,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 
 Alle Bereiche lassen sich auf- und zuklappen.
 
-1. **🔑 TMDB-Schlüssel:** Pflicht. Nach dem Speichern steht dort nur „✅ Gespeichert ••••1234“, zum Ändern auf „Ändern“ tippen.
+1. **🔑 TMDB-Schlüssel:** Pflicht. Nach dem Übernehmen steht dort nur „✅ Gespeichert ••••1234“, zum Ändern auf „Ändern“ tippen.
    - **🔄 TMDB-Konto abgleichen (optional):** „Mit TMDB-Konto verbinden“ öffnet TMDB. Dort anmelden und „Genehmigen“ tippen, dann zurück in die App. Kommt die App nicht von selbst zurück, „✅ Ich habe genehmigt“ tippen. Danach gleicht sie Merkliste und Sterne ab. Einzeln abschaltbar, „Trennen“ beendet den Abgleich, deine Listen bleiben an beiden Orten.
 2. **OMDb-Schlüssel:** Optional, für IMDb, Rotten Tomatoes und Auszeichnungen. Gratis sind 1000 Abfragen am Tag. Ergebnisse merkt sich die App 7 Tage, beim Limit pausiert sie bis zum nächsten Tag.
 3. **📺 Meine Dienste:** Oben deine Dienste, dann früher gewählte, beliebte, Amazon-Channels und der Rest. Mit Suchfeld. Varianten „mit Werbung“ sind zusammengefasst.

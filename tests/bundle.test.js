@@ -20,7 +20,7 @@ const { start, check, finish, OUT } = require('./lib');
     check('📦-Haken wählt alle Channels', await p.evaluate(() => { const s = new Set(dialogSelection); return bundleGroups(bundleByKey('__chan')).every(g => g.ids.some(id => s.has(id))); }));
     await p.evaluate(() => { const d = document.querySelector('#provList').closest('details'); if (d) d.open = true; document.querySelector('#provList input[value="__chan"]').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(400);
     await p.screenshot({ path: OUT + '/bundle-settings.png' });
-    await p.evaluate(() => document.querySelector('#settingsSave').click()); await p.waitForTimeout(1500);
+    check('Haken gilt sofort', await p.evaluate(() => JSON.parse(localStorage[Object.keys(localStorage).find(k => /_providers$/.test(k))]).length === dialogSelection.length)); await p.evaluate(() => $('#settings').close()); await p.waitForTimeout(1500);
     await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
     check('Leiste: ein 📦-Knopf', await p.evaluate(() => document.querySelectorAll('#provBar [data-gkey="__chan"]').length === 1));
     await p.evaluate(() => document.querySelector('#provBar [data-gkey="__chan"]').click()); await p.waitForTimeout(300);

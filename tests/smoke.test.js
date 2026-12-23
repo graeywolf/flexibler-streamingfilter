@@ -51,7 +51,7 @@ const SEEN = [['movie', 671], ['movie', 672], ['movie', 1726], ['movie', 24428],
     await fresh(p);
     await p.evaluate(() => { GO.cards(); renderNav(); loadView(true); });
     await p.waitForFunction(() => document.querySelectorAll('#cList .ccard').length > 3, null, { timeout: 90000 }).catch(() => {});
-    await p.click('[data-csort="faces"]'); await p.waitForTimeout(1500);
+    await p.selectOption('#cSort', 'faces'); await p.waitForTimeout(1500);
     const faces = await p.evaluate(() => [...document.querySelectorAll('#cList .cgh .note')].slice(0, 3).map(n => n.textContent));
     check('Bekannte Gesichter: Zeitangaben', faces.length && faces.every(t => t.includes('Std.')), faces[0] || '');
     await p.screenshot({ path: OUT + '/faces.png' });
