@@ -148,3 +148,16 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 | 100 | vorschlag | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
 
 Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu prüfen), Film-Leiter, Bingo, Merklisten-Treffen.
+
+## Große nächste Punkte (Besitzer-Ideen vom 23.12.2026, noch nicht freigegeben)
+| Nr. | Status | Punkt | Notiz |
+|---|---|---|---|
+| 101 | Idee | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Grundlage für 102 und 103 |
+| 102 | Idee | 🎚 **Umfang der App:** Einfach / Normal / Alles, jederzeit umschaltbar | stellt nur vorhandene Schalter; Bestandsnutzer bleiben auf „Alles“ |
+| 103 | Idee | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
+| 104 | Idee | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens ein Hinweis pro Tag, abschaltbar, nichts gesperrt |
+| 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
+| 106 | Idee | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; kein Zwang, abschaltbar |
+| 107 | Idee | 🏠 **Eigenes Kino einrichten:** Stücke aus gesehenen Titeln, Zuhause des Begleiters | nach 106 |
+| 108 | Idee | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
+| 109 | Idee | 📥 **Import aus TV Time** (gespeicherte Export-Dateien) | Dienst seit 15.07.2026 eingestellt; Beispieldatei nötig |
