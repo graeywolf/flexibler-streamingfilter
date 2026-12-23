@@ -5,6 +5,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.42 – Fernsehprogramm
+- **📺 Fernseher und 🖥 Bildschirm** haben je rund 50 bewegte Programme, alle selbst gezeichnet und mit eigenen Figuren. Nichts wiederholt sich, bevor alles einmal dran war.
+- **🔎 Große Ansicht** unter dem Raum, mit Namen und ‹ › zum Durchblättern.
+
 ## v4.41 – Erfolge & Raum im Personen-Reiter
 - **🏆 Erfolge & Raum** sind die dritte Seite im Reiter 👤/🃏/🏆, nochmal antippen schaltet weiter. Die Knöpfe auf den beiden anderen Seiten sind weg. Ein Punkt am 🏆 zeigt neue Erfolge.
 - Im Übersichtlich-Modus hat die Umschaltleiste einen dritten Knopf. Aus einer Erfolgs-Meldung heraus öffnet sich weiter ein Fenster, damit man bleibt, wo man ist.

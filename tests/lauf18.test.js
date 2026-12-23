@@ -13,7 +13,7 @@ const { start, check, finish, swipe, OUT } = require('./lib');
     await ev(() => { localStorage.su_opts = JSON.stringify(__s); }); await p.reload(); await p.waitForSelector('#grid .card', { timeout: 60000 }); check('🎛 … auch nach dem Neustart', await ev(() => fxStyle()) === 'clean', await ev(() => fxStyle())); await ev(() => setFxStyle('play'));
   });
   await part('🔍', async () => {
-    await p.click('#btnSearch'); for (const v of ['leucht', 'kino', 'clean', 'suess']) { await ev(v => { state.opts.v_such = v; }, v); await p.fill('#search', 'Leuchtfeuer'); await w(60); await ev(() => { const i = $('#search'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); }); await w(v === 'suess' ? 420 : 210); if (v === 'suess' || v === 'kino') await shot('l18-suche-' + v); check(`🔍 Suchtext: ${v}`, await ev(() => !!document.querySelector('.lsu') && $('#search').value === '')); await w(1100); check(`🔍 ${v}: räumt sich weg`, await ev(() => !document.querySelector('.lsu'))); }
+    await p.click('#btnSearch'); for (const v of ['leucht', 'kino', 'clean', 'suess']) { await ev(v => { state.opts.v_such = v; }, v); await p.fill('#search', 'Leuchtfeuer'); await w(60); await ev(() => { const i = $('#search'); i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); }); await w(v === 'suess' ? 420 : 210); check(`🔍 Suchtext: ${v}`, await ev(() => !!document.querySelector('.lsu') && $('#search').value === '')); if (v === 'suess' || v === 'kino') await shot('l18-suche-' + v); await w(1100); check(`🔍 ${v}: räumt sich weg`, await ev(() => !document.querySelector('.lsu'))); }
     await ev(() => { delete state.opts.v_such; }); await p.click('#searchClose'); await w(600);
   });
   await part('⏱', async () => {
