@@ -6,3 +6,5 @@ Zeichnet die Musterblätter für „Personen ohne Foto“ (16 Genres, 11 Stile) 
 - `data2.js` zweite Runde: neue Figuren (Zombie, Werwolf, Geist, Kürbismann, zwei Dramas, zwei Mysterys), Requisiten und Kulissen
 - `lade-muster.js` vier Lade-Animationen für Poster als Video (braucht vier Poster als `<TMDB-Nummer>.jpg` daneben, nicht im Projekt)
 - Stil 2 (Klötzchen) ist verworfen, der Code bleibt nur als Ablage
+
+`raum.js` zeichnet Raum, Fundstücke, Umbau-Schild und die Begleiter ohne Hintergrund: `node run.js raum.js <ausgabe>- [raum|dinge|schild|begleiter]`. Es gibt auch die Plätze im Bild in Prozent aus (`POS`). Danach als webp nach `bilder/raum/`.
