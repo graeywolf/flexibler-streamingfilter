@@ -92,7 +92,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 79 | live 4.27 | 🪄 Bewegungs-Labor 5, Gruppe 1 und 2: Lade-Sätze, Ladekreis, Bildpunkte, Auge, Figuren, Nichts gefunden, Meldungen, Karriere-Kurve, Säulen, Heatmap, Fortschritt, Schalter, Weltraum-Zeichen, Aufklapper, Augen je Reiter | – |
 | 80 | live 4.28 | 🪄 Bewegungs-Labor 5, Rest: Fenster kennt seinen Knopf, Planeten mit Gefühl, Pfeil nach oben, Faden im Pfad | – |
 
-## Lauf 7 (Wünsche des Besitzers, Start erst mit Zeitbudget; nur Beta)
+## Lauf 7 (vom Besitzer freigegeben am 23.12.2026: bis zu 2 Stunden, nur Beta, NICHT live)
 
 Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schaltet Bewegungen ab, jede Funktion bleibt erhalten, kein Schnee, nichts läuft dauerhaft.
 
@@ -106,12 +106,12 @@ Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schalt
 | 86 | bereit (nur Entwürfe) | 🎃 **Saison-Schmuck nur auf Entdecken:** Lichterkette im Advent, Fledermäuse fliegen an Halloween selten vorbei, Luftschlangen an Fasching, evtl. Silvester und Ostern | Testseite und Video mit Datumsschalter; selten und kurz, Knöpfe bleiben frei; später abschaltbar |
 | 36 | bereit | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
 | 64 | nur gemeinsam mit dem Besitzer | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
-| 87 | vorschlag | 📶 **Schlechtes Netz:** Was passiert offline oder bei langsamer Verbindung? Hängende Ansichten finden und beheben | Jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
-| 88 | vorschlag | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
+| 87 | bereit | 📶 **Schlechtes Netz und Ladetest:** Lädt alles in allen Netzen schnell (WLAN, 4G, schwaches 3G, offline)? Wenn nicht: Wo ist der Engpass? Hängende Ansichten finden und beheben | Messtabelle je Netz und Ansicht mit benanntem Engpass; jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
+| 88 | bereit | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
 | 89 | vorschlag | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
 | 90 | vorschlag | ✏️ **Texte-Durchgang:** Erklärtexte und Meldungen kürzer und einheitlich | Liste alt/neu zum Abnicken, nichts ohne Freigabe geändert |
 | 91 | vorschlag | ⚡ **Schnellerer Start:** messen, was beim Öffnen bremst | Messwerte vorher/nachher, keine sichtbare Änderung |
-| 92 | vorschlag | 💡 **Neue Ideenrunde:** drei Agenten schlagen vor, ein vierter bewertet | Höchstens 8 Ideen mit Bewertung, nichts gebaut |
+| 92 | bereit | 💡 **Neue Ideenrunde:** ein Agent schlägt vor, ein zweiter bewertet unabhängig | Höchstens 8 Ideen mit Bewertung, nichts gebaut |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
