@@ -138,9 +138,9 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 
 | Nr. | Status | Punkt | Bewertung | Kleinste sinnvolle Fassung |
 |---|---|---|---|---|
-| 93 | vorschlag | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
-| 94 | vorschlag | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
-| 95 | vorschlag | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
+| 93 | gewünscht (Besitzer, 23.12.2026) | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
+| 94 | gewünscht (Besitzer, 23.12.2026) | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
+| 95 | gewünscht (Besitzer, 23.12.2026) | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
 | 96 | vorschlag | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
 | 97 | vorschlag | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
 | 98 | vorschlag | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
@@ -152,12 +152,17 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 ## Große nächste Punkte (Besitzer-Ideen vom 23.12.2026, noch nicht freigegeben)
 | Nr. | Status | Punkt | Notiz |
 |---|---|---|---|
-| 101 | Idee | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Grundlage für 102 und 103 |
-| 102 | Idee | 🎚 **Umfang der App:** Einfach / Normal / Alles, jederzeit umschaltbar | stellt nur vorhandene Schalter; Bestandsnutzer bleiben auf „Alles“ |
+| 101 | Idee | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Suche findet auch englische Begriffe; kein Schalter fällt weg; Import besser sichtbar; Grundlage für 102 und 103 |
+| 102 | Idee | 🎚 **Umfang der App:** Einfach / Normal (= alles wie heute) / Eigene, als große Knöpfe oben in ⚙ | stellt nur vorhandene Schalter, nichts wird gelöscht; Bestandsnutzer bleiben auf „Normal“ |
 | 103 | Idee | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
-| 104 | Idee | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens ein Hinweis pro Tag, abschaltbar, nichts gesperrt |
+| 104 | Idee | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens 1 bis 2 Hinweise pro Tag, abschaltbar, nichts gesperrt. Zwei Arten: a) Knopf ist da, aber nie benutzt → leuchtet; b) Funktion ist aus → erscheint kurz als Neon-Umriss: „Ausprobieren?“, danach „Behalten?“ stellt den Schalter in ⚙ |
 | 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
-| 106 | Idee | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; kein Zwang, abschaltbar |
-| 107 | Idee | 🏠 **Eigenes Kino einrichten:** Stücke aus gesehenen Titeln, Zuhause des Begleiters | nach 106 |
+| 106 | Idee | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; abschaltbar. Musterblatt mit 8 Wesen geschickt, Auswahl offen; evtl. 3 zur Wahl. Läuft selten durchs Bild, schläft/gähnt/isst im Regal (107) |
+| 107 | Idee | 🏠 **Regal mit Erfolgen:** Wer eine Funktion erstmals nutzt, bekommt ihr Fundstück (z. B. Gefühlsglas, Alchemie-Trank) aufs Regal | klein halten, kein ganzes Haus. Tippen = Erfolg ansehen, lange drücken oder „Hingehen“ = zur Funktion; mehrere zusammen schalten Regalbretter frei; Schlafplatz für 106 |
 | 108 | Idee | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
+| 110 | Idee | 👤 **Personen ohne Foto nach Genre** (ersetzt die Figuren aus 85) | Baukasten Figur + Szene + Farben je Genre, Mischungen bei mehreren Genres; Stil Scherenschnitt gefällt; Musterblatt geschickt, Auswahl offen; gilt auch für Sammelkarten |
+| 111 | Idee | 🖼 **Poster-Ladeanimation wählbar:** neben „Entwickeln“ 2 bis 3 weitere (z. B. Farbe steigt von unten nach oben) | Auswahl oder Abwechseln in ⚙; erst Muster zeigen, Besitzer schaut noch in Bewegungslabor 6 |
+| 112 | Idee | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |
+| 113 | Idee | 👀 **Probemodus ohne Schlüssel:** App mit festen Beispieldaten ansehen, danach Hilfe beim eigenen Schlüssel | Beispieldaten höchstens 6 Monate alt; kein mitgelieferter Schlüssel |
+| 114 | zurückgestellt | 🔥 **Tageszähler** | verlorene Serien schrecken ab; Alternative: Zähler, der nie zurückfällt („an 24 Tagen dabei“) |
 | 109 | Idee | 📥 **Import aus TV Time** (gespeicherte Export-Dateien) | Dienst seit 15.07.2026 eingestellt; Beispieldatei nötig |
