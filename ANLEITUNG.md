@@ -108,7 +108,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
 | 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt |
-| 🌲 | Startbild einmal am Tag, antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
+| 🌲 | Startbild einmal am Tag (Lichtung, Videothek oder abwechselnd), antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
+| ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
 | 🟡 ● ● ● | Bilder im Titel-Fenster: der gelbe Punkt zeigt, wo du bist (ab elf Bildern steht stattdessen eine Zahl) |
 | 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |

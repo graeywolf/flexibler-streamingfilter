@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.28 – Fenster, Fäden und Planeten mit Gefühl
+- **🪟 Fenster kennt seinen Knopf:** Einfache Fenster wachsen aus dem angetippten Knopf und gehen beim Schließen dorthin zurück, auch mit der Zurück-Taste.
+- **🪐 Planeten mit Gefühl:** Im Sonnensystem, in der Galaxie und im Universum wabbeln Planeten, Nachbarn rücken zum gezogenen Planeten und schauen ihm zu. Gesichter gibt es nur in dem Moment und nie auf Personen.
+- **🧵 Faden im Pfad:** Der Weg im Entdeckungspfad hängt an einem Wollfaden, der mitschwingt. Auch die Fäden im Sonnensystem und „Wie viele Schritte?“ sind Fäden.
+- **⬆️ Nach oben:** Pfeil unten rechts, sobald man mehr als zwei Bildschirme gescrollt hat, auch im Personen-Fenster.
+- **🎞 Zweites Startbild:** Gang durch die Videothek. Auswahl unter ⚙ → 🎨: Lichtung, Videothek oder abwechselnd.
+- Die vier Bewegungen sind einzeln abschaltbar unter ⚙ → 🎨 → 🪄.
+
 ## v4.27.1 – Alle Wartesätze
 - **👀 Warten:** Auch „Rechne …“, „Schaue …“, „Lese …“ und „Zeichne …“ schimmern, nicht nur „Lade …“ und „Suche …“.
 

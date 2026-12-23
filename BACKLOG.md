@@ -88,10 +88,12 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 74 | live (4.24), weitere auf Wunsch | 🪄 Bewegungs-Labor 2 (39 Effekte, nach App-Bereichen) | – |
 | 75 | live 4.25 | 🪄 Bewegungs-Labor 3: Kinokarte, Abspann, Kamerablende, jemand hinter der App, Es war einmal, Poster entwickeln sich, Kinosaal, Filmklappe am Kalender. Nicht gewünscht: Schnee, kein Empfang, Filmriss | – |
 | 76 | live 4.25 | 🔗 Schritte zwischen Personen, Filmen und Serien · 🔎 Lupe: Farbringe und Zoom | – |
-| 77 | wartet auf Antwort des Besitzers | Videothek-Gang als zweites Startbild | – |
+| 77 | live 4.28 | 🎞 Videothek-Gang als zweites Startbild (Lichtung, Videothek oder abwechselnd) | – |
 | 78 | live 4.26 | 🎬 Filmklappe auch im Titel-Fenster (Bewegungs-Labor 5, Nr. 8) | – |
 | 79 | live 4.27 | 🪄 Bewegungs-Labor 5, Gruppe 1 und 2: Lade-Sätze, Ladekreis, Bildpunkte, Auge, Figuren, Nichts gefunden, Meldungen, Karriere-Kurve, Säulen, Heatmap, Fortschritt, Schalter, Weltraum-Zeichen, Aufklapper, Augen je Reiter | – |
-| 80 | wartet auf Auswahl des Besitzers | 🪄 Bewegungs-Labor 5, Rest: Fenster kennt seinen Knopf, Planeten mit Gefühl, nach oben (Pfeil oder Rakete), Faden im Pfad | – |
+| 80 | live 4.28 | 🪄 Bewegungs-Labor 5, Rest: Fenster kennt seinen Knopf, Planeten mit Gefühl, Pfeil nach oben, Faden im Pfad | – |
+| 81 | nur notiert | 🧸 **Süße Übergänge auflisten** und gemeinsam entscheiden: zuschaltbarer Süß-/Kinder-Modus, oder süße Animationen nur bei Genre Kinder/Familie und sonst eher nicht | – |
+| 82 | nur notiert | 🎭 **Genre-Animationen:** jedes oder die beliebtesten Genres bekommen eigene Animationen (baut auf #81 auf) | – |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 
