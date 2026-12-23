@@ -31,7 +31,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
 | **🔥/🎬/🏢** | Trends, Kino, Studios & Sender – **nochmal antippen** schaltet weiter (der helle Teil ist aktiv) |
 | **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 🔗 „Wie viele Schritte?“, 🌞 Sonnensystem, 🧵 Entdeckungspfad |
-| **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 📅 Kalender, Filter „Angefangen / Neu & bald / Anime“, Sortierung |
+| **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 🎬 Kalender (Filmklappe, auch im Titel-Fenster zum Eintragen), Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste |
 | **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, 🎯 Geschmacks-Radar, 🌍 Filmwelt, Bewertungen |
@@ -143,7 +143,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Eigene Liste:** Titel öffnen → ☆ → 📂 → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.
 - **Kinderabend:** Filme, FSK ≤ 6.
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
-- **Termine im Handy-Kalender:** Merkliste → 📅 → „.ics exportieren“ → Datei mit dem Kalender öffnen.
+- **Termine im Handy-Kalender:** Merkliste → 🎬 Kalender → „.ics exportieren“ → Datei mit dem Kalender öffnen.
 - **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
 - **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht.
 - **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
