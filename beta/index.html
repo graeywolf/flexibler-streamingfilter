@@ -2268,7 +2268,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.27";
+const VERSION = "4.27.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -12270,7 +12270,7 @@ const LAB_TXT = ".help,.note,.cload,.stload,.dbody,.hopres,#status,#gCount,#spSt
 function labText(el) {
   const kid = el.firstElementChild; let a = false, b = false, em = false;
   if (!kid || kid.className === "hint") {
-    const s = el.textContent; if (s && s.length < 170) { a = /^\P{L}*(Lade|Suche|Prüfe|Würfle|Szenen ziehen|Noch weiter weg|Nichts direkt gemeinsam)(?!\p{L})[^]*…/u.test(s); b = !a && /^(Nichts|Keine?)\s[^.–]*(gefunden|Treffer)/.test(s); em = a && /\p{Extended_Pictographic}/u.test(s); }
+    const s = el.textContent; if (s && s.length < 170) { a = /^\P{L}*(Lade|Lese|Suche|Prüfe|Würfle|Rechne|Schaue|Zeichne|Es brodelt|Der Nebel|Szenen ziehen|Noch weiter weg|Nichts direkt gemeinsam)(?!\p{L})[^]*…/u.test(s); b = !a && /^(Nichts|Keine?)\s[^.–]*(gefunden|Treffer)/.test(s); em = a && /\p{Extended_Pictographic}/u.test(s); }
   }
   el.classList.toggle("ladw", a); el.classList.toggle("ladt", a && !em);
   if (b !== el.classList.contains("leert")) { el.classList.toggle("leert", b); el.classList.toggle("neu", b && Date.now() - LAB_T.nix > 4000); }
@@ -12877,6 +12877,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.27.1": ["👀 Auch „Rechne …“ und die übrigen Wartesätze schimmern jetzt"],
   "4.27": ["👁 Als gesehen markieren: Das Auge geht auf, schaut sich um, dann kommt die Kinokarte",
            "🟡 Bilder im Titel-Fenster: Punkte statt „1 / 5“, der gelbe hüpft beim Wischen mit",
            "👀 „Lade …“ schimmert, bei langen Suchen schauen Augen mit · bei „Nichts gefunden“ suchen sie",
