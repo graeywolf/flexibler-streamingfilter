@@ -5,6 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.27.1 – Alle Wartesätze
+- **👀 Warten:** Auch „Rechne …“, „Schaue …“, „Lese …“ und „Zeichne …“ schimmern, nicht nur „Lade …“ und „Suche …“.
+
 ## v4.27 – Mehr Leben beim Warten und Antippen
 - **👁 Auge geht auf:** Beim Markieren als gesehen öffnet sich das Auge und schaut sich um, erst danach kommt die Kinokarte. Auch der Filterknopf „aus / mit / nur“ zeigt ein geschlossenes, halbes oder offenes Auge.
 - **🟡 Punkte statt „1 / 5“** bei den Bildern im Titel-Fenster und in der Galerie. Sie folgen dem Finger. Bei mehr als zehn Bildern bleibt die Zahl.
