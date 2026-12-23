@@ -28,7 +28,7 @@ const { start, fresh, check, finish, swipe, OUT } = require('./lib');
     await p.evaluate(() => { state.opts.reduceMotion = undefined; });
     await fresh(p);
     await p.evaluate(() => openDetail('tv', 1396)); await p.waitForSelector('#dProgBody .ep', { state: 'attached', timeout: 30000 });
-    const ep = await p.evaluate(() => { const g = document.querySelector('#dProg'); g.open = true; g.querySelectorAll('details').forEach(d => d.open = true); g.scrollIntoView(); markUpTo(1, 5);
+    const ep = await p.evaluate(() => { const g = document.querySelector('#dProg'); g.open = true; g.querySelectorAll('details').forEach(d => d.open = true); g.scrollIntoView(); state.opts.v_bis = 'clean'; markUpTo(1, 5);
       return [...document.querySelectorAll('#dProgBody .ep')].filter(x => x.getAnimations().some(a => !(a instanceof CSSTransition))).length; });
     check('✅ Folgen-Welle: nur die 5 neuen', ep === 5, String(ep));
     // 🔀 Türen

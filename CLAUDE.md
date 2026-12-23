@@ -12,6 +12,9 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Deutsch, mit „du“, kurz und strukturiert. Fragen immer **am Ende** der Antwort.
 - Ergebnisse, die man sehen kann, als Screenshot mitschicken.
 - Fragen zu Sichtbarem (welche Animation, welches Bild?): je Frage ein eigenes Bild direkt darunter, mit den beschrifteten Fassungen A/B als kleine Bildfolge. Nicht auf frühere Blätter oder Nummern verweisen.
+  - **Alle** Fassungen zeigen, die er gesternt hat, auch die süßen/verspielten, dazu die eigene Empfehlung (Goldrand).
+  - An jede Fassung schreiben: Stilname (Clean, Kino, Glanz, Süß), ★ falls von ihm gesternt, und wo sie landen würde (Clean / Verspielt = Standard / Kindermodus / nur zur Auswahl in ⚙). Einen Satz Begründung zur Empfehlung.
+  - Die Frage selbst gehört in den Antworttext, nicht nur in die Bildunterschrift.
 - Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
 
 ## Datenschutz – wichtigste Regel

@@ -112,6 +112,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🖼 | Poster laden: fünf Animationen oder abwechselnd, mit Vorschau: ⚙ → 🎨 Farbe & App-Symbol |
 | 👤 Personen ohne Foto | ⚙ → 🎨: Bild-Stile mit Vorschau, mehrere gleichzeitig. Eigene Auswahl für den Kindermodus |
 | 🎛 | Animations-Stil Clean, Verspielt oder Eigene und 🧸 Kindermodus: ⚙ → 🎨 Farbe & App-Symbol |
+| 🪄 Fassungen | ⚙ → 🎨 → Bewegungen & Animationen: Unter vielen Schaltern stehen mehrere Fassungen zur Wahl, z. B. Frosch oder Umklappen |
+| 🗑 gedrückt halten | Endgültiges Löschen: roten Knopf gut eine Sekunde halten, loslassen bricht ab |
+| ⏱ Uhr in 🎲 | Zeigt die gewählte Zeit wie ein Zifferblatt; was über eine Stunde geht, liegt dunkler darüber |
 | 🎃 | Saison-Schmuck auf Entdecken; zum Testen vorspielen: ⚙ → 🎨 Farbe & App-Symbol |
 | 🗂 | Startbild „Übersicht“: ⚙ → 🎨 Farbe & App-Symbol → Welches Bild |
 | 🔍 | Ganz oben in ⚙: Einstellung suchen und gleich umschalten |

@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.35 – Bewegungs-Labor 6
+- **🪄 20 Animationen**, jede einzeln abschaltbar unter ⚙ → 🎨 → Bewegungen & Animationen. Gibt es mehrere Fassungen, steht die Auswahl direkt darunter. „Clean“ nimmt überall die schlichte, der Kindermodus die süße.
+- **🔍 Suchtext** verpufft beim Löschen (auch: wegrutschen, durchschneiden, Monster) · **↔️ Reihen** dehnen sich am Ende, Augen schauen herein · **📺 Dienst-Logos** federn.
+- **⏱ 🎲 Zufall:** Uhr zeigt die Zeit wie ein Zifferblatt. 45 Minuten sind drei Viertel, was über eine Stunde geht, liegt dunkler darüber.
+- **🐸 Bis hierhin gesehen:** ein Frosch hakt der Reihe nach ab · **★ Sterne** ploppen nacheinander auf · **▶ Weiterschauen:** die Karte geht, die nächste rückt nach · **📂 Eigene Liste:** Poster fliegt in den Ordner.
+- **☆ Folgen:** roter Teppich mit Blitzlichtern · **🥳 Partyhut** auf der Personenseite nur am Geburtstag.
+- **▦ Raster/Liste** und **🗓 Kalendermonate** ziehen sichtbar um · **← Pfeil** mit Schwung · **💬 langes Drücken** mit Ring und Leuchtrand · **ⓘ ⚙** bewegen sich.
+- **😴 Listenende**, **🐣 neue Version**, **🐷 Sicherung** · **🗑 Endgültiges Löschen:** gedrückt halten statt tippen (Tastatur und Vorlesehilfen bestätigen normal).
+- **🧸 Nur Kindermodus:** Trailer im Röhrenfernseher, Pfeil und Kopfknöpfe mit Gesicht, lachender Stern ab 8,5, Bären-Uhr. Fernseher und Stern sind auch einzeln einschaltbar.
+
 ## v4.34 – Mehr Abwechslung bei Personenbildern
 - **👤 Bessere Mischung:** in einer Besetzung wechseln sich jetzt die Motive der bis zu drei Genres, ihre Mischungen und die gewählten Stile sichtbar ab. In einer Liste bekommt jede Person ein anderes Bild; erst wenn alle Kombinationen verbraucht sind, wiederholt sich eines mit möglichst viel Abstand.
 - **🎭 Ernste Themen:** ist Krieg, Historie oder Horror dabei, gibt es keine Komödien-Bilder daneben.
