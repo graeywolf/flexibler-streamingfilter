@@ -967,6 +967,8 @@
   .hub { box-sizing: border-box; min-height: 100%; max-width: 520px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px; } .hub h2 { margin: 0; font-size: 22px; } .hub h3 { margin: 4px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; } .hub .note { text-align: center; margin-top: 8px; }
   .hubn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .hubn button { padding: 0; border: 0; background: none; text-align: left; min-width: 0; border-radius: 10px; } .hubn i { display: block; aspect-ratio: 2/3; border-radius: 10px; background: #222836 center/cover; } .hubn b, .hubn small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .hubn b { font-size: 13px; margin-top: 5px; } .hubn small { font-size: 12px; color: var(--muted); }
   .hubg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .hubg button { display: grid; grid-template-columns: 30px 1fr; align-items: center; gap: 0 8px; padding: 13px 12px; border-radius: 14px; background: var(--card); text-align: left; min-width: 0; } .hubg span { grid-row: span 2; font-size: 22px; } .hubg b { font-size: 14.5px; line-height: 1.2; overflow-wrap: anywhere; } .hubg small { font-size: 12px; color: var(--muted); } .hubg .last { border-color: var(--accent); }
+  /* v4.29 schneller */
+  #grid.big > .card:not(.tmsel) { content-visibility: auto; contain-intrinsic-size: auto 280px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1316,7 +1318,7 @@
   .mine-l { outline: 2px solid var(--accent); border-radius: 6px; padding: 0 4px; }
   .spn.grp .spf { border-color: var(--mc, #3a4253); }
   .spn.seen.grp .spf { border-color: var(--good); }
-  .spn.sun .spf { border: 3px solid #f5c542; box-shadow: 0 0 0 6px rgba(245,197,66,.12), 0 0 40px 10px rgba(245,197,66,.35); animation: spin .6s both, sunglow 4s ease-in-out infinite alternate; }
+  .spn.sun .spf { border: 3px solid #f5c542; box-shadow: 0 0 0 6px rgba(245,197,66,.12), 0 0 40px 10px rgba(245,197,66,.35); animation: spin .6s both; } .spn.sun::before { content: ""; position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-radius: 50%; box-shadow: 0 0 60px 16px rgba(245,197,66,.4); opacity: 0; will-change: opacity; animation: sunglow 4s ease-in-out infinite alternate; }
   .spn.sun.logo .spf { background: #f4f1e8; } .spn.sun.logo .spf img { object-fit: contain; padding: 14%; box-sizing: border-box; }
   .spn.sun .spl { font-size: 13px; font-weight: 700; color: #f5c542; }
   .spn.sun.boing .spf { animation: boing .6s cubic-bezier(.3,1.8,.5,1); }
@@ -1326,7 +1328,7 @@
   .spn.out { opacity: 0; transition: opacity .3s; }
   .spn.dim { opacity: .28; } .spn.dim .spl { display: none; }
   @keyframes spin { from { transform: scale(0); } }
-  @keyframes sunglow { to { box-shadow: 0 0 0 10px rgba(245,197,66,.08), 0 0 60px 16px rgba(245,197,66,.45); } }
+  @keyframes sunglow { to { opacity: 1; } }
   @keyframes boing { 30% { transform: scale(1.25); } 60% { transform: scale(.92); } }
   .spstatus { padding: 6px 14px 8px; font-size: 12px; color: var(--muted); line-height: 1.5; }
   .spstatus:empty { display: none; }
@@ -2411,11 +2413,19 @@ const when = iso => { const n = daysUntil(iso); return n === 0 ? "heute" : n ===
 function setStatus(text, isErr = false, hint = "") {
   const el = $("#status");
   el.innerHTML = esc(text) + (hint ? `<span class="hint">${esc(hint)}</span>` : "");
-  el.classList.toggle("err", isErr);
+  el.classList.toggle("err", isErr); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
 }
+async function again() {   // nach einem Netzfehler: fehlende Startdaten nachholen, dann die Ansicht neu laden
+  if (!getKey() || !$("#status").classList.contains("err")) return; setStatus("Lade …");
+  try { if (!state.groups?.length) await bootData(); renderNav(); loadView(true); } catch (e) { setStatus(errorText(e), true); }
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-again]")) again(); }); addEventListener("online", () => setTimeout(again, 800));
 function errorText(e) {
   if (e.message === "NOKEY") return "Noch kein TMDB-Schlüssel eingetragen – oben auf ⚙ tippen.";
   if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
+  if (e.message === "HTTP 429") return "TMDB bremst gerade, zu viele Anfragen auf einmal. In einer Minute klappt es wieder.";
+  if (/^HTTP 5/.test(e.message)) return "TMDB hat gerade eine Störung. Versuch es gleich nochmal.";
+  if (e.message === "NETZ" || /failed to fetch|networkerror|load failed/i.test(e.message)) return navigator.onLine === false ? "Du bist offline. Gesehen und Statistik gehen trotzdem." : "Keine Antwort von TMDB. Ist die Internetverbindung in Ordnung?";
   return "Fehler beim Laden (" + e.message + "). Internetverbindung prüfen.";
 }
 function ranges(nums) {
@@ -2758,6 +2768,7 @@ function pump() {
     fn().then(res, rej).finally(() => { active--; pump(); });
   }
 }
+let TMDB_WAIT = 15000;
 async function tmdb(path, params = {}, prio = false) {
   const key = getKey();
   if (!key) throw new Error("NOKEY");
@@ -2769,11 +2780,13 @@ async function tmdb(path, params = {}, prio = false) {
     const t0 = performance.now(); DEV.active++; devHud();
     try {
       for (let attempt = 0; ; attempt++) {
-        const res = await fetch(url, { headers });
+        let res;   // höchstens 15 Sekunden warten, dann ein zweiter Versuch – eine hängende Anfrage hielt sonst die ganze Ansicht auf
+        try { res = await fetch(url, { headers, signal: AbortSignal.timeout?.(attempt ? 25000 : TMDB_WAIT) }); if (res.ok) return await res.json(); }
+        catch (e) { if (attempt || navigator.onLine === false) throw new Error("NETZ"); DEV.retry++; await new Promise(r => setTimeout(r, 500)); continue; }
+        if (res.status >= 500 && !attempt) { DEV.retry++; await new Promise(r => setTimeout(r, 800)); continue; }
         if (res.status === 429 && attempt < 2) { DEV.retry++; await new Promise(r => setTimeout(r, 1200)); continue; }
         if (res.status === 401) throw new Error("BADKEY");
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return await res.json();
+        throw new Error("HTTP " + res.status);
       }
     } catch (e) { DEV.err++; devLog("TMDB", path + " → " + (e?.message || e)); throw e; }
     finally { const ms = performance.now() - t0; DEV.req++; DEV.ms += ms; DEV.max = Math.max(DEV.max, ms); DEV.active--; devHud(); }
@@ -2874,11 +2887,21 @@ function clap(el) {
 }
 $("#calH").addEventListener("click", e => clap(e.currentTarget));
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
-async function loadAllProviders() {
-  const [m, t] = await Promise.all([
-    tmdb("/watch/providers/movie", { watch_region: REGION, language: LANG }),
-    tmdb("/watch/providers/tv", { watch_region: REGION, language: LANG }),
-  ]);
+// ⚡ Startdaten (Dienste, Genres) vom letzten Mal sofort nehmen, im Hintergrund auffrischen – sonst wartet jeder Start auf vier Anfragen
+const bootSlim = x => ({ results: x.results.map(p => ({ provider_id: p.provider_id, provider_name: p.provider_name, logo_path: p.logo_path, display_priority: p.display_priorities?.[REGION] ?? p.display_priority })) });
+const fetchProvLists = async () => (await Promise.all(["movie", "tv"].map(t => tmdb(`/watch/providers/${t}`, { watch_region: REGION, language: LANG })))).map(bootSlim);
+async function bootData() {
+  const b = store.get("su_boot", null), ok = b?.v === 1 && b.key === REGION + LANG && Date.now() - b.t < 30 * 864e5 && b.p?.[0]?.results?.length && b.g?.movie;
+  const put = (p, g) => store.set("su_boot", { v: 1, key: REGION + LANG, t: Date.now(), p, g });
+  if (ok) {
+    genreCache.movie ||= b.g.movie; genreCache.tv ||= b.g.tv; await loadAllProviders(b.p);
+    if (Date.now() - b.t > 864e5) setTimeout(async () => { try { const [p, a, c] = await Promise.all([fetchProvLists(), ...["movie", "tv"].map(t => tmdb(`/genre/${t}/list`, { language: LANG }))]); put(p, { movie: a.genres, tv: c.genres }); } catch {} }, 6000);
+    return;
+  }
+  const [p] = await Promise.all([fetchProvLists(), loadGenres().catch(() => {})]); await loadAllProviders(p); if (genreCache.movie && genreCache.tv) put(p, { movie: genreCache.movie, tv: genreCache.tv });
+}
+async function loadAllProviders(lists) {
+  const [m, t] = lists || await fetchProvLists();
   const map = new Map();
   for (const p of [...m.results, ...t.results]) if (!map.has(p.provider_id)) map.set(p.provider_id, p);
   const prio = p => (p.display_priorities && p.display_priorities[REGION]) ?? p.display_priority ?? 999;
@@ -2928,6 +2951,11 @@ function activeProviders() {
 }
 
 const providerCache = new Map();
+// ⚡ Verfügbarkeiten sechs Stunden merken: spart beim nächsten Start die Anfrage je Kachel
+let provSaved = {}, provT = 0; const PROV_H = 6 * 36e5;
+function provKeep(k, v) { provSaved[k] = [Date.now(), v]; clearTimeout(provT); provT = setTimeout(() => { if (!bigIdb) return; const l = Object.entries(provSaved).filter(([, x]) => Date.now() - x[0] < PROV_H).sort((a, b) => b[1][0] - a[1][0]).slice(0, 3000); provSaved = Object.fromEntries(l); idb.set("su_provsnap", provSaved).catch(() => {}); }, 1500); }
+function provForget() { provSaved = {}; clearTimeout(provT); if (bigIdb) idb.del("su_provsnap").catch(() => {}); }
+async function provLoad() { await bigReady; if (!bigIdb) return; const o = await idb.get("su_provsnap").catch(() => null); if (o) for (const [k, x] of Object.entries(o)) if (Date.now() - x[0] < PROV_H) { provSaved[k] ||= x; if (!providerCache.has(k)) providerCache.set(k, x[1]); } }
 function titleProviders(type, id, prio = false) {
   const k = keyOf(type, id);
   if (providerCache.has(k)) { DEV.hit.p++; return Promise.resolve(providerCache.get(k)); }
@@ -2935,12 +2963,15 @@ function titleProviders(type, id, prio = false) {
 }
 function titleProviders1(type, id, k, prio) { return titleProviders0(type, id, k, prio); }
 async function titleProviders0(type, id, k, prio) {
-  const data = await tmdb(`/${type}/${id}/watch/providers`, {}, prio);
+  if (inflight.has("d" + k)) { await inflight.get("d" + k).catch(() => {}); if (providerCache.has(k)) return providerCache.get(k); }   // steckt schon in der laufenden Titel-Anfrage
+  return provPut(k, await tmdb(`/${type}/${id}/watch/providers`, {}, prio));
+}
+function provPut(k, data) {
   const de = data.results?.[REGION] || {};
   const ids = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
   const rb = [...new Set([...(de.rent || []), ...(de.buy || [])].map(p => p.provider_id))];
   const result = { ids, rb, link: de.link };
-  providerCache.set(k, result);
+  providerCache.set(k, result); provKeep(k, result);
   return result;
 }
 const mineOf = info => (info ? info.ids.filter(id => state.selected.includes(id)) : []);
@@ -3177,7 +3208,7 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
   const run = reset ? ++state.run : state.run;
   if (reset) {
     state.shown = 0; state.reasons = {}; state.keys = new Set(); state.stalled = false;
-    $("#grid").innerHTML = skelHTML(); state.src = makeSrc();
+    $("#grid").innerHTML = skelHTML(); gridBig(0); state.src = makeSrc();
   }
   const src = state.src;
   state.loading = true;
@@ -3190,19 +3221,18 @@ async function loadPaged(reset, makeSrc, keep, statusFn, opts = {}) {
       if (run !== state.run) return;
       items = items.filter(it => !state.keys.has(keyOf(it.type, it.id)));
       items.forEach(it => state.keys.add(keyOf(it.type, it.id)));
-      const infos = opts.noProv ? items.map(() => null) : await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
-      if (run !== state.run) return;
-      const rows = [];
-      const lf = !opts.noLang && langOn();
-      items.forEach((it, i) => {
-        const r = (lf && langOut(it)) ? "lang" : keep({ it, info: infos[i] });
-        if (r === true) rows.push({ it, info: infos[i] });
-        else state.reasons[r || "other"] = (state.reasons[r || "other"] || 0) + 1;
-      });
-      state.shown += rows.length;
-      $$("#grid .skel").forEach(x => x.remove());
-      $("#grid").insertAdjacentHTML("beforeend", rows.map(r => cardHTML(r.it, r.info, opts.extra ? opts.extra(r.it) : "")).join(""));
-      added += rows.length;
+      const wait = items.map(it => opts.noProv ? null : titleProviders(it.type, it.id).catch(() => null)), lf = !opts.noLang && langOn(), sk = $$("#grid .skel");
+      let neu = 0;
+      for (let i = 0; i < items.length; i++) {   // jede Kachel erscheint, sobald ihre Antwort da ist – die Reihenfolge bleibt
+        const it = items[i], info = await wait[i]; if (run !== state.run) return;
+        const r = (lf && langOut(it)) ? "lang" : keep({ it, info });
+        if (r !== true) { state.reasons[r || "other"] = (state.reasons[r || "other"] || 0) + 1; continue; }
+        const h = cardHTML(it, info, opts.extra ? opts.extra(it) : ""), at = sk.shift();
+        if (at?.isConnected) { at.insertAdjacentHTML("beforebegin", h); at.remove(); } else $("#grid").insertAdjacentHTML("beforeend", h);
+        state.shown++; neu++;
+      }
+      sk.forEach(x => x.remove());
+      added += neu;
       if (added >= 10 || src.exhausted() || ++tries >= 5) break;
     }
     if (added === 0 && !src.exhausted()) state.stalled = true;   // Endlos-Laden pausieren, wenn kaum etwas passt
@@ -3596,9 +3626,9 @@ function titleDetails(type, id, prio = false) {
 }
 const fetchDetails = (type, id, prio) => tmdb(`/${type}/${id}`, {
   language: LANG,
-  append_to_response: type === "movie" ? "external_ids,release_dates,videos" : "external_ids,content_ratings,videos,episode_groups",
+  append_to_response: type === "movie" ? "external_ids,release_dates,videos,watch/providers" : "external_ids,content_ratings,videos,episode_groups,watch/providers",
   include_video_language: "de,en,null",
-}, prio).then(slimDetails);
+}, prio).then(d => { const w = d["watch/providers"]; delete d["watch/providers"]; if (w?.results) provPut(keyOf(type, id), w); return slimDetails(d); });
 async function titleDetails0(type, id, k, prio) {
   const d = await fetchDetails(type, id, prio);
   detailCache.set(k, d);
@@ -3706,10 +3736,10 @@ function statsInfo(type, d) {
   const ep = (d.episode_run_time || [])[0] || d.last_episode_to_air?.runtime || 0;
   return { ...base, minutes: ep * (d.number_of_episodes || 0), epMin: ep };
 }
-async function ensureSeenInfo(items) {
+async function ensureSeenInfo(items, say) {
   const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined || s.ctry === undefined);
   if (!missing.length) return;
-  await pool(missing, 8, async s => { Object.assign(s, statsInfo(s.type, await titleDetails(s.type, s.id))); });
+  let n = 0; await pool(missing, 8, async s => { Object.assign(s, statsInfo(s.type, await titleDetails(s.type, s.id))); say?.(++n, missing.length); });
   saveSeen();
 }
 
@@ -3825,13 +3855,16 @@ async function loadWatch() {
   for (const [k, p] of Object.entries(progress)) if (!watch[k] && typesNow().includes(p.type)) entries.push({ w: p, k, inWatch: false });
   if (!entries.length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
   // ⚡ Schnellstart: zuerst die Merkliste vom letzten Mal zeigen, dann im Hintergrund frisch prüfen
-  const o = state.opts, wSig = JSON.stringify([state.type, o.watchFilter, o.watchSort, o.watchRev, o.wTime, o.moodFilter && o.wMood, o.nxClosed, entries.length, Object.keys(favs).length, lists.length]);
+  const o = state.opts, wSig = JSON.stringify([state.type, o.watchFilter, o.watchSort, o.watchRev, o.wTime, o.moodFilter && o.wMood, o.nxClosed, Object.keys(favs).length, lists.length]);
   let snap = false;
-  if (!keep) try { await bigReady; if (bigIdb) { const sn = await idb.get("su_watchsnap"); if (run !== state.run) return; if (sn?.sig === wSig && sn.html) { $("#grid").innerHTML = sn.html; applyLs(); snap = true; } } } catch {}
+  if (!keep) try { await bigReady; if (bigIdb) { const sn = await idb.get("su_watchsnap"); if (run !== state.run) return; if (sn?.sig === wSig && sn.html) { $("#grid").innerHTML = sn.html; gridBig(entries.length);
+    { const want = new Set(entries.map(x => x.k)), da = new Set(); $$("#grid > .card").forEach(c => { const k = keyOf(c.dataset.type, c.dataset.id); if (want.has(k)) da.add(k); else c.remove(); });   // inzwischen Entferntes weg, neu Gemerktes gleich mit zeigen
+      if ((o.watchFilter || "all") === "all" && !Number(o.wTime || 0) && !(o.moodFilter && o.wMood)) { const h = entries.filter(x => x.inWatch && !da.has(x.k) && x.w.title).sort((a, b) => (b.w.added || 0) - (a.w.added || 0)).map(x => cardHTML(x.w, providerCache.get(x.k) || null, "")).join(""), nb = $("#grid > .nextbar"); if (nb) nb.insertAdjacentHTML("afterend", h); else $("#grid").insertAdjacentHTML("afterbegin", h); } }
+    applyLs(); snap = true; } } } catch {}
   setStatus(snap ? "⚡ Merkliste vom letzten Mal – prüfe aktuelle Verfügbarkeit …" : "Prüfe aktuelle Verfügbarkeit …");
   try {
     const res = await Promise.all(entries.map(async x => {
-      const [info, d] = await Promise.all([titleProviders(x.w.type, x.w.id).catch(() => null), titleDetails(x.w.type, x.w.id).catch(() => null)]);
+      const [d, info] = await Promise.all([titleDetails(x.w.type, x.w.id).catch(() => null), titleProviders(x.w.type, x.w.id).catch(() => null)]);
       return { ...x, info, d, st: d && progress[x.k] ? progressStats(x.k, d) : null };
     }));
     if (run !== state.run) return;
@@ -3895,7 +3928,7 @@ async function loadWatch() {
     const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
     if (!rows.length && lname && !ext) hall(lname);
     if (!rows.length) setStatus(ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
-    else setStatus(`${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${avail} gerade auf deinen Diensten`);
+    else setStatus(`${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${res.every(r => !r.info) ? "Verfügbarkeit gerade nicht prüfbar (offline?)" : `${avail} gerade auf deinen Diensten`}`);
   } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE?.sen.isConnected) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
 }
 
@@ -4081,7 +4114,7 @@ async function loadStats() {
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
   if (!items.length && !diary.length) { box.innerHTML = ""; setStatus("Noch keine Daten – markiere Titel als gesehen, dann füllt sich die Statistik."); return; }
   setStatus("Rechne …");
-  await ensureSeenInfo(items);
+  await ensureSeenInfo(items, (n, all) => { if (run === state.run && all > 5) setStatus(`Lese deine Titel … ${n} / ${all}`); });
   if (run !== state.run) return;
   const movies = items.filter(s => s.type === "movie"), shows = items.filter(s => s.type === "tv");
   const minutes = items.reduce((a, s) => a + (s.minutes || 0), 0);
@@ -5065,7 +5098,10 @@ var lsLast = null, tqBack = new Map();
 const GRID_CHUNK = 60;
 var GMORE = null;
 var GRID_VIEW = "";
+// Lange Listen: Kacheln außerhalb des Bildes zeichnet der Browser nicht und lädt auch ihre Poster nicht
+const gridBig = n => $("#grid").classList.toggle("big", n > 120);
 function gridChunked(prefix, parts) {
+  gridBig(parts.length);
   const g = $("#grid");
   // Neuzeichnen derselben Liste (z. B. nach Bewerten): so viele Kacheln wie schon da waren, sonst springt die Scrollposition
   const first = GRID_VIEW === state.view && scrollY > 0 ? Math.max(GRID_CHUNK, g.querySelectorAll(":scope > .card").length) : GRID_CHUNK;
@@ -5347,7 +5383,8 @@ async function cardCheck(show) {
       const live = () => show && state.view === "people" && state.pcards;
       await pool(need, 3, async k => {
         try { cardIdx[k] = await cardEntry(k); } catch {}
-        done++; if (live() && need.length > 3) setStatus(`🃏 Lese deine Titel … ${done} / ${need.length}`);
+        done++; if (done % 50 === 0) bigSave("su_cards", cardIdx);   // Zwischenstand, damit ein Schließen nicht alles verwirft
+        if (live() && need.length > 3) setStatus(`🃏 Lese deine Titel … ${done} / ${need.length}`);
       });
       bigSave("su_cards", cardIdx); store.set("su_cardcoll", cardColl);
     }
@@ -7967,7 +8004,7 @@ $("#newsClose").addEventListener("click", () => $("#newsDlg").close());
 $("#newsClear").addEventListener("click", () => { news = []; saveNews(); renderNews(); });
 $("#newsCheck").addEventListener("click", async () => {
   $("#newsCheck").disabled = true; $("#newsCheck").textContent = "Prüfe …";
-  providerCache.clear(); detailCache.clear();
+  providerCache.clear(); provForget(); detailCache.clear();
   const ring = ringBtn($("#newsCheck")); await checkNews(true); ring();
   $("#newsCheck").disabled = false; $("#newsCheck").firstChild.data = "Jetzt prüfen";
   renderNews(); news.forEach(n => (n.read = true)); saveNews();
@@ -11244,7 +11281,8 @@ async function uniBuild(me) {
   me.labels = [];
   $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join(""));
   const many = SP.many = items.length > 150; uniGroups(); uniLoose();
-  spSettle(many ? 270 : 110); spFit(16, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
+  if (items.length > 250) { const ids = SP.byId; for (let i = 0; i < 270;) { const t = performance.now(); while (i < 270 && performance.now() - t < 30) { spPhys(.016); i++; } $("#spStatus").textContent = `Ordne ${items.length} Titel … ${Math.round(i / 2.7)} %`; await new Promise(r => setTimeout(r)); if (SP.byId !== ids) return; } spRender(); } else spSettle(many ? 270 : 110);   // sehr viele Titel in Häppchen, damit die App nicht einfriert
+  spFit(16, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
   const lone = items.filter(t => !deg.get(t.k)).length;
   $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · Linien = gemeinsame Schauspieler oder Regie · ${lone ? `${lone} ohne Verbindung schweben außen · ` : ""}👤 oben = deine Knotenpunkte (antippen hebt ihre Titel hervor)`;
   if (state.opts.uniTips !== false) uniTips(me);
@@ -13115,7 +13153,8 @@ const WHATSNEW = {
            "🧸 Kindermodus: aus, bei Kinder & Familie oder immer. Mit Raupe, Rakete und Toastbrot",
            "🕵️ Personen ohne Foto sind jetzt Filmfiguren: Detektiv, Pirat, Astronautin …",
            "🖋 Unsichtbare Handschrift: Wer hinter Kamera, Musik, Buch und Schnitt deiner Titel steckt. In der Statistik",
-           "🗂 Neues Startbild „Übersicht“: Weiterschauen und deine meistbenutzten Bereiche. ⚙ → 🎨 → Welches Bild"],
+           "🗂 Neues Startbild „Übersicht“: Weiterschauen und deine meistbenutzten Bereiche. ⚙ → 🎨 → Welches Bild",
+           "⚡ Schneller im langsamen Netz, mit „↻ Nochmal“, wenn etwas hängt"],
   "4.28.1": ["🎞 Videothek: kein dunkler Blitz mehr beim Antippen"],
   "4.28": ["🪟 Fenster kommen aus dem Knopf, den du antippst, und gehen dorthin zurück",
            "🪐 Sonnensystem, Galaxie und Universum: Planeten wabbeln, Nachbarn rücken heran und schauen zu, wenn du einen ziehst",
@@ -14392,7 +14431,7 @@ $("#settingsSave").addEventListener("click", async () => {
   const newKey = $("#keyInput").value.trim();
   if (newKey !== getKey()) {
     localStorage.setItem("su_key", newKey);
-    state.allProviders = []; state.groups = []; providerCache.clear(); detailCache.clear();
+    state.allProviders = []; state.groups = []; localStorage.removeItem("su_boot"); provForget(); providerCache.clear(); detailCache.clear();
     await showProvidersInDialog();
     renderKeyState();
     if (state.groups.length) {
@@ -14477,7 +14516,7 @@ function runShortcut() {
   if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
   if (!goDlg && bare && lastVer === VERSION && gladeDue() && !topDialog()) openGlade();
-  try { await Promise.all([loadAllProviders(), loadGenres().catch(() => {})]); } catch (e) { setStatus(errorText(e), true); return; }
+  try { await Promise.all([bootData(), Promise.race([provLoad(), new Promise(r => setTimeout(r, 400))])]); } catch (e) { setStatus(errorText(e), true); return; }
   saveOpts();
   renderNav();
   loadView(true);

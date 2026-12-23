@@ -11,6 +11,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🕵️ Filmfiguren:** zwölf frei erfundene Figuren im Scheinwerferlicht für Personen ohne Foto.
 - **🖋 Unsichtbare Handschrift:** Kamera, Musik, Buch und Schnitt, die hinter mehreren deiner Titel stecken.
 - **🗂 Startbild „Übersicht“:** drei Serien zum Weiterschauen, dazu der zuletzt benutzte und die meistbenutzten Bereiche. Leere Stelle antippen schließt. Gezählt wird nur im Browser.
+- **⚡ Schneller, vor allem im langsamen Netz:**
+  - Dienste, Genres und Verfügbarkeiten (6 Stunden) werden gemerkt, Kacheln erscheinen einzeln statt alle auf einmal.
+  - Die Merkliste braucht nur noch halb so viele Anfragen und zeigt den letzten Stand sofort, auch nach neuem Merken.
+  - Lange Listen laden nur noch Poster in der Nähe des Bildschirms, das große Universum friert nicht mehr ein.
+  - Hängende Anfragen brechen nach 15 Sekunden ab und werden einmal wiederholt. Bei Fehlern gibt es „↻ Nochmal“, und sobald das Netz zurück ist, geht es von selbst weiter.
 - **🔧 Behoben:**
   - „↶ rückgängig“ bleibt jetzt die vollen sechs Sekunden stehen, andere Meldungen warten.
   - ↶ gibt es auch, wenn du im Titel-Fenster 👁 oder ★ wieder wegnimmst: Sterne, Datum und Listen kommen zurück.
