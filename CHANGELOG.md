@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.36 – Sicheres Löschen
+- **🗑 Überall gleich:** Ist noch etwas drin, kommt zuerst „Vorsicht, nicht leer!“ mit Anzahl und Beispielen. Danach den roten Knopf gedrückt halten. Gilt für eigene Listen (beide Wege), Haufen, Decks, eigene Kategorien, Neuigkeiten und „Nicht gesehen“.
+- **⚠️ Abschaltbar:** „Nicht nochmal anzeigen“ überspringt die Warnung, das Halten bleibt. Wieder an unter ⚙ → Bedienung → 🗑 Löschen.
+- **Gedrückt halten** auch bei „Auf 0 setzen“, beim Laden einer Sicherung über den jetzigen Stand und wenn der TMDB-Abgleich viele Titel entfernen will.
+- **↶ Staffel „alle ✕“:** lässt sich jetzt rückgängig machen.
+- **🎬 Intern:** `tools/video.js` nimmt zu jeder Version ein Vorführ-Video auf.
+
 ## v4.35 – Bewegungs-Labor 6
 - **🪄 20 Animationen**, jede einzeln abschaltbar unter ⚙ → 🎨 → Bewegungen & Animationen. Gibt es mehrere Fassungen, steht die Auswahl direkt darunter. „Clean“ nimmt überall die schlichte, der Kindermodus die süße.
 - **🔍 Suchtext** verpufft beim Löschen (auch: wegrutschen, durchschneiden, Monster) · **↔️ Reihen** dehnen sich am Ende, Augen schauen herein · **📺 Dienst-Logos** federn.
