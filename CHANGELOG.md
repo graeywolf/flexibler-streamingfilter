@@ -11,6 +11,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🕵️ Filmfiguren:** zwölf frei erfundene Figuren im Scheinwerferlicht für Personen ohne Foto.
 - **🖋 Unsichtbare Handschrift:** Kamera, Musik, Buch und Schnitt, die hinter mehreren deiner Titel stecken.
 - **🗂 Startbild „Übersicht“:** drei Serien zum Weiterschauen, dazu der zuletzt benutzte und die meistbenutzten Bereiche. Leere Stelle antippen schließt. Gezählt wird nur im Browser.
+- **🎃 Saison-Schmuck:** Advent, Silvester, Fasching, Ostern und Halloween, von selbst nur auf Entdecken. Unter ⚙ → 🎨 lässt sich jede Saison zum Testen vorspielen, dann überall.
 - **⚡ Schneller, vor allem im langsamen Netz:**
   - Dienste, Genres und Verfügbarkeiten (6 Stunden) werden gemerkt, Kacheln erscheinen einzeln statt alle auf einmal.
   - Die Merkliste braucht nur noch halb so viele Anfragen und zeigt den letzten Stand sofort, auch nach neuem Merken.

@@ -19,3 +19,5 @@ _(nichts offen)_
 - **#81 Kindermodus:** Welche Stufe ist voreingestellt? → gewählt: „bei Kinder & Familie“.
 - **#81 Bereiche:** Was zählt als Bereich? → Titel-Fenster nach Genre des Titels, Listen nur mit aktivem Filter Familie oder Kinder. Reine Animation zählt nicht.
 - **Startbild Übersicht:** Soll sie Standard werden? → nein, wählbar unter ⚙ → 🎨 → Welches Bild; Lichtung bleibt.
+- **#85 Figuren:** Welcher Stil gefällt (Musterblatt A bis F)? → bis zur Antwort bleibt A „Im Scheinwerfer“ in der Beta.
+- **#86 Saison:** Das Vorspielen gilt bis Mitternacht und zeigt den Schmuck überall; von selbst kommt er nur auf Entdecken.

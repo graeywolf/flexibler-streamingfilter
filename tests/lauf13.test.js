@@ -48,5 +48,12 @@ const { start, check, finish, OUT } = require('./lib');
     await ev(() => openHub()); await w(300); await p.click('[data-hub="fog"]'); await w(600); check('🗂 Bereich öffnet', await ev(() => $('#fogDlg').open && !$('#hubDlg').open)); await shut(); await w(400); await ev(() => { Object.keys(progress).forEach(k => delete progress[k]); openHub(); }); await w(300); check('🗂 ohne Serien keine leere Reihe', await ev(() => !$('#hubNext')));
     await p.goBack(); await w(400); check('🗂 Zurück schließt', await ev(() => !$('#hubDlg').open)); await ev(() => { state.opts.gladeArt = 'glade'; openGlade('tag'); }); await w(300); check('🗂 Lichtung geht weiter', await ev(() => $('#gladeDlg').open && !$('#hubDlg').open));
   });
+  await part('🎃', async () => {
+    const T = await ev(() => [[2026, 11, 29], [2026, 12, 24], [2026, 12, 28], [2026, 12, 31], [2027, 1, 1], [2027, 2, 8], [2027, 3, 28], [2026, 10, 31], [2026, 7, 10]].map(d => { const x = SAI.saisonAm(SAI.utc(...d)); return x ? x.id + (x.n || '') : '-'; }).join()); check('🎃 Kalender', T === 'advent1,advent4,-,silvester,silvester,fasching,ostern,halloween,-', T);
+    await ev(() => { state.view = 'discover'; renderNav(); loadView(true); }); await p.waitForSelector('#grid .card', { timeout: 30000 }); await w(1200);
+    for (const id of ['advent', 'halloween', 'fasching', 'silvester', 'ostern']) { await ev(id => { scrollTo(0, 0); saiSet(id); }, id); await w(1500); check('🎃 vorspielen: ' + id, await ev(id => { const c = document.querySelector('canvas.sai.p'); return !!c && c.dataset.id === id && c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some(x => x) && document.documentElement.scrollWidth <= innerWidth; }, id)); }
+    await ev(() => { saiSet('advent'); openRandom(); }); await w(700); check('🎃 beim Vorspielen auch in Fenstern', await ev(() => !!document.querySelector('#rndDlg > canvas.sai'))); await shut(); await ev(() => { state.view = 'watch'; renderNav(); loadView(true); }); await w(500); check('🎃 und in anderen Bereichen', await ev(() => !!document.querySelector('canvas.sai.p')));
+    await ev(() => { state.opts.saiTest.d = 'gestern'; state.opts.fx_saison = false; saiView(); }); await w(200); check('🎃 aus: nichts bleibt', await ev(() => !document.querySelector('canvas.sai') && !document.querySelector('header').classList.contains('saik')));
+  });
   await browser.close(); finish(errors);
 })();
