@@ -99,12 +99,12 @@ Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schalt
 | # | Status | Punkt | Abnahme-Kriterium |
 |---|---|---|---|
 | 83 | bereit | 🔧 **Prüflauf:** Fehler suchen; messen, was die Animationen auf einem langsamen Handy kosten (CPU gedrosselt); wackelige Tests festigen (lauf7 unter Last) | Liste der Funde mit Messwerten vorher/nachher; klare Fehler behoben und mit Test abgesichert; keine Funktion entfernt |
-| 84 | bereit | 🎛 **Animations-Stil:** eine Auswahl über allen Einzelschaltern: Clean (nur ruhige Übergänge) / Verspielt (heutiger Stand) / Eigene Auswahl. Einzelschalter bleiben darunter und lassen sich weiter anpassen | Umschalten setzt alle Einzelschalter passend; wer einen Schalter ändert, landet bei „Eigene Auswahl“; bisherige Einstellungen bleiben beim Update unverändert |
-| 81 | bereit | 🧸 **Kindermodus** mit Schalter: aus / nur bei Kinder & Familie / immer. „Nur bei“ gilt nur im jeweiligen Bereich: Titel-Fenster eines Familientitels, oder Liste mit Genre-Filter Familie bzw. Kinder (nicht Animation). Inhalt: Gesichter auf Planeten beim Ziehen (heute immer an, auf der Sonne bleibt das Gesicht immer) und neu aus Bewegungs-Labor 5: 🐛 Raupe als Folgen-Fortschritt, 🚀 Rakete statt Pfeil nach oben, 🍞 Meldung als Toastbrot, Säulen mit Gesichtern, Filmklappe mit Gesicht, Heatmap-Kästchen hüpfen | Alle drei Stufen geprüft; außerhalb des Bereichs kein Unterschied zu heute; Standard „nur bei Kinder & Familie“ (Annahme, Besitzer kann ändern) |
-| 85 | bereit | 🎭 **Figuren mit Film-Look** für Personen ohne Foto: eigene, frei erfundene Filmtypen (z. B. Detektiv, Cowboy, Astronautin, Pirat, Vampir, Regisseurin, Superheld, Ritterin). Keine echten Figuren, keine Marken | Mindestens 8 Typen, je Person immer derselbe; auch klein gut erkennbar; Vergleichsbild alt/neu |
+| 84 | in Beta (4.29) | 🎛 **Animations-Stil:** eine Auswahl über allen Einzelschaltern: Clean (nur ruhige Übergänge) / Verspielt (heutiger Stand) / Eigene Auswahl. Einzelschalter bleiben darunter und lassen sich weiter anpassen | Umschalten setzt alle Einzelschalter passend; wer einen Schalter ändert, landet bei „Eigene Auswahl“; bisherige Einstellungen bleiben beim Update unverändert |
+| 81 | in Beta (4.29) | 🧸 **Kindermodus** mit Schalter: aus / nur bei Kinder & Familie / immer. „Nur bei“ gilt nur im jeweiligen Bereich: Titel-Fenster eines Familientitels, oder Liste mit Genre-Filter Familie bzw. Kinder (nicht Animation). Inhalt: Gesichter auf Planeten beim Ziehen (heute immer an, auf der Sonne bleibt das Gesicht immer) und neu aus Bewegungs-Labor 5: 🐛 Raupe als Folgen-Fortschritt, 🚀 Rakete statt Pfeil nach oben, 🍞 Meldung als Toastbrot, Säulen mit Gesichtern, Filmklappe mit Gesicht, Heatmap-Kästchen hüpfen | Alle drei Stufen geprüft; außerhalb des Bereichs kein Unterschied zu heute; Standard „nur bei Kinder & Familie“ (Annahme, Besitzer kann ändern) |
+| 85 | in Beta (4.29) | 🎭 **Figuren mit Film-Look** für Personen ohne Foto: eigene, frei erfundene Filmtypen (z. B. Detektiv, Cowboy, Astronautin, Pirat, Vampir, Regisseurin, Superheld, Ritterin). Keine echten Figuren, keine Marken | Mindestens 8 Typen, je Person immer derselbe; auch klein gut erkennbar; Vergleichsbild alt/neu |
 | 82 | bereit (nur Entwürfe) | 🎭 **Genre-Animationen:** Entwürfe für 6 Genres (Horror, Sci-Fi, Krimi, Romantik, Fantasy, Western), nur im Bereich des Genres (Titel-Fenster, gefilterte Liste) | Testseite außerhalb der App und Video; Besitzer wählt aus |
 | 86 | bereit (nur Entwürfe) | 🎃 **Saison-Schmuck nur auf Entdecken:** Lichterkette im Advent, Fledermäuse fliegen an Halloween selten vorbei, Luftschlangen an Fasching, evtl. Silvester und Ostern | Testseite und Video mit Datumsschalter; selten und kurz, Knöpfe bleiben frei; später abschaltbar |
-| 36 | bereit | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
+| 36 | in Beta (4.29) | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
 | 64 | nur gemeinsam mit dem Besitzer | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
 | 87 | bereit | 📶 **Schlechtes Netz und Ladetest:** Lädt alles in allen Netzen schnell (WLAN, 4G, schwaches 3G, offline)? Wenn nicht: Wo ist der Engpass? Hängende Ansichten finden und beheben | Messtabelle je Netz und Ansicht mit benanntem Engpass; jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
 | 88 | bereit | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
@@ -132,3 +132,19 @@ Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schalt
 | 55 | abgelehnt (Besitzer) | 🎞 **Szenen-Rätsel:** Bild aus gesehenen Titeln, vier Antworten, Serie richtiger Antworten | noch nicht bewertet (❓ Kennst du das? ist kein Rätsel, sondern Nachtragen) |
 
 Verworfen u. a.: Poster-Flug 2.0, Fenster nach unten wegziehen, Handy umdrehen, Klang des Jahres, Abendfarben (zu unzuverlässig, zu unruhig oder schon vorhanden).
+
+## Vorschläge aus der Ideenrunde (23.12.2026)
+Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Ideen, 8 übrig). Nutzen/Wow/Risiko 1–5, bei Risiko ist 5 schlecht. Nichts davon ist gebaut.
+
+| Nr. | Status | Punkt | Bewertung | Kleinste sinnvolle Fassung |
+|---|---|---|---|---|
+| 93 | vorschlag | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
+| 94 | vorschlag | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
+| 95 | vorschlag | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
+| 96 | vorschlag | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
+| 97 | vorschlag | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
+| 98 | vorschlag | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
+| 99 | vorschlag | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
+| 100 | vorschlag | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
+
+Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu prüfen), Film-Leiter, Bingo, Merklisten-Treffen.

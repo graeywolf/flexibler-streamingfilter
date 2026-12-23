@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.29 – Animations-Stil, Kindermodus und Filmfiguren
+- **🎛 Animations-Stil:** Clean, Verspielt oder Eigene über allen Einzelschaltern. Wer einen Schalter ändert, ist bei „Eigene“; diese Auswahl bleibt gemerkt.
+- **🧸 Kindermodus:** aus / bei Kinder & Familie / immer. Raupe als Folgen-Fortschritt, Rakete statt Pfeil, Meldungen als Toastbrot, Filmklappe und höchste Säule mit Gesicht, Heatmap-Kästchen hüpfen höher. Gesichter auf Planeten gibt es nur noch hier, die Sonne behält ihres.
+- **🕵️ Filmfiguren:** zwölf frei erfundene Figuren im Scheinwerferlicht für Personen ohne Foto.
+- **🖋 Unsichtbare Handschrift:** Kamera, Musik, Buch und Schnitt, die hinter mehreren deiner Titel stecken.
+- **🗂 Startbild „Übersicht“:** drei Serien zum Weiterschauen, dazu der zuletzt benutzte und die meistbenutzten Bereiche. Leere Stelle antippen schließt. Gezählt wird nur im Browser.
+
 ## v4.28.1 – Videothek ohne Blitz
 - **🎞 Startbild:** Beim Antippen der Videothek wird es nicht mehr kurz dunkel.
 

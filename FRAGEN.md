@@ -14,3 +14,8 @@ _(nichts offen)_
 - **Punkt #7 – Bewertungsquelle:** Im Titel-Fenster wieder entfernen, nur in der Karriere-Kurve durchtippen. Keine OMDb-Abfragen für Kacheln.
 - **Punkt #8 – Alte Importe korrigieren?** Nicht nötig.
 - **Ideenrunde 2:** #20, #22, #23 (in der Statistik), #24 ja · #21 nein.
+
+## Lauf 7 (23.12.2026)
+- **#81 Kindermodus:** Welche Stufe ist voreingestellt? → gewählt: „bei Kinder & Familie“.
+- **#81 Bereiche:** Was zählt als Bereich? → Titel-Fenster nach Genre des Titels, Listen nur mit aktivem Filter Familie oder Kinder. Reine Animation zählt nicht.
+- **Startbild Übersicht:** Soll sie Standard werden? → nein, wählbar unter ⚙ → 🎨 → Welches Bild; Lichtung bleibt.
