@@ -90,7 +90,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 76 | live 4.25 | 🔗 Schritte zwischen Personen, Filmen und Serien · 🔎 Lupe: Farbringe und Zoom | – |
 | 77 | wartet auf Antwort des Besitzers | Videothek-Gang als zweites Startbild | – |
 | 78 | live 4.26 | 🎬 Filmklappe auch im Titel-Fenster (Bewegungs-Labor 5, Nr. 8) | – |
-| 79 | wartet auf Auswahl des Besitzers | 🪄 Bewegungs-Labor 5: 17 weitere Favoriten gelesen und mit dem Code verglichen, noch nichts gebaut | – |
+| 79 | live 4.27 | 🪄 Bewegungs-Labor 5, Gruppe 1 und 2: Lade-Sätze, Ladekreis, Bildpunkte, Auge, Figuren, Nichts gefunden, Meldungen, Karriere-Kurve, Säulen, Heatmap, Fortschritt, Schalter, Weltraum-Zeichen, Aufklapper, Augen je Reiter | – |
+| 80 | wartet auf Auswahl des Besitzers | 🪄 Bewegungs-Labor 5, Rest: Fenster kennt seinen Knopf, Planeten mit Gefühl, nach oben (Pfeil oder Rakete), Faden im Pfad | – |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
 

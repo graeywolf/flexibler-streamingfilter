@@ -12,10 +12,10 @@ const { start, fresh, check, finish, swipe, OUT } = require('./lib');
     await fresh(p);
     // Meldung wegwischen
     const box = async () => p.evaluate(() => { const r = document.querySelector('#toast').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
-    await p.evaluate(() => { window.__u = 0; toastUndo('Test', () => window.__u++); }); let b = await box();
+    await p.evaluate(() => { window.__u = 0; toastUndo('Test', () => window.__u++); }); await p.waitForTimeout(450); let b = await box();
     await swipe(ctx, p, b.x, b.y, 110);
     check('Meldung: Wegwischen schließt, löst ↶ nicht aus', await p.evaluate(() => !toastOpen() && window.__u === 0));
-    await p.evaluate(() => toastUndo('Test', () => window.__u++)); b = await box(); await swipe(ctx, p, b.x, b.y, 30);
+    await p.evaluate(() => toastUndo('Test', () => window.__u++)); await p.waitForTimeout(450); b = await box(); await swipe(ctx, p, b.x, b.y, 30);
     check('Meldung: kurzer Wisch federt zurück', await p.evaluate(() => toastOpen() && window.__u === 0 && !document.querySelector('#toast').style.translate));
     await p.click('#toast'); check('Meldung: Antippen = ↶', await p.evaluate(() => window.__u === 1));
     // Bewegungen
