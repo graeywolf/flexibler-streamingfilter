@@ -5,6 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.28.1 – Videothek ohne Blitz
+- **🎞 Startbild:** Beim Antippen der Videothek wird es nicht mehr kurz dunkel.
+
 ## v4.28 – Fenster, Fäden und Planeten mit Gefühl
 - **🪟 Fenster kennt seinen Knopf:** Einfache Fenster wachsen aus dem angetippten Knopf und gehen beim Schließen dorthin zurück, auch mit der Zurück-Taste.
 - **🪐 Planeten mit Gefühl:** Im Sonnensystem, in der Galaxie und im Universum wabbeln Planeten, Nachbarn rücken zum gezogenen Planeten und schauen ihm zu. Gesichter gibt es nur in dem Moment und nie auf Personen.

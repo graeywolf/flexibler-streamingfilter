@@ -947,7 +947,7 @@
   .fx-faden .hopchain { position: relative; isolation: isolate; } .fx-faden .hopchain::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 24px; bottom: 34px; width: 16px; margin-left: -8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='48' fill='none' stroke-linecap='round'%3E%3Cpath d='M8 0C15 12 15 12 8 24S1 36 8 48' stroke='%23c08a18' stroke-width='5'/%3E%3Cpath d='M8 0C15 12 15 12 8 24S1 36 8 48' stroke='%23ffe08a' stroke-width='3' stroke-dasharray='2 4.6'/%3E%3C/svg%3E") center top / 16px 48px repeat-y; animation: hopf var(--hd, 1s) linear both; } @keyframes hopf { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   .fx-faden .hopchain .pf { visibility: hidden; } .fx-faden .hopchain .ha { height: 26px; } .fx-faden .hopchain .ht > span, .fx-faden .hopchain .hp b, .fx-faden .hopchain .hp small { background: var(--card); border-radius: 8px; padding: 1px 7px; } .fx-faden .hopchain .ht { padding: 17px 0; }
   .toTop { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 5; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #06121c; box-shadow: 0 6px 20px #0009; transition: transform .28s cubic-bezier(.3,1.5,.5,1), visibility .28s; } .toTop svg { width: 25px; height: 29px; } .toTop.weg { transform: scale(0); visibility: hidden; } .toTop.los { pointer-events: none; transform: translateY(-100vh); transition: transform .8s cubic-bezier(.5,0,.6,1); } .rm .toTop { transition: none; } #credDlg .toTop { right: 26px; bottom: calc(5dvh + 22px); }
-  #gangBox { position: absolute; inset: 0; display: none; background: #1a100a center/cover no-repeat; } #gangBox video { width: 100%; height: 100%; object-fit: cover; opacity: 0; } #gangBox video.da { opacity: 1; } #gladeDlg.gang #gangBox { display: block; } #gladeDlg.gang canvas { display: none; }
+  #gangBox { position: absolute; inset: 0; display: none; background: #1a100a center/cover no-repeat; } #gangBox video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .25s; } #gangBox video.da { opacity: 1; } #gladeDlg.gang #gangBox { display: block; } #gladeDlg.gang canvas { display: none; }
   dialog.fw:not([open]) { pointer-events: none; }
   @supports (transition-behavior: allow-discrete) {
     dialog.fw:not([open]) { position: fixed !important; inset: auto !important; left: var(--fl) !important; top: var(--ft) !important; width: var(--fb) !important; height: var(--fh) !important; max-width: none !important; max-height: none !important; margin: 0 !important; box-sizing: border-box; overflow: hidden; animation: none !important; opacity: 0; transform: var(--fz); transition: transform .24s ease-in, opacity .24s ease-in, display .24s allow-discrete, overlay .24s allow-discrete !important; }
@@ -2264,7 +2264,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.28";
+const VERSION = "4.28.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -12099,13 +12099,14 @@ const gangGet = () => fetch("gang.mp4").then(r => { if (!r.ok) throw 0; return r
 function openGang() {
   const d = $("#gladeDlg"), v = $("#gangBox video"), im = new Image(), me = GL.gang = { ok: false, on: false }; cancelAnimationFrame(GL.raf); GL.draw = null; GL.z0 = 0; d.classList.remove("bye", "fly"); d.classList.add("gang"); v.classList.remove("da"); raiseDlg(d);
   im.onload = () => { $("#gangBox").style.backgroundImage = 'url("gang.jpg")'; }; im.onerror = () => { if (GL.gang === me && d.open && !me.on) openGlade(gladeSlot(new Date().getHours())); }; im.src = "gang.jpg";
-  if (fxOn("warp")) gangGet().then(b => { if (GL.gang !== me || !d.open) return; me.url = URL.createObjectURL(b); v.src = me.url; v.load(); me.ok = true; }).catch(() => {});
+  if (fxOn("warp")) gangGet().then(b => { if (GL.gang !== me || !d.open) return; me.url = URL.createObjectURL(b); v.onloadedmetadata = () => { v.currentTime = .36; }; v.onseeked = () => { me.ok = true; }; v.src = me.url; v.load();   // der Film blendet anfangs aus Schwarz auf: dahinter starten
+    }).catch(() => {});
 }
 function gangTap() {
   const g = GL.gang, v = $("#gangBox video"); if (!fxOn("warp") || !g.ok || g.on) { gladeEnd(); return; }   // zweites Antippen überspringt
   g.on = true; buzz(15); $("#gladeDlg").classList.add("fly"); v.onplaying = () => v.classList.add("da"); v.onended = v.onerror = () => { if (GL.gang === g) gladeEnd(); }; v.play().catch(() => { if (GL.gang === g) gladeEnd(); });
 }
-function gangOff() { const g = GL.gang, v = $("#gangBox video"); if (!g) return; GL.gang = null; v.onended = v.onerror = v.onplaying = null; v.pause(); v.removeAttribute("src"); v.load(); v.classList.remove("da"); if (g.url) URL.revokeObjectURL(g.url); $("#gladeDlg").classList.remove("gang"); }
+function gangOff() { const g = GL.gang, v = $("#gangBox video"); if (!g) return; GL.gang = null; v.onended = v.onerror = v.onplaying = v.onloadedmetadata = v.onseeked = null; v.pause(); v.removeAttribute("src"); v.load(); v.classList.remove("da"); if (g.url) URL.revokeObjectURL(g.url); $("#gladeDlg").classList.remove("gang"); }
 $("#optGladeArt").addEventListener("change", e => { state.opts.gladeArt = e.target.value; saveOpts(); if (e.target.value !== "glade") { gangGet().catch(() => {}); new Image().src = "gang.jpg"; } });   // gleich laden, damit es auch offline klappt
 function openGlade(slot) {
   if (!slot) { store.set("su_gladeat", Date.now()); const a = state.opts.gladeArt; if (a === "gang" || a === "mix" && store.get("su_gladelast", "glade") === "glade") { store.set("su_gladelast", "gang"); openGang(); return; } store.set("su_gladelast", "glade"); }
@@ -12960,6 +12961,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.28.1": ["🎞 Videothek: kein dunkler Blitz mehr beim Antippen"],
   "4.28": ["🪟 Fenster kommen aus dem Knopf, den du antippst, und gehen dorthin zurück",
            "🪐 Sonnensystem, Galaxie und Universum: Planeten wabbeln, Nachbarn rücken heran und schauen zu, wenn du einen ziehst",
            "🧵 Entdeckungspfad: Stationen hängen an einem Faden. Auch bei „Wie viele Schritte?“",
