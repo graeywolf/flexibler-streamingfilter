@@ -5,6 +5,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.41 – Erfolge & Raum im Personen-Reiter
+- **🏆 Erfolge & Raum** sind die dritte Seite im Reiter 👤/🃏/🏆, nochmal antippen schaltet weiter. Die Knöpfe auf den beiden anderen Seiten sind weg. Ein Punkt am 🏆 zeigt neue Erfolge.
+- Im Übersichtlich-Modus hat die Umschaltleiste einen dritten Knopf. Aus einer Erfolgs-Meldung heraus öffnet sich weiter ein Fenster, damit man bleibt, wo man ist.
+
 ## v4.40 – Der Raum lebt
 - **🐾 Begleiter läuft durchs Bild:** quer am unteren Rand, schaut um die Ecke oder kratzt am Rand. Von Haus aus einmal am Tag, einstellbar auf 1, 2, 5, 10 oder nie (⚙ → 🎨 und unter dem Raum). Nicht beim Tippen und nicht in Vollbild-Ansichten.
 - **🪟 Großes Fenster** mit vier Tageszeiten nach Datum und Uhr des Geräts, ohne Standort. Das Licht im Raum folgt, abends gehen die Lampen an. Auch fest einstellbar.

@@ -70,7 +70,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 💬 Erklärtexte | ⚙ → kleine Anleitungstexte je Bereich ausblenden |
 | 👤 → 🃏 | Im Reiter Personen nochmal auf 👤 tippen: deine Sammelkarten. Jede Hauptrolle aus gesehenen Titeln wird eine Karte; antippen = groß, nochmal = umdrehen. Bronze/Silber/Gold nach gemeinsam gesehenen Titeln, ✨ Holo bei kompletter Serie oder Filmreihe. Filmreihen ergeben eine Karte pro Figur für die ganze Reihe. 🔍 sucht nach Figur, Person oder Titel; Namen antippen klappt eine Gruppe zu |
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
-| 🏆 Erfolge & Raum | Knopf bei 👤 Personen und 🃏 Sammelkarten: 24 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt). Fernseher und Bildschirm antippen schaltet um, das Fenster zeigt die Tageszeit |
+| 🏆 Erfolge & Raum | Dritte Seite im Reiter 👤/🃏/🏆 (nochmal antippen schaltet weiter): 24 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt). Fernseher und Bildschirm antippen schaltet um, das Fenster zeigt die Tageszeit |
 | 🐾 Begleiter läuft | Kommt ab und zu durchs Bild, von Haus aus einmal am Tag. Wie oft oder nie: ⚙ → 🎨 oder unter dem Raum |
 | 🎭 Genre-Animationen | ⚙ → 🎨 Farbe & App-Symbol: wie oft sie im Titel-Fenster und unter der Filterleiste kommen, aus, ansehen |
 | 💡 Roter Faden | Leuchtpunkt an etwas, das du noch nie benutzt hast, höchstens einmal am Tag. Aus: ⚙ → 🎨 |
@@ -98,7 +98,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 📅 Rückblick | In der Statistik: was du heute vor einem Jahr, einem halben Jahr oder einem Monat geschaut hast |
 | 🗓 Letzte 30 Tage | Oben in der Statistik: was du im letzten Monat geschaut hast, ▲/▼ im Vergleich zum Monat davor |
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
-| 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
+| 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏/🏆, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
 | 🧭 Alles auf einen Blick | ⓘ → jede Funktion mit Fundort und „hinbringen“ |
 | ❓ | In Gesehen: **Kennst du das?** – Titel per Wischen nachtragen (→ gesehen, ← nein, ↑ unsicher), bei Serien Staffeln antippen. Nach 20 Titeln kurz prüfen, dort mit ☆ zusätzlich merken. ⓘ öffnet das Titel-Fenster |
 | 👁 lange drücken | Jede Titel-Kachel lange drücken: schon gesehen (früher/heute), merken, Liebling |
