@@ -138,9 +138,9 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 
 | Nr. | Status | Punkt | Bewertung | Kleinste sinnvolle Fassung |
 |---|---|---|---|---|
-| 93 | gewünscht (Besitzer, 23.12.2026) | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
-| 94 | gewünscht (Besitzer, 23.12.2026) | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
-| 95 | gewünscht (Besitzer, 23.12.2026) | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
+| 93 | in Beta (4.30) (Besitzer, 23.12.2026) | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
+| 94 | in Beta (4.30) (Besitzer, 23.12.2026) | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
+| 95 | in Beta (4.30) (Besitzer, 23.12.2026) | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
 | 96 | vorschlag | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
 | 97 | vorschlag | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
 | 98 | vorschlag | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
@@ -164,5 +164,5 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 111 | Idee | 🖼 **Poster-Ladeanimation wählbar:** neben „Entwickeln“ 2 bis 3 weitere (z. B. Farbe steigt von unten nach oben) | Auswahl oder Abwechseln in ⚙; erst Muster zeigen, Besitzer schaut noch in Bewegungslabor 6 |
 | 112 | Idee | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |
 | 113 | gewünscht (Besitzer, 23.12.2026) | 👀 **Probemodus ohne Schlüssel:** App mit festen Beispieldaten ansehen, danach Hilfe beim eigenen Schlüssel | Beispieldaten höchstens 6 Monate alt; kein mitgelieferter Schlüssel |
-| 114 | gewünscht (Besitzer, 23.12.2026) | 🙂 **„An 24 Tagen dabei“** | kleiner Zähler, einmal am Tag beim ersten Öffnen; fällt nie zurück, abschaltbar |
+| 114 | in Beta (4.30) (Besitzer, 23.12.2026) | 🙂 **„An 24 Tagen dabei“** | kleiner Zähler, einmal am Tag beim ersten Öffnen; fällt nie zurück, abschaltbar |
 | 109 | Idee | 📥 **Import aus TV Time** (gespeicherte Export-Dateien) | Dienst seit 15.07.2026 eingestellt; Beispieldatei nötig |

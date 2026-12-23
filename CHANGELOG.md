@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.30 – Blättern und Was bisher geschah
+- **📑 Blättern im Titel-Fenster:** ‹ › oben rechts geht durch die Liste, aus der du kommst. Eine Zurück-Geste führt immer zur Liste, und die steht dort, wo du aufgehört hast. Abschaltbar unter ⚙ → 🎬 Titel-Fenster.
+- **📖 Was bisher geschah:** die letzten drei gesehenen Folgen mit Bild und Text, auf Wunsch frühere. Von der nächsten Folge steht dort nur die Nummer. Nach drei Wochen Pause erscheint der Knopf groß über dem Fortschritt.
+- **🏁 Staffel ist komplett:** Meldung unter 🔔, sobald das Finale erschienen ist, und 60 Tage lang ein Hinweis bei „Weiterschauen“.
+- **🙂 Tage dabei:** einmal am Tag eine kurze Meldung. Der Zähler fällt nie zurück, abschaltbar unter ⚙ → 🔔.
+
 ## v4.29 – Animations-Stil, Kindermodus und Filmfiguren
 - **🎛 Animations-Stil:** Clean, Verspielt oder Eigene über allen Einzelschaltern. Wer einen Schalter ändert, ist bei „Eigene“; diese Auswahl bleibt gemerkt.
 - **🧸 Kindermodus:** aus / bei Kinder & Familie / immer. Raupe als Folgen-Fortschritt, Rakete statt Pfeil, Meldungen als Toastbrot, Filmklappe und höchste Säule mit Gesicht, Heatmap-Kästchen hüpfen höher. Gesichter auf Planeten gibt es nur noch hier, die Sonne behält ihres.
