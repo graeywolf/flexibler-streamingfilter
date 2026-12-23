@@ -1018,6 +1018,7 @@
   #settings .togcol { align-items: stretch; } #settings .togcol > label.tog, #settings .sset > label.tog, #settings .exsub > label.tog { display: flex; width: 100%; border-radius: 16px; } #settings .sset > label.tog, #settings .exsub > label.tog { margin: 6px 0; }
   .provleg { display: flex; flex-wrap: wrap; gap: 0 12px; } .provleg > span { display: none; } #detailBody:has(#dProvLinks .lk.deep) .l-deep, #detailBody:has(#dProvLinks .lk.srch) .l-srch, #detailBody:has(#dProvLinks .lk.jw) .l-jw { display: inline; }
   #setupRow { position: sticky; bottom: 0; z-index: 3; justify-content: stretch; margin: 12px 0 0; padding: 10px 0; background: var(--card); border-top: 1px solid var(--line); } #setupRow button { flex: 1; padding: 13px; font-size: 16px; } #setupRow button:disabled { opacity: .55; }
+  .ibt { margin: -8px -6px -8px 4px; padding: 6px 9px; min-width: 0; border: 0; background: none; box-shadow: none; color: var(--accent); font-size: 20px; line-height: 1; vertical-align: middle; } label.tog .ibt { margin-left: auto; } .ibt.on { background: none; color: var(--accent); opacity: .6; }
   .keygo { margin-top: 8px; } .keymsg { margin-left: 8px; font-size: 13px; } .keymsg.bad { color: var(--bad, #ff7b7b); }
   .cbar #cSort { max-width: 100%; } #cHelp { margin-bottom: 10px; }
   /* v4.0 Sammelkarten */
@@ -1767,7 +1768,7 @@
     </details>
     <details class="sset" id="secLang"><summary>🗣 Sprachen <span class="note" id="langCount"></span></summary>
       <label class="tog"><input type="checkbox" id="langOn"> 🗣 Nach Originalsprache filtern</label>
-      <div data-ex="set" class="help">Aus = alle Sprachen werden gezeigt. An = nur Titel, deren <b>Originalsprache</b> unten angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ausnahmen: Ist die Kategorie „Anime“ grün, ist Japanisch erlaubt. Das gilt für jede Kategorie mit eigener Originalsprache – z. B. eine eigene „J-Drama“ (Genre Drama + Originalsprache Japanisch).</div>
+      <div data-ex="set" data-i class="help">Aus = alle Sprachen werden gezeigt. An = nur Titel, deren <b>Originalsprache</b> unten angehakt ist. Gilt für Entdecken, Trends, Kino, Abo-Check und 🎲 – nicht für die Suche. Ausnahmen: Ist die Kategorie „Anime“ grün, ist Japanisch erlaubt. Das gilt für jede Kategorie mit eigener Originalsprache – z. B. eine eigene „J-Drama“ (Genre Drama + Originalsprache Japanisch).</div>
       <div id="langBody" class="exsub">
         <div class="langpick" id="langPick"></div>
         <label class="tog" style="flex-wrap:wrap">🌍 Andere Sprachen trotzdem zeigen ab
@@ -2180,7 +2181,7 @@
 <dialog id="exDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🧪 Stöbern <small class="note">experimentell</small></h2>
-    <div data-ex="graph" class="help">Für Entdeckungen abseits der Charts: Arthouse, Channels, Themen, Kurzfilme – oder die „vergessene Ecke“ ohne Bild, Beschreibung oder Abo. Channels und Schlagwörter/Themen werden mit ODER verknüpft, damit sie sich nicht gegenseitig ausschließen.</div>
+    <div data-ex="graph" data-i class="help">Für Entdeckungen abseits der Charts: Arthouse, Channels, Themen, Kurzfilme – oder die „vergessene Ecke“ ohne Bild, Beschreibung oder Abo. Channels und Schlagwörter/Themen werden mit ODER verknüpft, damit sie sich nicht gegenseitig ausschließen.</div>
     <div id="exForm"></div>
     <div id="exStatus" class="help"></div>
     <div id="exRes" class="grid mini"></div>
@@ -2377,7 +2378,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.37.1";
+const VERSION = "4.37.2";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3281,7 +3282,8 @@ function makeSource(specs, cmp) {
     const data = await tmdb(s.path, { ...s.params, page: S.page[s.key] });
     const total = Math.min(data.total_pages || 1, 500);
     if (S.page[s.key] >= total || !data.results.length) S.done[s.key] = true;
-    S.buf[s.key].push(...s.map(data.results));
+    const got = s.map(data.results); if (s.fix) await s.fix(got);
+    S.buf[s.key].push(...got);
   }
   S.next = async () => {
     const out = [];
@@ -3589,7 +3591,8 @@ function loadKino(reset) {
   const soon = state.kino === "soon";
   return loadPaged(reset,
     () => makeSource([{ key: "k", path: soon ? "/movie/upcoming" : "/movie/now_playing", params: { language: LANG, region: REGION },
-                        map: rs => rs.map(r => norm(r, "movie")).filter(it => !soon || !it.date || daysUntil(it.date) >= 0) }],
+                        map: rs => rs.map(r => norm(r, "movie")).filter(it => !soon || !it.date || daysUntil(it.date) >= 0),
+                        fix: its => Promise.all(its.map(it => titleDetails("movie", it.id).then(d => { if (d.release_date) it.year = d.release_date.slice(0, 4); }).catch(() => {}))) }],   // Kachel zeigt das Originaljahr, die Zeile darunter den deutschen Start
                      soon ? (a, b) => (a.date || "").localeCompare(b.date || "") : () => 0),
     () => true,
     () => setStatus(soon ? "Demnächst im Kino in Deutschland" : "Jetzt im Kino in Deutschland"),
@@ -3737,6 +3740,19 @@ function yearFix(k, d) {
   const o = d?.release_date; if (!o) return; let n = 0;
   for (const s of [watch[k], seen[k]]) if (s && (s.year !== o.slice(0, 4) || s.date && s.date !== o)) { s.year = o.slice(0, 4); if (s.date) s.date = o; n++; }
   if (n) { clearTimeout(yearT); yearT = setTimeout(() => { saveWatch(); saveSeen(); }, 1500); }
+}
+// Einmalig im Hintergrund: alle gemerkten und gesehenen Filme aufs Originaljahr bringen, damit nirgends zwei Jahre stehen
+async function yearSweep() {
+  if (localStorage.getItem("su_yearfix") || !getKey() || navigator.onLine === false) return;
+  let bad = 0; const ids = [...new Set([...Object.values(watch), ...Object.values(seen)].filter(x => x.type === "movie" && x.id).map(x => x.id))];
+  await pool(ids, 3, async id => { try { yearFix("movie:" + id, detailCache.get("movie:" + id) || await tmdb(`/movie/${id}`)); } catch (e) { if (!/404/.test(e?.message)) bad++; } });
+  if (!bad) localStorage.setItem("su_yearfix", "1");
+}
+// 🇩🇪 Deutscher Kinostart als eigene Angabe, wenn er in einem späteren Jahr lag (nur echte Kinotermine, TV und DVD sind oft lückenhaft)
+function deStart(type, d) {
+  if (type !== "movie" || !d.release_date) return "";
+  const x = (d.release_dates?.results?.find(r => r.iso_3166_1 === REGION)?.release_dates || []).filter(x => (x.type === 2 || x.type === 3) && x.release_date).map(x => x.release_date.slice(0, 10)).sort()[0];
+  return x && x <= today() && x.slice(0, 4) > d.release_date.slice(0, 4) ? `🇩🇪 im Kino ab ${x.slice(0, 4)}` : "";
 }
 // Film läuft (bald) im Kino in DE? → Knopf „Mein Kino“
 function cinemaNow(type, d) {
@@ -4616,7 +4632,7 @@ function renderDetail(type, d, prov) {
         ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
         <div class="info">
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
-          <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, esc(fsk)].filter(Boolean).join(" · ")}</div>
+          <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, esc(fsk), deStart(type, d)].filter(Boolean).join(" · ")}</div>
           <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
             <span data-help="TMDB ★ ${d.vote_average ? dez(d.vote_average) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? dez(d.vote_average) : "–"}</span>${(() => {
               const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
@@ -13737,6 +13753,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.37.2": ["📅 Überall dasselbe Jahr: auch 🎬 Kino und alles schon Gemerkte zeigen jetzt das Jahr, in dem der Film zuerst erschien",
+             "🇩🇪 Kam ein Film erst in einem späteren Jahr in die deutschen Kinos, steht das im Titel-Fenster dabei",
+             "ⓘ Stöbern und Sprachen: Die lange Erklärung steckt jetzt hinter dem ⓘ"],
   "4.37.1": ["✨ „Dein Jahr“ in der Statistik ist jetzt so ruhig wie die anderen Kästen und lässt sich ausblenden: ⚙ → Bedienung → Gesehen & Fortschritt"],
   "4.37": ["⚙ Kein „Speichern“ mehr in den Einstellungen: Jeder Haken gilt sofort. Schlüssel haben einen eigenen Knopf „Prüfen & übernehmen“, der alte bleibt, bis der neue funktioniert",
            "👁 Gesehen ist aufgeräumt: 🏷 klappt die Kategorien auf, ☑ die Serien mit offenen Folgen. Eine gewählte Kategorie bleibt immer sichtbar",
@@ -15215,6 +15234,11 @@ function runShortcut() {
   if (go === "decide") return openDecide; if (go === "add") return openQuickAdd;   // Fenster erst nach dem Grundeintrag im Verlauf
   if (go === "search") { state.view = "discover"; $("#btnSearch").click(); } else if (go === "watch") state.view = "watch";
 }
+// ⓘ Lange Erklärung hinter einem Knopf: data-i am Text, der Knopf kommt an das Element davor (Überschrift oder Schalter)
+$$("[data-i]").forEach(t => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "ibt"; b.textContent = "ⓘ"; b.dataset.ex = t.dataset.ex || ""; b.setAttribute("aria-label", "Erklärung"); b.setAttribute("aria-expanded", "false"); t.hidden = true; t.previousElementSibling.append(b);
+  b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); t.hidden = !t.hidden; b.classList.toggle("on", !t.hidden); b.setAttribute("aria-expanded", !t.hidden); });
+});
 (async function init() {
   applyBtns();
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
@@ -15237,7 +15261,7 @@ function runShortcut() {
   saveOpts();
   renderNav();
   loadView(true);
-  setTimeout(() => checkNews(), 2500);
+  setTimeout(() => checkNews(), 2500); setTimeout(yearSweep, 15000);
 })();
 let hidAt = 0;
 document.addEventListener("visibilitychange", () => {

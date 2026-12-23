@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.37.2 – Ein Jahr für alles
+- **📅 Überall dasselbe Jahr:** Auch die Kino-Kacheln zeigen das Originaljahr, der deutsche Start steht darunter. Früher gemerkte und gesehene Filme werden einmal im Hintergrund angeglichen, ohne sie öffnen zu müssen.
+- **🇩🇪 Deutscher Kinostart:** Lag er in einem späteren Jahr, steht er im Titel-Fenster neben der FSK, z. B. „🇩🇪 im Kino ab 2003“.
+- **ⓘ Stöbern und Sprachen:** Lange Erklärung hinter dem ⓘ.
+
 ## v4.37.1 – Dein Jahr, ruhig
 - **✨ „Dein Jahr“ in der Statistik** hat jetzt dieselbe ruhige Farbkante wie die anderen Kästen. Ganz ausblenden: ⚙ → Bedienung → 👁 Gesehen & Fortschritt.
 
