@@ -31,6 +31,9 @@ sub1('indexedDB.open("streamingfilter", 1)', 'indexedDB.open("streamingfilter-be
 # 2) kein Service Worker, Update-Prüfung gegen beta/version.json
 sub1('navigator.serviceWorker.register("sw.js")', 'Promise.resolve()')
 sub1('fetch("./version.json?u="', 'fetch("./beta/version.json?u="')
+# 2b) Personenbilder: eigene Kopie unter beta/bilder/ (publish_beta.sh legt sie dort ab)
+if 'BILD = "bilder/"' in s:
+    sub1('BILD = "bilder/"', 'BILD = "beta/bilder/"')
 # 3) Bilder/Manifeste liegen eine Ebene höher
 sub1("<head>", '<head>\n<base href="../">')
 s = re.sub(r"<title>(.*?)</title>", r"<title>BETA · \1</title>", s, count=1)

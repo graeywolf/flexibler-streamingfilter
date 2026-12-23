@@ -109,6 +109,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ☰ / ▦ | Liste oder Kacheln |
 | 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt |
 | 🌲 | Startbild einmal am Tag (Lichtung, Videothek oder abwechselnd), antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
+| 🖼 | Poster laden: fünf Animationen oder abwechselnd, mit Vorschau: ⚙ → 🎨 Farbe & App-Symbol |
+| 👤 Personen ohne Foto | ⚙ → 🎨: Bild-Stile mit Vorschau, mehrere gleichzeitig. Eigene Auswahl für den Kindermodus |
 | 🎛 | Animations-Stil Clean, Verspielt oder Eigene und 🧸 Kindermodus: ⚙ → 🎨 Farbe & App-Symbol |
 | 🎃 | Saison-Schmuck auf Entdecken; zum Testen vorspielen: ⚙ → 🎨 Farbe & App-Symbol |
 | 🗂 | Startbild „Übersicht“: ⚙ → 🎨 Farbe & App-Symbol → Welches Bild |

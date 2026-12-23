@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.33 – Bilder für Personen ohne Foto
+- **👤 Motiv nach Genre:** wer kein Foto hat, bekommt ein Bild passend zu den Genres der Person, bei zwei Genres auch gemischt. Gilt überall, auch auf Sammelkarten. Ohne Netz erscheint die bisherige einfache Figur.
+- **🎨 Zehn Stile zur Wahl**, mehrere gleichzeitig: Standard Scherenschnitt und Tusche im Wechsel. Unter ⚙ → 🎨 mit Vorschaubildern.
+- **🧸 Eigene Auswahl für den Kindermodus:** Standard Knete und Papiertheater, passende Stile sind gekennzeichnet, dort keine gruseligen Motive.
+
+## v4.32 – Poster laden
+- **🖼 Lade-Animation der Poster wählbar:** Farbe steigt (Standard), Sofortbild aus dem Dunkeln, Lichtstrahl, Mosaik, Dunkelkammer oder abwechselnd. Unter ⚙ → 🎨 mit Vorschau. Nur bei Postern, die neu aus dem Netz kommen, und nicht bei „Bewegung reduzieren“.
+
 ## v4.31 – Einstellungen mit Suche
 - **🔍 Suche in den Einstellungen:** findet Schalter auch über englische und umgangssprachliche Wörter, schaltet direkt im Ergebnis um und führt mit „zeigen ›“ an die Stelle. Darunter passende Funktionen der App.
 - **🗂 Sieben Gruppen** statt 19 Einzelpunkten: Dienste & Inhalte, Aussehen, Bedienung, Hinweise, Daten, Zugänge, Extras. Kein Schalter ist weggefallen. Der Import aus anderen Apps hat einen eigenen Platz unter 💾 Daten.

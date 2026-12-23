@@ -29,7 +29,7 @@ const { start, check, finish, OUT } = require('./lib');
     await kid('off'); check('🧸 aus: nirgends', await ev(() => { state.gsel.family = 1; const r = kidHere() || kidT([{ id: 10751 }]); delete state.gsel.family; return !r; })); await kid('fam');
   });
   await part('🕵️', async () => {
-    check('🕵️ zwölf Figuren, fest je Person', await ev(() => { const s = new Set(); for (let i = 1; i < 400; i++) s.add(/data-f="(\d+)"/.exec(noPic(i))[1]); return s.size === 12 && noPic(1234) === noPic(1234); }));
+    check('🕵️ zwölf Figuren, fest je Person', await ev(() => { const s = new Set(); state.opts.pst = ['figur']; for (let i = 1; i < 400; i++) s.add(/data-f="(\d+)"/.exec(noPic(i))[1]); const g = noPic(1234) === noPic(1234); delete state.opts.pst; return s.size === 12 && g; }));
     check('🕵️ gültige Zeichnung', await ev(() => FILMF.every((f, i) => { const d = new DOMParser().parseFromString('<svg xmlns="http://www.w3.org/2000/svg">' + f(() => '#888') + '</svg>', 'image/svg+xml'); return !d.querySelector('parsererror') && !/NaN|undefined/.test(f(() => '#888')); })));
   });
   await part('🖋', async () => {

@@ -8,9 +8,11 @@ back=$(git rev-parse --abbrev-ref HEAD)
 [ -z "$(git status --porcelain)" ] || { echo "Arbeitskopie nicht sauber – erst committen."; exit 1; }
 tmp=$(mktemp --suffix=.html)
 git show "$SRC:index.html" > "$tmp"
+mk=$(mktemp --suffix=.py); git show "$SRC:tools/make_beta.py" > "$mk"   # Skript passend zum Stand, nicht das von main
 git fetch -q origin main && git checkout -q main && git merge -q --ff-only FETCH_HEAD
-python3 tools/make_beta.py "$tmp" beta/index.html
+python3 "$mk" "$tmp" beta/index.html
 git checkout -q "$SRC" -- beta/manifest.webmanifest beta/icons   # App-Manifest + Symbole der Kurzbefehle
+rm -rf beta/bilder; git archive "$SRC" bilder | tar -x -C beta   # Personenbilder
 tools/check.sh
 git add beta
 if git diff --cached --quiet; then echo "Beta unverändert."; else
@@ -19,4 +21,4 @@ if git diff --cached --quiet; then echo "Beta unverändert."; else
   echo "Beta veröffentlicht: https://graeywolf.github.io/flexibler-streamingfilter/beta/"
 fi
 git checkout -q "$back"
-rm -f "$tmp"
+rm -f "$tmp" "$mk"
