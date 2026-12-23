@@ -5,6 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.37.1 – Dein Jahr, ruhig
+- **✨ „Dein Jahr“ in der Statistik** hat jetzt dieselbe ruhige Farbkante wie die anderen Kästen. Ganz ausblenden: ⚙ → Bedienung → 👁 Gesehen & Fortschritt.
+
 ## v4.37 – Aufgeräumt
 - **⚙ Einstellungen ohne „Speichern“:** Jeder Haken gilt sofort, die Liste dahinter lädt einmal beim Schließen neu. TMDB- und OMDb-Schlüssel haben einen eigenen Knopf „Prüfen & übernehmen“. Der alte Schlüssel bleibt, bis der neue funktioniert. Beim ersten Start führt „Fertig, los geht’s“ weiter.
 - **👁 Gesehen:** 🏷 klappt die Kategorien auf, ☑ die Serien mit offenen Folgen. Eine gewählte Kategorie bleibt unter der Sortierung sichtbar.

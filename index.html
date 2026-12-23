@@ -1014,7 +1014,7 @@
   #dangerDlg .actions { flex-wrap: wrap; } #dangerDlg .tog { margin-top: 8px; }
   .grid.mini .stars { font-size: 15px; gap: 0; }
   #settings details.sset { scroll-margin-top: 54px; }
-  #stats .storybtn:not([data-story]) { background: var(--card) !important; border: 1px solid var(--line); border-left: 5px solid var(--sk, var(--accent)); box-shadow: none; color: var(--text); } #stats .storybtn.uni { --sk: #7d63ff; } #stats .fogbtn { --sk: #4fa3c7; } #stats .handbtn { --sk: #b9773f; } #stats .swbtn { --sk: #d3ab35; }
+  #stats .storybtn[data-story] { --sk: #d9548a; } #stats .storybtn { background: var(--card) !important; border: 1px solid var(--line); border-left: 5px solid var(--sk, var(--accent)); box-shadow: none; color: var(--text); } #stats .storybtn.uni { --sk: #7d63ff; } #stats .fogbtn { --sk: #4fa3c7; } #stats .handbtn { --sk: #b9773f; } #stats .swbtn { --sk: #d3ab35; }
   #settings .togcol { align-items: stretch; } #settings .togcol > label.tog, #settings .sset > label.tog, #settings .exsub > label.tog { display: flex; width: 100%; border-radius: 16px; } #settings .sset > label.tog, #settings .exsub > label.tog { margin: 6px 0; }
   .provleg { display: flex; flex-wrap: wrap; gap: 0 12px; } .provleg > span { display: none; } #detailBody:has(#dProvLinks .lk.deep) .l-deep, #detailBody:has(#dProvLinks .lk.srch) .l-srch, #detailBody:has(#dProvLinks .lk.jw) .l-jw { display: inline; }
   #setupRow { position: sticky; bottom: 0; z-index: 3; justify-content: stretch; margin: 12px 0 0; padding: 10px 0; background: var(--card); border-top: 1px solid var(--line); } #setupRow button { flex: 1; padding: 13px; font-size: 16px; } #setupRow button:disabled { opacity: .55; }
@@ -1827,6 +1827,7 @@
       <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
       <div data-ex="set" class="help">Hakt auf Wunsch alle bisher erschienenen Folgen im 📺 Fortschritt ab. Kommt später eine neue Staffel, siehst du das dann unter ▶ Weiterschauen und in 🔔. Diese Folgen zählen nicht im Tagebuch als heute geschaut.</div>
       <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
+      <label class="tog"><input type="checkbox" id="optYearBox"> ✨ „Dein Jahr“ in der Statistik zeigen</label>
       <div style="margin-top:10px"><button class="small" id="kdResetNo" data-help="❓ Kennst du das? merkt sich, was du nicht gesehen hast, damit es nicht wieder kommt. Hier vergisst die App das wieder.">❓ „Nicht gesehen“ vergessen</button> <span class="note" id="kdNoCount"></span></div>
     </details>
     <details class="sset" id="secDel">
@@ -2376,7 +2377,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.37";
+const VERSION = "4.37.1";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4242,7 +4243,7 @@ async function loadStats() {
   const radar = radarHTML(items);
   box.innerHTML = `
     <div class="sjump" id="sJump"></div>
-    ${storyCount(sy) ? `<button class="storybtn" data-story="${sy}"><span>✨</span><span><b>Dein Jahr ${sy}</b><small>als Story ansehen</small></span><span>›</span></button>` : ""}
+    ${state.opts.yearBox !== false && storyCount(sy) ? `<button class="storybtn" data-story="${sy}"><span>✨</span><span><b>Dein Jahr ${sy}</b><small>als Story ansehen</small></span><span>›</span></button>` : ""}
     <div class="tiles">
       <div class="tile"><div class="v">${items.length}</div><div class="l">gesehen · ${plural(movies.length, "Film", "Filme")}, ${plural(shows.length, "Serie", "Serien")}</div></div>
       <div class="tile"><div class="v">ca. ${hours.toLocaleString("de-DE")} Std.</div><div class="l">geschaute Zeit${shows.length ? " (Serien als komplett gerechnet)" : ""}</div></div>
@@ -8833,6 +8834,7 @@ $("#optDoors").addEventListener("change", e => { state.opts.expDoors = e.target.
 $("#optAlch").addEventListener("change", e => { state.opts.expAlch = e.target.checked; saveOpts(); });
 $("#optShare").addEventListener("change", e => { state.opts.shareBtn = e.target.checked; saveOpts(); if ($("#detail").open) rerenderDetail(); });
 $("#optLst").addEventListener("change", e => { state.opts.lstNav = e.target.checked; saveOpts(); });
+$("#optYearBox").addEventListener("change", e => { state.opts.yearBox = e.target.checked; saveOpts(); if (state.view === "stats") loadView(true); });
 $("#optDayCnt").addEventListener("change", e => { state.opts.dayCnt = e.target.checked; saveOpts(); });
 $("#optNextPart").addEventListener("change", e => { state.opts.nextPart = e.target.checked; saveOpts(); });
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
@@ -13735,6 +13737,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.37.1": ["✨ „Dein Jahr“ in der Statistik ist jetzt so ruhig wie die anderen Kästen und lässt sich ausblenden: ⚙ → Bedienung → Gesehen & Fortschritt"],
   "4.37": ["⚙ Kein „Speichern“ mehr in den Einstellungen: Jeder Haken gilt sofort. Schlüssel haben einen eigenen Knopf „Prüfen & übernehmen“, der alte bleibt, bis der neue funktioniert",
            "👁 Gesehen ist aufgeräumt: 🏷 klappt die Kategorien auf, ☑ die Serien mit offenen Folgen. Eine gewählte Kategorie bleibt immer sichtbar",
            "📊 Statistik ruhiger mit farbiger Kante · 🃏 Sammelkarten: Sortierung als eine Auswahl, Erklärung hinter ⓘ",
@@ -14937,7 +14940,7 @@ function renderLook() {
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
   $("#optEndAt").checked = !!state.opts.endAt; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
-  $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false;
+  $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
   $("#optReduceMotion").checked = isRM();
   $("#optSaver").value = state.opts.imgSaver || "auto";
