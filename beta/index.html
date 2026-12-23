@@ -942,6 +942,18 @@
   .eyes[data-v=seen] i { --e1: #d5f7dd; --e2: #63c98a; } .eyes[data-v=seen] i.auf::before, .eyes[data-v=seen] i.auf::after { transform: scaleY(.55); }
   .eyes[data-v=worth] i { --e1: #fff0b8; --e2: #d9a12c; --pu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231d1606'/%3E%3Cpath d='M17 7.500a6 6 0 1 0 0 9M4 10.500h9M4 13.500h9' fill='none' stroke='%23ffe48a' stroke-width='2.200'/%3E%3C/svg%3E") calc(50% + var(--bx, 0px)) calc(50% + var(--by, 0px))/16px no-repeat; }
   .eyes[data-v=stats] i { --e1: #d2ecff; --e2: #58b4f5; } .eyes[data-v=stats] i.auf::before, .eyes[data-v=stats] i.auf::after { box-shadow: 0 0 0 4px #040406, 0 0 0 6.500px #dfe6ee; }
+  /* v4.28 Bewegungs-Labor 5, Rest */
+  .spk { fill: none; } .spk.gold.cord { stroke: #c08a18; stroke-opacity: 1; } .spkw { fill: none; stroke: #ffe08a; stroke-width: 3.6; stroke-linecap: round; stroke-dasharray: 2.5 5; pointer-events: none; } .spkn { fill: #ffe08a; stroke: #c08a18; stroke-width: 1.5; }
+  .spg { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); pointer-events: none; overflow: visible; z-index: 2; opacity: 0; transition: opacity .22s; } .spg.on { opacity: 1; } .spg .bl { transform: translate(calc(var(--bx, 0) * 8px), calc(var(--by, 0) * 8px)); transition: transform .15s; } .spg .lach { display: none; } .spg.hap .lach { display: block; } .spg.hap .wach { display: none; } .spn.planet .spg { transform: scale(var(--z, 1)); }
+  .fx-faden .hopchain { position: relative; isolation: isolate; } .fx-faden .hopchain::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 24px; bottom: 34px; width: 16px; margin-left: -8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='48' fill='none' stroke-linecap='round'%3E%3Cpath d='M8 0C15 12 15 12 8 24S1 36 8 48' stroke='%23c08a18' stroke-width='5'/%3E%3Cpath d='M8 0C15 12 15 12 8 24S1 36 8 48' stroke='%23ffe08a' stroke-width='3' stroke-dasharray='2 4.6'/%3E%3C/svg%3E") center top / 16px 48px repeat-y; animation: hopf var(--hd, 1s) linear both; } @keyframes hopf { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  .fx-faden .hopchain .pf { visibility: hidden; } .fx-faden .hopchain .ha { height: 26px; } .fx-faden .hopchain .ht > span, .fx-faden .hopchain .hp b, .fx-faden .hopchain .hp small { background: var(--card); border-radius: 8px; padding: 1px 7px; } .fx-faden .hopchain .ht { padding: 17px 0; }
+  .toTop { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 5; width: 54px; height: 54px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #06121c; box-shadow: 0 6px 20px #0009; transition: transform .28s cubic-bezier(.3,1.5,.5,1), visibility .28s; } .toTop svg { width: 25px; height: 29px; } .toTop.weg { transform: scale(0); visibility: hidden; } .toTop.los { pointer-events: none; transform: translateY(-100vh); transition: transform .8s cubic-bezier(.5,0,.6,1); } .rm .toTop { transition: none; } #credDlg .toTop { right: 26px; bottom: calc(5dvh + 22px); }
+  #gangBox { position: absolute; inset: 0; display: none; background: #1a100a center/cover no-repeat; } #gangBox video { width: 100%; height: 100%; object-fit: cover; opacity: 0; } #gangBox video.da { opacity: 1; } #gladeDlg.gang #gangBox { display: block; } #gladeDlg.gang canvas { display: none; }
+  dialog.fw:not([open]) { pointer-events: none; }
+  @supports (transition-behavior: allow-discrete) {
+    dialog.fw:not([open]) { position: fixed !important; inset: auto !important; left: var(--fl) !important; top: var(--ft) !important; width: var(--fb) !important; height: var(--fh) !important; max-width: none !important; max-height: none !important; margin: 0 !important; box-sizing: border-box; overflow: hidden; animation: none !important; opacity: 0; transform: var(--fz); transition: transform .24s ease-in, opacity .24s ease-in, display .24s allow-discrete, overlay .24s allow-discrete !important; }
+    dialog.fw::backdrop { transition: background .24s, display .24s allow-discrete, overlay .24s allow-discrete; } dialog.fw:not([open])::backdrop { background: transparent; }
+  }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1809,8 +1821,9 @@
       <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
       <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
       <div class="fxsub" id="fxSub"></div>
-      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen fliegt ins Licht und in die App.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
-      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
+      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen führt hinein: ins Licht der Lichtung oder durch den Gang der Videothek.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
+      <label class="tog" data-help="Welches Startbild kommt. Die Videothek lädt einmal knapp 1 MB und ist danach auch offline da.">🖼 Welches Bild <select id="optGladeArt"><option value="glade">🌲 Lichtung</option><option value="gang">🎞 Videothek</option><option value="mix">abwechselnd</option></select></label>
+      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="gang">🎞 Videothek</button><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
       <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div data-ex="set" class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
       <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
       <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
@@ -2048,7 +2061,7 @@
     <div class="stdbody"><div class="grid" id="stdGrid"></div><div class="help" id="stdStatus"></div><button id="stdMore" hidden>Weitere laden</button></div>
   </div>
 </dialog>
-<dialog id="gladeDlg"><canvas id="gladeCv"></canvas><p>antippen</p></dialog>
+<dialog id="gladeDlg"><canvas id="gladeCv"></canvas><div id="gangBox"><video muted playsinline></video></div><p>antippen</p></dialog>
 <dialog id="packDlg"><div id="pkBox"></div></dialog>
 <dialog id="spaceDlg">
   <div class="space">
@@ -2268,7 +2281,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.27.1";
+const VERSION = "4.28";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2591,8 +2604,10 @@ function trailJump(i) {
 })();
 // ← in einem Fenster wirkt wie die Zurück-Taste
 function dlgBack(d) { if (dlgEntry && topDialog() === d) history.back(); else d.close(); }
+const origDlgClose = HTMLDialogElement.prototype.close;
+HTMLDialogElement.prototype.close = function (...a) { if (this.open) try { dlgHome(this); } catch {} return origDlgClose.apply(this, a); };
 HTMLDialogElement.prototype.showModal = function () {
-  origShowModal.call(this);
+  this.classList.remove("fw"); origShowModal.call(this); try { dlgFrom(this); } catch {}
   if (this.id !== "detail" && this.id !== "credDlg") { const me = this; trailPush(me.id, "dlg", () => raiseDlg(me)); }
   const i = dlgOrder.indexOf(this); if (i >= 0) dlgOrder.splice(i, 1);
   dlgOrder.push(this);
@@ -4947,7 +4962,7 @@ function renderEx() {
   $("#optDevWd").checked = !!state.opts.devWd;
   $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
   $("#optCardDeath").checked = !!state.opts.cardDeath;
-  $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optGlade").value = state.opts.glade || "day";
+  $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optGlade").value = state.opts.glade || "day"; $("#optGladeArt").value = state.opts.gladeArt || "glade";
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
   $("#optTidy").checked = tidy();
   $("#exSub").classList.toggle("off", state.opts.exAll === false);
@@ -7773,10 +7788,10 @@ $("#hopGo").addEventListener("click", async () => {
     const path = await hopFind(A, B, d => say(d < 2 ? "Suche Verbindung … 🎬" : d < 4 ? "Nichts direkt gemeinsam – suche über Kollegen …" : "Noch weiter weg – prüfe die Kollegen der Kollegen …")); if (run !== hopRun.go) return;
     if (!path) { out.innerHTML = "<div class='hopres'>Mehr als 3 Schritte 🌌</div><div class='help' style='text-align:center'>Die beiden bewegen sich in ganz anderen Welten.</div>"; return; }
     const steps = Math.floor((path.length - 1) / 2), last = path.length - 1;
-    out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `🔗 ${steps} Schritte`}</div><div class="hopchain">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
+    out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `🔗 ${steps} Schritte`}</div><div class="hopchain" style="--hd:${(last * .25 + .4).toFixed(2)}s">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
       if (x.type === "person") return `<div class="hp"${dl} data-hpid="${x.id}"><div class="ph" style="background-image:url('${x.img ? IMG + imgSz("w185") + esc(x.img) : ""}')">${x.img ? "" : noPic(x.id)}</div><b>${esc(x.name)}</b></div>`;
-      if (end) return `${i ? `<div class="ha"${dl}>↓</div>` : ""}<div class="hp tt"${dl} data-htk="${esc(x.k)}">${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>${hopWhat(x)}</small></div>${i ? "" : `<div class="ha"${dl}>↓</div>`}`;
-      return `<div class="ht"${dl} data-htk="${esc(x.k)}">↓ ${x.poster ? hopPic(x) : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> ↓</div>`; }).join("")}</div>`;
+      if (end) return `${i ? `<div class="ha"${dl}><i class="pf">↓</i></div>` : ""}<div class="hp tt"${dl} data-htk="${esc(x.k)}">${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>${hopWhat(x)}</small></div>${i ? "" : `<div class="ha"${dl}><i class="pf">↓</i></div>`}`;
+      return `<div class="ht"${dl} data-htk="${esc(x.k)}"><i class="pf">↓</i> ${x.poster ? hopPic(x) : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> <i class="pf">↓</i></div>`; }).join("")}</div>`;
   } catch (e) { if (run === hopRun.go) out.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 });
 
@@ -10558,7 +10573,7 @@ async function findNight(more) {
 const SP = { nodes: [], links: [], byId: new Map(), raf: 0, cam: { x: 0, y: 0, s: 1 }, W: 360, H: 600, o: {}, calm: 0, drag: null, ptrs: new Map(), follow: null };
 function spOpen(title, o = {}) {
   spStop(); const prev = SP.o; SP.o = {}; prev.onClose?.();
-  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.many = false; SP.calm = 0; SP.follow = null;
+  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.many = false; SP.calm = 0; SP.follow = null; SP.fp = ["solar", "galaxy", "uni"].includes(o.mode) && fxOn("planet"); SP.ff = ["solar", "path"].includes(o.mode) && fxOn("faden");
   $("#spNodes").innerHTML = ""; $("#spLinks").innerHTML = ""; $("#spPop").hidden = true; $("#spFoot").innerHTML = ""; $("#spChips").innerHTML = ""; $("#spTools").innerHTML = "";
   $("#spTitle").textContent = title; $("#spStatus").textContent = ""; $("#spStatus").hidden = false;
   $("#spaceDlg").dataset.mode = o.mode || "";
@@ -10594,13 +10609,13 @@ function spDel(n) {
 // l: {len, k, cls, w}
 function spLink(a, b, l = {}) {
   const L = Object.assign({ a, b, len: 100, k: .03, w: 1.5 }, l);
-  const ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "line");
+  const ns = "http://www.w3.org/2000/svg", mk = (t, c) => { const e = document.createElementNS(ns, t); e.setAttribute("class", c); $("#spLinks").appendChild(e); return e; }; L.cv = SP.ff && !L.tap && /thread|mlink|gold|pk/.test(L.cls || ""); const g = document.createElementNS(ns, L.cv ? "path" : "line");
   g.setAttribute("class", "spk " + (L.cls || "")); g.setAttribute("stroke-width", L.w);
-  $("#spLinks").appendChild(g); L.el = g;
+  $("#spLinks").appendChild(g); L.el = g; if (L.cv && L.cls === "gold") { g.classList.add("cord"); L.w2 = mk("path", "spkw"); L.kn = mk("circle", "spkn"); L.kn.setAttribute("r", 4.5); } L.g = 0; L.gv = 0;
   if (L.tap) { const h = document.createElementNS(ns, "line"); h.setAttribute("class", "sph"); $("#spLinks").appendChild(h); L.hit = h; h._link = L; }
   SP.links.push(L); return L;
 }
-function spUnlink(L) { SP.links = SP.links.filter(x => x !== L); L.el.remove(); L.hit?.remove(); }
+function spUnlink(L) { SP.links = SP.links.filter(x => x !== L); L.el.remove(); L.hit?.remove(); L.w2?.remove(); L.kn?.remove(); }
 function spClearLinks(pred = () => true) { SP.links.filter(pred).forEach(spUnlink); }
 function spKick() { SP.calm = 0; if (SP.o.phys) SP.alpha = Math.max(SP.alpha || 0, .22); if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); }
 function spStop() { if (SP.raf) cancelAnimationFrame(SP.raf); SP.raf = 0; }
@@ -10642,6 +10657,7 @@ function spTick(t) {
   const dt = Math.min(.05, (t - (spLast || t)) / 1000) || .016; spLast = t;
   let energy = 0;
   SP.raf0 = 1; if (SP.o.step) SP.o.step(dt, t); else energy = spPhys(dt); SP.raf0 = 0;
+  if ((SP.fp || SP.ff) && spFeel(dt, t)) energy += 1e6;
   spRender();
   if (SP.follow) { const f = SP.follow; SP.cam.x += (-f.x * SP.cam.s - SP.cam.x) * .08; SP.cam.y += (-f.y * SP.cam.s - SP.cam.y) * .08; spCam(); if (Math.abs(-f.x * SP.cam.s - SP.cam.x) + Math.abs(-f.y * SP.cam.s - SP.cam.y) > 1) energy += 1; }
   SP.calm = energy < .02 * Math.max(1, SP.nodes.length) && !SP.drag ? SP.calm + 1 : 0;
@@ -10650,8 +10666,8 @@ function spTick(t) {
   if ($("#spaceDlg").open && !document.hidden && (SP.o.step || SP.calm < 40)) SP.raf = requestAnimationFrame(spTick);
 }
 function spRender() {
-  for (const n of SP.nodes) n.el.style.transform = `translate(${n.x.toFixed(1)}px,${n.y.toFixed(1)}px)`;
-  for (const L of SP.links) for (const e of [L.el, L.hit]) if (e) { e.setAttribute("x1", L.a.x.toFixed(1)); e.setAttribute("y1", L.a.y.toFixed(1)); e.setAttribute("x2", L.b.x.toFixed(1)); e.setAttribute("y2", L.b.y.toFixed(1)); }
+  for (const n of SP.nodes) n.el.style.transform = `translate(${(n.x + (n.ox || 0)).toFixed(1)}px,${(n.y + (n.oy || 0)).toFixed(1)}px)${n.wb || ""}`;
+  for (const L of SP.links) if (L.cv) spCord(L); else for (const e of [L.el, L.hit]) if (e) { e.setAttribute("x1", L.a.x.toFixed(1)); e.setAttribute("y1", L.a.y.toFixed(1)); e.setAttribute("x2", L.b.x.toFixed(1)); e.setAttribute("y2", L.b.y.toFixed(1)); }
   SP.o.render?.();
 }
 // Alles ins Bild holen
@@ -10677,7 +10693,7 @@ function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="smal
     st.setPointerCapture(e.pointerId);
     if (n) {
       const w = world(e.clientX, e.clientY);
-      SP.drag = { n, dx: n.x - w.x, dy: n.y - w.y, sx: e.clientX, sy: e.clientY, t: Date.now(), moved: false, wasFixed: n.fixed, hist: [] };
+      SP.drag = { n, dx: n.x - w.x, dy: n.y - w.y, sx: e.clientX, sy: e.clientY, t: Date.now(), moved: false, wasFixed: n.fixed, hist: [] }; if (SP.fp) spPoke(n);
       SP.follow = null;
       clearTimeout(longT); longT = setTimeout(() => { if (SP.drag && !SP.drag.moved) { const d = SP.drag; SP.drag = null; d.n.fixed = d.wasFixed; SP.o.onLong?.(d.n); } }, 560);
     } else pan = { sx: e.clientX, sy: e.clientY, cam: { ...SP.cam }, moved: false, target: e.target };
@@ -10849,6 +10865,7 @@ async function solarGroup(g, first) {
     });
     if (!solar || solar.group !== g) return;
   }
+  if (!first) spBump();
   [...SP.nodes].filter(n => n.moon).forEach(spDel);
   spClearLinks();
   SP.nodes.forEach(n => { n.grp = null; });
@@ -11385,7 +11402,7 @@ function pathLinks() {
   SP.nodes.forEach(m => {
     if (!m.parent || !SP.byId.has(m.parent.id)) return;
     const gold = onTrail.has(m) && onTrail.has(m.parent);
-    spLink(m.parent, m, { len: gold ? 150 : 95, k: gold ? .03 : .025, w: gold ? 4 : 1.5, cls: gold ? "gold" : "pk" });
+    spLink(m.parent, m, { len: gold ? 150 : 95, k: gold ? .03 : .025, w: gold ? SP.ff ? 6 : 4 : 1.5, cls: gold ? "gold" : "pk" }).gv = gold && m === P.trail[P.trail.length - 1] ? 260 : 0;
   });
   const head = P.trail[P.trail.length - 1];
   SP.nodes.forEach(m => { m.el.classList.toggle("trail", onTrail.has(m)); m.el.classList.toggle("head", m === head); m.el.classList.toggle("side", !onTrail.has(m) && m.parent !== head); m.fixed = false; });
@@ -11676,16 +11693,20 @@ const FX = [
   ["hole", "🕳 Schwarzes Loch: manchmal statt Staub, und im Titel-Universum", true, "p"],
   ["melt", "🫠 Poster schmelzen beim Weiterwürfeln (🎲 Zufall)", true, "p"],
   ["fly", "✈️ Poster fliegt ins Titel-Fenster", false, "p"],
+  ["fenster", "🪟 Fenster kommen aus ihrem Knopf und gehen dorthin zurück", true, "k"],
+  ["top", "⬆️ Pfeil „Nach oben“ in langen Listen", true, "k"],
   ["fan", "🎲 Zufallsmenü klappt über der App auf", true, "k"],
   ["grow", "🎲 Angetippte Karte wächst zum neuen Fenster (🎲-Menü, Statistik)", true, "k"],
   ["bars", "📅 Statistik: Balken wölben sich unter dem Finger", true, "a"],
   ["pin", "📌 Studios: Stecknadel fällt beim Anpinnen", true, "k"],
   ["fill", "🧮 Abo-Optimierer: Ring füllt sich flüssig", true, "a"],
   ["dock", "🧮 Abo-Optimierer: Dienste docken an", true, "a"],
-  ["warp", "🌲 Startbild: Flug ins Licht beim Antippen", true, "a"],
+  ["warp", "🌲 Startbild: Flug ins Licht oder Gang durch die Videothek beim Antippen", true, "a"],
   ["pack", "🎴 Sammelkarten: Packung mit neuen Karten aufreißen, mehrere werden ausgeteilt", true, "a"],
   ["stars", "👤 Universum: Titel einer Person leuchten als Sternbild auf", true, "a"],
   ["front", "🪐 Galaxie: angetippte Serie kommt nach vorn, Namen nur dort", true, "a"],
+  ["planet", "🪐 Planeten wabbeln, ziehen sich an und schauen beim Ziehen zu", true, "a"],
+  ["faden", "🧵 Verbindungen hängen wie Fäden (Pfad, Sonnensystem, Schritte)", true, "a"],
   ["push", "🧭 Kompass: Poster schubsen sich, statt sich zu verdecken", true, "a"],
   ["sonar", "🧭 Kompass: Echolot", true, "a"],
   ["wipe", "🗺 Nebelkarte: Nebel mit dem Finger wegwischen", true, "a"],
@@ -11717,7 +11738,7 @@ function applyMotion() {
   const rm = isRM(), h = document.documentElement;
   h.classList.toggle("rm", rm); $("#studioSolar").innerHTML = wz(0); $("#btnGalaxy").innerHTML = wz(1);
   h.classList.toggle("amb", fx("ambient") && !rm);
-  ["bounce", "glide", "dna", "gtext", "dgen", "tick", "sw", "dev", "lade", "leer", "msg", "flow"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (["dna", "gtext", "dgen", "tick", "sw"].includes(n) || !rm)));
+  ["bounce", "glide", "dna", "gtext", "dgen", "tick", "sw", "dev", "lade", "leer", "msg", "flow", "faden"].forEach(n => h.classList.toggle("fx-" + n, fx(n) && (["dna", "gtext", "dgen", "tick", "sw"].includes(n) || !rm)));
 }
 function renderFxSub() {
   const box = $("#fxSub"); if (!box) return;
@@ -11731,7 +11752,7 @@ function refreshFxViews() { if (["watch", "seen", "discover", "more", "worth"].i
 document.addEventListener("change", e => {
   const n = e.target.dataset?.fx; if (!n) return;
   state.opts["fx_" + n] = e.target.checked; saveOpts(); applyMotion();
-  if (n === "gtext") refreshFxViews(); if (n === "glide") glide(); if (n === "head") navMini();
+  if (n === "gtext") refreshFxViews(); if (n === "glide") glide(); if (n === "head") navMini(); if (n === "top") topBtns();
   e.target.closest("details").querySelector("summary .note").textContent = (l => `${l.filter(x => x.checked).length}/${l.length} an`)([...e.target.closest("details").querySelectorAll("[data-fx]")]);
 });
 document.addEventListener("click", e => { const b = e.target.closest("[data-fxall]"); if (!b) return; FX.forEach(f => { if (f[3] !== "x") state.opts["fx_" + f[0]] = b.dataset.fxall === "1" && (f[2] || state.opts["fx_" + f[0]] === true); }); saveOpts(); applyMotion(); renderFxSub(); glide(); navMini(); });
@@ -12090,8 +12111,22 @@ function gladeDue() {
   const m = state.opts.glade || "day", at = store.get("sb_gladeat", 0), now = Date.now(); if (m === "off") return false;
   return m === "always" || (m === "2h" ? now - at > 72e5 : new Date(at).toDateString() !== new Date(now).toDateString());
 }
+// 🎞 Zweites Startbild: Gang durch die Videothek. Standbild, beim Antippen läuft der Film (gang.mp4) bis in die App.
+const gangGet = () => fetch("gang.mp4").then(r => { if (!r.ok) throw 0; return r.blob(); });
+function openGang() {
+  const d = $("#gladeDlg"), v = $("#gangBox video"), im = new Image(), me = GL.gang = { ok: false, on: false }; cancelAnimationFrame(GL.raf); GL.draw = null; GL.z0 = 0; d.classList.remove("bye", "fly"); d.classList.add("gang"); v.classList.remove("da"); raiseDlg(d);
+  im.onload = () => { $("#gangBox").style.backgroundImage = 'url("gang.jpg")'; }; im.onerror = () => { if (GL.gang === me && d.open && !me.on) openGlade(gladeSlot(new Date().getHours())); }; im.src = "gang.jpg";
+  if (fxOn("warp")) gangGet().then(b => { if (GL.gang !== me || !d.open) return; me.url = URL.createObjectURL(b); v.src = me.url; v.load(); me.ok = true; }).catch(() => {});
+}
+function gangTap() {
+  const g = GL.gang, v = $("#gangBox video"); if (!fxOn("warp") || !g.ok || g.on) { gladeEnd(); return; }   // zweites Antippen überspringt
+  g.on = true; buzz(15); $("#gladeDlg").classList.add("fly"); v.onplaying = () => v.classList.add("da"); v.onended = v.onerror = () => { if (GL.gang === g) gladeEnd(); }; v.play().catch(() => { if (GL.gang === g) gladeEnd(); });
+}
+function gangOff() { const g = GL.gang, v = $("#gangBox video"); if (!g) return; GL.gang = null; v.onended = v.onerror = v.onplaying = null; v.pause(); v.removeAttribute("src"); v.load(); v.classList.remove("da"); if (g.url) URL.revokeObjectURL(g.url); $("#gladeDlg").classList.remove("gang"); }
+$("#optGladeArt").addEventListener("change", e => { state.opts.gladeArt = e.target.value; saveOpts(); if (e.target.value !== "glade") { gangGet().catch(() => {}); new Image().src = "gang.jpg"; } });   // gleich laden, damit es auch offline klappt
 function openGlade(slot) {
-  if (!slot) store.set("sb_gladeat", Date.now()); GL.slot = slot || gladeSlot(new Date().getHours()); const d = $("#gladeDlg"); d.classList.remove("bye", "fly"); raiseDlg(d);
+  if (!slot) { store.set("sb_gladeat", Date.now()); const a = state.opts.gladeArt; if (a === "gang" || a === "mix" && store.get("sb_gladelast", "glade") === "glade") { store.set("sb_gladelast", "gang"); openGang(); return; } store.set("sb_gladelast", "glade"); }
+  if (slot === "gang") { openGang(); return; } gangOff(); GL.slot = slot || gladeSlot(new Date().getHours()); const d = $("#gladeDlg"); d.classList.remove("bye", "fly"); raiseDlg(d);
   try { GL.draw = gladeScene($("#gladeCv"), GL.slot); } catch { d.close(); return; } GL.t0 = performance.now(); GL.z0 = GL.last = 0; cancelAnimationFrame(GL.raf); if (isRM()) { GL.draw(3); return; }
   const f = n => {
     if (!d.open || !GL.draw) return; GL.raf = requestAnimationFrame(f); if (document.hidden || !GL.z0 && n - GL.last < 30) return; GL.last = n;
@@ -12102,8 +12137,8 @@ function gladeEnd() {
   const d = $("#gladeDlg"); if (d.classList.contains("bye")) return; cancelAnimationFrame(GL.raf); d.classList.add("bye");
   if (!isRM()) $("#grid").animate([{ transform: "scale(.94)", opacity: .3 }, { transform: "none", opacity: 1 }], { duration: 600, easing: "cubic-bezier(.2,.8,.3,1)" }); setTimeout(() => { if (d.open && d.classList.contains("bye")) d.close(); }, isRM() ? 60 : 460);
 }
-$("#gladeDlg").addEventListener("click", () => { if (GL.z0 || $("#gladeDlg").classList.contains("bye")) return; if (!fxOn("warp")) { gladeEnd(); return; } GL.z0 = performance.now(); buzz(15); $("#gladeDlg").classList.add("fly"); });
-$("#gladeDlg").addEventListener("close", () => setTimeout(() => { if ($("#gladeDlg").open) return; cancelAnimationFrame(GL.raf); GL.draw = null; const c = $("#gladeCv"); c.width = c.height = 1; $("#gladeDlg").classList.remove("bye", "fly"); }, 50));
+$("#gladeDlg").addEventListener("click", () => { if (GL.gang && !$("#gladeDlg").classList.contains("bye")) { gangTap(); return; } if (GL.z0 || $("#gladeDlg").classList.contains("bye")) return; if (!fxOn("warp")) { gladeEnd(); return; } GL.z0 = performance.now(); buzz(15); $("#gladeDlg").classList.add("fly"); });
+$("#gladeDlg").addEventListener("close", () => setTimeout(() => { if ($("#gladeDlg").open) return; cancelAnimationFrame(GL.raf); gangOff(); GL.draw = null; const c = $("#gladeCv"); c.width = c.height = 1; $("#gladeDlg").classList.remove("bye", "fly"); }, 50));
 addEventListener("resize", () => { if ($("#gladeDlg").open && GL.draw && !GL.z0) { GL.draw = gladeScene($("#gladeCv"), GL.slot); if (isRM()) GL.draw(3); } });
 $("#optGlade").addEventListener("change", e => { state.opts.glade = e.target.value; saveOpts(); });
 $("#secLook").addEventListener("click", e => { const b = e.target.closest("[data-glade]"); if (b) openGlade(b.dataset.glade); });
@@ -12359,6 +12394,71 @@ document.addEventListener("click", e => {
   an.onfinish = () => { if (d._an !== an) return; d._an = null; d.style.overflow = ""; if (d._zu) { d._zu = false; d.open = false; } };
   if (!zu && !soft) [...d.querySelectorAll(".ep, .eps > *")].slice(0, 24).forEach((q, i) => q.animate([{ transform: "translateY(-14px) scale(.5)", opacity: 0 }, { transform: "translateY(3px) scale(1.1,.9)", opacity: 1, offset: .6 }, { transform: "none" }], { duration: 400, delay: 60 + i * 20, fill: "backwards" }));
 });
+// ===== v4.28: Bewegungs-Labor 5, Rest =====
+// 🪟 Fenster kennt seinen Knopf: kommt aus dem angetippten Knopf, geht beim Schließen dorthin zurück. Das Schließen selbst passiert sofort (Verlauf, Zurück-Taste), nur das Bild läuft per CSS noch 240 ms nach.
+const FW_SKIP = new Set(["detail", "credDlg", "decideDlg", "spaceDlg", "storyDlg", "gladeDlg", "packDlg", "strmDlg", "gallery", "endDlg", "crawlDlg", "cardDlg", "tcardDlg"]); let fwBtn = null;
+document.addEventListener("click", e => { const el = e.target.closest?.("button, a, summary, label, .card, [data-help]"); fwBtn = el && !el.closest(".dback") ? { el, r: el.getBoundingClientRect(), t: Date.now() } : null; }, true);
+const fwTo = (a, b) => `translate(${(a.left + a.width / 2 - b.left - b.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - b.top - b.height / 2).toFixed(1)}px) scale(${Math.max(.05, a.width / b.width).toFixed(3)},${Math.max(.03, a.height / b.height).toFixed(3)})`;
+function dlgFrom(d) {
+  const b = fwBtn; d._src = null; if (FW_SKIP.has(d.id) || !b || Date.now() - b.t > 1500 || d.contains(b.el) || !b.r.width) return; d._src = b.el; fwBtn = null;
+  if (!fxOn("fenster") || b.el.matches(".decide [data-dec], .storybtn") && fxOn("grow")) return; const r = d.getBoundingClientRect(); if (!r.width) return;
+  d.animate([{ transform: fwTo(b.r, r), opacity: 0, borderRadius: "60px" }, { opacity: 1, offset: .35 }, { transform: "none", opacity: 1 }], { duration: 360, easing: "cubic-bezier(.2,.9,.25,1)" });
+}
+function dlgHome(d) {
+  if (FW_SKIP.has(d.id) || !fxOn("fenster") || document.hidden) return; const r = d.getBoundingClientRect(), el = d._src, own = el?.closest("dialog"); if (!r.width) return;
+  const q = el?.isConnected && (!own || own.open) && el.checkVisibility?.() ? el.getBoundingClientRect() : null, home = q && q.width && q.bottom > 0 && q.top < innerHeight;
+  const v = { l: r.left, t: r.top, b: r.width, h: r.height }; for (const k in v) d.style.setProperty("--f" + k, v[k] + "px"); d.style.setProperty("--fz", home ? fwTo(q, r) : "translateY(10px) scale(.95)"); d.classList.add("fw");
+  const n = d._fw = (d._fw || 0) + 1; setTimeout(() => { if (d._fw === n && !d.open) d.classList.remove("fw"); }, 320);
+  if (home) setTimeout(() => { if (!d.open && el.isConnected) el.animate([{ scale: 1 }, { scale: 1.08 }, { scale: .97, offset: .7 }, { scale: 1 }], 260); }, 190);
+}
+// 🪐 Planeten mit Gefühl: wabbeln (n.s), Nachbarn rücken zum gezogenen (n.ox, nur gezeichnet), Gesichter nur solange man zieht oder die Sonne antippt. Nie auf Fotos von Personen.
+const SPG = `<svg class="spg" viewBox="-50 -50 100 100"><g class="wach">${[-17, 17].map(x => `<circle cx="${x}" r="12" fill="#fff"/><g class="bl"><circle cx="${x}" r="7" fill="#1b1410"/><circle cx="${x - 2.5}" cy="-2.5" r="2.2" fill="#fff"/></g>`).join("")}</g><g class="lach" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M-26 3q9-13 18 0M8 3q9-13 18 0"/><path d="M-26 3q9-13 18 0M8 3q9-13 18 0" stroke="#1b1410" stroke-width="5"/></g><path d="M-9 15q9 10 18 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><path d="M-9 15q9 10 18 0" fill="none" stroke="#1b1410" stroke-width="4" stroke-linecap="round"/><g fill="#ff788299"><ellipse cx="-32" cy="13" rx="7" ry="4.5"/><ellipse cx="32" cy="13" rx="7" ry="4.5"/></g></svg>`;
+function spFace(n, hap, bx, by, t, ms) {
+  if (n.r < 17 || n.el.matches(".ppl, .moon, .per")) return; n.ft = t + ms;
+  if (!n.fe) { n.el.insertAdjacentHTML("beforeend", SPG); n.fe = n.el.lastElementChild; void n.fe.getBoundingClientRect(); } n.fe.classList.add("on"); n.fe.classList.toggle("hap", !!hap); n.fe.style.setProperty("--bx", bx.toFixed(2)); n.fe.style.setProperty("--by", by.toFixed(2));
+}
+const spWake = () => { SP.calm = 0; if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); };
+function spPoke(n) { const sun = n.el.classList.contains("sun"); n.sv = (n.sv || 0) + (sun ? 9 : 5); if (sun) spFace(n, true, 0, 0, performance.now(), 900); spWake(); }
+function spBump() { if (!SP.fp) return; for (const n of SP.nodes) n.sv = (n.sv || 0) + (n.id === "sun" ? 7 : Math.random() * 3); spWake(); }
+function spFeel(dt, t) {
+  let live = false; const z = SP.drag?.moved ? SP.drag.n : null, R = 140, q = Math.min(1, dt * 14);
+  for (const n of SP.nodes) {
+    if (n.px == null) { n.px = n.x; n.py = n.y; n.u = n.v = n.s = n.ox = n.oy = 0; n.sv ||= 0; }
+    n.u += ((n.x - n.px) / dt - n.u) * q; n.v += ((n.y - n.py) / dt - n.v) * q; n.px = n.x; n.py = n.y; if (!SP.fp) continue;
+    n.sv += (-n.s * 190 - n.sv * 7) * dt; n.s += n.sv * dt; let tx = 0, ty = 0;
+    if (z && n !== z) { const dx = z.x - n.x, dy = z.y - n.y, d = Math.hypot(dx, dy) || 1, near = d < R + n.r; if (near && !n.fixed) { const f = Math.max(0, Math.min((R + n.r - d) * .2, d - n.r - z.r)); tx = dx / d * f; ty = dy / d * f; } if (d < 105 + n.r && n.r > 20 || n.fixed) spFace(n, false, dx / d, dy / d, t, 450); }
+    n.ox += (tx - n.ox) * Math.min(1, dt * 8); n.oy += (ty - n.oy) * Math.min(1, dt * 8);
+    const v = Math.hypot(n.u, n.v), k = Math.max(0, Math.min(.2, (v - 50) / 2600)), a = k + n.s * .16;
+    if (Math.abs(a) > .004) { const w = Math.atan2(n.v, n.u).toFixed(2); n.wb = ` rotate(${w}rad) scale(${(1 + a).toFixed(3)},${(1 - a).toFixed(3)}) rotate(${-w}rad)`; } else n.wb = "";
+    if (n.fe && t > n.ft) { const e = n.fe; n.fe = null; e.classList.remove("on"); setTimeout(() => e.remove(), 260); }
+    if (n.fe || Math.abs(n.s) > .02 || Math.abs(n.sv) > .3 || Math.abs(tx - n.ox) + Math.abs(ty - n.oy) > .4) live = true;
+  }
+  if (z && SP.fp) spFace(z, true, 0, 0, t, 450);
+  // 🧵 Fäden: Durchhang schwingt mit den Enden
+  if (SP.ff) for (const L of SP.links) if (L.cv) { L.gv += (-L.g * 90 - L.gv * 6 - ((L.a.v || 0) + (L.b.v || 0)) * 2.2) * dt; L.g = Math.max(-45, Math.min(45, L.g + L.gv * dt)); if (Math.abs(L.g) > .4 || Math.abs(L.gv) > 5) live = true; }
+  return live;
+}
+function spCord(L) {
+  const a = L.a, b = L.b, ax = a.x + (a.ox || 0), ay = a.y + (a.oy || 0), bx = b.x + (b.ox || 0), by = b.y + (b.oy || 0), path = SP.o.mode === "path", mx = (ax + bx) / 2 - ((a.u || 0) + (b.u || 0)) * .02, my = (ay + by) / 2 + (path ? Math.min(40, Math.hypot(bx - ax, by - ay) * .26) : 12) + L.g;
+  const d = `M${ax.toFixed(1)} ${ay.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`; L.el.setAttribute("d", d); if (!L.w2) return; L.w2.setAttribute("d", d);
+  const w = Math.atan2(my - by, mx - bx), k = b.kind === "t" ? Math.min(.75 / Math.max(.01, Math.abs(Math.cos(w))), 1.1 / Math.max(.01, Math.abs(Math.sin(w)))) : 1; L.kn.setAttribute("cx", (bx + Math.cos(w) * b.r * k).toFixed(1)); L.kn.setAttribute("cy", (by + Math.sin(w) * b.r * k).toFixed(1));
+}
+// ⬆️ Nach oben: ein Knopf für die Seite, einer für das Personen-Fenster. Ab zwei Bildschirmhöhen.
+const TT = [[document.body, () => scrollY, y => scrollTo({ top: y, behavior: "instant" })], [$("#credDlg"), () => $("#credBody").scrollTop, y => $("#credBody").scrollTo({ top: y, behavior: "instant" })]].map(([host, get, set]) => {
+  const b = document.createElement("button"); b.className = "toTop weg"; b.setAttribute("aria-label", "Nach oben"); b.innerHTML = '<svg viewBox="0 0 34 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 32V9M7 18L17 8l10 10"/></svg>'; host.append(b);
+  const o = { b, get, set, run: 0 };
+  b.addEventListener("click", e => {
+    e.stopPropagation(); if (b.classList.contains("los")) return; buzz(8); const y0 = get(); if (isRM()) { set(0); b.classList.add("weg"); return; }
+    const run = ++o.run, t0 = performance.now(); b.classList.add("los");
+    const f = t => { if (o.run !== run) return; const k = Math.max(0, Math.min(1, (t - t0) / 820)); set(y0 * (1 - k * k * (3 - 2 * k))); if (k < 1) requestAnimationFrame(f); else topDone(o); }; requestAnimationFrame(f);
+  });
+  return o;
+});
+function topDone(o) { o.run++; const b = o.b; if (!b.classList.contains("los")) return; b.style.transition = "none"; b.classList.remove("los"); b.classList.add("weg"); void b.offsetWidth; b.style.transition = ""; topBtns(); }
+function topBtns() { const on = fx("top"); for (const o of TT) if (!o.b.classList.contains("los")) o.b.classList.toggle("weg", !on || o.get() < innerHeight * 2); }
+document.addEventListener("scroll", e => { if (e.target === document || e.target.id === "credBody") topBtns(); }, { capture: true, passive: true });
+["touchstart", "wheel"].forEach(v => document.addEventListener(v, () => TT.forEach(o => { if (o.b.classList.contains("los")) topDone(o); }), { capture: true, passive: true }));   // wer selbst anfasst, hält an
+
 // 👀 Jemand hinter der App: am Seitenanfang nach unten ziehen. Weit genug gezogen und losgelassen = neu laden (wie sonst im Browser)
 (() => {
   let g = null, box = null, y = 0, uhr = 0; const H = document.documentElement, on = () => fxOn("eyes") && scrollY <= 0 && !topDialog();
@@ -12877,6 +12977,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.28": ["🪟 Fenster kommen aus dem Knopf, den du antippst, und gehen dorthin zurück",
+           "🪐 Sonnensystem, Galaxie und Universum: Planeten wabbeln, Nachbarn rücken heran und schauen zu, wenn du einen ziehst",
+           "🧵 Entdeckungspfad: Stationen hängen an einem Faden. Auch bei „Wie viele Schritte?“",
+           "⬆️ Pfeil nach oben in langen Listen und im Personen-Fenster",
+           "🎞 Zweites Startbild: Gang durch die Videothek. Auswählen: ⚙ → 🎨"],
   "4.27.1": ["👀 Auch „Rechne …“ und die übrigen Wartesätze schimmern jetzt"],
   "4.27": ["👁 Als gesehen markieren: Das Auge geht auf, schaut sich um, dann kommt die Kinokarte",
            "🟡 Bilder im Titel-Fenster: Punkte statt „1 / 5“, der gelbe hüpft beim Wischen mit",
@@ -13756,7 +13861,7 @@ function allAtGlanceHTML() {
     <h4>Lange drücken</h4>
     ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
     <h4>Einstellungen</h4>
-    ${R("🌲 Startbild", "⚙ → 🎨 Farbe &amp; App-Symbol – wie oft es kommt, und zum Ansehen")}${R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Farbe &amp; App-Symbol – Auge, Punkte, Figuren, Schalter, Wellen … einzeln an und aus", "look")}${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
+    ${R("🌲 Startbild", "⚙ → 🎨 Farbe &amp; App-Symbol – Lichtung oder Videothek, wie oft es kommt, und zum Ansehen", "look")}${R("⬆️ Nach oben", "Pfeil unten rechts, sobald du weit gescrollt hast")}${R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Farbe &amp; App-Symbol – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus", "look")}${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
   </div>`;
 }
 function openHelp() {
