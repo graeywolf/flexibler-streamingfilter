@@ -3,9 +3,9 @@ module.exports = {
   name: 'neu-in-4.39',
   seed: require('./v4.37.js').seed,
   scenes: async h => {
-    const { step, cap, ev, w, tap, shut, page: p } = h;
+    const { step, cap, ev, w, shut, page: p } = h, tap = s => p.locator(s).first().click({ force: true });   // force: die Figur atmet und steht nie still
     const titel = async (n, id, text) => step(n, async cut => {
-      await ev(async id => { state.opts.gfxT = 0; await titleDetails('movie', id); openDetail('movie', id); }, id); await p.waitForFunction(() => { const i = document.querySelector('#hStrip img'); return i && i.complete && i.naturalWidth; }, null, { timeout: 30000 }); await w(1800); await cap(text);
+      await ev(async id => { state.opts.gfxT = 0; await titleDetails('movie', id); openDetail('movie', id); }, id); await p.waitForFunction(() => { return [...document.querySelectorAll('#hStrip img')].some(i => i.complete && i.naturalWidth); }, null, { timeout: 30000 }); await w(1800); await cap(text);
       await ev(() => { state.opts.gfxT = 100; gfxKey = ''; }); cut(); await w(300); await ev(() => gfxHero(detailKey, detailCache.get(detailKey).genres)); await w(3300); await shut(); await w(200);
     });
     await step('erfolge', async cut => {
@@ -25,7 +25,7 @@ module.exports = {
     await step('leiste', async cut => { await ev(() => { state.opts.gfxL = 100; state.view = 'discover'; state.gsel = { western: 1 }; renderNav(); loadView(true); }); await p.waitForSelector('#grid .card', { timeout: 40000 }); await w(1500); await cap('Auch auf der Linie unter der Filterleiste'); cut(); await w(300);
       for (const g of ['western', 'horror', 'fantasy', 'scifi', 'crime', 'romance']) { await ev(g => { state.gsel = { [g]: 1 }; gfxLine(); }, g); await w(2250); } await ev(() => { state.gsel = {}; renderNav(); }); });
     await step('einstellen', async cut => { await ev(() => { state.opts.gfxT = 5; state.opts.gfxL = 10; openSettings('#secLook'); }); await w(1200); await ev(() => $('[data-gfxp="t|5"]').scrollIntoView({ block: 'center' })); await w(500); await cap('Wie oft, stellst du in ⚙ → 🎨 ein'); cut(); await w(1000); await tap('[data-gfxp="t|25"]'); await w(900); await tap('[data-gfxpv="fantasy"]'); await w(2600); await shut(); });
-    await step('personen', async cut => { await ev(() => { const o = tmdb; tmdb = async (a, b) => { const r = await o(a, b); const f = x => { if (Array.isArray(x)) x.forEach(f); else if (x && typeof x === 'object') { if ('profile_path' in x && x.id % 2) x.profile_path = null; Object.values(x).forEach(f); } }; f(r); return r; }; }); await ev(async () => openWho('tv:1396', await titleDetails('tv', 1396))); await p.waitForSelector('#whoBody .wrow, #whoBody .wname', { timeout: 40000 }); await w(1500); await cap('Kein Foto? Bild statt Buchstabe'); cut(); await w(3000); await shut(); });
+    await step('personen', async cut => { await ev(() => { const o = tmdb; tmdb = async (a, b) => { const r = await o(a, b); const f = x => { if (Array.isArray(x)) x.forEach(f); else if (x && typeof x === 'object') { if ('profile_path' in x && x.id % 2) x.profile_path = null; Object.values(x).forEach(f); } }; f(r); return r; }; }); await ev(async () => openWho('tv:1396', await titleDetails('tv', 1396))); await p.waitForFunction(() => document.querySelectorAll('#whoBody .nofo').length > 3, null, { timeout: 40000 }); await w(1500); await cap('Kein Foto? Bild statt Buchstabe'); cut(); await w(3000); await shut(); });
     await step('faden', async cut => { await ev(() => { store.set('su_days', { n: 5, d: today() }); store.set('su_use', { watch: [1, Date.now()], seen: [1, Date.now()], room: [1, Date.now()] }); localStorage.removeItem('su_faden'); scrollTo(0, 0); }); await w(500); await cap('Roter Faden: ein Punkt zeigt auf Unbenutztes'); cut(); await ev(() => fadenLos()); await w(3600); });
   },
 };
