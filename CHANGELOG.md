@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.34 – Mehr Abwechslung bei Personenbildern
+- **👤 Bessere Mischung:** in einer Besetzung wechseln sich jetzt die Motive der bis zu drei Genres, ihre Mischungen und die gewählten Stile sichtbar ab. In einer Liste bekommt jede Person ein anderes Bild; erst wenn alle Kombinationen verbraucht sind, wiederholt sich eines mit möglichst viel Abstand.
+- **🎭 Ernste Themen:** ist Krieg, Historie oder Horror dabei, gibt es keine Komödien-Bilder daneben.
+- **⚪ Schlichte Bildpunkte:** im Titel-Fenster ist die gelbe Figur über den Punkten jetzt normalerweise aus. Im Kindermodus ist sie da, sonst einschaltbar unter ⚙ → 🎨.
+
 ## v4.33 – Bilder für Personen ohne Foto
 - **👤 Motiv nach Genre:** wer kein Foto hat, bekommt ein Bild passend zu den Genres der Person, bei zwei Genres auch gemischt. Gilt überall, auch auf Sammelkarten. Ohne Netz erscheint die bisherige einfache Figur.
 - **🎨 Zehn Stile zur Wahl**, mehrere gleichzeitig: Standard Scherenschnitt und Tusche im Wechsel. Unter ⚙ → 🎨 mit Vorschaubildern.

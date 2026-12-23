@@ -123,7 +123,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🖋 | Unsichtbare Handschrift in der Statistik: Kamera, Musik, Buch und Schnitt hinter deinen Titeln |
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
-| 🟡 ● ● ● | Bilder im Titel-Fenster: der gelbe Punkt zeigt, wo du bist (ab elf Bildern steht stattdessen eine Zahl) |
+| ⚪ ● ● ● | Bilder im Titel-Fenster: der helle, breite Punkt zeigt, wo du bist; im Kindermodus hüpft eine gelbe Figur mit (ab elf Bildern steht stattdessen eine Zahl) |
 | 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
 | 🌞 | Sonnensystem eines Studios oder einer Person |

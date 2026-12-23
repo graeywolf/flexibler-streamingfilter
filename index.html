@@ -2335,7 +2335,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.33";
+const VERSION = "4.34";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4321,14 +4321,15 @@ function loopStripHTML(urls, imgAttrs = "", defer = false) {
 function setupLoop(strip, countEl, n, start = 0, suffix = " · wischen") {
   const w = () => strip.clientWidth;
   if (n < 2) { countEl.textContent = n ? "🖼 antippen" : ""; return; }
-  const dots = fx("dots") && n <= 10, bird = dots && countEl.id === "hCount";   // viele Bilder: weiter „12 / 43“
-  if (dots) countEl.innerHTML = "<i></i>".repeat(n) + (bird ? "<b></b>" : "");
+  const dots = fx("dots") && n <= 10, hero = dots && countEl.id === "hCount";   // viele Bilder: weiter „12 / 43“
+  if (dots) countEl.innerHTML = "<i></i>".repeat(n) + (hero ? "<b></b>" : "");
   const show = () => {
     const s = strip.scrollLeft / (w() || 1) - 1, i = ((Math.round(s) % n) + n) % n;
     if (!dots) { countEl.textContent = `${i + 1} / ${n}${suffix}`; return; }
-    countEl.setAttribute("aria-label", `Bild ${i + 1} von ${n}`); const rm = isRM(), v = rm ? i : s;
-    if (bird) { const x = v < 0 ? Math.min(1, -v) * (n - 1) : v > n - 1 ? Math.max(0, n - v) * (n - 1) : v, h = rm ? 0 : Math.sin((((s % 1) + 1) % 1) * Math.PI); countEl.lastChild.style.transform = `translate(${(x * 15).toFixed(1)}px,${(-h * 13).toFixed(1)}px) scale(${1 - h * .1},${1 + h * .16})`; return; }
-    [...countEl.children].forEach((q, j) => { const d = Math.abs(j - v), a = Math.max(0, 1 - Math.min(d, n - d)); q.style.width = 8 + a * 18 + "px"; q.style.background = `color-mix(in srgb, var(--star) ${a * 100}%, #ffffff66)`; });
+    countEl.setAttribute("aria-label", `Bild ${i + 1} von ${n}`); const rm = isRM(), v = rm ? i : s, bird = hero && (fx("bird") || $("#detail").classList.contains("kid"));   // 🟡 Figur nur im Kindermodus oder eingeschaltet
+    if (hero) countEl.lastChild.style.display = bird ? "" : "none";
+    if (bird) { countEl.querySelectorAll("i").forEach(q => q.style.width = q.style.background = ""); const x = v < 0 ? Math.min(1, -v) * (n - 1) : v > n - 1 ? Math.max(0, n - v) * (n - 1) : v, h = rm ? 0 : Math.sin((((s % 1) + 1) % 1) * Math.PI); countEl.lastChild.style.transform = `translate(${(x * 15).toFixed(1)}px,${(-h * 13).toFixed(1)}px) scale(${1 - h * .1},${1 + h * .16})`; return; }
+    countEl.querySelectorAll("i").forEach((q, j) => { const d = Math.abs(j - v), a = Math.max(0, 1 - Math.min(d, n - d)); q.style.width = 8 + a * 18 + "px"; q.style.background = `color-mix(in srgb, ${hero ? "#fff" : "var(--star)"} ${a * 100}%, #ffffff66)`; });
   };
   const setIdx = i => { strip.scrollLeft = (i + 1) * w(); };
   requestAnimationFrame(() => { setIdx(start); show(); });
@@ -4522,7 +4523,7 @@ function renderHero(paths) {
 
 function renderDetail(type, d, prov) {
   const k = keyOf(type, d.id);
-  const ak = ambientKind(d); $("#detail").className = $("#detail").className.replace(/\bk-\w+/g, "").trim(); if (ak) $("#detail").classList.add("k-" + ak); $("#detail").classList.toggle("kid", kidT(d.genres)); if (type === "tv" && kidT(d.genres)) setTimeout(() => { const b = $("#dProgBar"); if (b && detailKey === k) worm(b, parseFloat(b.style.width) || 0); }, 60);
+  const ak = ambientKind(d); $("#detail").className = $("#detail").className.replace(/\bk-\w+/g, "").trim(); if (ak) $("#detail").classList.add("k-" + ak); $("#detail").classList.toggle("kid", kidT(d.genres)); $("#hStrip")?.onscroll?.(); if (type === "tv" && kidT(d.genres)) setTimeout(() => { const b = $("#dProgBar"); if (b && detailKey === k) worm(b, parseFloat(b.style.width) || 0); }, 60);
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
@@ -11865,7 +11866,8 @@ const FX = [
   ["tick", "✅ Häkchen zeichnet sich bei Kategorien und Diensten", true, "k"],
   ["sw", "🔘 Schalter mit Schwung statt Kästchen, überall", true, "k"],
   ["fold", "📂 Aufklapper schieben sich mit Schwung auf und zu", true, "k"],
-  ["dots", "🟡 Punkte statt „1 / 5“ bei Bildern", true, "k"],
+  ["dots", "⚪ Punkte statt „1 / 5“ bei Bildern", true, "k"],
+  ["bird", "🟡 Gelbe Figur hüpft über die Bildpunkte (im Kindermodus immer)", false, "k"],
   ["auge", "👁 Auge geht auf, wenn du etwas als gesehen markierst", true, "k"],
   ["wz", "🪐 Eigene Zeichen für Sonnensystem, Galaxie und Universum", true, "k"],
   ["roll", "🔢 Zähler und Stufen-Knöpfe rollen", true, "k"],
@@ -12585,28 +12587,44 @@ const pstOf = kid => { const d = kid ? ["knete", "papier"] : ["schnitt", "tusche
 const PMOT = { 28: ["action"], 12: ["abent"], 16: ["anime"], 35: ["komoe"], 80: ["krimi"], 18: ["drama", "drama2"], 10751: ["familie"], 10762: ["familie"], 14: ["fantasy"], 878: ["scifi2"], 27: ["horror", "zombie", "wolf", "geist", "kuerbis"], 10749: ["liebe"], 37: ["western"], 9648: ["mystery", "mystery2"], 53: ["krimi", "mystery"], 10402: ["musik"], 99: ["doku"], 36: ["krieg"], 10752: ["krieg"], 10768: ["krieg"], 10759: ["action", "abent"], 10765: ["scifi2", "fantasy"], 10766: ["liebe", "drama"], 10770: ["drama"] };
 const PMIX = new Set(["fantasy_anime", "western_scifi2", "scifi2_horror", "musik_fantasy", "krimi_fantasy", "zombie_western", "doku_scifi2", "liebe_horror", "action_scifi2", "abent_fantasy", "krimi_horror", "komoe_krimi", "liebe_fantasy", "action_krimi", "abent_scifi2"]);
 const PALLG = ["krimi", "drama", "abent", "musik", "komoe", "western", "action", "mystery", "liebe", "scifi2"];   // Genres noch unbekannt
-// Genres je Person ohne Foto (höchstens zwei), gelernt aus Titeln und Filmografien
+// Genres je Person ohne Foto (höchstens drei), gelernt aus Titeln und Filmografien
 const pgen = store.get("su_pgen", {}); let pgenT;
 function pgenPut(id, g, sure) {
-  g = [...new Set((g || []).map(x => x?.id ?? x))].filter(x => PMOT[x]).slice(0, 2); if (!id || !g.length || pgen[id] && (!sure || pgen[id].join() === g.join())) return;
+  g = [...new Set((g || []).map(x => x?.id ?? x))].filter(x => PMOT[x]).slice(0, 3); if (!id || !g.length || pgen[id] && (!sure || pgen[id].join() === g.join())) return;
   pgen[id] = g; clearTimeout(pgenT); pgenT = setTimeout(() => { const k = Object.keys(pgen); if (k.length > 1500) k.slice(0, k.length - 1200).forEach(x => delete pgen[x]); store.set("su_pgen", pgen); }, 800);
 }
 // Zeichentrick zählt nur aus Japan als Anime, sonst als Familie
 const pgenOf = (g, lang) => (g || []).map(x => x?.id ?? x).map(x => x === 16 && lang !== "ja" ? 10751 : x);
 const pgenAll = (l, g, lang) => { const x = pgenOf(g, lang); (l || []).forEach(p => { if (p && !p.profile_path) pgenPut(p.id, x); }); };
 function pgenTop(id, l) { const c = new Map(); l.forEach((r, i) => pgenOf(r.genre_ids, r.original_language).forEach((g, j) => { if (PMOT[g]) c.set(g, (c.get(g) || 0) + 1 / (1 + j * .5) / (1 + i * .04)); })); pgenPut(id, [...c].sort((a, b) => b[1] - a[1]).map(x => x[0]), true); }
-function pMotiv(n, g, kid) {
-  if (!g) return kid ? ["familie", "abent", "fantasy", "musik", "scifi2", "geist"][n % 6] : PALLG[n % PALLG.length];
-  const p = (l, k) => l[(n >> k) % l.length]; let a = p(PMOT[g[0]], 2);
-  if (kid) return g.some(x => x === 27) ? ["geist", "kuerbis"][n % 2] : ["krimi", "krieg", "mystery2", "drama2"].includes(a) ? "familie" : a;
-  if (g[1] && n % 2) for (const x of PMOT[g[0]]) for (const y of PMOT[g[1]]) { if (PMIX.has(x + "_" + y)) return x + "_" + y; if (PMIX.has(y + "_" + x)) return y + "_" + x; }
-  return a;
+const pHash = (n, k) => { let h = Math.imul(n + k * 7919, 0x9E3779B1); h = Math.imul(h ^ h >>> 15, 0x85EBCA6B); return (h ^ h >>> 13) >>> 0; };   // gut gestreut, auch bei aufeinanderfolgenden Nummern
+const PERNST = new Set([10752, 10768, 36, 27]);   // Krieg, Historie, Horror
+const PGRUSEL = /horror|zombie|wolf|krimi|krieg|mystery2|drama2/;
+function pMotive(n, g, kid) {   // alle passenden Motive. Hauptgenre, zweites und drittes Genre und ihre Mischungen wechseln sich ab
+  if (!g) { const l = kid ? ["familie", "abent", "fantasy", "musik", "scifi2", "geist"] : PALLG; return l; }
+  if (g.some(x => PERNST.has(x))) g = g.filter(x => x !== 35 && (kid || x !== 10751));   // Krieg & Co.: keine Komödie daneben
+  const G = g.map(x => PMOT[x]), l = [...G[0]], mix = (A, B) => A.forEach(x => B.forEach(y => [x + "_" + y, y + "_" + x].forEach(m => PMIX.has(m) && l.push(m))));
+  G.slice(1).forEach((b, i) => { mix(G[0], b); if (!i) l.push(...b); });
+  let c = [...new Set(l)]; if (kid) { c = c.filter(x => !PGRUSEL.test(x)); if (!c.length) c = ["familie"]; }
+  return c;
+}
+// Ein Bild aussuchen: In einer Liste (wird in einem Rutsch gezeichnet) bekommt jede Person ein anderes. Erst wenn alle Kombinationen
+// aus Motiv und Stil verbraucht sind, kommt das am längsten nicht gezeigte wieder. pLast merkt sich die Wahl für die Personen-Seite.
+const pLast = new Map(); let pUsed = null, pRun = null;
+function pPick(n, g, kid, st) {
+  if (!pUsed) { pUsed = new Map(); pRun = new Map(); queueMicrotask(() => { pUsed = pRun = null; }); }
+  if (pRun.has(n)) return pRun.get(n);
+  const m = pMotive(n, g, kid), ernst = (g || []).some(x => PERNST.has(x)), ok = x => !m.includes(x) && !(ernst && /komoe|musik/.test(x)) && !(kid && PGRUSEL.test(x)), more = [];
+  if (m.length * st.length < 6) { more.push(...[...PMIX].filter(x => ok(x) && x.split("_").some(y => m.includes(y)))); if ((m.length + more.length) * st.length < 6) more.push(...(kid ? ["abent", "fantasy", "musik", "scifi2", "geist", "familie"] : ["drama", "abent", "musik", "mystery", "krimi", "action"]).filter(ok)); }
+  const all = (l, t) => l.flatMap(x => st.map(s => [s + "/" + x, t])), mix = l => l.map(x => [x, pHash(n, [...x[0]].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 9973, 7))]).sort((a, b) => a[0][1] - b[0][1] || a[1] - b[1]).map(x => x[0][0]);
+  const l = mix([...all(m, 0), ...all(more, 1)]), alt = pLast.get(n), b = l.includes(alt) && !pUsed.has(alt) ? alt : l.find(x => !pUsed.has(x)) || l.reduce((a, x) => pUsed.get(x) < pUsed.get(a) ? x : a);
+  pUsed.set(b, pRun.size); pRun.set(n, b); pLast.set(n, b); return b;
 }
 function pKid(g) { const m = state.opts.kid || "fam"; return m === "on" || m === "fam" && (isKidG(g) || kidHere() || $("#detail").open && isKidG(detailCache.get(detailKey)?.genres)); }
-const noImg = (st, mo, id) => `<img class="nofo" src="${BILD}${st}/${mo}.webp" alt="" loading="lazy" draggable="false" data-np="${id}" onerror="this.outerHTML=noFig(${id})">`;
+const noImg = (p, id) => `<img class="nofo" src="${BILD}${p}.webp" alt="" loading="lazy" draggable="false" data-np="${id}" onerror="this.outerHTML=noFig(${id})">`;
 function noPic(id) {
-  if (!fx("face")) return "👤"; const n = Math.abs(Number(id) || 0), g = pgen[n], kid = pKid(g), l = pstOf(kid), st = l[(n * 7 + (n >> 4)) % l.length];
-  return st === "figur" ? noFig(n) : noImg(st, pMotiv(n, g, kid), n);
+  if (!fx("face")) return "👤"; const n = Math.abs(Number(id) || 0), g = pgen[n], kid = pKid(g), p = pPick(n, g, kid, pstOf(kid));
+  return p.startsWith("figur/") ? noFig(n) : noImg(p, n);
 }
 const noPicNeu = () => document.querySelectorAll(".nofo[data-np]").forEach(e => { if (!e.closest("#fxSub")) e.outerHTML = noPic(e.dataset.np); });
 let pstTab = false;
@@ -13414,6 +13432,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.34": ["👤 Bilder für Personen ohne Foto sind in einer Liste jetzt alle verschieden. Haupt- und Nebengenres, ihre Mischungen und die Stile wechseln sich ab",
+           "🎭 Keine Komödien-Bilder, wenn Krieg, Historie oder Horror dabei ist",
+           "⚪ Bilder im Titel-Fenster: nur noch schlichte Punkte. Die gelbe Figur gibt es im Kindermodus oder unter ⚙ → 🎨"],
   "4.33": ["👤 Personen ohne Foto bekommen ein Bild passend zu ihren Genres, bei zweien auch gemischt. Scherenschnitt und Tusche wechseln sich ab",
            "🎨 Zehn Bild-Stile mit Vorschau, mehrere gleichzeitig wählbar: ⚙ → 🎨. Für den Kindermodus gibt es eine eigene Auswahl"],
   "4.32": ["🖼 Poster laden: fünf Animationen zur Auswahl. Voreingestellt steigt die Farbe als Welle von unten hoch",
