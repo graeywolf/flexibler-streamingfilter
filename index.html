@@ -3804,8 +3804,8 @@ function searchSorted(params, map, qs) {   // die ersten 5 Seiten holen und zusa
   }, exhausted: () => !!buf && !buf.length };
 }
 // Steht etwas im Suchfeld, bleibt die Suche beim Antippen von Kategorie und Sortierung stehen (auch wenn gerade noch getippt wird)
-function searchKeep() {
-  clearTimeout(searchTimer); state.qAll = null; state.qNone = false;
+function searchKeep(sort) {   // beim Sortieren bleibt auch „Alle zeigen“ bestehen
+  clearTimeout(searchTimer); if (!sort) { state.qAll = null; state.qNone = false; }
   const q = state.searchOpen ? $("#search").value.trim() : ""; if (q !== state.query) state.qsort = null; state.query = q;
   if (!q) { $("#search").value = ""; state.searchOpen = false; } return !!q;
 }
@@ -7682,7 +7682,7 @@ $("#typeSeg").addEventListener("click", e => {
 $("#sortSeg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const k = b.dataset.sort, s = SORTS[k];
-  if (searchKeep()) {
+  if (searchKeep(true)) {
     const q = qSort(); if (q.key === k && s.fixed) return;
     state.qsort = { key: k, dir: q.key === k ? (q.dir === "asc" ? "desc" : "asc") : s.def }; renderNav(); loadView(true); return;
   }

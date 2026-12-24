@@ -3,8 +3,8 @@ const { start, check, finish, OUT } = require('./lib'); const path = require('pa
 (async () => {
   const { browser, page, errors } = await start({}), w = ms => page.waitForTimeout(ms), ev = (f, a) => page.evaluate(f, a), shot = n => page.screenshot({ path: path.join(OUT, `v444-${n}.png`) }), breit = () => ev(() => { const d = topDialog().querySelector('.dlg'); return d.scrollWidth <= d.clientWidth + 1; });
   const person = async id => { await ev(id => openPerson(id), id); await page.waitForSelector('#personGrid', { timeout: 20000 }); };
-  await person(6384); check('Standard aus: kein Knopf bei der Person', await page.locator('[data-cact="mkcard"]').count() === 0); await ev(() => topDialog().close());
-  await ev(() => openSettings('#secDev')); await w(500); check('Schalter steht unter Entwickler und ist aus', await ev(() => !!$('#secDev #optCardMk') && !$('#optCardMk').checked)); await ev(() => $('#optCardMk').click()); await shot('schalter'); await ev(() => topDialog().close());
+  await person(6384); check('Standard aus: kein Knopf bei der Person', await page.locator('[data-cact="mkcard"]').count() === 0); await ev(() => topDialog().close()); await w(600);   // sonst springt der Verlauf auf about:blank
+  await ev(() => openSettings('#secDev')); await w(500); check('Schalter steht unter Entwickler und ist aus', await ev(() => !!$('#secDev #optCardMk') && !$('#optCardMk').checked)); await ev(() => $('#optCardMk').click()); await shot('schalter'); await ev(() => topDialog().close()); await w(600);   // sonst springt der Verlauf auf about:blank
   const vor = await ev(() => JSON.stringify([cardList().length, achState?.()?.n ?? 0]).toString()).catch(() => ev(() => String(cardList().length)));
   await person(6384); await shot('person'); await page.click('[data-cact="mkcard"]'); await w(500);
   check('Titelauswahl mit Filmen und Serien', await ev(() => $$('#mkL [data-mkk^="movie"]').length > 10 && MK.works.some(x => x.type === 'tv'))); await w(900); await shot('titel'); check('Auswahl passt in die Breite', await breit());
