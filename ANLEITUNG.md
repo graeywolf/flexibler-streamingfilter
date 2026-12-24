@@ -125,8 +125,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎃 | Saison-Schmuck auf Entdecken; zum Testen vorspielen: ⚙ → 🎨 Farbe & App-Symbol |
 | 🗂 | Startbild „Übersicht“: ⚙ → 🎨 Farbe & App-Symbol → Welches Bild |
 | 🔍 | Ganz oben in ⚙: Einstellung suchen und gleich umschalten |
-| ↩ | In ⚙: letzte Änderung zurücknehmen (bis zu 50). Lange drücken, 🕘 Verlauf oder „:last“ in der Suche zeigt die letzten 10 |
-| ↺ | In ⚙: alles auf Standard. Listen, Dienste und Schlüssel bleiben |
+| ↩ | In ⚙ oben rechts: letzte Änderung zurücknehmen (bis zu 50). Lange drücken, 🕘 Verlauf oder „:last“ in der Suche zeigt die letzten 10 |
+| ↺ | Ganz unten in ⚙: alles auf Standard. Listen, Dienste und Schlüssel bleiben |
 | 🎚 | Umfang der App: Einfach, Normal oder Eigene (⚙ ganz oben) |
 | 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |

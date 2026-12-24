@@ -1073,7 +1073,7 @@
   .nokey #btnSettings { position: relative; border-color: #ff5d5d; box-shadow: 0 0 0 2px #ff5d5d; animation: nokp 1.1s ease-out 1s 3; } .nokey #btnSettings::after { content: "!"; position: absolute; top: -6px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: #ff5d5d; color: #1a0505; font: 800 13px/18px system-ui; text-align: center; } @keyframes nokp { 0% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 2px #ff5d5d99; } 100% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 16px #ff5d5d00; } } .rm.nokey #btnSettings { animation: none; }
   .nokeyc { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 14px 16px; border: 2px solid #ff5d5d; border-radius: 16px; background: #ff5d5d1c; color: var(--text); font-size: 15px; line-height: 1.45; white-space: normal; } .nokeyc b { display: block; font-size: 17px; margin-bottom: 3px; } .nokeyc i { display: block; font-style: normal; font-weight: 700; color: #ff8d8d; margin-top: 8px; }
   .keywhy { margin: 12px 0 4px; padding: 10px 12px; border-left: 4px solid #ff5d5d; border-radius: 8px; background: #ff5d5d1c; font-size: 14px; line-height: 1.45; } .keysteps { margin: 10px 0; padding-left: 22px; font-size: 14px; line-height: 1.45; } .keysteps li { margin-bottom: 12px; } .keylink { display: block; width: max-content; max-width: 100%; margin: 7px 0 4px; padding: 10px 16px; border-radius: 99px; background: var(--accent); color: #0b1220; font-weight: 700; text-decoration: none; } .keytwo { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.6; } .keymsg.good { color: #5bd28a; }
-  .sback { display: flex; gap: 6px; margin: -2px 0 14px; } .sback[hidden] { display: none; } .sback button { flex: 1 1 auto; white-space: nowrap; padding: 9px 8px; font-size: 13.5px; } .sback button:disabled { opacity: .45; }
+  #settings .dlg { position: relative; } .sback { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; z-index: 1; } .sback button { min-width: 42px; height: 40px; padding: 0 11px; font-size: 16px; } .sback button:disabled { opacity: .4; } #setDef { margin: 14px 0 2px; text-align: center; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1800,9 +1800,9 @@
 <!-- Einstellungen -->
 <dialog id="settings">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Einstellungen</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Einstellungen</h2><div id="setBack" class="sback"></div>
     <input id="setQ" type="search" placeholder="🔍 Einstellung suchen …" autocomplete="off" enterkeyhint="search"><div id="setHits" hidden></div>
-    <div id="setMode"></div><div id="setBack" class="sback"></div>
+    <div id="setMode"></div>
     <div id="setGrps">
     <details class="sgrp" id="grpServ"><summary><span>📺 Dienste &amp; Inhalte<small>Streamingdienste, Kategorien, Sprachen, Kino</small></span></summary>
     <details class="sset" id="secProv"><summary>📺 Meine Dienste <span class="note" id="provCount"></span></summary>
@@ -2028,6 +2028,7 @@
       <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
     </details>
     </details>
+    <div id="setDef"><button class="small" data-su="def">↺ Alles auf Standard</button></div>
     </div>
     <div class="actions" id="setupRow" hidden><button id="setupDone" class="on">Fertig, los geht’s</button></div>
   </div>
@@ -14805,7 +14806,7 @@ $("#wheelBody").addEventListener("change", e => {
 const WHATSNEW = {
   "4.49": ["↩ Einstellungen lassen sich Schritt für Schritt zurücknehmen, auch nach dem Neustart",
            "🕘 Verlauf zeigt die letzten Änderungen: Knopf, lange auf ↩ drücken oder „:last“ in die Suche tippen",
-           "↺ Alles auf Standard: deine Listen, Dienste und Schlüssel bleiben"],
+           "↺ Alles auf Standard (ganz unten in ⚙): deine Listen, Dienste und Schlüssel bleiben"],
   "4.48": ["🔍 Die Suche bleibt stehen, wenn du eine Kategorie oder Sortierung antippst, und wird damit gefiltert oder sortiert",
            "🏷 „Was kommt darin vor?“ lässt sich ausschalten: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"],
   "4.47": ["🔑 Neue Einrichtung: Fehlt der TMDB-Schlüssel, führt alles direkt dorthin, mit kurzer Anleitung"],
@@ -15753,7 +15754,7 @@ function allAtGlanceHTML() {
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
     ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu")}${R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq")}${R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset")}${R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
-    ${R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen", "setq")}
+    ${R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
     ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🪄 Karten selbst erzeugen", "⚙ → 🛠 Entwickler einschalten, dann Person öffnen", "devset")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
@@ -16092,7 +16093,7 @@ function setIndex() {
       out.push({ el, inp, t: kopf ? `${kopf}: ${t}` : t, path, sec: sum, h: (el.dataset.help || "") + " " + (el.querySelector(".note")?.textContent || "") + " " + (nx?.matches(".help") ? nx.textContent : "") });
     });
   });
-  return out;
+  out.push({ el: $("#setDef"), t: "↺ Alles auf Standard", path: "ganz unten", sec: "", h: "reset default zurücksetzen werkseinstellung" }); return out;
 }
 function setScore(x, tok) {
   let sum = 0; const T = setNorm(x.t + (x.el.matches(".sset") ? " " + x.h : "")), P = setNorm(x.sec), H = setNorm(x.h), at = (h, q) => h.startsWith(q) || h.includes(" " + q);
@@ -16184,7 +16185,7 @@ function suCheck() {   // vergleicht mit dem letzten Stand und merkt den Untersc
 }
 store.on = k => { if ((k === "su_opts" || SU_ST.includes(k)) && !SU.busy && $("#settings").open) { clearTimeout(SU.t); SU.t = setTimeout(suCheck, 180); } };
 ["click", "change"].forEach(ev => $("#settings").addEventListener(ev, e => {   // was wurde angetippt? (für die Beschriftung)
-  const x = e.target; if (x.closest("#setBack, [data-suz], .dtop, summary") || !x.closest("button, label, select, input")) return;
+  const x = e.target; if (x.closest("[data-su], [data-suz], .dtop, summary") || !x.closest("button, label, select, input")) return;
   if (SU.t) suCheck();
   const inp = x.matches("input[type=checkbox]") ? x : null, l = x.closest("label, button, .catrow, div"), sec = x.closest(".sset");
   let t = x.closest("[data-mode]") ? "Umfang der App: " + setText(x.closest("button")) : setText(x.closest(".catrow") || l) || l.title || l.getAttribute("aria-label") || "";
@@ -16204,8 +16205,8 @@ function suUndo(i = SU.l.length - 1) {
   suPut(c, 1); suSave(); buzz(8); toastUndo("↩ Zurück: " + x.t, () => { suPut(c, 2); SU.l.splice(i, 0, x); suSave(); suHist(); }); suHist();
 }
 function suRow() {
-  const B = $("#setBack"); B.hidden = !localStorage.getItem("su_setupdone") && !getKey() || !!$("#setQ").value.trim(); const n = SU.l.length;
-  B.innerHTML = `<button class="small" data-su="undo"${n ? "" : " disabled"}>↩ Rückgängig${n ? ` (${n})` : ""}</button><button class="small" data-su="hist"${n ? "" : " disabled"}>🕘 Verlauf</button><button class="small" data-su="def">↺ Standard</button>`;
+  const n = SU.l.length, a = n ? "" : " disabled";
+  $("#setBack").innerHTML = `<button data-su="undo" aria-label="Letzte Änderung zurücknehmen" title="Rückgängig"${a}>↩${n ? " " + n : ""}</button><button data-su="hist" aria-label="Verlauf der letzten Änderungen" title="Verlauf"${a}>🕘</button>`;
 }
 const SU_Q = /^\s*(:.*|last|zuletzt|verlauf|undo|rückgängig)\s*$/i;
 function suHist() {   // auch über die Suche: „:last“, „zuletzt“, „verlauf“

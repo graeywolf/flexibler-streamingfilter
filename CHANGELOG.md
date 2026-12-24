@@ -6,9 +6,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.49 – Einstellungen zurücknehmen
-- **↩ Rückgängig** oben in den Einstellungen, bis zu 50 Schritte, auch nach einem Neustart. Stellt ein Schalter viele andere mit um (Umfang der App, Animations-Stil, Ampel-Stufe), geht das als ein Schritt zurück.
+- **↩ Rückgängig** oben rechts in den Einstellungen, bis zu 50 Schritte, auch nach einem Neustart. Stellt ein Schalter viele andere mit um (Umfang der App, Animations-Stil, Ampel-Stufe), geht das als ein Schritt zurück.
 - **🕘 Verlauf** der letzten 10 Änderungen, jede einzeln zurücknehmbar. Öffnet sich über den Knopf, langes Drücken auf ↩ oder „:last“, „zuletzt“, „verlauf“ in der Einstellungs-Suche.
-- **↺ Standard** setzt Aussehen, Bedienung, Ampel, Sprachen, Hinweise und Experimente zurück. Listen, Dienste, Kategorien, Kino und Schlüssel bleiben. Auch das lässt sich zurücknehmen.
+- **↺ Alles auf Standard** (ganz unten) setzt Aussehen, Bedienung, Ampel, Sprachen, Hinweise und Experimente zurück. Listen, Dienste, Kategorien, Kino und Schlüssel bleiben. Auch das lässt sich zurücknehmen.
 
 ## v4.48 – Suche bleibt stehen
 - **🔍 Suche und Kategorien:** Kategorie oder Sortierung antippen löscht den Suchtext nicht mehr. Kategorien filtern die Treffer, ausgeblendete lassen sich mit einem Knopf dazuholen. Passt nichts, erscheinen alle Treffer mit Hinweis.
