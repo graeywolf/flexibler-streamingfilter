@@ -1049,6 +1049,11 @@
   .room .lkopf { width: 9.4%; aspect-ratio: 1; height: auto; translate: -50% -2%; transform-origin: 50% 2%; transform: none !important; background: 0 0 / 200% 100% no-repeat; touch-action: none; cursor: grab; } .room .lkopf.an { background-position: 100% 0; filter: none; } .room .lkopf::after { content: ""; position: absolute; inset: -22%; } .room .lkopf:active { cursor: grabbing; }
   .dampf path { fill: none; stroke: #fff; stroke-width: .55; stroke-linecap: round; opacity: .16; } html:not(.rm) .dampf path { animation: dampf 5.4s ease-in-out infinite; opacity: 0; } html:not(.rm) .dampf path:nth-child(2) { animation-delay: -1.9s; } html:not(.rm) .dampf path:nth-child(3) { animation-delay: -3.7s; } @keyframes dampf { 0% { opacity: 0; transform: translateY(2px); } 35% { opacity: .42; } 100% { opacity: 0; transform: translateY(-3px); } }
   .room .fern { position: absolute; left: 50.5%; top: 73.2%; width: 6%; pointer-events: none; } .inhand { display: none; position: absolute; left: -16%; top: 48%; width: 46%; aspect-ratio: 4/3; background: center/contain no-repeat; } .hatfern .inhand { display: block; } .room .giess { position: absolute; left: 49%; top: 54%; font-size: 20px; font-style: normal; opacity: 0; pointer-events: none; } .fxst .segs.rfx { grid-template-columns: 1fr 1fr; } .segs.rfx button { font-size: 13px; min-width: 0; }
+  /* v4.44 Karten erzeugen */
+  #mkBody h2 { padding-left: 46px; min-height: 30px; } #mkPk { display: flex; align-items: center; justify-content: center; gap: 14px; } .mkn input { font: inherit; padding: 10px 12px; border-radius: 12px; border: 1px solid #3a3f4b; background: #12151c; color: var(--text, #eee); } .mkg { align-items: start; }
+  .mkq { position: sticky; top: 0; z-index: 3; display: grid; gap: 8px; padding: 6px 0 10px; background: var(--card); } .mkq input, .mkn input { width: 100%; box-sizing: border-box; } .mkg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; } .mkg button { display: block; padding: 0; border: 0; background: none; text-align: left; min-width: 0; border-radius: 10px; } .mkg i { position: relative; display: grid; place-items: center; aspect-ratio: 2/3; border-radius: 10px; background: #262a34 center/cover no-repeat; font-style: normal; font-size: 28px; } .mkg em { position: absolute; left: 5px; top: 5px; font-style: normal; font-size: 12px; background: #000a; border-radius: 7px; padding: 1px 5px; } .mkg em.r { left: auto; right: 5px; } .mkg b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; line-height: 1.25; margin-top: 5px; } .mkg small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #mkPre { position: relative; inset: auto; height: 300px; overflow: hidden; pointer-events: none; backface-visibility: visible; } #mkPk { margin: 8px 0 12px; } .fxst .segs.mkr { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mkr button { padding-left: 2px; padding-right: 2px; } .mkr .r1:not(.on) { border-color: #b8763e; } .mkr .r2:not(.on) { border-color: #c9ccd6; } .mkr .r3:not(.on) { border-color: #e6b84a; } .mkh { width: 100%; margin: 8px 0 12px; } .mkh.on { background: linear-gradient(100deg, #ff9be3, #9be0ff, #fff0a0, #a4ffc0) !important; color: #14161c !important; } .mkn { display: grid; gap: 6px; } .mkf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; position: sticky; bottom: -18px; padding: 10px 0 18px; margin-bottom: -18px; background: var(--card); z-index: 4; }
+  #cFlip .mkgl { position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(var(--g), transparent 65%); pointer-events: none; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1991,6 +1996,8 @@
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
+      <label class="tog"><input type="checkbox" id="optCardMk"> 🪄 Karten selbst erzeugen <span class="note">(Standard: aus)</span></label>
+      <div data-ii class="help" data-ex="set">An: Im Personen-Fenster steht „🪄 Karte erzeugen“. Du wählst Film oder Serie, Grad, Holo und Bild. Die Karten liegen unter 🃏 → 🗂 Decks auf dem Stapel „Erzeugte Karten“ und zählen nicht bei Sammlung und Erfolgen. Ausschalten versteckt sie nur, gelöscht wird nichts.</div>
       <div class="note" id="omdbLine"></div>
       <label class="tog"><input type="checkbox" id="optDev"> 🛠 Entwicklermodus <span class="note">(Standard: aus)</span></label>
       <div data-ii class="help" data-ex="set">An: unten links ein kleiner Zähler (TMDB-Anfragen, letzte Ladezeit, 🍅 verbrauchte IMDb-Abfragen von 1000 heute) – antippen öffnet das Entwickler-Fenster. Im Titel-Fenster stehen IDs &amp; Rohdaten. Es wird nichts verschickt, alles bleibt auf diesem Gerät.</div>
@@ -2145,6 +2152,7 @@
   <div data-ii="h2" class="help" data-ex="graph">Deine gesehenen Filme nach Genre und Jahrzehnt. Wo Nebel liegt, kennst du wenig – wischen pustet ihn kurz weg, antippen deckt auf, was dort die bekanntesten Filme sind.</div><div id="fogMap"></div><div id="fogInfo"></div></div></dialog>
 <dialog id="scaleDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⚖️ Geschmacks-Waage</h2><div id="scaleBody"></div></div></dialog>
 <dialog id="deckDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="deckT">🗂 Deck</h2><div id="deckBody"></div></div></dialog>
+<dialog id="mkDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="mkBody"></div></div></dialog>
 <dialog id="deckPutDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="deckPutBody"></div></div></dialog>
 <dialog id="deckPickDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>✎ Karten wählen</h2><div id="deckPickBody"></div><div class="fpdone"><button class="on" id="dkDone">✓ Fertig</button></div></div></dialog>
 <dialog id="colDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎨 Farbsuche</h2>
@@ -2391,7 +2399,7 @@
 </dialog>
 <dialog id="cardDlg">
   <div class="cflip" id="cFlip"><div class="cin"><div class="cface" id="cFront"></div><div class="cface cbk" id="cBack"></div></div></div>
-  <div class="cbtns"><button class="small" id="cPrev">‹</button><button class="small" id="cTurn">↻ Umdrehen</button><button class="small" id="cNext">›</button><button class="small" id="cDeck" title="In Deck legen">🗂</button><button class="small" id="cImg" title="Anderes Bild">🖼</button><button class="small" id="cClose">✕</button></div><div class="cpk" id="cPk" hidden></div>
+  <div class="cbtns"><button class="small" id="cPrev">‹</button><button class="small" id="cTurn">↻ Umdrehen</button><button class="small" id="cNext">›</button><button class="small" id="cDeck" title="In Deck legen">🗂</button><button class="small" id="cImg" title="Anderes Bild">🖼</button><button class="small" id="cMk" hidden title="Erzeugte Karte ändern oder löschen">✎</button><button class="small" id="cClose">✕</button></div><div class="cpk" id="cPk" hidden></div>
 </dialog>
 
 <!-- Bildergalerie -->
@@ -2411,7 +2419,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.43";
+const VERSION = "4.44";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2690,7 +2698,7 @@ function raiseDlg(d) { if (d.open && topDialog() !== d) d.close(); if (!d.open) 
 function ensureDlgEntry() { if (!dlgEntry) { try { history.pushState({ sfDlg: 1 }, ""); dlgEntry = true; } catch {} } }
 const origShowModal = HTMLDialogElement.prototype.showModal;
 // 4.5: Seiten-Verlauf der Fenster – Zurück öffnet wieder, was vorher zu sehen war (auch wenn es inzwischen ersetzt/geschlossen wurde)
-const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "bisDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg", "gladeDlg", "hubDlg", "packDlg", "endDlg", "crawlDlg"]);
+const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "bisDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg", "mkDlg", "gladeDlg", "hubDlg", "packDlg", "endDlg", "crawlDlg"]);
 let trailCred = null;   // welche Person gerade im Personen-Fenster steht
 function trailPush(d, k, re) {
   if (TRAIL_SKIP.has(d)) return;
@@ -5215,7 +5223,7 @@ function applyEx() { const h = document.documentElement; ["detail", "list", "gra
 function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
-  $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
+  $("#optCardMk").checked = mkOn(); $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
   $("#optCardDeath").checked = !!state.opts.cardDeath;
   $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optGlade").value = state.opts.glade || "day"; $("#optGladeArt").value = state.opts.gladeArt || "glade";
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
@@ -5517,7 +5525,7 @@ function cardList() {
     c.ks = [...new Set([...c.ks, ...ks])]; c.collName = cardColl[co].n;
     const ys = c.ks.map(k => cardIdx[k]?.y).filter(Boolean).sort(); c.yr = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : ys[0] + "–" + ys[ys.length - 1]) : "";
   });
-  res.forEach(c => { c.holo = c.done && c.lead && cardRank(c.pid, cnt[c.pid] || 0) >= 2; });
+  res.forEach(c => { c.holo = c.done && c.lead && cardRk(c, cnt) >= 2; });
   return res;
 }
 // 4.14: 👀 Bekannte Gesichter – ungefähre Zeit, die du die Person auf dem Bildschirm hattest
@@ -5656,13 +5664,13 @@ function renderCardList() {
   let html = "";
   if (!$("#cardDlg").open) cardShown = [];   // offene große Karte behält ihre Reihenfolge
   const sb = $("#cStat"); if (sb) sb.innerHTML = cardOpt.stat ? cardStatsHTML(all, cnt) : "";
-  if (so === "deck" && !cardOpt.miss && !q && all.length) { g.innerHTML = deckShelfHTML(); setStatus(`🗂 ${plural(deckOwn().length, "eigenes Deck", "eigene Decks")}`); cardFoldBtn(); return; }
+  if (so === "deck" && !cardOpt.miss && !q && (all.length || mkOn())) { g.innerHTML = deckShelfHTML(); setStatus(`🗂 ${plural(deckOwn().length, "eigenes Deck", "eigene Decks")}`); cardFoldBtn(); return; }
   if (cardOpt.wall && list.length) {
-    const sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0);
+    const sc = c => (c.holo ? 10 : 0) + cardRk(c, cnt);
     const fmW = so === "faces" ? cardFaceMin() : null;
     const arr = [...list].sort(fmW ? (a, b) => (fmW[b.pid] || 0) - (fmW[a.pid] || 0) || a.pid - b.pid : so === "new" ? (a, b) => b.ts - a.ts : so === "title" ? (a, b) => b.ts - a.ts || a.k.localeCompare(b.k) : so === "person" ? (a, b) => (cnt[b.pid] || 0) - (cnt[a.pid] || 0) || a.pid - b.pid : (a, b) => sc(b) - sc(a) || b.ts - a.ts);
     cardShown = arr;
-    g.innerHTML = `<div class="cwall">${arr.map(c => { const r = cardRank(c.pid, cnt[c.pid] || 0); return `<div class="ccard wt r${r}${c.holo ? " holo" : ""}" data-cid="${esc(c.id)}" title="${esc(c.char + " · " + c.name)}"><div class="cim" ${ph(c.img, imgSz("w185", true))}>${c.img ? "" : noPic(c.pid)}</div></div>`; }).join("")}</div>`;
+    g.innerHTML = `<div class="cwall">${arr.map(c => { const r = cardRk(c, cnt); return `<div class="ccard wt r${r}${c.holo ? " holo" : ""}" data-cid="${esc(c.id)}" title="${esc(c.char + " · " + c.name)}"><div class="cim" ${ph(c.img, imgSz("w185", true))}>${c.img ? "" : noPic(c.pid)}</div></div>`; }).join("")}</div>`;
     setStatus(`▦ ${plural(arr.length, "Karte", "Karten")} als Wand${q ? ` für „${cardQ.trim()}“` : ""}`); return;
   }
   if (!list.length) {
@@ -5678,13 +5686,13 @@ function renderCardList() {
     const byK = new Map(); for (const c of list) { if (!byK.has(c.k)) byK.set(c.k, []); byK.get(c.k).push(c); }
     for (const [k, cs] of [...byK.entries()].sort((a, b) => b[1][0].ts - a[1][0].ts)) {
       cardShown.push(...cs);
-      html += `<div class="cgrp${cardFolded("t" + k) ? " fold" : ""}"><div class="cgh" data-cfold="t${esc(k)}"><span class="cfa">▾</span><b>${esc(cs[0].e.t)}</b><span class="note">${cs[0].e.y || ""} · ${plural(cs.length, "Karte", "Karten")}</span>${cs[0].holo ? `<span class="rk ho">✨ Holo</span>` : ""}</div><div class="cgrid">${cs.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div></div>`;
+      html += `<div class="cgrp${cardFolded("t" + k) ? " fold" : ""}"><div class="cgh" data-cfold="t${esc(k)}"><span class="cfa">▾</span><b>${esc(cs[0].e.t)}</b><span class="note">${cs[0].e.y || ""} · ${plural(cs.length, "Karte", "Karten")}</span>${cs[0].holo ? `<span class="rk ho">✨ Holo</span>` : ""}</div><div class="cgrid">${cs.map(c => cardTile(c, cardRk(c, cnt))).join("")}</div></div>`;
     }
   } else {
-    const sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0);
+    const sc = c => (c.holo ? 10 : 0) + cardRk(c, cnt);
     const arr = [...list].sort(so === "rare" ? (a, b) => sc(b) - sc(a) || (cnt[b.pid] || 0) - (cnt[a.pid] || 0) || b.ts - a.ts : (a, b) => b.ts - a.ts);
     cardShown = arr;
-    html += `<div class="cgrid" style="margin-top:8px">${arr.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("")}</div>`;
+    html += `<div class="cgrid" style="margin-top:8px">${arr.map(c => cardTile(c, cardRk(c, cnt))).join("")}</div>`;
   }
   g.innerHTML = html; cardFoldBtn();
   const nH = list.filter(c => c.holo).length;
@@ -5698,7 +5706,7 @@ function renderCardList() {
 function cardStatsHTML(all, cnt) {
   if (!all.length) return "";
   const byP = new Map(); all.forEach(c => byP.set(c.pid, [...(byP.get(c.pid) || []), c]));
-  const rk = [0, 0, 0, 0]; all.forEach(c => rk[cardRank(c.pid, cnt[c.pid] || 0)]++);
+  const rk = [0, 0, 0, 0]; all.forEach(c => rk[cardRk(c, cnt)]++);
   const holo = all.filter(c => c.holo).length, pr = [...byP.keys()].map(p => cardRank(p, cnt[p] || 0));
   const full = [...byP.entries()].filter(([p, cs]) => { const m = cardMissing(p, cs); return m && !m.length && cs.length >= 2; }).length;
   const titles = new Set(all.flatMap(c => c.ks || [c.k])).size;
@@ -5865,7 +5873,7 @@ function cardWdSave() {
   bigSave("su_cardwd", cardWd);
 }
 async function cardTagged(c) {
-  const kg = "g" + c.id; if (cardWd[kg] && Date.now() - cardWd[kg].ts < 30 * 864e5) return;
+  const kg = "g" + cardWid(c); if (cardWd[kg] && Date.now() - cardWd[kg].ts < 30 * 864e5) return;
   const [t] = c.k.split(":"), ids = new Set((c.ks || [c.k]).map(k => Number(k.split(":")[1])));
   const r0 = await tmdb(`/person/${c.pid}/tagged_images`, {}, true).catch(() => ({}));
   const more = r0.total_pages > 1 ? await Promise.all(Array.from({ length: Math.min(r0.total_pages, 5) - 1 }, (_, i) => tmdb(`/person/${c.pid}/tagged_images`, { page: i + 2 }, true).catch(() => ({})))) : [];
@@ -5879,7 +5887,7 @@ async function cardTagged(c) {
   cardWd[kg] = { ts: Date.now(), st: [...new Set(st)].slice(0, 20), po: [...new Set(po)].slice(0, 20) };
 }
 async function cardTmdbExtra(c) {
-  const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + c.id, kx = "x" + c.k;
+  const [t, id] = c.k.split(":"), kp = "t" + c.pid, ki = "i" + cardWid(c), kx = "x" + c.k;
   const jobs = [];
   if (!cardWd[kx] || Date.now() - cardWd[kx].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}`, { language: LANG, append_to_response: t === "movie" ? "keywords,credits" : "keywords" }, true).then(d => {
     const land = (() => { try { const dn = new Intl.DisplayNames(["de"], { type: "region" }); return (d.origin_country || (d.production_countries || []).map(x => x.iso_3166_1)).slice(0, 2).map(x => dn.of(x)); } catch { return []; } })();
@@ -5897,10 +5905,10 @@ async function cardTmdbExtra(c) {
   // Zuerst die markierten Bilder aller Hauptfiguren des Titels holen: was bei mehreren markiert ist, ist ein Gruppenbild (→ Titelbild).
   if (!cardWd[ki] || !(cardWd[ki].v >= 4) || (!cardWd[ki].path && cardWd[ki].v !== 5) || (!cardWd[ki].path && Date.now() - cardWd[ki].ts > 14 * 864e5)) jobs.push((async () => {
     const mates = cardList().filter(x => x.k === c.k);
-    if (!mates.some(x => x.id === c.id)) mates.push(c);
+    if (!mates.some(x => x.id === cardWid(c))) mates.push(c);
     await Promise.all(mates.map(cardTagged));
-    const mine = cardWd["g" + c.id] || { st: [], po: [] };
-    const others = mates.filter(x => x.id !== c.id).map(x => cardWd["g" + x.id] || { st: [], po: [] });
+    const mine = cardWd["g" + cardWid(c)] || { st: [], po: [] };
+    const others = mates.filter(x => cardWid(x) !== cardWid(c)).map(x => cardWd["g" + x.id] || { st: [], po: [] });
     const grpPo = new Set(others.flatMap(o => o.po)), shSt = new Set(others.flatMap(o => o.st));
     const taken = new Set(Object.entries(cardWd).filter(([kk, v]) => kk.startsWith("i" + c.k + "|") && kk !== ki && v?.path).map(([, v]) => v.path));
     const st = mine.st.filter(p => !taken.has(p)).sort((x, y) => shSt.has(x) - shSt.has(y));   // Szene, auf der nur diese Person markiert ist, zuerst
@@ -5958,11 +5966,11 @@ const pickOk = x => !!x && typeof x.p === "string" && (/^\/[\w-]+\.\w+$/.test(x.
 let cardPick = Object.fromEntries(Object.entries(store.get("su_cardpick", {}) || {}).filter(([, x]) => pickOk(x))), cardPk = null;
 const cardImgOn = () => state.opts.cardImg !== false;
 function cardOwn(c) {
-  const x = cardPick[c.id] || CARD_FIX[c.id]; if (!x?.p || (/^https:/.test(x.p) && !tvmOn())) return null;
+  const x = c.mk ? c.pic : cardPick[c.id] || CARD_FIX[c.id]; if (!x?.p || (/^https:/.test(x.p) && !tvmOn())) return null;
   return { p: x.p, po: x.m === "po", face: x.m === "f", whole: x.m === "w" };
 }
 function cardCands(c) {
-  const out = [], add = (p, m) => { if (p && !out.some(x => x.p === p)) out.push({ p, m }); }, g = cardWd["g" + c.id] || {}, b = cardWd["b" + c.k] || {};
+  const out = [], add = (p, m) => { if (p && !out.some(x => x.p === p)) out.push({ p, m }); }, g = cardWd["g" + cardWid(c)] || {}, b = cardWd["b" + c.k] || {};
   (g.st || []).slice(0, 10).forEach(p => add(p, "s")); add(cardTvm(c), "w"); (g.po || []).slice(0, 5).forEach(p => add(p, "po"));
   (b.s || []).forEach(p => add(p, "w")); add(c.img, "f"); add(c.e?.bd, "w"); (b.l || []).slice(0, 8).forEach(p => add(p, "w"));
   return out;
@@ -5981,7 +5989,7 @@ function cardPkGo(v) {
     cardPick[c.id] = { p: x.p, m: x.m, t: c.collName || c.e?.t || "", n: c.name, ch: c.char, k: c.k, at: Date.now() };
   }
   store.set("su_cardpick", cardPick); $("#cFlip").classList.remove("back");
-  const have = { p: cardWd["p" + c.pid] || {}, w: cardWd["w" + c.k] || {}, c: cardWd["c" + c.id] || {} }, y = $("#cFront").scrollTop;
+  const have = { p: cardWd["p" + c.pid] || {}, w: cardWd["w" + c.k] || {}, c: cardWd["c" + cardWid(c)] || {} }, y = $("#cFront").scrollTop;
   $("#cFront").innerHTML = cardFrontHTML(c, have, cardRank(c.pid, cardCounts()[c.pid] || 0)); $("#cFront").scrollTop = y; cardPkPaint();
 }
 function cardPickText() {
@@ -6002,7 +6010,7 @@ $("#cpBox").addEventListener("toggle", renderCardPicks);
 // Hauptfiguren: nie das Titelbild mit Schriftzug, sondern ein textloses Szenenbild (dort sind sie meist mit drauf), sonst ihr Plakat, sonst ihr Porträt.
 const cardPicDone = new Set();
 function cardPic(c) {   // { p: Pfad, po: Plakat, whole: ganz zeigen, face: Porträt, wait: lädt noch }
-  const i = cardWd["i" + c.id], b = cardWd["b" + c.k], own = cardOwn(c); if (own) return own;
+  const i = cardWd["i" + cardWid(c)], b = cardWd["b" + c.k], own = cardOwn(c); if (own) return own;
   if (i?.path && !i.po) return { p: i.path };
   const tm = cardTvm(c); if (tm) return { p: tm, whole: true };
   if (i?.path) return { p: i.path, po: !!i.po };
@@ -6023,13 +6031,13 @@ var cardEpOpen = null;
 // Aufgeklappte Staffel-Liste sichtbar machen: die Karte fährt sanft nach unten
 const cardEpScroll = () => requestAnimationFrame(() => { const f = $("#cFront"), l = f?.querySelector(".cepl"); if (l) f.scrollTo({ top: f.scrollTop + Math.max(0, l.getBoundingClientRect().bottom - f.getBoundingClientRect().bottom + 12), behavior: "smooth" }); });
 function cardEpsHTML(c) {
-  const x = cardWd["s" + c.id];
+  const x = cardWd["s" + cardWid(c)];
   if (!x) return `<div class="cepl note">Lade Staffeln …</div>`;
   if (!x.l.length) return `<div class="cepl note">Keine Staffel-Daten bei TMDB.</div>`;
   return `<div class="cepl">${x.l.map(([n, a, tot]) => `<div class="er${a ? "" : " none"}"><span>Staffel ${n}</span><div class="tr"><i style="width:${tot ? Math.round(a / tot * 100) : 0}%"></i></div><span>${a}/${tot}</span></div>`).join("")}</div>`;
 }
 async function cardLoadEps(c) {
-  const ks = "s" + c.id; if (cardWd[ks] && Date.now() - cardWd[ks].ts < 30 * 864e5) return;
+  const ks = "s" + cardWid(c); if (cardWd[ks] && Date.now() - cardWd[ks].ts < 30 * 864e5) return;
   const [, id] = c.k.split(":"), d = await titleDetails("tv", Number(id)).catch(() => null);
   const ss = (d?.seasons || []).filter(x => x.season_number > 0 && x.episode_count);
   const l = await pool(ss, 3, async x => { const r = await tmdb(`/tv/${id}/season/${x.season_number}/aggregate_credits`, {}, true).catch(() => null);
@@ -6058,7 +6066,7 @@ function cardFrontHTML(c, wd, rank) {
   const st = [c.k.startsWith("tv:") ? [(c.eps || "–") + (e.aired && c.eps ? `<small>/${e.aired}</small>` : ""), "Folgen", "ceps"] : c.collName ? [Math.round(c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
   st.push(st.shift()); st.unshift(st.splice(2, 1)[0]);   // Folgen/Laufzeit rechts außen (Daumen), TMDB ★ links
   const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
-  return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
+  return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.mk ? "🪄 erzeugt · " : ""}${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
     <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
     ${tImg ? `<div class="cscene tb${/^https:/.test(tImg) ? " tall" : ""}"><u style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></u><i style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></i></div>` : `<div class="cscene" ${bg}></div>`}${/tvmaze\.com/.test(pic.p || "") ? `<a class="csrc" href="${esc(cardWd["m" + c.k]?.u || "https://www.tvmaze.com")}" target="_blank" rel="noopener">Bild: TVmaze</a>` : ""}
     ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${wd && !figur ? cardTitleInfo(c) : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
@@ -6130,7 +6138,8 @@ function cardBackHTML(c, wd, rank, cnt) {
 async function openCard(i, keep = false) {
   if (!keep && i !== cardCur) cardEpOpen = null; if (!keep) cardPkClose();
   cardCur = i; const c = cardShown[i]; if (!c) return;
-  const dlg = $("#cardDlg"), cnt = cardCounts()[c.pid] || 0, rank = cardRank(c.pid, cnt);
+  const dlg = $("#cardDlg"), cnt = cardCounts()[c.pid] || 0, rank = c.mk ? c.rk : cardRank(c.pid, cnt);
+  $("#cMk").hidden = !c.mk; if (c.mk) $("#cImg").hidden = true; else if (!keep) $("#cImg").hidden = !cardImgOn();
   const paint = wd => {
     if (cardShown[cardCur] !== c) return;
     for (const [sel, html] of [["#cFront", cardFrontHTML(c, wd, rank)], ["#cBack", cardBackHTML(c, wd, rank, cnt)]]) {
@@ -6138,7 +6147,7 @@ async function openCard(i, keep = false) {
     }
   };
   if (!keep) { $("#cFlip").classList.remove("back"); $("#cFront").scrollTop = 0; $("#cBack").scrollTop = 0; }
-  const have = cardWd["p" + c.pid] && cardWd["w" + c.k] && cardWd["c" + c.id] ? { p: cardWd["p" + c.pid], w: cardWd["w" + c.k], c: cardWd["c" + c.id] } : null;
+  const have = cardWd["p" + c.pid] && cardWd["w" + c.k] && cardWd["c" + cardWid(c)] ? { p: cardWd["p" + c.pid], w: cardWd["w" + c.k], c: cardWd["c" + cardWid(c)] } : null;
   let cur = have; const repaint = () => paint(cur);
   paint(have);
   $("#cPrev").disabled = $("#cNext").disabled = cardShown.length < 2;   // 4.7: im Kreis blättern
@@ -6146,7 +6155,7 @@ async function openCard(i, keep = false) {
   const ex = cardTmdbExtra(c).then(() => { cardPicDone.add(c.id); repaint(); });
   loadCardVar(c.pid).then(repaint).catch(() => {});
   if (c.k.startsWith("tv:")) tvmLoad(c.k).then(got => { if (got) { cardWdSave(); repaint(); if (cardPk) cardPkPaint(); } });
-  const part = () => { cur = { p: cardWd["p" + c.pid] || {}, w: cardWd["w" + c.k] || {}, c: cardWd["c" + c.id] || {} }; repaint(); };
+  const part = () => { cur = { p: cardWd["p" + c.pid] || {}, w: cardWd["w" + c.k] || {}, c: cardWd["c" + cardWid(c)] || {} }; repaint(); };
   await cardWD(c.k, c.pid, part).catch(() => {});
   if (cardShown[cardCur] === c) part();
   await ex; part();
@@ -6166,6 +6175,7 @@ $("#cardDlg").addEventListener("click", e => {
   if (e.target.closest("#cClose")) { dlg.close(); return; }
   if (e.target.closest("#cImg")) { cardPkToggle(); return; }
   { const b = e.target.closest("[data-pk]"); if (b) { cardPkGo(b.dataset.pk); return; } }
+  if (e.target.closest("#cMk")) { mkEdit(cardShown[cardCur]); return; }
   if (e.target.closest("#cDeck")) { openDeckPut(cardShown[cardCur]); return; }
   const nC = cardShown.length;
   if (e.target.closest("#cPrev")) { if (nC > 1) openCard((cardCur - 1 + nC) % nC); return; }
@@ -6184,7 +6194,7 @@ function openTitleCards(k) {
   const d = detailCache.get(k), cnt = cardCounts();
   tcardList = cardList().filter(c => (c.ks || [c.k]).includes(k)).sort((a, b) => (b.holo ? 10 : 0) + cardRank(b.pid, cnt[b.pid] || 0) - (a.holo ? 10 : 0) - cardRank(a.pid, cnt[a.pid] || 0));
   $("#tcardT").textContent = `🃏 ${plural(tcardList.length, "Karte", "Karten")} aus ${d?.title || d?.name || "diesem Titel"}`;
-  $("#tcardGrid").innerHTML = tcardList.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("");
+  $("#tcardGrid").innerHTML = tcardList.map(c => cardTile(c, cardRk(c, cnt))).join("");
   raiseDlg($("#tcardDlg"));
 }
 function cardsOf(q) {   // Sammelkarten mit dieser Suche öffnen
@@ -6497,7 +6507,7 @@ async function openPerson(pid, fresh = false) {
       roles.set(k, x);
     }
     if (!p.profile_path) pgenTop(p.id, [...map.values()].sort((a, b) => (b.popularity || 0) - (a.popularity || 0)));
-    if (weg()) return; personState = { p, items, infos: null, all: false, sort: "pop", roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
+    if (weg()) return; personState = { p, items, works: [...map.values()].map(r => norm(r)).sort((a, b) => b.votes - a.votes), infos: null, all: false, sort: "pop", roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
     renderPerson();
     viewedPut("p:" + p.id, p.name, "", p.profile_path);
     personState.infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
@@ -6524,6 +6534,7 @@ function renderPerson() {
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
       ${(personState.nc ||= cardList().filter(c => c.pid === p.id).length) ? `<button class="small" data-cact="pcards" data-help="Alle deine Sammelkarten von dieser Person" aria-label="Sammelkarten">🃏 ${personState.nc}</button>` : ""}
+      ${mkOn() ? `<button class="small" data-cact="mkcard" data-help="Eine eigene Sammelkarte dieser Person bauen: Titel, Grad und Bild wählen">🪄 Karte erzeugen</button>` : ""}
       <div class="prow">
       <button class="small" data-cact="solar" data-help="Sonnensystem: die Person als Sonne, ihre Titel an Fäden">${wz(0)} Sonnensystem</button>
       <button class="small" data-cact="path" data-help="Entdeckungspfad: von dieser Person aus weitertippen">🧵 Pfad</button>
@@ -6556,6 +6567,7 @@ $("#credDlg").addEventListener("click", e => {
       personState.career = !personState.career; renderPerson(); const cb = $("#careerBox"); if (!cb || !fxOn("draw")) break;
       cb.style.overflow = "hidden"; cb.animate([{ height: "0px" }, { height: cb.offsetHeight + "px" }], { duration: 320, easing: "cubic-bezier(.2,.8,.3,1)" }).onfinish = () => (cb.style.overflow = ""); drawCurve(cb.querySelector("svg")); break; }
     case "path": { const p = personState.p; openPath({ kind: "p", id: p.id, name: p.name, img: p.profile_path }); break; }
+    case "mkcard": openMk(); break;
     case "pcards": cardsOf(personState.p.name); break;
     case "solar": { const p = personState.p; openSolar({ kind: "person", id: p.id, name: p.name, img: p.profile_path }); break; }
     case "csrc": {   // 4.13: Antippen schaltet weiter TMDB → IMDb → 🍅, gilt für alle Personen
@@ -7027,7 +7039,7 @@ $("#catSave").addEventListener("click", () => {
 // ================= Sichern & Laden =================
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -8892,6 +8904,7 @@ $("#optDayCnt").addEventListener("change", e => { state.opts.dayCnt = e.target.c
 $("#optNextPart").addEventListener("change", e => { state.opts.nextPart = e.target.checked; saveOpts(); });
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
 $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.checked; saveOpts(); });
+$("#optCardMk").addEventListener("change", e => { state.opts.cardMk = e.target.checked; saveOpts(); if (state.view === "people" && state.pcards && $("#cList")) renderCardList(); if ($("#credDlg").open && personState?.p && $("#personGrid")) renderPerson(); });
 $("#optDev").addEventListener("change", e => { state.opts.dev = e.target.checked; saveOpts(); devHud(); });
 $("#devOpen").addEventListener("click", () => openDev());
 $("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
@@ -10543,19 +10556,91 @@ $("#scaleDlg").addEventListener("click", e => {
   if ((b = q("[data-swp]"))) { const i = Number(b.dataset.swp); swDecide(i ? 0 : 1); buzz(12); $("#scaleBody .sw").classList.add(i ? "tr" : "tl"); SW.busy = true; setTimeout(() => { SW.busy = false; if ($("#scaleDlg").open) swRender(); }, isRM() ? 150 : 620); }
 });
 
+// ===== v4.44: 🪄 Karten selbst erzeugen (⚙ → 🛠 Entwickler, Standard aus) =====
+// Eigener Speicher und eigener Stapel: zählt nie bei Sammlung, Statistik, Seltenheit oder Erfolgen mit
+const cardWid = c => c.wid || c.id, cardRk = (c, cnt) => c.mk ? c.rk : cardRank(c.pid, cnt[c.pid] || 0), mkOn = () => !!state.opts.cardMk;
+let mkRaw = store.get("su_cardmk", []), MK = null; if (!Array.isArray(mkRaw)) mkRaw = [];
+const mkSave = () => store.set("su_cardmk", mkRaw);
+function mkCard(x) { return { ...x, mk: true, wid: x.k + "|" + x.pid, rk: Math.max(0, Math.min(3, x.rk | 0)), holo: !!x.holo, pic: pickOk(x.pic) ? x.pic : null, ks: [x.k], lead: true, done: false }; }
+const mkList = () => mkOn() ? mkRaw.filter(x => x && /^mk\w+$/.test(x.id) && /^(movie|tv):\d+$/.test(x.k) && Number.isInteger(x.pid) && x.e).map(mkCard).sort((a, b) => b.ts - a.ts) : [];
+function mkRef() { if (DK.id === "mk") { const cur = DK.cards[DK.i]?.id; DK.cards = mkList(); DK.i = Math.max(0, DK.cards.findIndex(c => c.id === cur)); } deckRef(); if ($("#deckDlg").open) deckRender(); }
+function openMk() {   // Schritt 1: aus welchem Titel?
+  const { p, works, roles } = personState; MK = { p, works, roles, q: "", t: "", run: 0 }; mkTitles(); raiseDlg($("#mkDlg"));
+}
+const mkRole = k => { const x = MK.roles.get(k) || {}; return x.char || x.jobs?.[0] || ""; };
+function mkTitles() {
+  MK.run++; MK.c = null; const typ = [["", "Alle"], ["movie", "🎬 Filme"], ["tv", "📺 Serien"]];
+  $("#mkBody").innerHTML = `<h2>🪄 Karte erzeugen</h2><div class="help">${esc(MK.p.name)}: Aus welchem Film oder welcher Serie soll die Karte sein?</div>
+    <div class="mkq"><input type="search" id="mkQ" placeholder="🔍 Titel oder Figur …" value="${esc(MK.q)}"><div class="seg">${typ.map(([k, l]) => `<button class="small${MK.t === k ? " on" : ""}" data-mkt="${k}">${l}</button>`).join("")}</div></div><div id="mkL"></div>`; mkTList();
+}
+function mkTList() {
+  const q = cardNorm(MK.q), l = MK.works.filter(w => (!MK.t || w.type === MK.t) && (!q || cardNorm(w.title + " " + mkRole(keyOf(w.type, w.id))).includes(q))), n = MK.max || 60, da = new Set(mkRaw.filter(x => x.pid === MK.p.id).map(x => x.k));
+  $("#mkL").innerHTML = l.length ? `<div class="mkg">${l.slice(0, n).map(w => { const k = keyOf(w.type, w.id), ro = mkRole(k); return `<button data-mkk="${k}"><i ${ph(w.poster, imgSz("w185", true))}>${w.poster ? "" : w.type === "tv" ? "📺" : "🎬"}${seen[k] ? "<em>👁</em>" : ""}${da.has(k) ? "<em class='r'>🪄</em>" : ""}</i><b>${esc(w.title)}</b><small>${[w.year, esc(ro)].filter(Boolean).join(" · ")}</small></button>`; }).join("")}</div>${l.length > n ? `<button class="small" data-mkmore style="width:100%;margin-top:10px">Mehr zeigen (${l.length - n})</button>` : ""}` : `<div class="help">Kein Titel gefunden.</div>`;
+}
+async function mkPick(k) {   // Schritt 2: Grad, Holo, Name, Bild, mit echter Vorschau
+  const run = ++MK.run, w = MK.works.find(x => keyOf(x.type, x.id) === k), x = MK.roles.get(k) || {}, y = MK.last || { rk: 3, holo: false };
+  MK.c = mkCard({ id: "mk" + Date.now().toString(36), k, pid: MK.p.id, name: MK.p.name, img: MK.p.profile_path || "", char: mkRole(k) || MK.p.name, eps: x.eps || 0, rk: y.rk, holo: y.holo, pic: null, e: { t: w.title, y: w.year, bd: w.backdrop, po: w.poster, vote: w.vote, start: w.date }, ts: Date.now() });
+  MK.wait = true; mkForm(); let ok = false;
+  try { const { t, y, po, bd, st, vote, run: len, start, aired } = await cardEntry(k); if (run !== MK.run) return; MK.c.e = { t, y, po, bd, st, vote, run: len, start, aired: aired || 0 }; ok = true; } catch (e) { if (run !== MK.run) return; toast(errorText(e)); }
+  await mkPics(run); if (run !== MK.run) return; MK.wait = !ok; mkPaint();
+}
+async function mkPics(run) { const c = MK.c; await Promise.all([cardTmdbExtra(c), c.k.startsWith("tv:") ? tvmLoad(c.k) : 0]).catch(() => {}); if (run === MK.run) cardPicDone.add(c.id); }
+function mkEdit(c) {   // vorhandene Karte ändern
+  if (!c?.mk) return; MK = { edit: c.id, c: { ...c }, run: 1, wait: false }; mkForm(); raiseDlg($("#mkDlg")); mkPics(1).then(() => { if (MK?.edit === c.id) mkPaint(); });
+}
+function mkForm() {
+  const c = MK.c; $("#mkBody").innerHTML = `<h2>${MK.edit ? "✎ Karte ändern" : "🪄 Karte erzeugen"}</h2><div class="cface" id="mkPre"></div><div class="cpk" id="mkPk"></div>
+    <div class="fxst"><b>Grad</b><div class="segs mkr">${CARD_RANK.map((n, i) => `<button class="small r${i}" data-mkr="${i}">${n}</button>`).join("")}</div></div>
+    <button class="small mkh" data-mkh>✨ Holo</button>
+    <label class="mkn"><b>Name auf der Karte</b><input id="mkN" maxlength="40" value="${esc(c.char)}"></label>
+    <div class="mkf">${MK.edit ? `<button data-mkdel>🗑 Löschen</button>` : `<button data-mkback>‹ Anderer Titel</button>`}<button class="on" data-mkok></button></div>`; mkPaint();
+}
+function mkPaint() {
+  const c = MK?.c, f = $("#mkPre"); if (!c || !f) return; const l = cardCands(c), i = l.findIndex(x => x.p === cardPic(c).p);
+  f.className = `cface r${c.rk}${c.holo ? " holo" : ""}`; f.innerHTML = cardFrontHTML(c, {}, c.rk);
+  $("#mkPk").innerHTML = `<button class="small" data-mkp="-1" aria-label="Voriges Bild">‹</button><span>${l.length && !MK.wait ? `Bild ${i + 1 || "–"} von ${l.length}` : MK.wait ? "Lade Bilder …" : "Kein Bild vorhanden"}</span><button class="small" data-mkp="1" aria-label="Nächstes Bild">›</button>`; $$("#mkPk button").forEach(b => (b.disabled = l.length < 2));
+  $$("#mkBody [data-mkr]").forEach(b => { const on = +b.dataset.mkr === c.rk; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); const h = $("#mkBody [data-mkh]"); h.classList.toggle("on", c.holo); h.setAttribute("aria-pressed", c.holo);
+  const o = $("#mkBody [data-mkok]"); o.textContent = MK.edit ? "✓ Speichern" : "🪄 Erzeugen"; o.disabled = !!MK.wait;
+}
+function mkDone() {
+  const c = MK.c, neu = !MK.edit, { id, k, pid, name, img, char, eps, rk, holo, pic, e, ts } = c, x = { id, k, pid, name, img, char: char.trim() || name, eps, rk, holo, pic, e, ts };
+  if (neu) { mkRaw.push(x); MK.last = { rk, holo }; } else { const i = mkRaw.findIndex(y => y.id === id); if (i < 0) return; mkRaw[i] = x; }
+  mkSave(); mkRef(); $("#mkDlg").close(); const l = mkList(), i = l.findIndex(y => y.id === id); if (i < 0) return;
+  if (neu) cardShown = l; else cardShown = cardShown.map(y => y.id === id ? l[i] : y); openCard(cardShown.findIndex(y => y.id === id), !neu);
+  if (!neu) { toast("✓ Gespeichert"); return; } mkSpiel(c); toastAct("🪄 Karte liegt auf dem Stapel „Erzeugte Karten“", "🗂 Stapel", () => { $("#cardDlg").close(); openDeck("mk"); }, 5000);
+}
+function mkSpiel(c) {   // die Karte entsteht: dreht sich aus dem Nichts auf, dahinter ein Schein in der Farbe des Grads
+  buzz(18); if (!fxOn("pack")) return; const f = $("#cFlip"), g = document.createElement("i"); g.className = "mkgl"; g.style.setProperty("--g", c.holo ? "#e58bff" : ["#8fa3c4", "#d08a55", "#d9e2f2", "#feb81c"][c.rk]); f.prepend(g);
+  g.animate([{ opacity: 0, transform: "scale(.2)" }, { opacity: .9, transform: "scale(1.05)", offset: .45 }, { opacity: 0, transform: "scale(1.25)" }], { duration: 1500, easing: "ease-out" }).onfinish = () => g.remove();
+  f.querySelector(".cin").animate([{ transform: "scale(.1) rotateY(540deg)", opacity: 0 }, { opacity: 1, offset: .25 }, { transform: "scale(1.04) rotateY(0deg)", offset: .85 }, { transform: "none", opacity: 1 }], { duration: 1050, easing: "cubic-bezier(.2,.7,.25,1)" });
+}
+function mkDel() {
+  const i = mkRaw.findIndex(x => x.id === MK.edit); if (i < 0) return; const [x] = mkRaw.splice(i, 1), dk = deckOwn().filter(d => d.ids.includes(x.id)); dk.forEach(d => (d.ids = d.ids.filter(y => y !== x.id))); mkSave(); deckSave(); $("#mkDlg").close(); if ($("#cardDlg").open) $("#cardDlg").close(); mkRef();
+  toastUndo(`Karte „${x.char}“ gelöscht`, () => { mkRaw.splice(i, 0, x); dk.forEach(d => d.ids.push(x.id)); mkSave(); deckSave(); mkRef(); });
+}
+$("#mkDlg").addEventListener("input", e => { if (e.target.id === "mkQ") { MK.q = e.target.value; MK.max = 0; mkTList(); } if (e.target.id === "mkN") { MK.c.char = e.target.value; const h = $("#mkPre h2"); if (h) h.textContent = e.target.value || MK.c.name; } });
+$("#mkDlg").addEventListener("click", e => {
+  const q = a => e.target.closest(`[data-${a}]`)?.dataset[a]; let v;
+  if ((v = q("mkk"))) mkPick(v); else if ((v = q("mkt")) != null) { MK.t = v; MK.max = 0; mkTitles(); } else if (q("mkmore") != null) { MK.max = (MK.max || 60) + 60; mkTList(); }
+  else if (q("mkback") != null) mkTitles(); else if (q("mkok") != null) mkDone(); else if (q("mkdel") != null) mkDel();
+  else if ((v = q("mkr")) != null) { MK.c.rk = +v; buzz(8); mkPaint(); } else if (q("mkh") != null) { MK.c.holo = !MK.c.holo; buzz(8); mkPaint(); }
+  else if ((v = q("mkp"))) { const l = cardCands(MK.c), i = l.findIndex(x => x.p === cardPic(MK.c).p); MK.c.pic = l[i < 0 ? 0 : (i + +v + l.length) % l.length]; mkPaint(); }
+});
+$("#mkDlg").addEventListener("close", () => { if (MK) MK.run++; });
+
 // 🗂 Kartendecks: eigene Stapel und fertige (Holo, Gold, Reihen, Genres), mit dem Finger durchblättern
 const deckOwn = () => cardOpt.decks || [], deckSave = () => store.set("su_cardopt", cardOpt);
 function deckAll() {
-  const all = cardList(), cnt = cardCounts(), by = new Map(all.map(c => [c.id, c])), sc = c => (c.holo ? 10 : 0) + cardRank(c.pid, cnt[c.pid] || 0), srt = l => l.sort((a, b) => sc(b) - sc(a) || b.ts - a.ts);
-  const own = deckOwn().map(d => ({ id: d.id, own: true, name: d.name, cards: d.ids.map(i => by.get(i)).filter(Boolean) })), auto = [], add = (id, name, f, min = 2) => { const l = srt(all.filter(f)); if (l.length >= min) auto.push({ id, name, cards: l }); };
-  add("holo", "✨ Holo", c => c.holo, 1); add("gold", "🥇 Gold", c => cardRank(c.pid, cnt[c.pid] || 0) === 3, 1); add("silver", "🥈 Silber", c => cardRank(c.pid, cnt[c.pid] || 0) === 2);
+  const all = cardList(), cnt = cardCounts(), mk = mkList(), by = new Map([...all, ...mk].map(c => [c.id, c])), sc = c => (c.holo ? 10 : 0) + cardRk(c, cnt), srt = l => l.sort((a, b) => sc(b) - sc(a) || b.ts - a.ts);
+  const own = deckOwn().map(d => ({ id: d.id, own: true, name: d.name, cards: d.ids.map(i => by.get(i)).filter(Boolean) })); if (mkOn()) own.unshift({ id: "mk", name: "🪄 Erzeugte Karten", cards: mk }); const auto = [], add = (id, name, f, min = 2) => { const l = srt(all.filter(f)); if (l.length >= min) auto.push({ id, name, cards: l }); };
+  add("holo", "✨ Holo", c => c.holo, 1); add("gold", "🥇 Gold", c => cardRk(c, cnt) === 3, 1); add("silver", "🥈 Silber", c => cardRk(c, cnt) === 2);
   add("mov", "🎬 Filmfiguren", c => c.k.startsWith("movie:")); add("tv", "📺 Serienfiguren", c => c.k.startsWith("tv:"));
   [...new Set(all.map(c => c.collName).filter(Boolean))].forEach(n => add("c" + n, "📚 " + n, c => c.collName === n));
   const g = {}; all.forEach(c => (seen[c.k]?.genreNames || []).forEach(n => g[n] = (g[n] || 0) + 1)); Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 10).forEach(([n]) => add("g" + n, n, c => (seen[c.k]?.genreNames || []).includes(n)));
   return { own, auto, all, cnt };
 }
 function deckShelfHTML() {
-  const { own, auto, cnt } = deckAll(), t = d => `<button class="dk" data-dk="${esc(d.id)}"><span class="dks">${d.cards.slice(0, 3).reverse().map(c => `<i class="r${cardRank(c.pid, cnt[c.pid] || 0)}" ${ph(c.img, imgSz("w185", true))}></i>`).join("") || "<i></i>"}</span><b>${esc(d.name)}</b><small>${plural(d.cards.length, "Karte", "Karten")}</small></button>`;
+  const { own, auto, cnt } = deckAll(), t = d => `<button class="dk" data-dk="${esc(d.id)}"><span class="dks">${d.cards.slice(0, 3).reverse().map(c => `<i class="r${cardRk(c, cnt)}" ${ph(c.img, imgSz("w185", true))}></i>`).join("") || "<i></i>"}</span><b>${esc(d.name)}</b><small>${plural(d.cards.length, "Karte", "Karten")}</small></button>`;
   return `<h3 class="dkh">Meine Decks</h3><div class="dkg">${own.map(t).join("")}<button class="dk new" data-dk="+"><span class="dks">＋</span><b>Neues Deck</b></button></div>${auto.length ? `<h3 class="dkh">Fertige Stapel</h3><div class="dkg">${auto.map(t).join("")}</div>` : ""}`;
 }
 const DK = { id: null, cards: [], i: 0, own: false, busy: false };
@@ -10564,10 +10649,10 @@ function openDeck(id) {
   Object.assign(DK, { id, cards: d.cards, own: !!d.own, name: d.name, i: 0, busy: false }); deckRender(); raiseDlg($("#deckDlg")); if (d.own && !d.cards.length) openDeckPick(id);
 }
 const deckAt = o => { const n = DK.cards.length; return DK.cards[((DK.i + o) % n + n) % n]; };
-function deckCard(c, cls, cnt) { const r = cardRank(c.pid, cnt[c.pid] || 0); return `<div class="ccard dkc ${cls} r${r}${c.holo ? " holo" : ""}"><div class="cim" ${ph(c.img, imgSz("w500", true))}>${c.img ? "" : noPic(c.pid)}</div>${c.holo ? `<span class="crk">✨ Holo</span>` : r ? `<span class="crk">${CARD_RANK[r]}</span>` : ""}<div class="cnm">${esc(c.char)}</div><div class="cac">${esc(c.name)}</div><div class="cac">${esc(c.collName || c.e.t)}</div></div>`; }
+function deckCard(c, cls, cnt) { const r = cardRk(c, cnt); return `<div class="ccard dkc ${cls} r${r}${c.holo ? " holo" : ""}"><div class="cim" ${ph(c.img, imgSz("w500", true))}>${c.img ? "" : noPic(c.pid)}</div>${c.holo ? `<span class="crk">✨ Holo</span>` : r ? `<span class="crk">${CARD_RANK[r]}</span>` : ""}<div class="cnm">${esc(c.char)}</div><div class="cac">${esc(c.name)}</div><div class="cac">${esc(c.collName || c.e.t)}</div></div>`; }
 function deckRender() {
   const n = DK.cards.length, cnt = cardCounts(); $("#deckT").textContent = DK.name;
-  $("#deckBody").innerHTML = `<div class="dkst" id="dkSt">${n ? [3, 2, 1, 0].filter(o => o < n).map(o => deckCard(deckAt(o), "p" + o, cnt)).join("") : `<div class="help">Noch keine Karten in diesem Deck.</div>`}</div>
+  $("#deckBody").innerHTML = `<div class="dkst" id="dkSt">${n ? [3, 2, 1, 0].filter(o => o < n).map(o => deckCard(deckAt(o), "p" + o, cnt)).join("") : `<div class="help" style="padding:0 24px">${DK.id === "mk" ? "Noch leer. Öffne eine Person und tippe auf 🪄 Karte erzeugen." : "Noch keine Karten in diesem Deck."}</div>`}</div>
     <div class="dkn">${n ? `${DK.i + 1} / ${n}` : ""}</div><div class="btnrow" style="justify-content:center">${n ? `<button class="small" data-dkb="put">🗂 Karte in Deck …</button><button class="small" data-dkb="shuf">🔀 Mischen</button>` : ""}${DK.own ? `<button class="small" data-dkb="pick">✎ Karten wählen</button><button class="small" data-dkb="name">Umbenennen</button><button class="small" data-dkb="del">🗑</button>` : ""}</div>${n > 1 ? `<div class="help" data-ex="graph" style="text-align:center">Wischen = blättern · antippen = große Karte</div>` : ""}`;
 }
 (() => {   // Finger: links = nächste, rechts = vorige
@@ -10588,7 +10673,7 @@ function deckRender() {
   box.addEventListener("click", e => { if (!DK.busy && e.target.closest(".dkc")) { cardShown = DK.cards; openCard(DK.i); } });
   box.addEventListener("pointerup", end); box.addEventListener("pointercancel", end);
 })();
-const deckRef = () => { const d = deckOwn().find(x => x.id === DK.id); if (d) { const by = new Map(cardList().map(c => [c.id, c])), cur = DK.cards[DK.i]?.id, old = DK.cards.map(c => c.id).filter(i => d.ids.includes(i)); DK.cards = [...old, ...d.ids.filter(i => !old.includes(i))].map(i => by.get(i)).filter(Boolean); DK.i = Math.max(0, DK.cards.findIndex(c => c.id === cur)); DK.name = d.name; DK.i = Math.min(DK.i, Math.max(0, DK.cards.length - 1)); } if ($("#deckDlg").open) deckRender(); if (state.view === "people" && state.pcards && cardOpt.sort === "deck") renderCardList(); };
+const deckRef = () => { const d = deckOwn().find(x => x.id === DK.id); if (d) { const by = new Map([...cardList(), ...mkList()].map(c => [c.id, c])), cur = DK.cards[DK.i]?.id, old = DK.cards.map(c => c.id).filter(i => d.ids.includes(i)); DK.cards = [...old, ...d.ids.filter(i => !old.includes(i))].map(i => by.get(i)).filter(Boolean); DK.i = Math.max(0, DK.cards.findIndex(c => c.id === cur)); DK.name = d.name; DK.i = Math.min(DK.i, Math.max(0, DK.cards.length - 1)); } if ($("#deckDlg").open) deckRender(); if (state.view === "people" && state.pcards && cardOpt.sort === "deck") renderCardList(); };
 function deckNew(first) { const n = (prompt("Name für das neue Deck:") || "").trim().slice(0, 40); if (!n) return null; const d = { id: "d" + Date.now(), name: n, ids: first ? [first] : [] }; cardOpt.decks = [...deckOwn(), d]; deckSave(); return d; }
 $("#deckDlg").addEventListener("click", async e => {
   const a = e.target.closest("[data-dkb]")?.dataset.dkb, d = deckOwn().find(x => x.id === DK.id); if (!a) return;
@@ -10606,7 +10691,7 @@ $("#deckPutDlg").addEventListener("click", e => { if (e.target.closest("#dkpNew"
 // Karten für ein Deck auswählen
 let dkQ = "";
 function openDeckPick(id) { DK.id = id; dkQ = ""; $("#deckPickBody").innerHTML = `<input type="search" id="dkQ" placeholder="🔍 Figur, Person oder Titel …"><div class="cgrid dkpick" id="dkPick"></div>`; deckPickList(); if (!$("#deckPickDlg").open) $("#deckPickDlg").showModal(); }
-function deckPickList() { const d = deckOwn().find(x => x.id === DK.id); if (!d) return; const cnt = cardCounts(), q = cardNorm(dkQ), l = cardList().filter(c => cardMatch(c, q)).sort((a, b) => d.ids.includes(b.id) - d.ids.includes(a.id) || b.ts - a.ts).slice(0, 150); $("#dkPick").innerHTML = l.map(c => cardTile(c, cardRank(c.pid, cnt[c.pid] || 0))).join("") || `<div class="help">Keine Karte gefunden.</div>`; $$("#dkPick .ccard").forEach(el => el.classList.toggle("got", d.ids.includes(el.dataset.cid))); }
+function deckPickList() { const d = deckOwn().find(x => x.id === DK.id); if (!d) return; const cnt = cardCounts(), q = cardNorm(dkQ), l = [...cardList(), ...mkList()].filter(c => cardMatch(c, q)).sort((a, b) => d.ids.includes(b.id) - d.ids.includes(a.id) || b.ts - a.ts).slice(0, 150); $("#dkPick").innerHTML = l.map(c => cardTile(c, cardRk(c, cnt))).join("") || `<div class="help">Keine Karte gefunden.</div>`; $$("#dkPick .ccard").forEach(el => el.classList.toggle("got", d.ids.includes(el.dataset.cid))); }
 $("#deckPickDlg").addEventListener("input", e => { if (e.target.id === "dkQ") { dkQ = e.target.value; deckPickList(); } });
 $("#deckPickDlg").addEventListener("click", e => { if (e.target.closest("#dkDone")) { dlgBack($("#deckPickDlg")); return; } const el = e.target.closest(".ccard[data-cid]"), d = deckOwn().find(x => x.id === DK.id); if (!el || !d) return; const i = el.dataset.cid, on = !d.ids.includes(i); d.ids = on ? [...d.ids, i] : d.ids.filter(x => x !== i); el.classList.toggle("got", on); buzz(8); deckSave(); });
 $("#deckPickDlg").addEventListener("close", deckRef);
@@ -12573,7 +12658,7 @@ function packShow(l, from) {
 function packOpen() {
   if (PK.busy) return; PK.busy = true; const p = $("#pkBox .pkp"), g = $("#pkBox .pkg"), cnt = cardCounts(), rm = isRM(); buzz(25);
   if (!PK.demo) { const s = new Set(PK.list.map(c => c.id)); packQ = packQ.filter(x => !s.has(x)); store.set("su_pack", packQ); packBar(); }
-  g.innerHTML = PK.list.map((c, i) => { const r = cardRank(c.pid, cnt[c.pid] || 0); return `<div class="pkc r${r}${c.holo ? " ho" : ""}" data-pc="${i}" role="button" tabindex="0" aria-label="Karte ${i + 1} umdrehen"><div class="pki">${cardTile(c, r)}<div class="pkq">🃏</div></div></div>`; }).join("");
+  g.innerHTML = PK.list.map((c, i) => { const r = cardRk(c, cnt); return `<div class="pkc r${r}${c.holo ? " ho" : ""}" data-pc="${i}" role="button" tabindex="0" aria-label="Karte ${i + 1} umdrehen"><div class="pki">${cardTile(c, r)}<div class="pkq">🃏</div></div></div>`; }).join("");
   $("#pkBox .pkh").textContent = "Karten antippen"; $("#pkBox .btnrow").innerHTML = `<button data-pa="all">Alle umdrehen</button>`;
   if (rm) { p.remove(); return; } sparks(p.querySelector(".pks"));
   const a = p.getBoundingClientRect(), X = a.left + a.width / 2, Y = a.top + a.height / 2; p.style.animation = "none"; p.style.pointerEvents = "none"; p.querySelector(".pks").animate([{}, { transform: "translate(140px,-160px) rotate(70deg)", opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" });
@@ -14418,6 +14503,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.44": ["🪄 Sammelkarten selbst erzeugen: einschalten unter ⚙ → 🛠 Entwickler, dann eine Person öffnen",
+           "🗂 Film oder Serie, Grad, Holo, Bild und Name wählen. Die Karten liegen auf einem eigenen Stapel und zählen nicht zur echten Sammlung"],
   "4.43": ["💡 Beide Lampen im Raum gehen an und aus. Die Gelenklampe lässt sich ziehen, Licht und Schatten wandern mit",
            "🐾 Dein Begleiter ist unterwegs: schaltet um, tippt am PC, gießt die Pflanze, schläft",
            "🌱 Die Pflanze wächst mit jedem Titel, den du ab jetzt siehst. Der Hai quietscht, und vor dem Fenster gibt es Wetter",
@@ -15340,7 +15427,7 @@ const GO = {
 const GO_FN = { disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
-  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev() };
+  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
   return `<div class="goall">
@@ -15355,7 +15442,7 @@ function allAtGlanceHTML() {
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
-    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
+    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🪄 Karten selbst erzeugen", "⚙ → 🛠 Entwickler einschalten, dann Person öffnen", "devset")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🖋 Unsichtbare Handschrift", "Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti")}

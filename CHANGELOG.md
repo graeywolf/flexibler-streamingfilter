@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.44 – Karten selbst erzeugen
+- **🪄 Neue Option** unter ⚙ → 🛠 Entwickler (Standard aus). Im Personen-Fenster steht dann „🪄 Karte erzeugen“.
+- Film oder Serie der Person aussuchen, dann Grad (Normal, Bronze, Silber, Gold), Holo, Bild und Name auf der Karte einstellen, mit Vorschau.
+- Die Karten liegen unter 🃏 → 🗂 Decks auf dem Stapel „Erzeugte Karten“, lassen sich dort mit ✎ ändern oder löschen und auch in eigene Decks legen. Sie zählen nicht bei Sammlung, Statistik und Erfolgen und sind in der Sicherung.
+
 ## v4.43 – Der Raum lebt
 - **💡 Lampen:** Steh- und Gelenklampe antippen schaltet sie. Die Gelenklampe lässt sich ziehen, Licht und Schatten wandern mit. Abends und nachts sind beide von selbst an.
 - **🐾 Ablauf:** Der Begleiter geht im Raum umher, schaltet mit der Fernbedienung um, tippt am PC (mit Folgen), gießt die Pflanze, schaut fern und schläft.
