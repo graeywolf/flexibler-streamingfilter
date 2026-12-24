@@ -79,9 +79,9 @@
 - Lavalampe, Lichterkette, Poster an der Wand, Teppichfarbe wählen
 - Weitere Programme: Schattentheater, Bobbahn, Tippspiel, Haustier zum Versorgen am PC
 
-## Überlegung: Leitfaden für Eltern und Inhaltswarnungen (nicht freigegeben)
-- **Doppelprüfung im Kindermodus:** FSK plus eingetragene Stichwörter („Gut zu wissen“ aus 4.45) prüfen, bei Treffern einen Hinweis zeigen. Ginge sofort und kostenlos, aber ein fehlender Eintrag heißt nicht „unbedenklich“.
-- **Does the Dog Die:** Schnittstelle mit eigenem Schlüssel. Laut Suchergebnis kostenlos 1.000 Abfragen im Monat, 10 pro Minute, nur nicht-kommerziell, Quellenangabe Pflicht. Vor dem Bau die Bedingungen selbst lesen (Zwischenspeichern, Zugriff aus dem Browser).
-- **IMDb-Leitfaden für Eltern:** nur im kostenpflichtigen Angebot über AWS. Auslesen der Seiten bleibt verboten; ein Link steht seit 4.45 im Titel-Fenster.
-- **Datei statt Schnittstelle:** MovieLens Tag Genome (Schlagwörter mit Stärke je Film) als kleine JSON-Datei neben der App. Vorher Lizenz und Zuordnung zu TMDB-Nummern prüfen.
-- **AniList:** Schlagwörter mit Prozentwert für Anime; Host in der Arbeitsumgebung noch nicht freigegeben, Bedingungen ungeprüft.
+## Überlegung: Inhalts-Ampel erweitern (Grundfassung in 4.46)
+- **Does the Dog Die anschließen** (nur mit eigenem Schlüssel des Besitzers): liefert Ja/Nein-Stimmen je Thema und Kommentare. Laut Suche (Seiten selbst nicht gelesen): 10 Anfragen pro Minute, 1.000 im Monat, nur nicht-kommerziell, sichtbare Quellenangabe Pflicht, Zwischenspeicher höchstens 30 Tage, Schlüssel nicht weitergeben. Rund 2 Anfragen je Titel, dazu 1 für Kommentare, also nur auf Antippen. **Offen:** ob der Zugriff direkt aus dem Browser erlaubt ist (CORS). Das zuerst mit einem Schlüssel testen.
+- **Wikidata P7367** (Inhaltsangaben von Prüfstellen) als weitere freie Quelle prüfen.
+- **IMDb-Leitfaden für Eltern:** nur im kostenpflichtigen Angebot über AWS. Auslesen der Seiten bleibt verboten, Link ist da.
+- **MovieLens Tag Genome** als Datei: nach der älteren Lizenz keine Weitergabe ohne Erlaubnis, also nichts für das öffentliche Repo.
+- **AniList:** Schlagwörter mit Prozentwert für Anime, Bedingungen ungeprüft.

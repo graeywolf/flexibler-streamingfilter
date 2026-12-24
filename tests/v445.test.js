@@ -8,7 +8,7 @@ const { start, check, finish, OUT } = require('./lib'); const path = require('pa
   const fertig = () => page.waitForFunction(() => FT.st && FT.st !== 'Suche …', null, { timeout: 90000 }), sicht = s => ev(s => $(s).scrollIntoView({ block: 'start' }), s), breit = () => ev(() => { const d = $('#detail .dlg') || $('#detail'); return d.scrollWidth <= d.clientWidth + 1; });
   // Film
   await auf('movie', 1050035); zaehl.length = 0; await w(600); check('zu, bis man antippt: keine Anfrage', !zaehl.length && await ev(() => !$('#dFeat').open && !$('#ftBody').innerHTML));
-  await klapp(); check('eine Anfrage für alle Stichwörter, kein OMDb', zaehl.filter(u => /keywords/.test(u)).length === 1 && !zaehl.some(u => /omdb/.test(u)), String(zaehl.length));
+  await klapp(); check('Stichwörter ohne eigene Anfrage, kein OMDb', !zaehl.some(u => /\/keywords/.test(u)) && !zaehl.some(u => /omdb/.test(u)), String(zaehl.length));
   check('Stichwörter auf Deutsch', await ev(() => /Freundschaft/.test($('#ftBody').textContent) && /Mobbing/.test($('#ftBody').textContent)));
   check('Mobbing steht bei „Gut zu wissen“', await ev(() => [...$$('#ftBody .ftg')].some(g => /Gut zu wissen/.test(g.textContent) && /Mobbing/.test(g.textContent))));
   await sicht('#dFeat'); await w(300); await shot('offen'); check('passt in die Breite', await breit());
