@@ -46,7 +46,7 @@ const seed = n => {
       Z(name + ' scrollen', await roll());
       Z(name + ' sortieren', await tat(`const s=$('#listSort'); s.value='${sort}'; ${v === 'watch' ? 'state.opts.watchSort' : 'state.opts.listSort'}='${sort}'; await loadView(true)`));
       Z(name + ' filtern', await tat(`${v === 'watch' ? 'state.opts.watchFilter' : 'state.opts.seenFilter'}='${filt}'; await loadView(true)`)); await p.evaluate(v => { state.opts[v === 'watch' ? 'watchFilter' : 'seenFilter'] = 'all'; return loadView(true); }, v);
-      Z(name + ' suchen (1. Buchstabe)', await tat(`state.lsq='T'; applyLs()`)); Z(name + ' suchen (weiter)', await tat(`state.lsq='Testtitel 9${v === 'watch' ? '0' : '5'}0001'; applyLs()`)); await p.evaluate(() => { state.lsq = ''; applyLs(); return loadView(true); });
+      Z(name + ' suchen (1. Buchstabe)', await tat(`state.lsq='T'; applyLs()`)); Z(name + ' suchen (weiter)', await tat(`state.lsq='Testtitel 9${v === 'watch' ? '0' : '5'}0001'; applyLs()`)); await p.evaluate(() => { state.lsq = ''; applyLs(); saveOpts(); return loadView(true); }); await w(1500);
       Z(name + ' speichern', await tat(v === 'watch' ? 'saveWatch()' : 'saveSeen()'));
     }
     await neu(); Z('Merkliste nach Neustart', await auf('watch')); Z('Gesehen nach Neustart', await auf('seen'));
@@ -55,7 +55,6 @@ const seed = n => {
     for (const [name, f] of [['Universum', 'openUniverse()'], ['Galaxie', 'openGalaxy()'], ['Personen-Netz', 'openNet()'], ['Nebelkarte', 'openFog()'], ['Farbsuche', 'openColq()'], ['Geschmacks-Waage', 'openScale()'], ['Jahres-Story', 'openStory(new Date().getFullYear())'], ['Kennst du das', 'openKd()'], ['Kalender', 'openCalendar()'], ['Einstellungen', 'openSettings()']]) {
       Z(name, await tat(`try { await Promise.race([${f}, new Promise(r=>setTimeout(()=>r(),20000))]) } catch (e) { console.warn(e) }`).catch(e => String(e).slice(0, 80))); await w(400); await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())).catch(() => {}); await w(800); if (!/^http/.test(p.url())) { await p.goto('about:blank'); await p.goBack().catch(() => {}); await neu(); }
     }
-    await p.evaluate(() => { state.view = 'discover'; renderNav(); loadView(true); __n = {}; cardSoon(); }); await w(20000); Z('Hintergrund-Anfragen in 20 s (Sammelkarten)', await p.evaluate(() => JSON.stringify(__n)));
     Z('Arbeitsspeicher MB', Math.round(await p.evaluate(() => performance.memory.usedJSHeapSize) / 1048576)); if (errors.length) Z('Fehler', errors.slice(0, 3)); OUT.push(R); await browser.close(); console.log(JSON.stringify(R));
   }
   const kz = v => v == null ? '–' : typeof v !== 'object' ? String(v) : Object.entries(v).map(([k, x]) => `${k} ${x}`).join(' · ');

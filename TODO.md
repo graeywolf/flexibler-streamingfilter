@@ -89,6 +89,13 @@
 ## Tempo-Durchgang (später, Wunsch des Besitzers)
 Erst messen (gedrosselt wie ein Mittelklasse-Handy, erfundene Titel), dann nur das Langsamste verbessern. `tests/perf.test.js` misst bisher nur Gesehen mit 600 Titeln.
 - **Große Listen:** Merkliste und Gesehen mit 200, 500, 1000 und 2000 Titeln: öffnen, scrollen, sortieren, filtern, darin suchen, Titel abhaken.
+- **Gemessen am 24.12.2026 (4.49, `tools/tempo.js`, Prozessor 4-fach gedrosselt, TMDB mit 100 ms simuliert), Titel 200 / 500 / 1000 / 2000:**
+  - Merkliste zum ersten Mal: 3,1 / 7,5 / 14 / 31 s. Ursache: `loadWatch` holt vor dem ersten Bild zu jedem Titel eine Anfrage.
+  - Merkliste nach Neustart: erste Kacheln 0,3 / 0,5 / 1,0 / 2,1 s (Schnellstart), danach wieder je Titel eine Anfrage, fertig nach 3 / 7 / 16 / 37 s.
+  - Merkliste nochmal in derselben Sitzung: 0,4 / 0,6 / 1,3 / 5 s, dabei eingefroren.
+  - Gesehen: 0,06 bis 0,3 s. Suche in Listen, erster Buchstabe: 0,05 bis 0,7 s. Statistik 0,2 bis 0,6 s, Posterwand 0,2 bis 1,3 s, Extra-Fenster höchstens 1,7 s.
+  - Speicher bei 2000 + 2000 Titeln: 1,3 MB von rund 5 MB. Start 1,2 bis 1,8 s, kaum abhängig von der Menge.
+  - Noch offen: offline, Akku, langes Benutzen, Dateigröße.
 - **App-Start:** Zeit bis zum ersten Poster, mit leerem und mit vollem Speicher, dazu offline.
 - **Statistik und Extra-Fenster** bei vielen Titeln: Universum, Galaxie, Netz, Nebelkarte, Farbsuche, Geschmacks-Waage, Jahresrückblick.
 - **Speicher:** Wie voll wird der Browser-Speicher (meist rund 5 MB) bei 2000 Titeln, und was passiert, wenn er voll ist?
