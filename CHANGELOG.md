@@ -5,6 +5,28 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.47 – Einrichtung für Neue
+- **🔑 Schlüssel fehlt:** ⚙ ist rot markiert, jede Seite zeigt einen roten Hinweis zum Antippen, und ⚙ öffnet direkt das rot umrandete Feld. Nach „Prüfen & übernehmen“ verschwindet alles Rote.
+- **Anleitung in vier Schritten** mit Links zu TMDB und Erklärung der beiden Schlüssel-Arten. Beim Einfügen steht dort, welche Art erkannt wurde.
+- 🌫 Szenen-Strom ohne Schlüssel: Hinweis statt Fehler.
+
+## v4.46 – Inhalts-Ampel
+- **🛡 Gesicht im Titel-Fenster:** grün, gelb, rot mit „!“ oder grau mit „?“. Zugeklappt steht dort nichts weiter, Einzelheiten kommen erst beim Antippen.
+- **Woraus:** alle TMDB-Stichwörter, Begründungen ausländischer Prüfstellen, Altersfreigaben aus bis zu 16 Ländern, Genre und Beschreibung. Zu jedem Hinweis steht die Quelle.
+- **Einstellen:** ⚙ → 👆 Bedienung → Inhalts-Ampel. Bei welchen Titeln (aus, Familie, bis FSK 6, bis FSK 12, alle), wie genau (Locker, Mittel, Streng, Eigene) und jedes Thema einzeln (egal, Hinweis, Warnung).
+- **Dein Urteil:** „Passt für uns“ oder „Lieber nicht“ überschreibt die Ampel und ist in der Sicherung.
+- Auf Wunsch kleine Gesichter auf den Postern, in 🧪 Stöbern „🛡 ohne Rote“.
+- **🔌 Schnittstellen auf einen Blick** unter ⚙ → 🔑 Zugänge: welche Daten woher kommen und was sie kosten.
+- „Was kommt darin vor?“ braucht für die TMDB-Stichwörter keine eigene Anfrage mehr.
+- **🌐 Weltkugel:** überall dieselbe blaue. Sie rollt jetzt auch bei „Ähnliche Titel auf meinen Diensten“ und dreht sich im Knopf auf der Startseite.
+
+## v4.45 – Was kommt darin vor?
+- **🏷 Neuer Bereich ganz unten im Titel-Fenster** (Filme und Serien), zugeklappt. Erst beim Aufklappen wird geladen: Handlung & Themen, Gut zu wissen, Stimmung, Machart (TMDB) sowie Handelt von, Motive, Schauplätze, Drehorte, genaueres Genre, Vorlage und Figuren (Wikidata).
+- **Merkmal antippen** zeigt andere Filme und Serien, die es auch haben, bekannte zuerst. Mehrere lassen sich verbinden („Alles davon“ oder „Eins davon“), „Auf meinen Diensten“ grenzt ein, „In Stöbern“ nimmt die Auswahl mit.
+- **📋 Listen von Nutzern:** zeigt öffentliche TMDB-Listen, in denen der Titel steht, ohne reine Merk- und Gesehen-Listen.
+- Rund 750 Stichwörter sind übersetzt, der Rest steht auf Englisch da. Dazu Links zu IMDb-Stichwörtern, IMDb-Leitfaden für Eltern und „Does the Dog Die“.
+- Verbraucht keine IMDb-Abfragen (OMDb).
+
 ## v4.44 – Karten selbst erzeugen
 - **🪄 Neue Option** unter ⚙ → 🛠 Entwickler (Standard aus). Im Personen-Fenster steht dann „🪄 Karte erzeugen“.
 - Film oder Serie der Person aussuchen, dann Grad (Normal, Bronze, Silber, Gold), Holo, Bild und Name auf der Karte einstellen, mit Vorschau.

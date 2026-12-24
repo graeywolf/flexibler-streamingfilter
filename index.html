@@ -933,7 +933,8 @@
   .fx-flow .impbar div:not([style*="100%"]) { background: linear-gradient(100deg, var(--accent) 38%, #fffc 50%, var(--accent) 62%) 0 0/220px 100% repeat-x; animation: impg 1.3s linear infinite; } @keyframes impg { to { background-position: 220px 0; } } .progbar.flw { position: relative; overflow: visible; background: none; } .progbar.flw > div { opacity: 0; } .progbar.flw canvas { position: absolute; left: 0; top: -9px; width: 100%; height: 24px; pointer-events: none; }
   .career circle, .epcurve circle { transform-box: fill-box; transform-origin: 50% 50%; } .cols .c .bar { transform-origin: 50% 100%; }
   .fx-sw label.tog input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0 2px 0 0; border: 0; border-radius: 99px; background: #3a3f4d; transition: background .3s; cursor: pointer; } .fx-sw label.tog input[type=checkbox]::before { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform .42s cubic-bezier(.4, 1.7, .5, 1), width .18s; } .fx-sw label.tog input[type=checkbox]:active::before { width: 20px; } .fx-sw label.tog input[type=checkbox]:checked { background: var(--accent); } .fx-sw label.tog input[type=checkbox]:checked::before { transform: translateX(14px); } .fx-sw label.tog input[type=checkbox]:checked:active::before { transform: translateX(10px); }
-  .fx-sw label.tog input[data-e] { width: 60px; height: 27px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 23px; height: 23px; background: none; font-size: 20px; line-height: 23px; text-align: center; transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw label.tog input[data-e="🌐"]::before { content: "🌍"; } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(33px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
+  .wk { display: inline-block; } .fx-sw .wk { transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw .tog:has(input:checked) .wk { transform: rotate(360deg); } .rm.fx-sw .wk { transition: none; } .tog:has(input:checked) .wk { width: 1.45em; height: 1.45em; line-height: 1.45em; margin: -.2em 0; text-align: center; background: #10131a; border-radius: 50%; } .fx-sw label.tog input[type=checkbox][data-e="🌐"]:checked { background: #10131a; box-shadow: inset 0 0 0 2px var(--accent); }
+  .fx-sw label.tog input[data-e] { width: 60px; height: 27px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 23px; height: 23px; background: none; font-size: 20px; line-height: 23px; text-align: center; transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(33px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
   .fx-sw label.tog input.swin[data-e]::before { animation: swon .85s linear; } .fx-sw label.tog input.swin[data-e]:not(:checked)::before { animation-name: swoff; } .fx-sw label.tog input.swin[data-e="🙈"]::before { animation: swon .85s linear, affe .85s; } .fx-sw label.tog input.swin[data-e="🙈"]:not(:checked)::before { animation: swoff .85s linear, affe2 .85s; }
   @keyframes swon { 0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(35px) rotate(382deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(32px) rotate(349deg); animation-timing-function: ease-in-out; } 100% { transform: translateX(33px) rotate(360deg); } }
   @keyframes swoff { 0% { transform: translateX(33px) rotate(360deg); animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(-2px) rotate(-22deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(1px) rotate(11deg); animation-timing-function: ease-in-out; } 100% { transform: none; } }
@@ -1054,6 +1055,24 @@
   .mkq { position: sticky; top: 0; z-index: 3; display: grid; gap: 8px; padding: 6px 0 10px; background: var(--card); } .mkq input, .mkn input { width: 100%; box-sizing: border-box; } .mkg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; } .mkg button { display: block; padding: 0; border: 0; background: none; text-align: left; min-width: 0; border-radius: 10px; } .mkg i { position: relative; display: grid; place-items: center; aspect-ratio: 2/3; border-radius: 10px; background: #262a34 center/cover no-repeat; font-style: normal; font-size: 28px; } .mkg em { position: absolute; left: 5px; top: 5px; font-style: normal; font-size: 12px; background: #000a; border-radius: 7px; padding: 1px 5px; } .mkg em.r { left: auto; right: 5px; } .mkg b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; line-height: 1.25; margin-top: 5px; } .mkg small { display: block; color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #mkPre { position: relative; inset: auto; height: 300px; overflow: hidden; pointer-events: none; backface-visibility: visible; } #mkPk { margin: 8px 0 12px; } .fxst .segs.mkr { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mkr button { padding-left: 2px; padding-right: 2px; } .mkr .r1:not(.on) { border-color: #b8763e; } .mkr .r2:not(.on) { border-color: #c9ccd6; } .mkr .r3:not(.on) { border-color: #e6b84a; } .mkh { width: 100%; margin: 8px 0 12px; } .mkh.on { background: linear-gradient(100deg, #ff9be3, #9be0ff, #fff0a0, #a4ffc0) !important; color: #14161c !important; } .mkn { display: grid; gap: 6px; } .mkf { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; position: sticky; bottom: -18px; padding: 10px 0 18px; margin-bottom: -18px; background: var(--card); z-index: 4; }
   #cFlip .mkgl { position: absolute; inset: -30%; border-radius: 50%; background: radial-gradient(var(--g), transparent 65%); pointer-events: none; }
+  /* v4.46 Inhalts-Ampel */
+  .amp { padding: 0; margin: 10px 0; } .amp > summary { display: flex; align-items: center; gap: 10px; padding: 8px 12px; min-height: 44px; list-style: none; color: var(--text); } .amp > summary::-webkit-details-marker { display: none; } .amp > summary::after { content: "▾"; margin-left: auto; color: var(--muted); } .amp[open] > summary::after { content: "▴"; } .amp > summary .ibt { order: 2; } #ampBody { padding: 0 12px 12px; } #ampBody:empty { padding: 0; }
+  .ampf { --ac: #9aa0ad; position: relative; display: inline-block; width: 30px; height: 30px; flex: none; } .ampf.a-g, .ampt.a-g { --ac: #5bd28a; } .ampf.a-y, .ampt.a-y { --ac: #f2c14e; } .ampf.a-r, .ampt.a-r { --ac: #ff6b6b; } .ampf svg { width: 100%; height: 100%; display: block; } .ampf circle { fill: var(--ac); } .ampf path { fill: none; stroke: #12161d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ampf b { position: absolute; right: -5px; top: -5px; width: 16px; height: 16px; border-radius: 50%; background: #d92c2c; color: #fff; font: 800 12px/16px system-ui, sans-serif; text-align: center; box-shadow: 0 0 0 2px var(--card, #171a21); } .ampf b.ok { background: #12161d; } .ampf b.fr { background: #5a6170; } .ampf.kl { width: 22px; height: 22px; filter: drop-shadow(0 1px 3px rgba(0,0,0,.7)); } .ampf.kl b { width: 13px; height: 13px; font-size: 10px; line-height: 13px; box-shadow: none; }
+  .ampx { display: flex; align-items: center; gap: 10px; } .ampc { position: absolute; left: 6px; bottom: 9px; z-index: 2; line-height: 0; pointer-events: none; } .ampt { font-weight: 700; color: var(--ac, var(--muted)); }
+  .ampl { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 7px; } .ampl li { border-left: 3px solid #f2c14e; padding: 2px 0 2px 10px; } .ampl li.s2 { border-color: #ff6b6b; } .ampl b, .ampl small { display: block; overflow-wrap: anywhere; } .ampl b { font-size: 14px; } .ampl small { color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+  .ampa { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; } .ampset { margin-top: 12px; } .fxst .segs.amp4 { grid-template-columns: repeat(4, 1fr); } .fxst .segs.amp5 { grid-template-columns: repeat(6, 1fr); } .fxst .segs.amp5 button { grid-column: span 2; } .fxst .segs.amp5 button:nth-child(n+4) { grid-column: span 3; }
+  .ampth { display: grid; gap: 6px; margin-top: 8px; } .ampth > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .ampth .segs { display: flex; gap: 4px; flex: none; } .ampth button { padding: 6px 8px; opacity: .45; filter: grayscale(.6); } .ampth button.on { opacity: 1; filter: none; background: var(--chip, #232833); border-color: var(--text); }
+  .ampko { display: grid; gap: 4px; margin-top: 10px; font-size: 13px; color: var(--muted); } .ampko b { color: var(--text); } .apil { display: grid; gap: 10px; } .apil div { border-top: 1px solid var(--line); padding-top: 8px; } .apil span { float: right; font-size: 12.5px; color: var(--muted); } .apil span.fr { color: var(--good); } .apil p { margin: 4px 0 0; font-size: 13px; color: var(--muted); clear: both; }
+  /* v4.45 Merkmale im Titel-Fenster */
+  #dFeat { margin-top: 12px; padding: 0; } #dFeat > summary { padding: 11px 12px; font-size: 14px; color: var(--text); font-weight: 600; } #ftBody { padding: 0 12px 12px; } #ftBody:empty { padding: 0; }
+  .ftg { margin-top: 12px; } .ftg:first-child { margin-top: 0; } .ftg h4 { margin: 0 0 6px; font-size: 13px; } .ftg h4 .note { font-weight: 400; } .ftg .chips { gap: 6px; padding: 0; } .ftg .chips button { max-width: 100%; white-space: normal; text-align: left; } .ftg .ftm { border-style: dashed; }
+  .ftl { display: grid; gap: 6px; } .ftl button { text-align: left; padding: 8px 10px; min-width: 0; } .ftl b, .ftl small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ftl small { color: var(--muted); font-weight: 400; } .ftl button.on small { color: inherit; opacity: .8; }
+  .ftres { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); scroll-margin-top: 60px; } .ftb .btnrow { margin-top: 8px; }
+  .keyfehlt { display: none; } .nokey .keyfehlt { display: inline; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: #ff5d5d; color: #1a0505; font-size: 12px; font-weight: 700; } .nokey #secKey { border: 2px solid #ff5d5d; } #secKey { scroll-margin-top: 62px; }
+  .nokey #btnSettings { position: relative; border-color: #ff5d5d; box-shadow: 0 0 0 2px #ff5d5d; animation: nokp 1.1s ease-out 1s 3; } .nokey #btnSettings::after { content: "!"; position: absolute; top: -6px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: #ff5d5d; color: #1a0505; font: 800 13px/18px system-ui; text-align: center; } @keyframes nokp { 0% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 2px #ff5d5d99; } 100% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 16px #ff5d5d00; } } .rm.nokey #btnSettings { animation: none; }
+  .nokeyc { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 14px 16px; border: 2px solid #ff5d5d; border-radius: 16px; background: #ff5d5d1c; color: var(--text); font-size: 15px; line-height: 1.45; white-space: normal; } .nokeyc b { display: block; font-size: 17px; margin-bottom: 3px; } .nokeyc i { display: block; font-style: normal; font-weight: 700; color: #ff8d8d; margin-top: 8px; }
+  .keywhy { margin: 12px 0 4px; padding: 10px 12px; border-left: 4px solid #ff5d5d; border-radius: 8px; background: #ff5d5d1c; font-size: 14px; line-height: 1.45; } .keysteps { margin: 10px 0; padding-left: 22px; font-size: 14px; line-height: 1.45; } .keysteps li { margin-bottom: 12px; } .keylink { display: block; width: max-content; max-width: 100%; margin: 7px 0 4px; padding: 10px 16px; border-radius: 99px; background: var(--accent); color: #0b1220; font-weight: 700; text-decoration: none; } .keytwo { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.6; } .keymsg.good { color: #5bd28a; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1658,7 +1677,7 @@
       </select>
       <button class="cyc" id="optNum" title="Zahlen-Filter" data-help="Zahlen-Filter: Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=). Antippen öffnet die Auswahl.">★ alle</button>
       <button class="cyc" id="optFsk" title="Altersfreigabe: antippen = Stufe, lange drücken = genau / bis / ab"></button>
-      <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> 🌐 Alle</label>
+      <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> <span class="wk">🌐</span> Alle</label>
       <button class="icon push" id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
     </div>
     <div class="chips" id="cats"></div>
@@ -1845,7 +1864,7 @@
       <div data-ii class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
     </details>
     </details>
-    <details class="sgrp" id="grpUse"><summary><span>👆 Bedienung<small>Titel-Fenster, Gesehen, Umschaltleiste</small></span></summary>
+    <details class="sgrp" id="grpUse"><summary><span>👆 Bedienung<small>Titel-Fenster, Inhalts-Ampel, Gesehen, Umschaltleiste</small></span></summary>
     <details class="sset" id="secTitle"><summary>🎬 Titel-Fenster</summary>
       <label class="tog"><input type="checkbox" id="optShare"> 📤 Teilen-Knopf anzeigen <span class="note">(Standard: aus)</span></label>
       <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
@@ -1858,6 +1877,7 @@
       <div class="help" data-ex="set">Antippen blendet einen Knopf aus oder ein. Blau = sichtbar.</div>
       <div class="chips wrap" id="btnChips"></div>
     </details>
+    <details class="sset" id="secAmp"><summary>🛡 Inhalts-Ampel <span class="note" id="ampHead"></span></summary><div id="ampSet"></div></details>
     <details class="sset" id="secSeen"><summary>👁 Gesehen &amp; Fortschritt</summary>
       <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
       <div data-ex="set" data-ii class="help">Hakt auf Wunsch alle bisher erschienenen Folgen im 📺 Fortschritt ab. Kommt später eine neue Staffel, siehst du das dann unter ▶ Weiterschauen und in 🔔. Diese Folgen zählen nicht im Tagebuch als heute geschaut.</div>
@@ -1941,7 +1961,8 @@
     </details>
     </details>
     <details class="sgrp" id="grpKey"><summary><span>🔑 Zugänge<small>TMDB, TMDB-Konto, IMDb &amp; Rotten Tomatoes</small></span></summary>
-    <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel</summary>
+    <details class="sset" id="secApi"><summary>🔌 Schnittstellen auf einen Blick</summary><div id="apiBox"></div></details>
+    <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel <span class="keyfehlt">fehlt noch</span></summary>
       <div class="keysaved" id="keySaved" hidden>✅ Gespeichert <code id="keyMask"></code> <button class="small" id="keyChange">Ändern</button></div>
       <div id="keyEdit">
         <div class="row">
@@ -1949,14 +1970,15 @@
           <button id="keyToggle" title="Anzeigen/Verbergen">👁</button>
         </div>
         <button id="keySave" class="on keygo">Prüfen &amp; übernehmen</button><span class="keymsg" id="keyMsg" role="status"></span>
-        <div class="help">
-          Der Schlüssel wird nur in diesem Browser gespeichert, nicht in der Datei.
-          <ol>
-            <li>Konto anlegen auf <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>, E-Mail bestätigen.</li>
-            <li>Einstellungen → <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">API</a> → Schlüssel beantragen, „persönlich/privat“ wählen.</li>
-            <li>Den „API-Schlüssel“ (oder den langen „Lesezugriffs-Token“) kopieren und hier einfügen.</li>
-          </ol>
-        </div>
+        <div class="keywhy"><b>❗ Ohne diesen Schlüssel kann die App keine Filme und Serien laden.</b> Er ist kostenlos und sehr einfach einzurichten, ungefähr 5 Minuten, nur einmal.</div>
+        <ol class="keysteps">
+          <li><b>Konto anlegen.</b> TMDB ist die Film-Datenbank, aus der alles kommt.<a class="keylink" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">1. TMDB-Konto anlegen ↗</a></li>
+          <li><b>E-Mail bestätigen.</b> TMDB schickt dir eine Mail, dort den Link antippen. Danach hierher zurück.</li>
+          <li><b>Schlüssel beantragen.</b> Eingeloggt diese Seite öffnen und den Zweck „persönlich/privat“ wählen. Fragt TMDB nach der App, reicht z. B. „Mein Streamingfilter, nur für mich“.<a class="keylink" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">2. Schlüssel beantragen ↗</a><span class="note">📱 Die Seite ist nicht fürs Handy gemacht. Klemmt etwas: im Browser-Menü „Desktopwebsite“ einschalten oder am Computer machen.</span></li>
+          <li><b>Kopieren und oben einfügen</b>, dann „Prüfen &amp; übernehmen“. Fertig!</li>
+        </ol>
+        <div class="keytwo"><b>Dort stehen zwei. Welcher ist richtig?</b> Beide gehen, nimm einfach einen:<br>• <b>API-Schlüssel</b> (API Key): kurz, 32 Zeichen<br>• <b>Lesezugriffs-Token</b> (API Read Access Token): sehr lang, beginnt mit <code>eyJ</code></div>
+        <div class="help">🔒 Der Schlüssel bleibt nur in diesem Browser.</div>
       </div>
     </details>
     <details class="sset" id="secSync"><summary>🔄 TMDB-Konto abgleichen <span class="note" id="syncHead">(optional)</span></summary>
@@ -2419,7 +2441,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.44";
+const VERSION = "4.47";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2550,17 +2572,26 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const when = iso => { const n = daysUntil(iso); return n === 0 ? "heute" : n === 1 ? "morgen" : n > 0 ? `in ${n} Tagen` : `vor ${-n} Tagen`; };
 
 function setStatus(text, isErr = false, hint = "") {
+  if (text === NOKEY_TXT) return noKeyStatus();
   const el = $("#status");
   el.innerHTML = esc(text) + (hint ? `<span class="hint">${esc(hint)}</span>` : "");
-  el.classList.toggle("err", isErr); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
+  el.classList.toggle("err", isErr); if (isErr && /abgelehnt/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-setkey="1">🔑 Schlüssel prüfen</button>'); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
 }
 async function again() {   // nach einem Netzfehler: fehlende Startdaten nachholen, dann die Ansicht neu laden
   if (!getKey() || !$("#status").classList.contains("err")) return; setStatus("Lade …");
   try { if (!state.groups?.length) await bootData(); renderNav(); loadView(true); } catch (e) { setStatus(errorText(e), true); }
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-again]")) again(); }); addEventListener("online", () => setTimeout(again, 800));
+const NOKEY_TXT = "Noch kein TMDB-Schlüssel eingetragen – hier tippen zum Einrichten.";
+// 🔑 Ohne Schlüssel: rotes ⚙, rotes Feld in den Einstellungen und auf jeder Seite ein Hinweis, der direkt hinführt
+const keyMark = () => document.body.classList.toggle("nokey", !getKey());
+function noKeyStatus() { keyMark(); const el = $("#status"); el.classList.remove("err"); el.innerHTML = `<button class="nokeyc" data-setkey="1"><b>🔑 Nur noch ein Schritt</b>Es fehlt der kostenlose TMDB-Schlüssel. Ohne ihn können keine Filme und Serien geladen werden.<i>Hier tippen zum Einrichten ›</i></button>`; }
+document.addEventListener("click", e => {
+  const t = e.target; if (t.closest("[data-setkey]")) { openSettings("#secKey"); return; }
+  if (!getKey() && !t.closest("button, a, input, select") && t.textContent.length < 200 && t.textContent.includes(NOKEY_TXT)) openSettings("#secKey");   // derselbe Hinweis in Fenstern
+});
 function errorText(e) {
-  if (e.message === "NOKEY") return "Noch kein TMDB-Schlüssel eingetragen – oben auf ⚙ tippen.";
+  if (e.message === "NOKEY") return NOKEY_TXT;
   if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
   if (e.message === "HTTP 429") return "TMDB bremst gerade, zu viele Anfragen auf einmal. In einer Minute klappt es wieder.";
   if (/^HTTP 5/.test(e.message)) return "TMDB hat gerade eine Störung. Versuch es gleich nochmal.";
@@ -3028,6 +3059,139 @@ function clap(el) {
   b.animate([a(-20), { ...a(-38), offset: .3, easing: "ease-in" }, { ...a(0), offset: .5 }, { ...a(0), offset: .8 }, a(-20)], { duration: 460 }); b.parentNode.animate([{ transform: "none", offset: .48 }, { transform: "translateY(1.5px) rotate(2deg)", offset: .55 }, { transform: "none", offset: .7 }], { duration: 460 }); setTimeout(() => buzz(18), 230); return true;
 }
 $("#calH").addEventListener("click", e => clap(e.currentTarget));
+// ===== v4.46: 🛡 Inhalts-Ampel – Regeln (rechnet nur mit Angaben, die TMDB zum Titel mitliefert) =====
+// [Kürzel, Bild, Name, Stufe bei Locker/Mittel/Streng (0 egal, 1 Hinweis, 2 Warnung), Stichwörter, Begründungen der Altersprüfer, Wörter in der Beschreibung]
+const AMP = [
+  ["sexg", "⚠️", "Sexuelle Gewalt", [2, 2, 2], /\brape|sexual (abuse|assault|violence|harassment)|sexualized violence|molest|sex (crime|trafficking)|p(a)?edophil|incest|human trafficking/, /sexualized violence/i, /vergewaltig|sexuell(e[rn]?)? (missbrauch|gewalt|übergriff)/i],
+  ["sex", "🔞", "Sex & Nacktheit", [1, 2, 2], /\b(female |male )?nudity|\bnude\b|\bsex\b(?! (abuse|crime|trafficking))|\bsexual(ity| content| fantasy| humor| tension| awakening| relationship)|erotic|\bporn|ecchi|hentai|prostitut|stripp?er\b|strip club|one.night stand|\borgy|\bbdsm\b|fetish|sexual freedom/, /^(sex|sexuality|sexual content|explicit sex|nudity|s)$/i, /prostituiert|erotisch|\bsex\b|bordell/i],
+  ["blut", "🩸", "Blut & Grausames", [1, 2, 2], /\bgore\b|\bblood(y|shed| splatter| and gore)?\b|splatter|slasher|tortur|sadis|mutilat|dismember|decapitat|cannibal|(extreme|graphic|brutal) violence|massacre|body horror|\bcorpse|brutality|execution|everyone dies|violent death|bloodbath|ultra.?violence|behead|stabb(ed|ing)|beaten to death|\bhanging$|mass grave|human sacrifice|person on fire/, /extreme violence|brutal violence|gory|excesivamente violento/i, /gefoltert|foltert?\b|blutig|grausam ermordet|massaker|abgeschlachtet|kannibal|zerstückel|\bleichen?\b/i],
+  ["kampf", "⚔️", "Kampf & Waffen", [0, 0, 1], /^(violence|violent|fight|fighting|battle|gun|guns|knife|shotgun|firearm|bomb|combat|weapon)$|gunfight|shoot.?out|sword ?fight|swordplay|machine ?gun|explosion|explosive|bombing|martial arts|death match|epic battle|brawl|gun violence|gang violence|battlefield|battle royale|\b(gun|tank|sea|naval|sword) battle|swordsman/, /^(violence|contains violence|violence \/ horror|injury|v|fv)$/i, /\bschießerei|bewaffnet|blutfehde/i],
+  ["mord", "🔪", "Mord & Verbrechen", [0, 1, 2], /murder|serial killer|\bkiller\b(?! (robot|whale|tomato))|\bkilling|assassin|hitman|kidnap|abduct|hostage|child soldier|genocide|holocaust|terroris[mt]|death game|gangster|\bmafia|mobster|organized crime|crime (boss|lord|family|syndicate)|(armed|bank) robbe|\bstalk(er|ing)\b|held captive|captivity|death (row|penalty)|forced to kill|homicide|thrill kill|psychopath/, /criminal acts/i, /\b(er)?mord(e|en|et|ete|eten|es|serie|anschlag)?\b|mörder|umgebracht|umzubringen|\btötet|\bgetötet|\b(wird|werden|wurden?|worden|haben|hat|ihn|sie) (\S+ ){0,3}entführ|\bentführung|\bentführer|geisel|attentat|serienkiller/i],
+  ["horror", "👹", "Horror", [1, 2, 2], /\bhorror\b(?! (spoof|for children|comedy))|exorcis|demonic|possess(ion|ed)|satan|slasher|zombie apocalypse|evil doll|killer (doll|clown)|found footage|haunting(?! past)/, null, null],
+  ["angst", "😨", "Gruselige & spannende Szenen", [0, 1, 1], /^(frightened|fear|scary|terrifying|horrified|sinister|ominous|foreboding|dark fantasy|nightmare|macabre|disturbed|distressing)$|haunted|zombie|\bdemon|evil spirit|vengeful ghost|monster attack|creepy|horror for children|gothic|undead|animal attack|jump ?scare|^(terror|panic|scar(e|ing)|occult|devil|hell)$|\bfear of|primal fear|evil (dead|force|spell|nun)|living dead|malevolent|vengeful spirit|pact with the devil|(car|plane|airplane|helicopter|motorcycle|jet) (crash|accident)|drowning|\bdisaster\b|catastrophe/, /fear|frightening|threat|anxiety|disturbing/i, /gruselig|unheimlich|\bdämon|\bzombie|spukt|albtr[aä]um|alptraum/i],
+  ["fabel", "👻", "Geister & Monster", [0, 0, 1], /ghost|monster|vampire|werewol|skeleton|\bcreature$|undead|\bwitch(es)?$/, null, /\bvampir|\bgespenst|\bmonster\b|\bgeister\b/i],
+  ["tod", "🕯", "Tod & Trauer", [0, 1, 1], /^(death|grief|grieving|mourning|dying|funeral|loss|afterlife|tragic love)$|dying and death|loss of (a |his |her )?(loved one|parent|father|mother|child|friend|brother|sister|husband|wife|son|daughter|family)|(death|dead) of (a )?|dead (child|body|mother|father|parent)|accidental death|terminal illness|life after death|near.death|\bdeaths?$|death in (the )?family|dead (brother|sister|wife|husband|friend|son|daughter|person)|\bwidow|\bcoffin|cemetery|\bmorgue|fear of death/, null, /\bstirbt\b|\bstarb\b|\bgestorben|\bverstorben|\btod(es)?\b(?!feind)|ums leben|trauert|\btrauer\b|beerdigung|\bverlust (ihre[sr]|seine[sr])/i],
+  ["tier", "🐾", "Einem Tier passiert etwas", [0, 1, 2], /violence against animals|animal (cruelty|abuse|death|killing|testing|experiment)|cruelty to animals|dead (dog|cat|horse|animal|pet|bird)|(death|loss) of (a )?(dog|cat|pet|animal|horse)|(dog|pet|cat|horse) (death|dies)|poach|slaughter|bullfight|dog ?fight/, null, /wilderer|tierquäl|schlachthof|geschlachtet/i],
+  ["sui", "🆘", "Suizid & Selbstverletzung", [2, 2, 2], /suicid|self.?(harm|mutilation|injur)|anorexi|bulimi|eating disorder/, /self.?harm/i, /selbstmord|suizid|das leben nehmen|sich umbringen|magersucht/i],
+  ["miss", "🚨", "Misshandlung", [1, 2, 2], /child (abuse|murder|neglect|abduction|death|labor)|^abuse$|\babusive\b|(verbal|emotional|physical|psychological|elder) abuse|domestic (violence|abuse)|abusive|cruelty$|childhood trauma|traumatized|\babused|violence against women/, null, /misshandel|verprügelt|\bprügel\b/i],
+  ["mob", "💔", "Mobbing & Ausgrenzung", [0, 1, 1], /bull(y|ies|ying)|racis[mt]|racial|homophob|transphob|discriminat|prejudice|sexism|antisemit|\bslaver?y?\b|segregation|outcast|persecution|xenophob|enslave|caste violence|hate crime/, /discrimination/i, /gemobbt|mobbing|gehänselt|rassis|ausgegrenzt|sklav|außenseiter/i],
+  ["krieg", "🎖", "Krieg", [0, 1, 2], /world war|\bwar\b|warfare|war crimes|holocaust|concentration camp|nazi|nuclear (war|weapon)|wartime|trench warfare|trenches|d-day|\bwars\b|atomic bomb|battle of (midway|okinawa|the atlantic)|swastika|ss soldiers|warsaw ghetto|nuclear (threat|missile|catastrophe)|(german|wounded|young|japanese) soldier/, null, /\bkrieg(s|es)?\b|weltkrieg|\bnazis?\b|konzentrationslager|bombardier/i],
+  ["drog", "💊", "Drogen & Sucht", [1, 2, 2], /\bdrugs?\b|narco|cocaine|heroin(?!e)|meth\b|methamphetamine|marijuana|cannabis|\blsd\b|opium|overdose|addict(ion)?\b|stoner|alcoholi[sc]|alcohol abuse|cartel|psychedelic|substance abuse/, /^(drugs|illegal drugs|drugs and\/or alcohol abuse|d)$/i, /\bdrogen|kokain|heroin\b|\b(die|ihre|seine|zur|ihrer|seiner) sucht\b|\bsüchtig|drogensüchtig|alkoholiker|alkoholsüchtig|crystal meth|marihuana/i],
+  ["alk", "🍺", "Alkohol", [0, 0, 1], /^(alcohol|beer|wine|whiske?y|vodka|bar|pub|winery|nightclub|bartender)$|\bdrunk|drinking|hangover|binge|brewery|alcohol/, /legal drugs|alcohol/i, /alkohol|betrunken|\bsaufen|besäufnis|\bbier\b|whisky|\bkater nach/i],
+  ["rauch", "🚬", "Rauchen", [0, 0, 1], /smok(ing|er)|cigar|tobacco/, /^legal drugs$|tobacco|smoking/i, /zigarett|\braucht?\b(?! (es|man|er|sie))|tabak/i],
+  ["spr", "🤬", "Derbe Sprache", [0, 1, 1], /profan|swearing|vulgar|crude humor|foul language|obscen|adult humor|raunchy/, /language|^l$/i, null],
+  ["krank", "🏥", "Schwere Krankheit", [0, 0, 1], /cancer|terminal(ly)? ill|leukemia|\bdisease\b|\bcoma\b|mental illness|depression$|post-traumatic|\btrauma\b|alzheimer|dementia|epidemic|pandemic|plague|hospital$|\billness|\bsick (mother|father|child)|\bvirus$|mental institution|insane asylum|psychiatric|heart attack|surgery/, null, /krebs(krank|erkrank)|\bkrebs\b(?= )|todkrank|unheilbar|leukämie|schwer krank|depression/i],
+  ["fam", "🏚", "Trennung & Verlassensein", [0, 0, 1], /divorc|orphan|abandon(ed|ment)( child| by| baby)?$|foster (care|child|family)|separation|missing (child|parent|father|mother)|absent (father|mother)|custody|runaway|running away|lost child|homeless|foster parents|single parent|\badopt(ion|ed)|negligent parent|infidelity|adulter|extramarital|love affair/, null, /\bscheidung|\bgeschieden|\bwaisen|verwaist|\bwaise\b|verlassen worden|pflegefamilie|obdachlos/i],
+  ["phob", "🕷", "Spinnen, Schlangen & Clowns", [0, 0, 1], /spider(?!.?man|.?verse|.?woman)|\bsnakes?\b|\bclowns?\b|giant insect|\binsects?\b|cockroach|\bshark|arachno|killer bees|swarm/, null, /\bspinnen?\b|\bschlangen?\b|\bclowns?\b|\bhaie?\b/i],
+  ["ab12", "🔢", "Erst ab 12 freigegeben", [0, 1, 1], null, null, null],
+  ["welt", "🌍", "Andere Länder geben es erst später frei", [0, 1, 1], null, null, null],
+];
+const AMP_NOT = /hospitality|separation anxiety|police custody|binge.?watch|narcolep|homosexual|bisexual|asexual|interracial|racial harmony|great depression|abuse of power|tortured genius|blood (test|brother)|suicide mission|gothic romance|ghostbuster|ghost train|haunted by the past|\btalking|friendship|sidekick|animal human|clownfish|anthropomorph|anti.?villain|warrior|star wars|space war|tug of war|philosophical depiction|loss of (faith|innocence|control|virginity)|death star|post.?war|ghostwriter|bar mitzvah|memory|self.?sacrifice|vampire hunter|demon hunter|dog show|based on/;
+const AMP_LAND = { US: "🇺🇸", GB: "🇬🇧", NL: "🇳🇱", FR: "🇫🇷", SE: "🇸🇪", DK: "🇩🇰", NO: "🇳🇴", IE: "🇮🇪", AU: "🇦🇺", AT: "🇦🇹", CA: "🇨🇦", FI: "🇫🇮", ES: "🇪🇸", BE: "🇧🇪", CH: "🇨🇭" }, AMP_DL = { ...AMP_LAND, BR: "🇧🇷", ZA: "🇿🇦", TR: "🇹🇷", CL: "🇨🇱", DE: "🇩🇪" };
+const AMP_AGE = { G: 0, U: 0, A: 0, AL: 0, AA: 0, TP: 0, BTL: 0, S: 0, APTA: 0, C: 0, C8: 8, PG: 7, "PG-13": 13, M: 15, R: 17, "NC-17": 18, "TV-Y": 0, "TV-G": 0, "TV-Y7": 7, "TV-PG": 8, "TV-14": 14, "TV-MA": 17 };
+function ampAge(v) { const s = String(v || "").trim().toUpperCase(); if (!s || s === "NR") return null; if (s in AMP_AGE) return AMP_AGE[s]; const m = /\d+/.exec(s); return m && +m[0] <= 18 ? +m[0] : null; }
+// Rohangaben eines Titels auf das Nötige eindampfen (wird gemerkt, bewertet wird immer frisch nach den aktuellen Einstellungen)
+const AMPV = 1;   // bei jeder Änderung an den Regeln oben hochzählen, dann werden gemerkte Angaben neu geholt
+const ampGut = r => r?.v === AMPV ? r : null;
+function ampRecOf(type, d) {
+  const kw = (d.keywords?.keywords || d.keywords?.results || []).map(x => String(x.name || "").toLowerCase().trim()), rec = { v: AMPV, n: kw.length, h: [], a: {}, f: null, g: (d.genres || []).map(x => x.id ?? x) }, put = (c, q, v) => { if (!rec.h.some(x => x[0] === c && x[1] === q && x[2] === v)) rec.h.push([c, q, v]); };
+  for (const w of kw) if (!AMP_NOT.test(w)) for (const c of AMP) if (c[4]?.test(w)) put(c[0], "k", w);
+  for (const r of (type === "movie" ? d.release_dates : d.content_ratings)?.results || []) {
+    const cc = r.iso_3166_1;
+    for (const x of r.release_dates || [r]) { const a = ampAge(x.certification ?? x.rating); if (a != null) { if (cc === "DE") rec.f ??= a; else if (AMP_LAND[cc]) rec.a[cc] ??= a; } for (const y of x.descriptors || []) for (const c of AMP) if (c[5]?.test(String(y).trim())) put(c[0], cc, String(y).trim()); }
+  }
+  if (rec.g.includes(27)) put("horror", "g", "Horror"); if (rec.g.includes(10752)) put("krieg", "g", "Kriegsfilm");
+  const ov = String(d.overview || "").slice(0, 1500), sae = (ov.match(/[^.!?…]+[.!?…]*/g) || []).map(x => x.trim());
+  for (const c of AMP) if (c[6]) { const s = sae.find(x => c[6].test(x)); if (s) { const i = s.search(c[6]), von = Math.max(0, i - 70); put(c[0], "o", (von ? "… " : "") + s.slice(von ? s.indexOf(" ", von) + 1 : 0, i + 80).trim() + (s.length > i + 80 ? " …" : "")); } }
+  return rec;
+}
+const ampMed = a => { const l = Object.values(a).sort((x, y) => x - y); return l.length < 3 ? null : l[Math.floor((l.length - 1) / 2)]; };
+// Farbe: r = Warnung, y = Hinweis, g = nichts Auffälliges, x = zu wenig Angaben. lv(Kürzel) → 0/1/2
+function ampEval(rec, lv) {
+  const by = new Map(), med = ampMed(rec.a); for (const [c, q, v] of rec.h) { const o = by.get(c) || by.set(c, { c, src: [] }).get(c); o.src.push([q, v]); }
+  if (rec.f != null && rec.f < 16 && med != null && med >= (rec.f < 6 ? 9 : rec.f < 12 ? 11 : 15)) by.set("welt", { c: "welt", src: [] }); if (rec.f === 12 || rec.f == null && med >= 12) by.set("ab12", { c: "ab12", src: [] });
+  const l = AMP.filter(c => by.has(c[0])).map(c => { const o = by.get(c[0]), s = lv(c[0]), q = o.src.filter(x => x[0] !== "o"), nur = q.length && q[0][0] !== "DE" && q.every(x => x[0].length === 2 && x[0] === q[0][0]);
+    // Nur aus der Beschreibung oder nur aus einem einzigen Land: höchstens ein Hinweis. Grusel und Blut bei FSK 0/6: ebenfalls, dort hat die Prüfstelle den Titel für Kinder freigegeben
+    return { ...o, s: s === 2 && o.src.length && (!q.length || nur || rec.f != null && rec.f <= 6 && /horror|blut/.test(c[0])) ? 1 : s }; }), on = l.filter(x => x.s).sort((a, b) => b.s - a.s), hoch = (rec.f ?? med) >= 16;
+  const col = hoch || on.some(x => x.s === 2) ? "r" : on.length ? "y" : rec.n < 4 || (rec.f == null && med == null) ? "x" : "g";
+  return { col, on, off: l.filter(x => !x.s), hoch, med };
+}
+// --- Einstellungen, Anzeige ---
+const AMP_LV = { easy: ["😌", "Locker", "Meldet nur Heftiges: Gewalt mit Blut, Horror, Sex, Drogen, Suizid, Misshandlung."], mid: ["🙂", "Mittel", "Dazu Mord, Trauer, Mobbing, Krieg, derbe Sprache und Gruseliges."], strict: ["🧐", "Streng", "Meldet alles, auch Alkohol, Rauchen, Kampf, Geister, Krankheit und Trennung."], own: ["✏️", "Eigene", "Deine eigene Auswahl aus der Themenliste darunter."] };
+const AMP_WO = [["off", "Aus"], ["fam", "Familie"], ["f6", "bis FSK 6"], ["f12", "bis FSK 12"], ["all", "Alle"]];
+const AMP_COL = { g: "Nichts Auffälliges eingetragen", y: "Ein Blick lohnt sich", r: "Bitte vorher anschauen", x: "Zu wenig Angaben" };
+const ampO = () => { const o = state.opts.amp; return { wo: AMP_WO.some(x => x[0] === o?.wo) ? o.wo : "f6", lv: AMP_LV[o?.lv] ? o.lv : "mid", own: o?.own && typeof o.own === "object" ? o.own : {}, kachel: !!o?.kachel }; };
+const ampSetO = x => { state.opts.amp = { ...ampO(), ...x }; saveOpts(); };
+const ampStd = (id, lv) => AMP.find(c => c[0] === id)?.[3][{ easy: 0, mid: 1, strict: 2 }[lv] ?? 1] ?? 0;
+const ampLvl = (o = ampO()) => id => o.lv === "own" ? (o.own[id] ?? ampStd(id, "mid")) : ampStd(id, o.lv);
+let ampOk = store.get("su_ampok", {}); if (!ampOk || typeof ampOk !== "object" || Array.isArray(ampOk)) ampOk = {};
+const ampFam = g => (g || []).some(x => [10751, 10762].includes(x?.id ?? x));
+function ampZeigt(rec, o = ampO()) { if (o.wo === "off") return false; if (o.wo === "all" || ampFam(rec.g)) return true; if (o.wo === "fam") return false; const f = rec.f ?? ampMed(rec.a); return f != null && f <= (o.wo === "f12" ? 12 : 6); }
+function ampFace(col, own, gr = "") {
+  const m = { g: "M8.4 14.2q3.6 4 7.2 0", y: "M8.4 15.6q1.8-1.4 3.6 0t3.6 0", r: "M8.4 16.8q3.6-3.8 7.2 0", x: "M9 15.4h6" }[col];
+  return `<span class="ampf a-${col}${gr}" role="img" aria-label="${esc(own === 1 ? "Von dir freigegeben" : own === -1 ? "Von dir abgelehnt" : AMP_COL[col])}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M8.7 9v1.6M15.3 9v1.6" class="au2"/><path d="${m}"/></svg>${own ? `<b class="ok">${own === 1 ? "✓" : "✕"}</b>` : col === "r" ? "<b>!</b>" : col === "x" ? `<b class="fr">?</b>` : ""}</span>`;
+}
+const ampColK = (k, e) => ampOk[k] === 1 ? "g" : ampOk[k] === -1 ? "r" : e.col;
+let ampOpen = null;
+const ampBox = k => `<div id="dAmp">${ampHTML(k)}</div>`;
+function ampHTML(k) {
+  const d = detailCache.get(k), rec = ampGut(d?.amp) || ampGut(ampC[k]?.r); if (!rec) { if (d && ampO().wo !== "off") ampGet(k).then(() => { if (detailKey === k && $("#dAmp")) $("#dAmp").innerHTML = ampHTML(k); }).catch(() => { if (detailKey === k && $("#dAmp") && (ampO().wo === "all" || ampFam(d.genres))) $("#dAmp").innerHTML = `<div class="amp ampx">${ampFace("x", 0)}<span class="note">Inhalts-Ampel: gerade keine Verbindung</span></div>`; }); return ""; }
+  if (!ampZeigt(rec)) return ""; const auf = ampOpen === k;
+  return `<details class="seasons amp"${auf ? " open" : ""}><summary>${ampFace(ampColK(k, ampEval(rec, ampLvl())), ampOk[k])}<span>Inhalts-Ampel</span></summary><div id="ampBody">${auf ? ampInner(k, rec) : ""}</div></details>`;
+}
+const ampQ = ([q, v]) => q === "k" ? esc(ftDe(v)) : q === "g" ? `Genre ${esc(v)}` : q === "o" ? `<q>${esc(v)}</q>` : `${AMP_DL[q] || "🌐"} Prüfstelle: ${esc(AMP_DE[v.toLowerCase()] || v)}`;
+const AMP_DE = Object.fromEntries("violence=Gewalt|violence / horror=Gewalt oder Horror|contains violence=Gewalt|extreme violence=extreme Gewalt|brutal violence=brutale Gewalt|fear=Angst|coarse language=derbe Sprache|inappropriate language=derbe Sprache|injury=Verletzungen|sexuality=Sexualität|sexual content=sexuelle Inhalte|sex=Sex|explicit sex=deutlicher Sex|threat=Bedrohung|drugs=Drogen|legal drugs=Alkohol oder Tabak|illegal drugs=illegale Drogen|drugs and/or alcohol abuse=Drogen oder Alkohol|may cause anxiety=kann Angst machen|frightening scenes=beängstigende Szenen|discrimination=Diskriminierung|gory scenes=blutige Szenen|self-harm=Selbstverletzung|nudity=Nacktheit|disturbing content=Verstörendes|criminal acts=Straftaten|sexualized violence=sexualisierte Gewalt|contenido excesivamente violento=übermäßige Gewalt|v=Gewalt|fv=Fantasy-Gewalt|l=derbe Sprache|d=Drogen|s=Sex".split("|").map(x => x.split("=")));
+function ampInner(k, rec) {
+  const e = ampEval(rec, ampLvl()), n = id => AMP.find(c => c[0] === id), own = ampOk[k], d = detailCache.get(k), imdb = d?.external_ids?.imdb_id || d?.imdb_id, o = ampO(), [t, id] = k.split(":");
+  const zeile = x => { const c = n(x.c), kw = x.src.filter(s => s[0] === "k").map(ampQ), rest = [...new Set(x.src.filter(s => s[0] !== "k").map(ampQ))], w = x.c === "welt" ? `im Mittel ab ${e.med}, hier ab ${rec.f}` : x.c === "ab12" ? (rec.f === 12 ? "FSK 12" : `ohne FSK-Angabe, anderswo im Mittel ab ${e.med}`) : ""; return `<li class="s${x.s}"><b>${c[1]} ${esc(c[2])}</b>${w ? `<small>${w}</small>` : ""}${kw.length ? `<small>Eingetragen: ${[...new Set(kw)].join(", ")}</small>` : ""}${rest.map(r => `<small>${r}</small>`).join("")}</li>`; };
+  const land = Object.entries(rec.a).filter(([c]) => AMP_LAND[c]).sort((a, b) => a[1] - b[1]);
+  return `<div class="help" data-ii="sum" data-ex="detail">Die Ampel liest alle Stichwörter bei TMDB, Begründungen ausländischer Prüfstellen, die Altersfreigaben und die Beschreibung. Das meiste tragen Nutzer ein. Grün heißt deshalb nur: Es ist nichts eingetragen, was du sehen wolltest. Wie schlimm eine Szene ist, steht dort nicht, dafür gibt es unten die Links. Kostet keine IMDb-Abfrage.</div>
+    <div class="ampt a-${e.col}">${e.col === "g" && e.off.length ? "Nichts, worauf du achten wolltest" : AMP_COL[e.col]}</div>${e.col === "g" ? `<p class="note">Keine Garantie: Es ist nur nichts eingetragen.</p>` : ""}${e.col === "x" ? `<p class="note">Bei TMDB steht kaum etwas zu diesem Titel. Schau lieber selbst nach.</p>` : ""}
+    ${e.hoch ? `<ul class="ampl"><li class="s2"><b>🔢 ${rec.f != null ? "Freigegeben erst ab " + rec.f : `Ohne FSK-Angabe, anderswo im Mittel erst ab ${e.med}`}</b></li></ul>` : ""}${e.on.length ? `<ul class="ampl">${e.on.map(zeile).join("")}</ul>` : ""}
+    ${e.off.length ? `<p class="note">Auch eingetragen, bei dir auf „egal“: ${e.off.map(x => { const c = n(x.c); return `${c[1]} ${esc(c[2])}`; }).join(", ")}</p>` : ""}
+    ${land.length || rec.f != null ? `<div class="ftg"><h4>Freigegeben ab</h4><div class="ampa">${rec.f != null ? `<span><b>🇩🇪 ${rec.f}</b></span>` : ""}${land.map(([c, a]) => `<span>${AMP_LAND[c]} ${a}</span>`).join("")}</div></div>` : ""}
+    <div class="ftg"><h4>Genauer nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">Szenen im IMDb-Leitfaden</a>` : ""}<a href="https://www.doesthedogdie.com/search?q=${encodeURIComponent(d?.original_language === "en" ? d.original_title || d.original_name || "" : d?.title || d?.name || "")}" target="_blank" rel="noopener">Does the Dog Die</a></div></div>
+    <div class="ftg"><h4>Dein Urteil</h4><div class="btnrow"><button class="small${own === 1 ? " on" : ""}" data-ampok="1" aria-pressed="${own === 1}">👍 Passt für uns</button><button class="small${own === -1 ? " on" : ""}" data-ampok="-1" aria-pressed="${own === -1}">👎 Lieber nicht</button></div></div>
+    <button class="small ampset" data-ampset>⚙ ${AMP_LV[o.lv][0]} ${AMP_LV[o.lv][1]} · Einstellen</button>`;
+}
+function ampRef() { const k = detailKey; if ($("#dAmp") && k) $("#dAmp").innerHTML = ampHTML(k); $$(".ampc").forEach(x => { x.dataset.z = ""; x.innerHTML = ""; ampScan(x); }); }
+// Angaben zu Titeln, die noch nicht offen waren (für die Gesichter auf den Postern): 1 kostenlose TMDB-Anfrage je Titel, 30 Tage gemerkt
+let ampC = store.get("su_ampc", {}), ampCT = 0; if (!ampC || typeof ampC !== "object" || Array.isArray(ampC)) ampC = {};
+async function ampGet(k, prio) {
+  const d = detailCache.get(k); if (ampGut(d?.amp)) return d.amp; const c = ampC[k]; if (ampGut(c?.r) && Date.now() - c.t < 30 * 864e5) return c.r;
+  const [t, id] = k.split(":"), r = ampRecOf(t, await once("amp" + k, () => tmdb(`/${t}/${id}`, { language: LANG, append_to_response: "keywords," + (t === "movie" ? "release_dates" : "content_ratings") }, prio)));
+  ampC[k] = { t: Date.now(), r }; clearTimeout(ampCT); ampCT = setTimeout(() => { const l = Object.entries(ampC).sort((a, b) => b[1].t - a[1].t).slice(0, 500); ampC = Object.fromEntries(l); try { store.set("su_ampc", ampC); } catch {} }, 1500); return r;
+}
+const ampKachel = it => { const o = ampO(); return o.kachel && o.wo !== "off" && (o.wo !== "fam" || ampFam(it.genres)) ? `<i class="ampc" data-ak="${it.type}:${it.id}"></i>` : ""; };
+const ampIO = new IntersectionObserver(l => l.forEach(async e => { if (!e.isIntersecting) return; const x = e.target; ampIO.unobserve(x); try { const k = x.dataset.ak, r = await ampGet(k); if (x.isConnected) x.innerHTML = ampZeigt(r) ? ampFace(ampColK(k, ampEval(r, ampLvl())), ampOk[k], " kl") : ""; } catch { x.dataset.z = ""; } }), { rootMargin: "120px" });
+function ampScan(n) { if (n.nodeType !== 1) return; const f = x => { if (x.dataset.z !== "1") { x.dataset.z = "1"; ampIO.observe(x); } }; if (n.matches(".ampc")) f(n); else if (n.firstElementChild) n.querySelectorAll(".ampc").forEach(f); }
+function ampSetHTML() {
+  const o = ampO(), lv = ampLvl(o), auf = $("#ampThemen")?.open;
+  return `<div class="help" data-ii="sum" data-ex="set">Zeigt im Titel-Fenster ein Gesicht: 🟢 nichts Auffälliges eingetragen, 🟡 ein Blick lohnt sich, 🔴 bitte vorher anschauen, ⚪ zu wenig Angaben. Einzelheiten kommen erst beim Antippen, damit Kinder sie nicht nebenbei mitlesen.</div>
+    <div class="fxst"><b>Bei welchen Titeln?</b><div class="segs amp5">${AMP_WO.map(([v, l]) => `<button class="small${o.wo === v ? " on" : ""}" data-ampwo="${v}">${l}</button>`).join("")}</div><span class="note">${{ off: "Die Ampel ist aus.", fam: "Nur bei den Genres Familie und Kinder.", f6: "Bis FSK 6, dazu alles aus Familie und Kinder.", f12: "Bis FSK 12, dazu alles aus Familie und Kinder.", all: "Bei jedem Film und jeder Serie." }[o.wo]}</span></div>
+    ${o.wo === "off" ? "" : `<div class="fxst"><b>Wie genau soll sie hinschauen?</b><div class="segs amp4">${Object.entries(AMP_LV).map(([v, l]) => `<button class="small${o.lv === v ? " on" : ""}" data-amplv="${v}">${l[0]}<br>${l[1]}</button>`).join("")}</div><span class="note">${AMP_LV[o.lv][2]}</span></div>
+    <details class="seasons" id="ampThemen"${auf ? " open" : ""}><summary>Themen einzeln einstellen (${AMP.length})</summary><div class="ampth">${AMP.map(c => { const s = lv(c[0]); return `<div><span>${c[1]} ${esc(c[2])}</span><div class="segs">${[["egal", "⚪"], ["Hinweis", "🟡"], ["Warnung", "🔴"]].map(([l, b], i) => `<button class="small${s === i ? " on" : ""}" data-ampth="${c[0]}|${i}" aria-label="${esc(c[2])}: ${l}" title="${l}">${b}</button>`).join("")}</div></div>`; }).join("")}</div><p class="note">⚪ egal · 🟡 Hinweis · 🔴 Warnung. Eine Änderung stellt auf „Eigene“.</p></details>
+    <label class="tog"><input type="checkbox" id="optAmpK"${o.kachel ? " checked" : ""}> 😊 Gesicht auch klein auf den Postern <span class="note">(Standard: aus)</span></label>
+    <div class="ampko"><b>💶 Was kostet das?</b><span>🆓 Im Titel-Fenster: keine zusätzliche Anfrage, die Angaben kommen gleich mit.</span><span>🆓 Auf den Postern: eine TMDB-Anfrage je Titel, 30 Tage gemerkt.</span><span>🍅 IMDb-Abfragen: keine.</span></div>`}`;
+}
+function renderAmpSet() { const b = $("#ampSet"); if (b) b.innerHTML = ampSetHTML(); const o = ampO(), h = $("#ampHead"); if (h) h.textContent = "· " + (o.wo === "off" ? "aus" : AMP_LV[o.lv][1]); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ampwo],[data-amplv],[data-ampth],[data-ampok],[data-ampset]"); if (!b) return; const x = b.dataset; buzz(6);
+  if (x.ampset != null) { openSettings("#secAmp"); return; }
+  if (x.ampok) { const k = detailKey, v = Number(x.ampok); if (ampOk[k] === v) delete ampOk[k]; else ampOk[k] = v; store.set("su_ampok", ampOk); ampRef(); return; }
+  if (x.ampwo) ampSetO({ wo: x.ampwo }); else if (x.amplv) ampSetO({ lv: x.amplv }); else { const [id, i] = x.ampth.split("|"), o = ampO(), l = ampLvl(o); ampSetO({ lv: "own", own: { ...Object.fromEntries(AMP.map(c => [c[0], l(c[0])])), [id]: Number(i) } }); }
+  renderAmpSet(); ampRef();
+});
+document.addEventListener("change", e => { if (e.target.id !== "optAmpK") return; ampSetO({ kachel: e.target.checked }); if (typeof loadView === "function") loadView(true); });
+document.addEventListener("toggle", e => { if (!e.target.matches?.("#dAmp > details")) return; const auf = e.target.open, k = detailKey; if (!$("#detail").open) return; if (auf) { ampOpen = k; const r = ampGut(detailCache.get(k)?.amp) || ampGut(ampC[k]?.r); if (r && !$("#ampBody").innerHTML) $("#ampBody").innerHTML = ampInner(k, r); } else if (ampOpen === k) ampOpen = null; }, true);
+document.addEventListener("close", e => { if (e.target.id === "detail") ampOpen = null; }, true);   // beim nächsten Öffnen wieder nur das Gesicht
+// 🔌 Schnittstellen auf einen Blick
+const apiHTML = () => { const n = omdbUse().n; return `<div class="apil">
+  <div><b>🎬 TMDB</b><span class="fr">🆓 ohne Tageslimit</span><p>Fast alles: Titel, Bilder, Dienste, Stichwörter, Nutzerlisten, Altersfreigaben, Inhalts-Ampel.</p></div>
+  <div><b>📚 Wikidata</b><span class="fr">🆓 ohne Schlüssel</span><p>Universen, Schauplätze, Themen, Sammelkarten.</p></div>
+  <div><b>🍅 OMDb</b><span>${getOmdb() ? `heute ${n} von 1000` : "kein Schlüssel eingetragen"}</span><p>Nur IMDb- und Tomaten-Wertung. Verbraucht wird 1 Abfrage, wenn du einen Titel öffnest, dessen Wertung noch nicht gemerkt ist, und bis zu 80 für eine Karriere-Kurve mit IMDb oder 🍅.</p></div>
+  <div><b>🐶 Does the Dog Die</b><span>nicht angeschlossen</span><p>Nur als Link in der Inhalts-Ampel und unter „Was kommt darin vor?“.</p></div></div>`; };
+
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
 // ⚡ Startdaten (Dienste, Genres) vom letzten Mal sofort nehmen, im Hintergrund auffrischen – sonst wartet jeder Start auf vier Anfragen
 const bootSlim = x => ({ results: x.results.map(p => ({ provider_id: p.provider_id, provider_name: p.provider_name, logo_path: p.logo_path, display_priority: p.display_priorities?.[REGION] ?? p.display_priority })) });
@@ -3501,7 +3665,7 @@ function cardHTML(it, info, extra = "") {
         ${it.votes ? `<span class="rating${it.vote >= 8.5 && it.votes >= 500 && (fx("top9") || kidT(it.genres)) ? " top" : ""}">★ ${dez(it.vote)}</span>` : ""}
         <div class="badges">${badgesHTML(k)}</div>
         ${hint ? `<div class="ribbon${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
-        ${dnaHTML(it)}
+        ${dnaHTML(it)}${ampKachel(it)}
       </div>
       <div class="meta">
         <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
@@ -3751,7 +3915,7 @@ function recentSave() {
 function recentPut(k, d, p) {
   const sd = { ...d, seasons: (d.seasons || []).map(({ overview, ...x }) => x) };
   if (sd.videos?.results) sd.videos = { results: sd.videos.results.slice(0, 6) };
-  delete sd.recommendations;
+  delete sd.recommendations; delete sd.keywords;
   recent[k] = { t: Date.now(), d: sd, p };
   recentSave();
 }
@@ -3770,9 +3934,9 @@ function titleDetails(type, id, prio = false) {
 }
 const fetchDetails = (type, id, prio) => tmdb(`/${type}/${id}`, {
   language: LANG,
-  append_to_response: type === "movie" ? "external_ids,release_dates,videos,watch/providers" : "external_ids,content_ratings,videos,episode_groups,watch/providers",
+  append_to_response: type === "movie" ? "external_ids,release_dates,videos,watch/providers,keywords" : "external_ids,content_ratings,videos,episode_groups,watch/providers,keywords",
   include_video_language: "de,en,null",
-}, prio).then(d => { const w = d["watch/providers"]; delete d["watch/providers"]; if (w?.results) provPut(keyOf(type, id), w); return slimDetails(d); });
+}, prio).then(d => { const w = d["watch/providers"]; delete d["watch/providers"]; if (w?.results) provPut(keyOf(type, id), w); d.amp = ampRecOf(type, d); return slimDetails(d); });
 async function titleDetails0(type, id, k, prio) {
   const d = await fetchDetails(type, id, prio);
   detailCache.set(k, d); yearFix(k, d);
@@ -4527,7 +4691,7 @@ function detailSkel(k) {
       <div class="dskel tiles"><i></i><i></i><i></i></div></div>`;
 }
 async function openDetail(type, id) {
-  detailKey = keyOf(type, id);
+  detailKey = keyOf(type, id); ampOpen = null;
   resetPosterTint();
   detailPre(type, id);
   const k0 = keyOf(type, id), it0 = itemCache.get(k0);
@@ -4696,6 +4860,7 @@ function renderDetail(type, d, prov) {
         ${trailerBtn}
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
+      ${ampBox(k)}
       <div id="trailerBox"></div>
       <div id="listBox"></div>
       <div id="gmixBox"></div>
@@ -4720,6 +4885,7 @@ function renderDetail(type, d, prov) {
       </div>
       ${state.opts.dev ? `<div class="note devids">🛠 ${esc(type)}:${d.id}${imdb ? " · " + esc(imdb) : ""}${d.external_ids?.wikidata_id ? " · " + esc(d.external_ids.wikidata_id) : ""} <button class="small" data-act="devraw">Rohdaten</button></div>` : ""}
       ${!d.recommendations || d.recommendations.results?.length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
+      ${ftHTML(keyOf(type, d.id))}
     </div>`;
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
   const nt = $("#detailBody .pthumb"); if (nt && keepThumb && keepThumb.src === nt.src) { keepThumb.title = nt.title; nt.replaceWith(keepThumb); }
@@ -4851,7 +5017,7 @@ $("#detail").addEventListener("click", e => {
   const ra = e.target.closest("[data-recall]");
   if (ra) { state.opts.recAll = ra.checked; saveOpts(); if ($("#recBox")._k === detailKey) showRecs(); return; }
   if (e.target.closest("[data-collmiss]")) { const k0 = detailKey; merkMissing($("#collBox")._parts || [], () => { if (detailKey === k0 && $("#collBox").innerHTML) showCollection(); }); return; }
-  const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card");
+  const rec = e.target.closest("#recBox .card, #collBox .card, #gmixBox .card, #ftRes .card");
   if (rec) { openDetail(rec.dataset.type, Number(rec.dataset.id)); return; }
   const ep = e.target.closest(".ep");
   if (ep) { if (epLong) { epLong = false; return; } if (!ep.disabled) toggleEp(Number(ep.dataset.s), Number(ep.dataset.e)); return; }
@@ -7039,7 +7205,7 @@ $("#catSave").addEventListener("click", () => {
 // ================= Sichern & Laden =================
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk", "su_ampok"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -7428,7 +7594,7 @@ function jwNewUrl(name) {
 }
 function loadView(reset = true) {
   if (state.view !== "watch" && state.view !== "seen") GRID_VIEW = "";   // 4.15: andere Ansicht füllt #grid
-  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
+  if (!getKey()) { state.run++; noKeyStatus(); $("#grid").innerHTML = ""; return; }
   if (reset) renderHomeNext();
   if (reset && state.view === "discover" && !state.query) gfxLine();
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
@@ -9074,7 +9240,7 @@ function exRenderForm() {
     <div class="exrow exrt"><input type="range" id="exRt" min="0" max="180" step="5" value="${EX.rt}"><b id="exRtL">${EX.rt ? `max. ${EX.rt} Min.` : "egal"}</b>
       <label class="tog"><input type="checkbox" id="exRtC"${EX.rtCheck ? " checked" : ""}> Länge prüfen</label></div>
     <h4>Vergessene Ecke</h4>
-    <div class="chips wrap">${tog("noPoster", "🖼 ohne Titelbild", "Titel, zu denen TMDB kein Poster hat")}${tog("noOv", "📝 ohne Beschreibung", "keine deutsche Beschreibung bei TMDB")}${tog("fewVotes", "🗳 kaum Stimmen", "höchstens 10 Bewertungen bei TMDB")}${tog("noAbo", "📺 in keinem Abo", "läuft in Deutschland bei keinem Abo-, Gratis- oder Werbedienst (Kauf/Leihe zählt nicht)")}${tog("noProv", "🚫 bei keinem Dienst", "in Deutschland nirgends, auch nicht zum Kaufen/Leihen")}</div>
+    <div class="chips wrap">${tog("noPoster", "🖼 ohne Titelbild", "Titel, zu denen TMDB kein Poster hat")}${tog("noOv", "📝 ohne Beschreibung", "keine deutsche Beschreibung bei TMDB")}${tog("fewVotes", "🗳 kaum Stimmen", "höchstens 10 Bewertungen bei TMDB")}${tog("amp", "🛡 ohne Rote", "blendet Titel aus, bei denen deine Inhalts-Ampel rot ist. Gelbe und graue bleiben")}${tog("noAbo", "📺 in keinem Abo", "läuft in Deutschland bei keinem Abo-, Gratis- oder Werbedienst (Kauf/Leihe zählt nicht)")}${tog("noProv", "🚫 bei keinem Dienst", "in Deutschland nirgends, auch nicht zum Kaufen/Leihen")}</div>
     ${EX.noPoster && EX.sort !== "new" ? `<p class="note">Tipp: „ohne Titelbild“ findet mit Reihenfolge „Neu“ viel mehr – frisch eingetragene Titel haben oft noch kein Poster.</p>` : ""}
     <h4>Reihenfolge</h4>
     <div class="exrow">${seg("sort", EX.sort, [["pop", "Beliebt"], ["new", "Neu"], ["old", "Alt"], ["rnd", "🎲 Zufall"]])}</div>
@@ -9160,7 +9326,7 @@ var EXRUN = null;
 const exDetCache = new Map();
 async function exDetails(t, id) {
   const k = keyOf(t, id); if (exDetCache.has(k)) return exDetCache.get(k);
-  const d = await tmdb(`/${t}/${id}`, { language: LANG, append_to_response: "watch/providers,keywords" });
+  const d = await tmdb(`/${t}/${id}`, { language: LANG, append_to_response: "watch/providers,keywords," + (t === "movie" ? "release_dates" : "content_ratings") });
   exDetCache.set(k, d); return d;
 }
 function exShuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -9230,9 +9396,10 @@ async function exCheck(it, tag, run) {
   if (EX.noOv && it.overview) return null;
   if (EX.fewVotes && it.votes > 10) return null;
   const topic = tag === "topic";
-  const need = (EX.rt && EX.rtCheck) || EX.noAbo || EX.noProv || (topic && (run.whereMine || run.and)) || tag === "ch";
+  const need = EX.amp || (EX.rt && EX.rtCheck) || EX.noAbo || EX.noProv || (topic && (run.whereMine || run.and)) || tag === "ch";
   if (!need) return { info: null, rtv: null };
   const d = await exDetails(it.type, it.id);
+  if (EX.amp && (ampOk[keyOf(it.type, it.id)] === -1 || ampOk[keyOf(it.type, it.id)] !== 1 && ampEval(ampRecOf(it.type, d), ampLvl()).col === "r")) { run.ampOut = (run.ampOut || 0) + 1; return null; }
   const de = d["watch/providers"]?.results?.[REGION] || {};
   const fl = [...new Set([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id))];
   const rb = [...new Set([...(de.rent || []), ...(de.buy || [])].map(p => p.provider_id))];
@@ -9259,6 +9426,7 @@ function exStatusText(run, busy) {
   const parts = [`${run.ok} passen`, `${run.looked} angesehen`];
   if (run.rtOut) parts.push(`${run.rtOut} zu lang (TMDB-Laufzeit stimmte nicht)`);
   if (run.rtUnk) parts.push(`${run.rtUnk} ohne Laufzeitangabe (⏱ ?)`);
+  if (run.ampOut) parts.push(`${run.ampOut} rote ausgeblendet`);
   if (src?.total != null) parts.push(`${src.total} Titel zum Thema bei Wikidata`);
   return (busy ? "Suche … " : "") + parts.join(" · ") + (!busy && run.streams.every(s => s.done) ? " · fertig, mehr gibt es nicht" : "");
 }
@@ -9668,7 +9836,7 @@ function openStrm() {
   $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmWay(!!state.opts.strmFly && !isRM()); strmMore(); iris($("#strmDlg"));
 }
 async function strmMore() {
-  if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected.length; let got = [];
+  if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected?.length; let got = [];
   try {
     for (let n = 0; n < 5 && got.length < 6; n++) {
       const t = Math.random() < .62 ? "movie" : "tv", key = t + mine, max = Math.min(60, ST.pages[key] || 1), page = 1 + Math.floor(Math.random() * max);
@@ -10554,6 +10722,93 @@ $("#scaleDlg").addEventListener("click", e => {
     swRender(); return;
   }
   if ((b = q("[data-swp]"))) { const i = Number(b.dataset.swp); swDecide(i ? 0 : 1); buzz(12); $("#scaleBody .sw").classList.add(i ? "tr" : "tl"); SW.busy = true; setTimeout(() => { SW.busy = false; if ($("#scaleDlg").open) swRender(); }, isRM() ? 150 : 620); }
+});
+
+// ===== v4.45: 🏷 Was kommt darin vor? (unten im Titel-Fenster, lädt erst beim Aufklappen) =====
+// TMDB-Stichwörter (1 Anfrage) + Wikidata-Merkmale (1 Anfrage) + auf Wunsch TMDB-Nutzerlisten (bis 5 Anfragen). Kostet keine OMDb-Abfragen.
+const FT_DE = Object.fromEntries(`based on novel or book=📖 Nach einem Buch|based on young adult novel=📖 Nach einem Jugendbuch|based on children's book=📖 Nach einem Kinderbuch|based on short story=📖 Nach einer Kurzgeschichte|based on light novel=📖 Nach einer Light Novel|based on manga=📖 Nach einem Manga|based on comic=💬 Nach einem Comic|based on video game=🎮 Nach einem Videospiel|based on movie=🎬 Nach einem Film|based on tv series=📺 Nach einer Serie|based on fairy tale=🏰 Nach einem Märchen|based on play or musical=🎭 Nach einem Bühnenstück|sequel=🔢 Fortsetzung|prequel=🔢 Vorgeschichte|spin off=🔢 Ableger|remake=🔁 Neuverfilmung|reboot=🔁 Neustart|miniseries=📺 Miniserie|anthology=📚 Einzelgeschichten|origin story=🌱 Entstehungsgeschichte|aftercreditsstinger=🎞 Szene nach dem Abspann|duringcreditsstinger=🎞 Szene im Abspann|woman director=🎬 Regisseurin|black and white=⬛ Schwarz-Weiß|3d animation=🧊 3D-Animation|hand drawn animation=✏️ Handgezeichnet|stop motion=🧸 Stop-Motion|live action and animation=🎨 Real & gezeichnet|adult animation=🎨 Animation für Erwachsene|motion capture=🎞 Motion Capture|independent film=🎬 Independentfilm|nonlinear timeline=🧩 Nicht der Reihe nach erzählt|multiple perspectives=👀 Mehrere Sichtweisen|flashback=⏪ Rückblenden|breaking the fourth wall=🗣 Spricht mit dem Publikum|time skip=⏩ Zeitsprung|anime=🎌 Anime|cartoon=🎨 Zeichentrick|shounen=🎌 Shōnen|shoujo=🎌 Shōjo|seinen=🎌 Seinen|slice of life=☕ Alltagsgeschichten|sitcom=😄 Sitcom|telenovela=📺 Telenovela|police procedural=🚓 Ermittlerserie|supernatural=👻 Übernatürliches|supernatural power=✨ Übernatürliche Kräfte|super power=✨ Superkräfte|superhuman abilities=✨ Superkräfte|paranormal=👻 Paranormales|paranormal phenomena=👻 Paranormales|paranormal investigation=👻 Geisterjagd|supernatural horror=👻 Übernatürlicher Horror|psychological horror=🧠 Psychohorror|body horror=🧬 Körperhorror|folk horror=🌾 Folk-Horror|gothic horror=🏰 Schauergeschichte|survival horror=🏕 Überlebenshorror|sci-fi horror=👽 Sci-Fi-Horror|creature=👹 Kreaturen|beast=👹 Bestie|giant monster=🦖 Riesenmonster|kaiju=🦖 Riesenmonster|villain=🦹 Schurke|super villain=🦹 Superschurke|female villain=🦹 Schurkin|hero=🦸 Held|anti hero=🦸 Antiheld|teen superhero=🦸 Jugendlicher Superheld|masked superhero=🦸 Maskierter Held|child hero=🦸 Kind als Held|vigilante=🦸 Selbstjustiz|secret identity=🎭 Geheime Identität|good versus evil=⚔️ Gut gegen Böse|saving the world=🌍 Die Welt retten|end of the world=🌍 Weltende|female protagonist=👩 Weibliche Hauptfigur|strong woman=👩 Starke Frau|murder=🔪 Mord|murder investigation=🔎 Mordermittlung|murderer=🔪 Mörder|investigation=🔎 Ermittlung|crime investigation=🔎 Ermittlung|criminal investigation=🔎 Ermittlung|police detective=🔎 Kommissar|police officer=🚓 Polizisten|sheriff=🚓 Sheriff|fbi=🕶 FBI|fbi agent=🕶 FBI-Agenten|criminal=🎩 Verbrecher|corruption=💰 Korruption|blackmail=✉️ Erpressung|missing person=🚨 Vermisst|missing child=🚨 Vermisstes Kind|disappearance=🚨 Verschwunden|home invasion=🚪 Überfall zu Hause|on the run=🏃 Auf der Flucht|escape=🏃 Flucht|trapped=🚪 Eingesperrt|hostage=🚨 Geiselnahme|secret=🤫 Geheimnis|secret organization=🤫 Geheimbund|betrayal=🗡 Verrat|manipulation=🧠 Manipulation|mind game=🧠 Psychospiel|obsession=🧠 Besessenheit|paranoia=🧠 Verfolgungswahn|psychopath=🧠 Psychopath|narcissism=🧠 Narzissmus|split personality=🧠 Gespaltene Persönlichkeit|memory loss=🧠 Gedächtnisverlust|short-term memory loss=🧠 Kurzzeitgedächtnis|doppelgänger=👥 Doppelgänger|dual identity=👥 Doppelleben|twins=👥 Zwillinge|friends=🤝 Freunde|best friend=🤝 Beste Freunde|childhood friends=🤝 Freunde aus der Kindheit|female friendship=🤝 Freundinnen|group of friends=🤝 Freundeskreis|found family=🤝 Wahlfamilie|teamwork=🤝 Teamwork|bromance=🤝 Männerfreundschaft|rivalry=🥊 Rivalen|competition=🥊 Wettkampf|tournament=🥊 Turnier|love=❤️ Liebe|romance=❤️ Romantik|teenage romance=❤️ Junge Liebe|unrequited love=💔 Unerwiderte Liebe|infidelity=💔 Untreue|jealousy=💔 Eifersucht|marriage=💍 Ehe|husband wife relationship=💍 Ehepaar|pregnancy=🤰 Schwangerschaft|gay theme=🏳️‍🌈 Schwul|lesbian relationship=🏳️‍🌈 Lesbisch|boys' love (bl)=🏳️‍🌈 Boys’ Love|lgbt child=🏳️‍🌈 Queeres Kind|family relationships=👪 Familie|family conflict=👪 Familienstreit|parent child relationship=👪 Eltern & Kind|mother son relationship=👪 Mutter & Sohn|father daughter relationship=👪 Vater & Tochter|father son reunion=👪 Vater & Sohn finden sich|protective father=👪 Beschützender Vater|sibling relationship=👪 Geschwister|brother brother relationship=👪 Brüder|brother sister relationship=👪 Bruder & Schwester|single mother=👪 Alleinerziehende Mutter|daughter=👪 Tochter|orphan=🧒 Waisenkind|kids=🧒 Kinder|childhood=🧒 Kindheit|teenage girl=👧 Mädchen im Teenageralter|teenage boy=👦 Junge im Teenageralter|young adult=🌱 Junge Erwachsene|school=🎒 Schule|school life=🎒 Schulalltag|elementary school=🎒 Grundschule|japanese high school=🎒 Japanische Oberschule|high school student=🎒 Oberschüler|college student=🎓 Studierende|teacher=🍎 Lehrkräfte|high school teacher=🍎 Lehrer an der Oberschule|teacher student relationship=🍎 Lehrkraft & Schüler|death=🕯 Tod|dying and death=🕯 Sterben|loss of loved one=🕯 Verlust eines Menschen|death of father=🕯 Tod des Vaters|death of mother=🕯 Tod der Mutter|redemption=🕊 Wiedergutmachung|sacrifice=🕊 Opfer bringen|self-discovery=🧭 Selbstfindung|destiny=🌟 Schicksal|quest=🗺 Suche|mission=🎯 Mission|rescue=🛟 Rettung|rescue mission=🛟 Rettungseinsatz|journey=🧳 Reise|travel=🧳 Reisen|expedition=🧭 Expedition|race against time=⏱ Wettlauf gegen die Zeit|fantasy world=🧝 Fantasiewelt|dark fantasy=🧝 Düstere Fantasy|high fantasy=🧝 High Fantasy|urban fantasy=🧝 Fantasy in der Stadt|teen fantasy=🧝 Jugend-Fantasy|elves=🧝 Elben & Elfen|dwarf=🧔 Zwerge|troll=🧌 Trolle|fairy=🧚 Feen|angel=😇 Engel|god=⚡ Götter|spirit=👻 Geistwesen|evil spirit=👻 Böser Geist|vengeful ghost=👻 Rachegeist|possession=😈 Besessen|demonic possession=😈 Von Dämonen besessen|curse=🪄 Fluch|witchcraft=🧙 Hexerei|school of witchcraft=🧙 Zauberschule|black magic=🧙 Schwarze Magie|occult=🔮 Okkultes|premonition=🔮 Vorahnung|magical girl=✨ Magical Girl|magical creature=🦄 Fabelwesen|youkai=👺 Yōkai|transformation=🦋 Verwandlung|shapeshifting=🦋 Gestaltwandler|immortality=♾ Unsterblich|reincarnation=🔄 Wiedergeburt|parallel world=🪞 Parallelwelt|alternative reality=🪞 Andere Wirklichkeit|mythology=🏛 Mythologie|norse mythology=🏛 Nordische Sagen|greek mythology=🏛 Griechische Sagen|japanese mythology=🏛 Japanische Sagen|vampire hunter (slayer)=🧛 Vampirjäger|dracula=🧛 Dracula|zombie apocalypse=🧟 Zombie-Apokalypse|plague=🦠 Seuche|infection=🦠 Ansteckung|mutation=🧬 Mutation|genetic mutation=🧬 Mutation|experiment=🧪 Experiment|technology=💡 Technik|future=🚀 Zukunft|spaceship=🚀 Raumschiff|space battle=🚀 Weltraumschlacht|alien planet=🪐 Fremder Planet|alien life-form=👽 Außerirdisches Leben|cyborg=🤖 Cyborgs|giant robot=🤖 Riesenroboter|steampunk=⚙️ Steampunk|animals=🐾 Tiere|pets=🐾 Haustiere|horse=🐴 Pferde|lion=🦁 Löwen|fish=🐟 Fische|talking cat=🐱 Sprechende Katze|cartoon cat=🐱 Zeichentrickkatze|animal horror=🐾 Tierhorror|toy comes to life=🧸 Lebendiges Spielzeug|doll=🪆 Puppen|circus=🎪 Zirkus|amusement park=🎡 Freizeitpark|restaurant=🍽 Restaurant|office=🏢 Büro|farm=🚜 Bauernhof|village=🏘 Dorf|castle=🏰 Burg & Schloss|forest=🌲 Wald|woods=🌲 Wald|island=🏝 Insel|beach=🏖 Strand|sea=🌊 Meer|boat=⛵ Boot|ship=🚢 Schiff|harbor=⚓ Hafen|underwater=🌊 Unter Wasser|snow=❄️ Schnee|winter=❄️ Winter|nature=🌿 Natur|prehistory=🦴 Urzeit|holiday=🎉 Feiertage|santa claus=🎅 Weihnachtsmann|game=🎲 Spiel|death game=🎲 Tödliches Spiel|death match=🎲 Kampf auf Leben und Tod|treasure=💎 Schatz|money=💰 Geld|power=👑 Macht|ambition=📈 Ehrgeiz|celebrity=⭐ Berühmtheit|singer=🎤 Gesang|singing=🎤 Gesang|priest=⛪ Priester|religion=⛪ Religion|nurse=🩺 Pflegekräfte|psychologist=🧠 Psychologe|king=👑 König|emperor=👑 Kaiser|prince=👑 Prinz|sword=⚔️ Schwerter|sword fight=⚔️ Schwertkampf|swordplay=⚔️ Schwertkampf|katana=⚔️ Katana|ronin=⚔️ Rōnin|warrior=⚔️ Krieger|battle=⚔️ Schlacht|combat=⚔️ Kampf|fight=🥊 Kampf|fighting=🥊 Kampf|martial artist=🥋 Kampfkünstler|one man army=💪 Einer gegen alle|training=💪 Training|gunfight=🔫 Schießerei|gun=🔫 Schusswaffen|knife=🔪 Messer|army=🎖 Armee|military=🎖 Militär|mercenary=🎖 Söldner|rebellion=✊ Aufstand|rebel=✊ Rebellen|political intrigue=🏛 Politische Intrigen|historical=🕰 Historisch|historical drama=🕰 Historiendrama|historical fiction=🕰 Historischer Roman|jidaigeki=🏯 Jidaigeki|feudal japan=🏯 Altes Japan|edo period=🏯 Edo-Zeit|great depression=🕰 Weltwirtschaftskrise|social commentary=⚖️ Gesellschaftskritik|social satire=🎭 Gesellschaftssatire|slapstick comedy=🤡 Slapstick|adult humor=😏 Derber Humor|surrealism=🌀 Surreal|philosophy=💭 Philosophie|symbolism=💭 Symbolik|nightmare=💭 Albträume|fish out of water=🐟 Fremd am Platz|drastic change of life=🔀 Leben auf den Kopf gestellt|new york city=🗽 New York|manhattan, new york city=🗽 Manhattan|los angeles, california=🌴 Los Angeles|san francisco, california=🌉 San Francisco|california=🌴 Kalifornien|chicago, illinois=🏙 Chicago|washington dc, usa=🏛 Washington|new mexico=🏜 New Mexico|new jersey=🏙 New Jersey|london, england=🇬🇧 London|paris, france=🇫🇷 Paris|berlin, germany=🇩🇪 Berlin|germany=🇩🇪 Deutschland|italy=🇮🇹 Italien|japan=🇯🇵 Japan|tokyo, japan=🗼 Tokio|sydney, australia=🇦🇺 Sydney|great barrier reef=🐠 Great Barrier Reef|africa=🌍 Afrika|marvel cinematic universe (mcu)=🦸 Marvel-Filmwelt|19th century=🕰 19. Jahrhundert|dual personality=🧠 Gespaltene Persönlichkeit|support group=🫂 Selbsthilfegruppe|nihilism=💭 Nihilismus|insomnia=🌙 Schlaflosigkeit|masculinity=🧔 Männlichkeit|social class=⚖️ Soziale Schichten|unemployment=💼 Arbeitslos|tutor=🍎 Nachhilfe|basement=🚪 Keller|outlaw=🤠 Gesetzlose|criminal lawyer=⚖️ Strafverteidiger|dea agent=🕶 Drogenfahnder|adventurer=🗺 Abenteurer|adventure=🗺 Abenteuer|liberation=🕊 Befreiung`.split("|").map(x => x.split("=")));
+// eingetragene Hinweise, die manche lieber vorher wissen
+const FT_WARN = Object.fromEntries(`gore=🩸 Sehr blutig|blood=🩸 Blut|blood splatter=🩸 Sehr blutig|violence=👊 Gewalt|graphic violence=👊 Drastische Gewalt|extreme violence=👊 Extreme Gewalt|torture=⛓ Folter|sadism=⛓ Sadismus|mutilation=🩸 Verstümmelung|dismemberment=🩸 Verstümmelung|decapitation=🩸 Enthauptung|massacre=🩸 Massaker|cannibal=🍖 Kannibalismus|cannibalism=🍖 Kannibalismus|corpse=⚰️ Leichen|rape=⚠️ Vergewaltigung|sexual abuse=⚠️ Sexueller Missbrauch|sexual assault=⚠️ Sexuelle Gewalt|sexual violence=⚠️ Sexuelle Gewalt|child sexual abuse=⚠️ Missbrauch von Kindern|child abuse=⚠️ Kindesmisshandlung|child murder=⚠️ Kindermord|child death=🕯 Tod eines Kindes|death of child=🕯 Tod eines Kindes|death of a child=🕯 Tod eines Kindes|domestic violence=⚠️ Häusliche Gewalt|domestic abuse=⚠️ Häusliche Gewalt|suicide=⚠️ Suizid|suicidal=⚠️ Suizid|suicide attempt=⚠️ Suizidversuch|self-harm=⚠️ Selbstverletzung|self mutilation=⚠️ Selbstverletzung|self-destruction=⚠️ Selbstzerstörung|self destructiveness=⚠️ Selbstzerstörung|depression=🌧 Depression|post-traumatic stress disorder (ptsd)=🌧 Trauma|trauma=🌧 Trauma|eating disorder=⚠️ Essstörung|anorexia=⚠️ Essstörung|bullying=⚠️ Mobbing|racism=⚠️ Rassismus|homophobia=⚠️ Homofeindlichkeit|abuse=⚠️ Misshandlung|drugs=💊 Drogen|drug abuse=💊 Drogenmissbrauch|drug addiction=💊 Drogensucht|drug use=💊 Drogenkonsum|heroin=💊 Heroin|cocaine=💊 Kokain|crystal meth=💊 Crystal Meth|methamphetamine=💊 Crystal Meth|alcoholism=🍺 Alkoholsucht|alcoholic=🍺 Alkoholsucht|alcohol=🍺 Alkohol|smoking=🚬 Rauchen|cancer=🕯 Krebs|animal death=🐾 Tier stirbt|death of pet=🐾 Haustier stirbt|dog death=🐶 Hund stirbt|death of dog=🐶 Hund stirbt|dead dog=🐶 Hund stirbt|dead animal=🐾 Totes Tier|animal cruelty=🐾 Tierquälerei|animal abuse=🐾 Tierquälerei|cruelty to animals=🐾 Tierquälerei|killer animal=🐾 Tier greift an|spider=🕷 Spinnen|giant spider=🕷 Riesenspinne|spiders=🕷 Spinnen|snake=🐍 Schlangen|snakes=🐍 Schlangen|insect=🪲 Insekten|insects=🪲 Insekten|clown=🤡 Clowns|killer clown=🤡 Horrorclown|killer doll=🪆 Mörderpuppe|nudity=🔞 Nacktheit|female nudity=🔞 Nacktheit|male nudity=🔞 Nacktheit|sex=🔞 Sex|ecchi=🔞 Ecchi|claustrophobia=🚪 Enge Räume|claustrophobic=🚪 Enge Räume|drowning=🌊 Ertrinken|plane crash=✈️ Flugzeugabsturz|car accident=🚗 Autounfall|school shooting=⚠️ Amoklauf`.split("|").map(x => x.split("=")));
+const FT_MOOD = Object.fromEntries("amused=amüsiert|intense=intensiv|hilarious=urkomisch|admiring=bewundernd|suspenseful=spannend|enthusiastic=begeistert|bold=kühn|dramatic=dramatisch|absurd=absurd|excited=aufgeregt|complex=komplex|whimsical=verspielt|hopeful=hoffnungsvoll|awestruck=staunend|psychological=psychologisch|philosophical=philosophisch|ambiguous=mehrdeutig|inspirational=inspirierend|depressing=bedrückend|sentimental=gefühlvoll|witty=geistreich|cheerful=fröhlich|adoring=liebevoll|joyful=freudig|joyous=freudig|exhilarated=berauschend|aggressive=aggressiv|lighthearted=unbeschwert|frightened=verängstigt|wonder=voller Wunder|mysterious=geheimnisvoll|tense=angespannt|comforting=tröstlich|nostalgic=nostalgisch|compassionate=mitfühlend|introspective=nachdenklich|anxious=beklemmend|playful=verspielt|vibrant=lebendig|dreary=trist|distressing=verstörend|dark=düster|optimistic=optimistisch|empathetic=einfühlsam|romantic=romantisch|critical=kritisch|sympathetic=mitfühlend|appreciative=wertschätzend|sincere=aufrichtig|tragic=tragisch|tragedy=Tragödie|enchant=bezaubernd|complicated=verwickelt|reflective=besinnlich|thoughtful=nachdenklich|shocking=schockierend|powerful=kraftvoll|angst=voller Angst|melancholy=melancholisch|audacious=wagemutig|exciting=aufregend|satirical=satirisch|sinister=unheilvoll|evil=böse|intimate=intim|macabre=makaber|disturbed=verstört|horrified=entsetzt|bewildered=verwirrend|angry=wütend|baffled=verblüfft|cautionary=warnend|euphoric=euphorisch|foreboding=unheilvoll|depressed=niedergeschlagen|melodramatic=melodramatisch|irreverent=respektlos|somber=ernst|curious=neugierig|offbeat=schräg|defiant=trotzig|meditative=meditativ|grim=grimmig|grimdark=sehr düster|informative=informativ|assertive=bestimmt|gentle=sanft|earnest=ernsthaft|commanding=eindringlich|ominous=bedrohlich|calm=ruhig|cerebral=verkopft|sadness=traurig|desperate=verzweifelt|grand=großartig|ambivalent=zwiespältig|imaginative=fantasievoll|loving=liebevoll|wistful=wehmütig|harsh=hart|frantic=hektisch|cliché=klischeehaft|candid=offen|speculative=spekulativ|celebratory=feierlich|suspense=Spannung|hard=hart|gothic=schaurig|fear=Angst|antagonistic=feindselig|affectation=gekünstelt".split("|").map(x => x.split("=")));
+const FT_KIND = /^(based on|sequel|prequel|spin off|remake|reboot|miniseries|anthology|aftercredits|duringcredits|woman director|black and white|3d anim|hand drawn|stop motion|live action|adult animation|motion capture|independent|nonlinear|multiple persp|flashback|breaking the fourth|anime$|cartoon$|sho?u|seinen|slice of life|sitcom|telenovela|short film|original net|cult film|pixar|cgi)/i;
+const FT_WD = [["P921", "Handelt von"], ["P6962", "Motive"], ["P180", "Zeigt"], ["P840", "Spielt in"], ["P136", "Genre genauer"], ["P144", "Basiert auf"], ["P941", "Inspiriert von"], ["P1434", "Gehört zur Welt"], ["P915", "Gedreht in"], ["P674", "Figuren"]];
+const ftCache = new Map(), ftKeys = new Map(); let FT = { k: null };
+const ftDe = n => { const l = String(n || "").trim().toLowerCase(); return FT_WARN[l] || FT_DE[l] || kwDe(l) || FT_MOOD[l] || n; };
+const ftGrp = n => { const l = String(n).trim().toLowerCase(); return FT_WARN[l] ? "w" : FT_MOOD[l] ? "m" : FT_KIND.test(l) ? "k" : "h"; };
+function ftState(k) { if (FT.k !== k) FT = { k, open: false, sel: [], and: true, mine: false, more: {}, res: "", st: "", run: 0 }; return FT; }
+async function ftLoad(k) {   // beide Quellen getrennt, was zuerst da ist, wird gezeigt
+  let c = ftCache.get(k); if (c && !c.err) return; const [t, id] = k.split(":"); c = { kw: null, wd: null }; ftCache.set(k, c); const da = () => { if (FT.k === k) ftPaint(); };
+  const da0 = detailCache.get(k)?.keywords, a = (da0 ? Promise.resolve(da0) : tmdb(`/${t}/${id}/keywords`, {}, true)).then(r => { c.kw = kwList({ keywords: r }).length ? kwList({ keywords: r }) : r.keywords || r.results || []; }).catch(() => { c.kw = []; c.err = c.ekw = true; }).then(da);
+  const b = wdSparql(`SELECT ?p ?v ?vLabel WHERE { ?f wdt:${t === "tv" ? "P4983" : "P4947"} "${Number(id)}" . VALUES (?p ?d) { ${FT_WD.map(([p]) => `("${p}" wdt:${p})`).join(" ")} } ?f ?d ?v . FILTER(isIRI(?v)) SERVICE wikibase:label { bd:serviceParam wikibase:language "de,en". } } LIMIT 200`)
+    .then(r => { const seenQ = new Set(); c.wd = r.map(x => ({ p: x.p.value, q: x.v.value.split("/").pop(), n: x.vLabel?.value || "" })).filter(x => /^Q\d+$/.test(x.q) && x.n && !/^Q\d+$/.test(x.n) && !seenQ.has(x.p + x.q) && seenQ.add(x.p + x.q)); }).catch(() => { c.wd = []; c.err = c.ewd = true; }).then(da);
+  await Promise.all([a, b]);
+}
+const ftOn = x => FT.sel.some(s => s.key === x);
+const ftChip = (key, n, title = "") => `<button class="small${ftOn(key) ? " on" : ""}" data-ftc="${esc(key)}" data-n="${esc(n)}" aria-pressed="${ftOn(key)}"${title ? ` title="${esc(title)}"` : ""}>${esc(n)}</button>`;
+function ftSec(id, name, l, max, note = "") {   // l: [key, Name, Originalname]
+  if (!l.length) return ""; const alle = FT.more[id] || l.length <= max + 2, z = alle ? l : l.filter((x, i) => i < max || ftOn(x[0]));
+  return `<div class="ftg"><h4>${name}${note}</h4><div class="chips wrap">${z.map(x => ftChip(...x)).join("")}${alle ? "" : `<button class="small ftm" data-ftmore="${id}">+ ${l.length - z.length}</button>`}</div></div>`;
+}
+function ftInner(k) {
+  const c = ftCache.get(k), s = FT, d = detailCache.get(k), imdb = d?.external_ids?.imdb_id || d?.imdb_id; if (!c) return `<div class="help">Lade …</div>`;
+  const g = { h: [], w: [], k: [], m: [] }, gibts = new Set(); (c.kw || []).forEach(x => { const n = ftDe(x.name), a = ftGrp(x.name); if (gibts.has(n)) return; gibts.add(n); g[a].push(["t" + x.id, n, n === x.name ? "" : x.name]); });
+  g.h.sort((a, b) => !!b[2] - !!a[2]);   // übersetzte zuerst
+  const wd = FT_WD.map(([p, n]) => ftSec(p, n, (c.wd || []).filter(x => x.p === p).map(x => [p + x.q, x.n]), 5)).join(""), leer = c.kw && c.wd && !c.kw.length && !c.wd.length, stoe = s.sel.length && s.sel.every(x => /^(t|P921)/.test(x.key)) && (s.sel.length === 1 || !s.and);
+  return `<div class="help" data-ii="sum" data-ex="detail">Merkmale antippen, dann erscheinen unten andere Filme und Serien, die sie auch haben. Kostet nichts: Stichwörter kommen von TMDB, der Rest von Wikidata. Beides tragen Nutzer von Hand ein, es kann also etwas fehlen.</div>
+    ${c.kw ? ftSec("h", "Handlung &amp; Themen", g.h, 7) + ftSec("w", "Gut zu wissen", g.w, 8, ` <span class="note">nur Eingetragenes, ohne Gewähr</span>`) + ftSec("m", "Stimmung", g.m, 5) + ftSec("k", "Machart", g.k, 5) : `<div class="note">TMDB lädt …</div>`}${c.wd ? wd : `<div class="note">Wikidata lädt …</div>`}
+    ${leer ? `<div class="help">${c.err ? "Gerade nicht erreichbar, bitte später nochmal aufklappen." : "Für diesen Titel hat noch niemand Merkmale eingetragen."}</div>` : c.ekw || c.ewd ? `<div class="note">${c.ekw ? "TMDB" : "Wikidata"} war gerade nicht erreichbar.</div>` : ""}
+    <div class="ftg"><h4>Listen von Nutzern</h4>${c.li ? c.li.length ? `<div class="ftl">${c.li.map(x => `<button data-ftli="${x.id}" class="${s.li === x.id ? "on" : ""}"><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></button>`).join("")}</div>` : `<div class="note">Keine passende Themenliste gefunden, nur Sammlungen wie „Gesehen“.</div>` : `<button class="small" data-ftlists>📋 In welchen Listen steht der Titel?</button>`}</div>
+    <div class="ftg"><h4>Mehr nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/keywords/" target="_blank" rel="noopener">IMDb-Stichwörter</a><a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">IMDb-Leitfaden für Eltern</a>` : ""}<a href="https://www.doesthedogdie.com/search?q=${encodeURIComponent(d?.original_language === "en" ? d.original_title || d.original_name || "" : d?.title || d?.name || "")}" target="_blank" rel="noopener">Stirbt der Hund?</a></div></div>
+    ${s.sel.length || s.li ? `<div class="ftres"><div class="ftb"><b>${s.li ? "📋 " + esc(c.li?.find(x => x.id === s.li)?.name || "Liste") : s.sel.map(x => esc(x.n)).join(s.and ? " + " : " oder ")}</b><div class="btnrow">${s.sel.length > 1 ? `<button class="small" data-ftand>${s.and ? "Alles davon" : "Eins davon"} ⇄</button>` : ""}<button class="small${s.mine ? " on" : ""}" data-ftmine aria-pressed="${s.mine}">Auf meinen Diensten</button>${stoe ? `<button class="small" data-ftex>🧪 In Stöbern</button>` : ""}<button class="small" data-ftx>✕ Leeren</button></div></div><div class="help" id="ftSt">${esc(s.st)}</div><div class="grid mini" id="ftRes">${s.res}</div>${s.next ? `<button class="small" data-ftnext style="width:100%;margin-top:8px">Mehr zeigen</button>` : ""}</div>` : ""}`;
+}
+const ftHTML = k => { const s = ftState(k); return `<details class="seasons" id="dFeat"${s.open ? " open" : ""}><summary>🏷 Was kommt darin vor?</summary><div id="ftBody">${s.open ? ftInner(k) : ""}</div></details>`; };
+function ftPaint() { const b = $("#ftBody"); if (b && FT.open && FT.k === detailKey) { b.innerHTML = ftInner(FT.k); } }
+// --- Suche: gleiche Merkmale ---
+async function ftWdKeys(sel, and) {   // Titel mit diesen Wikidata-Aussagen, bekannteste zuerst
+  const key = (and ? "&" : "|") + sel.map(s => s.key).sort().join(); if (ftKeys.has(key)) return ftKeys.get(key);
+  const f = sel.map(s => { const [, p, q] = /^(P\d+)(Q\d+)$/.exec(s.key); return `?i wdt:${p} wd:${q} .`; });
+  const r = await wdSparql(`SELECT ?tm ?tt (MAX(?l) AS ?n) WHERE { ${and ? f.join(" ") : f.map(x => `{ ${x} }`).join(" UNION ")} OPTIONAL { ?i wdt:P4947 ?tm } OPTIONAL { ?i wdt:P4983 ?tt } FILTER(BOUND(?tm) || BOUND(?tt)) ?i wikibase:sitelinks ?l . } GROUP BY ?tm ?tt ORDER BY DESC(?n) LIMIT 400`);
+  const l = [...new Set(r.map(b => b.tm ? "movie:" + b.tm.value : "tv:" + b.tt.value))].filter(x => /^(movie|tv):\d+$/.test(x)); ftKeys.set(key, l); return l;
+}
+const ftHin = p => { const s = FT, r = s.run; Promise.resolve(p).then(() => { if (FT === s && s.run === r && FT.k === detailKey) $("#ftBody .ftres")?.scrollIntoView({ behavior: isRM() ? "auto" : "smooth", block: "start" }); }); };   // erst wenn die Treffer da sind
+const ftMine = info => !!info && info.ids.some(id => state.selected.includes(id));
+async function ftSearch(neu = true) {
+  const s = FT, run = ++s.run, k = s.k, weg = () => FT !== s || run !== s.run; if (neu) { s.res = ""; s.page = 0; s.n = 0; s.hab = new Set([k]); s.tot = null; } s.next = false; s.st = "Suche …"; ftPaint();
+  const kw = s.sel.filter(x => x.key[0] === "t").map(x => x.key.slice(1)), wd = s.sel.filter(x => x.key[0] === "P"); let html = "", n = 0, mehr = true;
+  try {
+    for (let i = 0; i < 4 && n < 9 && mehr; i++) {
+      s.page++; const p = s.page; let its = []; mehr = false;
+      if (s.li) { const r = await tmdb(`/list/${s.li}`, { language: LANG, page: p }, true), alle = (r.items || []).map(x => norm(x, x.title ? "movie" : "tv")); if (r.total_pages > 1) { its = alle; mehr = p < r.total_pages; } else { its = alle.slice((p - 1) * 20, p * 20); mehr = alle.length > p * 20; } s.tot ??= `${r.item_count || alle.length} Titel in der Liste`; }
+      else {
+        if (kw.length && !(wd.length && s.and)) { const rs = await Promise.all(["movie", "tv"].map(t => tmdb("/discover/" + t, { language: LANG, include_adult: false, sort_by: "vote_count.desc", with_keywords: kw.join(s.and ? "," : "|"), page: p, ...(s.mine ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) })));
+          its = rs.flatMap((r, j) => (r.results || []).map(x => norm(x, j ? "tv" : "movie"))).sort((a, b) => b.votes - a.votes); mehr = rs.some(r => p < Math.min(500, r.total_pages || 0)); if (!wd.length) s.tot ??= `${plural(rs[0].total_results || 0, "Film", "Filme")} · ${plural(rs[1].total_results || 0, "Serie", "Serien")}`; }
+        if (wd.length) { const l = await ftWdKeys(wd, s.and), ks = l.slice((p - 1) * 20, p * 20), ds = await pool(ks, 6, async x => { const [t, id] = x.split(":"), d = await exDetails(t, Number(id)); if (s.and && kw.length && !kw.every(y => kwList(d).some(z => String(z.id) === y))) return null; return norm(d, t); }); its.push(...ds.filter(Boolean)); mehr ||= l.length > p * 20; if (!kw.length) s.tot ??= l.length >= 400 ? "über 400 Titel" : plural(l.length, "Titel", "Titel"); }
+      }
+      if (weg()) return; its = its.filter(x => { const q = keyOf(x.type, x.id); return x.title && !s.hab.has(q) && s.hab.add(q); });
+      const inf = await pool(its, 8, x => titleProviders(x.type, x.id).catch(() => null)); if (weg()) return;
+      its.forEach((x, j) => { if (s.mine && !ftMine(inf[j])) return; html += cardHTML(x, inf[j]); n++; });
+    }
+    s.res += html; s.n += n; s.next = mehr; s.st = s.n ? `${s.n} gezeigt${s.tot ? " · " + s.tot : ""}${s.mine ? " · nur auf deinen Diensten" : ""}` : `Sonst nichts gefunden${s.sel.length > 1 && s.and ? ". Tipp: „Alles davon“ antippen und auf „Eins davon“ stellen" : s.mine ? " auf deinen Diensten" : ""}`;
+  } catch (e) { if (weg()) return; s.page = Math.max(0, s.page - 1); s.next = !!s.res; s.st = errorText(e); }
+  ftPaint();
+}
+// --- Listen, in denen der Titel steht (öffentliche TMDB-Listen). Reine Merklisten und Riesensammlungen fallen weg ---
+const FT_LMUELL = /watch|\bseen\b|gesehen|geschaut|merk|to see|\bmy\b|\bmeine?\b|\bmis?\b|collection|sammlung|library|plex|jellyfin|emby|kodi|radarr|sonarr|download|dubbed|audio|backup|sync|import|export|scratch|save|fehlend|kaufen|owned|dvd|blu.?ray|\b4k\b|netflix|amazon|prime|disney|hbo|popular|limelight|nuvio/i;
+const FT_LGUT = /best|beste|\btop\b|great|gute|tipp|must|muss|oscar|academy|award|preis|palme|cannes|berlinale|venice|bafta|festival|criterion|letterboxd|imdb|acclaimed|kritik|critic|editor|hidden|gem|geheim|perle|cult|kult|classic|klassik|masterpiece|meister|essential|twist|mind|weird|disturb|dark|slow|cozy|feel|comfort|sad|cry|thriller|horror|crime|krimi|mystery|sci.?fi|fantasy|anime|animat|drama|com[eé]d|komöd|roman|liebe|love|family|famil|kinder|kids|western|war\b|krieg|heist|space|time travel|zeitreise|psycholog|philosoph|satire|class|social|queer|lgbt|women|frauen|korea|japan|asia|french|franz|europ|german|deutsch|nordic|scandi|direct|regie|century|jahrhundert|\b(19|20)\d0e?'?s\b|\b\d0er|halloween|christmas|weihnacht|summer|sommer|winter|rainy|book|buch|true stor|wahre|spoiler|underrated|unterschätzt|recommend|empfehl/i;
+async function ftLists(k) {
+  const c = ftCache.get(k), [t, id] = k.split(":"); const l = (page, language) => tmdb(`/${t}/${id}/lists`, { language, page }, true), r = await Promise.all([l(1, "en-US"), ...[2, 3, 4].map(p => l(p, "en-US").catch(() => ({}))), l(1, LANG).catch(() => ({}))]);   // de-DE liefert nur deutsche Listen, en-US alle
+  const da = new Set(), pkt = x => (x.iso_639_1 === "de" ? 2 : 0) + (x.description ? 1 : 0) + (x.item_count <= 120 ? 2 : 0) + (x.favorite_count || 0);
+  c.li = r.flatMap(x => x.results || []).filter(x => { const n = x.name.trim(), q = n.toLowerCase(); return x.item_count >= 5 && x.item_count <= 500 && !FT_LMUELL.test(n) && FT_LGUT.test(n) && !da.has(q) && da.add(q); }).sort((a, b) => pkt(b) - pkt(a)).slice(0, 6).map(x => ({ id: x.id, name: x.name.trim().slice(0, 80), n: x.item_count, d: String(x.description || "").replace(/https?:\S+|\[[^\]]*\]|\s+/g, " ").trim().slice(0, 90) }));
+}
+$("#detail").addEventListener("toggle", e => { if (e.target.id !== "dFeat") return; const s = ftState(detailKey), auf = e.target.open; if (auf === s.open && $("#ftBody").innerHTML) return; s.open = auf; if (!auf) return; ftPaint(); if (!ftCache.has(s.k)) $("#ftBody").innerHTML = `<div class="help">Lade …</div>`; ftLoad(s.k); }, true);
+$("#detail").addEventListener("click", e => {
+  const b = e.target.closest("#ftBody button"); if (!b || b.closest(".card")) return; const s = FT, x = b.dataset, los = () => { s.li = null; if (s.sel.length) return ftSearch(); else { s.run++; s.res = ""; ftPaint(); } };
+  if (x.ftc) { buzz(6); const i = s.sel.findIndex(y => y.key === x.ftc); if (i >= 0) s.sel.splice(i, 1); else s.sel.push({ key: x.ftc, n: x.n }); const erste = i < 0 && s.sel.length === 1, p = los(); if (erste) ftHin(p); }
+  else if (x.ftmore) { s.more[x.ftmore] = true; ftPaint(); }
+  else if (x.ftand != null) { s.and = !s.and; ftSearch(); } else if (x.ftmine != null) { s.mine = !s.mine; ftSearch(); } else if (x.ftnext != null) { b.disabled = true; ftSearch(false); } else if (x.ftx != null) { s.sel = []; los(); }
+  else if (x.ftlists != null) { b.disabled = true; const end = ringBtn(b), k = s.k; ftLists(k).then(() => { if (FT.k === k) ftPaint(); }).catch(er => toast(errorText(er))).finally(() => { end(); b.disabled = false; }); }
+  else if (x.ftli) { s.sel = []; s.li = Number(x.ftli); ftHin(ftSearch()); }
+  else if (x.ftex != null) { EX.kw = s.sel.filter(y => y.key[0] === "t").map(y => ({ id: Number(y.key.slice(1)), name: y.n })); EX.topics = s.sel.filter(y => y.key[0] === "P").map(y => ({ q: y.key.slice(4), name: y.n, en: "", n: 0 })); exSave(); openExplore(); exStart(); }
 });
 
 // ===== v4.44: 🪄 Karten selbst erzeugen (⚙ → 🛠 Entwickler, Standard aus) =====
@@ -12191,7 +12446,7 @@ function renderFxSub() {
   const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["a", "Ansichten"], ["s", "Sonstiges"]];
   const st = fxStyle(), kd = state.opts.kid || "fam", sg = (d, l, v) => `<div class="segs">${l.map(([k, t]) => `<button class="small${v === k ? " on" : ""}" data-${d}="${k}"${k === "mine" && v !== "mine" && !state.opts.fxMine ? " disabled" : ""}>${t}</button>`).join("")}</div>`;
   box.innerHTML = `<div class="fxst"><b>🎛 Animations-Stil</b>${sg("fxst", [["clean", "Clean"], ["play", "Verspielt"], ["mine", "Eigene"]], st)}<span class="note">${{ clean: "Ruhig: nur Übergänge, die zeigen, was passiert.", play: "Alles an, wie es gedacht ist.", mine: "Deine eigene Auswahl aus der Liste darunter." }[st]}</span></div>
-    <div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}</span></div>
+    <div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}</span><button class="small" data-ampset>🛡 Inhalts-Ampel für Eltern einstellen</button></div>
     <div class="fxst"><b>🖼 Poster laden</b><div class="plrow">${(u => u ? `<div class="poster" id="plPv" role="button" aria-label="Vorschau abspielen" style="background-image:url('${esc(u)}')"></div>` : "")(plPic())}<div class="segs">${Object.entries(PL).map(([k, t]) => `<button class="small${fx("dev") && (PL[state.opts.pload] ? state.opts.pload : "steig") === k ? " on" : ""}" data-pl-set="${k}">${t}</button>`).join("")}</div></div><span class="note">So erscheinen Poster, die neu aus dem Netz kommen. Bild antippen spielt die Animation noch einmal ab.${fx("dev") ? "" : " Gerade aus, eine Auswahl schaltet sie wieder ein."}</span></div>
     ${pstHTML()}
     <div class="fxst"><b>🎃 Saison vorspielen</b><span class="note" data-ii>Zum Testen: tut bis Mitternacht so, als wäre gerade diese Zeit, in allen Bereichen und Fenstern. Nochmal antippen spielt es neu ab. Sonst kommt der Schmuck von selbst und nur auf Entdecken.</span><div class="segs">${[["", "aus"], ...Object.entries(SAI_NAMES)].map(([k, t]) => `<button class="small${(SAI?.test() || "") === k ? " on" : ""}" data-sai="${k}">${t}</button>`).join("")}</div></div>
@@ -12797,13 +13052,14 @@ function labText(el) {
   if (b !== el.classList.contains("leert")) { el.classList.toggle("leert", b); el.classList.toggle("neu", b && Date.now() - LAB_T.nix > 4000); }
   if (b) LAB_T.nix = Date.now();
 }
+const labTxt = l => l.textContent.replace(/\s*\(\+\d+\)/, "").trim();   // „Alle (+7)“ und „Alle“ sind derselbe Schalter
 function labTog(l) {
   const i = l.querySelector("input[type=checkbox]"); if (!i || l.closest("#settings, .frow")) return;
   const n = i.nextSibling; if (!i.dataset.e && n?.nodeType === 3) { const m = /^\s*(🌐|🙈)\s*/u.exec(n.data); if (m) { i.dataset.e = m[1]; const s = document.createElement("span"); s.className = "eg"; s.textContent = m[0]; n.data = n.data.slice(m[0].length); n.before(s); } }
-  if (LAB_T.sw && Date.now() - LAB_T.swT < 900 && LAB_T.sw === l.textContent && i !== LAB_T.el) { i.classList.add("swin"); LAB_T.sw = ""; }
+  if (LAB_T.sw && Date.now() - LAB_T.swT < 900 && LAB_T.sw === labTxt(l) && i !== LAB_T.el) { i.classList.add("swin"); LAB_T.sw = ""; }
 }
 // click statt change: manche Listen zeichnen schon beim Klick neu, dann käme change zu spät
-document.addEventListener("click", e => { const l = e.target.matches?.("input[type=checkbox]") && e.target.closest("label.tog"); if (l) Object.assign(LAB_T, { sw: l.textContent, swT: Date.now(), el: e.target }); }, true);
+document.addEventListener("click", e => { const l = e.target.matches?.("input[type=checkbox]") && e.target.closest("label.tog"); if (l) Object.assign(LAB_T, { sw: labTxt(l), swT: Date.now(), el: e.target }); }, true);
 // 📊 Säulen wachsen, wenn sie zum ersten Mal zu sehen sind
 const colIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; colIO.unobserve(e.target);
@@ -12811,7 +13067,7 @@ const colIO = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: .3 });
 function labCols(el) { if (state.opts.fx !== false && state.opts.kid === "on") { const b = [...el.querySelectorAll(".bar")].sort((a, b) => parseFloat(b.style.height) - parseFloat(a.style.height))[0]; if (parseFloat(b?.style.height) > 30 && b.offsetWidth > 19) b.classList.add("gs"); } const k = el.closest(".panel")?.querySelector("h3")?.textContent || ""; if (!fxOn("saul") || LAB_T.cols.has(k)) return; LAB_T.cols.add(k); el.querySelectorAll(".bar").forEach(b => (b.style.scale = "1 0")); colIO.observe(el); }
 const labScan = n => { if (n.nodeType !== 1 || n.ownerSVGElement) return; if (n.matches(LAB_TXT)) labText(n); if (n.matches("label.tog")) labTog(n); if (!n.firstElementChild) return; n.querySelectorAll(LAB_TXT).forEach(labText); n.querySelectorAll("label.tog").forEach(labTog); n.querySelectorAll(".cols").forEach(labCols); };
-labScan(document.body); infoScan(document.body);
+labScan(document.body); infoScan(document.body); ampScan(document.body);
 // ⓘ Lange Erklärung hinter einem Knopf: data-ii am Text. Leer = Knopf ans Element davor, "h2" = Fensterüberschrift, "sum" = Kopfzeile des Aufklappers
 function infoScan(root) {
   if (root.nodeType !== 1) return; const l = root.firstElementChild ? [...root.querySelectorAll("[data-ii]")] : []; if (root.matches("[data-ii]")) l.push(root);
@@ -12823,7 +13079,7 @@ function infoScan(root) {
     b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); set(t.hidden); });
   });
 }
-new MutationObserver(ms => ms.forEach(m => { if (m.target.nodeType === 1 && m.target.matches(LAB_TXT)) labText(m.target); m.addedNodes.forEach(n => { labScan(n); infoScan(n); }); })).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(ms => ms.forEach(m => { if (m.target.nodeType === 1 && m.target.matches(LAB_TXT)) labText(m.target); m.addedNodes.forEach(n => { labScan(n); infoScan(n); ampScan(n); }); })).observe(document.body, { childList: true, subtree: true });
 // 😊 Gesichter blinzeln: höchstens eins gleichzeitig, etwa alle vier Sekunden, nur was gerade zu sehen ist
 setInterval(() => {
   if (document.hidden || isRM()) return; const l = [...(topDialog() || document.body).querySelectorAll(".au")].filter(a => { const r = a.getBoundingClientRect(); return r.width > 1 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; });
@@ -14149,7 +14405,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
     ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_studiocache", "su_castidx", "su_crewidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_ampc", "su_studiocache", "su_castidx", "su_crewidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
     ["🖼 Eigene Kartenbilder", ["su_cardpick"], "su_cardpick", "Karten"],
     ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
   ];
@@ -14508,6 +14764,14 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.47": ["🔑 Neue Einrichtung: Fehlt der TMDB-Schlüssel, führt alles direkt dorthin, mit kurzer Anleitung"],
+  "4.46": ["🛡 Inhalts-Ampel für Eltern: ein grünes, gelbes oder rotes Gesicht im Titel-Fenster, Einzelheiten erst beim Antippen",
+           "Locker, Mittel, Streng oder jedes Thema einzeln: ⚙ → 👆 Bedienung → Inhalts-Ampel",
+           "🔌 Neu unter ⚙ → 🔑 Zugänge: welche Daten woher kommen und was sie kosten",
+           "🌐 Überall dieselbe blaue Weltkugel. Sie rollt jetzt auch bei „Ähnliche Titel“"],
+  "4.45": ["🏷 Was kommt darin vor? Ganz unten im Titel-Fenster aufklappen: Themen, Stimmung, Schauplätze und mehr",
+           "Merkmal antippen zeigt andere Filme und Serien, die es auch haben. Mehrere lassen sich verbinden",
+           "📋 Dazu Listen anderer Nutzer, in denen der Titel steht"],
   "4.44": ["🪄 Sammelkarten selbst erzeugen: einschalten unter ⚙ → 🛠 Entwickler, dann eine Person öffnen",
            "🗂 Film oder Serie, Grad, Holo, Bild und Name wählen. Die Karten liegen auf einem eigenen Stapel und zählen nicht zur echten Sammlung"],
   "4.43": ["💡 Beide Lampen im Raum gehen an und aus. Die Gelenklampe lässt sich ziehen, Licht und Schatten wandern mit",
@@ -15432,7 +15696,7 @@ const GO = {
 const GO_FN = { disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
-  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), dev: () => openDev(), devset: () => openSettings("#secDev") };
+  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
   return `<div class="goall">
@@ -15454,6 +15718,8 @@ function allAtGlanceHTML() {
     ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt", "hop")}
     <h4>Im Titel-Fenster</h4>
     ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
+    ${R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset")}${R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset")}
+    ${R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal")}
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
     <h4>Lange drücken</h4>
@@ -15720,6 +15986,7 @@ function renderProviderList() {
 }
 const mask = k => (k ? "••••" + k.slice(-4) : "");
 function renderKeyState() {
+  keyMark();
   const k = getKey(), o = getOmdb();
   $("#keySaved").hidden = !k; $("#keyEdit").hidden = !!k; $("#keyMask").textContent = mask(k);
   $("#omdbSaved").hidden = !o; $("#omdbEdit").hidden = !!o; $("#omdbMask").textContent = mask(o);
@@ -15765,7 +16032,7 @@ function renderDataInfo() {
 }
 // 🔍 Suche in den Einstellungen: liest die vorhandenen Schalter, kennt auch englische und umgangssprachliche Wörter
 const setNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
-const SET_SYN = [["color", "colour", "farbe", "theme", "akzent"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
+const SET_SYN = [["ampel", "kinder", "eltern", "jugendschutz", "gewalt", "fsk", "parents", "kids", "inhalt"], ["api", "schnittstelle", "kosten", "abfragen"], ["color", "colour", "farbe", "theme", "akzent"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
   ["season", "saison", "weihnachten", "christmas", "halloween", "ostern", "easter", "advent"], ["kids", "kinder", "family", "familie"], ["haptic", "vibration", "vibrieren", "rumble"], ["cinema", "theater", "kino"], ["image", "picture", "photo", "foto", "bild"], ["storage", "speicher", "cache"], ["privacy", "datenschutz", "daten"], ["seen", "watched", "gesehen"], ["share", "teilen"], ["button", "knopf", "knopfe"], ["card", "karte", "sammelkarte"], ["icon", "symbol"], ["category", "kategorie", "genre"], ["splash", "startbild"], ["rating", "bewertung", "imdb", "tomatoes", "omdb"], ["account", "konto", "login", "anmelden"], ["sync", "abgleichen"], ["delete", "clear", "loschen", "leeren", "vergessen", "aufraumen"], ["mobile", "datensparen", "datenvolumen", "volumen"], ["help", "hilfe", "erklartexte", "erklarung"], ["simple", "einfach", "ubersichtlich"], ["next", "blattern", "swipe", "wischen"], ["developer", "entwickler", "debug"], ["slow", "langsam", "bewegung reduzieren"], ["sound", "ton", "vibration"]];
 const SET = { hits: [], t: null };
 const setText = el => { const c = el.cloneNode(true); c.querySelectorAll("select, .note, small, input").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
@@ -15843,7 +16110,7 @@ async function openSettings(section) {
   $("#omdbInput").value = getOmdb();
   $("#optCareerSrc").value = state.opts.careerSrc || "tmdb";
   $("#optOmdbDays").value = String(state.opts.omdbDays ?? 30);
-  renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs();
+  renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
   $("#nBackup").checked = state.opts.notify.backup;
@@ -15853,9 +16120,9 @@ async function openSettings(section) {
   const noKey = !getKey();
   $("#setQ").value = ""; setSearch(); renderMode(); $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
   $$("#settings details.sset, #settings details.sgrp").forEach(d => (d.open = false));
-  $("#secKey").open = $("#grpKey").open = noKey;
-  $("#secProv").open = noKey || !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
-  if (typeof section !== "string") section = null;
+  $("#secKey").open = $("#grpKey").open = noKey; keyMark();
+  $("#secProv").open = !noKey && !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
+  if (typeof section !== "string") section = noKey ? "#secKey" : null;   // ohne Schlüssel immer direkt dorthin
   if (section && $(section)) { $(section).open = true; const g = $(section).closest(".sgrp"); if (g) g.open = true; }
   $("#settings").showModal();
   if (section && $(section)) setTimeout(() => $(section).scrollIntoView({ block: "start" }), 50);
@@ -15928,10 +16195,10 @@ $("#provList").addEventListener("change", e => {
 });
 // 👋 Erster Start: unten „Fertig, los geht’s“, bis einmal Dienste gewählt sind
 function setupRow() {
-  const neu = !localStorage.getItem("su_setupdone"), ok = !!getKey() && !!state.selected?.length; $("#setupRow").hidden = !neu; $("#setupDone").disabled = !ok;
-  $("#setupDone").textContent = ok ? "Fertig, los geht’s" : getKey() ? "Noch einen Dienst anhaken" : "Zuerst den Schlüssel eintragen";
+  const neu = !localStorage.getItem("su_setupdone"), ok = !!getKey() && !!state.selected?.length; $("#setupRow").hidden = !neu; $("#setupDone").disabled = !!getKey() && !ok;
+  $("#setupDone").textContent = ok ? "Fertig, los geht’s" : getKey() ? "Noch einen Dienst anhaken" : "🔑 Zuerst den Schlüssel eintragen";
 }
-$("#setupDone").addEventListener("click", () => $("#settings").close());
+$("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
 $("#settings").addEventListener("close", () => {
   const first = !localStorage.getItem("su_setupdone") && !!getKey() && !!state.selected?.length; if (first) localStorage.setItem("su_setupdone", "1");
   if (provDirty || first) { provDirty = false; renderNav(); loadView(true); }
@@ -15947,7 +16214,7 @@ async function keyTest(kind, k) {
 }
 async function keyApply(kind) {
   const T = kind === "tmdb", inp = $(T ? "#keyInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : "#omdbSave"), k = inp.value.trim(), old = T ? getKey() : getOmdb();
-  const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+  const say = (t, bad) => { msg.textContent = t; msg.classList.remove("good"); msg.classList.toggle("bad", !!bad); };
   if (btn.disabled) return;
   if (!k && !old) return say("Erst einen Schlüssel einfügen", true);
   if (k === old) { renderKeyState(); return; }
@@ -15966,6 +16233,12 @@ async function keyApply(kind) {
   if (!localStorage.getItem("su_setupdone") && state.groups.length) { $("#grpServ").open = $("#secProv").open = true; $("#provHint").hidden = false; $("#provHint").textContent = `Jetzt die Dienste anhaken, die du hast. Jeder Haken gilt sofort.${state.selected?.length ? ` Schon angehakt: ${namesOf(state.selected)}.` : ""}`; $("#secProv").scrollIntoView({ block: "start" }); }
 }
 for (const [kind, i, b] of [["tmdb", "#keyInput", "#keySave"], ["omdb", "#omdbInput", "#omdbSave"]]) { $(b).addEventListener("click", () => keyApply(kind)); $(i).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keyApply(kind); } }); }
+
+// Beim Einfügen sagen, was erkannt wurde – geprüft wird erst mit dem Knopf
+$("#keyInput").addEventListener("input", () => {
+  const k = $("#keyInput").value.trim(), art = /^eyJ[\w.-]{90,}$/.test(k) ? "Lesezugriffs-Token" : /^[0-9a-f]{32}$/i.test(k) ? "API-Schlüssel" : "", m = $("#keyMsg");
+  m.classList.remove("bad"); m.classList.toggle("good", !!art); m.textContent = !k ? "" : art ? `✓ ${art} erkannt, jetzt prüfen` : "Noch nicht vollständig?";
+});
 
 // ================= Start =================
 // 📱 Kurzbefehle (App-Symbol lange drücken): ?go=… aus dem Manifest
@@ -16027,7 +16300,7 @@ function runShortcut() {
   try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("su_lastver");
   localStorage.setItem("su_lastver", VERSION);
-  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }
+  if (!getKey()) { noKeyStatus(); if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
   if (!goDlg && bare && lastVer === VERSION && gladeDue() && !topDialog()) openGlade();
   try { await Promise.all([bootData(), Promise.race([provLoad(), new Promise(r => setTimeout(r, 400))])]); } catch (e) { setStatus(errorText(e), true); return; }

@@ -78,3 +78,10 @@
 ## Ideen für den Raum (nach 4.43)
 - Lavalampe, Lichterkette, Poster an der Wand, Teppichfarbe wählen
 - Weitere Programme: Schattentheater, Bobbahn, Tippspiel, Haustier zum Versorgen am PC
+
+## Überlegung: Inhalts-Ampel erweitern (Grundfassung in 4.46)
+- **Does the Dog Die anschließen** (nur mit eigenem Schlüssel des Besitzers): liefert Ja/Nein-Stimmen je Thema und Kommentare. Laut Suche (Seiten selbst nicht gelesen): 10 Anfragen pro Minute, 1.000 im Monat, nur nicht-kommerziell, sichtbare Quellenangabe Pflicht, Zwischenspeicher höchstens 30 Tage, Schlüssel nicht weitergeben. Rund 2 Anfragen je Titel, dazu 1 für Kommentare, also nur auf Antippen. **Offen:** ob der Zugriff direkt aus dem Browser erlaubt ist (CORS). Das zuerst mit einem Schlüssel testen.
+- **Wikidata P7367** (Inhaltsangaben von Prüfstellen) als weitere freie Quelle prüfen.
+- **IMDb-Leitfaden für Eltern:** nur im kostenpflichtigen Angebot über AWS. Auslesen der Seiten bleibt verboten, Link ist da.
+- **MovieLens Tag Genome** als Datei: nach der älteren Lizenz keine Weitergabe ohne Erlaubnis, also nichts für das öffentliche Repo.
+- **AniList:** Schlagwörter mit Prozentwert für Anime, Bedingungen ungeprüft.

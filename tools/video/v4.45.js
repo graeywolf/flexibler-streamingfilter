@@ -1,0 +1,15 @@
+// Szenen zu 4.45: Was kommt darin vor?
+module.exports = {
+  name: 'neu-in-4.45',
+  seed: require('./v4.37.js').seed,
+  scenes: async h => {
+    const { step, cap, ev, w, page: p } = h, tap = s => p.locator(s).first().click({ force: true });
+    const auf = async (t, id) => { await ev(([t, id]) => openDetail(t, id), [t, id]); await p.waitForFunction(k => detailKey === k && $('#dFeat'), t + ':' + id); await w(900); };
+    const hin = s => ev(s => $(s).scrollIntoView({ behavior: 'smooth', block: 'center' }), s), da = () => p.waitForFunction(() => { const c = ftCache.get(detailKey); return c && c.kw && c.wd; }, null, { timeout: 60000 }), fertig = () => p.waitForFunction(() => FT.st && FT.st !== 'Suche …', null, { timeout: 60000 });
+    const chip = n => p.locator('#ftBody [data-ftc]', { hasText: n }).first(), runter = async n => { for (let i = 0; i < n; i++) { await ev(() => $('#detail').querySelectorAll('*').forEach(x => { if (x.scrollHeight > x.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(x).overflowY)) x.scrollBy({ top: 260, behavior: 'smooth' }); })); await w(900); } };
+    await step('aufklappen', async cut => { await auf('movie', 1050035); await cap('Ganz unten im Titel-Fenster'); cut(); await hin('#dFeat'); await w(1300); await tap('#dFeat > summary'); await da(); await w(500); await ev(() => $('#dFeat').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(1800); await cap('Freundschaft antippen'); await w(600); await chip('Freundschaft').click({ force: true }); await fertig(); await w(2600); await cap('Andere Titel mit demselben Merkmal'); await runter(2); });
+    await step('verbinden', async cut => { await auf('movie', 27205); await tap('#dFeat > summary'); await da(); await w(400); await ev(() => $('#dFeat').scrollIntoView({ block: 'start' })); await cap('Mehrere Merkmale verbinden'); cut(); await w(900); const c = { nth: i => chip(['Träume', 'Spionage'][i]) }; await c.nth(0).click({ force: true }); await fertig(); await w(1500); await ev(() => $('#dFeat').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(1000); await c.nth(1).click({ force: true }); await fertig(); await w(900); await ev(() => $('.ftres').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(2200); });
+    await step('schauplatz', async cut => { await auf('tv', 1396); await tap('#dFeat > summary'); await da(); await w(400); await hin('[data-ftc^="P840"]'); await cap('Auch Schauplätze, z. B. Albuquerque'); cut(); await w(1700); await chip('Albuquerque').click({ force: true }); await fertig(); await w(2600); });
+    await step('listen', async cut => { await auf('movie', 496243); await tap('#dFeat > summary'); await da(); await w(400); await hin('[data-ftlists]'); await cap('In welchen Listen steht der Titel?'); cut(); await w(1200); await tap('[data-ftlists]'); await p.waitForSelector('.ftl'); await w(500); await hin('.ftl'); await w(1800); await tap('.ftl button:nth-child(3)'); await fertig(); await w(2600); await runter(1); });
+  },
+};
