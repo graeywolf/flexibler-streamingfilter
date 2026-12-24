@@ -12,7 +12,7 @@ mk=$(mktemp --suffix=.py); git show "$SRC:tools/make_beta.py" > "$mk"   # Skript
 git fetch -q origin main && git checkout -q main && git merge -q --ff-only FETCH_HEAD
 python3 "$mk" "$tmp" beta/index.html
 git checkout -q "$SRC" -- beta/manifest.webmanifest beta/icons   # App-Manifest + Symbole der Kurzbefehle
-rm -rf beta/bilder; git archive "$SRC" bilder | tar -x -C beta   # Personenbilder
+rm -rf beta/bilder beta/daten; git archive "$SRC" bilder daten | tar -x -C beta   # Personenbilder, Zeitstrahl-Daten
 tools/check.sh
 git add beta
 if git diff --cached --quiet; then echo "Beta unverändert."; else

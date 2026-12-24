@@ -21,3 +21,9 @@ _(nichts offen)_
 - **Startbild Übersicht:** Soll sie Standard werden? → nein, wählbar unter ⚙ → 🎨 → Welches Bild; Lichtung bleibt.
 - **#85 Figuren:** Welcher Stil gefällt (Musterblatt A bis F)? → bis zur Antwort bleibt A „Im Scheinwerfer“ in der Beta.
 - **#86 Saison:** Das Vorspielen gilt bis Mitternacht und zeigt den Schmuck überall; von selbst kommt er nur auf Entdecken.
+
+## Lauf 8 (24.12.2026, Beta 4.54)
+- **#132 Zeitstrahl:** Beide Ansichten behalten oder eine? → bis zur Antwort beide, Start ist „quer“.
+- **#132 Grobe Angaben:** Titel, bei denen nur „20. Jahrhundert“ steht? → weggelassen.
+- **#134 Uhrzeit:** Streamingdienste nennen meist keine. → dann nur das Datum, nichts geraten.
+- **#141 Entdecken-Knöpfe im Titel-Fenster:** eingeklappt lassen? → eingeklappt, wer sie öffnet, bei dem bleiben sie offen.

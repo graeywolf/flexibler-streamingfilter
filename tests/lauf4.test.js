@@ -26,7 +26,7 @@ const { start, fresh, check, finish, OUT, BASE, PAGE } = require('./lib');
     await p.evaluate(() => openDetail('movie', 603)); await p.waitForTimeout(900); await p.click('#detail .dback'); await p.waitForTimeout(500); check('🧵 kurzer Tipp auf ← wie immer', (await top()) === '-');
     // Knöpfe
     await fresh(p); const vis = q => p.evaluate(q => { const e = document.querySelector(q); return !!e && getComputedStyle(e).display !== 'none'; }, q);
-    await p.evaluate(() => openDetail('tv', 1396)); await p.waitForSelector('[data-act="ephm"]', { timeout: 20000 }); check('Serien-Kurve aus, Heatmap da', !(await vis('[data-act="epcurve"]')) && await vis('[data-act="ephm"]'));
+    await p.evaluate(() => { state.opts.entdOpen = true; openDetail('tv', 1396); }); await p.waitForSelector('[data-act="ephm"]', { timeout: 20000 }); check('Serien-Kurve aus, Heatmap da', !(await vis('[data-act="epcurve"]')) && await vis('[data-act="ephm"]'));
     await p.evaluate(() => { openSettings('#secTitle'); }); await p.waitForTimeout(500); await p.click('[data-btn="ensemble"]'); await p.waitForTimeout(100); await p.screenshot({ path: OUT + '/l4-btns.png' });
     check('Knopf ausblenden wirkt sofort', !(await vis('#detail [data-act="ensemble"]')) && await vis('#detail [data-act="path"]')); await fresh(p); check('… und bleibt nach Neustart', await p.evaluate(() => /ensemble/.test(document.querySelector('#btnHide').textContent)));
     // Karriere

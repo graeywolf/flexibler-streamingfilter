@@ -15,6 +15,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **Einrichten:** „Einfach“ oder „Alles zeigen“ zur Wahl, beliebte Dienste zuerst.
 - **Kindermodus** sagt klar, dass er nur das Aussehen ändert, mit Knopf „bis FSK 6“.
 - **Aussehen:** Entdecken-Knöpfe im Titel-Fenster eingeklappt, größere Tippflächen, lesbarere Schalter, kürzere Texte im 🎲-Menü.
+- **🕰 Zeitstrahl** (🎲): rund 4400 Titel nach der Zeit, in der sie spielen. Quer mit großem Bild oder als Liste mit Leiste am rechten Rand. Daten: Wikidata.
+- **🎵 Soundtrack reinhören:** Hörproben von je 30 Sekunden (iTunes), geladen erst beim Aufklappen.
+- **🏖 Urlaubsmodus:** Reiseland wählen, dann steht im Titel-Fenster, ob der Titel dort auf deinen Diensten läuft.
+- **📖 Vorlage:** Buchcover (Open Library), bei Mangas Kapitel, Bände und ob er noch läuft (AniList).
+- **🕕 Uhrzeit** der nächsten Folge in deutscher Zeit, wenn der Sender eine nennt (TVmaze).
+- **📺 Welche Folgen?** Im Personen-Fenster bei kurzen Auftritten auf „2 Folgen“ tippen.
 - Hinter-den-Kulissen-Videos sind wieder raus. Merkliste-Daten werden nach 24 Stunden aufgefrischt.
 
 ## v4.53 – Miniserie im Titel-Fenster

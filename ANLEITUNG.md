@@ -59,6 +59,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🔍 neben Alle/Filme/Serien | In Merkliste und Gesehen: sucht nur in dieser Liste |
 | 🔧 | Bearbeiten: Titel antippen = auswählen, auch mehrere. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. Das kleine 👁 bzw. ☆ am Titel wirkt sofort. Nochmal 🔧 = fertig |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
+| 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt Titel links und die Leiste rechts |
+| 🎵 Soundtrack | Im Titel-Fenster aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
+| 🏖 Urlaub | ⚙ → 📺 Dienste & Inhalte → Urlaubsmodus: Land wählen, dann steht in jedem Titel, ob er dort läuft |
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
 | ⊞ Alle | In der Bildergalerie: alle Bilder als Raster (oder mit zwei Fingern zusammenziehen) |
 | 🆓 | Gratis-Dienste & Mediatheken als ein Knopf in der Leiste. Auswahl: ⚙ → Meine Dienste ganz oben |

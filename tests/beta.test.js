@@ -22,7 +22,7 @@ if (!fs.existsSync(path.join(__dirname, '..', 'beta', 'index.html'))) { console.
   await p.evaluate(() => { const s = JSON.parse(localStorage.sb_seen); s['movie:672'] = { type: 'movie', id: 672, title: 'Nur Beta', seenAt: 2 }; localStorage.sb_seen = JSON.stringify(s); localStorage.sb_opts = '{}'; });
   await p.reload(); await p.waitForTimeout(2000);
   const after = await p.evaluate(() => JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('su_')).map(k => [k, localStorage[k]]))));
-  const diff = Object.keys({ ...JSON.parse(before), ...JSON.parse(after) }).filter(k => JSON.parse(before)[k] !== JSON.parse(after)[k]);
+  const diff = Object.keys({ ...JSON.parse(before), ...JSON.parse(after) }).filter(k => k !== 'su_wo' && JSON.parse(before)[k] !== JSON.parse(after)[k]);   // su_wo schreibt Live selbst beim Verlassen
   check('Live-Daten nach Beta-Nutzung unverändert', !diff.length, diff.join(', '));
   check('Beta nutzt eigene IndexedDB', await p.evaluate(async () => (await indexedDB.databases()).some(d => d.name === 'streamingfilter-beta')));
   check('Beta-Bilder laden (base href)', await p.evaluate(async () => (await fetch(document.querySelector('link[rel~="icon"], link[rel="apple-touch-icon"]')?.href || 'icons/icon-192.png')).ok));

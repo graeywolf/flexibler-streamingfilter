@@ -71,7 +71,7 @@ const SEEN = [['movie', 671], ['movie', 672], ['movie', 1726], ['movie', 24428],
       // 9) Universum (Wikidata)
       await fresh(p);
       await p.evaluate(() => openDetail('movie', 1726)); await p.waitForTimeout(2500);
-      await p.click('[data-act="fran"]'); await p.waitForFunction(() => /Marvel|erreichbar|überlastet|nichts/i.test(document.getElementById('franBody').innerText), null, { timeout: 90000 }).catch(() => {});
+      await p.evaluate(() => { $('#dEntd').open = true; }); await p.waitForTimeout(700); await p.click('[data-act="fran"]'); await p.waitForFunction(() => /Marvel|erreichbar|überlastet|nichts/i.test(document.getElementById('franBody').innerText), null, { timeout: 90000 }).catch(() => {});
       const fr = await p.evaluate(() => document.getElementById('franBody').innerText); check('Universum: Iron Man → Marvel', /Marvel/.test(fr), fr.slice(0, 120).replace(/\n/g, ' '));
       // 10) Kennst du das? → Universen
       await fresh(p);
