@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.43 – Der Raum lebt
+- **💡 Lampen:** Steh- und Gelenklampe antippen schaltet sie. Die Gelenklampe lässt sich ziehen, Licht und Schatten wandern mit. Abends und nachts sind beide von selbst an.
+- **🐾 Ablauf:** Der Begleiter geht im Raum umher, schaltet mit der Fernbedienung um, tippt am PC (mit Folgen), gießt die Pflanze, schaut fern und schläft.
+- **🌱 Pflanze:** wächst in sechs Stufen mit dem, was ab jetzt an gesehenen Titeln (oder je fünf Folgen) dazukommt. Sie schrumpft nie, neu einpflanzen geht.
+- **🌦 Fenster:** klar, Regen, Gewitter oder Nebel, dazu Vögel, Flugzeuge und Häuser, in denen das Licht an- und ausgeht.
+- **🦈 Hai** hüpft und quietscht, die Tasse dampft.
+- **📺 Merkliste im Fernseher:** gedrückt halten öffnet den gezeigten Titel. Dazu sieben neue Programme.
+
 ## v4.42 – Fernsehprogramm
 - **📺 Fernseher und 🖥 Bildschirm** haben je rund 50 bewegte Programme, alle selbst gezeichnet und mit eigenen Figuren. Nichts wiederholt sich, bevor alles einmal dran war.
 - **🔎 Große Ansicht** unter dem Raum, mit Namen und ‹ › zum Durchblättern.
