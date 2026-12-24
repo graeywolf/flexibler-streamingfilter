@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.48 – Suche bleibt stehen
+- **🔍 Suche und Kategorien:** Kategorie oder Sortierung antippen löscht den Suchtext nicht mehr. Kategorien filtern die Treffer, ausgeblendete lassen sich mit einem Knopf dazuholen. Passt nichts, erscheinen alle Treffer mit Hinweis.
+- **Sortierung in der Suche:** „Beliebt“ bleibt markiert, Neu, ★ und A–Z sortieren die ersten 100 Treffer. Die Sortierung in Entdecken bleibt davon unberührt.
+- **🏷 „Was kommt darin vor?“** ausschaltbar unter ⚙ → 👆 Bedienung → 🎬 Titel-Fenster.
+- Link heißt jetzt „Does the Dog Die“ wie die Seite selbst.
+
 ## v4.47 – Einrichtung für Neue
 - **🔑 Schlüssel fehlt:** ⚙ ist rot markiert, jede Seite zeigt einen roten Hinweis zum Antippen, und ⚙ öffnet direkt das rot umrandete Feld. Nach „Prüfen & übernehmen“ verschwindet alles Rote.
 - **Anleitung in vier Schritten** mit Links zu TMDB und Erklärung der beiden Schlüssel-Arten. Beim Einfügen steht dort, welche Art erkannt wurde.

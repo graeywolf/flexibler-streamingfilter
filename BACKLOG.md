@@ -176,3 +176,4 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 122 | **live (4.45)** | 🏷 **Was kommt darin vor?** Merkmale und Nutzerlisten im Titel-Fenster, antippen sucht Ähnliches | TMDB-Stichwörter, Wikidata, TMDB-Listen; alles kostenlos |
 | 123 | **live (4.46)** | 🛡 **Inhalts-Ampel:** Doppelprüfung für Eltern mit grün/gelb/rot, einstellbar | nur kostenlose TMDB-Angaben; „Does the Dog Die“ als mögliche Erweiterung, siehe `TODO.md` |
 | 124 | live (4.47) | 🔑 **Einrichtung für Neue:** roter Hinweis ohne TMDB-Schlüssel, Anleitung in vier Schritten | keine Anfragen |
+| 125 | live (4.48) | 🔍 **Suche bleibt stehen** bei Kategorie und Sortierung; 🏷-Bereich abschaltbar | keine zusätzlichen Kosten |
