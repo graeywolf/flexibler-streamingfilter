@@ -20,7 +20,6 @@
   .fall { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; width: 100%; text-align: left; border-radius: 18px; padding: 16px; margin-bottom: 10px; }
   .fall span { grid-row: 1 / span 2; font-size: 30px; align-self: center; }
   .fall small { color: var(--leise); }
-  .fall[disabled] { opacity: .55; cursor: default; }
   h2 { font-size: 18px; margin: 30px 0 10px; }
   #suche { width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid var(--linie); background: var(--flaeche); padding: 0 16px; }
   #treffer { margin-top: 8px; }
@@ -57,7 +56,7 @@
 </section>
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const app = $("#app"), W = () => app.contentWindow, frag = c => { try { return W().eval(c); } catch { return undefined; } }, zu = "openDialogs().reverse().forEach(d => d.close())";
+const app = $("#app"), W = () => app.contentWindow, frag = c => { try { return W().eval(c); } catch { return undefined; } }, zu = "openDialogs().reverse().forEach(d => d.close())", disc = 'state.view = "discover"; renderNav(); loadView(true)';
 // Jeder Schritt: Titel, Erklärung, wohin der Ring zeigt, woran man „geschafft“ erkennt, was „Zeig’s mir“ tut
 const FAELLE = [
   { ic: "🧒", t: "Ich habe ein Kind", u: "Passende Filme finden, Altersfreigabe, Märchen", s: [
@@ -68,13 +67,40 @@ const FAELLE = [
     { t: "Hier steht, was vorkommt", x: "Die Inhalts-Ampel zeigt zum Beispiel Gewalt, Angst oder Tiere in Not. Sie ist eine Hilfe, kein Ersatz fürs Anschauen.", el: "#dAmp", wart: '$("#detail").open' },
     { t: "Zum Einschlafen: Märchen", x: "Im Kinderbereich steht über den Filmen „Märchen anhören“. Tippe darauf.", vor: zu, el: "#mrRow button", ok: '$("#mrDlg").open' }
   ], ende: "Du kannst jetzt passende Filme suchen, vorher prüfen, was darin vorkommt, und Märchen abspielen." },
-  { ic: "🌙", t: "Was schaue ich heute Abend?", u: "Zufall, Laune, gemeinsam entscheiden" },
-  { ic: "📺", t: "Ich verfolge Serien", u: "Folgen abhaken, neue Staffeln, Kalender" },
-  { ic: "💶", t: "Welches Abo lohnt sich?", u: "Merkliste gegen Dienste rechnen" },
-  { ic: "📥", t: "Ich komme von einer anderen App", u: "Letterboxd, IMDb, Trakt, Netflix-Verlauf" }
+  { ic: "🌙", t: "Was schaue ich heute Abend?", u: "Zufall, Zeit, gemeinsam entscheiden", s: [
+    { t: "Tippe oben auf den Würfel", x: "Dahinter stecken alle Wege, wenn du nicht weißt, was du schauen sollst.", vor: disc, el: "#btnRandom", ok: '$("#decideDlg").open' },
+    { t: "Nimm „Zufall“", x: "Die App schlägt drei Titel vor, die auf deinen Diensten laufen.", el: '[data-dec="rnd"]', ok: '$("#rndDlg").open' },
+    { t: "Wie viel Zeit hast du?", x: "Tippe auf „≤ 90 Min.“, dann kommen nur kürzere Titel.", el: '#rndTime [data-t="90"]', ok: '$(\'#rndTime [data-t="90"]\').classList.contains("on")' },
+    { t: "Öffne einen Vorschlag", x: "Nichts dabei? „Nochmal“ würfelt neu.", el: "#rndResult .card", ok: '$("#detail").open' },
+    { t: "Merke ihn dir mit dem Stern", x: "So steht er auf deiner Merkliste und du findest ihn wieder.", el: '#detailBody [data-act="watch"]', ok: "Object.keys(watch).length > 0" },
+    { t: "Ihr seid zu mehreren?", x: "Tippe auf „Filmabend“. Alle wischen, am Ende bleibt ein Film, den alle mögen.", vor: zu + "; setTimeout(openDecide, 500)", el: '[data-dec="night"]', ok: '$("#nightDlg").open' }
+  ], ende: "Du kannst dir jetzt etwas vorschlagen lassen, es merken und zusammen entscheiden." },
+  { ic: "📺", t: "Ich verfolge Serien", u: "Folgen abhaken, nächste Folge, Kalender", s: [
+    { t: "Öffne deine Merkliste", x: "Für die Übung stehen dort schon ein paar Serien und Filme.", vor: zu + "; demoSaat(); " + disc, el: '#tabs [data-view="watch"]', ok: 'state.view === "watch"' },
+    { t: "Öffne eine Serie", x: "Serien erkennst du am Wort „Serie“ unter dem Titel.", el: '#grid > .card[data-type="tv"]', ok: '$("#detail").open && /^tv:/.test(detailKey)' },
+    { t: "Klappe „Fortschritt“ auf", x: "Dort stehen alle Staffeln und Folgen.", el: "#dProg > summary", ok: '$("#dProg")?.open' },
+    { t: "Hake die erste Folge ab", x: "Ein Tipp auf die Zahl genügt, nochmal tippen nimmt den Haken zurück. Mit „alle ✓“ hakst du eine ganze Staffel ab.", el: '#dProg [data-s="1"][data-e="1"]', ok: "Object.values(progress).some(x => Object.values(x.eps || {}).flat().length)" },
+    { t: "Hier geht es weiter", x: "Oben in der Merkliste steht jetzt immer deine nächste Folge. „✓ gesehen“ hakt sie direkt ab.", vor: zu + '; state.view = "watch"; renderNav(); loadView(true)', el: "#grid .nextbar" },
+    { t: "Öffne den Kalender", x: "Er zeigt, wann neue Folgen und Filme kommen.", el: '[data-lf="__cal"]', ok: '$("#calDlg").open' }
+  ], ende: "Du kannst jetzt Folgen abhaken, findest deine nächste Folge und siehst neue Termine im Kalender." },
+  { ic: "💶", t: "Welches Abo lohnt sich?", u: "Merkliste gegen Dienste rechnen", s: [
+    { t: "Öffne den Abo-Check", x: "Er zeigt, was du bei anderen Diensten verpasst. Die Übung hat schon eine kleine Merkliste.", vor: zu + "; demoSaat(); " + disc, el: '#tabs [data-view="worth"]', ok: 'state.view === "worth"' },
+    { t: "Wähle einen Dienst", x: "Du siehst Titel, die es nur dort gibt und nicht in deinen Abos. Schau dich um, dann geht es weiter.", el: "#worthProv" },
+    { t: "Starte den Optimierer", x: "Er rechnet aus, welche Dienste deine Merkliste am besten abdecken.", el: "#optiBtn", ok: '$("#optiDlg").open' },
+    { t: "Das Ergebnis", x: "Oben steht der Dienst mit den meisten deiner Titel. Je mehr du dir merkst, desto genauer wird es.", el: "#optiBody" },
+    { t: "Dienst dazu oder gekündigt?", x: "Hier hakst du an, was du gerade hast. Alles andere richtet sich danach.", vor: zu + '; setTimeout(() => openSettings("#secProv"), 500)', el: "#secProv" }
+  ], ende: "Du kannst jetzt vergleichen, was ein Dienst bringt, und deine Abos in der App anpassen." },
+  { ic: "📥", t: "Ich komme von einer anderen App", u: "Letterboxd, IMDb, Trakt, Netflix-Verlauf", s: [
+    { t: "Öffne die Einstellungen", x: "Lade vorher in der alten App deine Daten herunter. Für die Übung haben wir schon eine Beispieldatei.", vor: disc, el: "#btnSettings", ok: '$("#settings").open' },
+    { t: "Tippe auf „Daten“", x: "Hier liegen Sicherung und Übernahme.", el: "#grpData > summary", ok: '$("#grpData").open' },
+    { t: "Klappe „Aus anderen Apps“ auf", x: "Dort steht auch, welche Datei die App von welchem Anbieter braucht.", el: "#secImport > summary", ok: '$("#secImport").open' },
+    { t: "Tippe auf „Datei wählen“", x: "Sonst suchst du hier deine Datei aus. In der Übung kommt die Beispieldatei von selbst.", el: "#impBtn", ok: '$("#impDlg").open' },
+    { t: "Übernehmen", x: "Du siehst vorher, was dazukommt. Vorhandenes bleibt, wie es ist.", el: "#impApply", ok: '!$("#impDlg").open && Object.keys(seen).length > 0' },
+    { t: "Zum Schluss: sichern", x: "Deine Listen liegen nur auf diesem Gerät. Lade ab und zu eine Sicherung herunter.", vor: zu + '; setTimeout(() => openSettings("#secBackup"), 500)', el: "#bkDownload" }
+  ], ende: "Du kannst jetzt deine Listen mitnehmen und sie sichern." }
 ];
 let fall = null, nr = 0, uhr = 0, ring = null;
-$("#faelle").innerHTML = FAELLE.map((f, i) => `<button class="fall" data-f="${i}"${f.s ? "" : " disabled"}><span>${f.ic}</span><b>${esc(f.t)}</b><small>${esc(f.s ? f.u : "Kommt noch: " + f.u)}</small></button>`).join("");
+$("#faelle").innerHTML = FAELLE.map((f, i) => `<button class="fall" data-f="${i}"><span>${f.ic}</span><b>${esc(f.t)}</b><small>${esc(f.u)}</small></button>`).join("");
 const laden = () => new Promise((ja, nein) => {
   if (frag("DEMO") && frag("state.view")) return ja(); app.src = "./?demo=1"; const t0 = Date.now(), t = setInterval(() => { if (frag('window.DEMO && document.querySelectorAll("#grid > .card").length > 3')) { clearInterval(t); ja(); } else if (Date.now() - t0 > 25000) { clearInterval(t); nein(); } }, 250);
 });
@@ -88,9 +114,9 @@ function schritt() {
   const s = fall.s[nr]; punkte(); clearInterval(uhr);
   if (!s) { ringWeg(); karte("Geschafft", fall.ende); $("#karte").classList.add("fertig"); $("#zeig").hidden = true; $("#weiter").hidden = false; $("#weiter").textContent = "Zur Übersicht"; return; }
   karte(s.t, s.x); $("#zeig").hidden = !s.ok; $("#weiter").hidden = !!s.ok; $("#weiter").textContent = "Weiter"; if (s.vor) frag(s.vor);
-  let hin = false; const t0 = Date.now(); uhr = setInterval(() => {
+  let hin = 0; const t0 = Date.now(); uhr = setInterval(() => {
     if (s.ok && frag(s.ok)) { clearInterval(uhr); ringWeg(); $("#karte").classList.add("fertig"); setTimeout(() => { nr++; schritt(); }, 900); return; }
-    const e = W().document.querySelector(s.el); if (e && e.offsetParent && Date.now() - t0 > 700) { if (!hin) { hin = true; e.scrollIntoView({ block: "center", inline: "center", behavior: "smooth" }); } ringAn(e); } else ringWeg();
+    const e = W().document.querySelector(s.el); if (e && e.offsetParent && Date.now() - t0 > 700) { const q = e.getBoundingClientRect(), gross = q.height > W().innerHeight * .6; if (!hin || (q.right < 12 || q.left > W().innerWidth - 12) && Date.now() - hin > 1500) { hin = Date.now(); e.scrollIntoView({ block: gross ? "start" : "center", inline: "center", behavior: "smooth" }); } ringAn(e); } else ringWeg();
   }, 200);
 }
 function ringAn(e) {   // der Ring liegt in der App selbst, im obersten Fenster, sonst wäre er verdeckt
@@ -99,7 +125,7 @@ function ringAn(e) {   // der Ring liegt in der App selbst, im obersten Fenster,
 }
 function ringWeg() { ring?.remove(); }
 function ende() { clearInterval(uhr); ringWeg(); app.src = "about:blank"; $("#tour").hidden = true; $("#start").hidden = false; }
-document.addEventListener("click", e => { const b = e.target.closest("[data-f]"), g = e.target.closest("[data-gehe]"); if (b && !b.disabled) los(+b.dataset.f); if (g) gehe(liste[+g.dataset.gehe]); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-f]"), g = e.target.closest("[data-gehe]"); if (b) los(+b.dataset.f); if (g) gehe(liste[+g.dataset.gehe]); });
 $("#zu").onclick = ende;
 $("#weiter").onclick = () => { if (!fall?.s?.[nr]) return ende(); nr++; schritt(); };
 $("#zeig").onclick = () => { const s = fall.s[nr]; if (s.tu) frag(s.tu); else W().document.querySelector(s.el)?.click(); };

@@ -9,7 +9,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   const m = new Map(), api = { getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null };
   const fake = new Proxy({}, { get: (t, k) => k === "length" ? m.size : Object.hasOwn(api, k) ? api[k] : m.get(k), set: (t, k, v) => { m.set(k, String(v)); return true; }, has: (t, k) => m.has(k), deleteProperty: (t, k) => { m.delete(k); return true; }, ownKeys: () => [...m.keys()], getOwnPropertyDescriptor: (t, k) => m.has(k) ? { value: m.get(k), writable: true, enumerable: true, configurable: true } : undefined });
   Object.defineProperty(window, "localStorage", { configurable: true, value: fake }); Object.defineProperty(window, "indexedDB", { configurable: true, value: undefined }); window.DEMO = true;
-  const j = (k, v) => m.set(k, JSON.stringify(v)); if (key) m.set("sb_key", key); m.set("sb_lastver", "99"); m.set("sb_gladeat", String(Date.now())); m.set("sb_setupdone", "1"); m.set("sb_since", String(Date.now())); j("sb_providers", [8, 9, 337, 350]); j("sb_opts", { saiTest: null, notify: {}, haptics: false });
+  const j = (k, v) => m.set(k, JSON.stringify(v)); if (!key) { key = "probe"; document.write('<script src="beta/daten/probe.js"><\/script>'); }   // ohne Schlüssel: erfundene Beispiel-Welt
+  m.set("sb_key", key); m.set("sb_lastver", "99"); m.set("sb_gladeat", String(Date.now())); m.set("sb_setupdone", "1"); m.set("sb_since", String(Date.now())); j("sb_providers", [8, 9, 337, 350]); j("sb_opts", { saiTest: null, notify: {}, haptics: false });
 })();
 </script>
 <meta charset="utf-8">
@@ -1107,6 +1108,16 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .leer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .leer button { min-height: 44px; padding: 8px 16px; }
   #ansage { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   header h1 { display: flex; flex-wrap: wrap; align-content: flex-end; column-gap: .28em; line-height: 1.3; height: 1.3em; }   /* wird es eng, bleibt „Streamingfilter“ ganz lesbar */
+  #demoBar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; padding: 6px 12px; background: #23405c; color: #eaf4ff; font-size: 13px; } #demoBar button { min-height: 32px; background: #fff; color: #12263a; border-color: #fff; }
+  .clogo { position: absolute; left: 10px; bottom: 9px; max-width: 54%; max-height: 42%; z-index: 3; filter: drop-shadow(0 2px 6px #000) drop-shadow(0 0 2px #000); pointer-events: none; }
+  @media (orientation: landscape) and (max-height: 500px) {   /* Handy quer: Kopf und Filter in wenigen Zeilen, damit Platz für Titel bleibt */
+    html header { position: absolute; right: 0; left: auto; top: 0; padding: 5px 12px 0 0; z-index: 6; } html header.saik { padding-top: 5px; } header h1, header canvas.sai { display: none !important; }
+    nav { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px 7px; } nav > .tabs { flex: 1 1 100%; max-width: calc(100% - 184px); } nav > .subtabs:not([hidden]) { flex: 1 1 100%; }
+    nav > .row2, .ctl:not([hidden]) > * { flex: 1 1 calc(50% - 8px); min-width: 0; margin: 0; } .ctl:not([hidden]) { display: contents; } .ctl > [hidden] { display: none; } .ctl > details.seasons:not([hidden]) { flex-basis: 100%; }
+    #demoBar { padding-right: 190px; }
+  }
+  .card:has(.title:focus-visible), .person:focus-visible, .nx:focus-visible, .studio:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .title:focus, .stars span:focus { outline: none; } .stars span:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
+  #zuTiteln { position: fixed; left: 12px; top: -80px; z-index: 40; background: var(--accent); color: #06121f; font-weight: 700; } #zuTiteln:focus-visible { top: 8px; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1705,6 +1716,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   <a href="./" style="color:#fff">zur echten App</a>
 </div>
 
+<button id="zuTiteln">Zu den Titeln springen</button>
 <header>
   <h1><span>Flexibler</span> <span>Streamingfilter</span></h1>
   <div class="hbtns">
@@ -1948,6 +1960,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optTvm"> 📺 Serienkarten: Bild der Figur von TVmaze <span class="note">(sendet nur die IMDb-Nummer der Serie)</span></label>
       <label class="tog"><input type="checkbox" id="optCardImg"> 🖼 Knopf „Anderes Bild“ unter der Karte</label>
       <details id="cpBox"><summary>🖼 Meine Bildauswahl <span class="note" id="cpN"></span></summary><div id="cpList"></div></details>
+      <label class="tog"><input type="checkbox" id="optCardLogo"> 🎬 Titel-Schriftzug im Bild</label>
       <label class="tog"><input type="checkbox" id="optCardDeath"> Todesursache der Figur zeigen <span class="note">(Spoiler!)</span></label>
       <button class="small" id="packTry" data-help="Fünf deiner Karten in einer Packung, nur zum Ausprobieren.">🎴 Packung ausprobieren</button>
       <div class="row" style="margin-top:8px"><button class="small" id="cardReset">🃏 Karten neu einlesen</button></div>
@@ -2558,7 +2571,7 @@ const FEEDBACK_LINKS = {
   board: "",    // z. B. "https://github.com/graeywolf/flexibler-streamingfilter/discussions"
 };
 const API = "https://api.themoviedb.org/3";
-const IMG = "https://image.tmdb.org/t/p/";
+const IMG = window.PROBE_IMG || "https://image.tmdb.org/t/p/";
 // 📶 Kleinere Bilder bei mobilen Daten (oder immer/nie, je nach Einstellung)
 const heroMax = () => Number(state.opts.heroMax ?? 5);
 function heroList(imgs, d) {
@@ -2735,8 +2748,11 @@ async function again() {   // nach einem Netzfehler: fehlende Startdaten nachhol
 document.addEventListener("click", e => { if (e.target.closest("[data-again]")) again(); }); addEventListener("online", () => setTimeout(again, 800));
 const NOKEY_TXT = "Noch kein TMDB-Schlüssel eingetragen – hier tippen zum Einrichten.";
 // 🔑 Ohne Schlüssel: rotes ⚙, rotes Feld in den Einstellungen und auf jeder Seite ein Hinweis, der direkt hinführt
+document.addEventListener("click", e => { if (e.target.closest("[data-umsch]")) location.href = location.pathname + "?demo=1"; else if (e.target.closest("[data-umende]")) location.href = location.pathname + "?key=1"; });
+if (window.DEMO && window === window.top) document.body.insertAdjacentHTML("afterbegin", `<div id="demoBar">👀 ${window.PROBE_IMG ? "Erfundene Beispieltitel" : "Übung mit Beispieldaten"}<button class="small" data-umende>${window.PROBE_IMG ? "Selbst einrichten" : "Beenden"}</button></div>`);
+if (window.PROBE_IMG) document.addEventListener("click", e => { const a = e.target.closest("dialog a[href^=http], #grid a[href^=http]"); if (a) { e.preventDefault(); e.stopPropagation(); toast("Im Beispiel führt dieser Link nirgendwohin, der Titel ist erfunden."); } }, true);
 const keyMark = () => document.body.classList.toggle("nokey", !getKey());
-function noKeyStatus() { keyMark(); const el = $("#status"); el.classList.remove("err"); el.innerHTML = `<button class="nokeyc" data-setkey="1"><b>🔑 Nur noch ein Schritt</b>Es fehlt der kostenlose TMDB-Schlüssel. Ohne ihn können keine Filme und Serien geladen werden.<i>Hier tippen zum Einrichten ›</i></button>`; }
+function noKeyStatus() { keyMark(); const el = $("#status"); el.classList.remove("err"); el.innerHTML = `<button class="nokeyc" data-setkey="1"><b>🔑 Nur noch ein Schritt</b>Es fehlt der kostenlose TMDB-Schlüssel. Ohne ihn können keine Filme und Serien geladen werden.<i>Hier tippen zum Einrichten ›</i></button><div class="leer"><button class="small" data-umsch>👀 Erst mal umschauen</button></div>`; }
 document.addEventListener("click", e => {
   const t = e.target; if (t.closest("[data-setkey]")) { openSettings("#secKey"); return; }
   if (!getKey() && !t.closest("button, a, input, select") && t.textContent.length < 200 && t.textContent.includes(NOKEY_TXT)) openSettings("#secKey");   // derselbe Hinweis in Fenstern
@@ -3754,8 +3770,9 @@ function autoLoad() {
 new IntersectionObserver(es => { if (es[0].isIntersecting) autoLoad(); }, { rootMargin: "600px" }).observe($("#more"));
 
 // ================= Karten =================
+const sternText = r => r ? `Deine Bewertung: ${r} von 5 Sternen` : "Noch keine Bewertung";
 function starsHTML(k, rating) {
-  return `<div class="stars${fx("stern") && (kidT(detailCache.get(k)?.genres || seen[k]?.genreIds) || labSel("stern") === "suess") ? " ges" : ""}" data-k="${esc(k)}">${[1, 2, 3, 4, 5].map(v => `<span data-v="${v}" class="${v <= rating ? "f" : ""}">★</span>`).join("")}</div>`;
+  return `<div class="stars${fx("stern") && (kidT(detailCache.get(k)?.genres || seen[k]?.genreIds) || labSel("stern") === "suess") ? " ges" : ""}" data-k="${esc(k)}" role="group" aria-label="${sternText(rating)}">${[1, 2, 3, 4, 5].map(v => `<span data-v="${v}" class="${v <= rating ? "f" : ""}" role="button" tabindex="${v === (rating || 1) ? 0 : -1}" aria-label="${v} von 5 Sternen">★</span>`).join("")}</div>`;
 }
 function posterHint(type, d) {
   if (!d) return null;
@@ -4635,7 +4652,7 @@ function fillWorthProviders() {
   // ohne Suche: 15 beliebte + 30 weitere; Channels und Exoten nur über die Suche
   const restAll = notMine.filter(g => !isCh(g) && !top.includes(g)).slice(0, q ? 999 : 30).sort((a, b) => a.name.localeCompare(b.name, "de"));
   const chans = q ? notMine.filter(isCh).sort((a, b) => a.name.localeCompare(b.name, "de")) : [];
-  if (!state.opts.worthProv || !groupByKey(state.opts.worthProv)) state.opts.worthProv = state.groups.find(g => !sel.includes(g))?.key || null;
+  { const w = groupByKey(state.opts.worthProv); if (!w || SHOP.test(w.name) && !sel.includes(w)) state.opts.worthProv = state.groups.find(g => !sel.includes(g) && !SHOP.test(g.name) && !isCh(g))?.key || null; }
   if (q && ![...notMine, ...mine].some(g => g.key === state.opts.worthProv) && (notMine[0] || mine[0])) state.opts.worthProv = (notMine[0] || mine[0]).key;
   const opt = g => `<option value="${esc(g.key)}" ${g.key === state.opts.worthProv ? "selected" : ""}>${esc(g.name)}</option>`;
   const grp = (label, arr) => arr.length ? `<optgroup label="${label}">${arr.map(opt).join("")}</optgroup>` : "";
@@ -4643,6 +4660,8 @@ function fillWorthProviders() {
     + (q ? "" : `<option disabled>🔍 Mehr (z. B. Channels): links suchen</option>`)
     + (mine.length ? `<optgroup label="Deine Dienste">${mine.map(opt).join("")}</optgroup>` : "")
     || `<option>– nichts gefunden –</option>`;
+  const w = groupByKey(state.opts.worthProv); if (w && !q && $("#worthProv").value !== w.key) $("#worthProv").insertAdjacentHTML("afterbegin", opt(w));   // gewählter Channel steht sonst nicht in der Liste
+  if (w && !q) $("#worthProv").value = w.key;
 }
 function worthSinceDate() {
   const s = state.opts.worthSince;
@@ -5671,7 +5690,7 @@ function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
   $("#optCardMk").checked = mkOn(); $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
-  $("#optCardDeath").checked = !!state.opts.cardDeath;
+  $("#optCardDeath").checked = !!state.opts.cardDeath; $("#optCardLogo").checked = cardLogoOn();
   $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optGlade").value = state.opts.glade || "day"; $("#optGladeArt").value = state.opts.gladeArt || "glade";
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
   $("#optTidy").checked = tidy();
@@ -6401,12 +6420,18 @@ async function cardTmdbExtra(c) {
   })().catch(() => { cardWd[ki] = { v: 5, ts: Date.now(), path: "" }; }));
   // 3) Ersatz, wenn niemand markiert ist: jede Karte des Titels bekommt ein anderes Titelbild (ohne Text)
   const kb = "b" + c.k;
-  if (!cardWd[kb] || cardWd[kb].v !== 3 || Date.now() - cardWd[kb].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}/images`, { include_image_language: "de,en,null,xx" }, true).then(r => {
+  if (!cardWd[kb] || cardWd[kb].v !== 4 || Date.now() - cardWd[kb].ts > 60 * 864e5) jobs.push(tmdb(`/${t}/${id}/images`, { include_image_language: "de,en,null,xx" }, true).then(r => {
     const LB = { de: 0, en: 1 }, lb = x => LB[x.iso_639_1] ?? 2;   // mit Titel-Schriftzug zuerst – so ist klar: das ist ein Titelbild
-    cardWd[kb] = { v: 3, ts: Date.now(), s: (r.backdrops || []).filter(x => !x.iso_639_1 || x.iso_639_1 === "xx").map(x => x.file_path).filter((p, i, a) => p !== c.e.bd || a.length === 1).slice(0, 20), l: (r.backdrops || []).filter(x => [null, "xx", "de", "en"].includes(x.iso_639_1 ?? null)).sort((a, b) => lb(a) - lb(b) || (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0)).slice(0, 20).map(x => x.file_path) };
+    const lo = (r.logos || []).filter(x => /\.png$/.test(x.file_path)), lg = lo.find(x => x.iso_639_1 === "de") || lo.find(x => x.iso_639_1 === "en") || lo.find(x => !x.iso_639_1);
+    cardWd[kb] = { v: 4, ts: Date.now(), lg: lg?.file_path || "", tx: (r.backdrops || []).filter(x => x.iso_639_1 && x.iso_639_1 !== "xx").map(x => x.file_path).slice(0, 60), s: (r.backdrops || []).filter(x => !x.iso_639_1 || x.iso_639_1 === "xx").map(x => x.file_path).filter((p, i, a) => p !== c.e.bd || a.length === 1).slice(0, 20), l: (r.backdrops || []).filter(x => [null, "xx", "de", "en"].includes(x.iso_639_1 ?? null)).sort((a, b) => lb(a) - lb(b) || (b.vote_count || 0) - (a.vote_count || 0) || (b.vote_average || 0) - (a.vote_average || 0)).slice(0, 20).map(x => x.file_path) };
   }).catch(() => { cardWd[kb] = { ts: Date.now(), l: [] }; }));
+  if (!c.collName && cardWd["o" + c.k] == null) jobs.push(titleDetails(t, Number(id)).then(d => { cardWd["o" + c.k] = { ts: Date.now(), o: d.original_title || d.original_name || "" }; }).catch(() => {}));
   if (jobs.length) { await Promise.all(jobs); cardWdSave(); }
 }
+// 🎬 Titel-Schriftzug im Kartenbild: nur auf Szenenbildern ohne eigenen Titel. Voreingestellt an, im Stil „Clean“ aus
+const cardLogoOn = () => state.opts.cardLogo ?? fxStyle() !== "clean";
+function cardLogo(c, pic) { const b = cardWd["b" + c.k]; if (!cardLogoOn() || c.collName || !b?.lg || !pic.p || pic.po || /^https:/.test(pic.p) || (b.tx || []).includes(pic.p)) return ""; return `<img class="clogo" src="${IMG}${imgSz("w300")}${esc(b.lg)}" alt="" onerror="this.remove()">`; }
+const cardOrig = c => { const o = cardWd["o" + c.k]?.o; return o && !c.collName && qaNormT(o) !== qaNormT(c.e.t) || o && !qaNormT(o) ? `<div class="cbio">Originaltitel: <b>${esc(o)}</b></div>` : ""; };
 const cl = (lab, val, x) => val ? `<div class="cl${x ? " dev " + x : ""}"><span>${lab}</span><span>${val}</span></div>` : "";
 const wdL = (f, p, n = 3) => (f?.[p] || []).slice(0, n).map(x => esc(x.l)).join(", ");
 function wdWorks(arr, n = 4) {
@@ -6550,7 +6575,7 @@ function cardFrontHTML(c, wd, rank) {
   const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
   return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.mk ? "🪄 erzeugt · " : ""}${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
     <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
-    ${tImg ? `<div class="cscene tb${/^https:/.test(tImg) ? " tall" : ""}"><u style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></u><i style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></i></div>` : `<div class="cscene" ${bg}></div>`}${/tvmaze\.com/.test(pic.p || "") ? `<a class="csrc" href="${esc(cardWd["m" + c.k]?.u || "https://www.tvmaze.com")}" target="_blank" rel="noopener">Bild: TVmaze</a>` : ""}
+    ${tImg ? `<div class="cscene tb${/^https:/.test(tImg) ? " tall" : ""}"><u style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></u><i style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></i>${cardLogo(c, pic)}</div>` : `<div class="cscene" ${bg}>${cardLogo(c, pic)}</div>`}${/tvmaze\.com/.test(pic.p || "") ? `<a class="csrc" href="${esc(cardWd["m" + c.k]?.u || "https://www.tvmaze.com")}" target="_blank" rel="noopener">Bild: TVmaze</a>` : ""}
     ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${wd && !figur ? cardTitleInfo(c) : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
     <div class="cst">${st.map(([v, l, x]) => `<div${x ? ` class="${x}" data-ceps="1"` : ""}><b>${v}</b><span>${l}</span></div>`).join("")}</div>
     ${c.k.startsWith("tv:") && cardEpOpen === c.id ? cardEpsHTML(c) : ""}`;
@@ -6604,7 +6629,7 @@ function cardBackHTML(c, wd, rank, cnt) {
   const have = cardList().filter(x => x.pid === c.pid), miss = cardMissing(c.pid, have);
   const dots = have.map(x => `<i class="on${x.id === c.id ? " cur" : ""}" title="${esc(x.char)}"></i>`).join("") + (miss || []).map(x => `<i title="${esc(x[1])}"></i>`).join("");
   return `<div class="chd"><span class="rk r${rank}">${rank ? CARD_RANK[rank] : "Karte"}</span><span>Rückseite</span></div>
-    <div class="cpr"><div class="ph${tp?.d ? " dead" : ""}" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}>${tp?.img || c.img ? "" : noPic(c.pid)}</div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div>${wd?.p?.desc ? `<div class="cbio">${esc(wd.p.desc)}</div>` : ""}</div></div>
+    <div class="cpr"><div class="ph${tp?.d ? " dead" : ""}" ${tp?.img || c.img ? `style="background-image:url('${IMG}${imgSz("w185")}${esc(tp?.img || c.img)}')"` : ""}>${tp?.img || c.img ? "" : noPic(c.pid)}</div><div><h2>${esc(c.name)}</h2><div class="csub">als ${esc(c.char)}</div>${wd?.p?.desc ? `<div class="cbio">${esc(wd.p.desc)}</div>` : ""}${cardOrig(c)}</div></div>
     <div class="csec"><h4>Steckbrief</h4>${cl("Geboren", born)}${tp?.d ? cl("Gestorben", cardDate(tp.d) + (age != null ? ` (${age})` : ""), "dead") : ""}${cl("Geburtsname", wdL(p, "P1477", 1))}${cl("Pseudonym", wdL(p, "P742", 2))}${cl("Staatsangeh.", wdL(p, "P27", 2))}${cl("Wohnort", wdL(p, "P551", 2))}${cl("Religion", wdL(p, "P140", 1))}${cl("Sprachen", wdL(p, "P1412"))}${cl("Größe", h ? h.toFixed(2).replace(".", ",") + " m" : "")}${cl("Augen", wdL(p, "P1340", 1))}${cl("Haare", wdL(p, "P1884", 1))}</div>
     ${famL ? `<div class="csec"><h4>Familie</h4>${famL}</div>` : ""}
     ${job ? `<div class="csec"><h4>Außerdem</h4><div>${job}</div></div>` : ""}
@@ -6936,7 +6961,7 @@ function rateFromStar(span) {
   if (!seen[k]) return; const r0 = seen[k].rating || 0;
   seen[k].rating = seen[k].rating === v ? 0 : v;
   saveSeen(); if (r0) toastUndo(seen[k].rating ? `${"★".repeat(r0)} → ${"★".repeat(seen[k].rating)}` : `${"★".repeat(r0)} entfernt`, () => { if (!seen[k]) return; seen[k].rating = r0; saveSeen(); $$(`.stars[data-k="${CSS.escape(k)}"] span`).forEach(x => x.classList.toggle("f", Number(x.dataset.v) <= r0)); });
-  box.querySelectorAll("span").forEach(s => s.classList.toggle("f", Number(s.dataset.v) <= seen[k].rating));
+  box.querySelectorAll("span").forEach(s => { const v = Number(s.dataset.v); s.classList.toggle("f", v <= seen[k].rating); s.tabIndex = v === (seen[k].rating || 1) ? 0 : -1; }); box.setAttribute("aria-label", sternText(seen[k].rating));
   box.querySelectorAll("span").forEach(s => s.getAnimations().forEach(x => x.cancel()));   // schnelles Umentscheiden: nichts läuft nach
   if (seen[k].rating && !labStars(box, seen[k].rating)) hopWave([...box.querySelectorAll("span.f")], 30, 220);
   dirty = true;
@@ -7277,6 +7302,15 @@ function zoomClose(now) {
 })();
 $("#gPrev").addEventListener("click", () => $("#gStrip").scrollBy({ left: -$("#gStrip").clientWidth, behavior: "smooth" }));
 $("#gNext").addEventListener("click", () => $("#gStrip").scrollBy({ left: $("#gStrip").clientWidth, behavior: "smooth" }));
+// ⌨ Tastatur: Karten, Personen und Sterne sind keine echten Knöpfe. Beim ersten Tab werden sie erreichbar, Enter und Leertaste tippen an, Pfeile wechseln den Stern
+$("#zuTiteln").addEventListener("click", () => { document.querySelectorAll(TAB_ZU).forEach(x => { x.tabIndex = 0; x.setAttribute("role", "button"); }); $("#grid").querySelector("[tabindex='0'], button")?.focus(); });
+const TAB_ZU = ".card[data-id] .title:not([tabindex]), .person[data-pid]:not(button):not([tabindex]), .nx[data-id]:not([tabindex]), .studio:not(button):not([tabindex]), .cim:not(button):not([tabindex])";
+document.addEventListener("keydown", e => {
+  const t = e.target; if (e.key === "Tab") { (topDialog() || document).querySelectorAll(TAB_ZU).forEach(x => { x.tabIndex = 0; x.setAttribute("role", "button"); }); return; }
+  if (!t.matches?.('[role="button"][tabindex]:not(button)') || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); t.click(); }
+  else if (/^Arrow(Left|Right)$/.test(e.key) && t.dataset.v && t.closest(".stars")) { e.preventDefault(); e.stopImmediatePropagation(); const n = t.parentNode.querySelector(`[data-v="${+t.dataset.v + (e.key === "ArrowRight" ? 1 : -1)}"]`); if (n) { t.tabIndex = -1; n.tabIndex = 0; n.focus(); } }
+}, true);
 document.addEventListener("keydown", e => {
   if (!$("#gallery").open) return;
   if (e.key === "ArrowRight") $("#gNext").click();
@@ -7722,7 +7756,16 @@ async function matchJob(j) {
   matchCache.set(key, hit); return hit;
 }
 let impResult = null;
-$("#impBtn").addEventListener("click", () => $("#impFile").click());
+$("#impBtn").addEventListener("click", () => {
+  if (!window.DEMO) return $("#impFile").click();   // Übung: Beispieldatei statt Dateiauswahl
+  const T = DEMO_T().filter(x => x[0] === "movie"), dt = new DataTransfer(); dt.items.add(new File(["Date,Name,Year,Letterboxd URI,Rating\n" + T.map((x, i) => `2026-0${i + 1}-15,${x[2]},${x[3]},,${i % 2 ? 4 : 5}`).join("\n")], "ratings.csv", { type: "text/csv" })); $("#impFile").files = dt.files; $("#impFile").dispatchEvent(new Event("change"));
+});
+// 🎓 Beispieldaten für die Anleitung (nur im Demo-Modus, dort liegt der Speicher nur im Arbeitsspeicher)
+const DEMO_T = () => window.PROBE_T || [["tv", 66732, "Stranger Things", 2016], ["tv", 95396, "Severance", 2022], ["tv", 1396, "Breaking Bad", 2008], ["movie", 603, "Matrix", 1999], ["movie", 13, "Forrest Gump", 1994], ["movie", 27205, "Inception", 2010]];
+function demoSaat() {
+  if (!window.DEMO) return; DEMO_T().forEach(([t, id], i) => { const k = keyOf(t, id); if (!watch[k] && !seen[k]) watch[k] = { type: t, id, title: DEMO_T()[i][2], year: String(DEMO_T()[i][3]), added: Date.now() - i * 6e4 }; }); saveWatch(); updateCounts();
+  Promise.all(DEMO_T().map(async ([t, id]) => { const k = keyOf(t, id), d = await titleDetails(t, id); if (watch[k]) watch[k] = { ...record(norm(d, t)), added: watch[k].added }; })).then(() => { saveWatch(); if (state.view === "watch") loadView(true); }).catch(() => {});
+}
 $("#impFile").addEventListener("change", async e => {
   const files = [...e.target.files]; e.target.value = ""; if (!files.length) return;
   $("#impDlg").showModal(); $("#impApply").disabled = true; $("#impSum").innerHTML = ""; $("#impProg").style.width = "0";
@@ -9430,6 +9473,7 @@ $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.che
 $("#optCardMk").addEventListener("change", e => { state.opts.cardMk = e.target.checked; saveOpts(); if (state.view === "people" && state.pcards && $("#cList")) renderCardList(); if ($("#credDlg").open && personState?.p && $("#personGrid")) renderPerson(); });
 $("#optDev").addEventListener("change", e => { state.opts.dev = e.target.checked; saveOpts(); devHud(); });
 $("#devOpen").addEventListener("click", () => openDev());
+$("#optCardLogo").addEventListener("change", e => { state.opts.cardLogo = e.target.checked; saveOpts(); });
 $("#optCardDeath").addEventListener("change", e => { state.opts.cardDeath = e.target.checked; saveOpts(); });
 function applyHolo() { const h = document.documentElement; h.classList.toggle("nohoglare", state.opts.holoGlare === false); h.classList.toggle("nohodots", state.opts.holoDots === false); }
 $("#optHoloGlare").addEventListener("change", e => { state.opts.holoGlare = e.target.checked; saveOpts(); applyHolo(); });
@@ -14305,7 +14349,7 @@ function achCheck() {
   for (const [id, , , , ok] of ACH) { if (a.d[id]) continue; let j = false; try { j = ok(); } catch {} if (j) { a.d[id] = Date.now(); neu.push(id); } }
   if (!neu.length && !first) return; if (!first) a.n = [...new Set([...a.n, ...neu])]; if (first) a.s = Object.values(a.d)[0] || Date.now(); store.set("sb_ach", a); achBadge();
   if (first || !neu.length) return; if ($("#roomDlg").open || roomPage() && !topDialog()) roomStay(neu[0]);
-  else if (fx("erfolg")) { const x = ACH.find(q => q[0] === neu[0]); toastLater(() => toastAct(neu.length > 1 ? `🏆 ${neu.length} neue Erfolge` : `🏆 Erfolg: ${x[1]}`, "Ansehen", () => openRoom("a"))); }
+  else if (fx("erfolg") && !window.DEMO) { const x = ACH.find(q => q[0] === neu[0]); toastLater(() => toastAct(neu.length > 1 ? `🏆 ${neu.length} neue Erfolge` : `🏆 Erfolg: ${x[1]}`, "Ansehen", () => openRoom("a"))); }
 }
 let achT = null; const achSoon = () => { clearTimeout(achT); achT = setTimeout(achCheck, 1500); };
 document.addEventListener("click", achSoon, true); setTimeout(achCheck, 4000);
@@ -15549,6 +15593,10 @@ const WHATSNEW = {
            "↶ „Nicht mehr gesehen“ verliert keine Sterne mehr, und das Gesehen-Datum lässt sich ändern",
            "🔧 Mehrere Titel auf einmal bearbeiten: antippen, unten Aktion wählen",
            "🔁 „Heute nochmal gesehen“ bei Filmen: zählt mit, das erste Datum bleibt im Tagebuch",
+           "👀 Ohne Schlüssel umschauen: eine kleine erfundene Beispiel-Welt zum Ausprobieren",
+           "🎓 Anleitung zum Ausprobieren mit fünf Anlässen (ⓘ → Alles auf einen Blick)",
+           "🃏 Sammelkarten: Titel-Schriftzug im Bild, Originaltitel auf der Rückseite",
+           "📱 Quer gehalten bleibt mehr Platz für Titel, am Laptop geht alles mit der Tastatur",
            "⭐ Sterne im Titel-Fenster sind größer und leichter zu treffen",
            "← Zurück landet an derselben Stelle, nach dem Neuladen geht es dort weiter",
            "🧭 Titel-Fenster ruhiger: Entdecken-Knöpfe sind eingeklappt",
@@ -16522,7 +16570,8 @@ function allAtGlanceHTML() {
     ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}${R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
-    ${R("🎓 Anleitung zum Ausprobieren (Probe)", "Hier antippen: die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl")}
+    ${R("🎓 Anleitung zum Ausprobieren", "Hier antippen: die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl")}
+    ${R("👀 Umschauen ohne Schlüssel", "Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, nichts wird gespeichert")}${R("⌨ Tastatur am Laptop", "Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt")}
     ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu")}${R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq")}${R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset")}${R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq")}
@@ -16620,7 +16669,8 @@ function showWelcome() {
     <p class="help">🔒 Deine Listen bleiben <b>nur auf diesem Gerät</b> in diesem Browser – kein Konto, kein Server. Ab und zu über ⚙ sichern schützt vor Verlust.</p>
     <p class="help">Schon eine andere Version genutzt (z. B. die HTML-Datei)? Dort ⚙ → „Sicherung herunterladen“ und hier ⚙ → „Sicherung laden“ – dann sind Merkliste &amp; Co. wieder da.</p>
     ${isWeb ? `<p class="help">📲 ${isIOS ? "iPhone: Teilen-Symbol → „Zum Home-Bildschirm“ – dann läuft die App im Vollbild und Safari löscht deine Daten nicht." : "Tipp: Über ⓘ → „Als App auf den Startbildschirm“ bekommst du ein eigenes App-Symbol."}</p>` : ""}
-    <div class="actions"><button class="on" id="welcomeGo">Los geht's</button></div>`;
+    <div class="actions"><button data-umsch>👀 Erst mal umschauen</button><button class="on" id="welcomeGo">Los geht's</button></div>
+    <p class="note" style="text-align:right">Umschauen geht ohne Schlüssel, mit erfundenen Beispieltiteln.</p>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 function showWhatsNew(fromVer) {
@@ -16937,7 +16987,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardDeath shareBtn nextPart lstNav deStart feat bech vorl rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat bech vorl rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["sb_providers", "sb_hiddencats", "sb_catorder", "sb_catemoji"];
 const SU = { l: store.get("sb_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -17204,7 +17254,7 @@ function runShortcut() {
   try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("sb_lastver");
   localStorage.setItem("sb_lastver", VERSION);
-  if (!getKey()) { noKeyStatus(); if (!lastVer) showWelcome(); else openSettings(); return; }
+  if (!getKey()) { noKeyStatus(); if (/[?&]key=1/.test(location.search)) openSettings("#secKey"); else if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION && !window.DEMO) setTimeout(() => showWhatsNew(lastVer), 600);
   if (!goDlg && bare && lastVer === VERSION && !wo && gladeDue() && !topDialog()) openGlade();
   try { await Promise.all([bootData(), Promise.race([provLoad(), new Promise(r => setTimeout(r, 400))])]); } catch (e) { setStatus(errorText(e), true); return; }
