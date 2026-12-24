@@ -94,6 +94,16 @@
 - **Prüfrunde mit frischem Blick:** drei Rollen (neuer Nutzer, täglicher Nutzer, Gestaltung), nur Liste, nichts bauen.
 - **Voller Speicher:** Was passiert, wenn der Browser-Speicher wirklich voll ist? Warnung ab etwa 80 %.
 
+## Interaktive Anleitung „Zeig mir, was das macht“ (irgendwann, Wunsch vom 24.12.2026)
+Eigene HTML-Seite, aus der App verlinkt, nicht in der App selbst.
+- **Aufbau:** eine Seite mit Einstellungen, daneben die App als Vorschau. Umschalten zeigt sofort, was sich ändert. Am Handy untereinander statt nebeneinander.
+- **Geführte Beispiele, 4–5 Stück:** z. B. „Ich habe ein Kind“, „Neu hier: Schlüssel, Dienste, erste Titel“, „Titel-Fenster aufräumen“, „Aussehen und Animationen“. Sprechblase je Schritt, wichtige Stelle gelb umrandet, die App macht den Klick vor.
+- **Reihenfolge nach Wichtigkeit:** wichtig, nützlich, selten, experimentell. Bei Animationen eine vergrößerte Vorschau mit vorher und nachher.
+- **Umsetzung:** die echte App im eingebetteten Fenster mit eigenem Speicher und Demo-Daten (kein Schlüssel nötig), nicht nachbauen. Schritte als einfache Liste: Text, Stelle, Aktion.
+- **Aktuell halten:** Ein Test klickt alle Schritte durch und meldet, wenn eine Stelle nicht mehr passt. Kurze Videos lassen sich aus derselben Liste aufnehmen.
+- **Offen:** Demo-Daten ohne Schlüssel (TMDB-Bedingungen: Namensnennung, höchstens 6 Monate gespeichert).
+- **Klein anfangen:** Probe mit nur einem Beispiel, „Ich habe ein Kind“. Passt gut zum Einstieg für neue Leute.
+
 ## Tempo-Durchgang (später, Wunsch des Besitzers)
 Erst messen (gedrosselt wie ein Mittelklasse-Handy, erfundene Titel), dann nur das Langsamste verbessern. `tests/perf.test.js` misst bisher nur Gesehen mit 600 Titeln.
 - **Große Listen:** Merkliste und Gesehen mit 200, 500, 1000 und 2000 Titeln: öffnen, scrollen, sortieren, filtern, darin suchen, Titel abhaken.
