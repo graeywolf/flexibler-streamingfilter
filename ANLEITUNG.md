@@ -65,6 +65,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 👀 Bekannte Gesichter | Sammelkarten-Sortierung: wen du am längsten auf dem Bildschirm hattest |
 | 🌠 Universum | Im Titel-Fenster: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
 | 🛡 Inhalts-Ampel | Gesicht unter den Knöpfen im Titel-Fenster: 🟢 nichts Auffälliges eingetragen, 🟡 ein Blick lohnt sich, 🔴 bitte vorher anschauen, ⚪ zu wenig Angaben. Antippen zeigt warum. Einstellen: ⚙ → 👆 Bedienung → Inhalts-Ampel. Grün ist keine Garantie |
+| 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
 | 📖 Nach dem Buch … | Unter den Diensten: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel wählen, andere Trailer und „Hinter den Kulissen“ |

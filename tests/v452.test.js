@@ -1,0 +1,28 @@
+// 4.52: Merkmal-Suche im Suchfeld, Miniserie
+const { start, check, finish, OUT } = require('./lib'), path = require('path');
+(async () => {
+  const { browser, page: p, errors } = await start({}), w = t => p.waitForTimeout(t), ev = (f, a) => p.evaluate(f, a), shot = n => p.screenshot({ path: path.join(OUT, `v452-${n}.png`) });
+  const warte = (f, a, t = 30000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false), chips = () => ev(() => $$('#mfRow button').map(b => b.textContent.trim()));
+  const fertig = async () => { await w(500); await warte(() => !state.loading && !/^Lade/.test($('#status').textContent)); await w(200); }, tippe = async t => { await p.fill('#search', ''); await p.locator('#search').pressSequentially(t, { delay: 40 }); await w(200); };
+  const kwAlle = (id, ohne) => ev(async ([id, ohne]) => { const l = $$('#grid .card').slice(0, 12), r = await Promise.all(l.map(c => tmdb(`/${c.dataset.type}/${c.dataset.id}/keywords`))); return l.length > 0 && r.every(x => (x.keywords || x.results).some(k => k.id === id) !== !!ohne); }, [id, ohne]);
+  await p.click('#btnSearch'); await tippe('Elefant');
+  check('„Elefant“ wird als Merkmal vorgeschlagen, mit Anzahl', await warte(() => $$('#mfRow button').some(b => /🏷 Elefant\s*\d+/.test(b.textContent))), JSON.stringify(await chips())); await shot('vorschlag');
+  check('Titelsuche läuft weiter', await warte(() => $$('#grid .card').length > 0 && /Elefant/.test($('#status').textContent)));
+  await ev(() => $$('#mfRow button').find(b => /🏷 Elefant/.test(b.textContent)).click()); await fertig(); const el = await ev(() => +state.mf[0].key.slice(1));
+  check('1× = grün, Feld leer und offen', await ev(() => $('#mfRow .inc') && !$('#search').value && !$('#searchBox').hidden)); check('alle Treffer haben das Merkmal', await kwAlle(el), await ev(() => $('#status').textContent)); await shot('mit');
+  await tippe('dschungel'); check('zweites Merkmal dazu', await warte(() => $$('#mfRow button:not(.inc)').some(b => /Dschungel/i.test(b.textContent))), JSON.stringify(await chips()));
+  await ev(() => $$('#mfRow button:not(.inc)').find(b => /Dschungel/i.test(b.textContent)).click()); await fertig(); const dj = await ev(() => +state.mf[1].key.slice(1)); check('beide verbunden', await kwAlle(el) && await kwAlle(dj), await ev(() => $('#status').textContent));
+  await ev(() => $$('#mfRow button')[1].click()); await fertig(); check('2× = ohne', await ev(() => !!$('#mfRow .exc')) && await kwAlle(el) && await kwAlle(dj, true), await ev(() => $('#status').textContent)); await shot('ohne');
+  await ev(() => $$('#mfRow button')[1].click()); await fertig(); check('3× = weg', (await chips()).length === 1);
+  await ev(() => { state.gsel = { family: 1 }; searchKeep(); renderNav(); loadView(true); }); await fertig(); check('Kategorie dazu: Suche bleibt offen', await ev(() => !$('#searchBox').hidden && $$('#grid .card').length > 0 && $$('#grid .card').every(c => itemCache.get(c.dataset.type + ':' + c.dataset.id).genres.includes(10751)))); await ev(() => { state.gsel = {}; });
+  await p.click('#searchClose'); await fertig(); check('✕ räumt alles weg', await ev(() => !state.mf.length && $('#mfRow').hidden && $$('#grid .card').length > 5));
+  await ev(() => { state.opts.showAll = true; }); await p.click('#btnSearch'); await tippe('spielt in'); check('Hinweis: Ort fehlt noch', await warte(() => /Ort dazuschreiben/.test($('#mfRow').textContent)));
+  await tippe('spielt in Island'); check('📍 Spielt in Island', await warte(() => $$('#mfRow button').some(b => /📍 Spielt in Island/.test(b.textContent))), JSON.stringify(await chips())); await ev(() => $$('#mfRow button').find(b => /Spielt in Island/.test(b.textContent)).click()); await fertig(); check('Titel dazu', await ev(() => $$('#grid .card').length > 8), await ev(() => $('#status').textContent)); await shot('island');
+  await p.click('#searchClose'); await fertig(); await p.click('#btnSearch'); await tippe('Oscar 2024'); check('🏆 Oscars 2024', await warte(() => $$('#mfRow button').some(b => /🏆 Oscars 2024/.test(b.textContent)))); await ev(() => $('#mfRow button').click()); await fertig(); check('Oppenheimer dabei', await ev(() => $$('#grid .card').some(c => c.dataset.id === '872585')), await ev(() => $$('#grid .title').map(x => x.textContent.trim()).join(' | ').slice(0, 300))); await shot('oscar');
+  await p.click('#searchClose'); await fertig(); await p.click('#btnSearch'); await tippe('Qwrtzpkkk'); check('Unsinn: sagt, dass es nichts gibt', await warte(() => /Kein Merkmal/.test($('#mfRow').textContent))); await p.click('#searchClose'); await fertig();
+  check('🤏 Miniserie als Kategorie', await ev(() => !!$('#cats [data-cat="mini"]'))); await ev(() => $('#cats [data-cat="mini"]').click()); await fertig(); const mini = n => ev(async n => { const l = $$('#grid .card').slice(0, 10), d = await Promise.all(l.map(c => titleDetails(c.dataset.type, +c.dataset.id))); return l.length > 4 && d.every(x => (x.type === 'Miniseries') === n || !n && x.type === undefined); }, n); check('grün: nur Miniserien', await mini(true)); await shot('mini');
+  await ev(() => $('#cats [data-cat="mini"]').click()); await fertig(); check('rot: keine Miniserien', await mini(false)); await ev(() => $('#cats [data-cat="mini"]').click()); await fertig();
+  await ev(() => { state.gsel = { mini: 1 }; renderNav(); }); await p.click('#btnSearch'); await p.fill('#search', 'Chernobyl'); await fertig(); await fertig(); check('Suche + Miniserie', await ev(() => $$('#grid .card').some(c => c.dataset.id === '87108')), await ev(() => $('#status').textContent));
+  check('kein seitliches Scrollen', await ev(() => document.documentElement.scrollWidth <= innerWidth));
+  await browser.close(); finish(errors);
+})();

@@ -181,8 +181,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 127 | Merkliste live (4.50), Rest offen | ⏱ **Tempo-Durchgang durch die ganze App:** Merkliste und Gesehen mit 200/500/1000/2000 Titeln, dazu Start, Suche, Statistik und Extra-Fenster | Einzelheiten in `TODO.md`; erst messen, dann nur das Langsamste ändern |
 | 128 | live (4.49) | ↩ **Einstellungen:** Rückgängig, Verlauf, Standard | keine Anfragen |
 | 129 | live (4.51) | 👭📖💬 **Mehr zum Titel:** Bechdel-Test, Vorlage mit Buchreihe, Meinungen, Kosten, Titel woanders, Webseite, Kinofolgen, Trailer je Staffel, Social Media | Wikidata und TMDB, kostenlos |
-| 130 | Frage offen | 🏷 **Merkmal-Suche direkt in der Suche**, auch ausschließen; dazu Schauplatz, Drehort, Oscar-Gewinner je Jahr | Ort: unter dem Suchfeld als Vorschläge |
-| 131 | gewünscht | 🎞 **Miniserie wie ein Genre** auswählbar (Doku gibt es schon) | TMDB: Art der Serie |
+| 130 | live (4.52) | 🏷 **Merkmal-Suche direkt in der Suche**, auch ausschließen; dazu Schauplatz, Drehort, Oscar-Gewinner je Jahr | Ort: unter dem Suchfeld als Vorschläge |
+| 131 | live (4.52) | 🎞 **Miniserie wie ein Genre** auswählbar (Doku gibt es schon) | TMDB: Art der Serie |
 | 132 | Frage offen | 🕰 **Zeitstrahl:** wann Filme und Serien spielen, mit dem Daumen durchziehen | unter 🎲; Filter Filme/Serien, später Bücher. Geprüft: Wikidata kennt die Handlungszeit von rund 4500 Filmen und 540 Serien, teils nur grob („20. Jahrhundert“) |
 | 133 | gewünscht | 🏖 **Urlaubsmodus:** Läuft der Titel auch im Reiseland? Zeiten in Ortszeit | abschaltbar, Standard aus |
 | 134 | gewünscht | 🕕 **Uhrzeit neuer Folgen** in deutscher Zeit neben dem Datum | TVmaze, sonst nur Datum |
