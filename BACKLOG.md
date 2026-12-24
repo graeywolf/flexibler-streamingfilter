@@ -175,3 +175,4 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 121 | später | 🐾 **Häufigkeit des Begleiters ausblenden:** die Auswahl 1/2/5/10× am Tag ist vor allem zum Testen da | Besitzer entscheidet später, ob sie verschwindet; an/aus bleibt |
 | 122 | **live (4.45)** | 🏷 **Was kommt darin vor?** Merkmale und Nutzerlisten im Titel-Fenster, antippen sucht Ähnliches | TMDB-Stichwörter, Wikidata, TMDB-Listen; alles kostenlos |
 | 123 | **live (4.46)** | 🛡 **Inhalts-Ampel:** Doppelprüfung für Eltern mit grün/gelb/rot, einstellbar | nur kostenlose TMDB-Angaben; „Does the Dog Die“ als mögliche Erweiterung, siehe `TODO.md` |
+| 124 | live (4.47) | 🔑 **Einrichtung für Neue:** roter Hinweis ohne TMDB-Schlüssel, Anleitung in vier Schritten | keine Anfragen |

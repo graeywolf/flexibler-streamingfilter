@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.47 – Einrichtung für Neue
+- **🔑 Schlüssel fehlt:** ⚙ ist rot markiert, jede Seite zeigt einen roten Hinweis zum Antippen, und ⚙ öffnet direkt das rot umrandete Feld. Nach „Prüfen & übernehmen“ verschwindet alles Rote.
+- **Anleitung in vier Schritten** mit Links zu TMDB und Erklärung der beiden Schlüssel-Arten. Beim Einfügen steht dort, welche Art erkannt wurde.
+- 🌫 Szenen-Strom ohne Schlüssel: Hinweis statt Fehler.
+
 ## v4.46 – Inhalts-Ampel
 - **🛡 Gesicht im Titel-Fenster:** grün, gelb, rot mit „!“ oder grau mit „?“. Zugeklappt steht dort nichts weiter, Einzelheiten kommen erst beim Antippen.
 - **Woraus:** alle TMDB-Stichwörter, Begründungen ausländischer Prüfstellen, Altersfreigaben aus bis zu 16 Ländern, Genre und Beschreibung. Zu jedem Hinweis steht die Quelle.
