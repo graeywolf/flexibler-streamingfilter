@@ -141,9 +141,9 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 | 93 | live (4.34) | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
 | 94 | live (4.34) | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
 | 95 | live (4.34) | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
-| 96 | vorschlag | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
-| 97 | vorschlag | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
-| 98 | vorschlag | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
+| 96 | live (4.54) | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
+| 97 | live (4.54) | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
+| 98 | live (4.54) | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
 | 99 | vorschlag | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
 | 100 | vorschlag | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
 
@@ -154,7 +154,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 |---|---|---|---|
 | 101 | live (4.34) | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Suche findet auch englische Begriffe; kein Schalter fällt weg; Import besser sichtbar; Grundlage für 102 und 103 |
 | 102 | live (4.34) | 🎚 **Umfang der App:** Einfach / Normal (= alles wie heute) / Eigene, als große Knöpfe oben in ⚙ | stellt nur vorhandene Schalter, nichts wird gelöscht; Bestandsnutzer bleiben auf „Normal“ |
-| 103 | als Nächstes vorgeschlagen | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
+| 103 | live (4.54) | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
 | 104 | erste Fassung live (4.39) | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens 1 bis 2 Hinweise pro Tag, abschaltbar, nichts gesperrt. Zwei Arten: a) Knopf ist da, aber nie benutzt → leuchtet; b) Funktion ist aus → erscheint kurz als Neon-Umriss: „Ausprobieren?“, danach „Behalten?“ stellt den Schalter in ⚙ |
 | 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
 | 106 | erste Fassung live (4.39), im Umbau | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; abschaltbar. Favoriten: Axolotl, Kinokatze, Waschbär, Drache, Projektor, Klappe; in 7 Macharten geschickt (`entwuerfe/bilder/`), Auswahl offen. Läuft selten durchs Bild, schläft/gähnt/isst im Regal (107) · Rückmeldung 23.12.: am liebsten Faltpapier und Aufkleber, Pixel nur wenn sehr klein in der Ecke; Filmklappe als Aufkleber besonders gern |
@@ -183,15 +183,21 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 129 | live (4.51) | 👭📖💬 **Mehr zum Titel:** Bechdel-Test, Vorlage mit Buchreihe, Meinungen, Kosten, Titel woanders, Webseite, Kinofolgen, Trailer je Staffel, Social Media | Wikidata und TMDB, kostenlos |
 | 130 | live (4.52) | 🏷 **Merkmal-Suche direkt in der Suche**, auch ausschließen; dazu Schauplatz, Drehort, Oscar-Gewinner je Jahr | Ort: unter dem Suchfeld als Vorschläge |
 | 131 | live (4.52) | 🎞 **Miniserie wie ein Genre** auswählbar (Doku gibt es schon) | TMDB: Art der Serie |
-| 132 | Frage offen | 🕰 **Zeitstrahl:** wann Filme und Serien spielen, mit dem Daumen durchziehen | unter 🎲; Filter Filme/Serien, später Bücher. Geprüft: Wikidata kennt die Handlungszeit von rund 4500 Filmen und 540 Serien, teils nur grob („20. Jahrhundert“) |
-| 133 | gewünscht | 🏖 **Urlaubsmodus:** Läuft der Titel auch im Reiseland? Zeiten in Ortszeit | abschaltbar, Standard aus |
-| 134 | gewünscht | 🕕 **Uhrzeit neuer Folgen** in deutscher Zeit neben dem Datum | TVmaze, sonst nur Datum |
-| 135 | gewünscht | 👤 **In welcher Folge war die Person?** bei kurzen Auftritten | TMDB, erst beim Antippen |
-| 136 | gewünscht | 🎵 **Soundtrack reinhören** neben dem Trailer, kleiner Spieler in der App | Apple-Suche geprüft: geht ohne Schlüssel und direkt aus der App |
-| 137 | gewünscht | 📚 **Buchcover, Kurztext zum Buch, „Wo geht es im Manga weiter?“** | Open Library (Cover) und AniList geprüft: ohne Schlüssel, direkt aus der App. AniList nennt Kapitel und Bände, aber nicht, welche Folge wo im Manga aufhört |
-| 138 | gewünscht | 🎧 **Märchen-Hörbücher im Kindermodus** | LibriVox hat viele Grimm-, Andersen- und Hauff-Märchen auf Deutsch. Die App darf dort nicht direkt suchen, deshalb feste, von Hand geprüfte Liste |
-| 139 | gewünscht | 🃏 **Karten:** Schriftzug des Titels und Originaltitel auf der Rückseite, wenn Platz ist | TMDB-Logos; erst Muster zeigen |
-| 140 | Idee | 🎙 **Hinter-den-Kulissen-Video nach jeder abgehakten Folge** | TMDB kennt Videos je Folge nur selten |
-| 141 | Frage offen | 🔒 **Datenverlust verhindern:** zwei offene Fenster überschreiben sich, voller Speicher verwirft Gemerktes stumm, Sicherung wird dann nur teilweise geladen, „nicht mehr gesehen“ verliert Sterne und Datum | Prüfung 24.12.: Fenster und Speicher nachgestellt, Sicherung im Code gelesen, Rest laut Prüfer |
-| 142 | Frage offen | 🔧 **Fehler aus der Prüfung:** Statistik zeigt kurz Minuszahlen, Haken rutscht nach dem ersten Tippen weg, Suche nennt „Filme“ nicht als Hindernis, offline „das waren alle“, Meldungen zu schmal, ⓘ ragt bei 360 px heraus | Statistik nachgestellt, Rest laut Prüfer |
-| 143 | Frage offen | ✨ **Wünsche aus der Prüfung:** Gesehen-Datum ändern, mehrere Titel auf einmal bearbeiten, Stelle beim Zurück merken, nach Neuladen dort weitermachen, Kindermodus-Hinweis „filtert nichts“, „Einfach“ schon beim Einrichten anbieten, größere Tippflächen, Titel-Fenster ruhiger | nur Vorschläge |
+| 132 | live (4.54) | 🕰 **Zeitstrahl:** wann Filme und Serien spielen, mit dem Daumen durchziehen | unter 🎲; Filter Filme/Serien, später Bücher. Geprüft: Wikidata kennt die Handlungszeit von rund 4500 Filmen und 540 Serien, teils nur grob („20. Jahrhundert“) |
+| 133 | live (4.54) | 🏖 **Urlaubsmodus:** Läuft der Titel auch im Reiseland? Zeiten in Ortszeit | abschaltbar, Standard aus |
+| 134 | live (4.54) | 🕕 **Uhrzeit neuer Folgen** in deutscher Zeit neben dem Datum | TVmaze, sonst nur Datum |
+| 135 | live (4.54) | 👤 **In welcher Folge war die Person?** bei kurzen Auftritten | TMDB, erst beim Antippen |
+| 136 | live (4.54) | 🎵 **Soundtrack reinhören** neben dem Trailer, kleiner Spieler in der App | Apple-Suche geprüft: geht ohne Schlüssel und direkt aus der App |
+| 137 | live (4.54) | 📚 **Buchcover, Kurztext zum Buch, „Wo geht es im Manga weiter?“** | Open Library (Cover) und AniList geprüft: ohne Schlüssel, direkt aus der App. AniList nennt Kapitel und Bände, aber nicht, welche Folge wo im Manga aufhört |
+| 138 | live (4.54) | 🎧 **Märchen-Hörbücher im Kindermodus** | LibriVox hat viele Grimm-, Andersen- und Hauff-Märchen auf Deutsch. Die App darf dort nicht direkt suchen, deshalb feste, von Hand geprüfte Liste |
+| 139 | live (4.54) | 🃏 **Karten:** Schriftzug des Titels und Originaltitel auf der Rückseite, wenn Platz ist | TMDB-Logos; erst Muster zeigen |
+| 140 | verworfen | 🎙 **Hinter-den-Kulissen-Video nach jeder abgehakten Folge** | TMDB kennt Videos je Folge nur selten |
+| 141 | live (4.54) | 🔒 **Datenverlust verhindern:** zwei offene Fenster überschreiben sich, voller Speicher verwirft Gemerktes stumm, Sicherung wird dann nur teilweise geladen, „nicht mehr gesehen“ verliert Sterne und Datum | Prüfung 24.12.: Fenster und Speicher nachgestellt, Sicherung im Code gelesen, Rest laut Prüfer |
+| 142 | live (4.54) | 🔧 **Fehler aus der Prüfung:** Statistik zeigt kurz Minuszahlen, Haken rutscht nach dem ersten Tippen weg, Suche nennt „Filme“ nicht als Hindernis, offline „das waren alle“, Meldungen zu schmal, ⓘ ragt bei 360 px heraus | Statistik nachgestellt, Rest laut Prüfer |
+| 143 | live (4.54) | ✨ **Wünsche aus der Prüfung:** Gesehen-Datum ändern, mehrere Titel auf einmal bearbeiten, Stelle beim Zurück merken, nach Neuladen dort weitermachen, Kindermodus-Hinweis „filtert nichts“, „Einfach“ schon beim Einrichten anbieten, größere Tippflächen, Titel-Fenster ruhiger | nur Vorschläge |
+| 144 | live (4.54) | 👀 **Umschauen ohne Schlüssel** mit erfundener Beispiel-Welt | `daten/probe.js`, Bilder aus `tools/probe.js` |
+| 145 | live (4.54) | 📱⌨ **Flacher Kopf im Querformat, Tastaturbedienung** | |
+| 146 | live (4.54) | ✂ **Erklärtexte und Meldungen kürzen** | nur mit Freigabe ändern |
+| 147 | live (4.54) | 🔎 **Zweite Fehlersuche, Querformat der Fenster, Tempo** | 1000 Zufalls-Tipper, ohne Netz, 4000 Titel: kein Absturz. Tempo gemessen, nur die Lichterkette war unnötig teuer |
+| 148 | live (4.54) | ⭐ **Neue Staffeln der Lieblingsserien** melden, auch bei Diensten ohne Abo, mit Erinnerung | `su_staf`, Test `staffeln` |
+| 149 | live (4.54) | ✂ **Kündigungsseiten** der eigenen Dienste | offizielle Seiten, kleine Dienste öffnen die Websuche |

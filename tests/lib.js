@@ -27,6 +27,7 @@ async function start({ omdb = true, seen = null } = {}) {
     route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' },
       body: JSON.stringify({ Response: 'True', imdbRating: (5 + (h % 40) / 10).toFixed(1), imdbVotes: '1,000', Ratings: [{ Source: 'Rotten Tomatoes', Value: (20 + h % 81) + '%' }] }) });
   });
+  await ctx.addInitScript(() => { try { if (!localStorage.testwo) ['su_wo', 'sb_wo'].forEach(k => localStorage.removeItem(k)); } catch {} });   // 4.54: „an derselben Stelle weiter“ nur, wenn ein Test es will
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));

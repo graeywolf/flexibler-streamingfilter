@@ -34,6 +34,10 @@ sub1('fetch("./version.json?u="', 'fetch("./beta/version.json?u="')
 # 2b) Personenbilder: eigene Kopie unter beta/bilder/ (publish_beta.sh legt sie dort ab)
 if 'BILD = "bilder/"' in s:
     sub1('BILD = "bilder/"', 'BILD = "beta/bilder/"')
+# 2c) Zeitstrahl- und Märchen-Daten: eigene Kopie unter beta/daten/
+s = s.replace('fetch("daten/', 'fetch("beta/daten/')
+s = s.replace('src="daten/probe.js"', 'src="beta/daten/probe.js"')
+s = s.replace('const ANL = "anleitung.html"', 'const ANL = "beta/anleitung.html"')
 # 3) Bilder/Manifeste liegen eine Ebene höher
 sub1("<head>", '<head>\n<base href="../">')
 s = re.sub(r"<title>(.*?)</title>", r"<title>BETA · \1</title>", s, count=1)

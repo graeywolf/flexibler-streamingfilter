@@ -57,7 +57,16 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 👁 im Schnell-Merken-Fenster | Schon geschaut: kommt zu Gesehen statt auf die Merkliste. In der Prüfliste je Zeile ☆ oder 👁 umschalten |
 | „Alles gesehen?“ | Beim Markieren einer Serie als gesehen: alle erschienenen Folgen abhaken (zählen nicht im Tagebuch als heute geschaut). Abschaltbar: ⚙ → 👁 Gesehen & Fortschritt |
 | 🔍 neben Alle/Filme/Serien | In Merkliste und Gesehen: sucht nur in dieser Liste |
-| 🔧 | Bearbeiten: an jedem Titel ein 👁 (Merkliste → Gesehen) bzw. ☆ (Gesehen → Merkliste). Nochmal antippen = rückgängig, nochmal 🔧 = fertig |
+| 🔧 | Bearbeiten: Titel antippen = auswählen, auch mehrere. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. Das kleine 👁 bzw. ☆ am Titel wirkt sofort. Nochmal 🔧 = fertig |
+| 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
+| 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt Titel links und die Leiste rechts |
+| 🎵 Soundtrack | Im Titel-Fenster aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
+| 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
+| 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
+| 🎓 Üben | `anleitung.html`: die App mit Beispieldaten ausprobieren, eigene Daten bleiben unberührt. Fünf Anlässe, geht auch ohne Schlüssel |
+| 👀 Umschauen | Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, ohne Schlüssel |
+| ⌨ Tastatur | Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt |
+| 🏖 Urlaub | ⚙ → 📺 Dienste & Inhalte → Urlaubsmodus: Land wählen, dann steht in jedem Titel, ob er dort läuft |
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
 | ⊞ Alle | In der Bildergalerie: alle Bilder als Raster (oder mit zwei Fingern zusammenziehen) |
 | 🆓 | Gratis-Dienste & Mediatheken als ein Knopf in der Leiste. Auswahl: ⚙ → Meine Dienste ganz oben |
@@ -68,7 +77,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
 | 📖 Nach dem Buch … | Unter den Diensten: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
-| ▶ Trailer | Unter dem Video: Staffel wählen, andere Trailer und „Hinter den Kulissen“ |
+| ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
 | 💬 Meinungen · ℹ️ Mehr zum Titel | Weit unten im Titel-Fenster aufklappen |
 | 🏷 Was kommt darin vor? | Ganz unten im Titel-Fenster aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
@@ -147,6 +156,11 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
+| ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ Neue Staffel melden“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App |
+| 👋 Fragen | ⚙ ganz oben: vier Fragen stellen die App passend ein |
+| 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Nochmal antippen: ausschalten, umbenennen, löschen |
+| ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Fortschritt |
+| ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |

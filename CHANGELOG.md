@@ -5,6 +5,43 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.54 – Aufgeräumt nach der Prüfung
+- **Nichts geht verloren:** Zwei offene Fenster gleichen sich ab. Bei vollem Speicher erscheint eine rote Meldung mit „Jetzt sichern“. Eine Sicherung wird ganz geladen oder gar nicht.
+- **👁 und Sterne:** Zurückgenommenes „gesehen“ stellt Sterne und Datum wieder her (60 Tage). Stern-Änderungen haben ein ↶. Das Gesehen-Datum ist änderbar.
+- **🔧 Mehrere auf einmal:** Titel antippen, dann Gesehen, In Liste, ❤ oder 🗑. Ein ↶ macht alles rückgängig.
+- **Stelle merken:** Zurück landet dort, wo du warst, auch bei Personen und „Ähnliche“. Nach dem Neuladen (bis 30 Minuten) geht es an derselben Stelle weiter.
+- **Folgen:** Haken rutschen nicht mehr unter dem Finger weg, „Alle davor auch“ steht in der Meldung.
+- **Suche:** Zeigt, wenn der Treffer nur bei „Serien“ oder „Filme“ liegt. Offline heißt es ehrlich „Du bist offline“.
+- **Einrichten:** „Einfach“ oder „Alles zeigen“ zur Wahl, beliebte Dienste zuerst.
+- **Kindermodus** sagt klar, dass er nur das Aussehen ändert, mit Knopf „bis FSK 6“.
+- **Aussehen:** Entdecken-Knöpfe im Titel-Fenster eingeklappt, größere Tippflächen, lesbarere Schalter, kürzere Texte im 🎲-Menü.
+- **🕰 Zeitstrahl** (🎲): rund 4400 Titel nach der Zeit, in der sie spielen. Quer mit großem Bild oder als Liste mit Leiste am rechten Rand. Daten: Wikidata.
+- **🎧 Märchen anhören:** rund 50 Märchen von Grimm, Andersen und Hauff, von Hand ausgesucht. Erscheint bei „Kinder“ oder „Familie“ über den Titeln. Merkt sich die Stelle und hört auf Wunsch nach einem Märchen auf. Aufnahmen: LibriVox.
+- **🎓 Anleitung zum Ausprobieren:** die echte App mit Beispieldaten, Schritt für Schritt, mit fünf Anlässen. Geht auch ohne Schlüssel.
+- **👀 Umschauen ohne Schlüssel:** eine kleine Beispiel-Welt mit erfundenen Titeln und gezeichneten Bildern. Nichts verlässt das Gerät, nichts wird gespeichert.
+- **🃏 Sammelkarten:** Titel-Schriftzug im Bild, wenn das Bild keinen eigenen Titel hat (⚙, im Stil „Clean“ aus). Originaltitel auf der Rückseite, wenn er anders lautet.
+- **📱 Quer gehalten** ist der Kopfbereich weniger als halb so hoch. Titel-Fenster, Einstellungen und Zeitstrahl passen quer ebenfalls ins Bild.
+- **⌨ Tastatur am Laptop:** Titel öffnen, bewerten und schließen ohne Maus, dazu „Zu den Titeln springen“.
+- **Zurück-Taste:** Wer ein Fenster schloss und sofort das nächste antippte, konnte mit „Zurück“ aus der App fliegen. Behoben.
+- **Kürzere Texte:** 22 Erklärungen und Meldungen sind im Schnitt 44 % kürzer.
+- **⭐ Neue Staffeln:** Liste deiner Lieblingsserien. Zeigt, wann die nächste Staffel kommt, und meldet, wo sie online ist, auch bei Diensten, die du gerade nicht hast. Ist sie gestartet, aber hier noch nirgends zu sehen, wird das ebenfalls gemeldet. Der Hinweis bleibt, bis du ihn erledigst oder auf „In 3 Tagen erinnern“ tippst. Abschaltbar.
+- **👋 Einrichtung mit Fragen:** „Was ist dir wichtig?“ Vier kurze Fragen stellen die App passend ein. Alles überspringbar, unter ⚙ wiederholbar und mit ↩ zurücknehmbar.
+- **🔖 Filter merken:** Bis zu drei Filter in der Kategorien-Reihe, ein Tipp stellt sie wieder ein.
+- **⏸ Serie ruht:** In „Weiterschauen“ lange drücken blendet eine Serie aus. Die nächste abgehakte Folge weckt sie, neue Staffeln werden trotzdem gemeldet.
+- **⏱ Aufholplan:** Über dem Fortschritt steht, wie viele Folgen bis zur nächsten Staffel offen sind und welches Tempo reicht.
+- **✂ Dienst kündigen:** Links zu den offiziellen Kündigungsseiten deiner Dienste (⚙ → Meine Dienste und im Abo-Optimierer).
+- **Bilder im Titel-Fenster:** Die Wisch-Anzeige besteht nur noch aus kleinen grauen Punkten, ohne dunklen Kasten.
+- **Abo-Check:** Die Auswahl oben zeigt wieder den Dienst, dessen Titel darunter stehen.
+- **🔁 Film nochmal gesehen:** neuer Tagebuch-Eintrag, das erste Datum und die Sterne bleiben, mit ↶.
+- **Leichter zu bedienen:** größere Sterne im Titel-Fenster, leere Seiten mit Knöpfen, die weiterführen, App-Name bei großer Schrift lesbar.
+- **Vorlese-Hilfe:** Fenster und Symbol-Reiter haben Namen, Meldungen werden angesagt. Dazu Kurzbeschreibung und Vorschau für geteilte Links.
+- **🎵 Soundtrack reinhören:** Hörproben von je 30 Sekunden (iTunes), geladen erst beim Aufklappen.
+- **🏖 Urlaubsmodus:** Reiseland wählen, dann steht im Titel-Fenster, ob der Titel dort auf deinen Diensten läuft.
+- **📖 Vorlage:** Buchcover (Open Library), bei Mangas Kapitel, Bände und ob er noch läuft (AniList).
+- **🕕 Uhrzeit** der nächsten Folge in deutscher Zeit, wenn der Sender eine nennt (TVmaze).
+- **📺 Welche Folgen?** Im Personen-Fenster bei kurzen Auftritten auf „2 Folgen“ tippen.
+- Hinter-den-Kulissen-Videos sind wieder raus. Merkliste-Daten werden nach 24 Stunden aufgefrischt.
+
 ## v4.53 – Miniserie im Titel-Fenster
 - Bei Miniserien steht oben „Miniserie“ statt „1 Staffel“.
 - „FSK 16“, „10 Folgen“ und „136 Min.“ werden nicht mehr in der Mitte umgebrochen.
