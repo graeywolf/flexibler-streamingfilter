@@ -934,7 +934,8 @@
   .fx-flow .impbar div:not([style*="100%"]) { background: linear-gradient(100deg, var(--accent) 38%, #fffc 50%, var(--accent) 62%) 0 0/220px 100% repeat-x; animation: impg 1.3s linear infinite; } @keyframes impg { to { background-position: 220px 0; } } .progbar.flw { position: relative; overflow: visible; background: none; } .progbar.flw > div { opacity: 0; } .progbar.flw canvas { position: absolute; left: 0; top: -9px; width: 100%; height: 24px; pointer-events: none; }
   .career circle, .epcurve circle { transform-box: fill-box; transform-origin: 50% 50%; } .cols .c .bar { transform-origin: 50% 100%; }
   .fx-sw label.tog input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0 2px 0 0; border: 0; border-radius: 99px; background: #3a3f4d; transition: background .3s; cursor: pointer; } .fx-sw label.tog input[type=checkbox]::before { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform .42s cubic-bezier(.4, 1.7, .5, 1), width .18s; } .fx-sw label.tog input[type=checkbox]:active::before { width: 20px; } .fx-sw label.tog input[type=checkbox]:checked { background: var(--accent); } .fx-sw label.tog input[type=checkbox]:checked::before { transform: translateX(14px); } .fx-sw label.tog input[type=checkbox]:checked:active::before { transform: translateX(10px); }
-  .fx-sw label.tog input[data-e] { width: 60px; height: 27px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 23px; height: 23px; background: none; font-size: 20px; line-height: 23px; text-align: center; transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw label.tog input[data-e="🌐"]::before { content: "🌍"; } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(33px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
+  .wk { display: inline-block; } .fx-sw .wk { transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw .tog:has(input:checked) .wk { transform: rotate(360deg); } .rm.fx-sw .wk { transition: none; }
+  .fx-sw label.tog input[data-e] { width: 60px; height: 27px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 23px; height: 23px; background: none; font-size: 20px; line-height: 23px; text-align: center; transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(33px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
   .fx-sw label.tog input.swin[data-e]::before { animation: swon .85s linear; } .fx-sw label.tog input.swin[data-e]:not(:checked)::before { animation-name: swoff; } .fx-sw label.tog input.swin[data-e="🙈"]::before { animation: swon .85s linear, affe .85s; } .fx-sw label.tog input.swin[data-e="🙈"]:not(:checked)::before { animation: swoff .85s linear, affe2 .85s; }
   @keyframes swon { 0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(35px) rotate(382deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(32px) rotate(349deg); animation-timing-function: ease-in-out; } 100% { transform: translateX(33px) rotate(360deg); } }
   @keyframes swoff { 0% { transform: translateX(33px) rotate(360deg); animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(-2px) rotate(-22deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(1px) rotate(11deg); animation-timing-function: ease-in-out; } 100% { transform: none; } }
@@ -1689,7 +1690,7 @@
       </select>
       <button class="cyc" id="optNum" title="Zahlen-Filter" data-help="Zahlen-Filter: Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=). Antippen öffnet die Auswahl.">★ alle</button>
       <button class="cyc" id="optFsk" title="Altersfreigabe: antippen = Stufe, lange drücken = genau / bis / ab"></button>
-      <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> 🌐 Alle</label>
+      <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> <span class="wk">🌍</span> Alle</label>
       <button class="icon push" id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
     </div>
     <div class="chips" id="cats"></div>
@@ -1712,7 +1713,7 @@
       <button id="studioSolar" hidden data-help="Sonnensystem: alle bekannten Titel des Studios an Fäden um die Sonne – gruppierbar nach Genre, Jahrzehnt, Regie …">🌞</button>
       <button id="studioPin" hidden data-help="Anpinnen: Das Studio steht dann oben in der Studio-Übersicht.">📌</button>
       <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
-      <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
+      <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌍 Alle</label>
       <input id="studioSearch" type="search" placeholder="Studio oder Sender suchen …" hidden>
       <button class="icon push" id="btnLayoutMore" data-help="Ansicht umschalten: Kacheln oder Liste.">☰</button>
     </div>
@@ -5003,9 +5004,9 @@ async function showRecs() {
   if (detailKey !== k) return;
   box._k = k;
   const all = !!state.opts.recAll, base = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => !seen[keyOf(r.it.type, r.it.id)]);
-  const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌐 Alle = auch fremde (abgedunkelt, hinten)
+  const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌍 Alle = auch fremde (abgedunkelt, hinten)
   const nOther = base.length - base.filter(r => mineOf(r.info).length).length;
-  const tog = `<label class="tog" data-help="Auch ähnliche Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt) – wird gemerkt"><input type="checkbox" data-recall ${all ? "checked" : ""}> 🌐 Alle${!all && nOther ? ` (+${nOther})` : ""}</label>`;
+  const tog = `<label class="tog" data-help="Auch ähnliche Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt) – wird gemerkt"><input type="checkbox" data-recall ${all ? "checked" : ""}> 🌍 Alle${!all && nOther ? ` (+${nOther})` : ""}</label>`;
   box.innerHTML = `<div class="btnrow">${tog}</div>` + (rows.length
     ? `<div class="grid mini">${rows.map(r => cardHTML(r.it, r.info)).join("")}</div>`
     : `<div class='help'>Keine ähnlichen Titel ${all ? "gefunden" : "auf deinen Diensten gefunden"}.</div>`);
@@ -6697,7 +6698,7 @@ function renderPerson() {
         ${p.imdb_id || (state.opts.devWd && p.external_ids?.wikidata_id) ? `<div class="links">${p.imdb_id ? `<a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>${state.opts.devWd && p.external_ids?.wikidata_id ? `<a href="https://www.wikidata.org/wiki/${esc(p.external_ids.wikidata_id)}" target="_blank" rel="noopener" title="Bei Wikidata öffnen">Wikidata</a>` : ""}</div>` : ""}
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="filters">
-      <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
+      <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌍 Alle</label>
       <label class="tog" data-help="Titel ausblenden, die du schon gesehen hast – gilt für alle Personen"><input type="checkbox" data-cact="unseentoggle" ${unseen ? "checked" : ""}> 🙈 nur Ungesehene</label>
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
@@ -9237,7 +9238,7 @@ function exRenderForm() {
     <h4>Channels <small>Gruppe antippen = alle drin, ▾ = einzeln wählen</small></h4>
     <div class="exgroups">${groupsHTML || `<span class="note">Anbieterliste lädt …</span>`}</div>
     ${EX.ch.length && (EX.kw.length || EX.topics.length) ? `<div class="exrow"><span class="note">Channels und Schlagwörter/Themen:</span> ${seg("mode", EX.mode, [["or", "ODER (eins reicht)"], ["and", "UND (beides)"]])}</div>` : ""}
-    <div class="exrow"><span class="note">Sonst suchen in:</span> ${seg("where", forced ? "all" : EX.where, [["all", "🌐 überall"], ["mine", "nur meine Dienste"]])}${forced ? ` <span class="note">(bei „kein Abo“ immer überall)</span>` : ""}</div>
+    <div class="exrow"><span class="note">Sonst suchen in:</span> ${seg("where", forced ? "all" : EX.where, [["all", "🌍 überall"], ["mine", "nur meine Dienste"]])}${forced ? ` <span class="note">(bei „kein Abo“ immer überall)</span>` : ""}</div>
     <h4>Laufzeit</h4>
     <div class="exrow exrt"><input type="range" id="exRt" min="0" max="180" step="5" value="${EX.rt}"><b id="exRtL">${EX.rt ? `max. ${EX.rt} Min.` : "egal"}</b>
       <label class="tog"><input type="checkbox" id="exRtC"${EX.rtCheck ? " checked" : ""}> Länge prüfen</label></div>
@@ -11096,7 +11097,7 @@ function renderNight(results) {
     <div class="nopts"><input id="nName" value="${esc(night.name)}" style="flex:1;min-width:120px" placeholder="Name der Runde">
       <div class="seg">${[["movie", "Film"], ["tv", "Serie"]].map(([k, l]) => `<button class="small ${night.type === k ? "on" : ""}" data-nt="${k}">${l}</button>`).join("")}</div></div>
     <div class="nopts">${night.type === "movie" ? `<label class="tog"><input type="checkbox" id="nShort" ${night.short ? "checked" : ""}> ≤ 2 Std.</label>` : ""}
-      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌐 auch außerhalb meiner Dienste</label></div>
+      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌍 auch außerhalb meiner Dienste</label></div>
     ${night.people.map((p, i) => {
       const n = p.like.length + p.actors.length;
       return `<div class="nperson" data-pi="${i}">
@@ -11217,7 +11218,7 @@ async function findNight(more) {
     const noNew = more && keep.length <= (st.shown || 0); st.shown = keep.length;
     if (noNew) toast("Keine weiteren Treffer – das sind alle, die TMDB dafür kennt.");
     const card = o => cardHTML(o.it, o.info, `<div class="nwhy">${o.r.why.map(w => w.ok ? `${esc(w.p)}: <b>${esc(w.txt)} ✓</b>` : `${esc(w.p)}: –`).join(" · ")}</div>`);
-    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌐 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
+    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌍 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
       : `${A.length ? `<h3>✓ Passt für alle ${people.length} <span class="note">(${A.length})</span></h3><div class="grid mini">${A.map(card).join("")}</div>` : `<div class="help">Nichts passt für wirklich alle – aber fast:</div>`}
          ${M.length ? `<h3>Passt für ${people.length - 1} von ${people.length} <span class="note">(${M.length})</span></h3><div class="grid mini">${M.map(card).join("")}</div>` : ""}
          ${noNew ? `<div class="help" style="text-align:center;margin-top:10px">Das sind alle Treffer.</div>` : `<button class="small" data-nmore style="width:100%;margin-top:10px">⬇ Mehr suchen</button>`}`);
@@ -12206,7 +12207,7 @@ function openCompass() {
 function renderCompass() {
   const c = comp, P = c.pt;
   $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
-      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌐 alle Dienste</label></div>
+      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌍 alle Dienste</label></div>
     <div class="compass" id="compField">
       <span class="cax t">spannend</span><span class="cax b">ruhig</span><span class="cax l">leicht</span><span class="cax r">schwer</span>
       ${MOOD_Q.map(([e, n, x, y]) => `<span class="cq" style="left:${(x + 1) * 50}%;top:${(1 - y) * 50}%">${e}<small>${n}</small></span>`).join("")}
@@ -12272,7 +12273,7 @@ function drawCompRes() {
   // Punkte im Feld: leicht gestreut, damit gleiche Genre-Mischungen nicht aufeinander liegen
   $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
     return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
-  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
+  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌍 alle Dienste oder einen anderen Punkt.</div>`;
   compMove();
 }
 (() => {
@@ -13054,13 +13055,14 @@ function labText(el) {
   if (b !== el.classList.contains("leert")) { el.classList.toggle("leert", b); el.classList.toggle("neu", b && Date.now() - LAB_T.nix > 4000); }
   if (b) LAB_T.nix = Date.now();
 }
+const labTxt = l => l.textContent.replace(/\s*\(\+\d+\)/, "").trim();   // „Alle (+7)“ und „Alle“ sind derselbe Schalter
 function labTog(l) {
   const i = l.querySelector("input[type=checkbox]"); if (!i || l.closest("#settings, .frow")) return;
-  const n = i.nextSibling; if (!i.dataset.e && n?.nodeType === 3) { const m = /^\s*(🌐|🙈)\s*/u.exec(n.data); if (m) { i.dataset.e = m[1]; const s = document.createElement("span"); s.className = "eg"; s.textContent = m[0]; n.data = n.data.slice(m[0].length); n.before(s); } }
-  if (LAB_T.sw && Date.now() - LAB_T.swT < 900 && LAB_T.sw === l.textContent && i !== LAB_T.el) { i.classList.add("swin"); LAB_T.sw = ""; }
+  const n = i.nextSibling; if (!i.dataset.e && n?.nodeType === 3) { const m = /^\s*(🌍|🙈)\s*/u.exec(n.data); if (m) { i.dataset.e = m[1]; const s = document.createElement("span"); s.className = "eg"; s.textContent = m[0]; n.data = n.data.slice(m[0].length); n.before(s); } }
+  if (LAB_T.sw && Date.now() - LAB_T.swT < 900 && LAB_T.sw === labTxt(l) && i !== LAB_T.el) { i.classList.add("swin"); LAB_T.sw = ""; }
 }
 // click statt change: manche Listen zeichnen schon beim Klick neu, dann käme change zu spät
-document.addEventListener("click", e => { const l = e.target.matches?.("input[type=checkbox]") && e.target.closest("label.tog"); if (l) Object.assign(LAB_T, { sw: l.textContent, swT: Date.now(), el: e.target }); }, true);
+document.addEventListener("click", e => { const l = e.target.matches?.("input[type=checkbox]") && e.target.closest("label.tog"); if (l) Object.assign(LAB_T, { sw: labTxt(l), swT: Date.now(), el: e.target }); }, true);
 // 📊 Säulen wachsen, wenn sie zum ersten Mal zu sehen sind
 const colIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; colIO.unobserve(e.target);
@@ -14334,7 +14336,7 @@ function stdTools() {
   const S = stdS; if (!S) return;
   const s = S.s, pin = studios.some(x => x.kind === s.kind && x.id === s.id), fol = follows.studios[s.kind + ":" + s.id];
   $("#stdTools").innerHTML = `<button class="icon" data-std="solar" title="Sonnensystem">${wz(0)}</button><button class="icon ${pin ? "on" : ""}" data-std="pin" title="Anpinnen">📌</button>`;
-  $("#stdChips").innerHTML = `<button class="small ${fol ? "on" : ""}" data-std="follow">${fol ? "⭐ Gefolgt" : "☆ Folgen"}</button><button class="small ${S.mine ? "" : "on"}" data-std="mine">🌐 Alle</button>`;
+  $("#stdChips").innerHTML = `<button class="small ${fol ? "on" : ""}" data-std="follow">${fol ? "⭐ Gefolgt" : "☆ Folgen"}</button><button class="small ${S.mine ? "" : "on"}" data-std="mine">🌍 Alle</button>`;
 }
 function openStudioDlg(s) {
   stdS = { s, page: 0, mine: state.opts.moreMine !== false, run: (stdS?.run || 0) + 1, keys: new Set() };
@@ -14361,7 +14363,7 @@ async function stdMore() {
     $("#stdGrid").insertAdjacentHTML("beforeend", items.map((it, i) => cardHTML(it, infos[i])).join(""));
     const more = res.some(({ r }) => r.page < r.total_pages);
     $("#stdMore").hidden = !more;
-    $("#stdStatus").textContent = S.keys.size ? `${S.keys.size} Titel · ${S.mine ? "nur auf deinen Diensten" : "alle Anbieter"}` : (S.mine ? "Auf deinen Diensten gerade nichts – tipp auf 🌐 Alle." : "Keine Titel gefunden.");
+    $("#stdStatus").textContent = S.keys.size ? `${S.keys.size} Titel · ${S.mine ? "nur auf deinen Diensten" : "alle Anbieter"}` : (S.mine ? "Auf deinen Diensten gerade nichts – tipp auf 🌍 Alle." : "Keine Titel gefunden.");
   } catch (e) { $("#stdStatus").textContent = errorText(e); }
 }
 $("#stdMore").addEventListener("click", stdMore);
@@ -14767,7 +14769,8 @@ $("#wheelBody").addEventListener("change", e => {
 const WHATSNEW = {
   "4.46": ["🛡 Inhalts-Ampel für Eltern: ein grünes, gelbes oder rotes Gesicht im Titel-Fenster, Einzelheiten erst beim Antippen",
            "Locker, Mittel, Streng oder jedes Thema einzeln: ⚙ → 👆 Bedienung → Inhalts-Ampel",
-           "🔌 Neu unter ⚙ → 🔑 Zugänge: welche Daten woher kommen und was sie kosten"],
+           "🔌 Neu unter ⚙ → 🔑 Zugänge: welche Daten woher kommen und was sie kosten",
+           "🌍 Überall dieselbe Weltkugel. Sie rollt jetzt auch bei „Ähnliche Titel“"],
   "4.45": ["🏷 Was kommt darin vor? Ganz unten im Titel-Fenster aufklappen: Themen, Stimmung, Schauplätze und mehr",
            "Merkmal antippen zeigt andere Filme und Serien, die es auch haben. Mehrere lassen sich verbinden",
            "📋 Dazu Listen anderer Nutzer, in denen der Titel steht"],
@@ -15754,7 +15757,7 @@ function openHelp() {
       <b>☰ ▦</b><span>Liste oder Kacheln</span>
       <b>📅 ★</b><span>Zeitraum und Mindestbewertung</span>
       <b>FSK</b><span>Altersfreigabe für Filme &amp; Serien durchschalten: 0 · 6 · 12 · 16 · 18. Lange drücken: genau diese Stufe (Standard), bis oder ab</span>
-      <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
+      <b>🌍</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
       <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
       <b>📋</b><span>im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel</span>
       <b>direkt / JustWatch</b><span>unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort, „JustWatch“ zeigt erst die Liste „Wo ansehen“ – dort aufs Logo tippen</span>
