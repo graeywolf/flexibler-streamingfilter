@@ -5,6 +5,18 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.54 – Aufgeräumt nach der Prüfung
+- **Nichts geht verloren:** Zwei offene Fenster gleichen sich ab. Bei vollem Speicher erscheint eine rote Meldung mit „Jetzt sichern“. Eine Sicherung wird ganz geladen oder gar nicht.
+- **👁 und Sterne:** Zurückgenommenes „gesehen“ stellt Sterne und Datum wieder her (60 Tage). Stern-Änderungen haben ein ↶. Das Gesehen-Datum ist änderbar.
+- **🔧 Mehrere auf einmal:** Titel antippen, dann Gesehen, In Liste, ❤ oder 🗑. Ein ↶ macht alles rückgängig.
+- **Stelle merken:** Zurück landet dort, wo du warst, auch bei Personen und „Ähnliche“. Nach dem Neuladen (bis 30 Minuten) geht es an derselben Stelle weiter.
+- **Folgen:** Haken rutschen nicht mehr unter dem Finger weg, „Alle davor auch“ steht in der Meldung.
+- **Suche:** Zeigt, wenn der Treffer nur bei „Serien“ oder „Filme“ liegt. Offline heißt es ehrlich „Du bist offline“.
+- **Einrichten:** „Einfach“ oder „Alles zeigen“ zur Wahl, beliebte Dienste zuerst.
+- **Kindermodus** sagt klar, dass er nur das Aussehen ändert, mit Knopf „bis FSK 6“.
+- **Aussehen:** Entdecken-Knöpfe im Titel-Fenster eingeklappt, größere Tippflächen, lesbarere Schalter, kürzere Texte im 🎲-Menü.
+- Hinter-den-Kulissen-Videos sind wieder raus. Merkliste-Daten werden nach 24 Stunden aufgefrischt.
+
 ## v4.53 – Miniserie im Titel-Fenster
 - Bei Miniserien steht oben „Miniserie“ statt „1 Staffel“.
 - „FSK 16“, „10 Folgen“ und „136 Min.“ werden nicht mehr in der Mitte umgebrochen.
