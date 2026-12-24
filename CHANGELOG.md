@@ -5,6 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.55 – Bücherwand
+- **📚 Bücher in der Poster-Wand:** In Merkliste oder Gesehen auf 🖼, dann rechts auf 📚. Statt der Poster stehen dort die Bücher, Comics und Mangas hinter deinen Titeln, mit dem Film klein in der Ecke. Sortiert nach Titel, Autor oder Filmjahr. Ohne Cover zeichnet die App einen Buchdeckel. Abschaltbar in ⚙.
+
 ## v4.54 – Aufgeräumt nach der Prüfung
 - **Nichts geht verloren:** Zwei offene Fenster gleichen sich ab. Bei vollem Speicher erscheint eine rote Meldung mit „Jetzt sichern“. Eine Sicherung wird ganz geladen oder gar nicht.
 - **👁 und Sterne:** Zurückgenommenes „gesehen“ stellt Sterne und Datum wieder her (60 Tage). Stern-Änderungen haben ein ↶. Das Gesehen-Datum ist änderbar.

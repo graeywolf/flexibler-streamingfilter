@@ -201,3 +201,4 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 147 | live (4.54) | 🔎 **Zweite Fehlersuche, Querformat der Fenster, Tempo** | 1000 Zufalls-Tipper, ohne Netz, 4000 Titel: kein Absturz. Tempo gemessen, nur die Lichterkette war unnötig teuer |
 | 148 | live (4.54) | ⭐ **Neue Staffeln der Lieblingsserien** melden, auch bei Diensten ohne Abo, mit Erinnerung | `su_staf`, Test `staffeln` |
 | 149 | live (4.54) | ✂ **Kündigungsseiten** der eigenen Dienste | offizielle Seiten, kleine Dienste öffnen die Websuche |
+| 150 | live (4.55) | 📚 **Bücherwand** in Merkliste und Gesehen | Vorlagen gesammelt von Wikidata, Cover von Open Library/AniList, `su_buch`, Test `buchwand` |
