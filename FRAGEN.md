@@ -23,10 +23,10 @@ _(nichts offen)_
 - **#86 Saison:** Das Vorspielen gilt bis Mitternacht und zeigt den Schmuck überall; von selbst kommt er nur auf Entdecken.
 
 ## Lauf 8 (24.12.2026, Beta 4.54)
-- **#132 Zeitstrahl:** Beide Ansichten behalten oder eine? → bis zur Antwort beide, Start ist „quer“.
+- **#132 Zeitstrahl:** Beide Ansichten behalten oder eine? → **beantwortet:** beide bleiben.
 - **#132 Grobe Angaben:** Titel, bei denen nur „20. Jahrhundert“ steht? → weggelassen.
 - **#134 Uhrzeit:** Streamingdienste nennen meist keine. → dann nur das Datum, nichts geraten.
-- **#141 Entdecken-Knöpfe im Titel-Fenster:** eingeklappt lassen? → eingeklappt, wer sie öffnet, bei dem bleiben sie offen.
+- **#141 Entdecken-Knöpfe im Titel-Fenster:** eingeklappt lassen? → **beantwortet:** eingeklappt. Wer sie öffnet, bei dem bleiben sie offen.
 - **#138 Märchen:** Welche? → 57 Aufnahmen bekannter Märchen, grausame und judenfeindliche Texte bewusst nicht. Hinweis „manche Stelle ist gruselig“ steht dabei.
 - **#139 Karten-Schriftzug:** → als Muster B gebaut, Schalter in ⚙.
 - **Anleitung zum Ausprobieren:** → alle fünf Anlässe gebaut.

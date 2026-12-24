@@ -197,5 +197,5 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 143 | in Beta (4.54) | ✨ **Wünsche aus der Prüfung:** Gesehen-Datum ändern, mehrere Titel auf einmal bearbeiten, Stelle beim Zurück merken, nach Neuladen dort weitermachen, Kindermodus-Hinweis „filtert nichts“, „Einfach“ schon beim Einrichten anbieten, größere Tippflächen, Titel-Fenster ruhiger | nur Vorschläge |
 | 144 | in Beta (4.54) | 👀 **Umschauen ohne Schlüssel** mit erfundener Beispiel-Welt | `daten/probe.js`, Bilder aus `tools/probe.js` |
 | 145 | in Beta (4.54) | 📱⌨ **Flacher Kopf im Querformat, Tastaturbedienung** | |
-| 146 | Liste zum Abnicken | ✂ **Erklärtexte und Meldungen kürzen** | nur mit Freigabe ändern |
+| 146 | in Beta (4.54) | ✂ **Erklärtexte und Meldungen kürzen** | nur mit Freigabe ändern |
 | 147 | in Beta (4.54) | 🔎 **Zweite Fehlersuche, Querformat der Fenster, Tempo** | 1000 Zufalls-Tipper, ohne Netz, 4000 Titel: kein Absturz. Tempo gemessen, nur die Lichterkette war unnötig teuer |

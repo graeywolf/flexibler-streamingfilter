@@ -23,6 +23,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **📱 Quer gehalten** ist der Kopfbereich weniger als halb so hoch. Titel-Fenster, Einstellungen und Zeitstrahl passen quer ebenfalls ins Bild.
 - **⌨ Tastatur am Laptop:** Titel öffnen, bewerten und schließen ohne Maus, dazu „Zu den Titeln springen“.
 - **Zurück-Taste:** Wer ein Fenster schloss und sofort das nächste antippte, konnte mit „Zurück“ aus der App fliegen. Behoben.
+- **Kürzere Texte:** 22 Erklärungen und Meldungen sind im Schnitt 44 % kürzer.
 - **Abo-Check:** Die Auswahl oben zeigt wieder den Dienst, dessen Titel darunter stehen.
 - **🔁 Film nochmal gesehen:** neuer Tagebuch-Eintrag, das erste Datum und die Sterne bleiben, mit ↶.
 - **Leichter zu bedienen:** größere Sterne im Titel-Fenster, leere Seiten mit Knöpfen, die weiterführen, App-Name bei großer Schrift lesbar.
