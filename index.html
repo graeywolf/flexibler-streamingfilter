@@ -1872,6 +1872,7 @@
       <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
       <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
       <label class="tog"><input type="checkbox" id="optDeStart"> 🇩🇪 Deutscher Kinostart bei älteren Filmen <span class="note">(Standard: aus)</span></label>
+      <label class="tog"><input type="checkbox" id="optFeat"> 🏷 „Was kommt darin vor?“ ganz unten zeigen</label>
       <label class="tog"><input type="checkbox" id="optEndAt"> „fertig um 22:47“ neben der Laufzeit <span class="note">(Standard: aus)</span></label>
       <div style="margin-top:10px"><b>Knöpfe im Titel- und Personen-Fenster</b></div>
       <div class="help" data-ex="set">Antippen blendet einen Knopf aus oder ein. Blau = sichtbar.</div>
@@ -2441,7 +2442,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.47";
+const VERSION = "4.48";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3473,8 +3474,8 @@ function sortParams(t) {
     default: return { sort_by: "popularity.desc" };
   }
 }
-function sortCmp() {
-  const { key, dir } = state.sort, f = dir === "asc" ? 1 : -1;
+function sortCmp(sort = state.sort) {
+  const { key, dir } = sort, f = dir === "asc" ? 1 : -1;
   if (key === "date") return (a, b) => f * (a.date || "").localeCompare(b.date || "");
   if (key === "rating") return (a, b) => f * (a.vote - b.vote);
   if (key === "az") return (a, b) => f * a.title.localeCompare(b.title, "de");
@@ -3488,7 +3489,7 @@ function makeSource(specs, cmp) {
   async function fill(s) {
     S.page[s.key]++;
     const data = await tmdb(s.path, { ...s.params, page: S.page[s.key] });
-    const total = Math.min(data.total_pages || 1, 500);
+    const total = Math.min(data.total_pages || 1, s.max || 500);
     if (S.page[s.key] >= total || !data.results.length) S.done[s.key] = true;
     const got = s.map(data.results); if (s.fix) await s.fix(got);
     S.buf[s.key].push(...got);
@@ -3770,12 +3771,45 @@ function loadSearch(reset) {
       if (ps.length) $("#grid").insertAdjacentHTML("afterbegin", `<div class="pstrip">${ps.map(p => personTile({ id: p.id, name: p.name, profile_path: p.profile_path, role: deptName(p.known_for_department) })).join("")}</div>`);
     }).catch(() => {});
   }
+  const cf = searchCats(), on = cf && state.qAll !== state.query;   // grüne/rote Kategorien gelten auch in der Suche
+  if (reset) state.qSkip = 0;
+  const map = rs => rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r)).filter(it => !on || cf.ok(it) || (state.qSkip++, false));
+  const params = { query: state.query, language: LANG, include_adult: false }, qs = qSort();
   return loadPaged(reset,
-    () => makeSource([{ key: "multi", path: "/search/multi", params: { query: state.query, language: LANG, include_adult: false },
-                        map: rs => rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r)) }], () => 0),
+    () => qs.key === "pop" ? makeSource([{ key: "multi", path: "/search/multi", params, map, max: on ? 8 : 0 }], () => 0) : searchSorted(params, map, qs),
     () => true,
-    () => setStatus(state.shown ? `Suche „${state.query}“ · deine Dienste hervorgehoben, andere abgedunkelt` : `Nichts gefunden für „${state.query}“.`));
+    () => {
+      if (on && !state.shown && state.qSkip) { state.qAll = state.query; state.qNone = true; loadSearch(true); return; }   // nichts passt: lieber alles zeigen als eine leere Seite
+      if (!state.shown) { setStatus(`Nichts gefunden für „${state.query}“.`); return; }
+      const q = `Suche „${state.query}“`;
+      if (cf && state.qNone) { setStatus(`${q} · Nichts davon passt (${cf.txt}), hier sind alle Treffer`); return; }
+      setStatus(cf ? `${q} · ${on ? cf.txt : "alle Treffer"}` : `${q} · deine Dienste hervorgehoben, andere abgedunkelt`);
+      if (cf && (!on || state.qSkip)) $("#status").insertAdjacentHTML("beforeend", ` <button class="small" data-qall>${on ? `Alle zeigen (+${state.qSkip})` : esc(cf.txt)}</button>`);
+    });
 }
+// Kategorien für die Suche: dieselben Regeln wie bei „Nur gesehene“
+function searchCats() {
+  const l = Object.entries(state.gsel).map(([id, st]) => [catById(id), st]).filter(x => x[0]); if (!l.length) return null;
+  const n = v => l.filter(x => x[1] === v).map(x => catName(x[0])), inc = n(1), exc = n(2);
+  return { txt: [inc.length ? "nur " + inc.join(" + ") : "", exc.length ? "ohne " + exc.join(", ") : ""].filter(Boolean).join(", "),
+    ok: it => l.every(([c, st]) => !c.applies(it.type) ? st !== 1 : st === 1 ? c.matchInc(it) : !c.match(it)) };
+}
+// Sortierung in der Suche: beginnt immer mit „Beliebt“ und lässt die eigene Einstellung für Entdecken in Ruhe
+const qSort = () => state.qsort || { key: "pop", dir: "desc" };
+function searchSorted(params, map, qs) {   // die ersten 5 Seiten holen und zusammen sortieren
+  let buf = null; const wenig = it => qs.key === "rating" && it.votes < 20 ? 1 : qs.key === "date" && !it.date ? 1 : 0, cmp = sortCmp(qs);
+  return { next: async () => {
+    if (!buf) { const a = await tmdb("/search/multi", { ...params, page: 1 }), n = Math.min(a.total_pages || 1, 5), rest = await Promise.all(Array.from({ length: n - 1 }, (_, i) => tmdb("/search/multi", { ...params, page: i + 2 }).catch(() => ({ results: [] })))); buf = map([a, ...rest].flatMap(x => x.results || [])).sort((x, y) => wenig(x) - wenig(y) || cmp(x, y)); }
+    return buf.splice(0, 20);
+  }, exhausted: () => !!buf && !buf.length };
+}
+// Steht etwas im Suchfeld, bleibt die Suche beim Antippen von Kategorie und Sortierung stehen (auch wenn gerade noch getippt wird)
+function searchKeep(sort) {   // beim Sortieren bleibt auch „Alle zeigen“ bestehen
+  clearTimeout(searchTimer); if (!sort) { state.qAll = null; state.qNone = false; }
+  const q = state.searchOpen ? $("#search").value.trim() : ""; if (q !== state.query) state.qsort = null; state.query = q;
+  if (!q) { $("#search").value = ""; state.searchOpen = false; } return !!q;
+}
+document.addEventListener("click", e => { if (!e.target.closest("[data-qall]")) return; state.qNone = false; state.qAll = state.qAll === state.query ? null : state.query; loadSearch(true); });
 
 // ================= Ansicht: Trends / Kino / Studios =================
 const DCLOSE = `<div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div>`;
@@ -7514,8 +7548,8 @@ function renderNav() {
   $("#grid").classList.toggle("compact", $("#grid").classList.contains("list"));   // Liste überall kompakt wie in der Merkliste
   layIcon($("#btnLayout"), state.opts.layout === "list");
   $("#sortSeg").innerHTML = Object.entries(SORTS).map(([k, s]) => {
-    const on = state.sort.key === k && !state.query;
-    return `<button data-sort="${k}" class="${on ? "on" : ""}">${s.label(on ? state.sort.dir : s.def)}</button>`;
+    const so = state.query ? qSort() : state.sort, on = so.key === k;
+    return `<button data-sort="${k}" class="${on ? "on" : ""}">${s.label(on ? so.dir : s.def)}</button>`;
   }).join("");
   const hasSel = Object.keys(state.gsel).length > 0, emo = state.opts.catEmoji;
   $("#cats").classList.toggle("emo", emo);
@@ -7648,10 +7682,13 @@ $("#typeSeg").addEventListener("click", e => {
 $("#sortSeg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   const k = b.dataset.sort, s = SORTS[k];
-  if (state.sort.key === k && !state.query) { if (s.fixed) return; state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc"; }
+  if (searchKeep(true)) {
+    const q = qSort(); if (q.key === k && s.fixed) return;
+    state.qsort = { key: k, dir: q.key === k ? (q.dir === "asc" ? "desc" : "asc") : s.def }; renderNav(); loadView(true); return;
+  }
+  if (state.sort.key === k) { if (s.fixed) return; state.sort.dir = state.sort.dir === "asc" ? "desc" : "asc"; }
   else state.sort = { key: k, dir: s.def };
   store.set("su_sort", state.sort);
-  state.query = ""; $("#search").value = ""; state.searchOpen = false;
   renderNav(); loadView(true);
 });
 $("#provBar").addEventListener("click", e => {
@@ -7670,7 +7707,7 @@ $("#cats").addEventListener("click", e => {
   else { const st = state.gsel[id] || 0; if (st === 2) delete state.gsel[id]; else state.gsel[id] = st + 1; }
   store.set("su_gsel", state.gsel);
   requestAnimationFrame(() => $("#cats").scrollTo({ left: 0, behavior: "smooth" }));
-  state.query = ""; $("#search").value = ""; state.searchOpen = false;
+  searchKeep();
   renderNav(); loadView(true); inkRun(id); tickRun([...$$("#cats button.inc")].find(x => x.dataset.cat === id));
 });
 $("#optSeenMode").addEventListener("click", () => {
@@ -7770,7 +7807,7 @@ optChange("#worthLast", t => { lastSub[state.opts.worthProv] = t.value; store.se
 let searchTimer;
 $("#search").addEventListener("input", e => {
   clearTimeout(searchTimer);
-  searchTimer = setTimeout(() => { state.query = e.target.value.trim(); renderNav(); loadView(true); }, 450);
+  searchTimer = setTimeout(() => { state.query = e.target.value.trim(); state.qAll = null; state.qNone = false; if (!state.query) state.qsort = null; renderNav(); loadView(true); }, 450);
 });
 // ▶ Weiterschauen: die nächste Folge jeder angefangenen Serie – oben auf der Startseite, eingeklappt bis man sie öffnet
 let homeNextRun = 0;
@@ -8038,7 +8075,7 @@ $("#peopleSearch").addEventListener("input", e => {
 // ================= Suche, Studio folgen, Scrollen =================
 $("#btnSearch").addEventListener("click", () => { const a = $("#btnSearch").getBoundingClientRect(); state.searchOpen = true; renderNav(); $("#search").focus(); lensRun(a); });
 $("#searchClose").addEventListener("click", () => {
-  const had = state.query;
+  const had = state.query; state.qsort = state.qAll = null; clearTimeout(searchTimer);
   state.searchOpen = false; state.query = ""; $("#search").value = "";
   renderNav(); if (had) loadView(true);
 });
@@ -9053,6 +9090,7 @@ $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; 
 $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
 function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button class="small${btnOn(b) ? " on" : ""}" data-btn="${b[0]}">${b[1]}</button>`).join(""); }
 $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
+$("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
@@ -10758,10 +10796,10 @@ function ftInner(k) {
     ${c.kw ? ftSec("h", "Handlung &amp; Themen", g.h, 7) + ftSec("w", "Gut zu wissen", g.w, 8, ` <span class="note">nur Eingetragenes, ohne Gewähr</span>`) + ftSec("m", "Stimmung", g.m, 5) + ftSec("k", "Machart", g.k, 5) : `<div class="note">TMDB lädt …</div>`}${c.wd ? wd : `<div class="note">Wikidata lädt …</div>`}
     ${leer ? `<div class="help">${c.err ? "Gerade nicht erreichbar, bitte später nochmal aufklappen." : "Für diesen Titel hat noch niemand Merkmale eingetragen."}</div>` : c.ekw || c.ewd ? `<div class="note">${c.ekw ? "TMDB" : "Wikidata"} war gerade nicht erreichbar.</div>` : ""}
     <div class="ftg"><h4>Listen von Nutzern</h4>${c.li ? c.li.length ? `<div class="ftl">${c.li.map(x => `<button data-ftli="${x.id}" class="${s.li === x.id ? "on" : ""}"><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></button>`).join("")}</div>` : `<div class="note">Keine passende Themenliste gefunden, nur Sammlungen wie „Gesehen“.</div>` : `<button class="small" data-ftlists>📋 In welchen Listen steht der Titel?</button>`}</div>
-    <div class="ftg"><h4>Mehr nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/keywords/" target="_blank" rel="noopener">IMDb-Stichwörter</a><a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">IMDb-Leitfaden für Eltern</a>` : ""}<a href="https://www.doesthedogdie.com/search?q=${encodeURIComponent(d?.original_language === "en" ? d.original_title || d.original_name || "" : d?.title || d?.name || "")}" target="_blank" rel="noopener">Stirbt der Hund?</a></div></div>
+    <div class="ftg"><h4>Mehr nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/keywords/" target="_blank" rel="noopener">IMDb-Stichwörter</a><a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">IMDb-Leitfaden für Eltern</a>` : ""}<a href="https://www.doesthedogdie.com/search?q=${encodeURIComponent(d?.original_language === "en" ? d.original_title || d.original_name || "" : d?.title || d?.name || "")}" target="_blank" rel="noopener">Does the Dog Die</a></div></div>
     ${s.sel.length || s.li ? `<div class="ftres"><div class="ftb"><b>${s.li ? "📋 " + esc(c.li?.find(x => x.id === s.li)?.name || "Liste") : s.sel.map(x => esc(x.n)).join(s.and ? " + " : " oder ")}</b><div class="btnrow">${s.sel.length > 1 ? `<button class="small" data-ftand>${s.and ? "Alles davon" : "Eins davon"} ⇄</button>` : ""}<button class="small${s.mine ? " on" : ""}" data-ftmine aria-pressed="${s.mine}">Auf meinen Diensten</button>${stoe ? `<button class="small" data-ftex>🧪 In Stöbern</button>` : ""}<button class="small" data-ftx>✕ Leeren</button></div></div><div class="help" id="ftSt">${esc(s.st)}</div><div class="grid mini" id="ftRes">${s.res}</div>${s.next ? `<button class="small" data-ftnext style="width:100%;margin-top:8px">Mehr zeigen</button>` : ""}</div>` : ""}`;
 }
-const ftHTML = k => { const s = ftState(k); return `<details class="seasons" id="dFeat"${s.open ? " open" : ""}><summary>🏷 Was kommt darin vor?</summary><div id="ftBody">${s.open ? ftInner(k) : ""}</div></details>`; };
+const ftHTML = k => { if (state.opts.feat === false) return ""; const s = ftState(k); return `<details class="seasons" id="dFeat"${s.open ? " open" : ""}><summary>🏷 Was kommt darin vor?</summary><div id="ftBody">${s.open ? ftInner(k) : ""}</div></details>`; };
 function ftPaint() { const b = $("#ftBody"); if (b && FT.open && FT.k === detailKey) { b.innerHTML = ftInner(FT.k); } }
 // --- Suche: gleiche Merkmale ---
 async function ftWdKeys(sel, and) {   // Titel mit diesen Wikidata-Aussagen, bekannteste zuerst
@@ -14764,6 +14802,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.48": ["🔍 Die Suche bleibt stehen, wenn du eine Kategorie oder Sortierung antippst, und wird damit gefiltert oder sortiert",
+           "🏷 „Was kommt darin vor?“ lässt sich ausschalten: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"],
   "4.47": ["🔑 Neue Einrichtung: Fehlt der TMDB-Schlüssel, führt alles direkt dorthin, mit kurzer Anleitung"],
   "4.46": ["🛡 Inhalts-Ampel für Eltern: ein grünes, gelbes oder rotes Gesicht im Titel-Fenster, Einzelheiten erst beim Antippen",
            "Locker, Mittel, Streng oder jedes Thema einzeln: ⚙ → 👆 Bedienung → Inhalts-Ampel",
@@ -15719,7 +15759,7 @@ function allAtGlanceHTML() {
     <h4>Im Titel-Fenster</h4>
     ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     ${R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset")}${R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset")}
-    ${R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal")}
+    ${R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
     <h4>Lange drücken</h4>
@@ -16002,7 +16042,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optFeat").checked = state.opts.feat !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
