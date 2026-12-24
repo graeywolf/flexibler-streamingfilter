@@ -41,8 +41,9 @@ const fs = require('fs'), path = require('path');
   await p.click('[data-bs="autor"]'); await w(1500);
   check('Umsortieren fragt nicht neu', sparql === vor[0] && await ev(() => document.querySelector('[data-bs="autor"]').classList.contains('on')), `Wikidata ${sparql - vor[0]}, Cover ${such - vor[1]}`);
   await p.click('.bk[data-k="movie:438631"]');
+  await warte(() => $('#buchDlg').open); await p.click('#buchBox .on[data-vgo]');
   check('Antippen öffnet den Film', await warte(() => $('#detail').open && detailKey === 'movie:438631', null, 15000));
-  await ev(() => $('#detail').close()); await w(700);
+  await ev(() => { $('#detail').close(); $('#buchDlg').close(); }); await w(700);
 
   await p.click('[data-wb]'); await w(900);
   check('nochmal antippen: wieder Poster', await ev(() => !document.querySelector('.bk') && document.querySelectorAll('.wp').length === 10));
