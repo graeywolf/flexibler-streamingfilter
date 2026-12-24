@@ -128,7 +128,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⇅ | Sortierung umkehren |
 | ← | Oben links in jedem Fenster: schließen. Die Zurück-Geste des Handys macht dasselbe |
 | ☰ / ▦ | Liste oder Kacheln |
-| 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt |
+| 🖼 | Poster-Wand (Merkliste & Gesehen). Rechts darin 🔎 Lupe: alle Titel als Haufen, mit dem Finger darüberfahren, ＋/− zoomt. 📚 zeigt die Bücher, Comics und Mangas hinter deinen Titeln (abschaltbar in ⚙) |
 | 🌲 | Startbild einmal am Tag (Lichtung, Videothek oder abwechselnd), antippen führt in die App. Einstellen: ⚙ → 🎨 Farbe & App-Symbol |
 | 🖼 | Poster laden: fünf Animationen oder abwechselnd, mit Vorschau: ⚙ → 🎨 Farbe & App-Symbol |
 | 👤 Personen ohne Foto | ⚙ → 🎨: Bild-Stile mit Vorschau, mehrere gleichzeitig. Eigene Auswahl für den Kindermodus |
