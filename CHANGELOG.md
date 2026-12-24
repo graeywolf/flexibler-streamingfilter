@@ -26,6 +26,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **Kürzere Texte:** 22 Erklärungen und Meldungen sind im Schnitt 44 % kürzer.
 - **⭐ Neue Staffeln:** Liste deiner Lieblingsserien. Zeigt, wann die nächste Staffel kommt, und meldet, wo sie online ist, auch bei Diensten, die du gerade nicht hast. Der Hinweis bleibt, bis du ihn erledigst oder auf „In 3 Tagen erinnern“ tippst. Abschaltbar.
 - **✂ Dienst kündigen:** Links zu den offiziellen Kündigungsseiten deiner Dienste (⚙ → Meine Dienste und im Abo-Optimierer).
+- **Bilder im Titel-Fenster:** Die Wisch-Anzeige besteht nur noch aus kleinen grauen Punkten, ohne dunklen Kasten.
 - **Abo-Check:** Die Auswahl oben zeigt wieder den Dienst, dessen Titel darunter stehen.
 - **🔁 Film nochmal gesehen:** neuer Tagebuch-Eintrag, das erste Datum und die Sterne bleiben, mit ↶.
 - **Leichter zu bedienen:** größere Sterne im Titel-Fenster, leere Seiten mit Knöpfen, die weiterführen, App-Name bei großer Schrift lesbar.
