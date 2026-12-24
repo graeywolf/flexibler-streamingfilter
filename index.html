@@ -2462,7 +2462,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.52";
+const VERSION = "4.53";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4910,9 +4910,9 @@ function renderDetail(type, d, prov) {
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
-    ? (d.runtime ? d.runtime + " Min." + (state.opts.endAt ? endAt(d.runtime) : "") : "")   // 4.15: jetzt gestartet = fertig um … (Standard: aus)
-    : [d.number_of_seasons && `${d.number_of_seasons} Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
-       d.number_of_episodes && `${d.number_of_episodes} Folgen`].filter(Boolean).join(" · ");
+    ? (d.runtime ? d.runtime + "\u00a0Min." + (state.opts.endAt ? endAt(d.runtime) : "") : "")   // 4.15: jetzt gestartet = fertig um … (Standard: aus)
+    : [d.type === "Miniseries" && "Miniserie", d.number_of_seasons && !(d.type === "Miniseries" && d.number_of_seasons === 1) && `${d.number_of_seasons}\u00a0Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
+       d.number_of_episodes && `${d.number_of_episodes}\u00a0Folge${d.number_of_episodes === 1 ? "" : "n"}`].filter(Boolean).join(" · ");
   const stTag = type === "tv" ? statusTag(d.status) : "";
   const genres = (d.genres || []).map(g => g.name).join(", ");
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
@@ -4922,7 +4922,7 @@ function renderDetail(type, d, prov) {
   const trailer = pickTrailer(d);
   const canEmbed = location.protocol === "http:" || location.protocol === "https:";
   const isAnime = d.original_language === "ja" && (d.genres || []).some(g => g.id === 16);
-  const fsk = fskOf(type, d);
+  const fsk = fskOf(type, d).replace(" ", "\u00a0");   // „FSK 16“ nicht mitten im Wert umbrechen
   const s = seen[k];
   const title = d.title || d.name || "";
   const imgs = imagesCache.get(k);
@@ -10990,7 +10990,7 @@ function mfSuggest(roh) {
   const da = mfSug?.l || []; mfSug = { q: q0, l: da, warte: true }; mfRender();
   mfT = setTimeout(async () => {
     const ort = /^(spielt|spielen|handelt|gedreht|drehort|schauplatz)(?:\s+(?:in|im|auf|bei))?(?:\s+(.*))?$/i.exec(q0), nur = ort ? (/^(gedreht|drehort)/i.test(ort[1]) ? "P915" : "P840") : "", w = ort ? (ort[2] || "").replace(/^(der|den|dem|die)\s+/i, "").trim() : q0, q = mfNorm(w), l = []; let j;
-    const weg = () => run !== mfRun, zeig = fertig => { if (weg()) return; const s = new Set(), nm = x => x.ic + mfNorm(x.n), g = l.filter(x => x.z !== 0 && !l.some(y => y !== x && nm(y) === nm(x) && ((y.z || 0) > (x.z || 0) || (y.z || 0) === (x.z || 0) && l.indexOf(y) < l.indexOf(x)))), gross = g.filter(x => x.z == null || x.z > 2), z = (gross.length ? gross : g).filter(x => !s.has(x.key) && s.add(x.key)).sort((a, b) => a.r - b.r).slice(0, 7); mfSug = { q: q0, l: z.length || fertig ? z : da, warte: !fertig, ort: ort && !w }; mfRender(); };
+    const weg = () => run !== mfRun, zeig = fertig => { if (weg()) return; const s = new Set(), nm = x => x.ic + mfNorm(x.n), g = l.filter(x => x.z !== 0 && !l.some(y => y !== x && nm(y) === nm(x) && ((y.z || 0) > (x.z || 0) || (y.z || 0) === (x.z || 0) && l.indexOf(y) < l.indexOf(x)))), gross = g.filter(x => x.z == null || x.z > 2), z = (gross.length || !fertig ? gross : g).filter(x => !s.has(x.key) && s.add(x.key)).sort((a, b) => a.r - b.r).slice(0, 7); mfSug = { q: q0, l: z.length || fertig ? z : da, warte: !fertig, ort: ort && !w }; mfRender(); };
     if (ort && w.length < 2) return zeig(true);
     if (/oscar|academy award/i.test(q0)) { j = +(/\b(19[2-9]\d|20\d\d)\b/.exec(q0) || [])[1]; const jetzt = new Date().getFullYear(); if (j) l.push({ key: "O" + j, ic: "🏆", n: "Oscars " + j, r: 0 }); else l.push({ key: "Obest", ic: "🏆", n: "Bester Film", r: 0 }, { key: "Oall", ic: "🏆", n: "Alle Oscar-Filme", r: 1 }, ...[0, 1, 2].map(i => ({ key: "O" + (jetzt - i), ic: "🏆", n: "Oscars " + (jetzt - i), r: 2 + i }))); return zeig(true); }
     const tk = async (en, n, rang) => { const r = await mfWort(en).catch(() => []), h = r.find(x => x.name.toLowerCase() === en.toLowerCase()); if (h && !l.some(x => x.key === "t" + h.id)) { const x = { key: "t" + h.id, ic: "🏷", n, r: rang }; l.push(x); mfZahl(h.id).then(z => { x.z = z; zeig(fertig); }).catch(() => {}); } };
@@ -15114,6 +15114,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.53": ["Im Titel-Fenster steht bei Miniserien jetzt „Miniserie“ statt „1 Staffel“", "„FSK 16“ und „10 Folgen“ brechen nicht mehr mitten im Wert um"],
   "4.52": ["🏷 Merkmal-Suche: „Elefant“ oder „spielt in Island“ ins Suchfeld tippen und den Vorschlag antippen",
            "✓ einmal = mit, ✕ zweimal = ohne. Mehrere Merkmale lassen sich verbinden, auch mit Kategorie, FSK und Diensten",
            "🏆 „Oscar 2024“ tippen zeigt die Gewinner des Jahres", "🤏 Neue Kategorie: Miniserie"],
