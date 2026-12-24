@@ -179,3 +179,4 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 125 | live (4.48) | 🔍 **Suche bleibt stehen** bei Kategorie und Sortierung; 🏷-Bereich abschaltbar | keine zusätzlichen Kosten |
 | 126 | später | 🐶 **Does the Dog Die anschließen:** optionales Schlüssel-Feld, zugeklappt unter ⚙ → 🔑 Zugänge; Stimmen und selbst gewählte Themen (Hund stirbt, Spinnen, Jumpscares …) in der Inhalts-Ampel | erst wenn der Besitzer einen Schlüssel hat; zuerst testen, ob Anfragen aus dem Browser erlaubt sind; Einzelheiten in `TODO.md` |
 | 127 | später | ⏱ **Tempo-Durchgang durch die ganze App:** Merkliste und Gesehen mit 200/500/1000/2000 Titeln, dazu Start, Suche, Statistik und Extra-Fenster | Einzelheiten in `TODO.md`; erst messen, dann nur das Langsamste ändern |
+| 128 | live (4.49) | ↩ **Einstellungen:** Rückgängig, Verlauf, Standard | keine Anfragen |
