@@ -2461,7 +2461,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.49";
+const VERSION = "4.50";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3676,7 +3676,7 @@ function cardHTML(it, info, extra = "") {
     ? `<span class="note warn">nur bei ${esc(namesOf(others.slice(0, 2)))}${others.length > 2 ? " …" : ""}</span>`
     : `<span class="note warn">nicht im Abo</span>`;
   const typeTag = state.type === "all" ? ` · ${it.type === "movie" ? "Film" : "Serie"}` : "";
-  const hint = posterHint(it.type, detailCache.get(k));   // „Neu bei …“ steht nur noch unter 🔔
+  const hint = posterHint(it.type, wlD(k));   // „Neu bei …“ steht nur noch unter 🔔
   const gn = it.genres ? genreNamesOf(it) : "";
   return `
     <div class="card${dim ? " dim" : ""}" data-type="${it.type}" data-id="${it.id}">
@@ -3992,7 +3992,7 @@ const fetchDetails = (type, id, prio) => tmdb(`/${type}/${id}`, {
 }, prio).then(d => { const w = d["watch/providers"]; delete d["watch/providers"]; if (w?.results) provPut(keyOf(type, id), w); d.amp = ampRecOf(type, d); return slimDetails(d); });
 async function titleDetails0(type, id, k, prio) {
   const d = await fetchDetails(type, id, prio);
-  detailCache.set(k, d); yearFix(k, d);
+  detailCache.set(k, d); yearFix(k, d); if (watch[k] || progress[k]) wlPut(k, d);
   return d;
 }
 // 📅 Früher gemerkte Filme tragen teils das Jahr des deutschen Starts → Originaljahr nachziehen
@@ -4227,33 +4227,85 @@ function listChipsHTML() {
   return chip("all", "Alle") + chip("new", "🆕 Neu & bald", "Gesehene Serien mit neuer Folge oder Staffel – gerade erschienen oder bald") + chip("rated", "★ bewertet") + chip("top", "★ 4+", "Deine Lieblinge: 4 oder 5 Sterne")
     + chip("unrated", "unbewertet") + chip("anime", "🎌 Anime");
 }
+// ⚡ Merkliste ohne Warten: das Bekannte steht sofort da, Fehlendes und älter als 6 Stunden kommt im Hintergrund nach (Sichtbares zuerst)
+const WL_H = 6 * 36e5;
+const wl = { m: {}, q: [], busy: new Set(), bad: new Set(), h: new Map(), n: 0, err: 0, run: -1, base: "", t: 0, last: 0, neu: false, miss: false, sig: "" };
+let wlP = null; const wlReady = () => wlP ||= bigReady.then(async () => { if (!bigIdb) return; idb.del("sb_watchsnap").catch(() => {}); const o = await idb.get("sb_watchinfo"); if (o) for (const k in o) wl.m[k] ||= o[k]; }).catch(() => {});
+const wlD = k => detailCache.get(k) || wl.m[k]?.d || null;
+const wlInfo = k => providerCache.get(k) || wl.m[k]?.p || null;
+const wlFresh = k => wl.m[k] && Date.now() - wl.m[k].t < WL_H;
+const wlE = d => d && { air_date: d.air_date, season_number: d.season_number, episode_number: d.episode_number, episode_type: d.episode_type, runtime: d.runtime };
+function wlPut(k, d) {   // nur das, was Kacheln, Sortierung und Filter brauchen
+  const o = { id: d.id, title: d.title, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date, poster_path: d.poster_path, vote_average: d.vote_average, vote_count: d.vote_count, popularity: d.popularity, original_language: d.original_language,
+    genres: (d.genres || []).map(g => ({ id: g.id, name: g.name })), runtime: d.runtime, episode_run_time: d.episode_run_time, number_of_seasons: d.number_of_seasons, next_episode_to_air: wlE(d.next_episode_to_air), last_episode_to_air: wlE(d.last_episode_to_air),
+    seasons: d.seasons?.map(x => ({ season_number: x.season_number, episode_count: x.episode_count, air_date: x.air_date })) };
+  const de = d.release_dates?.results?.find(x => x.iso_3166_1 === REGION); if (de) o.release_dates = { results: [{ iso_3166_1: REGION, release_dates: de.release_dates.map(x => ({ type: x.type, release_date: x.release_date })) }] };
+  wl.m[k] = { t: Date.now(), d: o, p: providerCache.get(k) || wl.m[k]?.p || null }; wl.neu = true;
+}
+function wlSave() {
+  if (!wl.neu) return; wl.neu = false; saveWatch(); if (!bigIdb) return;
+  const o = {}, alt = Date.now() - 90 * 864e5; for (const k in wl.m) if ((watch[k] || progress[k]) && wl.m[k].t > alt) o[k] = wl.m[k]; idb.set("sb_watchinfo", o).catch(() => {});
+}
+const wlGoing = r => (r.st && r.st.watched < r.st.aired ? 1 : 0);
+function wlRes(k) {
+  const w = watch[k] || progress[k]; if (!w) return null; const d = wlD(k);
+  return { w, k, inWatch: !!watch[k], d, info: wlInfo(k), st: d && progress[k] ? progressStats(k, d) : null, it: d ? Object.assign(norm(d, w.type), { type: w.type }) : w };
+}
+function wlCard(k) {
+  const r = wlRes(k); if (!r) return ""; const { w, info, d, st } = r, lines = [];
+  if (wlGoing(r)) lines.push(`<div class="note good">▶ ${st.next ? `weiter mit S${st.next.s}E${st.next.e} · ` : ""}noch ${st.aired - st.watched} Folgen</div>`);
+  if (w.note && !w.noteGood && Date.now() - (w.noteAt || 0) < 14 * 86400000) lines.push(`<div class="note warn">${esc(w.note.replace(/^Neu bei .*? · (?=Nicht mehr)/, ""))}</div>`);
+  const up = upcomingText(w.type, d);
+  if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
+  const h = cardHTML(r.it, info, lines.join("") + (noteOf(k) ? `<div class="notec">✎ ${esc(noteOf(k))}</div>` : "")); wl.h.set(k, h); return h;
+}
+const wlHere = () => state.view === "watch" && wl.run === state.run && !wallOn("watch");
+function wlStatus() { setStatus(wl.base + (wl.miss && wl.q.length + wl.busy.size ? " · ↻" : "")); }   // im Alltag still, nur beim allerersten Laden ein kleines ↻
+function wlShow(k) {   // eine Kachel an Ort und Stelle erneuern, nur wenn sich etwas geändert hat
+  if (!wlHere()) return; const [t, id] = k.split(":"), c = $(`#grid > .card[data-type="${t}"][data-id="${id}"]`); if (!c) return;
+  const was = wl.h.get(k), h = wlCard(k); if (!h || h === was) return; c.insertAdjacentHTML("afterend", h); if (c.classList.contains("lsx")) c.nextElementSibling.classList.add("lsx"); c.remove(); if (state.tools || state.lsq) applyLs(true);
+}
+function wlTick(end) {
+  const now = Date.now(); if (!end && now - wl.last < 3000) return; wl.last = now; if (end) wlSave(); if (!wlHere()) return;
+  if (wl.miss && scrollY < 60 && (end || (state.opts.watchFilter || "all") !== "all")) wlDraw(wl.run, true); else wlStatus();   // Ruhe: neu geordnet wird erst beim nächsten Öffnen, außer es fehlten noch Angaben
+}
+async function wlWork() {
+  wl.n++;
+  while (wl.q.length) {
+    if (navigator.onLine === false || wl.err > 4) { wl.q = []; break; }
+    const k = wl.q.shift(), [t, id] = k.split(":"); if (wl.busy.has(k) || wlFresh(k) || !(watch[k] || progress[k])) continue;
+    wl.busy.add(k); const alt = wl.m[k] && k !== detailKey ? detailCache.get(k) : null; if (alt) detailCache.delete(k);
+    try { const d = await titleDetails(t, Number(id)); wl.err = 0; if (!wlFresh(k)) wlPut(k, d); if (watch[k]) syncWatch(watch[k], providerCache.get(k)); wl.neu = true; wlShow(k); }
+    catch (e) { if (alt) detailCache.set(k, alt); if (/^HTTP 4/.test(e?.message)) wl.bad.add(k); else wl.err++; }
+    wl.busy.delete(k); wlTick();
+  }
+  if (!--wl.n) { const m = wl.miss; wlTick(true); if (m) { wl.miss = false; if (wlHere()) wlStatus(); } }
+}
+function wlStart(ks) {
+  wl.err = 0; wl.q = ks.filter(k => !wlFresh(k) && !wl.busy.has(k) && !wl.bad.has(k)); wl.miss = wl.q.some(k => !wlD(k)); wl.last = Date.now(); wlFront();
+  for (let i = wl.n; i < 5 && i < wl.q.length; i++) wlWork();
+}
+function wlFront() {   // was gerade zu sehen ist, zuerst nachsehen
+  if (!wl.q.length || !wlHere()) return; const v = new Set(); for (const c of $("#grid").children) { const b = c.getBoundingClientRect(); if (b.top > innerHeight) break; if (b.bottom > 0 && c.dataset.id) v.add(keyOf(c.dataset.type, c.dataset.id)); }
+  wl.q = [...wl.q.filter(k => v.has(k)), ...wl.q.filter(k => !v.has(k))];
+}
+addEventListener("scroll", () => { if (!wl.q.length) return; clearTimeout(wl.t); wl.t = setTimeout(wlFront, 160); }, { passive: true });
 async function loadWatch() {
   if (wallOn("watch")) { ++state.run; $("#more").hidden = true; return openWall(); }
-  const run = ++state.run;
-  const keep = GRID_VIEW === "watch" && scrollY > 0;   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
-  if (!keep) $("#grid").innerHTML = ""; $("#more").hidden = true;
-  const entries = Object.values(watch).filter(w => typesNow().includes(w.type)).map(w => ({ w, k: keyOf(w.type, w.id), inWatch: true }));
-  for (const [k, p] of Object.entries(progress)) if (!watch[k] && typesNow().includes(p.type)) entries.push({ w: p, k, inWatch: false });
-  if (!entries.length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
-  // ⚡ Schnellstart: zuerst die Merkliste vom letzten Mal zeigen, dann im Hintergrund frisch prüfen
-  const o = state.opts, wSig = JSON.stringify([state.type, o.watchFilter, o.watchSort, o.watchRev, o.wTime, o.moodFilter && o.wMood, o.nxClosed, Object.keys(favs).length, lists.length]);
-  let snap = false;
-  if (!keep) try { await bigReady; if (bigIdb) { const sn = await idb.get("sb_watchsnap"); if (run !== state.run) return; if (sn?.sig === wSig && sn.html) { $("#grid").innerHTML = sn.html; gridBig(entries.length);
-    { const want = new Set(entries.map(x => x.k)), da = new Set(); $$("#grid > .card").forEach(c => { const k = keyOf(c.dataset.type, c.dataset.id); if (want.has(k)) da.add(k); else c.remove(); });   // inzwischen Entferntes weg, neu Gemerktes gleich mit zeigen
-      if ((o.watchFilter || "all") === "all" && !Number(o.wTime || 0) && !(o.moodFilter && o.wMood)) { const h = entries.filter(x => x.inWatch && !da.has(x.k) && x.w.title).sort((a, b) => (b.w.added || 0) - (a.w.added || 0)).map(x => cardHTML(x.w, providerCache.get(x.k) || null, "")).join(""), nb = $("#grid > .nextbar"); if (nb) nb.insertAdjacentHTML("afterend", h); else $("#grid").insertAdjacentHTML("afterbegin", h); } }
-    applyLs(); snap = true; } } } catch {}
-  setStatus(snap ? "⚡ Merkliste vom letzten Mal – prüfe aktuelle Verfügbarkeit …" : "Prüfe aktuelle Verfügbarkeit …");
+  const run = ++state.run; wl.run = run;
+  if (!(GRID_VIEW === "watch" && scrollY > 0)) $("#grid").innerHTML = "";   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
+  $("#more").hidden = true;
+  const keys = () => [...Object.keys(watch), ...Object.keys(progress).filter(k => !watch[k])].filter(k => typesNow().includes((watch[k] || progress[k]).type));
+  if (!keys().length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
+  await wlReady(); if (run !== state.run) return;
+  const fehlt = keys().filter(k => progress[k] && !wlD(k));   // angefangene Serien zuerst holen, damit „Als Nächstes“ nicht später hineinrutscht
+  if (fehlt.length && navigator.onLine !== false) { await Promise.race([pool(fehlt.sort((a, b) => (progress[b].updated || 0) - (progress[a].updated || 0)), 8, k => titleDetails(k.split(":")[0], Number(k.split(":")[1]), true).catch(() => null)), new Promise(r => setTimeout(r, 1200))]); if (run !== state.run) return; }
+  const ks = await wlDraw(run); if (!ks || run !== state.run) return; const da = new Set(ks); wlStart([...ks, ...keys().filter(k => !da.has(k))]); wlStatus();
+}
+async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichnen, wenn sich die Reihenfolge geändert hat
   try {
-    const res = await Promise.all(entries.map(async x => {
-      const [d, info] = await Promise.all([titleDetails(x.w.type, x.w.id).catch(() => null), titleProviders(x.w.type, x.w.id).catch(() => null)]);
-      return { ...x, info, d, st: d && progress[x.k] ? progressStats(x.k, d) : null };
-    }));
-    if (run !== state.run) return;
-    res.forEach(r => r.inWatch && syncWatch(r.w, r.info));
-    saveWatch();
-    const going = r => (r.st && r.st.watched < r.st.aired ? 1 : 0);
+    const going = wlGoing, res = [...Object.keys(watch), ...Object.keys(progress).filter(k => !watch[k])].filter(k => typesNow().includes((watch[k] || progress[k]).type)).map(wlRes);
     let rows = res.filter(r => r.inWatch || going(r));
-    rows.forEach(r => { r.it = r.d ? Object.assign(norm(r.d, r.w.type), { type: r.w.type }) : r.w; });
     const total = rows.length;
     const f = state.opts.watchFilter;
     if (f !== "all" && !["going", "new", "anime", "gone"].includes(f) && !lists.some(l => l.id === f)) state.opts.watchFilter = "all";
@@ -4266,8 +4318,9 @@ async function loadWatch() {
     const wt = Number(state.opts.wTime || 0), wm = state.opts.moodFilter ? MOODS[state.opts.wMood] : null;
     if (wt) { const rts = await Promise.all(rows.map(r => runtimeOf(r.w.type, r.d))); if (run !== state.run) return; rows = rows.filter((r, i) => rts[i] > 0 && rts[i] <= wt); }
     if (wm) rows = rows.filter(r => (r.d?.genres || []).some(g => wm[1].includes(g.id)));
+    const da = r => (r.info ? mineOf(r.info).length > 0 : !wl.bad.has(r.k)) ? 1 : 0;   // noch unbekannt (gerade gemerkt) steht vorn, nicht hinten
     const SORTF = {
-      smart: (a, b) => going(b) - going(a) || (mineOf(b.info).length > 0) - (mineOf(a.info).length > 0)
+      smart: (a, b) => going(b) - going(a) || da(b) - da(a)
         || ((b.w.updated || b.w.added || 0) - (a.w.updated || a.w.added || 0)),
       added: (a, b) => (b.w.added || b.w.started || 0) - (a.w.added || a.w.started || 0),
       next: (a, b) => nextDays(a.d) - nextDays(b.d) || going(b) - going(a),
@@ -4292,24 +4345,16 @@ async function loadWatch() {
         <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${ne.season_number} · F${ne.episode_number}</div>
         <div class="nxwhen">📅 ${n === 0 ? "heute" : n === 1 ? "morgen" : "in " + n + " T."}</div></div>`; }).join("")}
     </div></div>` : "";
-    gridChunked(nxHTML, rows.map(r => {
-      const { w, info, d, st } = r;
-      const lines = [];
-      if (going(r)) lines.push(`<div class="note good">▶ ${st.next ? `weiter mit S${st.next.s}E${st.next.e} · ` : ""}noch ${st.aired - st.watched} Folgen</div>`);
-      if (w.note && !w.noteGood && Date.now() - (w.noteAt || 0) < 14 * 86400000) lines.push(`<div class="note warn">${esc(w.note.replace(/^Neu bei .*? · (?=Nicht mehr)/, ""))}</div>`);
-      const up = upcomingText(w.type, d);
-      if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
-      return cardHTML(r.it, info, lines.join("") + (noteOf(keyOf(r.it.type, r.it.id)) ? `<div class="notec">✎ ${esc(noteOf(keyOf(r.it.type, r.it.id)))}</div>` : ""));
-    }));
-    if (bigIdb) idb.set("sb_watchsnap", { sig: wSig, html: gridFullHTML(), t: Date.now() }).catch(() => {});
-    applyLs();
+    const sig = nxHTML + rows.map(r => r.k).join();
+    if (!still || sig !== wl.sig) { wl.sig = sig; gridChunked(nxHTML, rows.map(r => Object.assign(() => wlCard(r.k), { k: r.k }))); applyLs(); }
     const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
     const avail = rows.filter(r => mineOf(r.info).length).length;
     const lname = lists.find(l => l.id === state.opts.watchFilter)?.name;
     const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
-    if (!rows.length && lname && !ext) hall(lname);
-    if (!rows.length) setStatus(ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`);
-    else setStatus(`${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${res.every(r => !r.info) ? "Verfügbarkeit gerade nicht prüfbar (offline?)" : `${avail} gerade auf deinen Diensten`}`);
+    if (!rows.length && lname && !ext && !still) hall(lname);
+    if (!rows.length) wl.base = ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`;
+    else wl.base = `${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${!(navigator.onLine === false || still && !wl.q.length) && res.some(r => !r.info && !wl.bad.has(r.k)) ? "prüfe Verfügbarkeit" : res.every(r => !r.info) ? "Verfügbarkeit gerade nicht prüfbar (offline?)" : `${avail} gerade auf deinen Diensten`}`;
+    wlStatus(); return rows.map(r => r.k);
   } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE?.sen.isConnected) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
 }
 
@@ -4387,8 +4432,8 @@ async function loadSeen() {
   const cmp = sorts[state.opts.listSort] || sorts.date, rev = state.opts.seenRev ? -1 : 1;
   items.sort((a, b) => rev * cmp(a, b));
   items.sort((a, b) => (favs[keyOf(b.type, b.id)] ? 1 : 0) - (favs[keyOf(a.type, a.id)] ? 1 : 0));
-  gridChunked("", items.map(s =>
-    cardHTML({ ...s, genres: s.genreIds || [] }, null, `<div class="note">${s.seenAt ? "gesehen am " + new Date(s.seenAt).toLocaleDateString("de-DE") : "nachgetragen"}</div>${starsHTML(keyOf(s.type, s.id), s.rating || 0)}`)));
+  gridChunked("", items.map(s => Object.assign(() =>
+    cardHTML({ ...s, genres: s.genreIds || [] }, null, `<div class="note">${s.seenAt ? "gesehen am " + new Date(s.seenAt).toLocaleDateString("de-DE") : "nachgetragen"}</div>${starsHTML(keyOf(s.type, s.id), s.rating || 0)}`), { k: keyOf(s.type, s.id) })));
   applyLs();
   const rated = items.filter(s => s.rating);
   const avg = rated.length ? (rated.reduce((a, s) => a + s.rating, 0) / rated.length).toFixed(1).replace(".", ",") : null;
@@ -5503,24 +5548,25 @@ function autoSeen(k, d) {
 // 🔍 Merkliste/Gesehen durchsuchen · 🔧 Werkzeug: 👁 bzw. ☆ an jedem Titel
 var lsLast = null, tqBack = new Map();
 // 4.15 ⏳ Lange Listen in Portionen: erst 60 Kacheln, der Rest kommt beim Scrollen (spart Zeit und Poster-Downloads)
-const GRID_CHUNK = 60;
+const GRID_CHUNK = 60, LS_MAX = 300;
 var GMORE = null;
 var GRID_VIEW = "";
 // Lange Listen: Kacheln außerhalb des Bildes zeichnet der Browser nicht und lädt auch ihre Poster nicht
 const gridBig = n => $("#grid").classList.toggle("big", n > 120);
+const gridTxt = (parts, a, b) => parts.slice(a, b).map(x => typeof x === "function" ? x() : x).join("");   // Kacheln erst bauen, wenn sie gebraucht werden
 function gridChunked(prefix, parts) {
   gridBig(parts.length);
   const g = $("#grid");
   // Neuzeichnen derselben Liste (z. B. nach Bewerten): so viele Kacheln wie schon da waren, sonst springt die Scrollposition
   const first = GRID_VIEW === state.view && scrollY > 0 ? Math.max(GRID_CHUNK, g.querySelectorAll(":scope > .card").length) : GRID_CHUNK;
   gridMoreStop(); GRID_VIEW = state.view;
-  g.innerHTML = prefix + parts.slice(0, first).join("");
-  if (parts.length <= first || qaNormT(state.lsq || "")) { if (parts.length > first) g.insertAdjacentHTML("beforeend", parts.slice(first).join("")); return; }
+  g.innerHTML = prefix + gridTxt(parts, 0, first);
+  if (parts.length <= first) return;
   const sen = document.createElement("div"); sen.className = "gmore"; sen.style.cssText = "grid-column:1/-1;height:1px"; g.appendChild(sen);
   const m = GMORE = { parts, i: first, sen, run: state.run, obs: null };
   m.obs = new IntersectionObserver(es => {
     if (GMORE !== m || m.run !== state.run) { m.obs.disconnect(); return; }
-    if (!es.some(x => x.isIntersecting)) return;
+    if (!es.some(x => x.isIntersecting) || qaNormT(state.lsq || "")) return;   // beim Suchen kommen nur die Treffer dazu
     gridMoreStep(m);
     if (GMORE === m) { m.obs.unobserve(sen); m.obs.observe(sen); }   // noch sichtbar → gleich die nächste Portion
   }, { rootMargin: "1500px 0px" });
@@ -5528,22 +5574,28 @@ function gridChunked(prefix, parts) {
 }
 function gridMoreStep(m, all) {
   const end = all ? m.parts.length : m.i + GRID_CHUNK;
-  m.sen.insertAdjacentHTML("beforebegin", m.parts.slice(m.i, end).join("")); m.i = end;
+  m.sen.insertAdjacentHTML("beforebegin", gridTxt(m.parts, m.i, end)); m.i = end;
   if (m.i >= m.parts.length) gridMoreStop();
   applyLs(true);
 }
 function gridMoreStop() { if (GMORE) { GMORE.obs?.disconnect(); GMORE.sen.remove(); GMORE = null; } }
-const gridFullHTML = () => GMORE ? $("#grid").innerHTML.replace(/<div class="gmore"[^>]*><\/div>/, "") + GMORE.parts.slice(GMORE.i).join("") : $("#grid").innerHTML;
 function applyLs(inner) {
   const v = state.view; if (v !== "watch" && v !== "seen") return;
   if (GMORE && GMORE.run !== state.run) gridMoreStop();
-  if (!inner && GMORE && qaNormT(state.lsq || "")) gridMoreStep(GMORE, true);   // Suche: alle Kacheln brauchen
-  const g = $("#grid"), q = qaNormT(state.lsq || "");
+  const g = $("#grid"), q = qaNormT(state.lsq || ""), qw = q.split(" ");
   let n = 0, tot = 0;
+  if (!inner && GMORE) {   // 4.50: von den noch nicht gebauten Kacheln nur die Treffer dazuholen (höchstens 300)
+    const m = GMORE; g.querySelectorAll(":scope > .lsx").forEach(c => c.remove());
+    if (q) {
+      const hit = m.parts.slice(m.i).filter(x => { const it = x.k && (seen[x.k] || watch[x.k] || progress[x.k]), t = qaNormT((it?.title || "") + " " + (it?.year || "")); return !x.k || qw.every(w => t.includes(w)); }), da = hit.slice(0, LS_MAX);
+      m.sen.insertAdjacentHTML("beforebegin", gridTxt(da)); let c = m.sen.previousElementSibling; for (let i = 0; i < da.length && c; i++, c = c.previousElementSibling) c.classList.add("lsx"); m.lsn = [hit.length - da.length, m.parts.length - m.i - da.length];
+    } else { m.obs.unobserve(m.sen); m.obs.observe(m.sen); }
+  }
+  if (q && GMORE?.lsn) { n += GMORE.lsn[0]; tot += GMORE.lsn[1]; }
   g.querySelectorAll(":scope > .card").forEach(c => {
     const k = keyOf(c.dataset.type, c.dataset.id), it = itemCache.get(k) || seen[k] || watch[k];
     const t = qaNormT((it?.title || c.querySelector(".title")?.textContent || "") + " " + (it?.year || ""));
-    const ok = !q || q.split(" ").every(w => t.includes(w));
+    const ok = !q || qw.every(w => t.includes(w));
     c.hidden = !ok; tot++; if (ok) n++;
   });
   const nb = g.querySelector(":scope > .nextbar"); if (nb) nb.hidden = !!q;
@@ -8572,7 +8624,7 @@ async function checkNews(force = false) {
   try {
     checkBackupReminder();
     if (n.ep) await checkEpisodes();
-    if (n.watch) { await Promise.all(Object.values(watch).map(async w => syncWatch(w, await titleProviders(w.type, w.id).catch(() => null)))); store.set("sb_watch", watch); }
+    if (n.watch) { await wlReady(); await pool(Object.values(watch), 3, async w => { if (!wlFresh(keyOf(w.type, w.id))) syncWatch(w, await titleProviders(w.type, w.id).catch(() => null)); }); store.set("sb_watch", watch); }
     if (n.follow) {
       for (const p of Object.values(follows.persons)) await checkPerson(p).catch(() => {});
       for (const s of Object.values(follows.studios)) await checkStudio(s).catch(() => {});
@@ -14821,6 +14873,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.50": ["⚡ Merkliste ohne Warten: alles Bekannte steht sofort da, auch bei 1000 Titeln",
+           "↻ Fehlendes und Älteres kommt im Hintergrund nach, zuerst das, was du gerade siehst",
+           "📶 Spart Daten: gefragt wird nur noch, was älter als 6 Stunden ist"],
   "4.49": ["↩ Einstellungen lassen sich Schritt für Schritt zurücknehmen, auch nach dem Neustart",
            "🕘 Verlauf zeigt die letzten Änderungen: Knopf, lange auf ↩ drücken oder „:last“ in die Suche tippen",
            "↺ Alles auf Standard (ganz unten in ⚙): deine Listen, Dienste und Schlüssel bleiben"],
@@ -15675,7 +15730,7 @@ const DEV_CACHES = [
   ["🎨 Farbanteile der Farbsuche", () => (localStorage.getItem("sb_pmix")?.length || 0) + (localStorage.getItem("sb_cqp")?.length || 0), () => { Object.keys(pmix).forEach(k => delete pmix[k]); CQ.sig = null; localStorage.removeItem("sb_pmix"); localStorage.removeItem("sb_cqp"); }],
   ["📺 Figurenbilder (TVmaze)", () => Object.keys(cardWd).filter(k => k.startsWith("mtv:")).reduce((a, k) => a + JSON.stringify(cardWd[k]).length, 0), () => { Object.keys(cardWd).filter(k => k.startsWith("mtv:")).forEach(k => delete cardWd[k]); cardWdSave(); }],
   ["📺 Folgen-Zahlen & -Längen", () => (localStorage.getItem("sb_eptot")?.length || 0) + (localStorage.getItem("sb_eprt")?.length || 0), () => { Object.keys(epRt).forEach(k => delete epRt[k]); if (epTotStore) Object.keys(epTotStore).forEach(k => delete epTotStore[k]); localStorage.removeItem("sb_eptot"); localStorage.removeItem("sb_eprt"); }],
-  ["📋 Merkliste-Schnellansicht", () => null, async () => { if (bigIdb) await idb.del("sb_watchsnap").catch(() => {}); }],
+  ["📋 Merkliste-Schnellansicht", () => null, async () => { wl.m = {}; if (bigIdb) await idb.del("sb_watchinfo").catch(() => {}); }],
   ["🃏 Karten-Daten (Besetzungen, Wikidata, Rollen)", () => JSON.stringify(cardIdx).length + JSON.stringify(cardVar).length + JSON.stringify(cardWd).length, async () => { await bigClear(); Object.keys(cardIdx).forEach(k => delete cardIdx[k]); Object.keys(cardVar).forEach(k => delete cardVar[k]); Object.keys(cardWd).forEach(k => delete cardWd[k]); }, "Die Karten-Daten werden danach neu geladen – das dauert bei vielen gesehenen Titeln ein paar Minuten. Deine freigeschalteten Karten bleiben."],
 ];
 const devKb = b => b == null ? "" : b < 1024 ? "< 1 KB" : kb(b * 2);
