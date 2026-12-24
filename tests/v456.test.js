@@ -20,6 +20,12 @@ const { start, check, finish, OUT } = require('./lib');
   await ev(() => $('[data-mxti]').click()); await w(300);
   check('Rest kommt beim Antippen', await ev(() => document.querySelectorAll('#dMx .ttl span').length > 5));
 
+  // Dienste eng
+  await ev(() => { $('#dProvLinks').innerHTML = provLinksHTML(detailCache.get(detailKey), { ids: state.groups.map(g => g.ids[0]).slice(0, 10), link: 'https://example.org' }, null); $('#dProvLinks').scrollIntoView({ block: 'center' }); }); await w(900);
+  const pl = await ev(() => { const l = [...document.querySelectorAll('#dProvLinks .ptile')].map(x => x.getBoundingClientRect()); return { n: l.length, reihen: new Set(l.map(r => Math.round(r.top))).size, lk: document.querySelectorAll('#dProvLinks .lk').length, h: Math.round($('#dProvLinks').offsetHeight) }; });
+  check('10 Dienste passen in 2 Reihen, ohne Link-Wörter', pl.n === 10 && pl.reihen === 2 && !pl.lk && pl.h < 160, JSON.stringify(pl));
+  check('kurze Namen', await ev(() => ['Sony Pictures Core Amazon Channel', 'ProSieben Fun Amazon Channel', 'Joyn Plus', 'Amazon Prime Video', 'HBO Max'].map(provKurz).join() === 'Sony,ProSieben,Joyn Plus,Prime,HBO Max'));
+  await p.screenshot({ path: OUT + '/v456-dienste.png' });
   // Merkmal merken
   await ev(() => { $('#dFeat').open = true; }); await warte(() => document.querySelectorAll('#ftBody [data-ftc^="t"]').length > 4 && !/lädt …/.test($('#ftBody').textContent)); await w(500);
   const key = await ev(() => document.querySelector('#ftBody [data-ftc^="t"]').dataset.mk);
@@ -62,6 +68,13 @@ const { start, check, finish, OUT } = require('./lib');
   check('🏷 Merkmale mischen: Begründung nennt beide', await warte(() => /Merkmale beider/.test($('#alOut').textContent) && document.querySelectorAll('#alOut .alwhy').length > 2, null, 90000), await ev(() => document.querySelector('#alOut .alwhy')?.textContent));
   check('nichts ragt heraus', await ev(() => { const d = $('#alchDlg'); return d.scrollWidth <= d.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1; }));
   await zu();
+
+  // In welcher Folge: auch bei Regie
+  await ev(() => openPerson(58189)); await warte(() => document.querySelector('#personGrid button[data-epn="tv:18347"]'));
+  await w(1500); await p.locator('#personGrid button[data-epn="tv:18347"]').scrollIntoViewIfNeeded(); await p.screenshot({ path: OUT + '/v456-regie.png' });
+  await p.click('#personGrid button[data-epn="tv:18347"]');
+  check('Regie bei Community: Folgen erscheinen', await warte(() => $('#pepDlg').open && document.querySelectorAll('#pepB .pepl > div').length === 3), await ev(() => $('#pepB').textContent.slice(0, 120)));
+  await p.screenshot({ path: OUT + '/v456-regie2.png' }); await zu();
 
   // Buch-Fenster und Suchmaschine
   await ev(() => { state.opts.suche = 'ddg'; state.opts.wallIn_seen = true; state.opts.wallBuch = true; state.view = 'seen'; renderNav(); loadView(true); });

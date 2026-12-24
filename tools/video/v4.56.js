@@ -5,6 +5,8 @@ module.exports = {
   scenes: async h => {
     const { step, cap, ev, w, tap, hold, page: p } = h, da = (f, a) => p.waitForFunction(f, a, { timeout: 90000 }).catch(() => {});
     const ende = () => ev(() => { state.opts.wallIn_seen = false; state.opts.wallBuch = false; state.mf = []; state.searchOpen = false; saveOpts(); state.view = 'discover'; renderNav(); loadView(true); });
+    await step('dienste', async cut => { await ev(() => openDetail('movie', 603)); await da(() => detailKey === 'movie:603' && document.querySelectorAll('#dProvLinks .ptile').length); await w(900); await cap('📺 Dienste kleiner und enger'); cut(); await ev(() => $('#dProvLinks').scrollIntoView({ behavior: 'smooth', block: 'center' })); await w(2600); });
+    await step('regie', async cut => { await ev(() => openPerson(58189)); await da(() => document.querySelector('#personGrid button[data-epn="tv:18347"]')); await w(1500); await ev(() => document.querySelector('#personGrid button[data-epn="tv:18347"]').scrollIntoView({ block: 'center' })); await cap('In welcher Folge? Jetzt auch bei Regie'); await w(400); cut(); await w(1300); await tap('#personGrid button[data-epn="tv:18347"]'); await da(() => document.querySelector('#pepB .pepl')); await w(2400); });
     await step('stern', async cut => {
       await ev(() => openDetail('movie', 9323)); await da(() => detailKey === 'movie:9323' && $('#dFeat')); await ev(() => { $('#dFeat').open = true; });
       await da(() => document.querySelectorAll('#ftBody [data-ftc^="t"]').length > 4 && !/lädt …/.test($('#ftBody').textContent)); await ev(() => $('#dFeat').scrollIntoView({ block: 'start' }));

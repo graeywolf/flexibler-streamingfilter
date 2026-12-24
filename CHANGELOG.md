@@ -9,6 +9,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **⚗️ Alchemie mit Merkmalen:** „🏷 Merkmale mischen“ kreuzt die Themen beider Titel. „🎛 Selbst wählen“ zeigt Genres, Handlung, Stimmung, Machart und Hinweise unter beiden Titeln. Die Zahl an jedem Merkmal sagt vorher, wie viel passt, Grau passt zu nichts.
 - **★ Merkmale merken:** lange auf ein Merkmal drücken. Der Stern erscheint überall, wo es vorkommt, und alle stehen unter 🔍.
 - **📚 Bücher öffnen:** In der Bücherwand und im Titel-Fenster gibt es Websuche, „Kaufen oder leihen“ und Wikipedia. Auch einzelne Bände lassen sich antippen.
+- **📺 Dienste aufgeräumt:** Im Titel-Fenster stehen die Logos enger, darunter nur ein kurzer Name. In ⚙ → Titel-Fenster geht auch „nur Logos“ oder der ganze Name. Die Textzeile darüber ist weg.
+- **📺 In welcher Folge?** Bei Personen lässt sich „3 von 110 Folgen“ jetzt auch bei Regie, Drehbuch und Co. antippen.
 - **🔎 Suchmaschine wählbar:** Google, DuckDuckGo, Ecosia, Startpage, Qwant oder Brave (⚙ → Titel-Fenster).
 - **🧭 Weiter entdecken** ist aufgeklappt, abschaltbar in ⚙. **🌍 Titel woanders** zeigt zuerst nur Deutsch und Englisch.
 

@@ -206,3 +206,4 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 152 | live (4.56) | ★ **Merkmale merken** durch langes Drücken | `su_mst`, `data-mk` |
 | 153 | live (4.56) | 📚 **Bücher anklickbar**, 🔎 Suchmaschine wählbar | Websuche, Wikipedia, Open Library |
 | 154 | vorerst verworfen | 🎵 **Soundtrack-Modus:** beim Öffnen eines Titels spielt automatisch das bekannteste Stück | nur 30-Sekunden-Proben, könnte ablenken; wenn, dann nur für Gesehenes und Gemerktes |
+| 155 | live (4.56) | 📺 **Dienste im Titel-Fenster enger**, Namen kurz, aus oder ganz | `state.opts.pName` |

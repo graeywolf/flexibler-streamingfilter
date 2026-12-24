@@ -1130,13 +1130,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   /* v4.56 */
   [data-mk] { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; } [data-mk][data-st]::before { content: "★"; color: #ffd34d; margin-right: 4px; text-shadow: 0 0 2px #000; } .mstk { margin: 8px 0 6px; }
   .blk { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 13px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: var(--text); font-size: 13.5px; text-decoration: none; } .blks { margin: 8px 0; }
+  .provlinks.eng { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 9px 2px; } .provlinks.eng a { width: auto; min-width: 0; letter-spacing: -.1px; gap: 3px; font-size: 10.5px; line-height: 1.2; } .provlinks.eng .ptile { min-width: 0; } .provlinks.eng a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .provlinks.eng a.mine span { color: var(--text); }
   .alcols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; } .alcol { min-width: 0; } .alcol > b { display: block; font-size: 14px; line-height: 1.25; } .alcol h4 { margin: 10px 0 5px; font-size: 12.5px; color: var(--muted); } .alcol .chips { gap: 6px; padding: 0; } .alcol .chips button { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; } .alcol button small { margin-left: 5px; color: var(--muted); font-weight: 600; } .alcol button small:empty { display: none; } .alcol button.null { opacity: .38; }
   .alfuss { position: sticky; bottom: 0; z-index: 2; margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--line); background: var(--card); font-size: 14px; } .alfuss .btnrow { margin-top: 8px; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
   .vcov { display: flex; gap: 10px; margin: 8px 0; align-items: flex-end; } .vcov img { width: 84px; border-radius: 6px; flex: none; box-shadow: 0 4px 14px #0008; } .vcov div { display: grid; gap: 3px; } .vcov a { color: inherit; }
-  .prole button[data-epn] { display: inline; min-height: 0; padding: 4px 0; margin: -4px 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
+  .prole button[data-epn] { display: inline; text-align: left; white-space: normal; min-height: 0; padding: 4px 0; margin: -4px 0; border: 0; background: none; box-shadow: none; color: var(--accent); font: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
   .pepl { display: grid; gap: 8px; margin-top: 12px; } .pepl > div { display: flex; gap: 10px; align-items: center; } .pepl img, .pepl u { width: 104px; aspect-ratio: 16/9; border-radius: 8px; object-fit: cover; background: #2a2f3b; flex: none; } .pepl > div > div { display: grid; min-width: 0; } .pepl small { color: var(--muted); }
   #selBar { position: fixed; left: 8px; right: 8px; bottom: 10px; z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: #222733; border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; box-shadow: 0 8px 26px #000a; } #selBar i { margin-right: auto; } #selBar button { padding-left: 9px; padding-right: 9px; } #grid > .card.msel .tq { display: none; } #settings .row:has(> .ibt) { flex-wrap: nowrap; } #settings .row:has(> .ibt) > label.tog { flex: 1 1 0; } body:has(#stVoll) #toast { bottom: 96px; } #selBar button { min-height: 36px; } #selLst { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; } #selLst[hidden] { display: none; }
   #grid > .card.msel { outline: 3px solid var(--accent); outline-offset: -1px; } #grid > .card.msel .poster::after { content: "✓"; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #06121f; font: 700 26px/44px system-ui; text-align: center; opacity: 1; inset: auto; left: 50%; top: 50%; }
@@ -1979,6 +1980,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
       <label class="tog"><input type="checkbox" id="optBuch"> 📚 Bücher in der Poster-Wand</label>
+      <label class="tog">📺 Namen unter den Diensten <select id="optPName"><option value="kurz">kurz</option><option value="aus">aus, nur Logos</option><option value="voll">ganz, mit Art des Links</option></select></label>
       <label class="tog"><input type="checkbox" id="optEntd"> 🧭 „Weiter entdecken“ aufgeklappt zeigen</label>
       <label class="tog">🔎 Websuche mit <select id="optSuche"><option value="google">Google</option><option value="ddg">DuckDuckGo</option><option value="ecosia">Ecosia</option><option value="startpage">Startpage</option><option value="qwant">Qwant</option><option value="brave">Brave</option></select></label>
       <div class="help" data-ex="set">Gilt für Kinozeiten, Bücher und Kündigungsseiten. In welchem Browser sich Links öffnen, bestimmt dein Handy.</div>
@@ -5086,17 +5088,20 @@ function youtubeHref(key) {
     return `intent://www.youtube.com/watch?v=${key}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${encodeURIComponent(url)};end`;
   return url;
 }
+// Namen unter den Diensten: kurz (Standard) = ein kurzes Wort, aus = nur Logos, voll = ganzer Name und Art des Links
+const pNam = () => ["aus", "voll"].includes(state.opts.pName) ? state.opts.pName : "kurz";
+const provKurz = n => { n = n.trim(); if (/^amazon prime/i.test(n)) return "Prime"; const w = n.replace(/\s*(amazon|amzon|apple tv)\s+(arthaus\s+)?channel$/i, "").replace(/^(the|die) (?=\S)/i, "").trim().split(/\s+/); return w.length > 1 && (w[0] + w[1]).length < 10 ? w[0] + " " + w[1] : w[0]; };
 function provLinksHTML(d, prov, deep) {
   const mine = uniqGroups(mineOf(prov));
   const others = uniqGroups(prov.ids.filter(id => !state.selected.includes(id)), prov.ids);
   const title = d.title || d.name || "";
-  const one = (pid, cls) => {
+  const art = pNam(), one = (pid, cls) => {
     const g = groupOf(pid); if (!g) return "";
     const l = providerLink(pid, title, deep, prov.link);
     const tip = l.deep ? "Direkt zum Titel beim Anbieter" : l.jw ? "Liste „Wo ansehen“ (Daten von JustWatch) – dort aufs Logo tippen, das öffnet den Titel beim Anbieter" : "Suche beim Anbieter";
-    return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" title="${tip}" data-help="${tip}" data-copy="${esc(title)}">
-      <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt=""><span>${esc(g.name)}</span>
-      ${l.deep ? `<span class="lk deep">▶ direkt</span>` : l.jw ? `<span class="lk jw">Liste</span>` : `<span class="lk srch">Suche</span>`}</a></div>`;
+    return `<div class="ptile"><a class="${cls}" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(g.name)}" title="${esc(g.name)}: ${tip}" data-help="${tip}" data-copy="${esc(title)}">
+      <img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">${art === "aus" ? "" : `<span>${esc(art === "voll" ? g.name : provKurz(g.name))}</span>`}
+      ${art !== "voll" ? "" : l.deep ? `<span class="lk deep">▶ direkt</span>` : l.jw ? `<span class="lk jw">Liste</span>` : `<span class="lk srch">Suche</span>`}</a></div>`;
   };
   return mine.map(pid => one(pid, "mine")).join("") + others.map(pid => one(pid, "other")).join("");
 }
@@ -5152,8 +5157,7 @@ function renderDetail(type, d, prov) {
 
   let availability;
   if (!prov.ids.length) availability = `<span class="note warn">Derzeit bei keinem Dienst im Abo.</span>`;
-  else if (mine.length) availability = `Läuft bei dir auf: <b>${esc(namesOf(mine))}</b>${others.length ? ` <span class="note">· außerdem bei ${esc(namesOf(others))}</span>` : ""}`;
-  else availability = `<span class="note warn">Nicht auf deinen Diensten</span> <span class="note">· aber bei ${esc(namesOf(others))}</span>`;
+  else availability = mine.length ? "" : `<span class="note warn">Nicht auf deinen Diensten</span>`;   // welche Dienste: zeigen die Logos darunter
 
   let trailerBtn = "";
   if (trailer) trailerBtn = canEmbed
@@ -5198,10 +5202,10 @@ function renderDetail(type, d, prov) {
       <div class="sub" id="dMyRate"${s ? "" : " hidden"}>${s ? myRate(k) : ""}</div>
       <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
-      <div class="sub">${availability}</div>
+      ${availability ? `<div class="sub">${availability}</div>` : ""}
       ${state.opts.trip ? `<div class="sub" id="dUrl"></div>` : ""}
-      <div class="provlinks" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
-      ${prov.ids.length && legZeig() ? `<div class="provleg" data-ex="detail"><span class="l-deep"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App</span><span class="l-srch"><b class="lk srch">Suche</b> = sucht beim Anbieter</span><span class="l-jw"><b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</span></div>` : ""}
+      <div class="provlinks${pNam() === "voll" ? "" : " eng"}" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
+      ${prov.ids.length && pNam() === "voll" && legZeig() ? `<div class="provleg" data-ex="detail"><span class="l-deep"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App</span><span class="l-srch"><b class="lk srch">Suche</b> = sucht beim Anbieter</span><span class="l-jw"><b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</span></div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
       <div id="dVorl"></div>
@@ -7080,7 +7084,7 @@ async function openPerson(pid, fresh = false) {
     for (const r of all) {
       const k = keyOf(r.media_type, r.id), x = roles.get(k) || { jobs: [] };
       if (r.character && !x.char) x.char = cleanChar(r.character);
-      if (r.episode_count) { x.eps = Math.max(x.eps || 0, r.episode_count); if (r.character != null && r.credit_id) (x.cid ||= []).push(r.credit_id); }
+      if (r.episode_count) { x.eps = Math.max(x.eps || 0, r.episode_count); if (r.credit_id) { (x.cid ||= []).push(r.credit_id); if (r.character != null) x.spielt = true; } }
       if (r.job) { const j = jobDe(r.job); if (!x.jobs.includes(j)) x.jobs.push(j); }
       roles.set(k, x);
     }
@@ -9571,7 +9575,7 @@ $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.c
 function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button class="small${btnOn(b) ? " on" : ""}" data-btn="${b[0]}">${b[1]}</button>`).join(""); }
 $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
-$("#optEntd").addEventListener("change", e => { state.opts.entdZu = !e.target.checked; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
+$("#optEntd").addEventListener("change", e => { state.opts.entdZu = !e.target.checked; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
 for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
@@ -11751,7 +11755,7 @@ async function pepAuf(k) {
   try {
     const L = await Promise.all(r.cid.slice(0, 4).map(c => tmdb("/credit/" + c, { language: LANG }))); if (D.dataset.k !== k) return; const E = new Map(), S = new Set();
     L.forEach(x => { (x.media?.episodes || []).forEach(e => E.set(e.season_number + "." + e.episode_number, e)); (x.media?.seasons || []).forEach(s => S.add(s.season_number)); }); const l = [...E.values()].sort((a, b) => a.season_number - b.season_number || a.episode_number - b.episode_number), P = progress[k]?.eps || {};
-    B.innerHTML = l.length ? `<div class="pepl">${l.map(e => `<div>${/^\/[\w.-]+$/.test(e.still_path || "") ? `<img src="${IMG}${imgSz("w300")}${e.still_path}" alt="" loading="lazy">` : "<u></u>"}<div><b>S${e.season_number} · F${e.episode_number}${(P[e.season_number] || []).includes(e.episode_number) ? " ✓" : ""}</b><span>${esc(e.name || "")}</span><small>${e.air_date ? fmtDate(e.air_date) : ""}</small></div></div>`).join("")}</div>` : S.size ? `<div class="help">Hauptrolle in ${S.size === 1 ? "Staffel" : "den Staffeln"} ${[...S].filter(Boolean).sort((a, b) => a - b).join(", ")}. Einzelne Folgen nennt TMDB nur bei Gastauftritten.</div>` : `<div class="help">TMDB nennt hier keine einzelnen Folgen.</div>`;
+    B.innerHTML = l.length ? `<div class="pepl">${l.map(e => `<div>${/^\/[\w.-]+$/.test(e.still_path || "") ? `<img src="${IMG}${imgSz("w300")}${e.still_path}" alt="" loading="lazy">` : "<u></u>"}<div><b>S${e.season_number} · F${e.episode_number}${(P[e.season_number] || []).includes(e.episode_number) ? " ✓" : ""}</b><span>${esc(e.name || "")}</span><small>${e.air_date ? fmtDate(e.air_date) : ""}</small></div></div>`).join("")}</div>` : S.size ? `<div class="help">${r.spielt ? "Hauptrolle" : "Dabei"} in ${S.size === 1 ? "Staffel" : "den Staffeln"} ${[...S].filter(Boolean).sort((a, b) => a - b).join(", ")}. Einzelne Folgen nennt TMDB hier nicht.</div>` : `<div class="help">TMDB nennt hier keine einzelnen Folgen.</div>`;
   } catch (e) { B.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 $("#credBody").addEventListener("click", e => { const b = e.target.closest("button[data-epn]"); if (!b) return; e.stopPropagation(); e.preventDefault(); pepAuf(b.dataset.epn); }, true);
@@ -15843,7 +15847,9 @@ const WHATSNEW = {
   "4.56": ["⚗️ Alchemie: 🏷 Merkmale beider Titel mischen, oder mit 🎛 selbst wählen. Zahlen zeigen vorher, was zusammenpasst, Grau passt nicht",
            "★ Merkmale merken: lange auf ein Merkmal drücken. Alle stehen unter 🔍",
            "📚 Bücher antippen: Websuche, kaufen oder leihen, Wikipedia und die ganze Reihe",
+           "📺 Dienste im Titel-Fenster kleiner und enger. Namen aus oder ganz: ⚙ → Titel-Fenster",
            "🔎 Suchmaschine wählbar in ⚙ → Titel-Fenster",
+           "📺 „In welcher Folge?“ geht jetzt auch bei Regie und anderen hinter der Kamera",
            "🧭 „Weiter entdecken“ ist aufgeklappt, 🌍 andere Titel zeigen zuerst nur Deutsch und Englisch"],
   "4.55": ["📚 Bücher in der Poster-Wand: 🖼 in Merkliste oder Gesehen, dann 📚. Zeigt Buch, Comic oder Manga hinter deinen Titeln. Abschaltbar in ⚙"],
   "4.54": ["🔒 Zwei offene Fenster überschreiben sich nicht mehr, und bei vollem Speicher warnt die App, statt still zu vergessen",
@@ -17135,7 +17141,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optEntd").checked = !state.opts.entdZu; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optEntd").checked = !state.opts.entdZu; $("#optPName").value = pNam(); $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
@@ -17251,7 +17257,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat bech vorl buchwand entdZu suche rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat bech vorl buchwand entdZu suche pName rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
