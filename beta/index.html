@@ -1074,6 +1074,7 @@
   .nokey #btnSettings { position: relative; border-color: #ff5d5d; box-shadow: 0 0 0 2px #ff5d5d; animation: nokp 1.1s ease-out 1s 3; } .nokey #btnSettings::after { content: "!"; position: absolute; top: -6px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: #ff5d5d; color: #1a0505; font: 800 13px/18px system-ui; text-align: center; } @keyframes nokp { 0% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 2px #ff5d5d99; } 100% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 16px #ff5d5d00; } } .rm.nokey #btnSettings { animation: none; }
   .nokeyc { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 14px 16px; border: 2px solid #ff5d5d; border-radius: 16px; background: #ff5d5d1c; color: var(--text); font-size: 15px; line-height: 1.45; white-space: normal; } .nokeyc b { display: block; font-size: 17px; margin-bottom: 3px; } .nokeyc i { display: block; font-style: normal; font-weight: 700; color: #ff8d8d; margin-top: 8px; }
   .keywhy { margin: 12px 0 4px; padding: 10px 12px; border-left: 4px solid #ff5d5d; border-radius: 8px; background: #ff5d5d1c; font-size: 14px; line-height: 1.45; } .keysteps { margin: 10px 0; padding-left: 22px; font-size: 14px; line-height: 1.45; } .keysteps li { margin-bottom: 12px; } .keylink { display: block; width: max-content; max-width: 100%; margin: 7px 0 4px; padding: 10px 16px; border-radius: 99px; background: var(--accent); color: #0b1220; font-weight: 700; text-decoration: none; } .keytwo { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.6; } .keymsg.good { color: #5bd28a; }
+  #settings .dlg { position: relative; } .sback { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; z-index: 1; } .sback button { min-width: 42px; height: 40px; padding: 0 11px; font-size: 16px; } .sback button:disabled { opacity: .4; } #setDef { margin: 14px 0 2px; text-align: center; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1816,7 +1817,7 @@
 <!-- Einstellungen -->
 <dialog id="settings">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Einstellungen</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Einstellungen</h2><div id="setBack" class="sback"></div>
     <input id="setQ" type="search" placeholder="🔍 Einstellung suchen …" autocomplete="off" enterkeyhint="search"><div id="setHits" hidden></div>
     <div id="setMode"></div>
     <div id="setGrps">
@@ -2044,6 +2045,7 @@
       <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
     </details>
     </details>
+    <div id="setDef"><button class="small" data-su="def">↺ Alles auf Standard</button></div>
     </div>
     <div class="actions" id="setupRow" hidden><button id="setupDone" class="on">Fertig, los geht’s</button></div>
   </div>
@@ -2459,7 +2461,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.48";
+const VERSION = "4.49";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2505,7 +2507,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 // ================= Speicher (nur im Browser) =================
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); store.on?.(k); },
 };
 const getKey = () => (localStorage.getItem("sb_key") || "").trim();
 const getOmdb = () => (localStorage.getItem("sb_omdb") || "").trim();
@@ -14819,6 +14821,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.49": ["↩ Einstellungen lassen sich Schritt für Schritt zurücknehmen, auch nach dem Neustart",
+           "🕘 Verlauf zeigt die letzten Änderungen: Knopf, lange auf ↩ drücken oder „:last“ in die Suche tippen",
+           "↺ Alles auf Standard (ganz unten in ⚙): deine Listen, Dienste und Schlüssel bleiben"],
   "4.48": ["🔍 Die Suche bleibt stehen, wenn du eine Kategorie oder Sortierung antippst, und wird damit gefiltert oder sortiert",
            "🏷 „Was kommt darin vor?“ lässt sich ausschalten: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"],
   "4.47": ["🔑 Neue Einrichtung: Fehlt der TMDB-Schlüssel, führt alles direkt dorthin, mit kurzer Anleitung"],
@@ -15766,6 +15771,7 @@ function allAtGlanceHTML() {
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
     ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu")}${R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq")}${R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset")}${R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
+    ${R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq")}
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
     ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🪄 Karten selbst erzeugen", "⚙ → 🛠 Entwickler einschalten, dann Person öffnen", "devset")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
@@ -16104,7 +16110,7 @@ function setIndex() {
       out.push({ el, inp, t: kopf ? `${kopf}: ${t}` : t, path, sec: sum, h: (el.dataset.help || "") + " " + (el.querySelector(".note")?.textContent || "") + " " + (nx?.matches(".help") ? nx.textContent : "") });
     });
   });
-  return out;
+  out.push({ el: $("#setDef"), t: "↺ Alles auf Standard", path: "ganz unten", sec: "", h: "reset default zurücksetzen werkseinstellung" }); return out;
 }
 function setScore(x, tok) {
   let sum = 0; const T = setNorm(x.t + (x.el.matches(".sset") ? " " + x.h : "")), P = setNorm(x.sec), H = setNorm(x.h), at = (h, q) => h.startsWith(q) || h.includes(" " + q);
@@ -16116,6 +16122,7 @@ function setScore(x, tok) {
   return sum + (x.el.matches(".sset") ? 1 : 0);
 }
 function setSearch() {
+  suRow(); if (suHist()) return;
   const tok = setNorm($("#setQ").value).split(" ").filter(x => x.length > 1), on = tok.length > 0, B = $("#setHits"); B.hidden = !on; $("#setMode").hidden = $("#setGrps").hidden = on; if (!on) { B.innerHTML = ""; SET.hits = []; return; }
   const rank = l => l.map(x => [x, setScore(x, tok)]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]); SET.hits = rank(setIndex()).slice(0, 25);
   const tp = document.createElement("template"); tp.innerHTML = allAtGlanceHTML(); const fn = rank([...tp.content.querySelectorAll("[data-go]")].filter(b => !/^(look|store|backup|lang)$|set$/.test(b.dataset.go)).map(b => { const s = b.previousElementSibling, sm = s.querySelector("small"); return { el: b, go: b.dataset.go, t: setText(s), h: sm?.textContent || "", sec: "" }; })).slice(0, 6);
@@ -16143,8 +16150,8 @@ const modeOf = m => ({ ...Object.fromEntries(MODE_ON.map(k => [k, m === "normal"
 const appMode = () => { const n = JSON.stringify(modeNow()); return ["normal", "easy"].find(m => JSON.stringify(modeOf(m)) === n) || "mine"; };
 function modePut(o) { MODE_ON.forEach(k => (state.opts[k] = o[k] !== false)); state.opts.tidy = !!o.tidy; state.opts.btns = { ...(o.btns || {}) }; saveOpts(); applyBtns(); renderNav(); renderLook(); $("#optTidy").checked = tidy(); $("#optColq").checked = state.opts.expColq !== false; renderMode(); if (state.view === "stats") loadView(false); }
 function setMode(m) {
-  const was = appMode(), alt = modeNow(); if (m === was) return; if (was === "mine") state.opts.optsMine = alt; if (m === "mine" && !state.opts.optsMine) return;
-  modePut(m === "mine" ? state.opts.optsMine : modeOf(m)); toastUndo(`🎚 Umfang: ${{ easy: "Einfach", normal: "Normal", mine: "Eigene" }[m]}`, () => modePut(alt));
+  const was = appMode(); if (m === was) return; if (was === "mine") state.opts.optsMine = modeNow(); if (m === "mine" && !state.opts.optsMine) return;
+  modePut(m === "mine" ? state.opts.optsMine : modeOf(m)); toastUndo(`🎚 Umfang: ${{ easy: "Einfach", normal: "Normal", mine: "Eigene" }[m]}`, () => suUndo());
 }
 function renderMode() {
   const m = appMode(); $("#setMode").innerHTML = `<div class="smode"><b>🎚 Umfang der App</b><div class="segs">${[["easy", "Einfach"], ["normal", "Normal"], ["mine", "Eigene"]].map(([k, l]) => `<button data-mode="${k}" class="${m === k ? "on" : ""}"${k === "mine" && m !== "mine" && !state.opts.optsMine ? " disabled" : ""}>${l}</button>`).join("")}</div><span class="note">${{ easy: "Weniger Knöpfe im Titel- und Personen-Fenster, keine Experimente, dafür eine Umschaltleiste. Alles lässt sich einzeln wieder einschalten.", normal: "Alles da, so wie die App gedacht ist.", mine: "Deine eigene Auswahl. Sie bleibt gemerkt, auch wenn du die anderen ausprobierst." }[m]}</span></div>`;
@@ -16162,9 +16169,7 @@ function omdbNote() {
   el.addEventListener("click", e => { e.stopPropagation(); const b = e.target.closest("[data-om]"); if (!b) return; el.remove(); if (b.dataset.om === "info") omdbHelp(); });
 }
 function omdbHelp() { openHelp(); const d = $("#omHelp")?.closest("details"); if (d) { d.open = true; setTimeout(() => d.scrollIntoView({ block: "start" }), 60); } }
-async function openSettings(section) {
-  $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
-  $("#omdbInput").value = getOmdb();
+function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optCareerSrc").value = state.opts.careerSrc || "tmdb";
   $("#optOmdbDays").value = String(state.opts.omdbDays ?? 30);
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML();
@@ -16173,9 +16178,83 @@ async function openSettings(section) {
   $("#nBackup").checked = state.opts.notify.backup;
   $("#nPush").checked = !!state.opts.notify.push && typeof Notification !== "undefined" && Notification.permission === "granted";
   dialogSelection = [...(state.selected || [])];
+  $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
+}
+// ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardDeath shareBtn nextPart lstNav deStart feat endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["sb_providers", "sb_hiddencats", "sb_catorder", "sb_catemoji"];
+const SU = { l: store.get("sb_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
+function suFlat() {
+  const o = {}; for (const [k, v] of Object.entries(state.opts)) if (suIs(k) && v !== undefined) { if (SU_SUB.has(k) && v) for (const [x, y] of Object.entries(v)) o[k + "|" + x] = JSON.stringify(y); else o[k] = JSON.stringify(v); }
+  for (const k of SU_ST) { const v = localStorage.getItem(k); if (v != null) o["@" + k] = v; } return o;
+}
+function suSet(p, v) {   // v = gespeicherter Text oder null (= war nicht gesetzt)
+  const x = v == null ? undefined : JSON.parse(v);
+  if (p[0] === "@") { const k = p.slice(1); if (k === "sb_providers") state.selected = x ?? null; else if (k === "sb_hiddencats") hiddenCats = x ?? []; else if (k === "sb_catorder") catOrder = x ?? []; else catEmojiMap = x ?? {}; if (x === undefined) localStorage.removeItem(k); else store.set(k, x); return; }
+  const [k, u] = p.split("|"); if (u == null) { if (x === undefined) delete state.opts[k]; else state.opts[k] = x; return; }
+  const n = { ...(state.opts[k] || {}) }; if (x === undefined) delete n[u]; else n[u] = x; state.opts[k] = n;
+}
+const suSave = () => { SU.l = SU.l.slice(-SU_MAX); try { store.set("sb_setund", SU.l); } catch {} suRow(); };
+function suCheck() {   // vergleicht mit dem letzten Stand und merkt den Unterschied als einen Schritt
+  clearTimeout(SU.t); SU.t = 0; if (!SU.snap || SU.busy) return;
+  const a = SU.snap, b = suFlat(), c = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]).map(k => [k, a[k] ?? null, b[k] ?? null]); SU.snap = b; if (!c.length) return;
+  SU.l.push({ at: Date.now(), t: SU.el?.t || "Einstellung", s: SU.el?.s || "", c }); suSave();
+}
+store.on = k => { if ((k === "sb_opts" || SU_ST.includes(k)) && !SU.busy && $("#settings").open) { clearTimeout(SU.t); SU.t = setTimeout(suCheck, 180); } };
+["click", "change"].forEach(ev => $("#settings").addEventListener(ev, e => {   // was wurde angetippt? (für die Beschriftung)
+  const x = e.target; if (x.closest("[data-su], [data-suz], .dtop, summary") || !x.closest("button, label, select, input")) return;
+  if (SU.t) suCheck();
+  const inp = x.matches("input[type=checkbox]") ? x : null, l = x.closest("label, button, .catrow, div"), sec = x.closest(".sset");
+  let t = x.closest("[data-mode]") ? "Umfang der App: " + setText(x.closest("button")) : setText(x.closest(".catrow") || l) || l.title || l.getAttribute("aria-label") || "";
+  if (x.closest(".catrow")) t = "Kategorie " + (x.closest(".catrow").querySelector("span")?.textContent.trim() || ""); else if (x.closest("[data-ampth]")) t = "Thema: " + setText(x.closest("[data-ampth]").parentElement.parentElement).slice(0, 40);
+  else if (x.matches("select")) t = (setText(l) || x.title) + ": " + (x.selectedOptions[0]?.textContent || ""); else if (x.closest("#accentPick")) t = "Farbe: " + t;
+  if (inp) t += inp.checked ? ": an" : ": aus"; SU.el = { t: t.replace(/\s+/g, " ").trim().slice(0, 70), s: sec ? setText(sec.querySelector("summary")) : "" };
+}, true));
+$("#settings").addEventListener("close", () => { if (SU.t) suCheck(); });
+const suOpen = x => { const f = suFlat(); return x.c.filter(([k, , n]) => (f[k] ?? null) === n); };   // was davon noch so steht
+function suPut(c, i) {   // i = 1 zurück, 2 wieder hin
+  SU.busy = true; try { c.forEach(x => suSet(x[0], x[i])); saveOpts(); } finally { SU.busy = false; } SU.snap = suFlat();
+  applyAccent(); applyMotion(); applyBtns(); applyHolo(); applyIconChoice(); kidMark(); saiView(); navMini(); topBtns(); devHud(); setVals(); renderMode(); if (state.groups.length) { provSnap = null; renderProviderList(); } langDirty = provDirty = true; renderNav(); glide();
+}
+function suUndo(i = SU.l.length - 1) {
+  if (SU.t) suCheck(); const x = SU.l[i]; if (!x) return; const c = suOpen(x); SU.l.splice(i, 1);
+  if (!c.length) { suSave(); if (i === SU.l.length && i) suUndo(); return; }   // inzwischen woanders geändert: nächster Schritt
+  suPut(c, 1); suSave(); buzz(8); toastUndo("↩ Zurück: " + x.t, () => { suPut(c, 2); SU.l.splice(i, 0, x); suSave(); suHist(); }); suHist();
+}
+function suRow() {
+  const n = SU.l.length, a = n ? "" : " disabled";
+  $("#setBack").innerHTML = `<button data-su="undo" aria-label="Letzte Änderung zurücknehmen" title="Rückgängig"${a}>↩${n ? " " + n : ""}</button><button data-su="hist" aria-label="Verlauf der letzten Änderungen" title="Verlauf"${a}>🕘</button>`;
+}
+const SU_Q = /^\s*(:.*|last|zuletzt|verlauf|undo|rückgängig)\s*$/i;
+function suHist() {   // auch über die Suche: „:last“, „zuletzt“, „verlauf“
+  if (!SU_Q.test($("#setQ").value)) return false; const B = $("#setHits"); B.hidden = false; $("#setMode").hidden = $("#setGrps").hidden = true; SET.hits = [];
+  const vor = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "gerade eben" : m < 60 ? `vor ${m} Min.` : m < 1440 ? `vor ${Math.round(m / 60)} Std.` : `vor ${plural(Math.round(m / 1440), "Tag", "Tagen")}`; };
+  B.innerHTML = `<div class="shith">🕘 Zuletzt geändert</div>` + (SU.l.map((x, i) => ({ x, i })).slice(-10).reverse().map(({ x, i }) => { const ok = suOpen(x).length; return `<div class="shit"><span>${esc(x.t)}</span><small>${[x.s && esc(x.s), vor(x.at), x.c.length > 1 && `${x.c.length} Einstellungen auf einmal`, !ok && "inzwischen anders eingestellt"].filter(Boolean).join(" · ")}</small><button class="small" data-suz="${i}"${ok ? "" : " disabled"}>↩ zurück</button></div>`; }).join("") || `<div class="help">Noch nichts geändert.</div>`) + `<button class="small" data-su="zu" style="margin-top:12px">Fertig</button>`;
+  return true;
+}
+async function suDefault() {
+  if (SU.t) suCheck();
+  if (!await askSteps([{ title: "Alles auf Standard?", html: "<p>Aussehen, Animationen, Knöpfe, Bedienung, Inhalts-Ampel, Sprachen, Hinweise und Experimente stehen danach wie am Anfang.</p><p><b>Bleibt, wie es ist:</b> Merkliste, Gesehen, Sterne, deine Dienste, Kategorien, Kino und Schlüssel.</p><p>Mit ↩ Rückgängig bekommst du alles zurück.</p>", ok: "Auf Standard" }])) return;
+  const a = suFlat(); SU.busy = true; for (const k of Object.keys(state.opts)) if (suIs(k)) delete state.opts[k]; Object.assign(state.opts, { langs: ["de", "en"], langPopular: true, catEmoji: false, accent: "blue", icon: "dark", notify: { ep: true, follow: true, watch: true, backup: true } }); SU.busy = false;
+  const b = suFlat(), c = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]).map(k => [k, a[k] ?? null, b[k] ?? null]);
+  if (!c.length) { toast("Steht schon alles auf Standard"); return; }
+  suPut([], 2); const x = { at: Date.now(), t: "Alles auf Standard", s: "", c }; SU.l.push(x); suSave(); suHist(); toastUndo("↺ Alles auf Standard", () => suUndo());
+}
+{ let t = 0, lang = false; const B = $("#settings");   // lange drücken auf ↩ = Verlauf
+  const hist = () => { $("#setQ").value = ":last"; setSearch(); };
+  B.addEventListener("pointerdown", e => { lang = false; clearTimeout(t); if (e.target.closest('[data-su="undo"]')) t = setTimeout(() => { lang = true; buzz(12); hist(); }, 520); }); ["pointerup", "pointercancel", "pointerleave"].forEach(n => B.addEventListener(n, () => clearTimeout(t)));
+  B.addEventListener("click", e => {
+    const z = e.target.closest("[data-suz]"); if (z) { suUndo(Number(z.dataset.suz)); return; } const b = e.target.closest("[data-su]"); if (!b) return;
+    if (lang) { lang = false; return; } const v = b.dataset.su; if (v === "undo") suUndo(); else if (v === "hist") hist(); else if (v === "zu") { $("#setQ").value = ""; setSearch(); } else suDefault();
+  });
+}
+async function openSettings(section) {
+  $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
+  $("#omdbInput").value = getOmdb();
+  setVals();
   provSnap = null; $("#provFilter").value = ""; $("#keyMsg").textContent = $("#omdbMsg").textContent = ""; setupRow();
   const noKey = !getKey();
-  $("#setQ").value = ""; setSearch(); renderMode(); $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
+  $("#setQ").value = ""; setSearch(); renderMode(); SU.snap = suFlat(); suRow();
   $$("#settings details.sset, #settings details.sgrp").forEach(d => (d.open = false));
   $("#secKey").open = $("#grpKey").open = noKey; keyMark();
   $("#secProv").open = !noKey && !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
