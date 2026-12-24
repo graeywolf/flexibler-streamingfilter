@@ -83,6 +83,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
+| 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
 | 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
 | 🧵 Spur-Leiste | In jedem Fenster lange auf ← drücken und zu einer früheren Station springen |
