@@ -36,7 +36,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   // Statistik ohne Minus und ohne Hüpfen
   const st = await ev(async () => {
     for (let i = 1; i < 60; i++) seen['movie:' + i] = { type: 'movie', id: i, title: 'x', seenAt: Date.now() - i * 864e5, rating: 4, runtime: 100, addedAt: 1 };
-    const neg = [], hs = new Set(); state.view = 'stats'; renderNav(); loadView(true); const e = performance.now();
+    const neg = [], hs = new Set(); state.view = 'stats'; renderNav(); loadView(true); for (let i = 0; i < 600 && !$('#stats .tile'); i++) await new Promise(r => requestAnimationFrame(r)); const e = performance.now();
     while (performance.now() - e < 2000) { await new Promise(r => requestAnimationFrame(r)); const t = $('#stats .tile'); if (t) hs.add(t.offsetHeight); $$('#stats .tile').forEach(x => /-\d/.test(x.textContent) && neg.push(x.textContent.trim().slice(0, 30))); }
     return { neg, hs: [...hs] };
   }); check('Statistik: nie negativ, Höhe fest', !st.neg.length && st.hs.length === 1, JSON.stringify(st));
