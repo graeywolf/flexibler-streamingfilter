@@ -85,3 +85,14 @@
 - **IMDb-Leitfaden für Eltern:** nur im kostenpflichtigen Angebot über AWS. Auslesen der Seiten bleibt verboten, Link ist da.
 - **MovieLens Tag Genome** als Datei: nach der älteren Lizenz keine Weitergabe ohne Erlaubnis, also nichts für das öffentliche Repo.
 - **AniList:** Schlagwörter mit Prozentwert für Anime, Bedingungen ungeprüft.
+
+## Tempo-Durchgang (später, Wunsch des Besitzers)
+Erst messen (gedrosselt wie ein Mittelklasse-Handy, erfundene Titel), dann nur das Langsamste verbessern. `tests/perf.test.js` misst bisher nur Gesehen mit 600 Titeln.
+- **Große Listen:** Merkliste und Gesehen mit 200, 500, 1000 und 2000 Titeln: öffnen, scrollen, sortieren, filtern, darin suchen, Titel abhaken.
+- **App-Start:** Zeit bis zum ersten Poster, mit leerem und mit vollem Speicher, dazu offline.
+- **Statistik und Extra-Fenster** bei vielen Titeln: Universum, Galaxie, Netz, Nebelkarte, Farbsuche, Geschmacks-Waage, Jahresrückblick.
+- **Speicher:** Wie voll wird der Browser-Speicher (meist rund 5 MB) bei 2000 Titeln, und was passiert, wenn er voll ist?
+- **Datenverbrauch:** Anfragen und Megabyte je Ansicht, doppelte Anfragen finden.
+- **Animationen und Akku:** ruckelt etwas, läuft etwas im Hintergrund weiter?
+- **Dateigröße** von `index.html`: Was davon kostet beim Start Zeit?
+- **Langes Benutzen:** Wird die App nach 30 Minuten und vielen geöffneten Titeln langsamer?
