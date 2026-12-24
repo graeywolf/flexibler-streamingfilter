@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.50 – Merkliste ohne Warten
+- Die **Merkliste** zeigt sofort alles, was sie schon weiß. Bisher wartete sie auf eine Anfrage je Titel: bei 1000 Titeln rund 14 Sekunden, jetzt etwa 0,2.
+- Nachgefragt wird im Hintergrund nur, was fehlt oder älter als 6 Stunden ist, Sichtbares zuerst. In der Statuszeile steht dann „↻ noch 40“. „Neu bei“ und „Nicht mehr bei“ können dadurch etwas später erscheinen.
+- Kacheln erneuern sich an Ort und Stelle, beim Scrollen springt nichts. Offline bleibt die Liste vollständig.
+- Sortieren, Filtern und Suchen in langen Listen ist schneller, weil Kacheln erst gebaut werden, wenn sie gebraucht werden.
+
 ## v4.49 – Einstellungen zurücknehmen
 - **↩ Rückgängig** oben rechts in den Einstellungen, bis zu 50 Schritte, auch nach einem Neustart. Stellt ein Schalter viele andere mit um (Umfang der App, Animations-Stil, Ampel-Stufe), geht das als ein Schritt zurück.
 - **🕘 Verlauf** der letzten 10 Änderungen, jede einzeln zurücknehmbar. Öffnet sich über den Knopf, langes Drücken auf ↩ oder „:last“, „zuletzt“, „verlauf“ in der Einstellungs-Suche.
