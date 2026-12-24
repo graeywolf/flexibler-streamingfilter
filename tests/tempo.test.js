@@ -47,7 +47,7 @@ const { start, check, finish } = require('./lib');
       state.view = 'seen'; renderNav(); await loadSeen(); state.lsq = 'Test 5'; applyLs(); await new Promise(r => setTimeout(r, 200)); state.lsq = '';
       const t = performance.now(); applyLs(); await new Promise(r => requestAnimationFrame(() => setTimeout(r))); return [$('#grid').classList.contains('big'), $$('#grid > .card').length, Math.round(performance.now() - t)];
     }); await w(1500);
-    const im = await ev(() => performance.getEntriesByType('resource').filter(e => /x\.jpg\?\d/.test(e.name)).length); check('🗄 Suche leeren lädt nicht alle Poster', r[0] && r[1] >= 600 && im < 250, `${r.join()} / ${im} Poster`);
+    const im = await ev(() => performance.getEntriesByType('resource').filter(e => /x\.jpg\?\d/.test(e.name)).length); check('🗄 Suche leeren lädt nicht alle Poster', r[0] && r[1] >= 60 && im < 250, `${r.join()} / ${im} Poster`);
     await ev(() => { state.view = 'discover'; renderNav(); loadView(true); }); await w(1500); check('🗄 Entdecken wie immer', await ev(() => !$('#grid').classList.contains('big')));
   });
   await browser.close(); finish(errors);

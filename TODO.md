@@ -86,9 +86,34 @@
 - **MovieLens Tag Genome** als Datei: nach der älteren Lizenz keine Weitergabe ohne Erlaubnis, also nichts für das öffentliche Repo.
 - **AniList:** Schlagwörter mit Prozentwert für Anime, Bedingungen ungeprüft.
 
+## Ideen vom 24.12.2026 (nur notiert)
+- **Feedback einsammeln ohne Anmeldung:** Tally-Formular (Text, Name freiwillig), Webhook an ntfy, Push aufs Handy. Der ntfy-Name steht nur bei Tally, nie im Repository, sonst könnte jeder mitlesen. Vor dem Einbau prüfen: Vorlage für die lesbare Nachricht, Limits.
+- **📚 Buchvorlage mit Buchreihe** im Titel-Fenster (Wikidata: Basiert auf → Reihe → Bände), abschaltbar.
+- **🏷 Merkmal-Suche als eigener Einstieg:** Merkmal, Schauplatz oder Drehort direkt eintippen, auch ausschließen („ohne Krieg“).
+- **🏆 Preise als Suche**, 💬 Zuschauer-Kritiken (zugeklappt), Kosten und Einnahmen, „So heißt er woanders“.
+- **Prüfrunde mit frischem Blick:** drei Rollen (neuer Nutzer, täglicher Nutzer, Gestaltung), nur Liste, nichts bauen.
+- **Voller Speicher:** Was passiert, wenn der Browser-Speicher wirklich voll ist? Warnung ab etwa 80 %.
+
+## Interaktive Anleitung „Zeig mir, was das macht“ (irgendwann, Wunsch vom 24.12.2026)
+Eigene HTML-Seite, aus der App verlinkt, nicht in der App selbst.
+- **Aufbau:** eine Seite mit Einstellungen, daneben die App als Vorschau. Umschalten zeigt sofort, was sich ändert. Am Handy untereinander statt nebeneinander.
+- **Geführte Beispiele, 4–5 Stück:** z. B. „Ich habe ein Kind“, „Neu hier: Schlüssel, Dienste, erste Titel“, „Titel-Fenster aufräumen“, „Aussehen und Animationen“. Sprechblase je Schritt, wichtige Stelle gelb umrandet, die App macht den Klick vor.
+- **Reihenfolge nach Wichtigkeit:** wichtig, nützlich, selten, experimentell. Bei Animationen eine vergrößerte Vorschau mit vorher und nachher.
+- **Umsetzung:** die echte App im eingebetteten Fenster mit eigenem Speicher und Demo-Daten (kein Schlüssel nötig), nicht nachbauen. Schritte als einfache Liste: Text, Stelle, Aktion.
+- **Aktuell halten:** Ein Test klickt alle Schritte durch und meldet, wenn eine Stelle nicht mehr passt. Kurze Videos lassen sich aus derselben Liste aufnehmen.
+- **Offen:** Demo-Daten ohne Schlüssel (TMDB-Bedingungen: Namensnennung, höchstens 6 Monate gespeichert).
+- **Klein anfangen:** Probe mit nur einem Beispiel, „Ich habe ein Kind“. Passt gut zum Einstieg für neue Leute.
+
 ## Tempo-Durchgang (später, Wunsch des Besitzers)
 Erst messen (gedrosselt wie ein Mittelklasse-Handy, erfundene Titel), dann nur das Langsamste verbessern. `tests/perf.test.js` misst bisher nur Gesehen mit 600 Titeln.
 - **Große Listen:** Merkliste und Gesehen mit 200, 500, 1000 und 2000 Titeln: öffnen, scrollen, sortieren, filtern, darin suchen, Titel abhaken.
+- **Gemessen am 24.12.2026 (4.49, `tools/tempo.js`, Prozessor 4-fach gedrosselt, TMDB mit 100 ms simuliert), Titel 200 / 500 / 1000 / 2000:**
+  - Merkliste zum ersten Mal: 3,1 / 7,5 / 14 / 31 s. Ursache: `loadWatch` holt vor dem ersten Bild zu jedem Titel eine Anfrage.
+  - Merkliste nach Neustart: erste Kacheln 0,3 / 0,5 / 1,0 / 2,1 s (Schnellstart), danach wieder je Titel eine Anfrage, fertig nach 3 / 7 / 16 / 37 s.
+  - Merkliste nochmal in derselben Sitzung: 0,4 / 0,6 / 1,3 / 5 s, dabei eingefroren.
+  - Gesehen: 0,06 bis 0,3 s. Suche in Listen, erster Buchstabe: 0,05 bis 0,7 s. Statistik 0,2 bis 0,6 s, Posterwand 0,2 bis 1,3 s, Extra-Fenster höchstens 1,7 s.
+  - Speicher bei 2000 + 2000 Titeln: 1,3 MB von rund 5 MB. Start 1,2 bis 1,8 s, kaum abhängig von der Menge.
+  - Noch offen: offline, Akku, langes Benutzen, Dateigröße.
 - **App-Start:** Zeit bis zum ersten Poster, mit leerem und mit vollem Speicher, dazu offline.
 - **Statistik und Extra-Fenster** bei vielen Titeln: Universum, Galaxie, Netz, Nebelkarte, Farbsuche, Geschmacks-Waage, Jahresrückblick.
 - **Speicher:** Wie voll wird der Browser-Speicher (meist rund 5 MB) bei 2000 Titeln, und was passiert, wenn er voll ist?
