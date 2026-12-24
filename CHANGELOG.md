@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.52 – Merkmal-Suche
+- **🏷 Merkmale direkt im Suchfeld:** „Elefant“, „spielt in Island“, „gedreht in Berlin“. Unter dem Feld erscheinen nur Merkmale, die es wirklich gibt, mit Anzahl der Titel.
+- Antippen: einmal = mit (grün), zweimal = ohne (rot), dreimal = weg. Mehrere lassen sich verbinden, dazu gelten Kategorie, Jahr, FSK, Sortierung und deine Dienste wie gewohnt.
+- **🏆 Oscars:** „Oscar 2024“ zeigt die Gewinner des Jahres, „Oscar“ alle und „Bester Film“.
+- **🤏 Miniserie** als neue Kategorie, grün und rot wie die anderen.
+- Quellen: Stichwörter von TMDB, Orte und Preise von Wikidata, alles kostenlos.
+
 ## v4.51 – Mehr zum Titel
 - **👭 Bechdel-Test** bei Filmen neben den Bewertungen: ✓ bestanden, ✗ nicht bestanden, ~ umstritten. Antippen oder lange drücken erklärt ihn. Quelle: Wikidata.
 - **📖 Vorlage mit ganzer Reihe:** „Nach dem Buch / Manga / Comic / Spiel“. Antippen zeigt Autor, Jahr und alle Bände der Reihe nach, der passende ist markiert. Titel mit Wikipedia-Artikel sind verlinkt.

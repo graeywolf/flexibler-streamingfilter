@@ -1074,6 +1074,8 @@
   .nokeyc { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 14px 16px; border: 2px solid #ff5d5d; border-radius: 16px; background: #ff5d5d1c; color: var(--text); font-size: 15px; line-height: 1.45; white-space: normal; } .nokeyc b { display: block; font-size: 17px; margin-bottom: 3px; } .nokeyc i { display: block; font-style: normal; font-weight: 700; color: #ff8d8d; margin-top: 8px; }
   .keywhy { margin: 12px 0 4px; padding: 10px 12px; border-left: 4px solid #ff5d5d; border-radius: 8px; background: #ff5d5d1c; font-size: 14px; line-height: 1.45; } .keysteps { margin: 10px 0; padding-left: 22px; font-size: 14px; line-height: 1.45; } .keysteps li { margin-bottom: 12px; } .keylink { display: block; width: max-content; max-width: 100%; margin: 7px 0 4px; padding: 10px 16px; border-radius: 99px; background: var(--accent); color: #0b1220; font-weight: 700; text-decoration: none; } .keytwo { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.6; } .keymsg.good { color: #5bd28a; }
   #settings .dlg { position: relative; } .sback { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; z-index: 1; } .sback button { min-width: 42px; height: 40px; padding: 0 11px; font-size: 16px; } .sback button:disabled { opacity: .4; } #setDef { margin: 14px 0 2px; text-align: center; }
+  /* v4.52 Merkmal-Suche */
+  .mfr { margin: 8px 0 4px; display: grid; gap: 7px; } .mfr .chips { gap: 6px; } .mfr button { min-height: 34px; } .mfr button.exc { text-decoration: none; } .mfr small { color: var(--muted); font-size: 12px; margin-left: 4px; font-weight: 400; } .mfr .note { font-size: 12.5px; min-height: 34px; display: flex; align-items: center; }
   /* v4.51 Mehr zum Titel */
   .detail .ratings.voll { height: auto; }
   .detail .ratings .bech { font-weight: 700; cursor: pointer; } .bech i { font-style: normal; margin-left: 3px; } .bech.b1 i { color: #5bd28a; } .bech.b0 i { color: #ff9d6b; } .bech.b2 i { color: #ffc94d; }
@@ -1662,7 +1664,7 @@
     </div>
     <div class="provbar" id="provBar" data-help="Deine Dienste: 1× = nur dieser (✓), 2× = diesen ausblenden (⊘), 3× = normal."></div>
     <div class="searchbox" id="searchBox" hidden>
-      <input id="search" type="search" placeholder="Titel oder Person …" enterkeyhint="search">
+      <input id="search" type="search" placeholder="Titel, Person, 🏷 …" enterkeyhint="search" autocomplete="off">
       <button class="icon" id="searchClose" title="Suche löschen" data-help="Suche löschen und zurück zur Ausgangsansicht">✕</button>
     </div>
     <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter).">🔍</button>
@@ -1670,6 +1672,7 @@
     <button class="icon" id="btnTools" hidden data-help="Bearbeiten: An jedem Titel erscheint ein kleines 👁 (in Gesehen ein ☆) – damit schiebst du Titel schnell zwischen Merkliste und Gesehen hin und her. Nochmal antippen = fertig.">🔧</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
   </div>
+  <div class="mfr" id="mfRow" hidden></div>
   <div class="vwd" id="viewedRow" hidden></div>
 
   <!-- Entdecken -->
@@ -2459,7 +2462,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.51";
+const VERSION = "4.52";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2516,7 +2519,7 @@ const state = {
   sort: store.get("su_sort", null),
   gsel: store.get("su_gsel", null),
   psel: store.get("su_psel", {}),          // Dienst-Gruppe -> 1 (nur) / 2 (aus)
-  query: "", pquery: "", searchOpen: false, run: 0, src: null, loading: false, stalled: false,
+  query: "", pquery: "", searchOpen: false, mf: [], run: 0, src: null, loading: false, stalled: false,
   more: "trend", kino: "now", studio: null,
   allProviders: [], groups: [],
   selected: store.get("su_providers", null),
@@ -3377,6 +3380,8 @@ function genreCat(id, name, movieG, tvG, only) {
   const m = it => it.genres.includes(g(it.type));
   return { id, name, applies: t => !only || t === only, inc: t => ({ genres: [g(t)] }), exc: t => ({ without_genres: [g(t)] }), match: m, matchInc: m };
 }
+const miniOf = it => it.type === "tv" && detailCache.get(keyOf("tv", it.id))?.type === "Miniseries";   // Suchtreffer nennen die Art nicht → vorher miniLoad
+const miniLoad = async l => { if (state.gsel.mini) await pool(l.filter(x => x.type === "tv"), 8, x => titleDetails("tv", x.id).catch(() => null)); };
 const animeMatch = it => it.genres.includes(16) && it.lang === "ja";
 const BUILTIN = [
   { id: "anime", name: "Anime", applies: () => true, inc: () => ({ genres: [16], lang: "ja" }), exc: () => ({}), match: animeMatch, matchInc: animeMatch },
@@ -3389,6 +3394,7 @@ const BUILTIN = [
   genreCat("horror", "Horror", 27, 27, "movie"),
   genreCat("drama", "Drama", 18, 18),
   genreCat("doku", "Doku", 99, 99),
+  { id: "mini", name: "Miniserie", applies: t => t === "tv", inc: () => ({ wtype: "2" }), exc: () => ({ wtype: "0|1|3|4|5|6" }), match: it => miniOf(it), matchInc: it => miniOf(it) },
   genreCat("family", "Familie", 10751, 10751),
   genreCat("animation", "Animation", 16, 16),
   // v4.9: alle übrigen TMDB-Genres (Film + Serie zusammengelegt, wo es passt)
@@ -3410,7 +3416,7 @@ const BUILTIN = [
 const BUILTIN_ALIAS = { romance: ["romantik", "liebe", "romance"], adventure: ["adventure"], war: ["krieg & politik", "war"], history: ["geschichte", "history", "historisch"],
   music: ["music", "musikfilm"], kids: ["kids", "kinderserie"], scifi: ["sci-fi", "scifi"], tvmovie: ["fernsehfilm"] };
 const EMO = { anime: "🎌", fantasy: "🐉", scifi: "🚀", action: "💥", comedy: "😂", crime: "🕵️", thriller: "🔪", horror: "👻", drama: "🎭", doku: "🎥", family: "👨‍👩‍👧", animation: "🎨",
-  adventure: "🗺️", mystery: "🔎", romance: "💘", war: "🪖", western: "🤠", history: "🏛️", music: "🎵", tvmovie: "📼", kids: "🧸", reality: "👀", soap: "🫧", talk: "🎙️", news: "📰" };
+  adventure: "🗺️", mystery: "🔎", romance: "💘", war: "🪖", western: "🤠", history: "🏛️", music: "🎵", mini: "🤏", tvmovie: "📼", kids: "🧸", reality: "👀", soap: "🫧", talk: "🎙️", news: "📰" };
 BUILTIN.forEach(c => (c.emoji = EMO[c.id]));
 function customToCat(c) {
   // Genres für einen Typ: bei „Filme & Serien“ werden Film-Genres auf Serien-Genres übersetzt
@@ -3447,7 +3453,7 @@ const visibleCats = () => allCats().filter(c => !hiddenCats.includes(c.id) && ty
 
 function genreFilter(t) {
   const genres = new Set(), keywords = [], without = new Set(), withoutKw = new Set(), excl = [];
-  let lang = "";
+  let lang = "", wtype = "";
   for (const [id, st] of Object.entries(state.gsel)) {
     const c = catById(id); if (!c) continue;
     if (!c.applies(t)) { if (st === 1 && state.type === "all") return null; continue; }
@@ -3456,10 +3462,12 @@ function genreFilter(t) {
       (f.genres || []).forEach(g => genres.add(g));
       if (f.keywords?.length) keywords.push(f.keywords.join("|"));
       if (f.lang && !lang) lang = f.lang;
+      if (f.wtype) wtype = f.wtype;
     } else {
       const f = c.exc(t);
       (f.without_genres || []).forEach(g => without.add(g));
       (f.without_keywords || []).forEach(k => withoutKw.add(k));
+      if (f.wtype) wtype = f.wtype;
       excl.push(c);
     }
   }
@@ -3467,7 +3475,7 @@ function genreFilter(t) {
     params: {
       with_genres: [...genres].join(","),
       with_keywords: keywords.length === 1 ? keywords[0] : keywords.join(","),
-      with_original_language: lang,
+      with_original_language: lang, ...(wtype ? { with_type: wtype } : {}),
       without_genres: [...without].filter(g => !genres.has(g)).join(","),
       without_keywords: [...withoutKw].join(","),
     },
@@ -3718,7 +3726,7 @@ function discoverSpecs(extra = {}) {
     if (!showAll) params.with_watch_providers = activeProviders().join("|");
     numParams(t, params);   // 4.13: ★ / 📅 / ⏱ mit ≥ ≤ =
     if (state.opts.fsk != null) { params.certification_country = REGION; params[{ lte: "certification.lte", gte: "certification.gte" }[state.opts.fskMode] || "certification"] = String(state.opts.fsk); }   // 4.8: auch Serien, Standard = genau diese Stufe
-    Object.assign(params, extra);
+    Object.assign(params, extra); mfParams(params);
     return { key: t, path: "/discover/" + t, params, map: rs => rs.map(r => norm(r, t)).filter(it => !gf.excluded(it)) };
   }).filter(Boolean);
 }
@@ -3734,6 +3742,7 @@ function selectionText() {
   return s;
 }
 function loadDiscover(reset) {
+  if (state.mf.length) return loadMf(reset);
   if (!state.selected?.length) { setStatus("Keine Dienste ausgewählt – in den Einstellungen mindestens einen anhaken.", true); return; }
   if (state.opts.seenMode === "only") return loadSeenOnly();
   if (!activeProviders().length && !state.opts.showAll) { ++state.run; $("#grid").innerHTML = ""; $("#more").hidden = true; setStatus("Alle Dienste in der Logo-Leiste sind ausgeblendet – einen wieder antippen.", true); return; }
@@ -3759,7 +3768,7 @@ async function loadSeenOnly() {
   setStatus("Prüfe deine gesehenen Titel …");
   await ensureSeenInfo(items);
   if (run !== state.run) return;
-  const infos = await Promise.all(items.map(s => titleProviders(s.type, s.id).catch(() => null)));
+  const infos = await Promise.all(items.map(s => titleProviders(s.type, s.id).catch(() => null))); await miniLoad(items);
   if (run !== state.run) return;
   const rows = items.map((s, i) => ({ it: { ...s, genres: s.genreIds || [], vote: s.vote || 0, votes: s.votes || 0, date: s.date || "", pop: s.seenAt }, info: infos[i] }))
     .filter(({ it, info }) => {
@@ -3790,10 +3799,11 @@ function loadSearch(reset) {
   }
   const cf = searchCats(), on = cf && state.qAll !== state.query;   // grüne/rote Kategorien gelten auch in der Suche
   if (reset) state.qSkip = 0;
-  const map = rs => rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r)).filter(it => !on || cf.ok(it) || (state.qSkip++, false));
+  const okc = it => !on || cf.ok(it) || (state.qSkip++, false), mini = on && state.gsel.mini, map = rs => { const l = rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r)); return mini ? l : l.filter(okc); };
+  const mit = src => { if (!mini) return src; const nx = src.next; src.next = async () => { const l = await nx(); await miniLoad(l); return l.filter(okc); }; return src; };
   const params = { query: state.query, language: LANG, include_adult: false }, qs = qSort();
   return loadPaged(reset,
-    () => qs.key === "pop" ? makeSource([{ key: "multi", path: "/search/multi", params, map, max: on ? 8 : 0 }], () => 0) : searchSorted(params, map, qs),
+    () => mit(qs.key === "pop" ? makeSource([{ key: "multi", path: "/search/multi", params, map, max: on ? 8 : 0 }], () => 0) : searchSorted(params, map, qs)),
     () => true,
     () => {
       if (on && !state.shown && state.qSkip) { state.qAll = state.query; state.qNone = true; loadSearch(true); return; }   // nichts passt: lieber alles zeigen als eine leere Seite
@@ -3824,7 +3834,7 @@ function searchSorted(params, map, qs) {   // die ersten 5 Seiten holen und zusa
 function searchKeep(sort) {   // beim Sortieren bleibt auch „Alle zeigen“ bestehen
   clearTimeout(searchTimer); if (!sort) { state.qAll = null; state.qNone = false; }
   const q = state.searchOpen ? $("#search").value.trim() : ""; if (q !== state.query) state.qsort = null; state.query = q;
-  if (!q) { $("#search").value = ""; state.searchOpen = false; } return !!q;
+  if (!q) { $("#search").value = ""; state.searchOpen = state.mf.length > 0; } return !!q;
 }
 document.addEventListener("click", e => { if (!e.target.closest("[data-qall]")) return; state.qNone = false; state.qAll = state.qAll === state.query ? null : state.query; loadSearch(true); });
 
@@ -4832,7 +4842,7 @@ function viewedPut(k, n, y, p) {
   renderViewed();
 }
 function renderViewed() {
-  const el = $("#viewedRow"), on = state.view === "discover" && state.searchOpen && !state.query && !$("#search").value.trim(), l = on ? viewedList() : [];
+  const el = $("#viewedRow"), on = state.view === "discover" && state.searchOpen && !state.query && !state.mf.length && !$("#search").value.trim(), l = on ? viewedList() : [];
   el.hidden = !l.length; if (!l.length) { el.innerHTML = ""; return; }
   el.innerHTML = `<div class="vwh"><span>🕘 Zuletzt angesehen</span><button class="small" data-vwclr data-help="Vergisst die zuletzt angesehenen Titel und Personen">leeren</button></div>
     <div class="vwr">${l.map(x => `<button class="vw${x.k.startsWith("p:") ? " pers" : ""}" data-vw="${esc(x.k)}"><span class="vwp"${x.p ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(x.p)}')"` : ""}>${x.p ? "" : x.k.startsWith("p:") ? noPic(x.k.slice(2)) : "🎬"}</span><span class="vwn">${esc(x.n)}</span></button>`).join("")}</div>`;
@@ -7597,7 +7607,7 @@ function renderNav() {
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
   $("#btnSearch").hidden = v !== "discover" || state.searchOpen;
-  renderViewed(); kidMark();
+  renderViewed(); kidMark(); mfRender();
   const lsv = (v === "watch" || v === "seen") && !wallOn(v);
   if (v !== lsLast) { lsLast = v; state.lsq = ""; $("#lsQ").value = ""; state.tools = false; tqBack.clear(); }
   $("#lsBox").hidden = !lsv; $("#btnTools").hidden = !lsv;
@@ -7887,7 +7897,7 @@ optChange("#worthLast", t => { lastSub[state.opts.worthProv] = t.value; store.se
 
 let searchTimer;
 $("#search").addEventListener("input", e => {
-  clearTimeout(searchTimer);
+  clearTimeout(searchTimer); mfSuggest(e.target.value);
   searchTimer = setTimeout(() => { state.query = e.target.value.trim(); state.qAll = null; state.qNone = false; if (!state.query) state.qsort = null; renderNav(); loadView(true); }, 450);
 });
 // ▶ Weiterschauen: die nächste Folge jeder angefangenen Serie – oben auf der Startseite, eingeklappt bis man sie öffnet
@@ -7896,7 +7906,7 @@ async function renderHomeNext() {
   const box = $("#homeNext"); if (!box) return;
   const run = ++homeNextRun;
   const ent = Object.entries(progress).filter(([, p]) => p.type === "tv");
-  if (state.view !== "discover" || state.query || !ent.length) { box.innerHTML = ""; return; }
+  if (state.view !== "discover" || state.query || state.mf.length || !ent.length) { box.innerHTML = ""; return; }
   const res = await Promise.all(ent.map(async ([k, p]) => { const d = await titleDetails("tv", p.id).catch(() => null); return { k, p, d, st: d ? progressStats(k, d) : null }; }));
   if (run !== homeNextRun || state.view !== "discover" || state.query) return;
   const rows = res.filter(r => r.st?.next && r.st.watched < r.st.aired).sort((a, b) => (b.p.updated || 0) - (a.p.updated || 0));
@@ -8157,8 +8167,9 @@ $("#peopleSearch").addEventListener("input", e => {
 $("#btnSearch").addEventListener("click", () => { const a = $("#btnSearch").getBoundingClientRect(); state.searchOpen = true; renderNav(); $("#search").focus(); lensRun(a); });
 $("#searchClose").addEventListener("click", () => {
   const had = state.query; state.qsort = state.qAll = null; clearTimeout(searchTimer);
+  const mf = state.mf.length; state.mf = []; mfClear();
   state.searchOpen = false; state.query = ""; $("#search").value = "";
-  renderNav(); if (had) loadView(true);
+  renderNav(); if (had || mf) loadView(true);
 });
 $("#studioPin").addEventListener("click", () => {
   const s = state.studio, i = studios.findIndex(x => x.kind === s.kind && x.id === s.id);
@@ -10929,6 +10940,83 @@ $("#detail").addEventListener("click", e => {
   else if (x.ftlists != null) { b.disabled = true; const end = ringBtn(b), k = s.k; ftLists(k).then(() => { if (FT.k === k) ftPaint(); }).catch(er => toast(errorText(er))).finally(() => { end(); b.disabled = false; }); }
   else if (x.ftli) { s.sel = []; s.li = Number(x.ftli); ftHin(ftSearch()); }
   else if (x.ftex != null) { EX.kw = s.sel.filter(y => y.key[0] === "t").map(y => ({ id: Number(y.key.slice(1)), name: y.n })); EX.topics = s.sel.filter(y => y.key[0] === "P").map(y => ({ q: y.key.slice(4), name: y.n, en: "", n: 0 })); exSave(); openExplore(); exStart(); }
+});
+
+// ===== v4.52: 🏷 Merkmal-Suche direkt im Suchfeld (Stichwörter von TMDB, Orte und Oscars von Wikidata) =====
+// state.mf: [{ key, ic, n, m }] · m 1 = mit, 2 = ohne · key: t<Stichwort> | P840Q… spielt in | P915Q… gedreht in | O2024, Oall, Obest
+let mfSug = null, mfT = 0, mfRun = 0; const mfZ = new Map(), mfL = new Map(), mfW = new Map();
+const mfClear = () => { clearTimeout(mfT); mfRun++; mfSug = null; };
+const mfAt = m => state.mf.filter(x => x.m === m), mfKw = m => mfAt(m).filter(x => x.key[0] === "t").map(x => x.key.slice(1)), mfWd = m => mfAt(m).filter(x => x.key[0] !== "t");
+function mfParams(p) { const j = (a, b) => [a, ...b].filter(Boolean).join(","); if (!state.mf.length) return; p.with_keywords = j(p.with_keywords, mfKw(1)); p.without_keywords = j(p.without_keywords, mfKw(2)); p["vote_count.gte"] = Math.min(p["vote_count.gte"] ?? 5, 5); }
+const mfTxt = () => mfAt(1).map(x => x.ic + " " + x.n).concat(mfAt(2).map(x => "ohne " + x.n)).join(" + ");
+// Liste der Titel zu einem Wikidata-Merkmal, bekannteste zuerst
+async function mfList(key, gross) {
+  if (mfL.has(key)) return mfL.get(key); const o = /^O(\d{4}|all|best)$/.exec(key), m = /^(P840|P915)(Q\d+)$/.exec(key), ids = `OPTIONAL { ?i wdt:P4947 ?tm } OPTIONAL { ?i wdt:P4983 ?tt } FILTER(BOUND(?tm) || BOUND(?tt))`; let w = "";
+  if (o) w = o[1] === "best" ? `?i wdt:P166 wd:Q102427 .` : `?i p:P166 ?s . ?s ps:P166 ?a . ?a (wdt:P31|wdt:P279|wdt:P361) wd:Q19020 .${o[1] === "all" ? "" : ` ?s pq:P585 ?d . FILTER(YEAR(?d) = ${o[1]})`}`;
+  else if (m) w = gross ? `?i wdt:${m[1]} wd:${m[2]} .` : `{ ?i wdt:${m[1]} wd:${m[2]} } UNION { ?i wdt:${m[1]} ?o . ?o wdt:P17|wdt:P131 wd:${m[2]} }`; else return [];
+  const l = await wdSparql(`SELECT DISTINCT ?tm ?tt ?l WHERE { ${w} ?i wikibase:sitelinks ?l . ${gross ? "FILTER(?l > 8)" : ""} ${ids} } ORDER BY DESC(?l) LIMIT 1500`).then(r => [...new Set(r.map(b => b.tm ? "movie:" + b.tm.value : "tv:" + b.tt.value))].filter(x => /^(movie|tv):\d+$/.test(x))); mfL.set(key, l); return l;
+}
+async function loadMf(reset) {
+  const provIds = activeProviders(), alle = state.opts.showAll, keep = ({ it, info }) => {
+    const k = keyOf(it.type, it.id); if (state.mfNo?.has(k)) return "other"; if (state.opts.seenMode === "hide" && seen[k]) return "seen"; if (state.opts.seenMode === "only" && !seen[k]) return "other";
+    return alle || activeOf(info).length ? true : whyNot(it, info, provIds); };
+  const st = () => { const r = state.reasons || {}; setStatus(`${state.shown ? "" : "Nichts gefunden. "}${mfTxt()} · ${selectionText()} · ${alle ? "alle Anbieter" : "auf " + namesOf(provIds, 5)}${reasonsText()}`, false, !alle && state.shown < 5 && (r.notmine || r.rb || !state.shown) ? "Tipp: „🌐 Alle“ zeigt auch Titel, die nicht auf deinen Diensten laufen." : ""); };
+  if (!reset) return loadPaged(false, null, keep, st, { noLang: true });
+  const run = ++state.run; $("#grid").innerHTML = skelHTML(); gridBig(0); $("#more").hidden = true; setStatus("Lade …"); state.loading = true; let ja = null; state.mfNo = new Set();
+  try {
+    const hol = x => mfList(x.key, x.z > 300), [a, b] = await Promise.all([Promise.all(mfWd(1).map(hol)), Promise.all(mfWd(2).map(hol))]); if (run !== state.run) return;
+    b.flat().forEach(k => state.mfNo.add(k)); if (a.length) ja = a.reduce((x, y) => { const s = new Set(y); return x.filter(k => s.has(k)); });
+  } catch (e) { if (run === state.run) { state.loading = false; $("#grid").innerHTML = ""; setStatus(errorText(e), true); } return; }
+  return loadPaged(true, () => ja ? mfSource(ja) : makeSource(discoverSpecs(), sortCmp()), keep, st, { noLang: true });
+}
+function mfSource(ids) {   // feste Liste aus Wikidata, geprüft mit denselben Filtern wie Entdecken
+  const cf = searchCats(), mit = mfKw(1), ohne = mfKw(2), fskZ = d => { const m = /\d+/.exec(fskOf(d._t, d) || ""); return m ? +m[0] : null; }; ids = ids.filter(k => typesNow().includes(k.split(":")[0]));
+  const lade = async l => { const r = await pool(l, 8, async k => { const [t, id] = k.split(":"), d = await exDetails(t, Number(id)).catch(() => null); if (!d) return null; const it = norm(d, t), kw = kwList(d).map(x => String(x.id)); it.minutes = d.runtime || d.episode_run_time?.[0] || 0; if (state.gsel.mini && t === "tv") await titleDetails("tv", d.id).catch(() => null);
+      if (!mit.every(x => kw.includes(x)) || ohne.some(x => kw.includes(x)) || cf && !cf.ok(it) || !numOk(it) || state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days || daysUntil(it.date) > 0)) return null;
+      if (state.opts.fsk != null) { const f = fskZ({ ...d, _t: t }), z = +state.opts.fsk, mo = state.opts.fskMode; if (f == null || (mo === "lte" ? f > z : mo === "gte" ? f < z : f !== z)) return null; } return it; }); return r.filter(Boolean); };
+  let i = 0, buf = null; if (state.sort.key === "pop") return { next: async () => { const l = ids.slice(i, i += 20); return lade(l); }, exhausted: () => i >= ids.length };
+  return { next: async () => { if (!buf) buf = (await lade(ids.slice(0, 300))).sort(sortCmp()); return buf.splice(0, 20); }, exhausted: () => !!buf && !buf.length };
+}
+// --- Vorschläge beim Tippen ---
+const mfNorm = x => cardNorm(x).replace(/[^\p{L}\p{N} ]/gu, "").trim();
+function mfLokal(q) {   // deutsche Namen, die die App schon kennt → englisches Stichwort
+  const out = []; for (const o of [KW_DE, FT_DE, FT_WARN]) for (const [en, de] of Object.entries(o)) { const w = mfNorm(de); if (w === q || q.length > 3 && w.startsWith(q)) out.push([en, de.replace(/^[^\p{L}\p{N}]+/u, ""), w === q ? 0 : 1]); }
+  return out.sort((a, b) => a[2] - b[2]).slice(0, 4);
+}
+const mfWort = async en => { const k = en.toLowerCase(); if (!mfW.has(k)) mfW.set(k, (await tmdb("/search/keyword", { query: k, page: 1 })).results || []); return mfW.get(k); };
+async function mfZahl(id) { if (!mfZ.has(id)) mfZ.set(id, (await Promise.all(["movie", "tv"].map(t => tmdb("/discover/" + t, { with_keywords: id, include_adult: false }).then(r => r.total_results || 0)))).reduce((a, b) => a + b, 0)); return mfZ.get(id); }
+function mfSuggest(roh) {
+  clearTimeout(mfT); const run = ++mfRun, q0 = String(roh || "").trim(); if (q0.length < 3 || state.view !== "discover") { mfSug = null; mfRender(); return; }
+  const da = mfSug?.l || []; mfSug = { q: q0, l: da, warte: true }; mfRender();
+  mfT = setTimeout(async () => {
+    const ort = /^(spielt|spielen|handelt|gedreht|drehort|schauplatz)(?:\s+(?:in|im|auf|bei))?(?:\s+(.*))?$/i.exec(q0), nur = ort ? (/^(gedreht|drehort)/i.test(ort[1]) ? "P915" : "P840") : "", w = ort ? (ort[2] || "").replace(/^(der|den|dem|die)\s+/i, "").trim() : q0, q = mfNorm(w), l = []; let j;
+    const weg = () => run !== mfRun, zeig = fertig => { if (weg()) return; const s = new Set(), nm = x => x.ic + mfNorm(x.n), g = l.filter(x => x.z !== 0 && !l.some(y => y !== x && nm(y) === nm(x) && ((y.z || 0) > (x.z || 0) || (y.z || 0) === (x.z || 0) && l.indexOf(y) < l.indexOf(x)))), gross = g.filter(x => x.z == null || x.z > 2), z = (gross.length ? gross : g).filter(x => !s.has(x.key) && s.add(x.key)).sort((a, b) => a.r - b.r).slice(0, 7); mfSug = { q: q0, l: z.length || fertig ? z : da, warte: !fertig, ort: ort && !w }; mfRender(); };
+    if (ort && w.length < 2) return zeig(true);
+    if (/oscar|academy award/i.test(q0)) { j = +(/\b(19[2-9]\d|20\d\d)\b/.exec(q0) || [])[1]; const jetzt = new Date().getFullYear(); if (j) l.push({ key: "O" + j, ic: "🏆", n: "Oscars " + j, r: 0 }); else l.push({ key: "Obest", ic: "🏆", n: "Bester Film", r: 0 }, { key: "Oall", ic: "🏆", n: "Alle Oscar-Filme", r: 1 }, ...[0, 1, 2].map(i => ({ key: "O" + (jetzt - i), ic: "🏆", n: "Oscars " + (jetzt - i), r: 2 + i }))); return zeig(true); }
+    const tk = async (en, n, rang) => { const r = await mfWort(en).catch(() => []), h = r.find(x => x.name.toLowerCase() === en.toLowerCase()); if (h && !l.some(x => x.key === "t" + h.id)) { const x = { key: "t" + h.id, ic: "🏷", n, r: rang }; l.push(x); mfZahl(h.id).then(z => { x.z = z; zeig(fertig); }).catch(() => {}); } };
+    let fertig = false; const jobs = [];
+    if (!ort) jobs.push((async () => { for (const [en, de, g] of mfLokal(q)) await tk(en, de, 1 + g * 3); const r = await mfWort(w).catch(() => []), v = r.filter(x => mfNorm(x.name).startsWith(q)).sort((a, b) => a.name.length - b.name.length).slice(0, 3); for (const x of v) await tk(x.name, ftDe(x.name).replace(/^[^\p{L}\p{N}]+/u, "") || x.name, mfNorm(x.name) === q ? 3 : 6); zeig(false); })());
+    if (q.length > 2) jobs.push((async () => {
+      const rows = await wdSparql0(`SELECT ?q ?de ?en WHERE { hint:Query hint:optimizer "None" . SERVICE wikibase:mwapi { bd:serviceParam wikibase:endpoint "www.wikidata.org" ; wikibase:api "EntitySearch" ; mwapi:search "${w.replace(/["\\{}]/g, " ")}" ; mwapi:language "de" ; mwapi:limit "20" . ?q wikibase:apiOutputItem mwapi:item . } OPTIONAL { ?q rdfs:label ?de FILTER(LANG(?de) = "de") } OPTIONAL { ?q rdfs:label ?en FILTER(LANG(?en) = "en") } }`); if (weg()) return;
+      const c = rows.map((x, i) => ({ q: wdQ(x.q), de: x.de?.value || x.en?.value || "", en: x.en?.value || x.de?.value || "", i })).filter(x => x.de && /^Q\d+$/.test(x.q)), gl = c.filter(x => mfNorm(x.de) === q || mfNorm(x.en) === q), vorn = (gl.length ? gl : c).slice(0, 6); if (!vorn.length) return;
+      if (!ort) for (const en of [...new Set(vorn.map(x => x.en.toLowerCase()))].slice(0, 3)) if (en.length > 2) await tk(en, vorn.find(x => x.en.toLowerCase() === en).de, gl.length ? 2 : 5);
+      const zr = await wdSparql0(`SELECT ?p ?q (COUNT(?f) AS ?n) WHERE { VALUES (?p ?q) { ${vorn.flatMap(x => ["P840", "P915"].filter(p => !nur || p === nur).map(p => `(wdt:${p} wd:${x.q})`)).join(" ")} } ?f ?p ?q } GROUP BY ?p ?q`); if (weg()) return;
+      for (const x of zr) { const p = wdQ(x.p), o = vorn.find(y => y.q === wdQ(x.q)), z = +x.n.value; if (o && z) l.push({ key: p + o.q, ic: p === "P840" ? "📍" : "🎬", n: (p === "P840" ? "Spielt in " : "Gedreht in ") + o.de, r: (nur ? 0 : p === "P840" ? 3.5 : 3.7) + (z > 5 ? 0 : 3), z }); }
+    })().catch(() => {}));
+    await Promise.all(jobs); fertig = true; zeig(true);
+  }, 420);
+}
+function mfRender() {
+  const box = $("#mfRow"); if (!box) return; const an = state.view === "discover" && state.searchOpen, sel = state.mf, s = an ? mfSug : null, frei = (s?.l || []).filter(x => !sel.some(y => y.key === x.key)); box.hidden = !an || !sel.length && !s; if (box.hidden) { box.innerHTML = ""; return; }
+  const z = x => x.z ? `<small>${x.z.toLocaleString("de-DE")}</small>` : "", h = "1× = mit (grün), 2× = ohne (rot), 3× = weg";
+  const neu = `${sel.length ? `<div class="chips wrap">${sel.map(x => `<button class="${x.m === 1 ? "inc" : "exc"}" data-mf="${esc(x.key)}" data-help="${h}">${x.m === 1 ? TICK : "✕ ohne "}${x.ic} ${esc(x.n)}</button>`).join("")}</div>` : ""}${s ? frei.length ? `<div class="chips wrap">${frei.map(x => `<button data-mf="${esc(x.key)}" data-help="Titel mit diesem Merkmal. ${h}">${x.ic} ${esc(x.n)}${z(x)}</button>`).join("")}</div>` : `<div class="note">${s.warte ? "🏷 Suche Merkmale …" : s.ort ? "Ort dazuschreiben, z. B. „spielt in Island“" : sel.length ? "" : "🏷 Kein Merkmal mit diesem Namen"}</div>` : ""}`;
+  if (box._h !== neu || !box.innerHTML) { box._h = neu; box.innerHTML = neu; }
+}
+$("#mfRow").addEventListener("click", e => {
+  const b = e.target.closest("[data-mf]"); if (!b) return; buzz(6); const k = b.dataset.mf, i = state.mf.findIndex(x => x.key === k);
+  if (i < 0) { const x = mfSug?.l.find(y => y.key === k); if (!x) return; state.mf.push({ ...x, m: 1 }); $("#search").value = ""; state.query = ""; state.qsort = null; clearTimeout(searchTimer); mfClear(); }
+  else if (state.mf[i].m === 1) state.mf[i].m = 2; else state.mf.splice(i, 1);
+  renderNav(); loadView(true);
 });
 
 // ===== v4.51: Mehr zum Titel – Bechdel-Test, Vorlage & Buchreihe, Meinungen, Kosten, Titel woanders, Kinofolgen, Trailer je Staffel =====
@@ -15026,6 +15114,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.52": ["🏷 Merkmal-Suche: „Elefant“ oder „spielt in Island“ ins Suchfeld tippen und den Vorschlag antippen",
+           "✓ einmal = mit, ✕ zweimal = ohne. Mehrere Merkmale lassen sich verbinden, auch mit Kategorie, FSK und Diensten",
+           "🏆 „Oscar 2024“ tippen zeigt die Gewinner des Jahres", "🤏 Neue Kategorie: Miniserie"],
   "4.51": ["👭 Bechdel-Test bei Filmen: ✓ oder ✗ neben den Bewertungen, antippen erklärt es",
            "📖 Vorlage mit ganzer Reihe: Buch, Manga, Comic oder Spiel, mit allen Bänden der Reihe nach",
            "▶ Trailer je Staffel und „Hinter den Kulissen“. Hast du Staffel 2 geschaut, kommt gleich der Trailer zu Staffel 3",
@@ -15995,7 +16086,7 @@ function allAtGlanceHTML() {
     <h4>Im Titel-Fenster</h4>
     ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     ${R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset")}${R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset")}
-    ${R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und unter den Diensten – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}${R("▶ Trailer je Staffel · 🎬 Hinter den Kulissen", "Trailer antippen, die Auswahl steht unter dem Video")}${R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "weit unten zum Aufklappen – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset")}
+    ${R("🏷 Merkmal-Suche", "🔍 – „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen, Vorschlag antippen: 1× mit, 2× ohne")}${R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und unter den Diensten – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}${R("▶ Trailer je Staffel · 🎬 Hinter den Kulissen", "Trailer antippen, die Auswahl steht unter dem Video")}${R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "weit unten zum Aufklappen – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset")}
     ${R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}
     <h4>Im Personen-Fenster</h4>
     ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}${R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen")}
