@@ -20,7 +20,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🎓 Anleitung zum Ausprobieren:** die echte App mit Beispieldaten, Schritt für Schritt, mit fünf Anlässen. Geht auch ohne Schlüssel.
 - **👀 Umschauen ohne Schlüssel:** eine kleine Beispiel-Welt mit erfundenen Titeln und gezeichneten Bildern. Nichts verlässt das Gerät, nichts wird gespeichert.
 - **🃏 Sammelkarten:** Titel-Schriftzug im Bild, wenn das Bild keinen eigenen Titel hat (⚙, im Stil „Clean“ aus). Originaltitel auf der Rückseite, wenn er anders lautet.
-- **📱 Quer gehalten** ist der Kopfbereich weniger als halb so hoch.
+- **📱 Quer gehalten** ist der Kopfbereich weniger als halb so hoch. Titel-Fenster, Einstellungen und Zeitstrahl passen quer ebenfalls ins Bild.
 - **⌨ Tastatur am Laptop:** Titel öffnen, bewerten und schließen ohne Maus, dazu „Zu den Titeln springen“.
 - **Abo-Check:** Die Auswahl oben zeigt wieder den Dienst, dessen Titel darunter stehen.
 - **🔁 Film nochmal gesehen:** neuer Tagebuch-Eintrag, das erste Datum und die Sterne bleiben, mit ↶.
