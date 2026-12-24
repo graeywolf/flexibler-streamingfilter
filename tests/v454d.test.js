@@ -20,5 +20,6 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   const da = async (t, id) => { await ev(([t, id]) => { openDetail(t, id); }, [t, id]); await warte(k => detailKey === k && $('#dProvLinks'), t + ':' + id); await w(500); };
   await da('tv', 66732); check('🏖 aus: keine Zeile', await ev(() => !$('#dUrl'))); await zu(); await ev(() => openSettings('#secUrl')); check('Länder auf Deutsch', await warte(() => $$('#optUrl option').length > 40 && /Österreich/.test($('#optUrl').textContent))); await w(900); await shot('urlaub'); await p.selectOption('#optUrl', 'ES'); check('gemerkt und im Kopf', await ev(() => state.opts.trip === 'ES' && /Spanien/.test($('#urlHead').textContent))); await zu();
   await ev(() => { state.selected = [8]; }); await da('tv', 66732); check('Stranger Things in Spanien: Netflix', await warte(() => /In Spanien: Netflix/.test($('#dUrl').textContent)), await ev(() => $('#dUrl').textContent)); await shot('spanien'); await zu(); await da('movie', 27205); await warte(() => $('#dUrl').textContent.length > 5); check('sonst ehrlich', await ev(() => /In Spanien/.test($('#dUrl').textContent)), await ev(() => $('#dUrl').textContent));
+  check('🏖 steht unter „Dienste & Inhalte“', await ev(() => $('#secUrl').closest('.sgrp').id === 'grpServ'));
   await browser.close(); finish(errors);
 })();
