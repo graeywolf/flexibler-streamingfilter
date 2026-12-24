@@ -13,7 +13,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   });
   langsam = 400; await ev(() => { state.view = 'watch'; state.opts.watchSort = 'added'; saveOpts(); renderNav(); }); titel = 0;
   const t0 = await ev(async () => { const t = performance.now(); await loadView(true); return [Math.round(performance.now() - t), $$('#grid > .card').length, $('#status').textContent]; });
-  check('erstes Mal: Kacheln sofort, obwohl noch nichts geladen ist', t0[0] < 400 && t0[1] === 60 && /↻ noch \d+/.test(t0[2]), JSON.stringify(t0)); await p.screenshot({ path: path.join(OUT, 'v450-sofort.png') });
+  check('erstes Mal: Kacheln sofort, obwohl noch nichts geladen ist', t0[0] < 400 && t0[1] === 60 && /↻/.test(t0[2]), JSON.stringify(t0)); await p.screenshot({ path: path.join(OUT, 'v450-sofort.png') });
   await p.waitForFunction(() => wl.q.length < 75, null, { timeout: 20000 }); check('Kacheln füllen sich an Ort und Stelle', await ev(() => $$('#grid > .card').slice(0, 3).every(c => c.querySelector('.rating'))));
   // beim Scrollen kommt zuerst dran, was zu sehen ist, und nichts springt
   await ev(() => scrollTo(0, 3000)); await w(400);
@@ -39,10 +39,14 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   // älter als 6 Stunden: nachfragen, „Nicht mehr bei“ erkennen
   titel = 0; const alt = await ev(async () => { scrollTo(0, 0); const k = Object.keys(watch)[0]; wl.m[k].t -= 7 * 36e5; watch[k].lastMine = [8, 9, 337, 30, 350]; await loadView(true); return k; }); await w(200); await ruhe(); await w(300);
   check('Veraltetes wird nachgefragt, nur das', titel === 1 && await ev(k => !!wlFresh(k), alt), String(titel)); check('„Nicht mehr bei“ wird dabei erkannt', await ev(k => /Nicht mehr bei/.test(watch[k].note || ''), alt));
+  // Ruhe: Auffrischen sortiert nicht um und zeigt keinen Zähler
+  const ruh = await ev(async () => { scrollTo(0, 0); state.opts.watchSort = 'vote'; const ks = Object.keys(watch); ks.forEach(k => { wl.m[k].t -= 7 * 36e5; wl.m[k].d.vote_average = Math.random() * 10; detailCache.delete(k); }); await loadView(true); const o = () => $$('#grid > .card').map(c => c.dataset.id).join(), a = o(), st = new Set(); for (let i = 0; i < 400 && (wl.n || i < 3); i++) { st.add($('#status').textContent); await new Promise(r => setTimeout(r, 50)); } const b = o(); await loadView(true); const c = o(); state.opts.watchSort = 'added'; await loadView(true); return [a === b, b !== c, [...st].some(x => /↻/.test(x)), wl.n]; });
+  check('Auffrischen: Reihenfolge bleibt stehen, kein ↻', ruh[0] && !ruh[2], JSON.stringify(ruh)); check('neue Reihenfolge beim nächsten Öffnen', ruh[1]);
   // offline
   await ev(() => { for (const k in wl.m) wl.m[k].t -= 7 * 36e5; }); await ctx.setOffline(true); await ev(() => loadView(true)); await w(700);
   check('offline: Liste bleibt vollständig stehen', await ev(() => !!$('#grid > .card .rating') && $$('#grid > .card').length >= 60 && !wl.n), await ev(() => $('#status').textContent)); await ctx.setOffline(false);
   check('Angefangene Serie steht sofort unter „Als Nächstes“', await ev(async () => { const k = Object.keys(watch).find(x => x.startsWith('tv:') && progressStats(x, wlD(x)).aired > 3); progress[k] = { type: 'tv', id: +k.slice(3), title: watch[k].title, poster: watch[k].poster, eps: { 1: [1] }, updated: Date.now() }; saveProgress(); await loadView(true); return /Als Nächstes/.test($('#grid .nextbar')?.textContent || '') && !!$(`#grid .nx[data-id="${k.slice(3)}"]`); }));
+  check('„Als Nächstes“ steht auch beim allerersten Öffnen gleich mit da', await ev(async () => { wl.m = {}; detailCache.clear(); await loadView(true); return !!$('#grid .nextbar .nx') && wl.miss; }));
   await ruhe(); await p.screenshot({ path: path.join(OUT, 'v450-fertig.png') });
   // von der Merkliste nehmen über den Knopf im Titel-Fenster
   const weg = await ev(() => Object.keys(watch).find(x => !progress[x])); await ev(k => { const [t, i] = k.split(':'); openDetail(t, +i); }, weg); await p.waitForSelector('#detailBody [data-act="watch"]'); await p.click('#detailBody [data-act="watch"]'); await w(500); await ev(() => $('#detail').close()); await w(900);

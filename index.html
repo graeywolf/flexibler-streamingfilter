@@ -4243,14 +4243,14 @@ function wlCard(k) {
   const h = cardHTML(r.it, info, lines.join("") + (noteOf(k) ? `<div class="notec">✎ ${esc(noteOf(k))}</div>` : "")); wl.h.set(k, h); return h;
 }
 const wlHere = () => state.view === "watch" && wl.run === state.run && !wallOn("watch");
-function wlStatus() { const n = wl.q.length + wl.busy.size; setStatus(wl.base + (n ? ` · ↻ noch ${n}` : "")); }
+function wlStatus() { setStatus(wl.base + (wl.miss && wl.q.length + wl.busy.size ? " · ↻" : "")); }   // im Alltag still, nur beim allerersten Laden ein kleines ↻
 function wlShow(k) {   // eine Kachel an Ort und Stelle erneuern, nur wenn sich etwas geändert hat
   if (!wlHere()) return; const [t, id] = k.split(":"), c = $(`#grid > .card[data-type="${t}"][data-id="${id}"]`); if (!c) return;
   const was = wl.h.get(k), h = wlCard(k); if (!h || h === was) return; c.insertAdjacentHTML("afterend", h); if (c.classList.contains("lsx")) c.nextElementSibling.classList.add("lsx"); c.remove(); if (state.tools || state.lsq) applyLs(true);
 }
 function wlTick(end) {
   const now = Date.now(); if (!end && now - wl.last < 3000) return; wl.last = now; if (end) wlSave(); if (!wlHere()) return;
-  if ((end || wl.miss) && scrollY < 60) wlDraw(wl.run, true); else wlStatus();   // neu ordnen nur, wenn oben – beim Scrollen soll nichts springen
+  if (wl.miss && scrollY < 60 && (end || (state.opts.watchFilter || "all") !== "all")) wlDraw(wl.run, true); else wlStatus();   // Ruhe: neu geordnet wird erst beim nächsten Öffnen, außer es fehlten noch Angaben
 }
 async function wlWork() {
   wl.n++;
@@ -4262,7 +4262,7 @@ async function wlWork() {
     catch (e) { if (alt) detailCache.set(k, alt); if (/^HTTP 4/.test(e?.message)) wl.bad.add(k); else wl.err++; }
     wl.busy.delete(k); wlTick();
   }
-  if (!--wl.n) { wlTick(true); wl.miss = false; }
+  if (!--wl.n) { const m = wl.miss; wlTick(true); if (m) { wl.miss = false; if (wlHere()) wlStatus(); } }
 }
 function wlStart(ks) {
   wl.err = 0; wl.q = ks.filter(k => !wlFresh(k) && !wl.busy.has(k) && !wl.bad.has(k)); wl.miss = wl.q.some(k => !wlD(k)); wl.last = Date.now(); wlFront();
@@ -4281,6 +4281,8 @@ async function loadWatch() {
   const keys = () => [...Object.keys(watch), ...Object.keys(progress).filter(k => !watch[k])].filter(k => typesNow().includes((watch[k] || progress[k]).type));
   if (!keys().length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
   await wlReady(); if (run !== state.run) return;
+  const fehlt = keys().filter(k => progress[k] && !wlD(k));   // angefangene Serien zuerst holen, damit „Als Nächstes“ nicht später hineinrutscht
+  if (fehlt.length && navigator.onLine !== false) { await Promise.race([pool(fehlt.sort((a, b) => (progress[b].updated || 0) - (progress[a].updated || 0)), 8, k => titleDetails(k.split(":")[0], Number(k.split(":")[1]), true).catch(() => null)), new Promise(r => setTimeout(r, 1200))]); if (run !== state.run) return; }
   const ks = await wlDraw(run); if (!ks || run !== state.run) return; const da = new Set(ks); wlStart([...ks, ...keys().filter(k => !da.has(k))]); wlStatus();
 }
 async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichnen, wenn sich die Reihenfolge geändert hat
