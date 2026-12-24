@@ -22,6 +22,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Streamingfilter">
 <title>BETA · Flexibler Streamingfilter</title>
+<meta name="description" content="Filme und Serien finden, die auf deinen Streamingdiensten laufen. Mit Merkliste, Folgen-Fortschritt und Statistik. Deine Listen bleiben auf deinem Gerät.">
+<meta property="og:title" content="Flexibler Streamingfilter"><meta property="og:description" content="Filme und Serien finden, die auf deinen Streamingdiensten laufen. Mit Merkliste, Folgen-Fortschritt und Statistik. Deine Listen bleiben auf deinem Gerät."><meta property="og:type" content="website"><meta property="og:url" content="https://graeywolf.github.io/flexibler-streamingfilter/"><meta property="og:image" content="https://graeywolf.github.io/flexibler-streamingfilter/icons/icon-512.png"><meta name="twitter:card" content="summary">
 <style>
   :root {
     --bg: #121419; --card: #1c1f27; --line: #2c303b; --text: #e8e9ed;
@@ -1101,6 +1103,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .mrl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; } .mrk { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border-radius: 18px; border: 0; background: #262338; text-align: center; white-space: normal; } .mrk u { text-decoration: none; font-size: 38px; line-height: 1.15; } .mrk b { font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; } .mrk small { color: #b9b4cf; font-weight: 400; } .mrk.on { outline: 3px solid #c79bff; background: #463a6e; color: #fff; } .mrk.on small { color: #ddd6f3; }
   #mrP { position: sticky; bottom: -1px; margin: 14px -4px 0; padding: 12px 14px; border-radius: 18px; background: #33284f; box-shadow: 0 -6px 24px #0009; display: grid; gap: 8px; } #mrP[hidden] { display: none; } .mrt { display: flex; gap: 10px; align-items: center; } .mrt u { text-decoration: none; font-size: 30px; } .mrt b, .mrt small { display: block; } .mrt small { color: #c9c2e2; } #mrS { width: 100%; accent-color: #c79bff; min-height: 28px; } .mrz { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; } .mrz button { min-height: 44px; } .mrz .on { width: 58px; height: 58px; border-radius: 50%; font-size: 22px; padding: 0; } #mrN { justify-self: center; min-height: 36px; }
   body:has(#selBar) #toast:not(.at) { bottom: calc(var(--selH, 60px) + 20px); }
+  #dMyRate .stars { font-size: 22px; gap: 0; margin: -4px 0 -4px -5px; } #dMyRate .stars span { padding: 11px 5px; }   /* 4.54: Tippfläche rund 32 × 44 */
+  .leer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .leer button { min-height: 44px; padding: 8px 16px; }
+  #ansage { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+  header h1 { display: flex; flex-wrap: wrap; align-content: flex-end; column-gap: .28em; line-height: 1.3; height: 1.3em; }   /* wird es eng, bleibt „Streamingfilter“ ganz lesbar */
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1700,7 +1706,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </div>
 
 <header>
-  <h1>Flexibler Streamingfilter</h1>
+  <h1><span>Flexibler</span> <span>Streamingfilter</span></h1>
   <div class="hbtns">
     <button id="btnHelp" data-help="Hilfe: Was die App kann und was die Symbole bedeuten."><i class="hi">ⓘ</i></button>
     <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst."><i class="bell">🔔</i><span class="badge" id="newsBadge" hidden></span></button>
@@ -1713,8 +1719,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <nav id="nav">
   <div class="tabs" id="tabs">
     <button data-view="discover" data-help="Titel auf deinen Diensten entdecken, filtern und suchen.">Entdecken</button>
-    <button data-view="more" id="tabMore" data-help="🔥 Trends · 🎬 Kino · 🏢 Studios & Sender – nochmal antippen schaltet weiter.">🔥 Trends</button>
-    <button data-view="people" id="tabPeople" data-help="👤 Personen suchen und ihnen folgen – nochmal antippen öffnet deine 🃏 Sammelkarten, ein drittes Mal 🏆 Erfolge und Raum.">👤</button>
+    <button data-view="more" id="tabMore" aria-label="Trends, Kino, Studios" data-help="🔥 Trends · 🎬 Kino · 🏢 Studios & Sender – nochmal antippen schaltet weiter.">🔥 Trends</button>
+    <button data-view="people" id="tabPeople" aria-label="Personen, Karten, Erfolge" data-help="👤 Personen suchen und ihnen folgen – nochmal antippen öffnet deine 🃏 Sammelkarten, ein drittes Mal 🏆 Erfolge und Raum.">👤</button>
     <button data-view="watch" data-help="Gemerkte Titel und Serien, die du gerade schaust.">Merkliste <span class="cnt" id="cntWatch"></span></button>
     <button data-view="seen" data-help="Alles, was du gesehen hast – mit deinen Sternen.">Gesehen <span class="cnt" id="cntSeen"></span></button>
     <button data-view="worth" data-help="Lohnt sich ein Monat bei einem Dienst, den du gerade nicht hast?">Abo-Check</button>
@@ -2719,6 +2725,9 @@ function setStatus(text, isErr = false, hint = "") {
   el.innerHTML = esc(text) + (hint ? `<span class="hint">${esc(hint)}</span>` : "");
   el.classList.toggle("err", isErr); if (isErr && /abgelehnt/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-setkey="1">🔑 Schlüssel prüfen</button>'); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
 }
+// Leere Seite: ein Satz und Knöpfe, die weiterführen
+function leer(text, ...B) { setStatus(text); if (getKey()) $("#status").insertAdjacentHTML("beforeend", `<div class="leer">${B.map(([a, t], i) => `<button class="small${i ? "" : " on"}" data-leer="${a}">${t}</button>`).join("")}</div>`); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-leer]"); if (b) ({ disc: GO_FN.disc, add: openQuickAdd, imp: GO_FN.impset })[b.dataset.leer](); });
 async function again() {   // nach einem Netzfehler: fehlende Startdaten nachholen, dann die Ansicht neu laden
   if (!getKey() || !$("#status").classList.contains("err")) return; setStatus("Lade …");
   try { if (!state.groups?.length) await bootData(); renderNav(); loadView(true); } catch (e) { setStatus(errorText(e), true); }
@@ -2789,8 +2798,14 @@ function toast(text, at) {
   }
   const brot = !r?.width && kidHere(); t.classList.toggle("brot", brot);
   if (r?.width && labBlase(t)) {} else if (brot && fxOn("msg")) t.animate([{ translate: "0 110px", easing: "cubic-bezier(.2,.7,.4,1)" }, { translate: "0 -40px", rotate: "-6deg", offset: .42, easing: "ease-in" }, { translate: "0 3px", offset: .74 }, { translate: "0 -5px", offset: .87 }, { translate: "0 0", rotate: "0deg" }], { duration: 760 }); else if (fxOn("msg")) t.animate(r?.width ? [{ scale: .9, opacity: 0 }, { scale: 1, opacity: 1 }] : [{ translate: "0 60px", scale: .9, opacity: 0 }, { translate: "0 -4px", scale: 1.02, opacity: 1, offset: .7 }, { translate: "0 0", scale: 1 }], { duration: r?.width ? 160 : 360, easing: "ease-out" });
-  clearTimeout(toastTimer); toastTimer = setTimeout(fadeToast, at ? 6000 : 3500);
+  clearTimeout(toastTimer); toastTimer = setTimeout(fadeToast, at ? 6000 : 3500); ansagen();
 }
+let ansT = 0;
+function ansagen() {   // Vorlese-Hilfe: Meldung in eine unsichtbare Zeile im obersten Fenster (alles dahinter wird nicht vorgelesen)
+  clearTimeout(ansT); const host = topDialog() || document.body; let a = $("#ansage"); if (!a) { a = document.createElement("div"); a.id = "ansage"; a.setAttribute("role", "status"); } if (a.parentNode !== host) host.appendChild(a); a.textContent = "";
+  ansT = setTimeout(() => { a.textContent = $("#toast").textContent.replace(/[\p{Extended_Pictographic}\uFE0F↶]/gu, "").replace(/\s+/g, " ").trim(); }, 180);
+}
+function dlgName(d) { const NM = { gallery: "Bilder", gladeDlg: "Startbild", hubDlg: "Schnellauswahl", packDlg: "Kartenpäckchen", storyDlg: "Dein Jahr", cardDlg: "Sammelkarte", endDlg: "Abspann", crawlDlg: "Vorspann" }, t = d.querySelector("h2, h3")?.textContent.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").replace(/\s+/g, " ").trim(); d.setAttribute("aria-label", (NM[d.id] || t || "Fenster").slice(0, 90)); }
 function fadeToast() {   // von selbst weg: kurz absinken, dann schließen
   const t = $("#toast"); if (!fxOn("msg")) { hideToast(); return; }
   t.animate([{ translate: "0 0", scale: 1, opacity: 1 }, { translate: "0 24px", scale: .94, opacity: 0 }], { duration: 210, easing: "ease-in", fill: "forwards" }); toastTimer = setTimeout(hideToast, 200);
@@ -2960,7 +2975,7 @@ HTMLDialogElement.prototype.showModal = function () {
   if (this.id !== "detail" && this.id !== "credDlg") { const me = this; trailPush(me.id, "dlg", () => raiseDlg(me)); }
   const i = dlgOrder.indexOf(this); if (i >= 0) dlgOrder.splice(i, 1);
   dlgOrder.push(this);
-  ensureDlgEntry(); if (state?.opts?.dev) devHud();
+  ensureDlgEntry(); if (state?.opts?.dev) devHud(); dlgName(this); setTimeout(() => { if (this.open) dlgName(this); }, 1200);
 };
 document.addEventListener("close", e => {
   const t = e.target; if (state?.opts?.dev) devHud();
@@ -4445,7 +4460,7 @@ async function loadWatch() {
   if (!(GRID_VIEW === "watch" && scrollY > 0)) $("#grid").innerHTML = "";   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
   $("#more").hidden = true;
   const keys = () => [...Object.keys(watch), ...Object.keys(progress).filter(k => !watch[k])].filter(k => typesNow().includes((watch[k] || progress[k]).type));
-  if (!keys().length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); setStatus("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken."); return; }
+  if (!keys().length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); leer("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken.", ["disc", "Titel entdecken"], ["imp", "Aus anderer App holen"]); return; }
   await wlReady(); if (run !== state.run) return;
   const fehlt = keys().filter(k => progress[k] && !wlD(k));   // angefangene Serien zuerst holen, damit „Als Nächstes“ nicht später hineinrutscht
   if (fehlt.length && navigator.onLine !== false) { await Promise.race([pool(fehlt.sort((a, b) => (progress[b].updated || 0) - (progress[a].updated || 0)), 8, k => titleDetails(k.split(":")[0], Number(k.split(":")[1]), true).catch(() => null)), new Promise(r => setTimeout(r, 1200))]); if (run !== state.run) return; }
@@ -4541,7 +4556,7 @@ async function loadSeen() {
   const run = ++state.run;
   $("#more").hidden = true;
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length) { $("#grid").innerHTML = ""; setStatus("Noch nichts als gesehen markiert. In einem Titel auf 👁 tippen."); return; }
+  if (!items.length) { $("#grid").innerHTML = ""; leer("Noch nichts als gesehen markiert. In einem Titel auf das Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
   const total = items.length;
   if (["vote", "release"].includes(state.opts.listSort) || state.opts.seenFilter === "anime") {
     if (items.some(s => s.genreIds === undefined || s.minutes === undefined)) setStatus("Lade Infos …");
@@ -4689,7 +4704,7 @@ async function loadStats() {
   $("#more").hidden = true;
   const box = $("#stats");
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length && !diary.length) { box.innerHTML = ""; setStatus("Noch keine Daten – markiere Titel als gesehen, dann füllt sich die Statistik."); return; }
+  if (!items.length && !diary.length) { box.innerHTML = ""; leer("Noch keine Daten – markiere Titel als gesehen, dann füllt sich die Statistik.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
   setStatus("Rechne …");
   await ensureSeenInfo(items, (n, all) => { if (run === state.run && all > 5) setStatus(`Lese deine Titel … ${n} / ${all}`); });
   if (run !== state.run) return;
@@ -5324,6 +5339,7 @@ $("#detail").addEventListener("click", e => {
     case "lists": animIc("lists", "a-fold"); if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "sdate": sdOpen(k); break;
+    case "wieder": wiederGesehen(k); break;
     case "note": noteEdit(k); break;
     case "watch": {
       const w0 = watch[k]; if (w0) vanish($("#detailBody .pthumb"), w0.poster || it.poster, true);
@@ -6744,7 +6760,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     if (m.parentNode !== document.body) document.body.appendChild(m);
     m.innerHTML = `<b>${esc(title)}</b><button data-tm="fav">${favs[k] ? "💔 Kein Liebling mehr" : "❤ Liebling (steht oben)"}</button>
       ${v === "watch" ? `<button data-tm="move">👁 Schon gesehen</button>${watch[k] ? `<button data-tm="raus">☆ Von der Merkliste nehmen</button>` : ""}`
-        : `${watch[k] ? "" : `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>`}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">🔄 Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}<button data-tm="x">✕ Abbrechen</button>`;
+        : `${watch[k] ? "" : `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>`}${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">🔁 Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">🔄 Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}<button data-tm="x">✕ Abbrechen</button>`;
     m.hidden = false; c.classList.add("tmsel");
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
@@ -6759,6 +6775,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       if (a === "move") { tqClick(c.querySelector(".poster") || c); tqBack.delete(k); loadView(false); if (v === "seen" && progress[k]) toast("☆ Zurück auf der Merkliste – abgehakte Folgen bleiben. Zum Neustart: lange drücken → 🔄 Nochmal schauen"); }
       if (a === "raus") { const w0 = watch[k]; delete watch[k]; saveWatch(); loadView(false); toastUndo(`„${title}“ von der Merkliste genommen`, () => { if (!watch[k]) watch[k] = w0; saveWatch(); loadView(false); }); }
       if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
+      if (a === "wieder") wiederGesehen(k, () => loadView(false));
       if (a === "again") (async () => {
         const n = Object.values(progress[k]?.eps || {}).reduce((x, l) => x + l.length, 0);
         if (!await askDanger(`${title} nochmal schauen?`, `<ul><li>Die <b>${n} abgehakten Folgen</b> werden auf 0 gesetzt – du fängst im 📺 Fortschritt neu an.</li><li>Der Titel <b>bleibt unter Gesehen</b> (mit deinen Sternen) und kommt zusätzlich auf die Merkliste.</li><li>Dein Tagebuch bleibt, wie es ist.</li></ul>`, "Auf 0 setzen", true)) return;
@@ -6842,7 +6859,14 @@ function refreshActs(k) {
   if (r) { r.hidden = !sn; r.innerHTML = sn ? myRate(k) : ""; }
 }
 // 📅 Gesehen-Datum ändern: Heute, Gestern, ein Tag oder ohne Datum. Das Tagebuch zieht mit
-const myRate = k => `Deine Bewertung: ${starsHTML(k, seen[k].rating || 0)} <button class="sdat" data-act="sdate" data-help="Datum ändern">${seen[k].seenAt ? "gesehen " + (istHeute(seen[k].seenAt) ? "heute" : "am " + datDe(seen[k].seenAt)) : "ohne Datum"} ✎</button>`;
+const malGesehen = k => new Set(diary.filter(x => x.k === k && x.s == null).map(x => new Date(x.t).toDateString())).size;
+const myRate = k => { const x = seen[k], film = k.startsWith("movie:"), n = film ? malGesehen(k) : 0; return `Deine Bewertung: ${starsHTML(k, x.rating || 0)} <button class="sdat" data-act="sdate" data-help="Datum ändern">${x.seenAt ? (n > 1 ? "zuletzt " : "gesehen ") + (istHeute(x.seenAt) ? "heute" : "am " + datDe(x.seenAt)) : "ohne Datum"} ✎</button>${n > 1 ? `<span class="note">${n}× gesehen</span>` : ""}${film && !istHeute(x.seenAt) ? `<button class="small" data-act="wieder" data-help="Trägt heute ins Tagebuch ein. Deine Sterne bleiben.">🔁 Heute nochmal</button>` : ""}`; };
+function wiederGesehen(k, danach) {   // Film erneut gesehen: neuer Tagebuch-Eintrag, das erste Mal bleibt erhalten
+  const x = seen[k]; if (!x || istHeute(x.seenAt)) return; const d0 = [...diary], alt = { seenAt: x.seenAt, late: x.late }, w0 = watch[k];
+  if (x.seenAt && !diary.some(y => y.k === k && y.s == null)) { diary.push({ t: x.seenAt, k }); diary.sort((p, q) => p.t - q.t); }
+  logDiary(k); x.seenAt = Date.now(); delete x.late; if (w0) { delete watch[k]; saveWatch(); } saveSeen(); dirty = true; refreshActs(k); danach?.();
+  const n = malGesehen(k); toastUndo(n > 1 ? `🔁 Zum ${n}. Mal gesehen` : "🔁 Heute gesehen", () => { if (!seen[k]) return; seen[k].seenAt = alt.seenAt; if (alt.late) seen[k].late = 1; diary = d0; store.set("sb_diary", diary); if (w0 && !watch[k]) { watch[k] = w0; saveWatch(); } saveSeen(); refreshActs(k); danach?.(); });
+}
 function sdSet(k, t) {
   const x = seen[k]; if (!x) return; const a = x.seenAt || 0, wieder = { seenAt: x.seenAt, late: x.late }, d0 = [...diary]; if (t) { x.seenAt = t; delete x.late; } else { x.seenAt = 0; x.late = 1; }
   if (k.startsWith("movie:")) { let i = -1; if (a) diary.forEach((y, j) => { if (y.k === k && y.s == null && new Date(y.t).toDateString() === new Date(a).toDateString()) i = j; }); if (i >= 0) t ? diary[i] = { ...diary[i], t } : diary.splice(i, 1); else if (t) diary.push({ t, k }); diary.sort((p, q) => p.t - q.t); store.set("sb_diary", diary); }
@@ -7801,6 +7825,7 @@ function renderNav() {
   if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios &amp; Sender" }[m]}</button>`).join("")
     : [["p", "👤 Personen"], ["c", "🃏 Karten"], ["r", "🏆 Erfolge"]].map(([m, t]) => `<button data-sub="${m}" class="${pMode() === m ? "on" : ""}">${t}</button>`).join("");
   $("#tabMore").innerHTML = ["trend", "kino", "studio"].map(m => `<span class="mo${v === "more" && state.more === m ? " on" : ""}">${MORE_EMO[m]}</span>`).join('<span class="sl">/</span>');
+  $("#tabMore").setAttribute("aria-label", "Trends, Kino, Studios" + (v === "more" ? ". Offen: " + { trend: "Trends", kino: "Kino", studio: "Studios" }[state.more] : "")); $("#tabPeople").setAttribute("aria-label", "Personen, Karten, Erfolge" + (v === "people" ? ". Offen: " + { p: "Personen", c: "Karten", r: "Erfolge" }[pMode()] : ""));
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
   $("#btnSearch").hidden = v !== "discover" || state.searchOpen;
@@ -15523,6 +15548,8 @@ const WHATSNEW = {
   "4.54": ["🔒 Zwei offene Fenster überschreiben sich nicht mehr, und bei vollem Speicher warnt die App, statt still zu vergessen",
            "↶ „Nicht mehr gesehen“ verliert keine Sterne mehr, und das Gesehen-Datum lässt sich ändern",
            "🔧 Mehrere Titel auf einmal bearbeiten: antippen, unten Aktion wählen",
+           "🔁 „Heute nochmal gesehen“ bei Filmen: zählt mit, das erste Datum bleibt im Tagebuch",
+           "⭐ Sterne im Titel-Fenster sind größer und leichter zu treffen",
            "← Zurück landet an derselben Stelle, nach dem Neuladen geht es dort weiter",
            "🧭 Titel-Fenster ruhiger: Entdecken-Knöpfe sind eingeklappt",
            "🕰 Zeitstrahl unter 🎲: Wann spielen Filme und Serien? Quer zum Durchziehen oder als Liste",
@@ -16492,7 +16519,7 @@ function allAtGlanceHTML() {
     ${R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit")}${R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url")}
     ${R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 → 🧸 Kindermodus", "mrch")}
     ${R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 🎬 Titel-Fenster")}${R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen")}
-    ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}
+    ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}${R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
     ${R("🎓 Anleitung zum Ausprobieren (Probe)", "Hier antippen: die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl")}
@@ -16937,6 +16964,7 @@ store.on = k => { if ((k === "sb_opts" || SU_ST.includes(k)) && !SU.busy && $("#
   let t = x.closest("[data-mode]") ? "Umfang der App: " + setText(x.closest("button")) : setText(x.closest(".catrow") || l) || l.title || l.getAttribute("aria-label") || "";
   if (x.closest(".catrow")) t = "Kategorie " + (x.closest(".catrow").querySelector("span")?.textContent.trim() || ""); else if (x.closest("[data-ampth]")) t = "Thema: " + setText(x.closest("[data-ampth]").parentElement.parentElement).slice(0, 40);
   else if (x.matches("select")) t = (setText(l) || x.title) + ": " + (x.selectedOptions[0]?.textContent || ""); else if (x.closest("#accentPick")) t = "Farbe: " + t;
+  const gr = x.closest("[data-kid]") ? "Kindermodus" : x.closest("[data-fxst]") ? "Animationen" : ""; if (gr) t = gr + ": " + t;
   if (inp) t += inp.checked ? ": an" : ": aus"; SU.el = { t: t.replace(/\s+/g, " ").trim().slice(0, 70), s: sec ? setText(sec.querySelector("summary")) : "" };
 }, true));
 $("#settings").addEventListener("close", () => { if (SU.t) suCheck(); });
