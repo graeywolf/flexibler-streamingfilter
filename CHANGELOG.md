@@ -13,7 +13,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Auf Wunsch kleine Gesichter auf den Postern, in 🧪 Stöbern „🛡 ohne Rote“.
 - **🔌 Schnittstellen auf einen Blick** unter ⚙ → 🔑 Zugänge: welche Daten woher kommen und was sie kosten.
 - „Was kommt darin vor?“ braucht für die TMDB-Stichwörter keine eigene Anfrage mehr.
-- **🌍 Weltkugel:** überall dasselbe Zeichen. Sie rollt jetzt auch bei „Ähnliche Titel auf meinen Diensten“ und dreht sich im Knopf auf der Startseite.
+- **🌐 Weltkugel:** überall dieselbe blaue. Sie rollt jetzt auch bei „Ähnliche Titel auf meinen Diensten“ und dreht sich im Knopf auf der Startseite.
 
 ## v4.45 – Was kommt darin vor?
 - **🏷 Neuer Bereich ganz unten im Titel-Fenster** (Filme und Serien), zugeklappt. Erst beim Aufklappen wird geladen: Handlung & Themen, Gut zu wissen, Stimmung, Machart (TMDB) sowie Handelt von, Motive, Schauplätze, Drehorte, genaueres Genre, Vorlage und Figuren (Wikidata).
