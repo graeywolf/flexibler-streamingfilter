@@ -2462,7 +2462,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.52";
+const VERSION = "4.53";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4910,9 +4910,9 @@ function renderDetail(type, d, prov) {
   const it = Object.assign(norm(d, type), { type });
   itemCache.set(k, it);
   const extra = type === "movie"
-    ? (d.runtime ? d.runtime + " Min." + (state.opts.endAt ? endAt(d.runtime) : "") : "")   // 4.15: jetzt gestartet = fertig um … (Standard: aus)
-    : [d.number_of_seasons && `${d.number_of_seasons} Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
-       d.number_of_episodes && `${d.number_of_episodes} Folgen`].filter(Boolean).join(" · ");
+    ? (d.runtime ? d.runtime + "\u00a0Min." + (state.opts.endAt ? endAt(d.runtime) : "") : "")   // 4.15: jetzt gestartet = fertig um … (Standard: aus)
+    : [d.type === "Miniseries" && "Miniserie", d.number_of_seasons && !(d.type === "Miniseries" && d.number_of_seasons === 1) && `${d.number_of_seasons}\u00a0Staffel${d.number_of_seasons === 1 ? "" : "n"}`,
+       d.number_of_episodes && `${d.number_of_episodes}\u00a0Folge${d.number_of_episodes === 1 ? "" : "n"}`].filter(Boolean).join(" · ");
   const stTag = type === "tv" ? statusTag(d.status) : "";
   const genres = (d.genres || []).map(g => g.name).join(", ");
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
@@ -4922,7 +4922,7 @@ function renderDetail(type, d, prov) {
   const trailer = pickTrailer(d);
   const canEmbed = location.protocol === "http:" || location.protocol === "https:";
   const isAnime = d.original_language === "ja" && (d.genres || []).some(g => g.id === 16);
-  const fsk = fskOf(type, d);
+  const fsk = fskOf(type, d).replace(" ", "\u00a0");   // „FSK 16“ nicht mitten im Wert umbrechen
   const s = seen[k];
   const title = d.title || d.name || "";
   const imgs = imagesCache.get(k);
@@ -15114,6 +15114,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.53": ["Im Titel-Fenster steht bei Miniserien jetzt „Miniserie“ statt „1 Staffel“", "„FSK 16“ und „10 Folgen“ brechen nicht mehr mitten im Wert um"],
   "4.52": ["🏷 Merkmal-Suche: „Elefant“ oder „spielt in Island“ ins Suchfeld tippen und den Vorschlag antippen",
            "✓ einmal = mit, ✕ zweimal = ohne. Mehrere Merkmale lassen sich verbinden, auch mit Kategorie, FSK und Diensten",
            "🏆 „Oscar 2024“ tippen zeigt die Gewinner des Jahres", "🤏 Neue Kategorie: Miniserie"],

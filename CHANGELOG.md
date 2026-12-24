@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.53 – Miniserie im Titel-Fenster
+- Bei Miniserien steht oben „Miniserie“ statt „1 Staffel“.
+- „FSK 16“, „10 Folgen“ und „136 Min.“ werden nicht mehr in der Mitte umgebrochen.
+- Merkmal-Suche: Winzige Vorschläge blitzen beim Tippen nicht mehr kurz auf.
+
 ## v4.52 – Merkmal-Suche
 - **🏷 Merkmale direkt im Suchfeld:** „Elefant“, „spielt in Island“, „gedreht in Berlin“. Unter dem Feld erscheinen nur Merkmale, die es wirklich gibt, mit Anzahl der Titel.
 - Antippen: einmal = mit (grün), zweimal = ohne (rot), dreimal = weg. Mehrere lassen sich verbinden, dazu gelten Kategorie, Jahr, FSK, Sortierung und deine Dienste wie gewohnt.
