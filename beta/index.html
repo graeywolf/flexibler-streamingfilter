@@ -934,7 +934,7 @@
   .fx-flow .impbar div:not([style*="100%"]) { background: linear-gradient(100deg, var(--accent) 38%, #fffc 50%, var(--accent) 62%) 0 0/220px 100% repeat-x; animation: impg 1.3s linear infinite; } @keyframes impg { to { background-position: 220px 0; } } .progbar.flw { position: relative; overflow: visible; background: none; } .progbar.flw > div { opacity: 0; } .progbar.flw canvas { position: absolute; left: 0; top: -9px; width: 100%; height: 24px; pointer-events: none; }
   .career circle, .epcurve circle { transform-box: fill-box; transform-origin: 50% 50%; } .cols .c .bar { transform-origin: 50% 100%; }
   .fx-sw label.tog input[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; flex: none; width: 34px; height: 20px; margin: 0 2px 0 0; border: 0; border-radius: 99px; background: #3a3f4d; transition: background .3s; cursor: pointer; } .fx-sw label.tog input[type=checkbox]::before { content: ""; position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform .42s cubic-bezier(.4, 1.7, .5, 1), width .18s; } .fx-sw label.tog input[type=checkbox]:active::before { width: 20px; } .fx-sw label.tog input[type=checkbox]:checked { background: var(--accent); } .fx-sw label.tog input[type=checkbox]:checked::before { transform: translateX(14px); } .fx-sw label.tog input[type=checkbox]:checked:active::before { transform: translateX(10px); }
-  .wk { display: inline-block; } .fx-sw .wk { transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw .tog:has(input:checked) .wk { transform: rotate(360deg); } .rm.fx-sw .wk { transition: none; }
+  .wk { display: inline-block; } .fx-sw .wk { transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw .tog:has(input:checked) .wk { transform: rotate(360deg); } .rm.fx-sw .wk { transition: none; } .tog:has(input:checked) .wk { width: 1.45em; height: 1.45em; line-height: 1.45em; margin: -.2em 0; text-align: center; background: #10131a; border-radius: 50%; } .fx-sw label.tog input[type=checkbox][data-e="🌐"]:checked { background: #10131a; box-shadow: inset 0 0 0 2px var(--accent); }
   .fx-sw label.tog input[data-e] { width: 60px; height: 27px; } .fx-sw label.tog input[data-e]::before, .fx-sw label.tog input[data-e]:active::before { content: attr(data-e); width: 23px; height: 23px; background: none; font-size: 20px; line-height: 23px; text-align: center; transition: transform .85s cubic-bezier(.3, 1.25, .5, 1); } .fx-sw label.tog input[data-e]:checked { background: color-mix(in srgb, var(--accent) 55%, #3a3f4d); } .fx-sw label.tog input[data-e]:checked::before, .fx-sw label.tog input[data-e]:checked:active::before { transform: translateX(33px) rotate(360deg); } .fx-sw label.tog input[data-e="🙈"]:checked::before { content: "🐵"; } .fx-sw label.tog input[data-e] + .eg { display: none; }
   .fx-sw label.tog input.swin[data-e]::before { animation: swon .85s linear; } .fx-sw label.tog input.swin[data-e]:not(:checked)::before { animation-name: swoff; } .fx-sw label.tog input.swin[data-e="🙈"]::before { animation: swon .85s linear, affe .85s; } .fx-sw label.tog input.swin[data-e="🙈"]:not(:checked)::before { animation: swoff .85s linear, affe2 .85s; }
   @keyframes swon { 0% { transform: none; animation-timing-function: cubic-bezier(.45, 0, .6, 1); } 62% { transform: translateX(35px) rotate(382deg); animation-timing-function: ease-in-out; } 82% { transform: translateX(32px) rotate(349deg); animation-timing-function: ease-in-out; } 100% { transform: translateX(33px) rotate(360deg); } }
@@ -1070,6 +1070,10 @@
   .ftg { margin-top: 12px; } .ftg:first-child { margin-top: 0; } .ftg h4 { margin: 0 0 6px; font-size: 13px; } .ftg h4 .note { font-weight: 400; } .ftg .chips { gap: 6px; padding: 0; } .ftg .chips button { max-width: 100%; white-space: normal; text-align: left; } .ftg .ftm { border-style: dashed; }
   .ftl { display: grid; gap: 6px; } .ftl button { text-align: left; padding: 8px 10px; min-width: 0; } .ftl b, .ftl small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ftl small { color: var(--muted); font-weight: 400; } .ftl button.on small { color: inherit; opacity: .8; }
   .ftres { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); scroll-margin-top: 60px; } .ftb .btnrow { margin-top: 8px; }
+  .keyfehlt { display: none; } .nokey .keyfehlt { display: inline; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: #ff5d5d; color: #1a0505; font-size: 12px; font-weight: 700; } .nokey #secKey { border: 2px solid #ff5d5d; } #secKey { scroll-margin-top: 62px; }
+  .nokey #btnSettings { position: relative; border-color: #ff5d5d; box-shadow: 0 0 0 2px #ff5d5d; animation: nokp 1.1s ease-out 1s 3; } .nokey #btnSettings::after { content: "!"; position: absolute; top: -6px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: #ff5d5d; color: #1a0505; font: 800 13px/18px system-ui; text-align: center; } @keyframes nokp { 0% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 2px #ff5d5d99; } 100% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 16px #ff5d5d00; } } .rm.nokey #btnSettings { animation: none; }
+  .nokeyc { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 14px 16px; border: 2px solid #ff5d5d; border-radius: 16px; background: #ff5d5d1c; color: var(--text); font-size: 15px; line-height: 1.45; white-space: normal; } .nokeyc b { display: block; font-size: 17px; margin-bottom: 3px; } .nokeyc i { display: block; font-style: normal; font-weight: 700; color: #ff8d8d; margin-top: 8px; }
+  .keywhy { margin: 12px 0 4px; padding: 10px 12px; border-left: 4px solid #ff5d5d; border-radius: 8px; background: #ff5d5d1c; font-size: 14px; line-height: 1.45; } .keysteps { margin: 10px 0; padding-left: 22px; font-size: 14px; line-height: 1.45; } .keysteps li { margin-bottom: 12px; } .keylink { display: block; width: max-content; max-width: 100%; margin: 7px 0 4px; padding: 10px 16px; border-radius: 99px; background: var(--accent); color: #0b1220; font-weight: 700; text-decoration: none; } .keytwo { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.6; } .keymsg.good { color: #5bd28a; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1690,7 +1694,7 @@
       </select>
       <button class="cyc" id="optNum" title="Zahlen-Filter" data-help="Zahlen-Filter: Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=). Antippen öffnet die Auswahl.">★ alle</button>
       <button class="cyc" id="optFsk" title="Altersfreigabe: antippen = Stufe, lange drücken = genau / bis / ab"></button>
-      <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> <span class="wk">🌍</span> Alle</label>
+      <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> <span class="wk">🌐</span> Alle</label>
       <button class="icon push" id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
     </div>
     <div class="chips" id="cats"></div>
@@ -1713,7 +1717,7 @@
       <button id="studioSolar" hidden data-help="Sonnensystem: alle bekannten Titel des Studios an Fäden um die Sonne – gruppierbar nach Genre, Jahrzehnt, Regie …">🌞</button>
       <button id="studioPin" hidden data-help="Anpinnen: Das Studio steht dann oben in der Studio-Übersicht.">📌</button>
       <button id="studioFollow" hidden data-help="Folgen: Neue Titel dieses Studios auf deinen Diensten erscheinen unter 🔔.">☆ Folgen</button>
-      <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌍 Alle</label>
+      <label class="tog" id="moreMineWrap" hidden data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" id="moreMine"> 🌐 Alle</label>
       <input id="studioSearch" type="search" placeholder="Studio oder Sender suchen …" hidden>
       <button class="icon push" id="btnLayoutMore" data-help="Ansicht umschalten: Kacheln oder Liste.">☰</button>
     </div>
@@ -1975,7 +1979,7 @@
     </details>
     <details class="sgrp" id="grpKey"><summary><span>🔑 Zugänge<small>TMDB, TMDB-Konto, IMDb &amp; Rotten Tomatoes</small></span></summary>
     <details class="sset" id="secApi"><summary>🔌 Schnittstellen auf einen Blick</summary><div id="apiBox"></div></details>
-    <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel</summary>
+    <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel <span class="keyfehlt">fehlt noch</span></summary>
       <div class="keysaved" id="keySaved" hidden>✅ Gespeichert <code id="keyMask"></code> <button class="small" id="keyChange">Ändern</button></div>
       <div id="keyEdit">
         <div class="row">
@@ -1983,14 +1987,15 @@
           <button id="keyToggle" title="Anzeigen/Verbergen">👁</button>
         </div>
         <button id="keySave" class="on keygo">Prüfen &amp; übernehmen</button><span class="keymsg" id="keyMsg" role="status"></span>
-        <div class="help">
-          Der Schlüssel wird nur in diesem Browser gespeichert, nicht in der Datei.
-          <ol>
-            <li>Konto anlegen auf <a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">themoviedb.org</a>, E-Mail bestätigen.</li>
-            <li>Einstellungen → <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">API</a> → Schlüssel beantragen, „persönlich/privat“ wählen.</li>
-            <li>Den „API-Schlüssel“ (oder den langen „Lesezugriffs-Token“) kopieren und hier einfügen.</li>
-          </ol>
-        </div>
+        <div class="keywhy"><b>❗ Ohne diesen Schlüssel kann die App keine Filme und Serien laden.</b> Er ist kostenlos und sehr einfach einzurichten, ungefähr 5 Minuten, nur einmal.</div>
+        <ol class="keysteps">
+          <li><b>Konto anlegen.</b> TMDB ist die Film-Datenbank, aus der alles kommt.<a class="keylink" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">1. TMDB-Konto anlegen ↗</a></li>
+          <li><b>E-Mail bestätigen.</b> TMDB schickt dir eine Mail, dort den Link antippen. Danach hierher zurück.</li>
+          <li><b>Schlüssel beantragen.</b> Eingeloggt diese Seite öffnen und den Zweck „persönlich/privat“ wählen. Fragt TMDB nach der App, reicht z. B. „Mein Streamingfilter, nur für mich“.<a class="keylink" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">2. Schlüssel beantragen ↗</a><span class="note">📱 Die Seite ist nicht fürs Handy gemacht. Klemmt etwas: im Browser-Menü „Desktopwebsite“ einschalten oder am Computer machen.</span></li>
+          <li><b>Kopieren und oben einfügen</b>, dann „Prüfen &amp; übernehmen“. Fertig!</li>
+        </ol>
+        <div class="keytwo"><b>Dort stehen zwei. Welcher ist richtig?</b> Beide gehen, nimm einfach einen:<br>• <b>API-Schlüssel</b> (API Key): kurz, 32 Zeichen<br>• <b>Lesezugriffs-Token</b> (API Read Access Token): sehr lang, beginnt mit <code>eyJ</code></div>
+        <div class="help">🔒 Der Schlüssel bleibt nur in diesem Browser.</div>
       </div>
     </details>
     <details class="sset" id="secSync"><summary>🔄 TMDB-Konto abgleichen <span class="note" id="syncHead">(optional)</span></summary>
@@ -2453,7 +2458,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.46";
+const VERSION = "4.47";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2584,17 +2589,26 @@ const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.f
 const when = iso => { const n = daysUntil(iso); return n === 0 ? "heute" : n === 1 ? "morgen" : n > 0 ? `in ${n} Tagen` : `vor ${-n} Tagen`; };
 
 function setStatus(text, isErr = false, hint = "") {
+  if (text === NOKEY_TXT) return noKeyStatus();
   const el = $("#status");
   el.innerHTML = esc(text) + (hint ? `<span class="hint">${esc(hint)}</span>` : "");
-  el.classList.toggle("err", isErr); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
+  el.classList.toggle("err", isErr); if (isErr && /abgelehnt/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-setkey="1">🔑 Schlüssel prüfen</button>'); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
 }
 async function again() {   // nach einem Netzfehler: fehlende Startdaten nachholen, dann die Ansicht neu laden
   if (!getKey() || !$("#status").classList.contains("err")) return; setStatus("Lade …");
   try { if (!state.groups?.length) await bootData(); renderNav(); loadView(true); } catch (e) { setStatus(errorText(e), true); }
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-again]")) again(); }); addEventListener("online", () => setTimeout(again, 800));
+const NOKEY_TXT = "Noch kein TMDB-Schlüssel eingetragen – hier tippen zum Einrichten.";
+// 🔑 Ohne Schlüssel: rotes ⚙, rotes Feld in den Einstellungen und auf jeder Seite ein Hinweis, der direkt hinführt
+const keyMark = () => document.body.classList.toggle("nokey", !getKey());
+function noKeyStatus() { keyMark(); const el = $("#status"); el.classList.remove("err"); el.innerHTML = `<button class="nokeyc" data-setkey="1"><b>🔑 Nur noch ein Schritt</b>Es fehlt der kostenlose TMDB-Schlüssel. Ohne ihn können keine Filme und Serien geladen werden.<i>Hier tippen zum Einrichten ›</i></button>`; }
+document.addEventListener("click", e => {
+  const t = e.target; if (t.closest("[data-setkey]")) { openSettings("#secKey"); return; }
+  if (!getKey() && !t.closest("button, a, input, select") && t.textContent.length < 200 && t.textContent.includes(NOKEY_TXT)) openSettings("#secKey");   // derselbe Hinweis in Fenstern
+});
 function errorText(e) {
-  if (e.message === "NOKEY") return "Noch kein TMDB-Schlüssel eingetragen – oben auf ⚙ tippen.";
+  if (e.message === "NOKEY") return NOKEY_TXT;
   if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
   if (e.message === "HTTP 429") return "TMDB bremst gerade, zu viele Anfragen auf einmal. In einer Minute klappt es wieder.";
   if (/^HTTP 5/.test(e.message)) return "TMDB hat gerade eine Störung. Versuch es gleich nochmal.";
@@ -5004,9 +5018,9 @@ async function showRecs() {
   if (detailKey !== k) return;
   box._k = k;
   const all = !!state.opts.recAll, base = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => !seen[keyOf(r.it.type, r.it.id)]);
-  const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌍 Alle = auch fremde (abgedunkelt, hinten)
+  const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌐 Alle = auch fremde (abgedunkelt, hinten)
   const nOther = base.length - base.filter(r => mineOf(r.info).length).length;
-  const tog = `<label class="tog" data-help="Auch ähnliche Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt) – wird gemerkt"><input type="checkbox" data-recall ${all ? "checked" : ""}> 🌍 Alle${!all && nOther ? ` (+${nOther})` : ""}</label>`;
+  const tog = `<label class="tog" data-help="Auch ähnliche Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt) – wird gemerkt"><input type="checkbox" data-recall ${all ? "checked" : ""}> 🌐 Alle${!all && nOther ? ` (+${nOther})` : ""}</label>`;
   box.innerHTML = `<div class="btnrow">${tog}</div>` + (rows.length
     ? `<div class="grid mini">${rows.map(r => cardHTML(r.it, r.info)).join("")}</div>`
     : `<div class='help'>Keine ähnlichen Titel ${all ? "gefunden" : "auf deinen Diensten gefunden"}.</div>`);
@@ -6698,7 +6712,7 @@ function renderPerson() {
         ${p.imdb_id || (state.opts.devWd && p.external_ids?.wikidata_id) ? `<div class="links">${p.imdb_id ? `<a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>${state.opts.devWd && p.external_ids?.wikidata_id ? `<a href="https://www.wikidata.org/wiki/${esc(p.external_ids.wikidata_id)}" target="_blank" rel="noopener" title="Bei Wikidata öffnen">Wikidata</a>` : ""}</div>` : ""}
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="filters">
-      <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌍 Alle</label>
+      <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
       <label class="tog" data-help="Titel ausblenden, die du schon gesehen hast – gilt für alle Personen"><input type="checkbox" data-cact="unseentoggle" ${unseen ? "checked" : ""}> 🙈 nur Ungesehene</label>
       <button class="small ${follows.persons[p.id] ? "on" : ""}" data-cact="follow">${follows.persons[p.id] ? "⭐ Gefolgt" : "☆ Folgen"}</button>
       <button class="small" data-cact="sort">${sort === "pop" ? "Sortierung: beliebt" : "Sortierung: neueste"}</button>
@@ -7597,7 +7611,7 @@ function jwNewUrl(name) {
 }
 function loadView(reset = true) {
   if (state.view !== "watch" && state.view !== "seen") GRID_VIEW = "";   // 4.15: andere Ansicht füllt #grid
-  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); $("#grid").innerHTML = ""; return; }
+  if (!getKey()) { state.run++; noKeyStatus(); $("#grid").innerHTML = ""; return; }
   if (reset) renderHomeNext();
   if (reset && state.view === "discover" && !state.query) gfxLine();
   if (state.view === "discover") return state.query ? loadSearch(reset) : loadDiscover(reset);
@@ -9238,7 +9252,7 @@ function exRenderForm() {
     <h4>Channels <small>Gruppe antippen = alle drin, ▾ = einzeln wählen</small></h4>
     <div class="exgroups">${groupsHTML || `<span class="note">Anbieterliste lädt …</span>`}</div>
     ${EX.ch.length && (EX.kw.length || EX.topics.length) ? `<div class="exrow"><span class="note">Channels und Schlagwörter/Themen:</span> ${seg("mode", EX.mode, [["or", "ODER (eins reicht)"], ["and", "UND (beides)"]])}</div>` : ""}
-    <div class="exrow"><span class="note">Sonst suchen in:</span> ${seg("where", forced ? "all" : EX.where, [["all", "🌍 überall"], ["mine", "nur meine Dienste"]])}${forced ? ` <span class="note">(bei „kein Abo“ immer überall)</span>` : ""}</div>
+    <div class="exrow"><span class="note">Sonst suchen in:</span> ${seg("where", forced ? "all" : EX.where, [["all", "🌐 überall"], ["mine", "nur meine Dienste"]])}${forced ? ` <span class="note">(bei „kein Abo“ immer überall)</span>` : ""}</div>
     <h4>Laufzeit</h4>
     <div class="exrow exrt"><input type="range" id="exRt" min="0" max="180" step="5" value="${EX.rt}"><b id="exRtL">${EX.rt ? `max. ${EX.rt} Min.` : "egal"}</b>
       <label class="tog"><input type="checkbox" id="exRtC"${EX.rtCheck ? " checked" : ""}> Länge prüfen</label></div>
@@ -9839,7 +9853,7 @@ function openStrm() {
   $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmWay(!!state.opts.strmFly && !isRM()); strmMore(); iris($("#strmDlg"));
 }
 async function strmMore() {
-  if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected.length; let got = [];
+  if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected?.length; let got = [];
   try {
     for (let n = 0; n < 5 && got.length < 6; n++) {
       const t = Math.random() < .62 ? "movie" : "tv", key = t + mine, max = Math.min(60, ST.pages[key] || 1), page = 1 + Math.floor(Math.random() * max);
@@ -11097,7 +11111,7 @@ function renderNight(results) {
     <div class="nopts"><input id="nName" value="${esc(night.name)}" style="flex:1;min-width:120px" placeholder="Name der Runde">
       <div class="seg">${[["movie", "Film"], ["tv", "Serie"]].map(([k, l]) => `<button class="small ${night.type === k ? "on" : ""}" data-nt="${k}">${l}</button>`).join("")}</div></div>
     <div class="nopts">${night.type === "movie" ? `<label class="tog"><input type="checkbox" id="nShort" ${night.short ? "checked" : ""}> ≤ 2 Std.</label>` : ""}
-      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌍 auch außerhalb meiner Dienste</label></div>
+      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌐 auch außerhalb meiner Dienste</label></div>
     ${night.people.map((p, i) => {
       const n = p.like.length + p.actors.length;
       return `<div class="nperson" data-pi="${i}">
@@ -11218,7 +11232,7 @@ async function findNight(more) {
     const noNew = more && keep.length <= (st.shown || 0); st.shown = keep.length;
     if (noNew) toast("Keine weiteren Treffer – das sind alle, die TMDB dafür kennt.");
     const card = o => cardHTML(o.it, o.info, `<div class="nwhy">${o.r.why.map(w => w.ok ? `${esc(w.p)}: <b>${esc(w.txt)} ✓</b>` : `${esc(w.p)}: –`).join(" · ")}</div>`);
-    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌍 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
+    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌐 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
       : `${A.length ? `<h3>✓ Passt für alle ${people.length} <span class="note">(${A.length})</span></h3><div class="grid mini">${A.map(card).join("")}</div>` : `<div class="help">Nichts passt für wirklich alle – aber fast:</div>`}
          ${M.length ? `<h3>Passt für ${people.length - 1} von ${people.length} <span class="note">(${M.length})</span></h3><div class="grid mini">${M.map(card).join("")}</div>` : ""}
          ${noNew ? `<div class="help" style="text-align:center;margin-top:10px">Das sind alle Treffer.</div>` : `<button class="small" data-nmore style="width:100%;margin-top:10px">⬇ Mehr suchen</button>`}`);
@@ -12207,7 +12221,7 @@ function openCompass() {
 function renderCompass() {
   const c = comp, P = c.pt;
   $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
-      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌍 alle Dienste</label></div>
+      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌐 alle Dienste</label></div>
     <div class="compass" id="compField">
       <span class="cax t">spannend</span><span class="cax b">ruhig</span><span class="cax l">leicht</span><span class="cax r">schwer</span>
       ${MOOD_Q.map(([e, n, x, y]) => `<span class="cq" style="left:${(x + 1) * 50}%;top:${(1 - y) * 50}%">${e}<small>${n}</small></span>`).join("")}
@@ -12273,7 +12287,7 @@ function drawCompRes() {
   // Punkte im Feld: leicht gestreut, damit gleiche Genre-Mischungen nicht aufeinander liegen
   $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
     return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
-  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌍 alle Dienste oder einen anderen Punkt.</div>`;
+  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
   compMove();
 }
 (() => {
@@ -13058,7 +13072,7 @@ function labText(el) {
 const labTxt = l => l.textContent.replace(/\s*\(\+\d+\)/, "").trim();   // „Alle (+7)“ und „Alle“ sind derselbe Schalter
 function labTog(l) {
   const i = l.querySelector("input[type=checkbox]"); if (!i || l.closest("#settings, .frow")) return;
-  const n = i.nextSibling; if (!i.dataset.e && n?.nodeType === 3) { const m = /^\s*(🌍|🙈)\s*/u.exec(n.data); if (m) { i.dataset.e = m[1]; const s = document.createElement("span"); s.className = "eg"; s.textContent = m[0]; n.data = n.data.slice(m[0].length); n.before(s); } }
+  const n = i.nextSibling; if (!i.dataset.e && n?.nodeType === 3) { const m = /^\s*(🌐|🙈)\s*/u.exec(n.data); if (m) { i.dataset.e = m[1]; const s = document.createElement("span"); s.className = "eg"; s.textContent = m[0]; n.data = n.data.slice(m[0].length); n.before(s); } }
   if (LAB_T.sw && Date.now() - LAB_T.swT < 900 && LAB_T.sw === labTxt(l) && i !== LAB_T.el) { i.classList.add("swin"); LAB_T.sw = ""; }
 }
 // click statt change: manche Listen zeichnen schon beim Klick neu, dann käme change zu spät
@@ -14336,7 +14350,7 @@ function stdTools() {
   const S = stdS; if (!S) return;
   const s = S.s, pin = studios.some(x => x.kind === s.kind && x.id === s.id), fol = follows.studios[s.kind + ":" + s.id];
   $("#stdTools").innerHTML = `<button class="icon" data-std="solar" title="Sonnensystem">${wz(0)}</button><button class="icon ${pin ? "on" : ""}" data-std="pin" title="Anpinnen">📌</button>`;
-  $("#stdChips").innerHTML = `<button class="small ${fol ? "on" : ""}" data-std="follow">${fol ? "⭐ Gefolgt" : "☆ Folgen"}</button><button class="small ${S.mine ? "" : "on"}" data-std="mine">🌍 Alle</button>`;
+  $("#stdChips").innerHTML = `<button class="small ${fol ? "on" : ""}" data-std="follow">${fol ? "⭐ Gefolgt" : "☆ Folgen"}</button><button class="small ${S.mine ? "" : "on"}" data-std="mine">🌐 Alle</button>`;
 }
 function openStudioDlg(s) {
   stdS = { s, page: 0, mine: state.opts.moreMine !== false, run: (stdS?.run || 0) + 1, keys: new Set() };
@@ -14363,7 +14377,7 @@ async function stdMore() {
     $("#stdGrid").insertAdjacentHTML("beforeend", items.map((it, i) => cardHTML(it, infos[i])).join(""));
     const more = res.some(({ r }) => r.page < r.total_pages);
     $("#stdMore").hidden = !more;
-    $("#stdStatus").textContent = S.keys.size ? `${S.keys.size} Titel · ${S.mine ? "nur auf deinen Diensten" : "alle Anbieter"}` : (S.mine ? "Auf deinen Diensten gerade nichts – tipp auf 🌍 Alle." : "Keine Titel gefunden.");
+    $("#stdStatus").textContent = S.keys.size ? `${S.keys.size} Titel · ${S.mine ? "nur auf deinen Diensten" : "alle Anbieter"}` : (S.mine ? "Auf deinen Diensten gerade nichts – tipp auf 🌐 Alle." : "Keine Titel gefunden.");
   } catch (e) { $("#stdStatus").textContent = errorText(e); }
 }
 $("#stdMore").addEventListener("click", stdMore);
@@ -14767,10 +14781,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.47": ["🔑 Neue Einrichtung: Fehlt der TMDB-Schlüssel, führt alles direkt dorthin, mit kurzer Anleitung"],
   "4.46": ["🛡 Inhalts-Ampel für Eltern: ein grünes, gelbes oder rotes Gesicht im Titel-Fenster, Einzelheiten erst beim Antippen",
            "Locker, Mittel, Streng oder jedes Thema einzeln: ⚙ → 👆 Bedienung → Inhalts-Ampel",
            "🔌 Neu unter ⚙ → 🔑 Zugänge: welche Daten woher kommen und was sie kosten",
-           "🌍 Überall dieselbe Weltkugel. Sie rollt jetzt auch bei „Ähnliche Titel“"],
+           "🌐 Überall dieselbe blaue Weltkugel. Sie rollt jetzt auch bei „Ähnliche Titel“"],
   "4.45": ["🏷 Was kommt darin vor? Ganz unten im Titel-Fenster aufklappen: Themen, Stimmung, Schauplätze und mehr",
            "Merkmal antippen zeigt andere Filme und Serien, die es auch haben. Mehrere lassen sich verbinden",
            "📋 Dazu Listen anderer Nutzer, in denen der Titel steht"],
@@ -15757,7 +15772,7 @@ function openHelp() {
       <b>☰ ▦</b><span>Liste oder Kacheln</span>
       <b>📅 ★</b><span>Zeitraum und Mindestbewertung</span>
       <b>FSK</b><span>Altersfreigabe für Filme &amp; Serien durchschalten: 0 · 6 · 12 · 16 · 18. Lange drücken: genau diese Stufe (Standard), bis oder ab</span>
-      <b>🌍</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
+      <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
       <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
       <b>📋</b><span>im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel</span>
       <b>direkt / JustWatch</b><span>unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort, „JustWatch“ zeigt erst die Liste „Wo ansehen“ – dort aufs Logo tippen</span>
@@ -15988,6 +16003,7 @@ function renderProviderList() {
 }
 const mask = k => (k ? "••••" + k.slice(-4) : "");
 function renderKeyState() {
+  keyMark();
   const k = getKey(), o = getOmdb();
   $("#keySaved").hidden = !k; $("#keyEdit").hidden = !!k; $("#keyMask").textContent = mask(k);
   $("#omdbSaved").hidden = !o; $("#omdbEdit").hidden = !!o; $("#omdbMask").textContent = mask(o);
@@ -16121,9 +16137,9 @@ async function openSettings(section) {
   const noKey = !getKey();
   $("#setQ").value = ""; setSearch(); renderMode(); $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
   $$("#settings details.sset, #settings details.sgrp").forEach(d => (d.open = false));
-  $("#secKey").open = $("#grpKey").open = noKey;
-  $("#secProv").open = noKey || !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
-  if (typeof section !== "string") section = null;
+  $("#secKey").open = $("#grpKey").open = noKey; keyMark();
+  $("#secProv").open = !noKey && !(state.selected || []).length; if ($("#secProv").open) $("#grpServ").open = true;
+  if (typeof section !== "string") section = noKey ? "#secKey" : null;   // ohne Schlüssel immer direkt dorthin
   if (section && $(section)) { $(section).open = true; const g = $(section).closest(".sgrp"); if (g) g.open = true; }
   $("#settings").showModal();
   if (section && $(section)) setTimeout(() => $(section).scrollIntoView({ block: "start" }), 50);
@@ -16196,10 +16212,10 @@ $("#provList").addEventListener("change", e => {
 });
 // 👋 Erster Start: unten „Fertig, los geht’s“, bis einmal Dienste gewählt sind
 function setupRow() {
-  const neu = !localStorage.getItem("sb_setupdone"), ok = !!getKey() && !!state.selected?.length; $("#setupRow").hidden = !neu; $("#setupDone").disabled = !ok;
-  $("#setupDone").textContent = ok ? "Fertig, los geht’s" : getKey() ? "Noch einen Dienst anhaken" : "Zuerst den Schlüssel eintragen";
+  const neu = !localStorage.getItem("sb_setupdone"), ok = !!getKey() && !!state.selected?.length; $("#setupRow").hidden = !neu; $("#setupDone").disabled = !!getKey() && !ok;
+  $("#setupDone").textContent = ok ? "Fertig, los geht’s" : getKey() ? "Noch einen Dienst anhaken" : "🔑 Zuerst den Schlüssel eintragen";
 }
-$("#setupDone").addEventListener("click", () => $("#settings").close());
+$("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
 $("#settings").addEventListener("close", () => {
   const first = !localStorage.getItem("sb_setupdone") && !!getKey() && !!state.selected?.length; if (first) localStorage.setItem("sb_setupdone", "1");
   if (provDirty || first) { provDirty = false; renderNav(); loadView(true); }
@@ -16215,7 +16231,7 @@ async function keyTest(kind, k) {
 }
 async function keyApply(kind) {
   const T = kind === "tmdb", inp = $(T ? "#keyInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : "#omdbSave"), k = inp.value.trim(), old = T ? getKey() : getOmdb();
-  const say = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
+  const say = (t, bad) => { msg.textContent = t; msg.classList.remove("good"); msg.classList.toggle("bad", !!bad); };
   if (btn.disabled) return;
   if (!k && !old) return say("Erst einen Schlüssel einfügen", true);
   if (k === old) { renderKeyState(); return; }
@@ -16234,6 +16250,12 @@ async function keyApply(kind) {
   if (!localStorage.getItem("sb_setupdone") && state.groups.length) { $("#grpServ").open = $("#secProv").open = true; $("#provHint").hidden = false; $("#provHint").textContent = `Jetzt die Dienste anhaken, die du hast. Jeder Haken gilt sofort.${state.selected?.length ? ` Schon angehakt: ${namesOf(state.selected)}.` : ""}`; $("#secProv").scrollIntoView({ block: "start" }); }
 }
 for (const [kind, i, b] of [["tmdb", "#keyInput", "#keySave"], ["omdb", "#omdbInput", "#omdbSave"]]) { $(b).addEventListener("click", () => keyApply(kind)); $(i).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keyApply(kind); } }); }
+
+// Beim Einfügen sagen, was erkannt wurde – geprüft wird erst mit dem Knopf
+$("#keyInput").addEventListener("input", () => {
+  const k = $("#keyInput").value.trim(), art = /^eyJ[\w.-]{90,}$/.test(k) ? "Lesezugriffs-Token" : /^[0-9a-f]{32}$/i.test(k) ? "API-Schlüssel" : "", m = $("#keyMsg");
+  m.classList.remove("bad"); m.classList.toggle("good", !!art); m.textContent = !k ? "" : art ? `✓ ${art} erkannt, jetzt prüfen` : "Noch nicht vollständig?";
+});
 
 // ================= Start =================
 // 📱 Kurzbefehle (App-Symbol lange drücken): ?go=… aus dem Manifest
@@ -16295,7 +16317,7 @@ function runShortcut() {
   try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("sb_lastver");
   localStorage.setItem("sb_lastver", VERSION);
-  if (!getKey()) { setStatus(errorText(new Error("NOKEY")), true); if (!lastVer) showWelcome(); else openSettings(); return; }
+  if (!getKey()) { noKeyStatus(); if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
   if (!goDlg && bare && lastVer === VERSION && gladeDue() && !topDialog()) openGlade();
   try { await Promise.all([bootData(), Promise.race([provLoad(), new Promise(r => setTimeout(r, 400))])]); } catch (e) { setStatus(errorText(e), true); return; }
