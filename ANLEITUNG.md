@@ -65,6 +65,10 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 👀 Bekannte Gesichter | Sammelkarten-Sortierung: wen du am längsten auf dem Bildschirm hattest |
 | 🌠 Universum | Im Titel-Fenster: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
 | 🛡 Inhalts-Ampel | Gesicht unter den Knöpfen im Titel-Fenster: 🟢 nichts Auffälliges eingetragen, 🟡 ein Blick lohnt sich, 🔴 bitte vorher anschauen, ⚪ zu wenig Angaben. Antippen zeigt warum. Einstellen: ⚙ → 👆 Bedienung → Inhalts-Ampel. Grün ist keine Garantie |
+| 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
+| 📖 Nach dem Buch … | Unter den Diensten: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
+| ▶ Trailer | Unter dem Video: Staffel wählen, andere Trailer und „Hinter den Kulissen“ |
+| 💬 Meinungen · ℹ️ Mehr zum Titel | Weit unten im Titel-Fenster aufklappen |
 | 🏷 Was kommt darin vor? | Ganz unten im Titel-Fenster aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
 | 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |

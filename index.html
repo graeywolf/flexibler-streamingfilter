@@ -1074,6 +1074,16 @@
   .nokeyc { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 14px 16px; border: 2px solid #ff5d5d; border-radius: 16px; background: #ff5d5d1c; color: var(--text); font-size: 15px; line-height: 1.45; white-space: normal; } .nokeyc b { display: block; font-size: 17px; margin-bottom: 3px; } .nokeyc i { display: block; font-style: normal; font-weight: 700; color: #ff8d8d; margin-top: 8px; }
   .keywhy { margin: 12px 0 4px; padding: 10px 12px; border-left: 4px solid #ff5d5d; border-radius: 8px; background: #ff5d5d1c; font-size: 14px; line-height: 1.45; } .keysteps { margin: 10px 0; padding-left: 22px; font-size: 14px; line-height: 1.45; } .keysteps li { margin-bottom: 12px; } .keylink { display: block; width: max-content; max-width: 100%; margin: 7px 0 4px; padding: 10px 16px; border-radius: 99px; background: var(--accent); color: #0b1220; font-weight: 700; text-decoration: none; } .keytwo { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; line-height: 1.6; } .keymsg.good { color: #5bd28a; }
   #settings .dlg { position: relative; } .sback { position: absolute; top: 14px; right: 16px; display: flex; gap: 6px; z-index: 1; } .sback button { min-width: 42px; height: 40px; padding: 0 11px; font-size: 16px; } .sback button:disabled { opacity: .4; } #setDef { margin: 14px 0 2px; text-align: center; }
+  /* v4.51 Mehr zum Titel */
+  .detail .ratings.voll { height: auto; }
+  .detail .ratings .bech { font-weight: 700; cursor: pointer; } .bech i { font-style: normal; margin-left: 3px; } .bech.b1 i { color: #5bd28a; } .bech.b0 i { color: #ff9d6b; } .bech.b2 i { color: #ffc94d; }
+  .vlb { margin: 2px 0 10px; font-size: 13.5px; } .vlb ol { list-style: none; margin: 6px 0; padding: 0; } .vlb li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 7px 8px; border-top: 1px solid var(--line); align-items: baseline; }
+  .vlb li b.n { color: var(--muted); font-weight: 600; text-align: right; } .vlb li small { color: var(--muted); } .vlb li.here { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 8px; } .vlb li a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } .vlb li.bald { opacity: .7; }
+  .mxl { display: grid; gap: 9px; margin: 9px 0 4px; font-size: 14px; } .mxl > div > b { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; } .mxl a { color: var(--accent); } .mxl .ttl { display: grid; gap: 3px; margin-top: 3px; }
+  .rvw { border-top: 1px solid var(--line); padding: 10px 0; font-size: 14px; line-height: 1.5; } .rvw:first-child { border-top: 0; } .rvw .rh { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12.5px; } .rvw p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; cursor: pointer; } .rvw p.zu { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .trw { margin: 6px 0; } .trw .chips { margin-top: 5px; } .trw .note { display: block; margin-top: 7px; }
+  .psoc summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 0; } .psoc .links { margin-top: 2px; }
+  .geldz { font-size: 13.5px; margin: 0 0 8px; color: var(--muted); } .geldz b { color: var(--text, inherit); }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1874,6 +1884,11 @@
       <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
       <label class="tog"><input type="checkbox" id="optDeStart"> 🇩🇪 Deutscher Kinostart bei älteren Filmen <span class="note">(Standard: aus)</span></label>
       <label class="tog"><input type="checkbox" id="optFeat"> 🏷 „Was kommt darin vor?“ ganz unten zeigen</label>
+      <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
+      <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
+      <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
+      <label class="tog"><input type="checkbox" id="optRev"> 💬 Meinungen von Zuschauern <span class="note">(zugeklappt, können Spoiler enthalten)</span></label>
+      <label class="tog"><input type="checkbox" id="optMx"> ℹ️ „Mehr zum Titel“: Kosten, Titel in anderen Ländern, Webseite</label>
       <label class="tog"><input type="checkbox" id="optEndAt"> „fertig um 22:47“ neben der Laufzeit <span class="note">(Standard: aus)</span></label>
       <div style="margin-top:10px"><b>Knöpfe im Titel- und Personen-Fenster</b></div>
       <div class="help" data-ex="set">Antippen blendet einen Knopf aus oder ein. Blau = sichtbar.</div>
@@ -2444,7 +2459,7 @@
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.50";
+const VERSION = "4.51";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4941,6 +4956,7 @@ function renderDetail(type, d, prov) {
         ${trailerBtn}
       </div>
       ${up ? `<div class="upcoming">${esc(up)}</div>` : ""}
+      ${geldOben(type, d)}
       ${ampBox(k)}
       <div id="trailerBox"></div>
       <div id="listBox"></div>
@@ -4954,6 +4970,7 @@ function renderDetail(type, d, prov) {
       ${prov.ids.length ? `<div class="provleg" data-ex="detail"><span class="l-deep"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App</span><span class="l-srch"><b class="lk srch">Suche</b> = sucht beim Anbieter</span><span class="l-jw"><b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</span></div>` : ""}
       ${kinoLinkHTML(type, d)}
       ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
+      <div id="dVorl"></div>
       <div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">${wz(3)} Universum</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="epcurve" class="small coll" data-help="Serien-Kurve: Bewertung jeder Folge über die ganze Serie, Staffeln farbig">📈 Serien-Kurve</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}${type === "movie" && d.belongs_to_collection ? `<button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button>` : ""}</div>
       <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
       ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
@@ -4966,11 +4983,13 @@ function renderDetail(type, d, prov) {
       </div>
       ${state.opts.dev ? `<div class="note devids">🛠 ${esc(type)}:${d.id}${imdb ? " · " + esc(imdb) : ""}${d.external_ids?.wikidata_id ? " · " + esc(d.external_ids.wikidata_id) : ""} <button class="small" data-act="devraw">Rohdaten</button></div>` : ""}
       ${!d.recommendations || d.recommendations.results?.length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
+      <div id="dRev"></div>
+      ${mxHTML(type, d)}
       ${ftHTML(keyOf(type, d.id))}
     </div>`;
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
   const nt = $("#detailBody .pthumb"); if (nt && keepThumb && keepThumb.src === nt.src) { keepThumb.title = nt.title; nt.replaceWith(keepThumb); }
-  renderHero(heroPaths); gfxHero(k, d.genres);
+  renderHero(heroPaths); gfxHero(k, d.genres); mxPaint(k);
   const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) { $("#dOvMore").hidden = false; ov.classList.add("can"); }
 }
 
@@ -5031,7 +5050,7 @@ function awardsDE(a) {
 function loadDetailExtras(type, d, prov) {
   const k = keyOf(type, d.id);
   const still = () => detailKey === k && $("#dProvLinks");
-  loadKnown(k).catch(() => {});
+  loadKnown(k).catch(() => {}); mxLoad(type, d);
   if (!imagesCache.has(k) && heroMax() > 1) titleImages(type, d.id).then(imgs => { const p = heroList(imgs, d); if (still() && p.length > 1) renderHero(p); }).catch(() => {});
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
@@ -5040,7 +5059,7 @@ function loadDetailExtras(type, d, prov) {
   omdbP.then(o => {
     if (!still()) return;
     $$("#dRatings .omdbp").forEach(x => x.remove());
-    if (o) $("#dRatings").insertAdjacentHTML("beforeend", omdbParts(o));
+    if (o) $("#dRatings").insertAdjacentHTML("beforeend", omdbParts(o)); bechPaint(k);
    
   }).catch(e => { if (!still()) return; $$("#dRatings .omdbp").forEach(x => x.remove()); if (e.message !== "LIMIT" && !/not found/i.test(e.message)) $("#dRatings").insertAdjacentHTML("beforeend", `<span class="note warn omdbp">IMDb: ${esc(e.message)}</span>`); });
   if (type === "tv") {
@@ -5138,6 +5157,12 @@ $("#detail").addEventListener("click", e => {
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": ovToggle(); break;
+    case "vorl": vorlToggle(Number(b.dataset.i)); break;
+    case "bech": toast(b.dataset.help, b); break;
+    case "trs": trSeason(Number(b.dataset.s)); break;
+    case "trv": trPlay(b.dataset.yt); break;
+    case "trmore": TR.all = true; trPaint(); break;
+    case "revmore": { const m = MX.get(k); if (m) { m.revN = (m.revN || 5) + 10; mxPaint(k); } break; }
     case "gmix": { const box = $("#gmixBox"); if (box.innerHTML) { box.innerHTML = ""; break; } loadGmix(1, true); break; }
     case "gmixmore": b.disabled = true; loadGmix(gmix.page + 1); break;
     case "lists": animIc("lists", "a-fold"); if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
@@ -5167,7 +5192,8 @@ $("#detail").addEventListener("click", e => {
       const key = b.dataset.yt;
       box.innerHTML = `<div class="trailer${kidHere() || fx("tv") ? " tv" : ""}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(key)}?autoplay=1&playsinline=1&rel=0"
         allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-        <div class="links"><a href="${esc(youtubeHref(key))}" target="_blank" rel="noopener" title="In der YouTube-App öffnen">▶ YouTube</a></div>`;
+        <div class="links"><a id="trYt" href="${esc(youtubeHref(key))}" target="_blank" rel="noopener" title="In der YouTube-App öffnen">▶ YouTube</a></div><div class="trw" id="trMore"></div>`;
+      trOpen(k, key);
       break;
     }
   }
@@ -6658,7 +6684,7 @@ function rerenderDetail() {
     $("#dSeasons summary").textContent = keep.sum; $("#dSeasonBody").innerHTML = keep.body; $("#dSeasons").open = keep.open;
     if (keep.pick) loadDetailExtras(type, detailCache.get(k), providerCache.get(k));
   }
-  if (keep.ratings) $("#dRatings").innerHTML = keep.ratings;
+  if (keep.ratings) $("#dRatings").innerHTML = keep.ratings; bechPaint(k);
   if (keep.prog && $("#dProg")) $("#dProg").open = true;
   if (keep.ov && !$("#dOvMore")?.hidden) ovToggle();
   if (keep.gm) renderGmix();
@@ -6781,6 +6807,7 @@ function renderPerson() {
     <div class="phead"><div class="ph" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}>${p.profile_path ? "" : noPic(p.id)}${hutOf(p)}</div>
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>
         ${p.imdb_id || (state.opts.devWd && p.external_ids?.wikidata_id) ? `<div class="links">${p.imdb_id ? `<a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>${state.opts.devWd && p.external_ids?.wikidata_id ? `<a href="https://www.wikidata.org/wiki/${esc(p.external_ids.wikidata_id)}" target="_blank" rel="noopener" title="Bei Wikidata öffnen">Wikidata</a>` : ""}</div>` : ""}
+        ${socHTML(p)}
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="filters">
       <label class="tog" data-help="Auch Titel zeigen, die nicht auf deinen Diensten laufen"><input type="checkbox" data-cact="alltoggle" ${all ? "checked" : ""}> 🌐 Alle</label>
@@ -9145,6 +9172,7 @@ $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.c
 function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button class="small${btnOn(b) ? " on" : ""}" data-btn="${b[0]}">${b[1]}</button>`).join(""); }
 $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
+for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
@@ -10902,6 +10930,148 @@ $("#detail").addEventListener("click", e => {
   else if (x.ftli) { s.sel = []; s.li = Number(x.ftli); ftHin(ftSearch()); }
   else if (x.ftex != null) { EX.kw = s.sel.filter(y => y.key[0] === "t").map(y => ({ id: Number(y.key.slice(1)), name: y.n })); EX.topics = s.sel.filter(y => y.key[0] === "P").map(y => ({ q: y.key.slice(4), name: y.n, en: "", n: 0 })); exSave(); openExplore(); exStart(); }
 });
+
+// ===== v4.51: Mehr zum Titel – Bechdel-Test, Vorlage & Buchreihe, Meinungen, Kosten, Titel woanders, Kinofolgen, Trailer je Staffel =====
+// Je Titel höchstens 1 Wikidata-Anfrage (60 Tage gemerkt) und 1–2 kleine TMDB-Anfragen; der Rest kommt erst beim Antippen
+const MX = new Map(), mxOn = o => state.opts[o] !== false, MX_TAGE = 60 * 864e5;
+let mxWd = null, mxWdP = null, mxT = 0;
+const mxReady = () => mxWdP ||= Promise.resolve().then(() => idb.get("su_titelwd")).catch(() => null).then(v => { mxWd = v && typeof v === "object" ? v : {}; });
+function mxSave() { clearTimeout(mxT); mxT = setTimeout(() => { const ks = Object.keys(mxWd); if (ks.length > 600) ks.sort((a, b) => mxWd[a].t - mxWd[b].t).slice(0, ks.length - 500).forEach(k => delete mxWd[k]); Promise.resolve(idb.set("su_titelwd", mxWd)).catch(() => {}); }, 800); }
+const VKIND = [[/figur|charakter|fiktive[rs]? (mensch|gruppe|organisation)|team$|mutant/i, "🦸", "Nach der Figur"], [/manga/i, "🎌", "Nach dem Manga"], [/comic|graphic novel|webtoon|manhwa/i, "💬", "Nach dem Comic"], [/spielzeug|toyline|puppe/i, "🧸", "Nach dem Spielzeug"], [/spiel(?!film)|game/i, "👾", "Nach dem Spiel"], [/film|serie(?!nroman)|fernseh|anime/i, "🎬", "Nach"], [/light novel|roman|buch|literar|novelle|märchen|erzählung|kurzgeschichte|schrifttum|zyklus|trilogie|tetralogie|heptalogie/i, "📖", "Nach dem Buch"], [/theater|drama|musical|oper/i, "🎭", "Nach dem Stück"]];
+const vKind = ty => { const c = ty.filter(x => /manga|comic|graphic|buchreihe|mangaserie|comicserie/i.test(x) && !/figur|charakter/i.test(x)); return VKIND.find(v => (c.length ? c : ty).some(x => v[0].test(x))) || [0, "📌", "Nach"]; };
+const wdQ = b => b?.value?.split("/").pop() || "", wdName = b => b?.value && !/^Q\d+$/.test(b.value) ? b.value : "", jahrOf = b => /^-?\d{4}/.test(b?.value || "") ? b.value.slice(0, 4) : "";
+async function mxWiki(type, d) {
+  await mxReady(); const k = keyOf(type, d.id), c = mxWd[k]; if (c && Date.now() - c.t < MX_TAGE) return c;
+  const q = d.external_ids?.wikidata_id, wer = /^Q\d+$/.test(q || "") ? `BIND(wd:${q} AS ?f)` : `?f wdt:${type === "tv" ? "P4983" : "P4947"} "${Number(d.id)}" .`;
+  const rows = await wdSparql(`SELECT ?k ?r ?u ?w ?wLabel ?tyLabel ?a ?aLabel ?d ?sr ?srLabel ?o ?tm ?tt WHERE { ${wer} { ?f p:P5021 ?s . ?s ps:P5021 wd:Q4165246 ; pq:P9259 ?r . OPTIONAL { ?s pq:P5102 ?u } BIND("b" AS ?k) } UNION { ?f wdt:P144 ?w . BIND("v" AS ?k) OPTIONAL { ?w wdt:P31 ?ty } OPTIONAL { ?w wdt:P50 ?a } OPTIONAL { ?w wdt:P577 ?d } OPTIONAL { ?w p:P179 ?ps . ?ps ps:P179 ?sr . OPTIONAL { ?ps pq:P1545 ?o } } OPTIONAL { ?w wdt:P4947 ?tm } OPTIONAL { ?w wdt:P4983 ?tt } } SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". } } LIMIT 300`);
+  const e = { t: Date.now(), b: null, v: [] }, b = new Set(); let um = false;
+  for (const x of rows) {
+    if (x.k?.value === "b") { const r = wdQ(x.r); if (r === "Q105773168") b.add(1); if (r === "Q105773155") b.add(0); if (wdQ(x.u) === "Q18912752") um = true; continue; }
+    const q = wdQ(x.w), n = wdName(x.wLabel); if (!q || !n) continue; let v = e.v.find(y => y.q === q); if (!v) e.v.push(v = { q, n, ty: [], a: [], y: "", tm: x.tm?.value || "", tt: x.tt?.value || "" });
+    const ty = wdName(x.tyLabel), a = wdName(x.aLabel), y = jahrOf(x.d); if (ty && !v.ty.includes(ty)) v.ty.push(ty); if (a && !v.a.includes(a)) v.a.push(a); if (y && (!v.y || y < v.y)) v.y = y;
+    if (x.sr && wdName(x.srLabel) && !/bibliogra|liste/i.test(x.srLabel.value) && (!v.sr || !v.o)) { v.sr = wdQ(x.sr); v.sn = x.srLabel.value; v.o = /^\d+$/.test(x.o?.value || "") ? +x.o.value : v.o || 0; }
+  }
+  e.v = e.v.slice(0, 3); if (b.size) e.b = um || b.size > 1 ? 2 : [...b][0];
+  mxWd[k] = e; mxSave(); return e;
+}
+// Bände einer Reihe: nummerierte zuerst; Figuren, Verfilmungen und Handlungsbögen fallen weg
+const vTeile = new Map();
+async function vorlTeile(v) {
+  const r = v.sr || v.q; if (vTeile.has(r)) return vTeile.get(r);
+  const rows = await wdSparql(`SELECT ?b ?bLabel ?o ?d ?tyLabel ?film ?art WHERE { { ?b p:P179 ?s . ?s ps:P179 wd:${r} . OPTIONAL { ?s pq:P1545 ?o } } UNION { wd:${r} p:P527 ?s . ?s ps:P527 ?b . OPTIONAL { ?s pq:P1545 ?o } } OPTIONAL { ?b wdt:P577 ?d } OPTIONAL { ?b wdt:P4947|wdt:P4983 ?film } OPTIONAL { ?b wdt:P31 ?ty } OPTIONAL { ?art schema:about ?b ; schema:isPartOf <https://de.wikipedia.org/> } SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". } } LIMIT 900`), m = new Map();
+  for (const x of rows) { const q = wdQ(x.b), n = wdName(x.bLabel); if (!n) continue; const e = m.get(q) || m.set(q, { q, n, o: 0, y: "", ty: "", film: false, art: x.art?.value || "" }).get(q); if (/^\d+$/.test(x.o?.value || "")) e.o ||= +x.o.value; const y = jahrOf(x.d); if (y && (!e.y || y < e.y)) e.y = y; e.ty += " " + (x.tyLabel?.value || ""); if (x.film) e.film = true; }
+  let l = [...m.values()].filter(x => !x.film && !/figur|mensch|handlungsbogen|charakter|spielmodus|erweiterung|nicht existierend|prolog|film|fernsehserie/i.test(x.ty)); l.forEach(x => { x.bald = /unveröffentlicht|in entwicklung/i.test(x.ty) || +x.y > new Date().getFullYear(); });
+  const num = l.filter(x => x.o); if (num.length > 1) { const da = num.filter(x => x.y), z = da.length > 1 ? da : num, je = new Map(); z.forEach(x => { if (!je.has(x.o) || x.y && x.y < je.get(x.o).y) je.set(x.o, x); }); l = [...je.values()].sort((a, b) => a.o - b.o); }
+  else l = l.filter(x => x.y).sort((a, b) => a.y.localeCompare(b.y)).slice(0, 30);
+  vTeile.set(r, l); return l;
+}
+const vorlOffen = new Set();
+function vorlHTML(k, e) {
+  if (!mxOn("vorl") || !e?.v.length) return "";
+  return e.v.map((v, i) => { const [, ic, w] = vKind(v.ty), auf = vorlOffen.has(k + i); return `<div class="btnrow"><button data-act="vorl" data-i="${i}" class="small coll" aria-expanded="${auf}"><i class="ic">${ic}</i> ${w}: <b>${esc(v.n)}</b>${v.o ? ` · ${ic === "👾" ? "Teil" : "Band"} ${v.o}` : ""} ›</button></div>${auf ? `<div class="vlb" data-vl="${i}">${vorlBox(v)}</div>` : ""}`; }).join("");
+}
+function vorlBox(v) {
+  const l = vTeile.get(v.sr || v.q), art = [v.a.length ? "von " + v.a.slice(0, 3).join(", ") : "", v.y].filter(Boolean).join(" · "), w = v.tm ? "movie:" + v.tm : v.tt ? "tv:" + v.tt : "";
+  return `${art ? `<div class="note">${esc(art)}</div>` : ""}${w ? `<div class="btnrow"><button class="small" data-vgo="${w}">🎬 ${esc(v.n)} öffnen</button></div>` : ""}${!l ? `<div class="help">Lade die Reihe …</div>` : l === "err" ? `<div class="help">Wikidata ist gerade nicht erreichbar. Zum Wiederholen zuklappen und neu öffnen.</div>` : l.length < 2 ? (art || w ? "" : `<div class="help">Mehr ist dazu nicht eingetragen.</div>`) : `<b>${esc(v.sn || v.n)}</b> <span class="note">${plural(l.length, "Teil", "Teile")}</span><ol>${l.map(x => `<li class="${x.q === v.q ? "here" : ""}${x.bald ? " bald" : ""}"><b class="n">${x.o || "·"}</b><span>${x.art ? `<a href="${esc(x.art)}" target="_blank" rel="noopener" title="Bei Wikipedia nachlesen">${esc(x.n)}</a>` : esc(x.n)}</span><small>${x.bald ? "noch nicht da" : x.y}</small></li>`).join("")}</ol>`}`;
+}
+async function vorlToggle(i) {
+  const k = detailKey, id = k + i, v = MX.get(k)?.wd?.v[i]; if (!v) return; if (vorlOffen.delete(id)) return mxPaint(k); vorlOffen.add(id); const r = v.sr || v.q; if (vTeile.get(r) === "err") vTeile.delete(r); mxPaint(k);
+  try { await vorlTeile(v); } catch { vTeile.set(r, "err"); } if (detailKey === k) mxPaint(k);
+}
+$("#detail").addEventListener("click", e => { const b = e.target.closest("[data-vgo]"); if (b) { const [t, id] = b.dataset.vgo.split(":"); openDetail(t, Number(id)); return; } const p = e.target.closest(".rvw p"); if (p && !String(getSelection())) p.classList.toggle("zu"); });
+// 👭 Bechdel-Test
+const BECH = { 1: ["✓", "bestanden"], 0: ["✗", "nicht bestanden"], 2: ["~", "umstritten"] };
+function bechPaint(k) {
+  const box = $("#dRatings"), b = MX.get(k)?.wd?.b; if (!box || detailKey !== k) return; box.querySelector(".bech")?.remove();
+  if (k.startsWith("movie:") && b != null && mxOn("bech")) {
+    const h = `<span class="bech b${b}" data-act="bech" data-help="👭 Bechdel-Test ${BECH[b][1]}: Reden zwei Frauen mit Namen im Film über etwas anderes als einen Mann? ✓ ja · ✗ nein · ~ umstritten. Sagt nichts darüber, wie gut der Film ist." aria-label="Bechdel-Test ${BECH[b][1]}">👭<i>${BECH[b][0]}</i></span>`, aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
+    aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
+  }
+  box.classList.remove("voll"); if (!box.querySelector(".rsk") && box.scrollHeight > box.clientHeight + 4) box.classList.add("voll");
+}
+// 💰 Kosten und Einnahmen (TMDB, in US-Dollar)
+const usd = n => n >= 1e9 ? fmt1(n / 1e9) + " Mrd. $" : n >= 1e6 ? (n >= 1e7 ? Math.round(n / 1e6) : fmt1(n / 1e6)) + " Mio. $" : Math.round(n / 1000) + " Tsd. $";
+function geldTxt(d) {
+  const b = d.budget > 1e4 ? d.budget : 0, r = d.revenue > 1e4 ? d.revenue : 0; if (!b && !r) return "";
+  return [b ? `gekostet <b>${usd(b)}</b>` : "", r ? `eingenommen <b>${usd(r)}</b>` : "", b && r ? `das ${fmt1(r / b)}-Fache` : ""].filter(Boolean).join(" · ");
+}
+const GELD_H = "Angaben von TMDB in US-Dollar, weltweit im Kino, ohne Werbung. Etwa die Hälfte der Einnahmen bleibt bei den Kinos. Als Faustregel lohnt sich ein Film ab ungefähr dem 2,5-Fachen.";
+const imKino = d => { const n = d.release_date ? daysUntil(d.release_date) : 1; return n <= 0 && n > -90; };
+const geldOben = (type, d) => { const t = type === "movie" && mxOn("mx") && imKino(d) ? geldTxt(d) : ""; return t ? `<div class="geldz" data-help="${esc(GELD_H)}">💰 ${t}</div>` : ""; };
+// ℹ️ Mehr zum Titel (zugeklappt)
+const mxHost = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.hostname.replace(/^www\./, "") : ""; } catch { return ""; } };
+const mxAuf = new Set(), mxFlag = c => /^[A-Z]{2}$/.test(c || "") ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : "🌍";
+function mxHTML(type, d) { return mxOn("mx") ? `<details class="seasons" id="dMx"${mxAuf.has(keyOf(type, d.id)) ? " open" : ""}><summary>ℹ️ Mehr zum Titel<span id="dMxS"></span></summary><div id="dMxB"></div></details>` : ""; }
+function mxInner(k) {
+  const m = MX.get(k) || {}, d = detailCache.get(k); if (!d) return ""; const t = d.title || d.name, o = d.original_title || d.original_name, g = k.startsWith("movie:") ? geldTxt(d) : "", h = mxHost(d.homepage || ""), z = [];
+  if (g) z.push(`<div data-help="${esc(GELD_H)}"><b>💰 Kosten und Einnahmen</b><span>${g}</span></div>`);
+  if (m.kino?.length) z.push(`<div><b>🎬 Liefen auch im Kino</b>${m.kino.map(x => x.season_number ? `S${x.season_number} E${x.episode_number}` : `Special ${x.episode_number}`).join(", ")}</div>`);
+  if (o && o !== t) z.push(`<div><b>Originaltitel</b>${esc(o)}</div>`);
+  z.push(`<div><b>🌍 So heißt er woanders</b>${m.ti === "err" ? "Gerade nicht erreichbar." : !m.ti ? "Lade …" : m.ti.length ? `<div class="ttl">${m.ti.slice(0, m.tiAll ? 99 : 6).map(([c, n]) => `<span>${c.map(mxFlag).join(" ")} ${esc(n)}</span>`).join("")}</div>${m.ti.length > 6 && !m.tiAll ? `<button class="small" data-mxti style="margin-top:6px">+ ${m.ti.length - 6} weitere</button>` : ""}` : "Überall gleich."}</div>`.replace("heißt er", k.startsWith("tv:") ? "heißt die Serie" : "heißt der Film"));
+  if (h) z.push(`<div><b>🔗 Offizielle Webseite</b><a href="${esc(d.homepage)}" target="_blank" rel="noopener">${esc(h)}</a></div>`);
+  return `<div class="mxl">${z.join("")}</div>`;
+}
+async function mxTitel(k) {
+  const m = MX.get(k), d = detailCache.get(k), [t, id] = k.split(":"); if (!m || !d || Array.isArray(m.ti) || m.tiL) return; m.tiL = true;
+  try {
+    const r = await tmdb(`/${t}/${id}/translations`, {}, true), je = new Map(), hier = cardNorm(d.title || d.name || "");
+    for (const x of r.translations || []) { const n = (x.data?.title || x.data?.name || "").trim(), lat = /[a-z]/i.test(n); if (!n || !lat || cardNorm(n) === hier || /^(cy|ga|gd|eu|ca|gl|br|eo|la)$/.test(x.iso_639_1)) continue; const c = x.iso_3166_1; if (!je.has(cardNorm(n))) je.set(cardNorm(n), [[], n]); je.get(cardNorm(n))[0].push(c); }
+    const vorn = ["US", "GB", "FR", "ES", "IT", "NL", "PL", "SE", "DK", "TR"], rg = x => Math.min(...x[0].map(c => { const i = vorn.indexOf(c); return i < 0 ? 99 : i; })); m.ti = [...je.values()].sort((a, b) => rg(a) - rg(b)); m.ti.forEach(x => { x[0] = [...new Set(x[0])].slice(0, 4); });
+  } catch { m.ti = "err"; } m.tiL = false; mxPaint(k);
+}
+$("#detail").addEventListener("toggle", e => { if (e.target.id !== "dMx") return; const k = detailKey; if (e.target.open) { mxAuf.add(k); if (!MX.has(k)) MX.set(k, {}); if (MX.get(k).ti === "err") MX.get(k).ti = null; mxPaint(k); mxTitel(k); } else mxAuf.delete(k); }, true);
+$("#detail").addEventListener("click", e => { if (e.target.closest("[data-mxti]")) { MX.get(detailKey).tiAll = true; mxPaint(detailKey); } });
+// 💬 Meinungen von Zuschauern (TMDB), zugeklappt wegen Spoilern
+const revAuf = new Set(), revTxt = s => String(s || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/https?:\S+/g, "").replace(/[*_#>`]{1,3}/g, "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
+function revHTML(k, m) {
+  const l = m.rev; if (!mxOn("rev") || !l?.length) return ""; const n = m.revN || 5;
+  return `<details class="seasons" id="dRevD"${revAuf.has(k) ? " open" : ""}><summary>💬 Meinungen von Zuschauern (${l.length}) <span class="note">⚠ können Spoiler enthalten</span></summary><div>${l.slice(0, n).map(x => `<div class="rvw"><div class="rh"><span>${esc(x.a)}${x.de ? " · 🇩🇪" : ""}${x.y ? " · " + x.y : ""}</span>${x.s ? `<span>★ ${dez(x.s)}</span>` : ""}</div><p class="${x.t.length > 280 ? "zu" : ""}">${esc(x.t)}</p></div>`).join("")}${l.length > n ? `<button class="small" data-act="revmore">+ ${l.length - n} weitere</button>` : ""}<div class="note" data-ex="detail">Von Nutzern bei TMDB geschrieben, meist auf Englisch. Antippen klappt lange Texte auf.</div></div></details>`;
+}
+$("#detail").addEventListener("toggle", e => { if (e.target.id === "dRevD") e.target.open ? revAuf.add(detailKey) : revAuf.delete(detailKey); }, true);
+function mxPaint(k) {
+  if (detailKey !== k || !$("#dVorl")) return; const m = MX.get(k) || {}; $("#dVorl").innerHTML = vorlHTML(k, m.wd); bechPaint(k);
+  $("#dRev").innerHTML = m.rev ? revHTML(k, m) : ""; const s = $("#dMxS"); if (s) { s.innerHTML = m.kino?.length ? ` <span class="note">· ${plural(m.kino.length, "Folge lief", "Folgen liefen")} im Kino</span>` : ""; if ($("#dMx").open) $("#dMxB").innerHTML = mxInner(k); }
+}
+function mxLoad(type, d) {
+  const k = keyOf(type, d.id), m = MX.get(k) || MX.set(k, {}).get(k), ich = () => detailKey === k; if (MX.size > 80) MX.delete(MX.keys().next().value);
+  if ($("#dMx")?.open) mxTitel(k); if (m.wd && m.rev && (type === "movie" || m.kino)) return mxPaint(k);
+  if (!m.wd && (type === "movie" && mxOn("bech") || mxOn("vorl"))) mxWiki(type, d).then(e => { m.wd = e; mxPaint(k); }).catch(() => {});
+  setTimeout(() => {   // erst, wenn das Wichtige steht
+    if (!ich()) return;
+    if (!m.rev && mxOn("rev")) Promise.all(["en-US", LANG].map(language => tmdb(`/${type}/${d.id}/reviews`, { language }))).then(([a, b]) => {
+      const da = new Set(); m.rev = [...(b.results || []).map(x => ({ ...x, de: 1 })), ...(a.results || [])].filter(x => x.id && !da.has(x.id) && da.add(x.id)).map(x => ({ a: x.author || "Anonym", s: x.author_details?.rating || 0, t: revTxt(x.content), y: String(x.created_at || "").slice(0, 4), de: x.de })).filter(x => x.t.length > 15); mxPaint(k); }).catch(() => {});
+    if (type === "tv" && !m.kino && mxOn("mx")) tmdb(`/tv/${d.id}/screened_theatrically`, {}).then(r => { m.kino = (r.results || []).sort((a, b) => (a.season_number || 99) - (b.season_number || 99) || a.episode_number - b.episode_number); mxPaint(k); }).catch(() => {});
+  }, 700);
+}
+// ▶ Trailer je Staffel und „Hinter den Kulissen“
+const TR = { k: null, s: 0, key: "", all: false, run: 0 }, trC = new Map(), TR_ART = { Trailer: "Trailer", Teaser: "Teaser", Clip: "Ausschnitt", Recap: "Rückblick", "Opening Credits": "Vorspann", Featurette: "Extra", "Behind the Scenes": "Making-of", Bloopers: "Pannen" }, TR_KUL = /Featurette|Behind the Scenes|Bloopers/;
+const trRang = v => (v.type === "Trailer" ? 0 : v.type === "Teaser" ? 2 : 4) + (v.iso_639_1 === "de" ? 0 : 1) + (v.official ? 0 : .5) + (/gebärden|sign language|audio ?descri|audiodeskription/i.test(v.name) ? 9 : 0);
+async function trVids(k, s) {
+  const c = k + "|" + s; if (trC.has(c)) return trC.get(c); const [t, id] = k.split(":"), r = await tmdb(`/${t}/${id}${s ? "/season/" + s : ""}/videos`, { language: LANG, include_video_language: "de,en,null" }, true);
+  const l = (r.results || []).filter(v => v.site === "YouTube").sort((a, b) => trRang(a) - trRang(b)); trC.set(c, l); return l;
+}
+function trNext(k) {   // Staffel, die als Nächstes dran ist (nur wenn schon etwas abgehakt ist)
+  const d = detailCache.get(k), ep = progress[k]?.eps; if (!ep || !k.startsWith("tv:")) return 0; const s = Object.keys(ep).map(Number).filter(n => n > 0 && ep[n]?.length); if (!s.length) return 0;
+  const m = Math.max(...s), x = (d.seasons || []).find(y => y.season_number === m), n = x && ep[m].length >= x.episode_count ? m + 1 : m; return (d.seasons || []).some(y => y.season_number === n) ? n : m;
+}
+async function trOpen(k, key) { Object.assign(TR, { k, s: 0, key, all: false, run: TR.run + 1 }); const n = trNext(k); if (n > 1) return trSeason(n, true); trPaint(); const run = TR.run; await trVids(k, 0).catch(() => {}); if (run === TR.run) trPaint(); }
+async function trSeason(s, still) {
+  const run = ++TR.run; if (!still) { TR.s = s; TR.all = false; trPaint(true); } let l = []; try { l = await trVids(TR.k, s); } catch (e) { if (!still) toast(errorText(e)); }
+  if (run !== TR.run || detailKey !== TR.k) return; const v = l.find(x => /Trailer|Teaser/.test(x.type)) || (!still && l[0]);
+  if (still && !v) { await trVids(TR.k, 0).catch(() => {}); if (run === TR.run) trPaint(); return; } TR.s = s; if (v && v.key !== TR.key) trPlay(v.key); else trPaint();
+}
+function trPlay(key) { const f = $("#trailerBox iframe"); if (!f || !/^[\w-]+$/.test(key)) return; TR.key = key; f.src = `https://www.youtube-nocookie.com/embed/${key}?autoplay=1&playsinline=1&rel=0`; $("#trYt").href = youtubeHref(key); trPaint(); }
+function trPaint(laedt) {
+  const box = $("#trMore"), d = detailCache.get(TR.k); if (!box || !d || detailKey !== TR.k) return; const l = trC.get(TR.k + "|" + TR.s) || [], st = TR.k.startsWith("tv:") ? (d.seasons || []).filter(x => x.season_number > 0) : [], zahl = {};
+  const chip = v => { const a = TR_ART[v.type] || "Video", c = a + v.iso_639_1; zahl[c] = (zahl[c] || 0) + 1; return `<button class="small${v.key === TR.key ? " on" : ""}" data-act="trv" data-yt="${esc(v.key)}" title="${esc(v.name)}" data-help="${esc(v.name)}">${v.iso_639_1 === "de" ? "🇩🇪 " : ""}${a}${zahl[c] > 1 ? " " + zahl[c] : ""}</button>`; };
+  const a = l.filter(v => !TR_KUL.test(v.type)), kul = l.filter(v => TR_KUL.test(v.type)), n = TR.all ? 99 : 6, mehr = Math.max(0, a.length - n) + Math.max(0, kul.length - n);
+  box.innerHTML = `${st.length > 1 ? `<div class="chips wrap"><button class="small${TR.s ? "" : " on"}" data-act="trs" data-s="0">Serie</button>${st.map(x => `<button class="small${TR.s === x.season_number ? " on" : ""}" data-act="trs" data-s="${x.season_number}">S${x.season_number}</button>`).join("")}</div>` : ""}${laedt ? `<span class="note">Lade …</span>` : TR.s && !l.length ? `<span class="note">Zu Staffel ${TR.s} ist kein Video eingetragen.</span>` : ""}${a.length > 1 || TR.s && a.length ? `<div class="chips wrap">${a.slice(0, n).map(chip).join("")}</div>` : ""}${kul.length ? `<span class="note">🎬 Hinter den Kulissen</span><div class="chips wrap">${kul.slice(0, n).map(chip).join("")}</div>` : ""}${mehr ? `<button class="small" data-act="trmore" style="margin-top:5px">+ ${mehr} weitere</button>` : ""}`;
+}
+// 🔗 Social Media einer Person (zugeklappt)
+function socHTML(p) {
+  const x = p.external_ids || {}, ok = v => /^@?[\w.\-]{1,100}$/.test(v || "") ? v.replace(/^@/, "") : "", l = [["Instagram", ok(x.instagram_id), "https://www.instagram.com/"], ["TikTok", ok(x.tiktok_id), "https://www.tiktok.com/@"], ["YouTube", ok(x.youtube_id), /^UC[\w-]{22}$/.test(x.youtube_id || "") ? "https://www.youtube.com/channel/" : "https://www.youtube.com/@"], ["X", ok(x.twitter_id), "https://x.com/"], ["Facebook", ok(x.facebook_id), "https://www.facebook.com/"]].filter(y => y[1]);
+  return l.length ? `<details class="psoc"><summary>🔗 Social Media</summary><div class="links">${l.map(([n, v, u]) => `<a href="${u}${esc(v)}" target="_blank" rel="noopener noreferrer" data-copy="${esc(v)}" data-help="Lange drücken kopiert den Namen">${n}</a>`).join("")}</div></details>` : "";
+}
 
 // ===== v4.44: 🪄 Karten selbst erzeugen (⚙ → 🛠 Entwickler, Standard aus) =====
 // Eigener Speicher und eigener Stapel: zählt nie bei Sammlung, Statistik, Seltenheit oder Erfolgen mit
@@ -14856,6 +15026,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.51": ["👭 Bechdel-Test bei Filmen: ✓ oder ✗ neben den Bewertungen, antippen erklärt es",
+           "📖 Vorlage mit ganzer Reihe: Buch, Manga, Comic oder Spiel, mit allen Bänden der Reihe nach",
+           "▶ Trailer je Staffel und „Hinter den Kulissen“. Hast du Staffel 2 geschaut, kommt gleich der Trailer zu Staffel 3",
+           "💬 Meinungen von Zuschauern und ℹ️ Mehr zum Titel: Kosten, Titel in anderen Ländern, Webseite, Kinofolgen",
+           "🔗 Social Media bei Personen, zugeklappt. Alles abschaltbar: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"],
   "4.50": ["⚡ Merkliste ohne Warten: alles Bekannte steht sofort da, auch bei 1000 Titeln",
            "↻ Fehlendes und Älteres kommt im Hintergrund nach, zuerst das, was du gerade siehst",
            "📶 Spart Daten: gefragt wird nur noch, was älter als 6 Stunden ist"],
@@ -15820,9 +15995,10 @@ function allAtGlanceHTML() {
     <h4>Im Titel-Fenster</h4>
     ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
     ${R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset")}${R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset")}
+    ${R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und unter den Diensten – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}${R("▶ Trailer je Staffel · 🎬 Hinter den Kulissen", "Trailer antippen, die Auswahl steht unter dem Video")}${R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "weit unten zum Aufklappen – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset")}
     ${R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}
     <h4>Im Personen-Fenster</h4>
-    ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}
+    ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}${R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen")}
     <h4>Lange drücken</h4>
     ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken; ist sie nicht leer, kommt erst eine Warnung")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
     <h4>Einstellungen</h4>
@@ -16103,7 +16279,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optFeat").checked = state.opts.feat !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
@@ -16219,7 +16395,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardDeath shareBtn nextPart lstNav deStart feat endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardDeath shareBtn nextPart lstNav deStart feat bech vorl rev mx endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {

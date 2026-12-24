@@ -180,3 +180,15 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 126 | später | 🐶 **Does the Dog Die anschließen:** optionales Schlüssel-Feld, zugeklappt unter ⚙ → 🔑 Zugänge; Stimmen und selbst gewählte Themen (Hund stirbt, Spinnen, Jumpscares …) in der Inhalts-Ampel | erst wenn der Besitzer einen Schlüssel hat; zuerst testen, ob Anfragen aus dem Browser erlaubt sind; Einzelheiten in `TODO.md` |
 | 127 | Merkliste live (4.50), Rest offen | ⏱ **Tempo-Durchgang durch die ganze App:** Merkliste und Gesehen mit 200/500/1000/2000 Titeln, dazu Start, Suche, Statistik und Extra-Fenster | Einzelheiten in `TODO.md`; erst messen, dann nur das Langsamste ändern |
 | 128 | live (4.49) | ↩ **Einstellungen:** Rückgängig, Verlauf, Standard | keine Anfragen |
+| 129 | live (4.51) | 👭📖💬 **Mehr zum Titel:** Bechdel-Test, Vorlage mit Buchreihe, Meinungen, Kosten, Titel woanders, Webseite, Kinofolgen, Trailer je Staffel, Social Media | Wikidata und TMDB, kostenlos |
+| 130 | Frage offen | 🏷 **Merkmal-Suche direkt in der Suche**, auch ausschließen; dazu Schauplatz, Drehort, Oscar-Gewinner je Jahr | Ort: unter dem Suchfeld als Vorschläge |
+| 131 | gewünscht | 🎞 **Miniserie wie ein Genre** auswählbar (Doku gibt es schon) | TMDB: Art der Serie |
+| 132 | Frage offen | 🕰 **Zeitstrahl:** wann Filme und Serien spielen, mit dem Daumen durchziehen | unter 🎲; Filter Filme/Serien, später Bücher. Geprüft: Wikidata kennt die Handlungszeit von rund 4500 Filmen und 540 Serien, teils nur grob („20. Jahrhundert“) |
+| 133 | gewünscht | 🏖 **Urlaubsmodus:** Läuft der Titel auch im Reiseland? Zeiten in Ortszeit | abschaltbar, Standard aus |
+| 134 | gewünscht | 🕕 **Uhrzeit neuer Folgen** in deutscher Zeit neben dem Datum | TVmaze, sonst nur Datum |
+| 135 | gewünscht | 👤 **In welcher Folge war die Person?** bei kurzen Auftritten | TMDB, erst beim Antippen |
+| 136 | gewünscht | 🎵 **Soundtrack reinhören** neben dem Trailer, kleiner Spieler in der App | Apple-Suche geprüft: geht ohne Schlüssel und direkt aus der App |
+| 137 | gewünscht | 📚 **Buchcover, Kurztext zum Buch, „Wo geht es im Manga weiter?“** | Open Library (Cover) und AniList geprüft: ohne Schlüssel, direkt aus der App. AniList nennt Kapitel und Bände, aber nicht, welche Folge wo im Manga aufhört |
+| 138 | gewünscht | 🎧 **Märchen-Hörbücher im Kindermodus** | LibriVox hat viele Grimm-, Andersen- und Hauff-Märchen auf Deutsch. Die App darf dort nicht direkt suchen, deshalb feste, von Hand geprüfte Liste |
+| 139 | gewünscht | 🃏 **Karten:** Schriftzug des Titels und Originaltitel auf der Rückseite, wenn Platz ist | TMDB-Logos; erst Muster zeigen |
+| 140 | Idee | 🎙 **Hinter-den-Kulissen-Video nach jeder abgehakten Folge** | TMDB kennt Videos je Folge nur selten |

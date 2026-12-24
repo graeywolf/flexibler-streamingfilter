@@ -1,0 +1,32 @@
+// 4.51: Bechdel-Test, Vorlage & Buchreihe, Meinungen, Mehr zum Titel, Trailer je Staffel, Social Media
+const { start, check, finish, OUT } = require('./lib'), path = require('path');
+(async () => {
+  const { browser, page: p, errors } = await start({}), w = t => p.waitForTimeout(t), ev = (f, a) => p.evaluate(f, a), shot = n => p.screenshot({ path: path.join(OUT, `v451-${n}.png`) });
+  const warte = (f, a, t = 45000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false);
+  const auf = async (t, id) => { await ev(([t, id]) => { openDetail(t, id); }, [t, id]); await p.waitForSelector('#dVorl', { state: 'attached', timeout: 30000 }); };
+  await auf('movie', 2486);
+  check('Eragon: Vorlage steht da', await warte(() => /Nach dem Buch: .*Eragon.*Band 1/.test($('#dVorl').textContent)), await ev(() => $('#dVorl').textContent));
+  check('Bechdel-Zeichen neben den Bewertungen', await ev(() => !!$('#dRatings .bech')), await ev(() => $('#dRatings').textContent)); await shot('eragon');
+  await p.click('[data-act="vorl"]'); check('alle Bände, erster markiert', await warte(() => $$('.vlb li').length >= 4 && $('.vlb li').matches('.here')), await ev(() => $$('.vlb li').map(x => x.textContent).join(' | ')));
+  await w(400); await ev(() => $('#dVorl').scrollIntoView({ block: 'center' })); await w(300); await shot('buchreihe');
+  check('kein seitliches Scrollen', await ev(() => $('#detailBody').scrollWidth <= $('#detailBody').clientWidth + 1));
+  await p.click('[data-act="vorl"]'); check('nochmal antippen klappt zu', await ev(() => !$('.vlb')));
+  await auf('movie', 438631); check('Dune: bestanden', await warte(() => $('#dRatings .bech.b1')));
+  check('Bechdel ist sichtbar, nicht abgeschnitten', await warte(() => { const a = $('#dRatings .bech')?.getBoundingClientRect(), b = $('#dRatings').getBoundingClientRect(); return a && a.bottom <= b.bottom + 1 && a.right <= b.right + 1; }, null, 6000));
+  check('Meinungen da, aber zu', await warte(() => $('#dRevD') && !$('#dRevD').open), await ev(() => $('#dRevD summary')?.textContent)); await p.click('#dRevD summary'); await w(700);
+  check('Text ohne Formatzeichen', await ev(() => $$('.rvw p').length > 0 && !/<|\*\*|https?:/.test($('.rvw p').textContent))); await shot('meinungen');
+  await p.click('#dMx summary'); check('Mehr zum Titel: Kosten, Webseite', await warte(() => /Mio\. \$/.test($('#dMxB').textContent) && /dunemovie/.test($('#dMxB').textContent) && !/Lade/.test($('#dMxB').textContent)), await ev(() => $('#dMxB').textContent.slice(0, 260)));
+  await w(500); await ev(() => $('#dMx').scrollIntoView({ block: 'center' })); await w(300); await shot('mehr');
+  await auf('movie', 120); check('Herr der Ringe 1: nicht bestanden', await warte(() => $('#dRatings .bech.b0'))); await p.click('[data-act="vorl"]'); check('genau 3 Bände', await warte(() => $$('.vlb li').length === 3), await ev(() => $$('.vlb li').map(x => x.textContent).join(' | ')));
+  await auf('tv', 1429); check('Attack on Titan: Manga', await warte(() => /Nach dem Manga/.test($('#dVorl').textContent)), await ev(() => $('#dVorl').textContent)); check('Serien ohne Bechdel', await ev(() => !$('#dRatings .bech')));
+  await auf('tv', 100088); check('The Last of Us: Spiel', await warte(() => /Nach dem Spiel/.test($('#dVorl').textContent)), await ev(() => $('#dVorl').textContent));
+  await auf('tv', 66732); check('Kinofolgen stehen schon in der Zeile', await warte(() => /Folgen liefen im Kino/.test($('#dMxS').textContent)));
+  await ev(() => { progress['tv:66732'] = { title: 'Stranger Things', eps: { 1: [1, 2, 3, 4, 5, 6, 7, 8] }, updated: Date.now() }; }); await p.click('#detail [data-act="trailer"]');
+  check('Trailer springt zur nächsten Staffel', await warte(() => $('#trMore .on[data-s="2"]')), await ev(() => $('#trMore')?.textContent)); check('Hinter den Kulissen', await ev(() => /Hinter den Kulissen/.test($('#trMore').textContent) && /Pannen/.test($('#trMore').textContent))); await shot('trailer');
+  const s0 = await ev(() => $('#trailerBox iframe').src); await p.click('#trMore [data-s="1"]'); check('S1 antippen wechselt das Video', await warte(a => $('#trailerBox iframe').src !== a && $('#trMore .on[data-s="1"]'), s0)); check('YouTube-Link passt zum Video', await ev(() => $('#trYt').href.includes(TR.key) && $('#trailerBox iframe').src.includes(TR.key)));
+  await ev(() => { delete progress['tv:66732']; $('#detail').close(); }); await w(700);
+  await ev(() => { openPerson(1136406, true); }); check('Person: Social Media zugeklappt', await warte(() => $('.psoc') && !$('.psoc').open)); await p.click('.psoc summary'); await w(500); check('Links sind echte Adressen', await ev(() => $$('.psoc a').length > 0 && $$('.psoc a').every(a => /^https:\/\/(www\.)?(instagram|tiktok|youtube|x|facebook)\.com\//.test(a.href)))); await shot('person');
+  await ev(() => { $('#credDlg').close(); }); await w(700); await ev(() => openSettings('#secTitle')); await w(800); await shot('einst'); for (const i of ['#optBech', '#optVorl', '#optRev', '#optMx']) await p.click(i); await ev(() => $('#settings').close()); await w(700);
+  await auf('movie', 438631); await w(1500); check('alles abschaltbar', await ev(() => !$('.bech') && !$('#dVorl').innerHTML && !$('#dRev').innerHTML && !$('#dMx')));
+  await browser.close(); finish(errors);
+})();
