@@ -17,7 +17,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **Aussehen:** Entdecken-Knöpfe im Titel-Fenster eingeklappt, größere Tippflächen, lesbarere Schalter, kürzere Texte im 🎲-Menü.
 - **🕰 Zeitstrahl** (🎲): rund 4400 Titel nach der Zeit, in der sie spielen. Quer mit großem Bild oder als Liste mit Leiste am rechten Rand. Daten: Wikidata.
 - **🎧 Märchen anhören:** rund 50 Märchen von Grimm, Andersen und Hauff, von Hand ausgesucht. Erscheint bei „Kinder“ oder „Familie“ über den Titeln. Merkt sich die Stelle und hört auf Wunsch nach einem Märchen auf. Aufnahmen: LibriVox.
-- **🎓 Probe einer Anleitung zum Ausprobieren:** die echte App mit Beispieldaten, Schritt für Schritt („Ich habe ein Kind“).
+- **🎓 Anleitung zum Ausprobieren:** die echte App mit Beispieldaten, Schritt für Schritt, mit fünf Anlässen. Geht auch ohne Schlüssel.
+- **👀 Umschauen ohne Schlüssel:** eine kleine Beispiel-Welt mit erfundenen Titeln und gezeichneten Bildern. Nichts verlässt das Gerät, nichts wird gespeichert.
+- **🃏 Sammelkarten:** Titel-Schriftzug im Bild, wenn das Bild keinen eigenen Titel hat (⚙, im Stil „Clean“ aus). Originaltitel auf der Rückseite, wenn er anders lautet.
+- **📱 Quer gehalten** ist der Kopfbereich weniger als halb so hoch.
+- **⌨ Tastatur am Laptop:** Titel öffnen, bewerten und schließen ohne Maus, dazu „Zu den Titeln springen“.
+- **Abo-Check:** Die Auswahl oben zeigt wieder den Dienst, dessen Titel darunter stehen.
 - **🔁 Film nochmal gesehen:** neuer Tagebuch-Eintrag, das erste Datum und die Sterne bleiben, mit ↶.
 - **Leichter zu bedienen:** größere Sterne im Titel-Fenster, leere Seiten mit Knöpfen, die weiterführen, App-Name bei großer Schrift lesbar.
 - **Vorlese-Hilfe:** Fenster und Symbol-Reiter haben Namen, Meldungen werden angesagt. Dazu Kurzbeschreibung und Vorschau für geteilte Links.

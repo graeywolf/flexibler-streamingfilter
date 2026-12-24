@@ -1,10 +1,10 @@
-// 🎓 Interaktive Anleitung (Probe): echte App im Rahmen, Beispieldaten, eigene Daten unberührt
+// 🎓 Interaktive Anleitung: echte App im Rahmen, Beispieldaten, eigene Daten unberührt
 const { start, check, finish, OUT, BASE } = require('./lib'), path = require('path');
 (async () => {
   const { browser, page: p, errors } = await start({}), w = t => p.waitForTimeout(t), shot = n => p.screenshot({ path: path.join(OUT, `anleitung-${n}.png`) });
   const warte = (f, a, t = 30000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false), titel = () => p.textContent('#titel'), A = c => p.evaluate(c => document.querySelector('#app').contentWindow.eval(c), c);
   await p.evaluate(() => { localStorage.su_seen = JSON.stringify({ 'movie:671': { type: 'movie', id: 671, title: 'Meins', seenAt: 1, rating: 5 } }); }); await w(1500); await p.goto(BASE + 'anleitung.html'); const vor = await p.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
-  check('fünf Anlässe, einer fertig', await p.evaluate(() => document.querySelectorAll('.fall').length === 5 && document.querySelectorAll('.fall:not([disabled])').length === 1)); await shot('start');
+  check('fünf Anlässe, alle fertig', await p.evaluate(() => document.querySelectorAll('.fall').length === 5 && document.querySelectorAll('.fall:not([disabled])').length === 5)); await shot('start');
   await p.fill('#suche', 'zeitstrahl'); check('Suche findet Funktionen der App', await warte(() => /Zeitstrahl/.test(document.querySelector('#treffer').textContent)), await p.evaluate(() => document.querySelector('#treffer').textContent.slice(0, 90))); await p.fill('#suche', 'xyzxyz'); check('nichts gefunden sagt Bescheid', await warte(() => /Nichts gefunden/.test(document.querySelector('#treffer').textContent)));
   await p.click('[data-f="0"]'); check('App lädt im Rahmen', await warte(() => /Filme/.test(document.querySelector('#titel').textContent))); check('ohne deine Daten', await A('Object.keys(seen).length === 0 && DEMO === true')); await w(1600); await shot('schritt');
   const f = p.frames().find(x => /demo=1/.test(x.url())); check('Ring zeigt auf „Filme“', await p.evaluate(() => { const W = document.querySelector('#app').contentWindow, r = [...W.document.querySelectorAll('div')].find(d => d.style.zIndex === '99999')?.getBoundingClientRect(), b = W.document.querySelector('[data-type="movie"]').getBoundingClientRect(); return !!r && Math.abs(r.left + 5 - b.left) < 3 && Math.abs(r.top + 5 - b.top) < 3; }));

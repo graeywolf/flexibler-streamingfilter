@@ -190,8 +190,11 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 136 | in Beta (4.54) | 🎵 **Soundtrack reinhören** neben dem Trailer, kleiner Spieler in der App | Apple-Suche geprüft: geht ohne Schlüssel und direkt aus der App |
 | 137 | in Beta (4.54) | 📚 **Buchcover, Kurztext zum Buch, „Wo geht es im Manga weiter?“** | Open Library (Cover) und AniList geprüft: ohne Schlüssel, direkt aus der App. AniList nennt Kapitel und Bände, aber nicht, welche Folge wo im Manga aufhört |
 | 138 | in Beta (4.54) | 🎧 **Märchen-Hörbücher im Kindermodus** | LibriVox hat viele Grimm-, Andersen- und Hauff-Märchen auf Deutsch. Die App darf dort nicht direkt suchen, deshalb feste, von Hand geprüfte Liste |
-| 139 | Muster gezeigt, wartet auf Antwort | 🃏 **Karten:** Schriftzug des Titels und Originaltitel auf der Rückseite, wenn Platz ist | TMDB-Logos; erst Muster zeigen |
+| 139 | in Beta (4.54) | 🃏 **Karten:** Schriftzug des Titels und Originaltitel auf der Rückseite, wenn Platz ist | TMDB-Logos; erst Muster zeigen |
 | 140 | verworfen | 🎙 **Hinter-den-Kulissen-Video nach jeder abgehakten Folge** | TMDB kennt Videos je Folge nur selten |
 | 141 | in Beta (4.54) | 🔒 **Datenverlust verhindern:** zwei offene Fenster überschreiben sich, voller Speicher verwirft Gemerktes stumm, Sicherung wird dann nur teilweise geladen, „nicht mehr gesehen“ verliert Sterne und Datum | Prüfung 24.12.: Fenster und Speicher nachgestellt, Sicherung im Code gelesen, Rest laut Prüfer |
 | 142 | in Beta (4.54) | 🔧 **Fehler aus der Prüfung:** Statistik zeigt kurz Minuszahlen, Haken rutscht nach dem ersten Tippen weg, Suche nennt „Filme“ nicht als Hindernis, offline „das waren alle“, Meldungen zu schmal, ⓘ ragt bei 360 px heraus | Statistik nachgestellt, Rest laut Prüfer |
 | 143 | in Beta (4.54) | ✨ **Wünsche aus der Prüfung:** Gesehen-Datum ändern, mehrere Titel auf einmal bearbeiten, Stelle beim Zurück merken, nach Neuladen dort weitermachen, Kindermodus-Hinweis „filtert nichts“, „Einfach“ schon beim Einrichten anbieten, größere Tippflächen, Titel-Fenster ruhiger | nur Vorschläge |
+| 144 | in Beta (4.54) | 👀 **Umschauen ohne Schlüssel** mit erfundener Beispiel-Welt | `daten/probe.js`, Bilder aus `tools/probe.js` |
+| 145 | in Beta (4.54) | 📱⌨ **Flacher Kopf im Querformat, Tastaturbedienung** | |
+| 146 | Liste zum Abnicken | ✂ **Erklärtexte und Meldungen kürzen** | nur mit Freigabe ändern |

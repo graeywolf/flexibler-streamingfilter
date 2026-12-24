@@ -28,5 +28,6 @@ _(nichts offen)_
 - **#134 Uhrzeit:** Streamingdienste nennen meist keine. → dann nur das Datum, nichts geraten.
 - **#141 Entdecken-Knöpfe im Titel-Fenster:** eingeklappt lassen? → eingeklappt, wer sie öffnet, bei dem bleiben sie offen.
 - **#138 Märchen:** Welche? → 57 Aufnahmen bekannter Märchen, grausame und judenfeindliche Texte bewusst nicht. Hinweis „manche Stelle ist gruselig“ steht dabei.
-- **#139 Karten-Schriftzug:** Muster A/B gezeigt. → bis zur Antwort nicht gebaut.
-- **Anleitung zum Ausprobieren:** Gefällt die Art? → nur ein Anlass gebaut, vier weitere stehen als „Kommt noch“ da.
+- **#139 Karten-Schriftzug:** → als Muster B gebaut, Schalter in ⚙.
+- **Anleitung zum Ausprobieren:** → alle fünf Anlässe gebaut.
+- **Umschauen ohne Schlüssel:** echte oder erfundene Titel? → erfunden, damit keine fremden Bilder und keine falschen Angaben im Repository liegen.

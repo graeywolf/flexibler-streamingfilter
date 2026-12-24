@@ -63,7 +63,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎵 Soundtrack | Im Titel-Fenster aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
 | 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
 | 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
-| 🎓 Üben | `anleitung.html`: die App mit Beispieldaten ausprobieren, eigene Daten bleiben unberührt (Probe) |
+| 🎓 Üben | `anleitung.html`: die App mit Beispieldaten ausprobieren, eigene Daten bleiben unberührt. Fünf Anlässe, geht auch ohne Schlüssel |
+| 👀 Umschauen | Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, ohne Schlüssel |
+| ⌨ Tastatur | Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt |
 | 🏖 Urlaub | ⚙ → 📺 Dienste & Inhalte → Urlaubsmodus: Land wählen, dann steht in jedem Titel, ob er dort läuft |
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
 | ⊞ Alle | In der Bildergalerie: alle Bilder als Raster (oder mit zwei Fingern zusammenziehen) |
