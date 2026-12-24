@@ -24,7 +24,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **⌨ Tastatur am Laptop:** Titel öffnen, bewerten und schließen ohne Maus, dazu „Zu den Titeln springen“.
 - **Zurück-Taste:** Wer ein Fenster schloss und sofort das nächste antippte, konnte mit „Zurück“ aus der App fliegen. Behoben.
 - **Kürzere Texte:** 22 Erklärungen und Meldungen sind im Schnitt 44 % kürzer.
-- **⭐ Neue Staffeln:** Liste deiner Lieblingsserien. Zeigt, wann die nächste Staffel kommt, und meldet, wo sie online ist, auch bei Diensten, die du gerade nicht hast. Der Hinweis bleibt, bis du ihn erledigst oder auf „In 3 Tagen erinnern“ tippst. Abschaltbar.
+- **⭐ Neue Staffeln:** Liste deiner Lieblingsserien. Zeigt, wann die nächste Staffel kommt, und meldet, wo sie online ist, auch bei Diensten, die du gerade nicht hast. Ist sie gestartet, aber hier noch nirgends zu sehen, wird das ebenfalls gemeldet. Der Hinweis bleibt, bis du ihn erledigst oder auf „In 3 Tagen erinnern“ tippst. Abschaltbar.
+- **👋 Einrichtung mit Fragen:** „Was ist dir wichtig?“ Vier kurze Fragen stellen die App passend ein. Alles überspringbar, unter ⚙ wiederholbar und mit ↩ zurücknehmbar.
+- **🔖 Filter merken:** Bis zu drei Filter in der Kategorien-Reihe, ein Tipp stellt sie wieder ein.
+- **⏸ Serie ruht:** In „Weiterschauen“ lange drücken blendet eine Serie aus. Die nächste abgehakte Folge weckt sie, neue Staffeln werden trotzdem gemeldet.
+- **⏱ Aufholplan:** Über dem Fortschritt steht, wie viele Folgen bis zur nächsten Staffel offen sind und welches Tempo reicht.
 - **✂ Dienst kündigen:** Links zu den offiziellen Kündigungsseiten deiner Dienste (⚙ → Meine Dienste und im Abo-Optimierer).
 - **Bilder im Titel-Fenster:** Die Wisch-Anzeige besteht nur noch aus kleinen grauen Punkten, ohne dunklen Kasten.
 - **Abo-Check:** Die Auswahl oben zeigt wieder den Dienst, dessen Titel darunter stehen.

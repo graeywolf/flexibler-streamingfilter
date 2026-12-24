@@ -157,6 +157,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
 | ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ Neue Staffel melden“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App |
+| 👋 Fragen | ⚙ ganz oben: vier Fragen stellen die App passend ein |
+| 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Nochmal antippen: ausschalten, umbenennen, löschen |
+| ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Fortschritt |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |

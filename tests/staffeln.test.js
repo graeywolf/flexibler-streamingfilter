@@ -47,14 +47,15 @@ const holen = require('util').promisify(require('child_process').execFile);
 
   staffeln[3].air_date = T(-1); await pruef();
   const x2 = await X();
-  check('gestartet, aber nirgends im Abo: noch keine Meldung', !x2.neu && x2.offen === 3 && !await nag());
+  check('gestartet, aber bei keinem Dienst: wird gemeldet', x2.neu?.s === 3 && x2.offen === 3 && (await nag()).includes('noch bei keinem Dienst'), await nag());
+  await pruef(); check('… aber nur einmal', await ev(() => news.filter(n => n.kind === 'staf').length === 1));
   wo[3] = [350]; await pruef();
   const n1 = await nag();
   check('online beim fremden Dienst: Erinnerung mit Dienst', n1.includes('Severance: Staffel 3 ist online bei Apple TV') && n1.includes('gerade nicht'), n1);
   check('steht auch unter 🔔', await ev(() => news.filter(n => n.kind === 'staf' && n.text.includes('hast du gerade nicht')).length === 1));
   await p.screenshot({ path: OUT + '/staffeln-hinweis.png' });
   await pruef();
-  check('zweite Prüfung meldet nicht doppelt', await ev(() => news.filter(n => n.kind === 'staf').length === 1));
+  check('zweite Prüfung meldet nicht doppelt', await ev(() => news.filter(n => n.kind === 'staf').length === 2));
   await p.click('[data-stn="spaeter"]'); await ev(() => stafNag());
   check('„In 3 Tagen“ gibt Ruhe', !await nag());
   await ev(() => { staf['tv:95396'].neu.ruhe = Date.now() - 1; stafSave(); }); await w(900);
@@ -81,14 +82,14 @@ const holen = require('util').promisify(require('child_process').execFile);
 
   // ✂ Kündigen
   await ev(() => {
-    const ids = ['Netflix', 'Amazon Prime Video', 'Disney Plus', 'Apple TV', 'WOW', 'Paramount Plus', 'Crunchyroll', 'MUBI', 'ARD Mediathek'];
+    const ids = ['Netflix', 'Amazon Prime Video', 'Disney Plus', 'Apple TV', 'WOW', 'Paramount Plus', 'Crunchyroll', 'RTL+', 'MUBI', 'ARD Mediathek'];
     state.selected = state.groups.filter(g => ids.some(n => g.name.startsWith(n))).map(g => g.ids[0]);
     kuendAuf();
   });
   await w(700); await p.screenshot({ path: OUT + '/kuendigen.png' });
   const L = await ev(() => [...document.querySelectorAll('#kuendList a')].map(a => ({ n: a.querySelector('b').textContent, h: a.href, t: a.target })));
   const url = n => L.find(l => l.n.startsWith(n))?.h || '';
-  check('Links zu den eigenen Diensten', url('Netflix').includes('help.netflix.com') && url('WOW').includes('wowtv.de') && url('Disney').includes('disneyplus.com') && L.every(l => l.t === '_blank'), L.map(l => l.n + ' → ' + l.h.slice(8, 45)).join(' | '));
+  check('Links zu den eigenen Diensten', url('Netflix').includes('help.netflix.com') && url('WOW').includes('wowtv.de') && url('Disney').includes('disneyplus.com') && url('RTL+').includes('my.plus.rtl.de') && L.every(l => l.t === '_blank'), L.map(l => l.n + ' → ' + l.h.slice(8, 45)).join(' | '));
   check('kostenlose Dienste fehlen, unbekannte öffnen die Suche', !L.some(l => l.n.startsWith('ARD')) && url('MUBI').includes('google.com/search'));
   check('Hinweis auf Buchung über Dritte', (await text('#kuendList')).includes('dort kündigen'));
   await ev(() => $('#kuendDlg').close()); await w(600);

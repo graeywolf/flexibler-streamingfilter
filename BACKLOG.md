@@ -141,9 +141,9 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 | 93 | live (4.34) | 📖 **Was bisher geschah** | N4 W4 R2 · M | Nach 3 Wochen Pause: Knopf im Fortschritt zeigt die letzten 3 gesehenen Folgen mit Bild und Text, nie Ungesehenes |
 | 94 | live (4.34) | 🏁 **Staffel ist komplett** | N4 W2 R2 · S | 🔔 und Kachel melden „Staffel N komplett“, sobald das Finale erschienen ist |
 | 95 | live (4.34) | 📑 **Blättern im Titel-Fenster** | N4 W2 R4 · M | ‹ › nur aus dem Hauptraster; eine Zurück-Geste führt immer zur Liste |
-| 96 | vorschlag | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
-| 97 | vorschlag | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
-| 98 | vorschlag | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
+| 96 | in Beta (4.54) | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
+| 97 | in Beta (4.54) | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
+| 98 | in Beta (4.54) | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
 | 99 | vorschlag | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
 | 100 | vorschlag | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
 
@@ -154,7 +154,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 |---|---|---|---|
 | 101 | live (4.34) | ⚙ **Einstellungen aufräumen:** Suche oben, 19 Gruppen auf etwa 6 zusammenfassen | Suche findet auch englische Begriffe; kein Schalter fällt weg; Import besser sichtbar; Grundlage für 102 und 103 |
 | 102 | live (4.34) | 🎚 **Umfang der App:** Einfach / Normal (= alles wie heute) / Eigene, als große Knöpfe oben in ⚙ | stellt nur vorhandene Schalter, nichts wird gelöscht; Bestandsnutzer bleiben auf „Normal“ |
-| 103 | als Nächstes vorgeschlagen | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
+| 103 | in Beta (4.54) | 👋 **Einrichtung mit Fragen:** „Was ist dir wichtig?“ stellt 102 passend ein, danach Import anbieten | überspringbar, später wiederholbar |
 | 104 | erste Fassung live (4.39) | 💡 **Entdecken nach und nach:** kleiner Leuchtpunkt an noch nie benutzten Funktionen, Antippen erklärt | höchstens 1 bis 2 Hinweise pro Tag, abschaltbar, nichts gesperrt. Zwei Arten: a) Knopf ist da, aber nie benutzt → leuchtet; b) Funktion ist aus → erscheint kurz als Neon-Umriss: „Ausprobieren?“, danach „Behalten?“ stellt den Schalter in ⚙ |
 | 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
 | 106 | erste Fassung live (4.39), im Umbau | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; abschaltbar. Favoriten: Axolotl, Kinokatze, Waschbär, Drache, Projektor, Klappe; in 7 Macharten geschickt (`entwuerfe/bilder/`), Auswahl offen. Läuft selten durchs Bild, schläft/gähnt/isst im Regal (107) · Rückmeldung 23.12.: am liebsten Faltpapier und Aufkleber, Pixel nur wenn sehr klein in der Ecke; Filmklappe als Aufkleber besonders gern |
@@ -200,4 +200,4 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 146 | in Beta (4.54) | ✂ **Erklärtexte und Meldungen kürzen** | nur mit Freigabe ändern |
 | 147 | in Beta (4.54) | 🔎 **Zweite Fehlersuche, Querformat der Fenster, Tempo** | 1000 Zufalls-Tipper, ohne Netz, 4000 Titel: kein Absturz. Tempo gemessen, nur die Lichterkette war unnötig teuer |
 | 148 | in Beta (4.54) | ⭐ **Neue Staffeln der Lieblingsserien** melden, auch bei Diensten ohne Abo, mit Erinnerung | `su_staf`, Test `staffeln` |
-| 149 | in Beta (4.54) | ✂ **Kündigungsseiten** der eigenen Dienste | offizielle Seiten, RTL+ und kleine Dienste öffnen die Websuche |
+| 149 | in Beta (4.54) | ✂ **Kündigungsseiten** der eigenen Dienste | offizielle Seiten, kleine Dienste öffnen die Websuche |
