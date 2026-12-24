@@ -86,6 +86,14 @@
 - **MovieLens Tag Genome** als Datei: nach der älteren Lizenz keine Weitergabe ohne Erlaubnis, also nichts für das öffentliche Repo.
 - **AniList:** Schlagwörter mit Prozentwert für Anime, Bedingungen ungeprüft.
 
+## Ideen vom 24.12.2026 (nur notiert)
+- **Feedback einsammeln ohne Anmeldung:** Tally-Formular (Text, Name freiwillig), Webhook an ntfy, Push aufs Handy. Der ntfy-Name steht nur bei Tally, nie im Repository, sonst könnte jeder mitlesen. Vor dem Einbau prüfen: Vorlage für die lesbare Nachricht, Limits.
+- **📚 Buchvorlage mit Buchreihe** im Titel-Fenster (Wikidata: Basiert auf → Reihe → Bände), abschaltbar.
+- **🏷 Merkmal-Suche als eigener Einstieg:** Merkmal, Schauplatz oder Drehort direkt eintippen, auch ausschließen („ohne Krieg“).
+- **🏆 Preise als Suche**, 💬 Zuschauer-Kritiken (zugeklappt), Kosten und Einnahmen, „So heißt er woanders“.
+- **Prüfrunde mit frischem Blick:** drei Rollen (neuer Nutzer, täglicher Nutzer, Gestaltung), nur Liste, nichts bauen.
+- **Voller Speicher:** Was passiert, wenn der Browser-Speicher wirklich voll ist? Warnung ab etwa 80 %.
+
 ## Tempo-Durchgang (später, Wunsch des Besitzers)
 Erst messen (gedrosselt wie ein Mittelklasse-Handy, erfundene Titel), dann nur das Langsamste verbessern. `tests/perf.test.js` misst bisher nur Gesehen mit 600 Titeln.
 - **Große Listen:** Merkliste und Gesehen mit 200, 500, 1000 und 2000 Titeln: öffnen, scrollen, sortieren, filtern, darin suchen, Titel abhaken.
