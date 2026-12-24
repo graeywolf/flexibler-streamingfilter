@@ -4301,8 +4301,9 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     const wt = Number(state.opts.wTime || 0), wm = state.opts.moodFilter ? MOODS[state.opts.wMood] : null;
     if (wt) { const rts = await Promise.all(rows.map(r => runtimeOf(r.w.type, r.d))); if (run !== state.run) return; rows = rows.filter((r, i) => rts[i] > 0 && rts[i] <= wt); }
     if (wm) rows = rows.filter(r => (r.d?.genres || []).some(g => wm[1].includes(g.id)));
+    const da = r => (r.info ? mineOf(r.info).length > 0 : !wl.bad.has(r.k)) ? 1 : 0;   // noch unbekannt (gerade gemerkt) steht vorn, nicht hinten
     const SORTF = {
-      smart: (a, b) => going(b) - going(a) || (mineOf(b.info).length > 0) - (mineOf(a.info).length > 0)
+      smart: (a, b) => going(b) - going(a) || da(b) - da(a)
         || ((b.w.updated || b.w.added || 0) - (a.w.updated || a.w.added || 0)),
       added: (a, b) => (b.w.added || b.w.started || 0) - (a.w.added || a.w.started || 0),
       next: (a, b) => nextDays(a.d) - nextDays(b.d) || going(b) - going(a),
