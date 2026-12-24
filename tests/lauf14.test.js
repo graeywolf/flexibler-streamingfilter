@@ -26,7 +26,7 @@ const { start, check, finish, OUT } = require('./lib');
     await ev(async () => { news = []; progress['tv:1396'] = { type: 'tv', id: 1396, title: 'Breaking Bad', updated: 1, knownLast: '5:15', eps: { 1: [1] } }; await checkEpisodes(); }); check('🏁 Meldung', await ev(() => news.some(n => /Staffel 5 ist komplett/.test(n.text))), await ev(() => news[0]?.text)); await ev(() => { delete progress['tv:1396']; saveProgress(); });
   });
   await part('🙂', async () => {
-    const r = await ev(() => { const o = []; localStorage.removeItem('su_days'); diary = [1, 2, 2.1].map(n => ({ t: Date.now() - n * 864e5, k: 'movie:1' })); o.push(dayTick(), dayTick()); const z = store.get('su_days'); z.d = '2026-01-01'; store.set('su_days', z); o.push(dayTick()); return o.join(); }); check('🙂 zählt je Tag einmal, fällt nie zurück', r === '3,3,4', r);
+    const r = await ev(() => { const o = []; localStorage.removeItem('su_days'); diary = [1, 2, 2.1].map(n => ({ t: new Date().setHours(12, 0, 0, 0) - n * 864e5, k: 'movie:1' })); o.push(dayTick(), dayTick()); const z = store.get('su_days'); z.d = '2026-01-01'; store.set('su_days', z); o.push(dayTick()); return o.join(); }); check('🙂 zählt je Tag einmal, fällt nie zurück', r === '3,3,4', r);
     await p.waitForFunction(() => /An \d+ Tagen dabei/.test($('#toast').textContent), null, { timeout: 15000 }); check('🙂 Meldung', true); await shot('l14-tage');
   });
   await browser.close(); finish(errors);

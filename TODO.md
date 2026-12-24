@@ -74,3 +74,7 @@
 - [x] **Sammelkarten – Rückseite:** Oft fast leer (z. B. Maggie Smith als Violet Crawley: nur Geboren und Gestorben). Ziel: mindestens 5–6 Abschnitte, mit Ersatzquellen aus TMDB (Bekannt für, Biografie-Auszug, Karriere-Zahlen, Lieblingskollegen …).
 - [x] **Sammelkarten – Quelle:** Prüfen, warum unten nur „TMDB“ steht (Wikidata-Abfrage zur Person schlägt fehl oder ist zu langsam?).
 - [x] **Sammelkarten – Balance:** Seltenheit und Holo sind nicht gut verteilt. Erst die Ursache verstehen, dann anpassen.
+
+## Ideen für den Raum (nach 4.43)
+- Lavalampe, Lichterkette, Poster an der Wand, Teppichfarbe wählen
+- Weitere Programme: Schattentheater, Bobbahn, Tippspiel, Haustier zum Versorgen am PC
