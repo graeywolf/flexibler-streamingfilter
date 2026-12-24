@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script>
+// 🎓 Anleitung zum Ausprobieren (anleitung.html): die echte App mit Beispieldaten. Alles bleibt nur im Arbeitsspeicher, echte Daten werden weder gelesen (außer dem TMDB-Schlüssel) noch geändert.
+if (/[?&]demo=1/.test(location.search)) (() => {
+  let key = ""; try { key = localStorage.getItem("su_key") || ""; } catch {}
+  const m = new Map(), api = { getItem: k => m.has(String(k)) ? m.get(String(k)) : null, setItem: (k, v) => { m.set(String(k), String(v)); }, removeItem: k => { m.delete(String(k)); }, clear: () => m.clear(), key: i => [...m.keys()][i] ?? null };
+  const fake = new Proxy({}, { get: (t, k) => k === "length" ? m.size : Object.hasOwn(api, k) ? api[k] : m.get(k), set: (t, k, v) => { m.set(k, String(v)); return true; }, has: (t, k) => m.has(k), deleteProperty: (t, k) => { m.delete(k); return true; }, ownKeys: () => [...m.keys()], getOwnPropertyDescriptor: (t, k) => m.has(k) ? { value: m.get(k), writable: true, enumerable: true, configurable: true } : undefined });
+  Object.defineProperty(window, "localStorage", { configurable: true, value: fake }); Object.defineProperty(window, "indexedDB", { configurable: true, value: undefined }); window.DEMO = true;
+  const j = (k, v) => m.set(k, JSON.stringify(v)); if (key) m.set("su_key", key); m.set("su_lastver", "99"); m.set("su_gladeat", String(Date.now())); m.set("su_setupdone", "1"); m.set("su_since", String(Date.now())); j("su_providers", [8, 9, 337, 350]); j("su_opts", { saiTest: null, notify: {}, haptics: false });
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://api.themoviedb.org" crossorigin>
@@ -1085,6 +1095,10 @@
   .ztl { position: absolute; inset: 0; overflow-y: auto; padding: 0 64px 40vh 12px; scrollbar-width: none; } .ztl h3 { height: 46px; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; white-space: nowrap; overflow: hidden; } .ztl h3 small { color: var(--muted); font-weight: 400; font-size: 12.5px; } .ztz { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 68px; margin-bottom: 6px; padding: 5px 8px; border: 0; border-radius: 12px; background: #171b25; text-align: left; box-shadow: none; } .ztz u { width: 39px; height: 58px; flex: none; border-radius: 6px; background: #2a3140 center/cover; } .ztz span { min-width: 0; } .ztz b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; white-space: normal; } .ztz small { color: var(--muted); font-weight: 400; } .ztmehr { height: 38px; }
   .ztr { position: absolute; right: 0; top: 6px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 58px; touch-action: none; user-select: none; } .ztr::before { content: ""; position: absolute; right: 9px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: linear-gradient(#8a6d3b, #5d7f8f 35%, var(--accent) 75%, #9b7bff); } .ztr i { position: absolute; right: 20px; transform: translateY(-50%); font: 600 10.5px system-ui; color: #a9b2c4; white-space: nowrap; } .ztr u { position: absolute; right: 1px; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-sizing: border-box; box-shadow: 0 2px 10px #000a; } .ztbl { position: absolute; right: 70px; transform: translateY(-50%); padding: 10px 16px; border-radius: 14px; background: var(--accent); color: #06121f; font-weight: 800; font-size: 19px; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 22px #000a; }
   .decide button[data-dec="zeit"] { background: linear-gradient(120deg, #5c4320, #3f5d78 60%, #5b4aa0); border: 0; }
+  /* v4.54 Märchen */
+  #mrRow { margin: 0 0 10px; } #mrRow button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border: 0; border-radius: 16px; background: linear-gradient(110deg, #5a3f86, #8a4f7d); color: #fff; text-align: left; white-space: normal; } #mrRow span:first-child { font-size: 26px; } #mrRow b, #mrRow small { display: block; } #mrRow small { font-weight: 400; opacity: .9; } #mrRow i { margin-left: auto; font-style: normal; font-size: 22px; }
+  .mrl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; } .mrk { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border-radius: 18px; border: 0; background: #262338; text-align: center; white-space: normal; } .mrk u { text-decoration: none; font-size: 38px; line-height: 1.15; } .mrk b { font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; } .mrk small { color: #b9b4cf; font-weight: 400; } .mrk.on { outline: 3px solid #c79bff; background: #463a6e; color: #fff; } .mrk.on small { color: #ddd6f3; }
+  #mrP { position: sticky; bottom: -1px; margin: 14px -4px 0; padding: 12px 14px; border-radius: 18px; background: #33284f; box-shadow: 0 -6px 24px #0009; display: grid; gap: 8px; } #mrP[hidden] { display: none; } .mrt { display: flex; gap: 10px; align-items: center; } .mrt u { text-decoration: none; font-size: 30px; } .mrt b, .mrt small { display: block; } .mrt small { color: #c9c2e2; } #mrS { width: 100%; accent-color: #c79bff; min-height: 28px; } .mrz { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; } .mrz button { min-height: 44px; } .mrz .on { width: 58px; height: 58px; border-radius: 50%; font-size: 22px; padding: 0; } #mrN { justify-self: center; min-height: 36px; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1822,6 +1836,7 @@
 
 <main>
   <div id="homeNext"></div>
+  <div id="mrRow" hidden></div>
   <div id="status"></div>
   <div id="grid" class="grid"></div>
   <div id="stats" class="stats" hidden></div>
@@ -2230,6 +2245,7 @@
 <dialog id="bisDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📖 Was bisher geschah</h2><b id="bisT"></b><div id="bisBody"></div></div></dialog>
 <dialog id="mdDlg"><div class="dlg"><h2>🎉 Fertig eingerichtet</h2><p class="help">Wie möchtest du anfangen? Beides lässt sich jederzeit ganz oben in ⚙ umstellen.</p><div class="mdw"><button data-md="easy"><b>🌱 Einfach</b><small>Nur das Wichtigste: weniger Knöpfe, keine Experimente</small></button><button data-md="normal"><b>🧰 Alles zeigen</b><small>Mit allen Extras zum Stöbern und Ausprobieren</small></button></div></div></dialog>
 <dialog id="ztDlg"><div class="ztk"><button class="dback" data-dclose title="Zurück">←</button><h2>🕰 Zeitstrahl</h2><div class="segs" id="ztF"></div><button class="small" id="ztM"></button></div><div id="ztB"></div></dialog>
+<dialog id="mrDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎧 Märchen</h2><div class="chips wrap" id="mrF"></div><div class="mrl" id="mrL"></div><div class="note" style="margin-top:12px">Alte Originaltexte, ausgesucht von Hand. Manche Stelle ist gruselig, am besten vorher kurz reinhören. Aufnahmen: <a href="https://librivox.org" target="_blank" rel="noopener">LibriVox</a>, gemeinfrei.</div><div id="mrP" hidden></div></div></dialog>
 <dialog id="pepDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📺 Welche Folgen?</h2><b id="pepT"></b><div id="pepB"></div></div></dialog>
 <dialog id="sdDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📅 Wann gesehen?</h2><b id="sdT"></b><div class="btnrow" style="margin-top:12px"><button data-sd="0">Heute</button><button data-sd="1">Gestern</button><button data-sd="x">Ohne Datum</button></div><div class="btnrow"><input type="date" id="sdIn"><button class="on" data-sd="ok">Übernehmen</button></div></div></dialog>
 <dialog id="handDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🖋 Unsichtbare Handschrift</h2><p class="help" data-ex="hand" data-ii>Wer steckt hinter den Bildern und Tönen, die du magst? Menschen, die bei mehreren deiner gesehenen Titel dabei waren.</p><div class="hsegs" id="handSeg"></div><div id="handBody"></div></div></dialog>
@@ -3314,6 +3330,7 @@ const apiHTML = () => { const n = omdbUse().n; return `<div class="apil">
   <div><b>🍅 OMDb</b><span>${getOmdb() ? `heute ${n} von 1000` : "kein Schlüssel eingetragen"}</span><p>Nur IMDb- und Tomaten-Wertung. Verbraucht wird 1 Abfrage, wenn du einen Titel öffnest, dessen Wertung noch nicht gemerkt ist, und bis zu 80 für eine Karriere-Kurve mit IMDb oder 🍅.</p></div>
   <div><b>📺 TVmaze</b><span class="fr">🆓 ohne Schlüssel</span><p>Bilder von Serienfiguren und Uhrzeit neuer Folgen. Gesendet wird die IMDb-Nummer der Serie.</p></div>
   <div><b>🎵 iTunes (Apple)</b><span class="fr">🆓 ohne Schlüssel</span><p>Hörproben, erst beim Aufklappen. Gesendet wird der Titel.</p></div>
+  <div><b>🎧 LibriVox (Internet Archive)</b><span class="fr">🆓 ohne Schlüssel</span><p>Märchen, erst beim Abspielen.</p></div>
   <div><b>📖 Open Library · 🎌 AniList</b><span class="fr">🆓 ohne Schlüssel</span><p>Buchcover und Umfang eines Mangas, erst beim Antippen der Vorlage. Gesendet wird der Titel.</p></div>
   <div><b>🐶 Does the Dog Die</b><span>nicht angeschlossen</span><p>Nur als Link in der Inhalts-Ampel und unter „Was kommt darin vor?“.</p></div></div>`; };
 
@@ -7486,7 +7503,7 @@ $("#catSave").addEventListener("click", () => {
 // ================= Sichern & Laden =================
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk", "su_ampok"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk", "su_ampok", "su_mrch"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -7752,6 +7769,7 @@ function renderProvBar() {
 }
 const SEEN_LABEL = { hide: "👁 aus", show: "👁 mit", only: "👁 nur" };
 function renderNav() {
+  setTimeout(mrRow, 0);
   navTrack();
   const v = state.view;
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
@@ -11487,6 +11505,39 @@ async function urlMal(k) {
 }
 const urlHead = () => { $("#urlHead").textContent = state.opts.trip ? `(${regionName(state.opts.trip)})` : "(aus)"; };
 $("#optUrl").addEventListener("change", e => { if (e.target.value) state.opts.trip = e.target.value; else delete state.opts.trip; saveOpts(); urlHead(); if (state.opts.trip) toast(`🏖 ${regionName(state.opts.trip)}: Steht jetzt in jedem Titel-Fenster`); });
+// ===== v4.54: 🎧 Märchen zum Anhören (daten/maerchen.json: feste, von Hand ausgesuchte Liste, LibriVox, gemeinfrei) =====
+const MR = { d: null, a: null, i: -1, f: "", ls: 0 }, mrZeit = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`, mrPos = () => store.get("su_mrch", {});
+function mrRow() { const b = $("#mrRow"); if (!b) return; const an = state.view === "discover" && !state.searchOpen && !!getKey() && kidHere(); b.hidden = !an; if (an && !b.innerHTML) b.innerHTML = `<button data-mropen><span>🎧</span><span><b>Märchen anhören</b><small>Grimm, Andersen und Hauff, kostenlos vorgelesen</small></span><i>›</i></button>`; }
+async function openMaerchen() {
+  const D = $("#mrDlg"); if (!D.open) D.showModal(); try { MR.d ||= await (async () => { const r = await fetch("daten/maerchen.json"); if (!r.ok) throw new Error(r.status); return (await r.json()).m; })(); } catch { $("#mrL").innerHTML = `<div class="help">Die Liste braucht beim ersten Mal Netz. Schließen und nochmal öffnen.</div>`; return; } mrMal();
+}
+function mrMal() {
+  const P = mrPos(); $("#mrF").innerHTML = [["", "Alle"], ["kurz", "unter 10 Min."], ["Grimm", "Grimm"], ["Andersen", "Andersen"], ["Hauff", "Hauff"]].map(([k, l]) => `<button data-mrf="${k}" class="${MR.f === k ? "on" : ""}">${l}</button>`).join("");
+  $("#mrL").innerHTML = MR.d.map((m, i) => MR.f && (MR.f === "kurz" ? m[3] >= 600 : m[2] !== MR.f) ? "" : `<button class="mrk" data-mri="${i}"><u>${m[1]}</u><b>${esc(m[0])}</b><small>${m[2]} · ${Math.max(1, Math.round(m[3] / 60))} Min.${P[i] > 20 && P[i] < m[3] - 20 ? ` · weiter bei ${mrZeit(P[i])}` : ""}</small></button>`).join(""); mrLeiste();
+}
+function mrLeiste() {
+  $$("#mrL [data-mri]").forEach(b => b.classList.toggle("on", +b.dataset.mri === MR.i)); const B = $("#mrP"), m = MR.d?.[MR.i]; B.hidden = !m; if (!m) return; const an = MR.a && !MR.a.paused;
+  if (B.dataset.i !== String(MR.i)) { B.dataset.i = MR.i; B.innerHTML = `<div class="mrt"><u>${m[1]}</u><div><b>${esc(m[0])}</b><small>${m[2]} · gelesen von ${esc(m[5])}</small></div></div><input type="range" id="mrS" min="0" max="${m[3]}" step="1" value="0" aria-label="Stelle"><div class="mrz"><span id="mrT">0:00</span><button data-mrb="-15" aria-label="15 Sekunden zurück">↺ 15</button><button data-mrb="p" class="on" id="mrPl"></button><button data-mrb="15" aria-label="15 Sekunden vor">15 ↻</button><span>${mrZeit(m[3])}</span></div><button class="small" data-mrb="n" id="mrN"></button>`; }
+  $("#mrPl").textContent = an ? "⏸" : "▶"; $("#mrPl").setAttribute("aria-label", an ? "Pause" : "Abspielen"); $("#mrN").textContent = state.opts.mrW ? "➡ Danach geht es weiter" : "😴 Danach ist Schluss"; $("#mrN").dataset.help = "Antippen wechselt: nach diesem Märchen aufhören oder das nächste abspielen";
+}
+function mrMerk(ende) { const m = MR.d?.[MR.i]; if (!m || !MR.a) return; const P = mrPos(); P[MR.i] = ende || MR.a.currentTime < 20 ? 0 : Math.floor(MR.a.currentTime); store.set("su_mrch", P); }
+function mrSpiel(i) {
+  const m = MR.d[i]; if (!m || !/^[\w./-]+\.mp3$/.test(m[4])) return; if (MR.an) mrMerk(); ostStop(); MR.i = i; MR.an = true; const ab = mrPos()[i] || 0;
+  if (!MR.a) {
+    const a = MR.a = new Audio(); a.preload = "metadata"; ["play", "pause"].forEach(n => a.addEventListener(n, () => { mrLeiste(); if (n === "pause" && MR.an) mrMerk(a.ended); })); a.addEventListener("ended", () => { mrMerk(true); if (state.opts.mrW && MR.i + 1 < MR.d.length) { MR.an = false; mrSpiel(MR.i + 1); } });
+    a.addEventListener("timeupdate", () => { const s = $("#mrS"); if (s && !s.matches(":active")) s.value = a.currentTime; if ($("#mrT")) $("#mrT").textContent = mrZeit(a.currentTime); if (MR.an && Date.now() - MR.ls > 1e4) { MR.ls = Date.now(); mrMerk(); } }); a.addEventListener("error", () => { if (MR.an) { toast("Dieses Märchen lädt gerade nicht. Später nochmal versuchen."); mrLeiste(); } });
+  }
+  MR.a.src = "https://archive.org/download/" + m[4]; if (ab) MR.a.addEventListener("loadedmetadata", () => { if (MR.i === i) MR.a.currentTime = ab; }, { once: true }); mrLeiste(); MR.a.play().catch(() => mrLeiste());
+  if ("mediaSession" in navigator) try { navigator.mediaSession.metadata = new MediaMetadata({ title: m[0], artist: m[2], album: "Märchen" }); navigator.mediaSession.setActionHandler("play", () => MR.a.play()); navigator.mediaSession.setActionHandler("pause", () => MR.a.pause()); } catch {}
+}
+$("#mrDlg").addEventListener("click", e => {
+  const f = e.target.closest("[data-mrf]"), k = e.target.closest("[data-mri]"), b = e.target.closest("[data-mrb]"); if (!f && !k && !b) return; buzz(6);
+  if (f) { MR.f = f.dataset.mrf; mrMal(); return; } if (k) { const i = +k.dataset.mri; if (i === MR.i && MR.an) MR.a.paused ? MR.a.play().catch(() => {}) : MR.a.pause(); else mrSpiel(i); return; }
+  const w = b.dataset.mrb; if (w === "p") MR.a.paused ? MR.a.play().catch(() => {}) : MR.a.pause(); else if (w === "n") { state.opts.mrW = !state.opts.mrW; saveOpts(); mrLeiste(); } else MR.a.currentTime = Math.max(0, MR.a.currentTime + +w);
+});
+$("#mrDlg").addEventListener("change", e => { if (e.target.id === "mrS" && MR.a) MR.a.currentTime = +e.target.value; });
+$("#mrDlg").addEventListener("close", () => { if (MR.an) { MR.a.pause(); MR.an = false; } MR.i = -1; $("#mrP").hidden = true; $("#mrP").dataset.i = ""; });
+document.addEventListener("click", e => { if (e.target.closest("[data-mropen]")) { buzz(8); openMaerchen(); } });
 // 🔗 Social Media einer Person (zugeklappt)
 function socHTML(p) {
   const x = p.external_ids || {}, ok = v => /^@?[\w.\-]{1,100}$/.test(v || "") ? v.replace(/^@/, "") : "", l = [["Instagram", ok(x.instagram_id), "https://www.instagram.com/"], ["TikTok", ok(x.tiktok_id), "https://www.tiktok.com/@"], ["YouTube", ok(x.youtube_id), /^UC[\w-]{22}$/.test(x.youtube_id || "") ? "https://www.youtube.com/channel/" : "https://www.youtube.com/@"], ["X", ok(x.twitter_id), "https://x.com/"], ["Facebook", ok(x.facebook_id), "https://www.facebook.com/"]].filter(y => y[1]);
@@ -13128,7 +13179,7 @@ function renderFxSub() {
   const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["a", "Ansichten"], ["s", "Sonstiges"]];
   const st = fxStyle(), kd = state.opts.kid || "fam", sg = (d, l, v) => `<div class="segs">${l.map(([k, t]) => `<button class="small${v === k ? " on" : ""}" data-${d}="${k}"${k === "mine" && v !== "mine" && !state.opts.fxMine ? " disabled" : ""}>${t}</button>`).join("")}</div>`;
   box.innerHTML = `<div class="fxst"><b>🎛 Animations-Stil</b>${sg("fxst", [["clean", "Clean"], ["play", "Verspielt"], ["mine", "Eigene"]], st)}<span class="note">${{ clean: "Ruhig: nur Übergänge, die zeigen, was passiert.", play: "Alles an, wie es gedacht ist.", mine: "Deine eigene Auswahl aus der Liste darunter." }[st]}</span></div>
-    <div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}${kd === "off" ? "" : " <b>Ändert nur das Aussehen und blendet keine Titel aus.</b>"}</span><button class="small" data-kidfsk>${state.opts.fsk === 6 && state.opts.fskMode === "lte" ? "✓ Entdecken zeigt nur bis FSK 6 – aufheben" : "👶 In Entdecken nur bis FSK 6 zeigen"}</button><button class="small" data-ampset>🛡 Inhalts-Ampel für Eltern einstellen</button></div>
+    <div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}${kd === "off" ? "" : " <b>Ändert nur das Aussehen und blendet keine Titel aus.</b>"}</span><button class="small" data-mropen>🎧 Märchen anhören</button> <button class="small" data-kidfsk>${state.opts.fsk === 6 && state.opts.fskMode === "lte" ? "✓ Entdecken zeigt nur bis FSK 6 – aufheben" : "👶 In Entdecken nur bis FSK 6 zeigen"}</button><button class="small" data-ampset>🛡 Inhalts-Ampel für Eltern einstellen</button></div>
     <div class="fxst"><b>🖼 Poster laden</b><div class="plrow">${(u => u ? `<div class="poster" id="plPv" role="button" aria-label="Vorschau abspielen" style="background-image:url('${esc(u)}')"></div>` : "")(plPic())}<div class="segs">${Object.entries(PL).map(([k, t]) => `<button class="small${fx("dev") && (PL[state.opts.pload] ? state.opts.pload : "steig") === k ? " on" : ""}" data-pl-set="${k}">${t}</button>`).join("")}</div></div><span class="note">So erscheinen Poster, die neu aus dem Netz kommen. Bild antippen spielt die Animation noch einmal ab.${fx("dev") ? "" : " Gerade aus, eine Auswahl schaltet sie wieder ein."}</span></div>
     ${pstHTML()}
     <div class="fxst"><b>🎃 Saison vorspielen</b><span class="note" data-ii>Zum Testen: tut bis Mitternacht so, als wäre gerade diese Zeit, in allen Bereichen und Fenstern. Nochmal antippen spielt es neu ab. Sonst kommt der Schmuck von selbst und nur auf Entdecken.</span><div class="segs">${[["", "aus"], ...Object.entries(SAI_NAMES)].map(([k, t]) => `<button class="small${(SAI?.test() || "") === k ? " on" : ""}" data-sai="${k}">${t}</button>`).join("")}</div></div>
@@ -15457,6 +15508,7 @@ const WHATSNEW = {
            "🧭 Titel-Fenster ruhiger: Entdecken-Knöpfe sind eingeklappt",
            "🕰 Zeitstrahl unter 🎲: Wann spielen Filme und Serien? Quer zum Durchziehen oder als Liste",
            "🎵 Soundtrack reinhören im Titel-Fenster, 30 Sekunden je Lied",
+           "🎧 Märchen anhören: rund 50 Märchen im Kinderbereich, mit „Danach ist Schluss“ zum Einschlafen",
            "🏖 Urlaubsmodus: zeigt, ob ein Titel im Reiseland auf deinen Diensten läuft (⚙ → Dienste)",
            "📖 Buchcover und Manga-Umfang in der Vorlagen-Box, 🕕 Uhrzeit neuer Folgen, 📺 „Welche Folgen?“ bei kurzen Auftritten"],
   "4.53": ["Im Titel-Fenster steht bei Miniserien jetzt „Miniserie“ statt „1 Staffel“", "„FSK 16“ und „10 Folgen“ brechen nicht mehr mitten im Wert um"],
@@ -16405,7 +16457,8 @@ const GO = {
   cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
   stats: () => { state.view = "stats"; },
 };
-const GO_FN = { zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+const ANL = "anleitung.html";
+const GO_FN = { anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
@@ -16418,10 +16471,12 @@ function allAtGlanceHTML() {
     ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand mit 🔎 Lupe, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen")}
     ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
     ${R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit")}${R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url")}
+    ${R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 → 🧸 Kindermodus", "mrch")}
     ${R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 🎬 Titel-Fenster")}${R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen")}
     ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
+    ${R("🎓 Anleitung zum Ausprobieren (Probe)", "ⓘ → ganz oben: die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl")}
     ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu")}${R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq")}${R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset")}${R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
     ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
     ${R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq")}
@@ -17103,7 +17158,7 @@ function runShortcut() {
   const lastVer = localStorage.getItem("su_lastver");
   localStorage.setItem("su_lastver", VERSION);
   if (!getKey()) { noKeyStatus(); if (!lastVer) showWelcome(); else openSettings(); return; }
-  if (lastVer !== VERSION) setTimeout(() => showWhatsNew(lastVer), 600);
+  if (lastVer !== VERSION && !window.DEMO) setTimeout(() => showWhatsNew(lastVer), 600);
   if (!goDlg && bare && lastVer === VERSION && !wo && gladeDue() && !topDialog()) openGlade();
   try { await Promise.all([bootData(), Promise.race([provLoad(), new Promise(r => setTimeout(r, 400))])]); } catch (e) { setStatus(errorText(e), true); return; }
   saveOpts();

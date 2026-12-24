@@ -27,3 +27,6 @@ _(nichts offen)_
 - **#132 Grobe Angaben:** Titel, bei denen nur „20. Jahrhundert“ steht? → weggelassen.
 - **#134 Uhrzeit:** Streamingdienste nennen meist keine. → dann nur das Datum, nichts geraten.
 - **#141 Entdecken-Knöpfe im Titel-Fenster:** eingeklappt lassen? → eingeklappt, wer sie öffnet, bei dem bleiben sie offen.
+- **#138 Märchen:** Welche? → 57 Aufnahmen bekannter Märchen, grausame und judenfeindliche Texte bewusst nicht. Hinweis „manche Stelle ist gruselig“ steht dabei.
+- **#139 Karten-Schriftzug:** Muster A/B gezeigt. → bis zur Antwort nicht gebaut.
+- **Anleitung zum Ausprobieren:** Gefällt die Art? → nur ein Anlass gebaut, vier weitere stehen als „Kommt noch“ da.
