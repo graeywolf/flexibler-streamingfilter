@@ -199,3 +199,5 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 145 | in Beta (4.54) | 📱⌨ **Flacher Kopf im Querformat, Tastaturbedienung** | |
 | 146 | in Beta (4.54) | ✂ **Erklärtexte und Meldungen kürzen** | nur mit Freigabe ändern |
 | 147 | in Beta (4.54) | 🔎 **Zweite Fehlersuche, Querformat der Fenster, Tempo** | 1000 Zufalls-Tipper, ohne Netz, 4000 Titel: kein Absturz. Tempo gemessen, nur die Lichterkette war unnötig teuer |
+| 148 | in Beta (4.54) | ⭐ **Neue Staffeln der Lieblingsserien** melden, auch bei Diensten ohne Abo, mit Erinnerung | `su_staf`, Test `staffeln` |
+| 149 | in Beta (4.54) | ✂ **Kündigungsseiten** der eigenen Dienste | offizielle Seiten, RTL+ und kleine Dienste öffnen die Websuche |

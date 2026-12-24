@@ -31,3 +31,5 @@ _(nichts offen)_
 - **#139 Karten-Schriftzug:** → als Muster B gebaut, Schalter in ⚙.
 - **Anleitung zum Ausprobieren:** → alle fünf Anlässe gebaut.
 - **Umschauen ohne Schlüssel:** echte oder erfundene Titel? → erfunden, damit keine fremden Bilder und keine falschen Angaben im Repository liegen.
+- **#148 Lieblingsstaffeln:** Lieblingsserien, deren neue Staffeln man abwartet, oder einzelne Lieblingsstaffeln? → gewählt: Lieblingsserien. ❤ Serien sind von selbst dabei.
+- **#149 Kündigen:** Dienste ohne belegte Seite (RTL+, MUBI)? → Websuche statt geratenem Link.

@@ -156,6 +156,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
 | 🔔 | Neuigkeiten |
+| ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ Neue Staffel melden“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App |
+| ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |

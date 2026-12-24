@@ -1123,6 +1123,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   }
   .card:has(.title:focus-visible), .person:focus-visible, .nx:focus-visible, .studio:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; } .day.has:focus-visible, .ce:focus-visible, .bio:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; } .title:focus, .stars span:focus { outline: none; } .stars span:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 6px; }
   #zuTiteln { position: fixed; left: 12px; top: -80px; z-index: 40; background: var(--accent); color: #06121f; font-weight: 700; } #zuTiteln:focus-visible { top: 8px; }
+  .stz { display: flex; align-items: center; gap: 8px; margin: 8px 0; } .stz > [data-stt], .kuz { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text); text-align: left; white-space: normal; text-decoration: none; height: auto; } .kuz { margin: 8px 0; } .stz img, .stz i { width: 44px; height: 66px; border-radius: 6px; object-fit: cover; flex: none; background: var(--line); } .kuz img, .kuz i { width: 40px; height: 40px; border-radius: 9px; flex: none; background: var(--line); } .stz span, .kuz span { flex: 1; min-width: 0; } .stz b, .kuz b { font-size: 15px; } .stz small, .kuz small { display: block; margin-top: 3px; font-size: 13px; font-weight: 400; color: var(--muted); } .stz .ja { font-size: 13px; color: #6fd99a; } .stz [data-stx] { min-width: 40px; min-height: 40px; } .kuz em { font-style: normal; color: var(--muted); }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1177,10 +1178,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .goall h4 { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .goall span small { display: block; color: var(--muted); font-size: 11px; }
   .goall button { font-size: 12px; padding: 3px 9px; }
-  #bkNag { position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+  #bkNag, #stNag { position: fixed; left: 10px; right: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
     background: #232835; border: 1px solid var(--accent, #4aa3ff); border-radius: 12px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0,0,0,.5); font-size: 13px; }
-  #bkNag[hidden] { display: none; }
-  #bkNag span { flex: 1 1 180px; }
+  #bkNag[hidden], #stNag[hidden] { display: none; }
+  #bkNag span, #stNag span { flex: 1 1 100%; }
   .mon .cst small { display: block; font-size: 10px; opacity: .8; } .mon .cst small.up { color: #4cc38a; } .mon .cst small.dn { color: #e0806b; }
   .cwall { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 4px; margin-top: 8px; }
   .ccard.wt { padding: 0; border-width: 2px; border-radius: 7px; }
@@ -1870,6 +1871,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </main>
 
 <div id="toast" popover="manual"></div>
+<div id="stNag" class="nag" hidden><span id="stNagT"></span><button class="small on" data-stn="go">Ansehen</button><button class="small" data-stn="spaeter">In 3 Tagen erinnern</button><button class="small" data-stn="ok" aria-label="Erledigt">✓ Erledigt</button></div>
 <div id="bkNag" hidden><span id="bkNagT"></span><button class="small" id="bkNagGo">⬇ Jetzt sichern</button><button class="small" id="bkNagLater">Später</button></div>
 <div id="updBar" hidden>🆕 Neue Version da – antippen zum Neuladen</div>
 
@@ -1897,6 +1899,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <input id="provFilter" type="search" placeholder="Dienst suchen …">
       </div>
       <div id="provList" class="provlist"></div>
+      <div class="row" style="margin-top:8px"><button class="small" data-kuend>✂ Dienst kündigen</button></div>
     </details>
     <details class="sset" id="secCats"><summary>🏷 Kategorien &amp; Emoji</summary>
       <label class="tog"><input type="checkbox" id="catEmoji"> Kategorien als Emoji anzeigen</label>
@@ -2000,6 +2003,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <label class="tog"><input type="checkbox" id="nEp"> Neue Folgen, Staffelstart &amp; 🏁 Staffel komplett bei Serien, die du schaust oder gemerkt hast</label>
         <label class="tog"><input type="checkbox" id="nFollow"> Neues von Personen &amp; Studios, denen du folgst</label>
         <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
+      <label class="tog"><input type="checkbox" id="nStaf"> ⭐ Neue Staffeln deiner Lieblingsserien, auch bei Diensten, die du nicht hast</label>
         <label class="tog"><input type="checkbox" id="nPush"> 📲 Zusätzlich als Mitteilung aufs Handy <span class="note">(wenn die App geöffnet wird und etwas Neues findet)</span></label>
         <label class="tog"><input type="checkbox" id="nBackup"> Erinnerung ans Sichern, wenn die letzte Sicherung über 30 Tage her ist</label>
       </div>
@@ -2481,12 +2485,15 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="endDlg" class="kino"><button class="dback" data-dclose title="Zurück">←</button><div class="roll"></div><div class="xtra"></div><p class="hint">gedrückt halten = schneller</p></dialog>
 <dialog id="crawlDlg" class="kino crawl"><button class="dback" data-dclose title="Zurück">←</button><p class="intro">Es war einmal in deiner Merkliste …</p><div><section></section></div></dialog>
+<dialog id="stafDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⭐ Neue Staffeln</h2><div data-ex="graph" data-ii class="help">Deine Lieblingsserien. Hier steht, wann die nächste Staffel kommt und wo sie online ist, auch bei Diensten, die du gerade nicht hast. Geprüft wird, wenn du die App öffnest.</div><div id="stafList"></div></div></dialog>
+<dialog id="kuendDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>✂ Dienst kündigen</h2><div id="kuendList"></div></div></dialog>
 <dialog id="newsDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🔔 Neuigkeiten</h2>
     <div class="help" id="newsInfo"></div>
     <div id="newsList"></div>
     <div class="actions">
+      <button data-staf-auf>⭐ Neue Staffeln</button>
       <button id="newsCheck">Jetzt prüfen</button>
       <button id="newsClear">Liste leeren</button>
       <button id="newsClose" class="on" hidden>Schließen</button>
@@ -2646,7 +2653,7 @@ const state = {
     if (old && !["popular", "new", "top"].includes(old)) state.gsel[old] = 1;
   }
   if (state.opts.showSeen === true) state.opts.seenMode = "show";
-  state.opts.notify = Object.assign({ ep: true, follow: true, watch: true, backup: true }, state.opts.notify || {});
+  state.opts.notify = Object.assign({ ep: true, follow: true, watch: true, backup: true, staf: true }, state.opts.notify || {});
   delete state.opts.showSeen;
 })();
 let watch = store.get("su_watch", {});
@@ -5140,6 +5147,7 @@ function renderDetail(type, d, prov) {
       <div id="listBox"></div>
       <div id="gmixBox"></div>
       <div id="dNote">${noteHTML(k)}</div>
+      ${type === "tv" ? `<div id="dStaf">${stafKnopf(k)}</div>` : ""}
       <div class="sub" id="dMyRate"${s ? "" : " hidden"}>${s ? myRate(k) : ""}</div>
       <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
@@ -5346,6 +5354,7 @@ $("#detail").addEventListener("click", e => {
     case "revmore": { const m = MX.get(k); if (m) { m.revN = (m.revN || 5) + 10; mxPaint(k); } break; }
     case "gmix": { const box = $("#gmixBox"); if (box.innerHTML) { box.innerHTML = ""; break; } loadGmix(1, true); break; }
     case "gmixmore": b.disabled = true; loadGmix(gmix.page + 1); break;
+    case "staf": stafSchalt(k, it); break;
     case "lists": animIc("lists", "a-fold"); if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "sdate": sdOpen(k); break;
@@ -7572,7 +7581,7 @@ $("#catSave").addEventListener("click", () => {
 // ================= Sichern & Laden =================
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk", "su_ampok", "su_mrch"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_pflanze", "su_cardmk", "su_ampok", "su_mrch", "su_staf"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["su_key", "su_omdb"] : [])];
   const data = {};
@@ -8687,7 +8696,7 @@ $("#calAddSave").addEventListener("click", () => {
 });
 async function calAutoEntries() {
   if (state.opts.calAuto === false) return [];
-  const keys = [...new Set([...Object.keys(watch), ...Object.keys(progress)])];
+  const keys = [...new Set([...Object.keys(watch), ...Object.keys(progress), ...stafKeys()])];
   const out = [];
   await Promise.all(keys.map(async k => {
     const [type, id] = k.split(":"); const rec = watch[k] || progress[k];
@@ -8872,6 +8881,51 @@ async function checkEpisodes() {
   }
   saveProgress(); store.set("su_watch", watch);
 }
+// ===== v4.54: ⭐ Neue Staffeln der Lieblingsserien – wann, und wo online (auch ohne Abo) =====
+// su_staf: "tv:ID" → { id, title, poster, s: letzte gemeldete Staffel, wo: [Dienste], mine, nx: { s, d }, offen: Staffel ohne Abo-Dienst, neu: { s, wo, mine, at, ok }, aus }. ❤ Lieblingsserien sind von selbst dabei.
+var staf = store.get("su_staf", {}); const stafSave = () => store.set("su_staf", staf);
+const stafKeys = () => [...new Set([...Object.keys(staf), ...Object.keys(favs).filter(k => k.startsWith("tv:"))])].filter(k => !staf[k]?.aus), stafAn = k => !staf[k]?.aus && !!(staf[k] || favs[k]);
+const stafKnopf = k => { const an = stafAn(k); return `<button class="notel${an ? " has" : ""}" data-act="staf" aria-pressed="${an}" data-help="Meldet sich, sobald eine neue Staffel online ist, auch bei Diensten, die du gerade nicht hast.">${an ? "⭐ Neue Staffel wird gemeldet" : "☆ Neue Staffel melden"}</button>`; };
+const stafRec = k => staf[k] ||= (() => { const x = watch[k] || seen[k] || progress[k] || itemCache.get(k) || {}; return { id: Number(k.split(":")[1]), title: x.title || "", poster: x.poster || null }; })();
+async function stafEine(k) {
+  const x = stafRec(k), d = await titleDetails("tv", x.id), h = isoD(new Date()), S = (d.seasons || []).filter(s => s.season_number > 0), da = S.filter(s => s.air_date && s.air_date <= h).map(s => s.season_number), n = Math.max(0, ...da);
+  x.title = d.name || x.title; x.poster = d.poster_path || x.poster; const nx = S.filter(s => s.season_number > n).sort((a, b) => a.season_number - b.season_number)[0]; x.nx = nx ? { s: nx.season_number, d: nx.air_date || "" } : null; x.ende = /Ended|Canceled/.test(d.status || "") && !nx;
+  if (!n) { x.s ??= 0; return; }
+  const r = await tmdb(`/tv/${x.id}/season/${n}/watch/providers`), de = r.results?.[REGION] || {}, G = gkeys([...(de.flatrate || []), ...(de.ads || []), ...(de.free || [])].map(p => p.provider_id)).map(groupByKey).filter(Boolean), mein = g => g.ids.some(i => state.selected.includes(i));
+  G.sort((a, b) => mein(b) - mein(a)); const H = G.filter(g => !/channel/i.test(g.name) || mein(g)); x.wo = (H.length ? H : G).map(g => g.name).slice(0, 4); x.mine = G.some(mein); x.offen = G.length ? 0 : n; if (!G.length) { x.s ??= n - 1; return; }
+  if (x.s == null || n <= x.s) { x.s ??= n; return; }
+  x.s = n; x.neu = { s: n, wo: x.wo, mine: x.mine, at: Date.now() };
+  if (!news.some(m => m.type === "tv" && m.id === x.id && m.text.startsWith(`Staffel ${n} ist gestartet – bei`))) addNews({ kind: "staf", type: "tv", id: x.id, title: x.title, poster: x.poster, text: `Staffel ${n} ist online bei ${x.wo.join(", ")}${x.mine ? "" : " – hast du gerade nicht"}` });
+}
+async function stafPruef() { await pool(stafKeys(), 3, k => stafEine(k).catch(() => {})); stafSave(); if ($("#stafDlg").open) stafMal(); }
+const stafText = x => x.neu && !x.neu.ok ? `<b class="ja">🎉 Staffel ${x.neu.s} online bei ${esc(x.neu.wo.join(", "))}</b>${x.neu.mine ? "" : " · hast du gerade nicht"}` : x.offen && x.offen > (x.s || 0) ? `Staffel ${x.offen} ist gestartet, hier noch bei keinem Abo-Dienst` : x.nx ? `Staffel ${x.nx.s} ${x.nx.d ? "ab " + fmtDate(x.nx.d) : "angekündigt, noch ohne Datum"}` : x.s == null ? "wird geprüft …" : `${x.ende ? "Beendet" : "Aktuell"} mit Staffel ${x.s}${x.wo?.length ? " · " + esc(x.wo.join(", ")) : ""}`;
+function stafMal() {
+  const rang = x => x.neu && !x.neu.ok ? "0" : x.nx?.d ? "1" + x.nx.d : x.offen ? "2" : x.nx ? "3" : x.ende ? "5" : "4", l = stafKeys().map(k => [k, staf[k] || stafRec(k)]).sort((a, b) => rang(a[1]).localeCompare(rang(b[1])) || a[1].title.localeCompare(b[1].title, "de"));
+  $("#stafList").innerHTML = l.length ? l.map(([k, x]) => `<div class="stz"><button data-stt="${x.id}">${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : "<i></i>"}<span><b>${esc(x.title)}</b><small>${stafText(x)}</small></span></button><button class="small" data-stx="${esc(k)}" aria-label="${esc(x.title)} nicht mehr melden">✕</button></div>`).join("") : `<p class="help">Noch keine Serie dabei. Öffne eine Serie und tippe auf „☆ Neue Staffel melden“, oder mach sie mit langem Drücken zum ❤ Liebling.</p>`;
+}
+function stafAuf() { stafMal(); $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); }
+function stafWeg(k) { const alt = staf[k] && { ...staf[k] }; if (favs[k]) staf[k] = { ...stafRec(k), aus: 1 }; else delete staf[k]; stafSave(); return () => { if (alt) staf[k] = alt; else delete staf[k]; stafSave(); if ($("#stafDlg").open) stafMal(); if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k); }; }
+async function stafSchalt(k, it) {
+  if (stafAn(k)) toastUndo("Neue Staffeln werden nicht mehr gemeldet", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); toast("⭐ Neue Staffeln werden gemeldet"); stafEine(k).then(stafSave).catch(() => {}); }
+  if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k);
+}
+$("#stafList").addEventListener("click", e => { const x = e.target.closest("[data-stx]"), t = e.target.closest("[data-stt]"); if (x) { const n = staf[x.dataset.stx]?.title; const z = stafWeg(x.dataset.stx); stafMal(); toastUndo(`${n || "Serie"} wird nicht mehr gemeldet`, z); } else if (t) { stafOk("tv:" + t.dataset.stt); openDetail("tv", Number(t.dataset.stt)); } });
+function stafOk(k) { if (staf[k]?.neu && !staf[k].neu.ok) { staf[k].neu.ok = 1; stafSave(); } }
+// Erinnerung am unteren Rand: bleibt, bis du sie erledigst, „später“ = 3 Tage Ruhe
+let stafJetzt = "";
+function stafNag() {
+  if (state.opts.notify.staf === false || window.DEMO && window !== window.top) return; const k = stafKeys().find(k => staf[k]?.neu && !staf[k].neu.ok && Date.now() > (staf[k].neu.ruhe || 0)); stafJetzt = k || ""; $("#stNag").hidden = !k || !$("#bkNag").hidden; if (!k) return;
+  const x = staf[k]; $("#stNagT").innerHTML = `🎉 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist online bei ${esc(x.neu.wo.join(", "))}.${x.neu.mine ? "" : " Den Dienst hast du gerade nicht."}`;
+}
+$("#stNag").addEventListener("click", e => { const a = e.target.closest("[data-stn]")?.dataset.stn, k = stafJetzt; if (!a || !staf[k]) return; if (a === "spaeter") { staf[k].neu.ruhe = Date.now() + 3 * 864e5; stafSave(); } else stafOk(k); stafNag(); if (a === "go") openDetail("tv", staf[k].id); });
+// ===== v4.54: ✂ Kündigungsseiten (offizielle Hilfeseiten, geprüft am 24.12.2026) =====
+const AMZ = "https://www.amazon.de/gp/help/customer/display.html?nodeId=GTJQ7QZY7QL2HK4Y", KUEND = [[/amazon channel/i, AMZ, "läuft über Amazon, dort bei deinen Abos kündigen"], [/^netflix/i, "https://help.netflix.com/de/node/407"], [/^amazon prime video/i, AMZ, "gehört zu Prime, du kündigst also Prime"], [/^disney/i, "https://help.disneyplus.com/de/article/disneyplus-cancel"], [/^apple tv(?! store)/i, "https://support.apple.com/de-de/118428"], [/^(wow$|sky)/i, "https://www.wowtv.de/hilfe/artikel/wow-kuendigen", "nur im Browser, nicht in der App"], [/^paramount/i, "https://support.paramountplus.com/s/article/PI-How-do-I-cancel-my-subscription"], [/^crunchyroll/i, "https://help.crunchyroll.com/hc/en-us/articles/46070271612820-How-can-I-cancel-my-Premium-Membership"], [/^(hbo )?max$|^hbo/i, "https://help.hbomax.com/de-de/answer/detail/000002526"], [/^joyn/i, "https://community.joyn.de/dein-joyn-abo-38/wie-kann-ich-joyn-kuendigen-227"], [/^magenta/i, "https://www.telekom.de/hilfe/tv/magenta-tv-streaming/dienst-kuendigen"]];
+function kuendAuf() {
+  const l = state.groups.filter(g => g.ids.some(i => state.selected.includes(i)) && !isFreeGroup(g) && !SHOP.test(g.name));
+  $("#kuendList").innerHTML = (l.length ? l.map(g => { const x = KUEND.find(k => k[0].test(g.name)); return `<a class="kuz" target="_blank" rel="noopener" href="${x ? x[1] : "https://www.google.com/search?q=" + encodeURIComponent(g.name + " Abo kündigen")}">${g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : "<i></i>"}<span><b>${esc(g.name)}</b><small>${x ? x[2] || "offizielle Anleitung" : "keine feste Seite bekannt, öffnet die Websuche"}</small></span><em>↗</em></a>`; }).join("") : `<p class="help">Du hast noch keinen Bezahldienst ausgewählt.</p>`)
+    + `<p class="note">Über Amazon, Apple, Google oder Telekom gebucht? Dann musst du dort kündigen. Danach den Dienst in ⚙ → Meine Dienste abwählen.</p>`; $("#kuendDlg").showModal();
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-kuend]")) kuendAuf(); else if (e.target.closest("[data-staf-auf]")) stafAuf(); });
 // 💾 Sichtbare Erinnerung beim Start: alle 30 Tage, „Später“ = 7 Tage Ruhe
 function backupNag() {
   if (!state.opts.notify?.backup) return;
@@ -8906,6 +8960,7 @@ async function checkNews(force = false) {
   try {
     checkBackupReminder();
     if (n.ep) await checkEpisodes();
+    if (n.staf !== false) await stafPruef().catch(() => {});
     if (n.watch) { await wlReady(); await pool(Object.values(watch), 3, async w => { if (!wlFresh(keyOf(w.type, w.id))) syncWatch(w, await titleProviders(w.type, w.id).catch(() => null)); }); store.set("su_watch", watch); }
     if (n.follow) {
       for (const p of Object.values(follows.persons)) await checkPerson(p).catch(() => {});
@@ -8913,7 +8968,7 @@ async function checkNews(force = false) {
       saveFollows();
     }
     localStorage.setItem("su_newscheck", String(Date.now()));
-  } finally { newsRunning = false; updateCounts(); }
+  } finally { newsRunning = false; updateCounts(); stafNag(); }
 }
 
 // ================= Kategorien verwalten & Benachrichtigungen (Einstellungen) =================
@@ -8957,7 +9012,7 @@ $("#catRestore").addEventListener("click", () => {
   renderCatManage(); renderNav();
 });
 $("#catEmoji").addEventListener("change", e => { state.opts.catEmoji = e.target.checked; saveOpts(); renderNav(); });
-[["#nEp", "ep"], ["#nFollow", "follow"], ["#nWatch", "watch"]].forEach(([sel, key]) =>
+[["#nEp", "ep"], ["#nFollow", "follow"], ["#nWatch", "watch"], ["#nStaf", "staf"]].forEach(([sel, key]) =>
   $(sel).addEventListener("change", e => { state.opts.notify[key] = e.target.checked; saveOpts(); }));
 
 // ================= Hilfe, Willkommen, Was ist neu =================
@@ -9120,6 +9175,7 @@ async function openOpti() {
     <h3>🔁 Abo-Hopping: ein Dienst pro Monat</h3>
     <div data-ex="graph" data-ii class="help">Statt alles gleichzeitig: einen Dienst buchen, dort die Merkliste abarbeiten, kündigen, zum nächsten. Antippen zeigt die Titel.</div>
     ${plan.map((p, i) => `<details class="optplan"><summary><span class="mo">${i + 1}. Monat</span>${logo(p.g)}<b>${esc(p.g.name)}</b>${mine.includes(p.g) ? ' <span class="have">hast du</span>' : ""}<span class="pc">+${p.items.length}</span></summary><div class="note">${p.items.map(w => esc(w.title)).join(" · ")}</div></details>`).join("")}
+    <div class="btnrow"><button class="small" data-kuend>✂ Dienst kündigen</button></div>
     <h3>📊 Alle Dienste</h3>
     ${groups.slice(0, 20).map(g => `<div class="optbar${mine.includes(g) ? " mine" : ""}">${logo(g)}<span class="nm">${esc(g.name)}</span><div class="track"><div class="fill" style="width:${cover.get(g).size / T * 100}%"></div></div><span class="n">${cover.get(g).size}</span></div>`).join("")}
     <div data-ex="graph" class="note">Grün = hast du schon. Preise kennt TMDB nicht – die vergleichst du am besten selbst.</div>`;
@@ -15588,6 +15644,8 @@ const WHATSNEW = {
            "🎓 Anleitung zum Ausprobieren mit fünf Anlässen (ⓘ → Alles auf einen Blick)",
            "🃏 Sammelkarten: Titel-Schriftzug im Bild, Originaltitel auf der Rückseite",
            "📱 Quer gehalten bleibt mehr Platz für Titel, am Laptop geht alles mit der Tastatur",
+           "⭐ Neue Staffeln deiner Lieblingsserien: wann und wo online, auch bei Diensten ohne Abo, mit Erinnerung",
+           "✂ Kündigungsseiten deiner Streamingdienste (⚙ → Meine Dienste)",
            "⭐ Sterne im Titel-Fenster sind größer und leichter zu treffen",
            "← Zurück landet an derselben Stelle, nach dem Neuladen geht es dort weiter",
            "🧭 Titel-Fenster ruhiger: Entdecken-Knöpfe sind eingeklappt",
@@ -16544,7 +16602,7 @@ const GO = {
 };
 const ANL = "anleitung.html";
 const GO_FN = { anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
-  uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
+  uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
@@ -16569,6 +16627,7 @@ function allAtGlanceHTML() {
     ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
     <h4>Kopfzeile</h4>
     ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🪄 Karten selbst erzeugen", "⚙ → 🛠 Entwickler einschalten, dann Person öffnen", "devset")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
+    ${R("⭐ Neue Staffeln", "Lieblingsserien: wann die nächste Staffel kommt und wo sie online ist, auch ohne Abo. Mit Erinnerung", "staf")}${R("✂ Dienst kündigen", "Links zu den Kündigungsseiten deiner Dienste", "kuend")}
     ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein", "cal")}
     <h4>Extra-Fenster</h4>
     ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🖋 Unsichtbare Handschrift", "Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti")}
@@ -16971,7 +17030,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmdbDays").value = String(state.opts.omdbDays ?? 30);
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML(); urlSet();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
-  $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch;
+  $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch; $("#nStaf").checked = state.opts.notify.staf !== false;
   $("#nBackup").checked = state.opts.notify.backup;
   $("#nPush").checked = !!state.opts.notify.push && typeof Notification !== "undefined" && Notification.permission === "granted";
   dialogSelection = [...(state.selected || [])];
@@ -17252,7 +17311,7 @@ function runShortcut() {
   saveOpts();
   renderNav();
   loadView(true); if (wo) woHin(wo);
-  setTimeout(() => checkNews(), 2500); setTimeout(yearSweep, 15000);
+  setTimeout(() => checkNews(), 2500); setTimeout(stafNag, 4000); setTimeout(yearSweep, 15000);
 })();
 let hidAt = 0;
 // Android beendet Apps im Hintergrund: innerhalb von 30 Minuten geht es an derselben Stelle weiter
