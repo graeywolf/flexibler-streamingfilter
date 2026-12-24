@@ -202,3 +202,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 148 | live (4.54) | ⭐ **Neue Staffeln der Lieblingsserien** melden, auch bei Diensten ohne Abo, mit Erinnerung | `su_staf`, Test `staffeln` |
 | 149 | live (4.54) | ✂ **Kündigungsseiten** der eigenen Dienste | offizielle Seiten, kleine Dienste öffnen die Websuche |
 | 150 | live (4.55) | 📚 **Bücherwand** in Merkliste und Gesehen | Vorlagen gesammelt von Wikidata, Cover von Open Library/AniList, `su_buch`, Test `buchwand` |
+| 151 | live (4.56) | ⚗️ **Alchemie mit Merkmalen**, automatisch und selbst gewählt mit Zahlen | paarweise TMDB-Anfragen, Test `v456` |
+| 152 | live (4.56) | ★ **Merkmale merken** durch langes Drücken | `su_mst`, `data-mk` |
+| 153 | live (4.56) | 📚 **Bücher anklickbar**, 🔎 Suchmaschine wählbar | Websuche, Wikipedia, Open Library |
+| 154 | vorerst verworfen | 🎵 **Soundtrack-Modus:** beim Öffnen eines Titels spielt automatisch das bekannteste Stück | nur 30-Sekunden-Proben, könnte ablenken; wenn, dann nur für Gesehenes und Gemerktes |
