@@ -1100,6 +1100,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #mrRow { margin: 0 0 10px; } #mrRow button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border: 0; border-radius: 16px; background: linear-gradient(110deg, #5a3f86, #8a4f7d); color: #fff; text-align: left; white-space: normal; } #mrRow span:first-child { font-size: 26px; } #mrRow b, #mrRow small { display: block; } #mrRow small { font-weight: 400; opacity: .9; } #mrRow i { margin-left: auto; font-style: normal; font-size: 22px; }
   .mrl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; } .mrk { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; border-radius: 18px; border: 0; background: #262338; text-align: center; white-space: normal; } .mrk u { text-decoration: none; font-size: 38px; line-height: 1.15; } .mrk b { font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; hyphens: auto; } .mrk small { color: #b9b4cf; font-weight: 400; } .mrk.on { outline: 3px solid #c79bff; background: #463a6e; color: #fff; } .mrk.on small { color: #ddd6f3; }
   #mrP { position: sticky; bottom: -1px; margin: 14px -4px 0; padding: 12px 14px; border-radius: 18px; background: #33284f; box-shadow: 0 -6px 24px #0009; display: grid; gap: 8px; } #mrP[hidden] { display: none; } .mrt { display: flex; gap: 10px; align-items: center; } .mrt u { text-decoration: none; font-size: 30px; } .mrt b, .mrt small { display: block; } .mrt small { color: #c9c2e2; } #mrS { width: 100%; accent-color: #c79bff; min-height: 28px; } .mrz { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; } .mrz button { min-height: 44px; } .mrz .on { width: 58px; height: 58px; border-radius: 50%; font-size: 22px; padding: 0; } #mrN { justify-self: center; min-height: 36px; }
+  body:has(#selBar) #toast:not(.at) { bottom: calc(var(--selH, 60px) + 20px); }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1906,17 +1907,17 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <div data-ex="set" data-ii class="note">Bekannte Titel gibt es fast immer auch auf Deutsch. TMDB hat aber wenige Bewertungen – viele gute Serien liegen unter 500.</div>
       </div>
     </details>
+    <details class="sset" id="secUrl"><summary>🏖 Urlaubsmodus <span class="note" id="urlHead"></span></summary>
+      <div class="row"><label class="tog">Reiseland <select id="optUrl"></select></label></div>
+      <div class="help">Zeigt in jedem Titel-Fenster, ob der Titel dort auf deinen Diensten läuft.</div>
+      <details class="help"><summary>Und wenn nicht?</summary><p>Dein Abo zeigt im Ausland meist das Angebot des Reiselands. In der EU gilt für kurze Reisen oft weiter dein Angebot von zu Hause.</p><p>Ein VPN klappt nicht immer: Viele Anbieter erkennen und sperren es, und manche verbieten es in ihren Bedingungen. Oft besser geht der Weg über dein eigenes Heimnetz, zum Beispiel mit Tailscale. Dafür muss zu Hause ein Gerät laufen.</p><p>Am sichersten: vor der Reise herunterladen.</p></details>
+    </details>
     <details class="sset" id="secKino"><summary>🎟 Mein Kino <span class="note" id="kinoCount"></span></summary>
       <div data-ex="set" class="help">Name deines Kinos mit Ort, z. B. „CinemaxX Stuttgart“. Bei Filmen im Kino erscheint dann ein Knopf, der Spielzeiten &amp; Tickets dort sucht.</div>
       <input id="kinoName" type="text" placeholder="z. B. CinemaxX Stuttgart" autocomplete="off" style="width:100%">
     </details>
     </details>
     <details class="sgrp" id="grpLook"><summary><span>🎨 Aussehen<small>Farben, Animationen, Startbild, Sammelkarten</small></span></summary>
-    <details class="sset" id="secUrl"><summary>🏖 Urlaubsmodus <span class="note" id="urlHead"></span></summary>
-      <div class="row"><label class="tog">Reiseland <select id="optUrl"></select></label></div>
-      <div class="help">Zeigt in jedem Titel-Fenster, ob der Titel dort auf deinen Diensten läuft.</div>
-      <details class="help"><summary>Und wenn nicht?</summary><p>Dein Abo zeigt im Ausland meist das Angebot des Reiselands. In der EU gilt für kurze Reisen oft weiter dein Angebot von zu Hause.</p><p>Ein VPN klappt nicht immer: Viele Anbieter erkennen und sperren es, und manche verbieten es in ihren Bedingungen. Oft besser geht der Weg über dein eigenes Heimnetz, zum Beispiel mit Tailscale. Dafür muss zu Hause ein Gerät laufen.</p><p>Am sichersten: vor der Reise herunterladen.</p></details>
-    </details>
     <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
       <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
       <div class="accents" id="accentPick"></div>
@@ -5816,6 +5817,7 @@ function mselBar() {
   let b = $("#selBar"); const an = state.tools && ["watch", "seen"].includes(state.view) && msel.size; $$("#grid > .card").forEach(c => c.classList.toggle("msel", !!state.tools && msel.has(keyOf(c.dataset.type, c.dataset.id)))); if (!state.tools) msel.clear();
   if (!an) { b?.remove(); return; } if (!b) { b = document.createElement("div"); b.id = "selBar"; document.body.appendChild(b); } const w = state.view === "watch";
   b.innerHTML = `<button class="small" data-ms="x" title="Auswahl aufheben">✕ ${msel.size} gewählt</button><i></i><button class="small" data-ms="move">${w ? "👁 Gesehen" : "☆ Merkliste"}</button>${w ? `<button class="small" data-ms="list">📂 In Liste</button>` : ""}<button class="small" data-ms="fav">❤</button><button class="small" data-ms="weg">🗑</button><div id="selLst" hidden>${lists.map(l => `<button class="small" data-msl="${esc(l.id)}">${esc(l.name)}</button>`).join("")}<button class="small" data-msl="+">＋ neue Liste</button></div>`;
+  document.body.style.setProperty("--selH", b.offsetHeight + "px");
 }
 async function mselDo(a, lid) {
   const w = state.view === "watch", ks = [...msel].filter(k => w ? watch[k] || progress[k] : seen[k]), n = ks.length; if (!n) return; const T = x => plural(x, "Titel", "Titel"), W = {}, S = {}, F = {}, d0 = [...diary]; ks.forEach(k => { W[k] = watch[k] && { ...watch[k] }; S[k] = seen[k]; F[k] = favs[k]; });
@@ -15526,7 +15528,7 @@ const WHATSNEW = {
            "🕰 Zeitstrahl unter 🎲: Wann spielen Filme und Serien? Quer zum Durchziehen oder als Liste",
            "🎵 Soundtrack reinhören im Titel-Fenster, 30 Sekunden je Lied",
            "🎧 Märchen anhören: rund 50 Märchen im Kinderbereich, mit „Danach ist Schluss“ zum Einschlafen",
-           "🏖 Urlaubsmodus: zeigt, ob ein Titel im Reiseland auf deinen Diensten läuft (⚙ → Dienste)",
+           "🏖 Urlaubsmodus: zeigt, ob ein Titel im Reiseland auf deinen Diensten läuft (⚙ → Dienste & Inhalte)",
            "📖 Buchcover und Manga-Umfang in der Vorlagen-Box, 🕕 Uhrzeit neuer Folgen, 📺 „Welche Folgen?“ bei kurzen Auftritten"],
   "4.53": ["Im Titel-Fenster steht bei Miniserien jetzt „Miniserie“ statt „1 Staffel“", "„FSK 16“ und „10 Folgen“ brechen nicht mehr mitten im Wert um"],
   "4.52": ["🏷 Merkmal-Suche: „Elefant“ oder „spielt in Island“ ins Suchfeld tippen und den Vorschlag antippen",
