@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.51 – Mehr zum Titel
+- **👭 Bechdel-Test** bei Filmen neben den Bewertungen: ✓ bestanden, ✗ nicht bestanden, ~ umstritten. Antippen oder lange drücken erklärt ihn. Quelle: Wikidata.
+- **📖 Vorlage mit ganzer Reihe:** „Nach dem Buch / Manga / Comic / Spiel“. Antippen zeigt Autor, Jahr und alle Bände der Reihe nach, der passende ist markiert. Titel mit Wikipedia-Artikel sind verlinkt.
+- **▶ Trailer je Staffel** direkt unter dem Video, dazu **🎬 Hinter den Kulissen** (Making-of, Pannen, Extras). Hast du eine Staffel fertig, startet gleich der Trailer zur nächsten.
+- **💬 Meinungen von Zuschauern** (TMDB), zugeklappt mit Spoiler-Hinweis. Erscheint nur, wenn es welche gibt.
+- **ℹ️ Mehr zum Titel:** Kosten und Einnahmen, Titel in anderen Ländern, offizielle Webseite, Folgen, die im Kino liefen. Bei aktuellen Kinofilmen stehen Kosten und Einnahmen schon oben.
+- **🔗 Social Media** im Personen-Fenster, zugeklappt.
+- Alles im Titel-Fenster ist einzeln abschaltbar (⚙ → 👆 Bedienung → 🎬 Titel-Fenster). Je Titel höchstens eine Wikidata-Anfrage, 60 Tage gemerkt.
+
 ## v4.50 – Merkliste ohne Warten
 - Die **Merkliste** zeigt sofort alles, was sie schon weiß. Bisher wartete sie auf eine Anfrage je Titel: bei 1000 Titeln rund 14 Sekunden, jetzt etwa 0,2.
 - Nachgefragt wird im Hintergrund nur, was fehlt oder älter als 6 Stunden ist, Sichtbares zuerst. Das läuft still: Während du schaust, wird nichts umsortiert, und „Als Nächstes“ ist gleich mit da. „Neu bei“ und „Nicht mehr bei“ können dadurch etwas später erscheinen.
