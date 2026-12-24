@@ -78,3 +78,10 @@
 ## Ideen für den Raum (nach 4.43)
 - Lavalampe, Lichterkette, Poster an der Wand, Teppichfarbe wählen
 - Weitere Programme: Schattentheater, Bobbahn, Tippspiel, Haustier zum Versorgen am PC
+
+## Überlegung: Leitfaden für Eltern und Inhaltswarnungen (nicht freigegeben)
+- **Doppelprüfung im Kindermodus:** FSK plus eingetragene Stichwörter („Gut zu wissen“ aus 4.45) prüfen, bei Treffern einen Hinweis zeigen. Ginge sofort und kostenlos, aber ein fehlender Eintrag heißt nicht „unbedenklich“.
+- **Does the Dog Die:** Schnittstelle mit eigenem Schlüssel. Laut Suchergebnis kostenlos 1.000 Abfragen im Monat, 10 pro Minute, nur nicht-kommerziell, Quellenangabe Pflicht. Vor dem Bau die Bedingungen selbst lesen (Zwischenspeichern, Zugriff aus dem Browser).
+- **IMDb-Leitfaden für Eltern:** nur im kostenpflichtigen Angebot über AWS. Auslesen der Seiten bleibt verboten; ein Link steht seit 4.45 im Titel-Fenster.
+- **Datei statt Schnittstelle:** MovieLens Tag Genome (Schlagwörter mit Stärke je Film) als kleine JSON-Datei neben der App. Vorher Lizenz und Zuordnung zu TMDB-Nummern prüfen.
+- **AniList:** Schlagwörter mit Prozentwert für Anime; Host in der Arbeitsumgebung noch nicht freigegeben, Bedingungen ungeprüft.

@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.45 – Was kommt darin vor?
+- **🏷 Neuer Bereich ganz unten im Titel-Fenster** (Filme und Serien), zugeklappt. Erst beim Aufklappen wird geladen: Handlung & Themen, Gut zu wissen, Stimmung, Machart (TMDB) sowie Handelt von, Motive, Schauplätze, Drehorte, genaueres Genre, Vorlage und Figuren (Wikidata).
+- **Merkmal antippen** zeigt andere Filme und Serien, die es auch haben, bekannte zuerst. Mehrere lassen sich verbinden („Alles davon“ oder „Eins davon“), „Auf meinen Diensten“ grenzt ein, „In Stöbern“ nimmt die Auswahl mit.
+- **📋 Listen von Nutzern:** zeigt öffentliche TMDB-Listen, in denen der Titel steht, ohne reine Merk- und Gesehen-Listen.
+- Rund 750 Stichwörter sind übersetzt, der Rest steht auf Englisch da. Dazu Links zu IMDb-Stichwörtern, IMDb-Leitfaden für Eltern und „Does the Dog Die“.
+- Verbraucht keine IMDb-Abfragen (OMDb).
+
 ## v4.44 – Karten selbst erzeugen
 - **🪄 Neue Option** unter ⚙ → 🛠 Entwickler (Standard aus). Im Personen-Fenster steht dann „🪄 Karte erzeugen“.
 - Film oder Serie der Person aussuchen, dann Grad (Normal, Bronze, Silber, Gold), Holo, Bild und Name auf der Karte einstellen, mit Vorschau.
