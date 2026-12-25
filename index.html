@@ -530,6 +530,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .provleg { font-size: 11px; color: var(--muted); margin: -2px 0 6px; }
   .provleg b { font-weight: 500; text-underline-offset: 2px; text-decoration-thickness: 1.5px; }
   .fxsub { margin: 4px 0 0 14px; padding-left: 10px; border-left: 2px solid var(--line); display: grid; gap: 2px; }
+  .fxsub.flach { margin-left: 0; padding-left: 0; border-left: 0; }
   .fxsub.off { opacity: .45; pointer-events: none; }
   .gcols { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px 12px; margin-top: 8px; }
   .gcols label { display: flex; align-items: center; gap: 8px; font-size: 13px; }
@@ -1323,7 +1324,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .lsbox { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; position: relative; }
   .lsbox input { flex: 1; min-width: 0; width: 100%; padding-right: 44px; }
   .lsbox .lsn { position: absolute; right: 10px; font-size: 11px; color: var(--muted); pointer-events: none; }
-  #btnTools.on { background: var(--accent); color: #000; }
+  #lsQ::-webkit-search-cancel-button, #search::-webkit-search-cancel-button { display: none; }   /* das gelbe ✕ daneben genügt */
+  #lsX { background: var(--accent); border-color: var(--accent); color: #06121c; font-weight: 700; }
   #grid .card .poster { position: relative; }
   #grid .card .tq { position: absolute; right: 6px; top: 50%; margin-top: -20px; z-index: 4; width: 40px; height: 40px; padding: 0; border-radius: 50%; font-size: 19px; line-height: 1;
     background: rgba(0,0,0,.7); border: 2px solid rgba(255,255,255,.35); display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
@@ -1772,7 +1774,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     </div>
     <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter).">🔍</button>
     <div class="lsbox" id="lsBox" hidden><input id="lsQ" type="search" placeholder="🔍 In der Liste suchen …" enterkeyhint="search" autocomplete="off"><span class="lsn" id="lsN"></span></div>
-    <button class="icon" id="btnTools" hidden data-help="Bearbeiten: An jedem Titel erscheint ein kleines 👁 (in Gesehen ein ☆) – damit schiebst du Titel schnell zwischen Merkliste und Gesehen hin und her. Nochmal antippen = fertig.">🔧</button>
+    <button class="icon" id="lsX" hidden title="Suche löschen" data-help="Suche löschen und wieder alle Titel zeigen">✕</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
   </div>
   <div class="mfr" id="mfRow" hidden></div>
@@ -1962,23 +1964,34 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <input id="kinoName" type="text" placeholder="z. B. CinemaxX Stuttgart" autocomplete="off" style="width:100%">
     </details>
     </details>
-    <details class="sgrp" id="grpLook"><summary><span>🎨 Aussehen<small>Farben, Animationen, Startbild, Sammelkarten</small></span></summary>
+    <details class="sgrp" id="grpLook"><summary><span>🎨 Aussehen<small>Farben, Animationen, Startbild, Kindermodus, Karten</small></span></summary>
     <details class="sset" id="secLook"><summary>🎨 Farbe &amp; App-Symbol</summary>
       <div class="help">Akzentfarbe der App (Knöpfe, Auswahl):</div>
       <div class="accents" id="accentPick"></div>
       <label class="tog" style="margin-top:10px" data-help="Das Titel-Fenster übernimmt die Hauptfarbe des Posters"><input type="checkbox" id="optPosterColor"> 🎨 Titel-Fenster in der Farbe des Posters</label>
-      <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
-      <div class="fxsub" id="fxSub"></div>
-      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen führt hinein: ins Licht der Lichtung oder durch den Gang der Videothek.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
-      <label class="tog" data-help="Welches Startbild kommt. Die Übersicht zeigt, wo du weiterschauen kannst, und deine meistbenutzten Bereiche. Die Videothek lädt einmal knapp 1 MB und ist danach auch offline da.">🖼 Welches Bild <select id="optGladeArt"><option value="glade">🌲 Lichtung</option><option value="gang">🎞 Videothek</option><option value="mix">Lichtung und Videothek im Wechsel</option><option value="hub">🗂 Übersicht</option></select></label>
-      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="hub">🗂 Übersicht</button> <button class="small" data-glade="gang">🎞 Videothek</button><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
       <details class="gcolwrap" style="margin-top:6px"><summary class="note">🌈 Genre-Farben ansehen &amp; ändern</summary><div data-ex="set" class="help">Diese Farben haben die Streifen unten am Poster und die Genre-Namen auf den Karten.</div><div class="gcols" id="gcols"></div><button class="small" id="gcolReset" style="margin-top:6px">Standardfarben</button></details>
-      <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
-      <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
-      <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
+      <div class="fxsub flach" id="fxFarb"></div>
       <div class="help" style="margin-top:10px">App-Symbol für den Startbildschirm:</div>
       <div data-ex="set" data-ii class="help">Das Handy übernimmt das Symbol nur beim Installieren. Schon installiert? Sichern → deinstallieren → hier wählen → neu installieren.</div>
       <div class="iconpick" id="iconPick"></div>
+    </details>
+    <details class="sset" id="secAnim"><summary>✨ Animationen</summary>
+      <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
+      <div class="fxsub" id="fxSub"></div>
+      <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
+      <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
+    </details>
+    <details class="sset" id="secStart"><summary>🌲 Startbild &amp; Saison</summary>
+      <label class="tog" data-help="Ruhiges Bild beim Öffnen der App. Antippen führt hinein: ins Licht der Lichtung oder durch den Gang der Videothek.">🌲 Startbild <select id="optGlade"><option value="day">einmal am Tag</option><option value="2h">alle 2 Stunden</option><option value="always">bei jedem Öffnen</option><option value="off">aus</option></select></label>
+      <label class="tog" data-help="Welches Startbild kommt. Die Übersicht zeigt, wo du weiterschauen kannst, und deine meistbenutzten Bereiche. Die Videothek lädt einmal knapp 1 MB und ist danach auch offline da.">🖼 Welches Bild <select id="optGladeArt"><option value="glade">🌲 Lichtung</option><option value="gang">🎞 Videothek</option><option value="mix">Lichtung und Videothek im Wechsel</option><option value="hub">🗂 Übersicht</option></select></label>
+      <div class="btnrow chips"><span class="note">Ansehen:</span><button class="small" data-glade="hub">🗂 Übersicht</button> <button class="small" data-glade="gang">🎞 Videothek</button><button class="small" data-glade="morgen">Morgen</button><button class="small" data-glade="tag">Tag</button><button class="small" data-glade="abend">Abend</button><button class="small" data-glade="nacht">Nacht</button></div>
+      <div class="fxsub flach" id="fxSaison"></div>
+    </details>
+    <details class="sset" id="secKid"><summary>🧸 Kindermodus</summary>
+      <div class="fxsub flach" id="fxKid"></div>
+    </details>
+    <details class="sset" id="secFoto"><summary>👤 Personen ohne Foto</summary>
+      <div class="fxsub flach" id="fxFoto"></div>
     </details>
     <details class="sset" id="secCards"><summary>🃏 Sammelkarten</summary>
       <label class="tog"><input type="checkbox" id="optHoloGlare"> ✨ Holo-Karten: wandernder Glanz</label>
@@ -1993,7 +2006,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <div data-ii class="help" data-ex="set">Neu einlesen löscht nur den Zwischenspeicher der Karten. Gesehenes und Fortschritt bleiben, die Karten entstehen danach still neu.</div>
     </details>
     </details>
-    <details class="sgrp" id="grpUse"><summary><span>👆 Bedienung<small>Titel-Fenster, Inhalts-Ampel, Gesehen, Umschaltleiste</small></span></summary>
+    <details class="sgrp" id="grpUse"><summary><span>👆 Bedienung<small>Titel-Fenster, Inhalts-Ampel, Merkliste, Reiter</small></span></summary>
     <details class="sset" id="secTitle"><summary>🎬 Titel-Fenster</summary>
       <label class="tog"><input type="checkbox" id="optShare"> 📤 Teilen-Knopf anzeigen <span class="note">(Standard: aus)</span></label>
       <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
@@ -2020,7 +2033,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <div class="chips wrap" id="btnChips"></div>
     </details>
     <details class="sset" id="secAmp"><summary>🛡 Inhalts-Ampel <span class="note" id="ampHead"></span></summary><div id="ampSet"></div></details>
-    <details class="sset" id="secSeen"><summary>👁 Gesehen &amp; Fortschritt</summary>
+    <details class="sset" id="secSeen"><summary>☆ Merkliste &amp; Gesehen</summary>
+      <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
       <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
       <div data-ex="set" data-ii class="help">Hakt alle erschienenen Folgen ab, ohne sie im Tagebuch als heute geschaut zu zählen. Neue Staffeln stehen dann unter ▶ und 🔔.</div>
       <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
@@ -2171,7 +2185,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optStrm"> 🌫 Szenen-Strom <span class="note">(im 🎲-Menü)</span></label>
       <label class="tog"><input type="checkbox" id="optColq"> 🎨 Farbsuche <span class="note">(im 🎲-Menü)</span></label>
       <label class="tog"><input type="checkbox" id="optAlAnim"> 💥 Glaskolben bei der Alchemie <span class="note">(blubbert, raucht, zerspringt)</span></label>
-      <div class="help" data-ex="set">Die kleinen Bewegungen schaltest du unter ⚙ → 🎨 Farbe &amp; App-Symbol → 🪄 Bewegungen &amp; Animationen.</div>
+      <div class="help" data-ex="set">Die kleinen Bewegungen schaltest du unter ⚙ → 🎨 Aussehen → ✨ Animationen.</div>
     </details>
     <details class="sset" id="secDev"><summary>🛠 Entwickler</summary>
       <div class="help" data-ex="set">Extras zum Nachschauen, woher die Daten kommen.</div>
@@ -6018,13 +6032,6 @@ function applyLs(inner) {
   $("#lsN").textContent = q ? `${n} / ${tot}` : "";
   g.classList.toggle("tools", !!state.tools);
   g.querySelectorAll(".card .tq").forEach(b => b.remove());
-  if (state.tools) g.querySelectorAll(":scope > .card").forEach(c => {
-    const k = keyOf(c.dataset.type, c.dataset.id), moved = tqBack.has(k);
-    const on = v === "watch" ? !!seen[k] : !!watch[k];
-    c.classList.toggle("tqd", moved);
-    c.querySelector(".title")?.setAttribute("data-tqto", v === "watch" ? "Gesehen" : "Merkliste");
-    c.querySelector(".poster")?.insertAdjacentHTML("beforeend", `<button class="tq${on ? " on" : ""}" title="${v === "watch" ? "Als gesehen" : "Zurück auf die Merkliste"}">${v === "watch" ? "👁" : on ? "★" : "☆"}</button>`);
-  });
   if (msel.size) mselBar();
 }
 function tqClick(b) {
@@ -6059,13 +6066,13 @@ function tqClick(b) {
   }
   saveWatch(); saveSeen(); updateCounts(); applyLs();
 }
-$("#lsQ").addEventListener("input", e => { state.lsq = e.target.value; applyLs(); });
+$("#lsQ").addEventListener("input", e => { state.lsq = e.target.value; $("#lsX").hidden = !state.lsq; applyLs(); });
 // 🔧 Mehrere auf einmal: Kacheln antippen = auswählen, unten die Leiste
 const msel = new Set();
 function mselBar() {
   let b = $("#selBar"); const an = state.tools && ["watch", "seen"].includes(state.view) && msel.size; $$("#grid > .card").forEach(c => c.classList.toggle("msel", !!state.tools && msel.has(keyOf(c.dataset.type, c.dataset.id)))); if (!state.tools) msel.clear();
   if (!an) { b?.remove(); return; } if (!b) { b = document.createElement("div"); b.id = "selBar"; document.body.appendChild(b); } const w = state.view === "watch";
-  b.innerHTML = `<button class="small" data-ms="x" title="Auswahl aufheben">✕ ${msel.size} gewählt</button><i></i><button class="small" data-ms="move">${w ? "👁 Gesehen" : "☆ Merkliste"}</button>${w ? `<button class="small" data-ms="list">📂 In Liste</button>` : ""}<button class="small" data-ms="fav">❤</button><button class="small" data-ms="weg">🗑</button><div id="selLst" hidden>${lists.map(l => `<button class="small" data-msl="${esc(l.id)}">${esc(l.name)}</button>`).join("")}<button class="small" data-msl="+">＋ neue Liste</button></div>`;
+  b.innerHTML = `<button class="small" data-ms="x" title="Auswahl beenden">✕ ${msel.size} gewählt</button><i></i><button class="small" data-ms="move">${w ? "👁 Gesehen" : "☆ Merkliste"}</button>${w ? `<button class="small" data-ms="list">📂 In Liste</button>` : ""}<button class="small" data-ms="fav">❤</button><button class="small" data-ms="weg">🗑</button><div id="selLst" hidden>${lists.map(l => `<button class="small" data-msl="${esc(l.id)}">${esc(l.name)}</button>`).join("")}<button class="small" data-msl="+">＋ neue Liste</button></div>`;
   document.body.style.setProperty("--selH", b.offsetHeight + "px");
 }
 async function mselDo(a, lid) {
@@ -6079,20 +6086,17 @@ async function mselDo(a, lid) {
     if (a === "move" && !w) { const x = seen[k]; watch[k] = x.wasWatch || { ...record(x), added: Date.now(), lastMine: [] }; gonePut(k, x); delete seen[k]; }
   });
   const nm = lists.find(l => l.id === lid)?.name, zu = () => { saveWatch(); saveSeen(); saveFavs(); store.set("su_diary", diary); updateCounts(); loadView(false); };
-  msel.clear(); mselBar(); zu(); toastUndo({ weg: `${T(n)} entfernt`, fav: `❤ ${T(n)} als Liebling`, list: `📂 ${T(n)} in „${nm}“`, move: w ? `👁 ${T(n)} → Gesehen` : `☆ ${T(n)} → Merkliste` }[a], () => { ks.forEach(k => { [[watch, W], [seen, S], [favs, F]].forEach(([o, z]) => { if (z[k]) o[k] = z[k]; else delete o[k]; }); }); diary = d0; zu(); });
+  mselAus(); zu(); toastUndo({ weg: `${T(n)} entfernt`, fav: `❤ ${T(n)} als Liebling`, list: `📂 ${T(n)} in „${nm}“`, move: w ? `👁 ${T(n)} → Gesehen` : `☆ ${T(n)} → Merkliste` }[a], () => { ks.forEach(k => { [[watch, W], [seen, S], [favs, F]].forEach(([o, z]) => { if (z[k]) o[k] = z[k]; else delete o[k]; }); }); diary = d0; zu(); });
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("#selBar [data-ms]"), l = e.target.closest("#selBar [data-msl]"); if (!b && !l) return; buzz(8);
   if (l) { let id = l.dataset.msl; if (id === "+") { const x = newListPrompt(); if (!x) return; id = x.id; } mselDo("list", id); return; }
-  if (b.dataset.ms === "x") { msel.clear(); mselBar(); } else if (b.dataset.ms === "list") $("#selLst").hidden = !$("#selLst").hidden; else mselDo(b.dataset.ms);
+  if (b.dataset.ms === "x") mselAus(); else if (b.dataset.ms === "list") $("#selLst").hidden = !$("#selLst").hidden; else mselDo(b.dataset.ms);
 });
-$("#grid").addEventListener("click", e => { if (!state.tools || !["watch", "seen"].includes(state.view)) return; const c = e.target.closest("#grid > .card"); if (!c || e.target.closest(".tq, .stars")) return; e.stopPropagation(); e.preventDefault(); const k = keyOf(c.dataset.type, c.dataset.id); msel.has(k) ? msel.delete(k) : msel.add(k); buzz(6); mselBar(); }, true);
-$("#btnTools").addEventListener("click", () => {
-  state.tools = !state.tools; msel.clear(); mselBar();
-  $("#btnTools").classList.toggle("on", state.tools);
-  if (state.tools) { tqBack.clear(); applyLs(); toast(state.view === "watch" ? "🔧 Titel antippen = auswählen (auch mehrere). 👁 = gleich gesehen. Nochmal 🔧 = fertig." : "🔧 Titel antippen = auswählen (auch mehrere). ☆ = gleich auf die Merkliste. Nochmal 🔧 = fertig.", $("#btnTools")); }
-  else { tqBack.clear(); loadView(); }
-});
+$("#grid").addEventListener("click", e => { if (!state.tools || !["watch", "seen"].includes(state.view)) return; const c = e.target.closest("#grid > .card"); if (!c || e.target.closest(".tq, .stars")) return; e.stopPropagation(); e.preventDefault(); const k = keyOf(c.dataset.type, c.dataset.id); msel.has(k) ? msel.delete(k) : msel.add(k); buzz(6); if (msel.size) mselBar(); else mselAus(); }, true);
+function mselAn(k) { state.tools = true; msel.clear(); tqBack.clear(); if (k) msel.add(k); applyLs(); mselBar(); toast("☑ Weitere Titel antippen. ✕ unten beendet die Auswahl."); }
+function mselAus() { if (!state.tools) return; state.tools = false; msel.clear(); tqBack.clear(); mselBar(); applyLs(); }
+$("#lsX").addEventListener("click", () => { state.lsq = ""; $("#lsQ").value = ""; $("#lsX").hidden = true; applyLs(); buzz(6); });
 // ⊞ Galerie als Raster
 var gal = { urls: [] };
 function galThumb(u) { return u.replace(/\/t\/p\/[^/]+\//, "/t/p/w185/"); }
@@ -6999,7 +7003,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     if (m.parentNode !== document.body) document.body.appendChild(m);
     m.innerHTML = `<b>${esc(title)}</b><button data-tm="fav">${favs[k] ? "💔 Kein Liebling mehr" : "❤ Liebling (steht oben)"}</button>
       ${v === "watch" ? `<button data-tm="move">👁 Schon gesehen</button>${watch[k] ? `<button data-tm="raus">☆ Von der Merkliste nehmen</button>` : ""}`
-        : `${watch[k] ? "" : `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>`}${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">🔁 Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">🔄 Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}<button data-tm="x">✕ Abbrechen</button>`;
+        : `${watch[k] ? "" : `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>`}${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">🔁 Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">🔄 Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}<button data-tm="mehr">☑ Mehrere auswählen</button><button data-tm="x">✕ Abbrechen</button>`;
     m.hidden = false; c.classList.add("tmsel");
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
@@ -7009,7 +7013,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
     m.onclick = e => {
       const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return;
-      close();
+      close(); if (a === "mehr") { mselAn(k); return; }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`); loadView(false); }
       if (a === "move") { tqClick(c.querySelector(".poster") || c); tqBack.delete(k); loadView(false); if (v === "seen" && progress[k]) toast("☆ Zurück auf der Merkliste, Haken bleiben. Von vorn: lange drücken → 🔄"); }
       if (a === "raus") { const w0 = watch[k]; delete watch[k]; saveWatch(); loadView(false); toastUndo(`„${title}“ von der Merkliste genommen`, () => { if (!watch[k]) watch[k] = w0; saveWatch(); loadView(false); }); }
@@ -8090,8 +8094,7 @@ function renderNav() {
   renderViewed(); kidMark(); mfRender();
   const ulAn = v === "watch" && state.opts.watchFilter === "ul" && !wallOn(v), lsv = (v === "watch" || v === "seen") && !wallOn(v) && !ulAn; document.body.classList.toggle("ulan", ulAn);
   if (v !== lsLast) { lsLast = v; state.lsq = ""; $("#lsQ").value = ""; state.tools = false; tqBack.clear(); mselBar(); }
-  $("#lsBox").hidden = !lsv; $("#btnTools").hidden = !lsv;
-  $("#btnTools").classList.toggle("on", !!state.tools);
+  $("#lsBox").hidden = !lsv; $("#lsX").hidden = !lsv || !state.lsq;
   $("#lsQ").placeholder = v === "seen" ? "🔍 In Gesehen suchen …" : "🔍 In der Merkliste suchen …";
   const studioOpen = v === "more" && state.more === "studio" && !!state.studio;
   $("#moreMineWrap").hidden = !(v === "more" && (state.more === "trend" || studioOpen));
@@ -13827,20 +13830,14 @@ function applyMotion() {
 }
 function renderFxSub() {
   const box = $("#fxSub"); if (!box) return;
-  box.classList.toggle("off", state.opts.fx === false);
-  const isOpen = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.fg)), on = f => state.opts["fx_" + f[0]] ?? f[2], lv = n => Object.keys(LAB[n]?.v || {}).length > 1 ? `<span class="labv">${Object.entries(LAB[n].v).map(([k, t]) => `<button class="small${labSel(n) === k ? " on" : ""}" data-lv="${n}|${k}">${t}</button>`).join("")}</span>` : "", row = f => `<label class="tog"><input type="checkbox" data-fx="${f[0]}" ${on(f) ? "checked" : ""}> ${f[1]}</label>${lv(f[0])}`;
+  $$(".fxsub").forEach(x => x.classList.toggle("off", state.opts.fx === false));
+  const isOpen = new Set([...document.querySelectorAll(".fxsub details[open]")].map(d => d.dataset.fg)), on = f => state.opts["fx_" + f[0]] ?? f[2], lv = n => Object.keys(LAB[n]?.v || {}).length > 1 ? `<span class="labv">${Object.entries(LAB[n].v).map(([k, t]) => `<button class="small${labSel(n) === k ? " on" : ""}" data-lv="${n}|${k}">${t}</button>`).join("")}</span>` : "", row = f => `<label class="tog"><input type="checkbox" data-fx="${f[0]}" ${on(f) ? "checked" : ""}> ${f[1]}</label>${lv(f[0])}`;
   const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["a", "Ansichten"], ["s", "Sonstiges"]];
   const st = fxStyle(), kd = state.opts.kid || "fam", sg = (d, l, v) => `<div class="segs">${l.map(([k, t]) => `<button class="small${v === k ? " on" : ""}" data-${d}="${k}"${k === "mine" && v !== "mine" && !state.opts.fxMine ? " disabled" : ""}>${t}</button>`).join("")}</div>`;
-  box.innerHTML = `<div class="fxst"><b>🎛 Animations-Stil</b>${sg("fxst", [["clean", "Ruhig"], ["play", "Verspielt"], ["mine", "Eigene"]], st)}<span class="note">${{ clean: "Nur Übergänge, die zeigen, was passiert.", play: "Alles an, wie es gedacht ist.", mine: "Deine eigene Auswahl aus der Liste darunter." }[st]}</span></div>
-    <div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}${kd === "off" ? "" : " <b>Ändert nur das Aussehen und blendet keine Titel aus.</b>"}</span><button class="small" data-mropen>🎧 Märchen anhören</button> <button class="small" data-kidfsk>${state.opts.fsk === 6 && state.opts.fskMode === "lte" ? "✓ Entdecken zeigt nur bis FSK 6 – aufheben" : "👶 In Entdecken nur bis FSK 6 zeigen"}</button><button class="small" data-ampset>🛡 Inhalts-Ampel für Eltern einstellen</button></div>
-    <div class="fxst"><b>🖼 Poster laden</b><div class="plrow">${(u => u ? `<div class="poster" id="plPv" role="button" aria-label="Vorschau abspielen" style="background-image:url('${esc(u)}')"></div>` : "")(plPic())}<div class="segs">${Object.entries(PL).map(([k, t]) => `<button class="small${fx("dev") && (PL[state.opts.pload] ? state.opts.pload : "steig") === k ? " on" : ""}" data-pl-set="${k}">${t}</button>`).join("")}</div></div><span class="note">So erscheinen Poster, die neu aus dem Netz kommen. Bild antippen spielt die Animation noch einmal ab.${fx("dev") ? "" : " Gerade aus, eine Auswahl schaltet sie wieder ein."}</span></div>
-    ${pstHTML()}
-    <div class="fxst"><b>🎃 Saison vorspielen</b><span class="note" data-ii>Zum Testen: tut bis Mitternacht so, als wäre gerade diese Zeit, in allen Bereichen und Fenstern. Nochmal antippen spielt es neu ab. Sonst kommt der Schmuck von selbst und nur auf Entdecken.</span><div class="segs">${[["", "aus"], ...Object.entries(SAI_NAMES)].map(([k, t]) => `<button class="small${(SAI?.test() || "") === k ? " on" : ""}" data-sai="${k}">${t}</button>`).join("")}</div></div>
-    ${gfxSetHTML()}
+  box.innerHTML = `<div class="fxst"><b>🎛 Animations-Stil</b>${sg("fxst", [["clean", "Ruhig"], ["play", "Verspielt"], ["mine", "Eigene"]], st)}<span class="note">${{ clean: "Nur Übergänge, die zeigen, was passiert.", play: "Alles an, wie es gedacht ist.", mine: "Deine eigene Auswahl aus der Liste darunter." }[st]}</span></div>`; $("#fxKid").innerHTML = `<div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}${kd === "off" ? "" : " <b>Ändert nur das Aussehen und blendet keine Titel aus.</b>"}</span><button class="small" data-mropen>🎧 Märchen anhören</button> <button class="small" data-kidfsk>${state.opts.fsk === 6 && state.opts.fskMode === "lte" ? "✓ Entdecken zeigt nur bis FSK 6 – aufheben" : "👶 In Entdecken nur bis FSK 6 zeigen"}</button><button class="small" data-ampset>🛡 Inhalts-Ampel für Eltern einstellen</button></div>`; box.innerHTML += `<div class="fxst"><b>🖼 Poster laden</b><div class="plrow">${(u => u ? `<div class="poster" id="plPv" role="button" aria-label="Vorschau abspielen" style="background-image:url('${esc(u)}')"></div>` : "")(plPic())}<div class="segs">${Object.entries(PL).map(([k, t]) => `<button class="small${fx("dev") && (PL[state.opts.pload] ? state.opts.pload : "steig") === k ? " on" : ""}" data-pl-set="${k}">${t}</button>`).join("")}</div></div><span class="note">So erscheinen Poster, die neu aus dem Netz kommen. Bild antippen spielt die Animation noch einmal ab.${fx("dev") ? "" : " Gerade aus, eine Auswahl schaltet sie wieder ein."}</span></div>`; $("#fxFoto").innerHTML = pstHTML(); $("#fxSaison").innerHTML = `<div class="fxst"><b>🎃 Saison vorspielen</b><span class="note" data-ii>Zum Testen: tut bis Mitternacht so, als wäre gerade diese Zeit, in allen Bereichen und Fenstern. Nochmal antippen spielt es neu ab. Sonst kommt der Schmuck von selbst und nur auf Entdecken.</span><div class="segs">${[["", "aus"], ...Object.entries(SAI_NAMES)].map(([k, t]) => `<button class="small${(SAI?.test() || "") === k ? " on" : ""}" data-sai="${k}">${t}</button>`).join("")}</div></div>`; box.innerHTML += `${gfxSetHTML()}
     ${petwHTML()}
     <div class="fxst"><b>💡 Roter Faden</b><span class="note" data-ii>An einem Knopf, den du noch nie benutzt hast, leuchtet ein kleiner Punkt. Höchstens einer am Tag, zuerst dort, wo du oft bist. Nach drei Tagen ohne Antippen kommt er für diesen Knopf nicht wieder.</span><div class="segs">${[["1", "an"], ["", "aus"]].map(([k, t]) => `<button class="small${(state.opts.faden !== false ? "1" : "") === k ? " on" : ""}" data-fadenset="${k}">${t}</button>`).join("")}</div></div>
-    <details data-fg="m" ${isOpen.has("m") ? "open" : ""}><summary>🪄 Bewegungen &amp; Animationen ${n(mov)}</summary><div class="fxall"><button class="small" data-fxall="1">alle an</button><button class="small" data-fxall="0">alle aus</button></div>${G.map(([g, l]) => `<div class="fxh">${l}</div>${FX.filter(f => f[3] === g).map(row).join("")}`).join("")}</details>
-    <details data-fg="x" ${isOpen.has("x") ? "open" : ""}><summary>🖍 Farben &amp; Zusätze ${n(col)}</summary>${col.map(row).join("")}</details>`;
+    <details data-fg="m" ${isOpen.has("m") ? "open" : ""}><summary>🪄 Bewegungen &amp; Animationen ${n(mov)}</summary><div class="fxall"><button class="small" data-fxall="1">alle an</button><button class="small" data-fxall="0">alle aus</button></div>${G.map(([g, l]) => `<div class="fxh">${l}</div>${FX.filter(f => f[3] === g).map(row).join("")}`).join("")}</details>`; $("#fxFarb").innerHTML = `<details data-fg="x" ${isOpen.has("x") ? "open" : ""}><summary>🖍 Farben &amp; Zusätze ${n(col)}</summary>${col.map(row).join("")}</details>`;
 }
 // 🎛 Animations-Stil: wird immer aus den Einzelschaltern abgelesen. Wer einen ändert, ist damit bei „Eigene“. fxMine merkt sich die eigene Auswahl.
 const FX_LOUD = new Set(["saison", "bounce", "ink", "auge", "wz", "bell", "gum", "mark", "spark", "dust", "hole", "melt", "fly", "bars", "pin", "warp", "pack", "sonar", "jar", "dev", "iris", "heat", "lade", "leer", "flow", "credits", "eyes", "hall", "clap", "confetti", "motion", "ambient", "planet", "faden", "kopf", "gtitel", "gleiste", "petgeht"]);
@@ -13858,7 +13855,7 @@ function setFxStyle(v) {
   state.opts.kid = v === "clean" ? "off" : v === "mine" ? m.kid || "fam" : "fam"; fxAfter();
 }
 function fxAfter() { saveOpts(); kidMark(); applyMotion(); saiView(); renderFxSub(); glide(); navMini(); topBtns(); }
-document.addEventListener("click", e => { const b = e.target.closest("[data-fxst], #fxSub [data-kid]"); if (!b) return; buzz(8); if (b.dataset.kid) { state.opts.kid = b.dataset.kid; fxAfter(); } else setFxStyle(b.dataset.fxst); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-fxst], .fxsub [data-kid]"); if (!b) return; buzz(8); if (b.dataset.kid) { state.opts.kid = b.dataset.kid; fxAfter(); } else setFxStyle(b.dataset.fxst); });
 document.addEventListener("click", e => { if (!e.target.closest("[data-kidfsk]")) return; buzz(8); const an = state.opts.fsk === 6 && state.opts.fskMode === "lte"; state.opts.fsk = an ? null : 6; state.opts.fskMode = "lte"; saveOpts(); renderFxSub(); renderNav(); if (state.view === "discover") loadView(true); });
 // 🧸 Kindermodus: aus · bei Kinder & Familie (nur dort, wo so ein Titel oder Filter gerade offen ist) · immer
 const isKidG = l => (l || []).some(g => (g?.id ?? g) === 10751 || (g?.id ?? g) === 10762);
@@ -14267,7 +14264,7 @@ $("#gladeDlg").addEventListener("click", () => { if (GL.gang && !$("#gladeDlg").
 $("#gladeDlg").addEventListener("close", () => setTimeout(() => { if ($("#gladeDlg").open) return; cancelAnimationFrame(GL.raf); gangOff(); GL.draw = null; const c = $("#gladeCv"); c.width = c.height = 1; $("#gladeDlg").classList.remove("bye", "fly"); }, 50));
 addEventListener("resize", () => { if ($("#gladeDlg").open && GL.draw && !GL.z0) { GL.draw = gladeScene($("#gladeCv"), GL.slot); if (isRM()) GL.draw(3); } });
 $("#optGlade").addEventListener("change", e => { state.opts.glade = e.target.value; saveOpts(); });
-$("#secLook").addEventListener("click", e => { const b = e.target.closest("[data-glade]"); if (b) openGlade(b.dataset.glade); });
+$("#secStart").addEventListener("click", e => { const b = e.target.closest("[data-glade]"); if (b) openGlade(b.dataset.glade); });
 
 // Angetippte Farbkarte wächst zum Fenster, das sie öffnet
 document.addEventListener("click", e => {
@@ -14538,7 +14535,7 @@ function noPic(id) {
 // Kleine Kreise (Pfad, Radar, Wer ist wann dabei?): Bild statt Anfangsbuchstabe, solange „Bilder für Personen ohne Foto“ an ist
 const persLetter = (p, alt) => fx("face") && p.id ? `<span class="${/wph/.test(alt) ? "wph " : ""}nfk">${noPic(p.id)}</span>` : alt;
 function persSvg(p) { if (!fx("face") || !p.id) return ""; const h = noPic(p.id), u = /src="([^"]+)"/.exec(h)?.[1]; return u ? `<image href="${u}" x="-17" y="-20" width="34" height="51" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : ""; }
-const noPicNeu = () => document.querySelectorAll(".nofo[data-np]").forEach(e => { if (!e.closest("#fxSub")) e.outerHTML = noPic(e.dataset.np); });
+const noPicNeu = () => document.querySelectorAll(".nofo[data-np]").forEach(e => { if (!e.closest(".fxsub")) e.outerHTML = noPic(e.dataset.np); });
 let pstTab = false;
 function pstHTML() {
   const l = pstOf(pstTab), K = Object.keys(PST), ks = pstTab ? [...PST_KID, ...K.filter(k => !PST_KID.includes(k))] : K;
@@ -14717,7 +14714,7 @@ function saiDlg(d) {   // nur beim Vorspielen: auch oben in jedem Fenster
   setTimeout(() => { if (!d.open || d.querySelector(":scope > canvas.sai")) return; const c = document.createElement("canvas"); c.className = "sai f"; c.setAttribute("aria-hidden", "true"); d.append(c); if (getComputedStyle(d).position === "static") d.style.position = "relative"; SAI.lauf(c, o, { advent: 4 }, true); }, 320);
 }
 function saiSet(id) { if (id) state.opts.saiTest = { id, d: new Date().toDateString() }; else delete state.opts.saiTest; saveOpts(); renderFxSub(); saiView(true); document.querySelectorAll("dialog canvas.sai").forEach(c => c.remove()); const t = topDialog(); if (id && t) { saiDlg(t); t.scrollTo?.({ top: 0, behavior: "smooth" }); } }
-document.addEventListener("click", e => { const b = e.target.closest("#fxSub [data-sai]"); if (b) { buzz(8); saiSet(b.dataset.sai); } });
+document.addEventListener("click", e => { const b = e.target.closest(".fxsub [data-sai]"); if (b) { buzz(8); saiSet(b.dataset.sai); } });
 addEventListener("scroll", () => document.documentElement.classList.toggle("saiw", scrollY > 6), { passive: true });   // hohe Bilder (Mond, Feuerwerk) scheinen am Seitenanfang durch die Filterleiste
 let saiW = innerWidth; addEventListener("resize", () => { if (innerWidth !== saiW) { saiW = innerWidth; document.querySelector("canvas.sai.p")?.remove(); saiView(); } });
 // ===== v4.30: 🙂 An N Tagen dabei – zählt Tage, an denen die App offen war. Fällt nie zurück =====
@@ -17161,7 +17158,7 @@ const ANL = "anleitung.html";
 const GO_FN = { ul: () => { state.view = "watch"; state.opts.watchFilter = "ul"; state.opts.wallIn_watch = false; saveOpts(); renderNav(); loadView(true); }, hg: () => openSettings("#secNotify"), aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), ein: () => einAuf(), fmk: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
-  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
+  kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), anim: () => openSettings("#secAnim"), startb: () => openSettings("#secStart"), kidset: () => openSettings("#secKid"), fotoset: () => openSettings("#secFoto"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
   const G = (titel, ...l) => `<details class="gogrp"><summary>${titel} <span class="note">${l.length}</span></summary><div class="goall">${l.map(x => `<div class="gor">${x}</div>`).join("")}</div></details>`;
@@ -17210,7 +17207,7 @@ function allAtGlanceHTML() {
       R("⏸ Serie ruht · ⏱ Aufholplan", "in „Weiterschauen“ lange drücken. Wie viel bis zur nächsten Staffel offen ist, steht über dem Fortschritt", "disc"),
       R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen"),
       R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd"),
-      R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch"),
+      R("☑ Mehrere Titel bearbeiten", "Merkliste oder Gesehen: Titel lange drücken → Mehrere auswählen, unten Aktion wählen", "watch"),
       R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen"),
       R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen"),
       R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel"),
@@ -17257,14 +17254,14 @@ function allAtGlanceHTML() {
       R("✂ Dienst kündigen", "Links zu den Kündigungsseiten deiner Dienste", "kuend"),
       R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url"))}
     ${G("🎨 Aussehen",
-      R("🌲 Startbild", "⚙ → 🎨 Aussehen – Lichtung, Videothek oder Übersicht, wie oft es kommt, und zum Ansehen", "look"),
+      R("🌲 Startbild", "⚙ → 🎨 Aussehen → 🌲 Startbild &amp; Saison – Lichtung, Videothek oder Übersicht, wie oft es kommt, und zum Ansehen", "startb"),
       R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub"),
-      R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen → ✨ Animationen: Ruhig, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "look"),
-      R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Aussehen – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus, teils in mehreren Fassungen", "look"),
-      R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Aussehen – wie oft, zum Ansehen, an/aus", "look"),
-      R("🖼 Poster laden", "⚙ → 🎨 Aussehen – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "look"),
-      R("👤 Personen ohne Foto", "⚙ → 🎨 Aussehen – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "look"),
-      R("🎃 Saison-Schmuck", "⚙ → 🎨 Aussehen – jede Saison zum Testen vorspielen", "look"))}
+      R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen → ✨ Animationen: Ruhig, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "anim"),
+      R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Aussehen → ✨ Animationen – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus, teils in mehreren Fassungen", "anim"),
+      R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Aussehen → ✨ Animationen – wie oft, zum Ansehen, an/aus", "anim"),
+      R("🖼 Poster laden", "⚙ → 🎨 Aussehen → ✨ Animationen – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "anim"),
+      R("👤 Personen ohne Foto", "⚙ → 🎨 Aussehen – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "fotoset"),
+      R("🎃 Saison-Schmuck", "⚙ → 🎨 Aussehen → 🌲 Startbild &amp; Saison – jede Saison zum Testen vorspielen", "startb"))}
     ${G("👆 Bedienung",
       R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster"),
       R("⬆️ Nach oben", "Pfeil unten rechts, sobald du weit gescrollt hast"),

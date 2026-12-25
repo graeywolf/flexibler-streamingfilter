@@ -23,7 +23,7 @@ const fs = require('fs'), { start, check, finish, OUT } = require('./lib');
     check('👤 Besetzung: Bilder laden und passen zum Titel', n[0] > 0 && n[1] > 0 && n[2] >= n[0] * .8, n.join()); await shot('l17-besetzung');
     check('👤 Bild fehlt: einfache Figur', await ev(async () => { const i = document.querySelector('#credBody img.nofo'), h = i.parentElement; i.loading = 'eager'; i.src = 'bilder/gibtsnicht.webp'; await new Promise(r => setTimeout(r, 900)); return !!h.querySelector('svg.nofo'); }));
     await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }); await w(500);
-    await ev(() => { openSettings('#secLook'); renderFxSub(); }); await w(700); await ev(() => document.querySelector('.pstg').scrollIntoView({ block: 'center' })); await w(1300); await shot('l17-auswahl');
+    await ev(() => { openSettings('#secFoto'); renderFxSub(); }); await w(700); await ev(() => document.querySelector('.pstg').scrollIntoView({ block: 'center' })); await w(1300); await shot('l17-auswahl');
     const on = () => ev(() => [...document.querySelectorAll('.pstb.on')].map(b => b.dataset.pst).join());
     check('🎨 elf Stile mit Vorschau, passt in die Breite', await ev(() => document.querySelectorAll('.pstb').length === 11 && [...document.querySelectorAll('.pstb img')].every(i => i.naturalWidth) && [...document.querySelectorAll('.pstb')].every(b => b.scrollWidth <= b.clientWidth + 1) && $('#settings').scrollWidth <= $('#settings').clientWidth));
     check('🎨 zwei vorausgewählt', await on() === 'schnitt,tusche', await on());
