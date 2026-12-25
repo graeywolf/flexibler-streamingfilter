@@ -63,7 +63,9 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Beta veröffentlichen: `tools/publish_beta.sh` (nimmt `dev:index.html`, erzeugt `beta/` mit `tools/make_beta.py`, prüft, committet nur `beta/` auf `main`, pusht). Fußzeile über `COAUTHOR="Co-Authored-By: …"`.
 
 ### Wohin veröffentlichen? (Festlegung des Besitzers vom 22.12.2026)
-- **Gemeinsame Arbeit im Chat** (er schreibt mit, einzelne Wünsche): bauen, testen, dann **direkt live** als neue Version. Die Freigabe gilt dafür dauerhaft, nicht extra nachfragen. Die Beta danach auf denselben Stand bringen.
+- **Gemeinsame Arbeit im Chat** (er schreibt mit, einzelne Wünsche): bauen, das Betroffene testen, dann **gleich in die Beta**, damit er es ausprobieren kann. Live erst **gesammelt** (nächster Punkt); ist genug beisammen, gilt die Freigabe dauerhaft.
+- **Live sammeln (Wunsch vom 25.12.2026):** Eine Live-Version lohnt ab etwa **5 kleinen Änderungen oder 2 großen mit ein paar kleinen**, in der Regel höchstens eine am Tag. Will er früher live, freundlich bremsen: „Das wäre noch zu klein, wollen wir noch etwas dazunehmen?“ und offene Punkte aus `BACKLOG.md` vorschlagen. Sofort live gehen echte Fehler, die ihn stören, und alles, wo er nach dem Hinweis dabei bleibt. Nach jeder Änderung kurz sagen, wie viele schon gesammelt sind.
+- **Gesamttest an einer Kopie** (eigener Klon oder `git worktree`), damit im Arbeitsordner weitergebaut werden kann. Er gilt nur für genau den getesteten Stand: Kommt danach etwas dazu, vor dem Live-Stellen neu testen.
 - **Unbeaufsichtigter Lauf** (Zeitbudget wie „1,5–3 Stunden“, Hilfs-Agenten bauen selbst oder entwickeln Ideen): nur **Beta**, live erst nach seiner Freigabe.
 - Sagt er ausdrücklich „erst Beta“ oder „nur notieren“, gilt das.
 - Live-Release: `dev` nach `main` mergen, dann Release-Schritte unten.
