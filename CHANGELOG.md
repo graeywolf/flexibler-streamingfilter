@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.65 – Gastauftritte und mehr unter dem Würfel
+- **🎭 Wie viele Schritte:** Schalter „Gastauftritte mitzählen“ (Standard aus) nimmt bei Start und Ziel auch kleine Rollen dazu. An Serien steht „in 1 Folge ›“, Antippen zeigt welche.
+- **🎲 Unter dem Würfel:** Filmfäden, Schritte und „Kennst du das?“ als kleine Kacheln.
+- **🧵 Filmfäden:** höchstens zwei Leute aus derselben Filmreihe als Vorauswahl, dazu „🔀 Andere Leute“ und „⇄ Person austauschen“.
+- **🖋 Unsichtbare Handschrift:** geschrieben wird erst, wenn die Karte zu sehen ist. Der Reiter „Buch“ heißt „Drehbuch“.
+
 ## v4.64 – Kategorie-Leiste und Feinschliff
 - **🔖 Gemerkte Filter:** 1× grün, 2× rot (schließt seine Kategorien und Dienste aus), 3× aus. Frei gewählte Kategorien bleiben daneben an. Langes Drücken: umbenennen oder löschen.
 - **↔ Reihenfolge der Kategorien:** lange drücken → links, rechts oder alle ordnen. In ⚙ zusätzlich ⤒ für ganz nach vorn. Aktive stehen immer links.
