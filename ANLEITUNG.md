@@ -187,7 +187,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Lieblingsschauspieler:** 👤 → Person suchen → **☆ Folgen**. Neue Titel auf deinen Diensten erscheinen unter 🔔.
   Foto antippen zeigt alle Bilder (wischen oder rechts/links antippen), dazu Links zu IMDb und TMDB.
 - **Ins Kino?** ⚙ → 🎟 Mein Kino eintragen. Bei Kinofilmen führt der Knopf „🎟 Dein Kino ↗“ zu Spielzeiten und Tickets.
-- **Lieblingsstudio:** Studio öffnen → 📌. Dann steht es oben in der Studio-Übersicht.
+- **Lieblingsstudio:** Studio öffnen → 📌. Dann steht es oben in der Studio-Übersicht. Bei jedem Titel davon hängt es außerdem als kleines Schild mit rotem Pin unter dem Poster (höchstens zwei). Antippen öffnet das Studio. Aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster.
 - **Lohnt sich WOW?** Abo-Check → „wow“ suchen → ★ 7+. „Neu bei WOW ↗“ zeigt bei JustWatch, was wirklich neu dazugekommen ist.
 - **Keine Idee?** 🎲 → „~45 Min.“ → 3 Vorschläge. Der gelbe Kasten zeigt, welche Dienste und Kategorien aus „Entdecken“ genutzt werden.
 - **Eigene Liste:** Titel öffnen → ☆ → 📂 → „＋ Neue Liste“ (z. B. „🎄 Weihnachten“). In der Merkliste oben die Liste antippen.

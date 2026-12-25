@@ -219,6 +219,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | auf dev, für 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
+| 173 | auf dev, für 4.61 | 🪐 **Serien-Galaxie nie mehr leer:** passt der Merkliste-Filter auf keine angefangene Serie, alle zeigen; Ladezähler, Meldung bei Ladefehler | Test `v461` |
+| 172 | auf dev, für 4.61 | 📌 **Angepinnte Studios** als Schild mit rotem Pin unter dem Poster, abschaltbar | Test `v461` |
 | 171 | auf dev, für 4.61 | 🐶 **Does the Dog Die:** Link öffnet den Titel direkt (Wikidata P13888), sonst Websuche nur auf der Seite | die alte Suchadresse landet auf der Startseite |
 | 170 | auf dev, für 4.61 | 🖋 **Unsichtbare Handschrift auch unter 🎲**, bleibt in der Statistik | Test `v461` |
 | 169 | auf dev, für 4.61 | 🌍 **Filmwelt schöner:** Länder als Knöpfe, Land antippen zeigt Poster statt Textmeldung | Test `v461` |
