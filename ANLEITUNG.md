@@ -132,6 +132,8 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |
 | ⚗️ Titel-Alchemie | 🎲 → ⚗️ oder lange auf eine Kachel drücken: zwei Titel mischen, die Begründung steht unter jedem Ergebnis. 🏷 mischt die Merkmale beider Titel, mit 🎛 wählst du sie selbst; die Zahl zeigt, wie viel passt. Nach dem ersten Merkmal wird grau, was nicht dazu passt |
 | 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 👆 Bedienung → 🎲 Würfel-Menü |
+| 👁 „Geschaut?“ | Nach dem Zurückkommen vom Streamingdienst fragt die App einmal, ob du fertig geschaut hast. An/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster |
+| 🎬 Seh-Kalender | Im Kalender zeigen vergangene Tage, was du geschaut hast. Tag antippen zeigt die Titel, „👁 Geschautes zeigen“ schaltet es ab |
 | 👋 Meldung wegwischen | Meldung unten zur Seite oder nach unten schieben |
 | 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
 | 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |

@@ -6,6 +6,12 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 
 | # | Status | Punkt | Abnahme-Kriterium |
 |---|---|---|---|
+| 235 | Idee | 🌍 **Plakate aus aller Welt** in der Bildergalerie | Haken: viele Titel haben kaum Auswahl |
+| 234 | Idee | 🕙 **„Bis wann?“ bei Zufall:** Uhrzeit statt Dauer wählen | Haken: die Dauer-Knöpfe können fast dasselbe |
+| 233 | Idee | 🏁 **Abo-Endspurt:** Reicht die Zeit bis zum Aboende für das Gemerkte dort? Passt jetzt ins Abo-Tagebuch | Haken: braucht ein Enddatum, Serienstunden sind nur geschätzt |
+| 232 | in Beta (Nacht 25./26.12.2026) | 🏆 **Sieger direkt los, Bald weg zuerst, Zettel-Suche** | Test `v477` |
+| 231 | in Beta (Nacht 25./26.12.2026) | 👁 **„Geschaut?“** nach dem Zurückkommen vom Anbieter | Test `v477`, am echten Handy noch nicht probiert |
+| 230 | in Beta (Nacht 25./26.12.2026) | 🎬 **Seh-Kalender:** vergangene Tage mit Poster | Test `v477` |
 | 1 | live (4.20) | 📺 „Wer ist wann dabei“ für **Filmreihen** (Personen × Teile) | Im Titel-Fenster eines Films mit Filmreihe gibt es den Knopf; Raster zeigt pro Teil, wer dabei ist; seitlich wischbar; Test ergänzt |
 | 2 | live (4.20) | 📈 **Serien-Kurve**: Bewertung pro Staffel/Folge | Bei Serien ein Knopf; Kurve der Folgen-Bewertungen über die Zeit, Staffeln farbig getrennt; Tippen auf Punkt zeigt Folge |
 | 3 | live (4.20) | 📦 **Prime-Channels als Sammeldienst** in „Meine Dienste“ (wie 🆓 Gratis) | Gruppe ganz oben, einzeln aufklappbar; zählt in Suchen; ein Knopf in der Leiste |
