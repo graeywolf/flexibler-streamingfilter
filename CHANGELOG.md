@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.68 – Zeitstrahl mit langen Balken
+- **🕰 Zeitstrahl, Reihen:** 67 Filmreihen, Universen und Buchreihen als Balken zum Vergleichen. Dune und Star Trek sind oben angeheftet (📌 änderbar). Die Achse ist gerafft: unser Jahrhundert bleibt groß, das Jahr 10.191 passt trotzdem hin. Antippen zeigt die einzelnen Titel mit Quelle.
+- **🕰 Suche und Scrollen:** 🔍 findet auch Reihen und fährt zum Balken. Beim Springen laden die Bilder am Ziel zuerst. Die Liste zeichnet weniger auf einmal und scrollt ruhiger.
+- **🕰 Angaben ohne Gewähr:** Hinweis unter dem Titel, „Fehler melden“ unter ⓘ.
+- **🪢 Filmfäden:** Auge links oben am Poster: offen heißt gesehen, Antippen wechselt (mit ↶). Neue Auswahl „🍿 Kino“: was von diesen Leuten gerade läuft oder bald kommt.
+- **📼 Dienste:** Mit dem Schlüssel für Ablaufdaten schreibt die App mit, seit wann und bis wann ein gemerkter Titel wo läuft. Kostet keine Abfrage extra. Eine Ansicht dazu kommt später.
+
 ## v4.67 – Filmfäden für alle, Zeitstrahl und Kompass
 - **🪢 Filmfäden, Beispiele:** 14 fertige Bilder (Star Wars, Marvel, Harry Potter, Star Trek, Nolan …), dazu jede Filmreihe über die Suche. 📌 merkt eigene Bilder (kommen mit in die Sicherung).
 - **🪢 Austauschen:** alle Leute statt zwölf, getrennt nach „Trifft die anderen“ und „Ohne Treffpunkt“, Suche nach Name oder Titel. „🧵 Passende Leute dazu“ baut das Bild um eine Person neu auf.
