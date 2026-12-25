@@ -214,3 +214,5 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 160 | geprüft, geht nicht | 🔁 **Letterboxd-Abgleich über den öffentlichen Feed** | Browser dürfen den Feed nicht lesen (keine CORS-Freigabe), Import bleibt |
 | 161 | live 4.58 | 🌙 **Neue Staffeln im Hintergrund** (Periodic Background Sync, ohne Server) | `su_hg`/`su_hgs` in IndexedDB, Teil in `sw.js`, nicht in der Beta, Test `v458` |
 | 162 | live 4.58 | 📊 **Zähler für „Läuft bald aus“** je Tag, 40 Tage | `su_ausz`, ⚙ und Entwickler-Fenster |
+| 163 | live 4.59 | 🎬 **Kino und Studios ohne leere Zeile**, Leisten oben verrutschen nicht mehr | Test `v459` |
+| 164 | live 4.59 | ⓘ **aufgeräumt:** 7 statt 11 Bereiche, „Alles auf einen Blick“ nach Themen mit Suche | neue Funktionen in die passende Gruppe von `allAtGlanceHTML` eintragen |

@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.59 – Aufgeräumte Kopfzeile
+- **🎬 Kino und 🏢 Studios:** Die leere Zeile unter den Reitern ist weg, der Inhalt rückt nach oben.
+- **Reiter oben** verrutschen nicht mehr um ein paar Pixel nach oben und werden nicht mehr abgeschnitten. Gleiches gilt für Kategorien, Sortierung und Dienste.
+- **ⓘ aufgeräumt:** 7 statt 11 Bereiche. „Alles auf einen Blick“ ist in elf Themen sortiert und durchsuchbar, veraltete Fundorte und Hinweise sind berichtigt. Reiter, Tipps, Abfragen und Daten sind zusammengelegt.
+
 ## v4.58 – Neue Staffeln, auch wenn die App zu ist
 - **🌙 Neue Staffeln im Hintergrund:** Android weckt die installierte App höchstens etwa einmal am Tag kurz auf. Gibt es bei einer ⭐/❤ Serie eine neue Staffel, kommt eine Mitteilung. Ein- und ausschalten in ⚙ → 🔔 Benachrichtigungen, mit „Jetzt testen“ und der Zeit der letzten Prüfung. Ohne Server: Die Liste bleibt auf dem Gerät, gefragt wird nur TMDB. Nichts wird doppelt gemeldet.
 - **🔔 Mitteilung antippen** öffnet jetzt gleich den Titel.
