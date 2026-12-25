@@ -46,7 +46,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 |---|---|
 | **Entdecken** | Titel auf deinen Diensten filtern, sortieren und suchen |
 | **🔥/🎬/🏢** | Trends, Kino, Studios & Sender – **nochmal antippen** schaltet weiter (der helle Teil ist aktiv) |
-| **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 🔗 „Wie viele Schritte?“, 🌞 Sonnensystem, 🧵 Entdeckungspfad |
+| **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 👣 „Wie viele Schritte?“ (zwei Personen, Titel oder 🌍 Filmwelten), 🌞 Sonnensystem, 🧵 Entdeckungspfad |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 🎬 Kalender (Filmklappe, auch im Titel-Fenster zum Eintragen), Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste |
@@ -122,7 +122,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
-| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ⇄ tauscht eine Person aus (alle aus deinen Titeln, Suche nach Name oder Titel). Gesicht antippen → „🧵 Passende Leute dazu“ baut das Bild um diese Person neu auf. 🎬 Beispiele: Star Wars, Marvel, Harry Potter und mehr, oder jede Filmreihe über die Suche. 📌 merkt ein Bild. Oben rechts wählst du, welche Titel an den Fäden hängen: gesehene, gemerkte, dazu was auf deinen Diensten läuft, was im Kino ist oder bald kommt, oder die bekanntesten. Das Auge links oben am Poster ist offen, wenn du den Titel gesehen hast, Antippen wechselt (ohne Datum, mit ↶). Filmjahr oder „Mein Weg“ |
+| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ✨ tauscht alle sechs, ⇄ tauscht eine Person aus (alle aus deinen Titeln, Suche nach Name oder Titel). Gesicht antippen → „🧵 Passende Leute dazu“ baut das Bild um diese Person neu auf. 🎬 Beispiele: Star Wars, Marvel, Harry Potter und mehr, oder jede Filmreihe über die Suche. 📌 merkt ein Bild. Oben rechts wählst du, welche Titel an den Fäden hängen: gesehene, gemerkte, dazu was auf deinen Diensten läuft, was im Kino ist oder bald kommt, oder die bekanntesten. Das Auge links oben am Poster ist offen, wenn du den Titel gesehen hast, Antippen wechselt (ohne Datum, mit ↶). Filmjahr oder „Mein Weg“ |
 | ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
@@ -142,7 +142,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
 | 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏/🏆, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |
 | 🧭 Alles auf einen Blick | ⓘ → jede Funktion mit Fundort und „hinbringen“ |
-| ❓ | In Gesehen: **Kennst du das?** – Titel per Wischen nachtragen (→ gesehen, ← nein, ↑ unsicher), bei Serien Staffeln antippen. Nach 20 Titeln kurz prüfen, dort mit ☆ zusätzlich merken. ⓘ öffnet das Titel-Fenster |
+| ❓ | In Gesehen oder 🎲: **Kennst du das?** – Titel per Wischen nachtragen (→ gesehen, ← nein, ↑ unsicher), bei Serien Staffeln antippen. Nach 20 Titeln kurz prüfen, dort mit ☆ zusätzlich merken. ⓘ öffnet das Titel-Fenster |
 | 👁 lange drücken | Jede Titel-Kachel lange drücken: schon gesehen (früher/heute), merken, Liebling |
 | 🛠 | Entwicklermodus (⚙ → 🛠 Entwickler): Zähler unten links, Fenster mit Anfragen, Ladezeiten, Fehler-Protokoll, Zwischenspeicher leeren; im Titel IDs & Rohdaten |
 | 🧵 Alle Titel / Alle Leute | Im Entdeckungspfad unten rechts: Leiste mit allen Titeln einer Person bzw. allen Leuten eines Titels. Antippen oder hochwischen = nächster Schritt, lange drücken = öffnen. Das geht auch bei den lila Kacheln: Merkmal, Reihe, Studio, Kamera, Musik |
@@ -169,7 +169,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 🎚 | Umfang der App: Einfach, Normal oder Eigene (⚙ ganz oben) |
 | 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
-| 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → 📺 Fortschritt |
+| 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → Reiter 📺 Staffeln |
 | 🏁 | Alle Folgen der Staffel sind erschienen |
 | 🖋 | Unsichtbare Handschrift, unter 🎲 und in der Statistik: Kamera, Musik, Drehbuch und Schnitt hinter deinen Titeln |
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
@@ -184,7 +184,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ An neue Staffel erinnern“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App und mit 🌙 (⚙ → 🔔 Benachrichtigungen) etwa einmal am Tag auch, wenn sie zu ist. In der installierten App fragt sie dich einmal von selbst danach |
 | 👋 Fragen | ⚙ ganz oben: vier Fragen stellen die App passend ein |
 | 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |
-| ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Fortschritt |
+| ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Staffeln |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 📔 Abo-Tagebuch | ⚙ → Meine Dienste, ganz unten, oder in der Statistik. Welchen Dienst du wann hattest, was du dort geschaut hast, ob es sich gelohnt hat. Zweite Seite: 📼 Wann lief was? |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass (ins runde Feld tippen: leicht oder schwer, ruhig oder spannend. Eine Welle bringt passende Titel, antippen öffnet sie) |
