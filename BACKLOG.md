@@ -105,7 +105,7 @@ Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schalt
 | 82 | live (4.39) | 🎭 **Genre-Animationen:** Entwürfe für 6 Genres (Horror, Sci-Fi, Krimi, Romantik, Fantasy, Western), nur im Bereich des Genres (Titel-Fenster, gefilterte Liste) | Testseite außerhalb der App und Video; Besitzer wählt aus |
 | 86 | live (4.34) | 🎃 **Saison-Schmuck nur auf Entdecken:** Lichterkette im Advent, Fledermäuse fliegen an Halloween selten vorbei, Luftschlangen an Fasching, evtl. Silvester und Ostern | Testseite und Video mit Datumsschalter; selten und kurz, Knöpfe bleiben frei; später abschaltbar |
 | 36 | live (4.34) | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
-| 64 | nur gemeinsam mit dem Besitzer | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
+| 64 | ersetzt durch 158 | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
 | 87 | live (4.34) | 📶 **Schlechtes Netz und Ladetest:** Lädt alles in allen Netzen schnell (WLAN, 4G, schwaches 3G, offline)? Wenn nicht: Wo ist der Engpass? Hängende Ansichten finden und beheben | Messtabelle je Netz und Ansicht mit benanntem Engpass; jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
 | 88 | live (4.34) | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
 | 89 | abgelehnt (Besitzer) | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
@@ -207,3 +207,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 153 | live (4.56) | 📚 **Bücher anklickbar**, 🔎 Suchmaschine wählbar | Websuche, Wikipedia, Open Library |
 | 154 | vorerst verworfen | 🎵 **Soundtrack-Modus:** beim Öffnen eines Titels spielt automatisch das bekannteste Stück | nur 30-Sekunden-Proben, könnte ablenken; wenn, dann nur für Gesehenes und Gemerktes |
 | 155 | live (4.56) | 📺 **Dienste im Titel-Fenster enger**, Namen kurz, aus oder ganz | `state.opts.pName` |
+| 156 | live 4.57 | ⏳ **Läuft bald aus:** Warnung vor dem Ende bei einem Dienst, eigener kostenloser Schlüssel | Abfrage nur je gemerktem Titel, weil ganze Dienste rund 440 KB je Seite brauchen |
+| 157 | live 4.57 | 🙈 **Nicht mein Ding:** Arten nie mehr vorschlagen, gezielte Suche bleibt | Liste in ⚙, nichts wird automatisch gesetzt |
+| 158 | live 4.57 | 🪄 **Suche in Worten** ohne KI, feste Wortregeln (ersetzt 64) | Filmtitel dürfen nicht als Satz erkannt werden |
+| 159 | verworfen | ✨ **Reihe „Passt zu dir“** | Alchemie, Universum und Gefühls-Haufen decken das ab |
+| 160 | geprüft, geht nicht | 🔁 **Letterboxd-Abgleich über den öffentlichen Feed** | Browser dürfen den Feed nicht lesen (keine CORS-Freigabe), Import bleibt |
