@@ -769,7 +769,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .epsw { margin-bottom: 8px; } svg.epcurve { width: 100%; height: auto; display: block; margin: 6px 0 4px; touch-action: pan-y; }
   svg.epcurve .epline { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1; } svg.epcurve .epsep { stroke: rgba(255,255,255,.12); stroke-dasharray: 2 3; }
   svg.epcurve .epavgl { stroke-width: 2; opacity: .55; } svg.epcurve circle.epseen { stroke: #fff; stroke-width: 1.2; } svg.epcurve circle.sel { stroke: #fff; stroke-width: 2.5; r: 5; }
-  svg.epcurve .cgrid { stroke: rgba(255,255,255,.07); } svg.epcurve .cax { font-size: 9px; fill: var(--muted); }
+  svg.epcurve .cgrid { stroke: rgba(255,255,255,.07); } svg.epcurve .cax { font-size: 9px; fill: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; pointer-events: none; }
   .card .via { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }   /* auch in der Kachelansicht sichtbar */
   #toast.undo { cursor: pointer; border-color: var(--accent); }
   /* v4.15 Kalender */
@@ -1255,6 +1255,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #fdQ { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdWL { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; margin-top: 4px; } #fdWL h4 { margin: 10px 0 0; font-size: 13px; } #fdWL h4 small { color: var(--muted); font-weight: 400; } #fdWL > .small { margin: 9px auto 2px; display: block; } #fdWL .fdwl i { content-visibility: auto; }
   #fdR { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdRL { max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; } #fdRL h4 { margin: 11px 0 6px; font-size: 13px; } .fdbs { display: flex; flex-wrap: wrap; gap: 7px; } #fdRL > .fdbs:first-child { margin-top: 10px; } .fde .fdbs { justify-content: center; margin-top: 6px; } .fdbs > button, .fdbs > span { border: 1px solid var(--line); background: #1f2532; border-radius: 99px; font-size: 14px; } .fdbs > button, .fdbs > span > button { padding: 8px 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fdbs > span { display: flex; max-width: 100%; } .fdbs > span > button { border: 0; background: none; } .fdbs > span > button:last-child { flex: none; padding: 8px 13px 8px 4px; color: var(--muted); }
   @media (max-width: 400px) { .fdseg { gap: 5px; } .fdseg button { padding: 7px 10px; font-size: 13.5px; } }
+  .fda { position: absolute; z-index: 2; width: 23px; height: 23px; padding: 0; margin: -47px 0 0; border: 1px solid #0d0f14; border-radius: 50%; background: #2c3446; color: #97a2b8; display: grid; place-items: center; min-height: 0; } .fdr.kn .fda { margin-top: -51px; } .fda::before { content: ""; position: absolute; inset: -11px -4px -4px -11px; } .fda svg { position: static; width: 15px; height: 15px; } .fda path { stroke: currentColor; stroke-width: 2; } .fda circle { fill: currentColor; } .fda.on { background: #eef3fb; color: #12263a; } .fda.neu svg { animation: fdauf .45s ease-out; } @keyframes fdauf { 0% { transform: scaleY(.1); } 60% { transform: scaleY(1.25); } } .rm .fda.neu svg { animation: none; }
   .fdwas { display: grid; gap: 6px; margin-top: 9px; } .fdwas button { text-align: left; border: 1px solid var(--line); background: #1f2532; border-radius: 12px; padding: 8px 12px; } .fdwas button.on { color: var(--text); font-weight: inherit; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .fdwas b { font-size: 14px; } .fdwas small { display: block; color: var(--muted); }
   /* v4.67 Zeitstrahl: alles zeigen, Lücken, Maßstab */
   #ztI { min-height: 36px; min-width: 40px; padding: 0 10px; } #ztI.on { background: var(--accent); color: #06121c; } #ztInf { position: absolute; left: 0; right: 0; z-index: 5; box-shadow: 0 14px 40px #000c; border: 1px solid #2c3446; max-height: 70%; overflow-y: auto; margin: 0 12px 10px; padding: 12px 14px 2px; border-radius: 14px; background: #171b25; font-size: 13.5px; line-height: 1.45; } #ztInf p { margin: 2px 0 10px; color: #b8c0d0; } #ztInf a { color: var(--accent); }
@@ -1266,9 +1267,20 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   svg#ztG { position: absolute; overflow: hidden; pointer-events: none; } #ztG path { fill: none; stroke-width: 2.5; } #ztG circle { stroke: none; } #ztG path.gr { stroke: #0000; stroke-width: 9; pointer-events: stroke; cursor: pointer; } .ztn { display: none; position: absolute; right: 0; bottom: 0; width: 38px; height: 40px; font: 700 15px/46px system-ui; text-align: center; color: var(--accent); } .mf .ztn, .ztz.ziel .ztn { display: block; } .mf .ztz span, .ztz.ziel span { padding-right: 22px; }
   .ztsw { --fz: 0px; } .zts { height: calc(88px + var(--fz)); align-items: flex-end; position: relative; } .ztsw > u { height: calc(62px + var(--fz)); z-index: 1; opacity: .85; } div#ztG { position: absolute; left: 0; top: 0; } div#ztG button { position: absolute; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(var(--c), var(--c)) 0 13px/100% 2.5px no-repeat; box-shadow: none; text-align: left; overflow: visible; } div#ztG span { position: sticky; left: calc(18px - 50vw); display: inline-block; max-width: calc(100% - 6px); padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 10.5px/13px system-ui; color: var(--c); vertical-align: top; } div#ztG i { position: absolute; top: 11px; flex: none; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--c); } div#ztG i::before { content: none; }
   .ztz.ziel { box-shadow: 0 0 0 2px #ffd166; }
-  .ztl section { position: relative; } .ztl h3 { position: sticky; top: 0; z-index: 2; background: #0b0d12; } .ztl section > .ztz { position: absolute; left: 0; margin: 0; } .ztl .zlu h3 { color: #8993a8; } .ztj { position: absolute; left: 0; right: 0; height: 44px; font: 500 12px/44px system-ui; color: #66718a; padding-left: 22px; } .ztj::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 2px dotted #39425a; } .ztj::after { content: ""; position: absolute; left: 2px; top: 21px; width: 10px; height: 2px; background: #4b566d; }
+  .ztl section { position: relative; contain: size layout style; } .ztl h3 { position: sticky; top: 0; z-index: 2; background: #0b0d12; } .ztl section > .ztz { position: absolute; left: 0; margin: 0; } .ztl .zlu h3 { color: #8993a8; } .ztj { position: absolute; left: 0; right: 0; height: 44px; font: 500 12px/44px system-ui; color: #66718a; padding-left: 22px; } .ztj::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 2px dotted #39425a; } .ztj::after { content: ""; position: absolute; left: 2px; top: 21px; width: 10px; height: 2px; background: #4b566d; }
   .zts i.zlu { flex: none; } .zts i.zlu::before { left: 0; right: 0; bottom: 28px; width: auto; height: 5px; border-radius: 0; background: radial-gradient(circle, #4b566d 2px, #0000 2.6px) 0 0/24px 5px !important; } .zts i.zlu b { position: absolute; bottom: 4px; transform: translateX(-50%); font: 600 11.5px system-ui; color: #66718a; white-space: nowrap; } .ztstill { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px; text-align: center; background: #0f121a; } .ztstill b { font-size: 21px; color: #aeb6c6; } .ztstill span { color: var(--muted); }
   @media (orientation: landscape) and (max-height: 500px) { #ztMs { display: none; } #ztB:has(#ztG button) .ztbild p { display: none; } #ztB:has(#ztG button) .ztrow { padding: 4px 12px; } #ztB:has(#ztG button) .ztrow button { height: 88px; flex-basis: 59px; } }
+  /* v4.68 Reihen als Balken */
+  .ztk h2 small { display: block; font: 400 10.5px/1.2 system-ui; color: var(--muted); white-space: nowrap; }
+  #ztHi { margin: 2px 12px 8px; padding: 8px 12px; border-radius: 12px; background: #1d2738; font-size: 13px; line-height: 1.35; } #ztDlg[data-v="r"] :is(#ztFd, #ztM, #ztMs, #ztZl) { display: none; } .ztz u[data-a]::before { content: attr(data-a); display: grid; place-items: center; height: 100%; font: 700 19px system-ui; color: #56617a; } .ztz.da u[style]::before { content: none; }
+  .ztk .segs { min-width: 0; flex: 1 1 calc(100% - 104px); } @media (orientation: landscape) and (max-height: 500px) { .ztk .segs { flex: none; } } .ztk .segs, .zrh .segs { display: flex; flex-wrap: nowrap; } .ztk .segs button, .zrh .segs button { flex: 1 1 auto; min-width: 0; padding-inline: 6px; font-size: 13.5px; white-space: nowrap; }
+  .ztrl { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 0 12px 30vh; scrollbar-width: none; } .zrh { position: sticky; top: 0; z-index: 3; margin: 0 -12px; padding: 0 12px; background: #0b0d12; } #zrN { width: 100%; min-height: 34px; padding: 4px 2px; border: 0; background: none; box-shadow: none; color: var(--muted); font-weight: 400; font-size: 13px; text-align: left; } .zra { position: relative; height: 22px; border-bottom: 1px solid #2c3446; } .zra b { position: absolute; top: 3px; transform: translateX(-50%); font: 600 10.5px system-ui; color: #a9b2c4; white-space: nowrap; } .zra b.l { transform: none; } .zra b.r { transform: translateX(-100%); } .zra .jetzt { position: absolute; bottom: -4px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: var(--accent); }
+  .zrc { position: relative; } .zrg { position: absolute; inset: 0; pointer-events: none; } .zrg i { position: absolute; top: 0; bottom: 0; width: 1px; background: #1c2230; } .zrg .jetzt { width: 2px; margin-left: -1px; background: var(--accent); opacity: .4; }
+  .zrz { position: relative; padding: 4px 0 8px; } .zrz[hidden] { display: none; } .zrz.ziel .zrk b { color: var(--star); } .zrk { display: flex; align-items: center; } .zrk button { border: 0; background: none; box-shadow: none; } .zrk [data-zr] { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 8px; min-height: 40px; padding: 8px 0; text-align: left; } .zrk b { font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .zrk small { flex: none; color: var(--muted); font-weight: 400; font-size: 12.5px; } .zrk [data-zp] { flex: none; width: 44px; min-height: 40px; padding: 0; filter: grayscale(1); opacity: .35; } .zrk [data-zp].on { filter: none; opacity: 1; background: none; box-shadow: none; }
+  .zrt { display: block; width: 100%; padding: 0 0 6px; border: 0; background: none; box-shadow: none; } .zrb { display: block; position: relative; height: 14px; overflow: hidden; } .zrb > * { position: absolute; border-radius: 4px; background: var(--c); transition: left .45s, width .45s, opacity .3s; } .zrb u { top: 6px; height: 2px; opacity: .5; } .zrb i { top: 0; height: 14px; min-width: 4px; } .zrb .aus { opacity: 0; } .zrk [data-zr] small::before, .zrk [data-zr] small::after { color: var(--accent); } .zrz.vl .zrk small::before { content: "← "; } .zrz.vr .zrk small::after { content: " →"; }
+  #zrL { position: relative; } .zrk :is(b, small), .zrw :is(b, small, p), .zro > :is(b, small), .zrf { background: #0b0d12; } .zrw a { color: var(--accent); }
+  .zrd { margin: 4px 0 10px; } .zrw { padding: 6px 0 8px; } .zrw > :first-child { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 0 8px; width: 100%; min-height: 32px; padding: 6px 0; border: 0; background: none; box-shadow: none; text-align: left; white-space: normal; } .zrw b { font-size: 13.5px; font-weight: 600; } .zrw small, .zro small { color: var(--muted); font-size: 12.5px; font-weight: 400; } .zrw .zrb { height: 8px; } .zrw .zrb u { top: 3px; } .zrw .zrb i { height: 8px; } .zrw p { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); } .zro { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0; } .zro b { flex: 1 0 100%; font-size: 13px; } .zro button { min-height: 36px; padding: 6px 10px; font-size: 13px; white-space: normal; text-align: left; } .zrf { position: relative; font-size: 13px; line-height: 1.5; color: var(--muted); }
+  html.rm .zrb > * { transition: none; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2467,7 +2479,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="recDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🌿 Rezeptbuch</h2><div id="recBody"></div></div></dialog>
 <dialog id="bisDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📖 Was bisher geschah</h2><b id="bisT"></b><div id="bisBody"></div></div></dialog>
 <dialog id="mdDlg"><div class="dlg"><h2 id="mdH"></h2><div id="mdB"></div></div></dialog>
-<dialog id="ztDlg"><div class="ztk"><button class="dback" data-dclose title="Zurück">←</button><h2>🕰 Zeitstrahl</h2><div class="segs" id="ztF"></div><button class="small" id="ztQ" aria-label="Titel suchen" data-help="Titel suchen: Der Zeitstrahl fährt dorthin">🔍</button><button class="small" id="ztI" aria-label="Woher kommen die Zeiten?" data-help="Woher die Zeiten kommen und wie genau sie sind">ⓘ</button><button class="small" id="ztFd" aria-label="Fäden zeigen" data-help="Fäden: Eine farbige Linie verbindet Titel, die zu mehreren Zeiten spielen">〰</button><button class="small" id="ztM"></button></div><div><div id="ztInf" hidden></div><div id="ztSu" hidden><div><input id="ztSq" type="search" placeholder="Film oder Serie" autocomplete="off" enterkeyhint="go"><button id="ztSx" aria-label="Suche schließen">✕</button></div><div id="ztSl"></div></div></div><div id="ztMs" aria-hidden="true"><i></i><b style="left:0">1000 v. Chr.</b><b style="left:25%">Jahr 1</b><b style="left:50%">1000</b><b style="left:75%">2000</b><b style="left:100%">3000</b></div><div id="ztZl" hidden></div><div id="ztB"></div></dialog>
+<dialog id="ztDlg"><div class="ztk"><button class="dback" data-dclose title="Zurück">←</button><h2>🕰 Zeitstrahl<small>Angaben ohne Gewähr</small></h2><div class="segs" id="ztF"></div><button class="small" id="ztQ" aria-label="Titel suchen" data-help="Titel suchen: Der Zeitstrahl fährt dorthin">🔍</button><button class="small" id="ztI" aria-label="Woher kommen die Zeiten?" data-help="Woher die Zeiten kommen und wie genau sie sind">ⓘ</button><button class="small" id="ztFd" aria-label="Fäden zeigen" data-help="Fäden: Eine farbige Linie verbindet Titel, die zu mehreren Zeiten spielen">〰</button><button class="small" id="ztM"></button></div><div><div id="ztInf" hidden></div><div id="ztSu" hidden><div><input id="ztSq" type="search" placeholder="Film, Serie oder Reihe" autocomplete="off" enterkeyhint="go"><button id="ztSx" aria-label="Suche schließen">✕</button></div><div id="ztSl"></div></div></div><div id="ztMs" aria-hidden="true"><i></i><b style="left:0">1000 v. Chr.</b><b style="left:25%">Jahr 1</b><b style="left:50%">1000</b><b style="left:75%">2000</b><b style="left:100%">3000</b></div><div id="ztHi" role="status" hidden></div><div id="ztZl" hidden></div><div id="ztB"></div></dialog>
 <dialog id="mrDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎧 Märchen</h2><div class="chips wrap" id="mrF"></div><div class="mrl" id="mrL"></div><div class="note" style="margin-top:12px">Alte Originaltexte, ausgesucht von Hand. Manche Stelle ist gruselig, am besten vorher kurz reinhören. Aufnahmen: <a href="https://librivox.org" target="_blank" rel="noopener">LibriVox</a>, gemeinfrei.</div><div id="mrP" hidden></div></div></dialog>
 <dialog id="pepDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📺 Welche Folgen?</h2><b id="pepT"></b><div id="pepB"></div></div></dialog>
 <dialog id="sdDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📅 Wann gesehen?</h2><b id="sdT"></b><div class="btnrow" style="margin-top:12px"><button data-sd="0">Heute</button><button data-sd="1">Gestern</button><button data-sd="x">Ohne Datum</button></div><div class="btnrow"><input type="date" id="sdIn"><button class="on" data-sd="ok">Übernehmen</button></div></div></dialog>
@@ -2753,7 +2765,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.67";
+const VERSION = "4.68";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2802,7 +2814,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 const ST_KEYS = new Set(["su_watch", "su_seen", "su_progress", "su_diary", "su_fav", "su_lists", "su_news", "su_cal", "su_follow", "su_studios", "su_customcats", "su_feels", "su_recipes", "su_opts"]), ST_RAW = new Map(), stBad = new Set();
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm", "su_lz"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
 const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_unireihe", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
@@ -4734,6 +4746,16 @@ function ausVerlauf() {   // 35 Tage als kleine Balken
   const z = store.get("su_ausz", {}) || {}, t = Array.from({ length: 35 }, (_, i) => new Date(Date.now() - (34 - i) * 864e5).toISOString().slice(0, 10)), n = t.map(d => ausTag(z[d])), hoch = Math.max(1, ...n), sum = n.reduce((a, b) => a + b, 0), f = d => `${+d.slice(8)}.${+d.slice(5, 7)}.`;
   return `<div class="avl"><div class="avb" role="img" aria-label="${sum} Abfragen in den letzten 35 Tagen, höchstens ${Math.max(...n)} an einem Tag">${t.map((d, i) => `<i${n[i] ? "" : ' class="leer"'} style="height:${n[i] ? Math.max(8, Math.round(n[i] / hoch * 100)) : 3}%" title="${f(d)} ${n[i]}"></i>`).join("")}</div><div class="avt"><span>${f(t[0])}</span><span>${sum} in 35 Tagen · höchster Tag ${Math.max(...n)}</span><span>heute ${n[34]}</span></div></div>`;
 }
+// 📼 Mitschrift, wann ein gemerkter Titel wo lief: steckt in derselben Antwort, kostet keine Abfrage. su_lz: { k: { t, p, l: [[dienst, art, zusatz, seit, bis, weg]] } }, weg = Tag, an dem er ohne Ankündigung fehlte
+function lzMerk(k, w, o) {
+  if (!w?.title && !w?.p) return; const Z = store.get("su_lz", {}) || {}, tag = s => s ? new Date(s * 1000).toLocaleDateString("sv") : "", heute = today(), e = Z[k] ||= { t: w.title, p: w.poster || "", l: [] }, da = new Set();
+  for (const x of o) {
+    const id = x.service?.id || "", zus = x.addon?.name || "", seit = tag(x.availableSince), bis = tag(x.expiresOn); if (bis && bis < heute) continue;
+    let r = e.l.findLast(y => y[0] === id && y[1] === x.type && y[2] === zus); if (!r || r[5] || r[4] && r[4] < heute && r[4] !== bis) e.l.push(r = [id, x.type, zus, seit || heute, bis, ""]); r[4] = bis; da.add(r);
+  }
+  for (const r of e.l) if (!da.has(r) && !r[5] && !(r[4] && r[4] < heute)) r[5] = heute;
+  if (e.l.length) store.set("su_lz", Z);
+}
 async function ausHol(k, art = "m") {
   ausZahl(art);
   const [t, id] = k.split(":"), r = await fetch(`${SA_URL}/shows/${t}/${id}?country=${REGION.toLowerCase()}&series_granularity=show`, { headers: { "X-API-Key": getSa() }, signal: AbortSignal.timeout?.(20000) }), h = x => r.headers.get(x);
@@ -4741,6 +4763,7 @@ async function ausHol(k, art = "m") {
   if (r.status === 401 || r.status === 403) { AUS.bad = true; throw new Error("BADKEY"); } if (r.status === 429) { AUS.q = { n: 1, max: 1, bis: AUS.q?.bis > Date.now() ? AUS.q.bis : Date.now() + 36e5 }; store.set("su_ausq", AUS.q); throw new Error("LIMIT"); }
   if (!r.ok && r.status !== 404) throw new Error("HTTP " + r.status); const j = r.ok ? await r.json() : {}, o = j.streamingOptions?.[REGION.toLowerCase()] || [], c = AUS.m[k] || {};
   c.t = Date.now(); c.l = o.filter(x => ["subscription", "free", "addon"].includes(x.type)).map(x => [x.service?.id || "", x.type, x.addon?.name || "", x.expiresOn ? new Date(x.expiresOn * 1000).toLocaleDateString("sv") : "", x.expiresSoon ? 1 : 0]); AUS.m[k] = c;
+  if (r.ok) try { lzMerk(k, itemCache.get(k) || watch[k] || progress[k], o.filter(x => ["subscription", "free", "addon"].includes(x.type))); } catch {}
   const i = ausInfo(k), w = watch[k] || progress[k]; if (i && i.l[0].n <= 14 && w && state.opts.notify.watch && c.n !== (i.l[0].tag || "bald")) { c.n = i.l[0].tag || "bald"; const x = itemCache.get(k) || w; addNews({ kind: "watch", type: t, id: Number(id), title: w.title || x.title, poster: w.poster || x.poster, text: i.l[0].tag ? `⏳ Nur noch bis ${fmtDate(i.l[0].tag)} bei ${i.l[0].g.name}` : ausText(k, true) }); }
 }
 var ausKeys = () => [...new Set([...Object.keys(watch), ...Object.keys(progress).filter(k => !progress[k]?.ruht && !seen[k])])].filter(k => mineOf(wlInfo(k)).length);
@@ -12418,35 +12441,93 @@ function ztGleit(o, run, weit) {   // weit: die ganze Strecke zeigen, sonst nur 
   return new Promise(ok => { const f = t => { if (run !== ZT.fahrt || !el.isConnected) return ok(false); const p = Math.min(1, Math.max(0, t - t0) / ms); el[P] = a + (z - a) * (p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2); if (!q) ZT.mal?.(); p < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); });
 }
 async function ztFahr(k) {
-  if (!ZT.o.has(k)) { ZT.f = "all"; ztBau(); ztZeig(); } if (!ztWahl(k)) return; const z = ZT.ziel, run = ++ZT.fahrt, w = t => new Promise(f => setTimeout(f, t)); ZT.auto = true;
-  try { if (isRM()) { await ztGleit(z.o[0], run); return; } if (!await ztGleit(z.h[0], run) || z.h.length < 2) return; await w(900); if (run !== ZT.fahrt || !await ztGleit(z.h.at(-1), run, true) || !z.weit) return; await w(1100); if (run === ZT.fahrt) await ztGleit(z.o[0], run); } finally { if (run === ZT.fahrt) ZT.auto = false; }
+  if (ZT.rei) { ZT.rei = false; ztZeig(); }
+  if (!ZT.o.has(k)) { ZT.f = "all"; ztBau(); ztZeig(); } if (!ztWahl(k)) return; const z = ZT.ziel, run = ++ZT.fahrt, w = t => new Promise(f => setTimeout(f, t)), vor = ztV() === "v" ? Promise.all([...new Set([z.h[0], z.h.at(-1), z.o[0]])].map(ztVor)) : null; ZT.auto = true;
+  try { if (vor && !isRM()) { await ztWart(vor, 700); if (run !== ZT.fahrt) return; } if (isRM()) { await ztGleit(z.o[0], run); return; } if (!await ztGleit(z.h[0], run) || z.h.length < 2) return; await w(900); if (run !== ZT.fahrt || !await ztGleit(z.h.at(-1), run, true) || !z.weit) return; await w(1100); if (run === ZT.fahrt) await ztGleit(z.o[0], run); } finally { if (run === ZT.fahrt) ZT.auto = false; }
 }
+const ztHin = t => { const H = $("#ztHi"); H.textContent = t; H.hidden = false; clearTimeout(ZT.hi); ZT.hi = setTimeout(() => { H.hidden = true; }, 7000); };   // Hinweis in einer eigenen Zeile, verdeckt nichts
 const ztHalt = () => { ZT.fahrt++; ZT.auto = false; };
 function ztWahl(k) { ZT.ziel = k ? ztZiel(k) : null; ztZlZeig(); $$("#ztL .ztz").forEach(b => b.classList.toggle("ziel", b.dataset.zo === ZT.ziel?.k)); ZT.faden?.(); return ZT.ziel; }
 function ztZlZeig() {
   const z = ZT.ziel, B = $("#ztZl"); B.hidden = !z; if (!z) return;
   B.innerHTML = `<button class="t" data-zo="${z.k}"><b>${esc(z.x.r[3])}</b><small>${ztZeiten(z.x)}</small></button>${z.h.length > 1 ? `<button data-zh="0">Anfang</button><button data-zh="-1">Ende</button>` : ""}<button data-zx aria-label="Auswahl aufheben">✕</button>`;
 }
-function ztSuAuf(an) { const B = $("#ztSu"); B.hidden = !an; $("#ztQ").classList.toggle("on", an); clearTimeout(ZT.sut); ZT.su = 0; if (an) { $("#ztInf").hidden = true; $("#ztI").classList.remove("on"); $("#ztSq").value = ""; $("#ztSl").innerHTML = ""; $("#ztSq").focus(); } }
+function ztSuAuf(an) { const B = $("#ztSu"); B.hidden = !an; $("#ztQ").classList.toggle("on", an); clearTimeout(ZT.sut); ZT.su = 0; if (an) { $("#ztInf").hidden = true; $("#ztI").classList.remove("on"); $("#ztSq").value = ""; $("#ztSl").innerHTML = ""; $("#ztSq").focus(); zrLad().then(() => { if ($("#ztSq").value) ztSuche(); }, () => {}); } }
 function ztSuche() {
   const q = qaNormT($("#ztSq").value), L = $("#ztSl"), run = ++ZT.sun; clearTimeout(ZT.sut); if (!q || !ZT.d) { L.innerHTML = ""; return; }
   const tr = [...ztNam().values()].map(x => [x, x.n === q ? 4 : x.n.startsWith(q) ? 3 : (" " + x.n).includes(" " + q) ? 2 : q.length > 2 && x.n.includes(q) ? 1 : 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || b[0].r[4] - a[0].r[4]).slice(0, 14).map(x => x[0]);
-  const zei = (l, ohne = []) => { L.innerHTML = l.map(x => `<button data-zg="${x.k}"><b>${esc(x.r[3])}</b><small>${x.r[0] ? "Serie" : "Film"} · spielt ${ztZeiten(x)}</small></button>`).join("") + ohne.map(x => `<div><b>${esc(x.title || x.name)}</b><small>${[x.media_type === "tv" ? "Serie" : "Film", (x.release_date || x.first_air_date || "").slice(0, 4)].filter(Boolean).join(" · ")} · keine Zeit eingetragen</small></div>`).join(""); };
-  zei(tr); if (!tr.length) L.innerHTML = `<div><small>Suche weiter …</small></div>`;
+  const zei = (l, ohne = []) => { L.innerHTML = zrTr(q) + l.map(x => `<button data-zg="${x.k}"><b>${esc(x.r[3])}</b><small>${x.r[0] ? "Serie" : "Film"} · spielt ${ztZeiten(x)}</small></button>`).join("") + ohne.map(x => `<div><b>${esc(x.title || x.name)}</b><small>${[x.media_type === "tv" ? "Serie" : "Film", (x.release_date || x.first_air_date || "").slice(0, 4)].filter(Boolean).join(" · ")} · keine Zeit eingetragen</small></div>`).join(""); };
+  zei(tr); if (!L.innerHTML) L.innerHTML = `<div><small>Suche weiter …</small></div>`;
   // Andere Schreibweisen und Originaltitel kennt TMDB. Fehlt der Titel in der Liste, sagt sie das
-  ZT.sut = setTimeout(async () => { let a = []; try { a = ((await tmdb("/search/multi", { query: $("#ztSq").value.trim(), language: LANG, include_adult: false }, true)).results || []).filter(x => x.media_type === "tv" || x.media_type === "movie"); } catch {} if (run !== ZT.sun) return; const da = new Set(tr.map(x => x.k)), l = [...tr], ohne = []; a.forEach(x => { const k = x.media_type + ":" + x.id, y = ztNam().get(k); if (y) { if (!da.has(k)) l.push(y); } else if (ohne.length < 3 && (x.popularity > 3 || x.vote_count > 100)) ohne.push(x); }); zei(l, ohne); if (!l.length && !ohne.length) L.innerHTML = `<div><small>Dazu finde ich keinen Titel.</small></div>`; }, 450);
+  ZT.sut = setTimeout(async () => { let a = []; try { a = ((await tmdb("/search/multi", { query: $("#ztSq").value.trim(), language: LANG, include_adult: false }, true)).results || []).filter(x => x.media_type === "tv" || x.media_type === "movie"); } catch {} if (run !== ZT.sun) return; const da = new Set(tr.map(x => x.k)), l = [...tr], ohne = [], zus = new Set(); a.forEach(x => { const k = x.media_type + ":" + x.id, y = ztNam().get(k); if (y) { if (!da.has(k)) l.push(y); } else if (ZR.k?.has(k)) { const g = ZR.d.g[ZR.k.get(k)]; if (!zrSuch(q).includes(g)) zus.add(g); } else if (ohne.length < 3 && (x.popularity > 3 || x.vote_count > 100)) ohne.push(x); }); zei(l, ohne); L.insertAdjacentHTML("afterbegin", [...zus].map(zrKnopf).join("")); if (!L.innerHTML) L.innerHTML = `<div><small>Dazu finde ich keinen Titel.</small></div>`; }, 450);
 }
+// ▤ Reihen (4.68): Filmreihen, Universen und Buchreihen als Balken untereinander (daten/reihen.json). Die Achse ist gerafft, damit Dune (Jahr 10.191) Platz hat, ohne dass unser Jahrhundert zusammenschrumpft
+const ZR = { d: null, w: "alles", auf: -1, k: null }, ZR_S = [["alles", "Alles"], ["alt", "bis 1900"], ["neu", "um heute"], ["fern", "ab 2100"]];
+const ZR_A = {   // Jahr und Stelle auf der Achse (0 bis 1), dazwischen gleichmäßig. Dritter Wert: Beschriftung
+  alles: [[-1400, 0], [1, .07, "Jahr 1"], [1800, .19, "1800"], [1900, .32, "1900"], [2000, .46, "2000"], [2100, .57, "2100"], [2400, .68, "2400"], [10000, .8, "10.000"], [12000, .84], [805000, 1, "800.000"]],
+  alt: [[-1400, 0], [-999, .1, "1000 v. Chr."], [1, .3, "Jahr 1"], [1000, .5, "1000"], [1500, .66, "1500"], [1800, .84, "1800"], [1900, 1, "1900"]],
+  neu: [[1900, 0, "1900"], [1950, .25, "1950"], [2000, .5, "2000"], [2050, .75, "2050"], [2100, 1, "2100"]],
+  fern: [[2100, 0, "2100"], [2200, .16, "2200"], [2300, .32, "2300"], [2400, .48, "2400"], [3000, .62, "3000"], [10000, .79, "10.000"], [12000, .84], [805000, 1, "800.000"]] };
+const zrP = y => { const A = ZR_A[ZR.w]; if (y <= A[0][0]) return 0; for (let i = 1; i < A.length; i++) if (y <= A[i][0]) { const [a, p] = A[i - 1], [b, q] = A[i]; return p + (q - p) * (y - a) / (b - a); } return 1; };
+const zrJ = y => y > 9999 ? y.toLocaleString("de-DE") : ztJ(y), zrSp = (a, b) => a === b ? zrJ(a) : a > 0 && a % 100 === 1 && b === a + 99 ? `${b / 100}. Jh.` : `${b <= 0 ? 1 - a : zrJ(a)} bis ${zrJ(b)}`;
+const zrEng = l => { const o = []; [...l].sort((x, y) => x[0] - y[0]).forEach(([a, b]) => { const u = o.at(-1); u && a <= u[1] + 1 ? u[1] = Math.max(u[1], b) : o.push([a, b]); }); return o; };
+async function zrLad() { if (ZR.d) return ZR.d; if (window.PROBE_IMG) throw new Error("Vorführung"); const r = await fetch("daten/reihen.json"); if (!r.ok) throw new Error("HTTP " + r.status); const d = await r.json(); d.g.forEach((g, i) => { g.i = i; g.z = zrEng(g.w.flatMap(w => w.z)); g.a = g.z[0][0]; g.b = Math.max(...g.z.map(z => z[1])); g.t = qaNormT(g.n); }); ZR.k = new Map(); d.g.forEach(g => g.w.forEach(w => w.k && !ZR.k.has(w.k) && ZR.k.set(w.k, g.i))); return ZR.d = d; }
+const zrOben = () => state.opts.ztO || ["Dune", "Star Trek"], ZR_O = { s: ["bekannte zuerst", (x, y) => y.s - x.s], a: ["nach Beginn", (x, y) => x.a - y.a || x.b - y.b], l: ["längste zuerst", (x, y) => (y.b - y.a) - (x.b - x.a)] }, zrOrd = () => ZR_O[state.opts.ztS] ? state.opts.ztS : "s";
+const zrBalken = (z, c) => `<span class="zrb" style="--c:${c}"><u data-ya="${z[0][0]}" data-yb="${Math.max(...z.map(q => q[1]))}"></u>${z.map(q => `<i data-ya="${q[0]}" data-yb="${q[1]}"></i>`).join("")}</span>`;
+const zrFb = g => FD_COL[g.i % FD_COL.length];
+function zrWerk(w, c) {
+  const n = w.z.map(q => zrSp(...q)), zeit = (w.r ? "etwa " : "") + (n.length > 4 ? n.slice(0, 2).join(", ") + " … " + n.at(-1) : n.join(", ")), q = [w.b ? `TMDB: „${esc(w.b)}“${w.r ? " (gerechnet: 10.191 minus 10.000)" : ""}` : "", w.q ? `<a href="https://www.wikidata.org/wiki/${w.q}" target="_blank" rel="noopener">Wikidata</a>${w.c > 1 ? `, ${w.c} ${w.f ? "Folgen oder Staffeln" : "Einträge"}` : ""}` : w.c > 1 ? `Wikidata, ${w.c} einzelne Einträge` : ""].filter(Boolean).join(" · ");
+  return `<div class="zrw">${w.k ? `<button data-zo="${w.k}"><b>${esc(w.n)}</b><small>${zeit}</small></button>` : `<div><b>${esc(w.n)}</b><small>${zeit}</small></div>`}${zrBalken(w.z, c)}<p>Quelle: ${q}</p></div>`;
+}
+const zrAuf = g => `<div class="zrd">${g.w.map(w => zrWerk(w, zrFb(g))).join("")}${g.o.length ? `<div class="zro"><b>Hier ist kein Jahr eingetragen</b>${g.o.map(o => `<button data-zo="${o[0]}">${esc(o[1])}</button>`).join("")}${g.on > g.o.length ? `<small>und ${g.on - g.o.length} weitere</small>` : ""}</div>` : ""}</div>`;
+function zrZeile(g) {
+  const c = zrFb(g), auf = ZR.auf === g.i, ob = zrOben().includes(g.n);
+  return `<section class="zrz${auf ? " auf" : ""}" data-zgr="${g.i}"><div class="zrk"><button data-zr="${g.i}" aria-expanded="${auf}"><b>${esc(g.n)}</b><small>${zrSp(g.a, g.b)}</small></button><button data-zp="${g.i}" class="${ob ? "on" : ""}" aria-pressed="${ob}" aria-label="${esc(g.n)} oben anheften" data-help="Oben anheften: So stehen Reihen zum Vergleichen direkt untereinander">📌</button></div><button class="zrt" data-zr="${g.i}" tabindex="-1" aria-hidden="true">${zrBalken(g.z, c)}</button>${auf ? zrAuf(g) : ""}</section>`;
+}
+function zrLeg(W) {   // Balken in W an die gewählte Achse legen
+  const A = ZR_A[ZR.w], v = A[0][0], e = A.at(-1)[0], x = p => (p * 100).toFixed(2) + "%";
+  W.querySelectorAll(".zrb > *").forEach(b => { const ya = +b.dataset.ya, yb = +b.dataset.yb, a = zrP(ya); b.style.left = x(a); b.style.width = x(Math.max(0, zrP(yb + 1) - a)); b.classList.toggle("aus", yb < v || ya > e); });
+  (W.matches(".zrz") ? [W] : W.querySelectorAll(".zrz")).forEach(s => { const g = ZR.d.g[+s.dataset.zgr]; s.hidden = ZR.w !== "alles" && !g.z.some(q => q[1] >= v && q[0] <= e); s.classList.toggle("vl", g.a < v); s.classList.toggle("vr", g.b > e); });
+}
+function zrAchse() {
+  const L = $("#zrL"); if (!L) return; const A = ZR_A[ZR.w], l = A.filter(x => x[2]), x = p => (p * 100).toFixed(2) + "%", h = +today().slice(0, 4), jz = h > A[0][0] && h < A.at(-1)[0] ? `<i class="jetzt" style="left:${x(zrP(h))}"></i>` : "";
+  $("#zrA").innerHTML = l.map(([, p, t]) => `<b class="${p < .04 ? "l" : p > .96 ? "r" : ""}" style="left:${x(p)}">${t}</b>`).join("") + jz; $("#zrG").innerHTML = l.map(([, p]) => `<i style="left:${x(p)}"></i>`).join("") + jz;
+  zrLeg(L); $("#zrN").textContent = `${plural(L.querySelectorAll(".zrz:not([hidden])").length, "Reihe", "Reihen")}, ${ZR_O[zrOrd()][0]} ⇅`;
+}
+function zrListe() { const o = zrOben(), l = [...ZR.d.g].sort(ZR_O[zrOrd()][1]), a = l.filter(g => o.includes(g.n)).sort((x, y) => o.indexOf(x.n) - o.indexOf(y.n)); $("#zrL").innerHTML = [...a, ...l.filter(g => !a.includes(g))].map(zrZeile).join("") + `<p class="zrf">Ohne Jahreszahl bei Wikidata und deshalb nicht dabei: ${ZR.d.x.map(x => esc(x[0])).join(", ")}.</p>`; zrAchse(); }
+async function ztReihen() {
+  ZT.faden = ZT.mal = null; $("#ztB").innerHTML = `<div class="help">Lade …</div>`; try { await zrLad(); } catch { if (ZT.rei) $("#ztB").innerHTML = `<div class="help">Die Reihen brauchen beim ersten Mal Netz. Schließen und nochmal öffnen.</div>`; return false; } if (!ZT.rei) return false;
+  $("#ztB").innerHTML = `<div class="ztrl" id="ztRl"><div class="zrh"><div class="segs">${ZR_S.map(([k, l]) => `<button data-zw="${k}" class="${ZR.w === k ? "on" : ""}">${l}</button>`).join("")}</div><button id="zrN" data-help="Reihenfolge wechseln: bekannte zuerst, nach Beginn oder längste zuerst"></button><div class="zra" id="zrA"></div></div><div class="zrc"><div class="zrg" id="zrG" aria-hidden="true"></div><div id="zrL"></div></div></div>`; zrListe(); return true;
+}
+function zrTausch(g) { const s = $(`#zrL [data-zgr="${g}"]`); if (!s) return null; s.insertAdjacentHTML("afterend", zrZeile(ZR.d.g[g])); const n = s.nextElementSibling; s.remove(); zrLeg(n); return n; }
+function zrOffen(g) { const alt = ZR.auf, L = $("#ztRl"), y = $(`#zrL [data-zgr="${g}"]`)?.getBoundingClientRect().top; ZR.auf = alt === g ? -1 : g; if (alt >= 0 && alt !== g) zrTausch(alt); const n = zrTausch(g); if (n && y != null) L.scrollTop += n.getBoundingClientRect().top - y; return n; }
+async function zrFahr(g) {   // Suche: zum Balken fahren und ihn aufklappen
+  ztHalt(); ztWahl(null); ZT.rei = true; ZR.w = "alles"; ZR.auf = -1; ztKopf(); $("#ztDlg").dataset.v = "r"; if (!await ztReihen()) return; const L = $("#ztRl"), n = zrOffen(g); if (!n) return;
+  n.classList.add("ziel"); L.scrollTo({ top: L.scrollTop + n.getBoundingClientRect().top - L.getBoundingClientRect().top - $(".zrh").offsetHeight - 6, behavior: isRM() ? "instant" : "smooth" });
+}
+function zrKlick(b) {
+  if (b.dataset.zr != null) { b.closest("#ztSu") ? (ztSuAuf(false), document.activeElement?.blur(), zrFahr(+b.dataset.zr)) : zrOffen(+b.dataset.zr); return true; }
+  if (b.dataset.zw) { ZR.w = b.dataset.zw; $$("#ztRl [data-zw]").forEach(x => x.classList.toggle("on", x === b)); zrAchse(); return true; }
+  if (b.id === "zrN") { const k = Object.keys(ZR_O); state.opts.ztS = k[(k.indexOf(zrOrd()) + 1) % k.length]; saveOpts(); zrListe(); $("#ztRl").scrollTop = 0; return true; }
+  if (b.dataset.zp != null) { const n = ZR.d.g[+b.dataset.zp].n, o = zrOben(), da = o.includes(n), L = $("#ztRl"), y = L.scrollTop; state.opts.ztO = da ? o.filter(x => x !== n) : [...o, n]; saveOpts(); zrListe(); L.scrollTop = y; toast(da ? `${n} ist nicht mehr angeheftet` : `${n} steht jetzt oben`); return true; }
+  return false;
+}
+const zrSuch = q => ZR.d ? ZR.d.g.map(g => [g, g.t === q ? 4 : g.t.startsWith(q) ? 3 : (" " + g.t).includes(" " + q) ? 2 : 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || b[0].s - a[0].s).slice(0, 3).map(x => x[0]) : [];
+const zrKnopf = g => `<button data-zr="${g.i}"><b>▤ ${esc(g.n)}</b><small>Reihe · spielt ${zrSp(g.a, g.b)}</small></button>`, zrTr = q => zrSuch(q).map(zrKnopf).join("") + (q.length > 2 && ZR.d ? ZR.d.x.filter(x => (" " + qaNormT(x[0])).includes(" " + q)).map(x => `<div><b>▤ ${esc(x[0])}</b><small>Reihe · bei Wikidata steht keine Jahreszahl</small></div>`).join("") : "");
+// Bilder am Ziel zuerst laden: sonst sind beim Ankommen kurz graue Kästen zu sehen
+async function ztVor([i, j]) { const s = ZT.st[i]; if (!s || s.leer) return; const m = Math.max(0, j), l = [m, ...[1, 2, 3, 4, 5, 6].flatMap(n => [m + n, m - n])].filter(n => s.l[n]); await pool(l, 6, async n => { try { const x = await ztInfo(s.l[n]); if (x.p) await new Promise(ok => { const b = new Image(); b.onload = b.onerror = ok; b.src = `${IMG}${imgSz("w185")}${x.p}`; }); } catch {} }); }
+const ztWart = (p, ms) => Promise.race([p, new Promise(f => setTimeout(f, ms))]);
 const ztJh = s => Math.floor(((s.a + s.b) / 2 - 1) / 100), ztJhN = h => h < 0 ? `${-h}. Jahrhundert v. Chr.` : `${h + 1}. Jahrhundert`;
 const ztBei = (l, v) => { let a = 0, b = l.length - 1; while (a < b) { const m = (a + b + 1) >> 1; l[m] <= v ? a = m : b = m - 1; } return a; };   // letzte Station, die bei v schon begonnen hat
 const ztHart = s => /^\d+er$/.test(s.n) || /Jahrhundert( v\. Chr\.)?$/.test(s.n);   // Beschriftung nur an Jahrzehnten und Jahrhunderten
 const ztKurz = s => s.leer > 1 ? "…" : s.n.replace(/(\d+)\. Jahrhundert( v\. Chr\.)?/, (_, a, v) => a + ". Jh." + (v ? " v." : ""));
 // Maßstab: jedes Jahr gleich breit. Zeigt, wo die Stelle in der ganzen Geschichte liegt
 const ZM = [-1000, 3000], zmP = y => Math.max(0, Math.min(100, (y - ZM[0]) / (ZM[1] - ZM[0]) * 100));
-function ztMass(a, b) { const M = $("#ztMs i"), l = zmP(a), r = zmP(b + 1); if (!M) return; M.style.left = l + "%"; M.style.width = r - l + "%"; M.parentNode.dataset.aus = b < ZM[0] ? "l" : a > ZM[1] ? "r" : ""; }
+function ztMass(a, b) { const M = $("#ztMs i"), l = zmP(a), r = zmP(b + 1); if (!M || M.dataset.ab === a + "," + b) return; M.dataset.ab = a + "," + b; M.style.left = l + "%"; M.style.width = r - l + "%"; M.parentNode.dataset.aus = b < ZM[0] ? "l" : a > ZM[1] ? "r" : ""; }
 function ztWo(s, j) { const h = s.h + Math.max(0, Math.min(s.leer - 1, j)); s.leer ? ztMass(h * 100 + 1, h * 100 + 100) : ztMass(s.a, s.b); return s.leer ? ztJhN(h) : s.n; }
 function ztInfoAuf() {
   const I = $("#ztInf"), auf = I.hidden, n = ZT.d ? new Set(ZT.d.t.map(ztKey)).size : 0; I.hidden = !auf; $("#ztI").classList.toggle("on", auf); if (!auf) return; I.scrollTop = 0;
-  I.innerHTML = `<b>Woher kommen die Zeiten?</b><p>${ZT.d?.q === "erfunden" ? "In dieser Vorführung sind sie erfunden. In der App kommen sie a" : "A"}us <a href="https://www.wikidata.org/wiki/Property:P2408" target="_blank" rel="noopener">Wikidata</a>, einer freien Datenbank, die Freiwillige pflegen. Bilder und Texte sind von TMDB.${n ? ` In der Liste stehen ${n.toLocaleString("de-DE")} Titel.` : ""}</p><b>Stimmt das immer?</b><p>Nein. Einträge können falsch, ungenau oder unvollständig sein. Viele Titel fehlen, weil niemand ihre Zeit eingetragen hat.</p><b>Was zeigt der Strahl?</b><p>Zwischen 1800 und 2100 Jahrzehnte, davor und danach Jahrhunderte. Jahre und Ereignisse mit mindestens drei Titeln haben ihren eigenen Platz. Jahrhunderte ohne Titel bleiben als Lücke stehen.</p><p>〰 zeigt farbige Linien für Titel, die zu mehreren Zeiten spielen. Platz ist für vier zugleich, die bekanntesten zuerst. ↓ oder ↑ an einem Titel führt zu seiner nächsten Zeit.</p><p>Auf der dünnen Linie oben ist jedes Jahr gleich breit. Dort siehst du, wie lang eine Zeit wirklich war.</p>`;
+  I.innerHTML = `<b>Woher kommen die Zeiten?</b><p>${ZT.d?.q === "erfunden" ? "In dieser Vorführung sind sie erfunden. In der App kommen sie a" : "A"}us <a href="https://www.wikidata.org/wiki/Property:P2408" target="_blank" rel="noopener">Wikidata</a>, einer freien Datenbank, die Freiwillige pflegen. Bilder und Texte sind von TMDB.${n ? ` In der Liste stehen ${n.toLocaleString("de-DE")} Titel.` : ""}</p><b>Stimmt das immer?</b><p>Nein. Einträge können falsch, ungenau oder unvollständig sein. Viele Titel fehlen, weil niemand ihre Zeit eingetragen hat.</p>${linkDa(FEEDBACK_LINKS) ? `<p><button class="small" id="ztFe">💬 Fehler melden</button></p>` : ""}<b>Was zeigt der Strahl?</b><p>Zwischen 1800 und 2100 Jahrzehnte, davor und danach Jahrhunderte. Jahre und Ereignisse mit mindestens drei Titeln haben ihren eigenen Platz. Jahrhunderte ohne Titel bleiben als Lücke stehen.</p><p>〰 zeigt farbige Linien für Titel, die zu mehreren Zeiten spielen. Platz ist für vier zugleich, die bekanntesten zuerst. ↓ oder ↑ an einem Titel führt zu seiner nächsten Zeit.</p><p>Auf der dünnen Linie oben ist jedes Jahr gleich breit. Dort siehst du, wie lang eine Zeit wirklich war.</p><b>Wie lese ich die Reihen?</b><p>Jeder Balken zeigt, wann die Titel einer Reihe spielen. Kleine Stücke sind oft Rückblenden oder Zeitreisen. Die Achse ist gerafft: rund um heute hat jedes Jahr viel Platz, in ferner Zukunft wenig. Tippe eine Reihe an, dann stehen dort alle Titel mit Quelle. 📌 hält sie oben fest.</p>`;
 }
 async function ztInfo(r) {
   const k = ztKey(r); if (ztInf.has(k)) return ztInf.get(k); const d = detailCache.get(k) || await tmdb(`/${r[0] ? "tv" : "movie"}/${r[1]}`, { language: LANG });
@@ -12458,9 +12539,9 @@ async function openZeit() {
   if (!ZT.st.length) ztBau(); if (ZT.i < 0) ZT.i = Math.max(0, ZT.st.findIndex(s => s.n === "1980er")); ztZeig();
 }
 function ztKopf() {
-  $("#ztF").innerHTML = [["all", "Alle"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button data-zf="${k}" class="${ZT.f === k ? "on" : ""}">${l}</button>`).join(""); const v = ztV(); $("#ztFd").classList.toggle("on", ztFdAn()); $("#ztFd").setAttribute("aria-pressed", ztFdAn()); $("#ztM").textContent = v === "h" ? "↕ Liste" : "↔ Quer"; $("#ztM").dataset.help = v === "h" ? "Andere Ansicht: Titel als Liste, Zeitstrahl rechts am Rand" : "Andere Ansicht: großes Bild oben, Zeitstrahl unten zum Durchziehen";
+  $("#ztF").innerHTML = [["all", "Alle"], ["movie", "Filme"], ["tv", "Serien"], ...(window.PROBE_IMG ? [] : [["rei", "Reihen"]])].map(([k, l]) => `<button data-zf="${k}" class="${(ZT.rei ? "rei" : ZT.f) === k ? "on" : ""}">${l}</button>`).join(""); const v = ztV(); $("#ztFd").classList.toggle("on", ztFdAn()); $("#ztFd").setAttribute("aria-pressed", ztFdAn()); $("#ztM").textContent = v === "h" ? "↕ Liste" : "↔ Quer"; $("#ztM").dataset.help = v === "h" ? "Andere Ansicht: Titel als Liste, Zeitstrahl rechts am Rand" : "Andere Ansicht: großes Bild oben, Zeitstrahl unten zum Durchziehen";
 }
-function ztZeig() { ztKopf(); $("#ztDlg").dataset.v = ztV(); ztV() === "h" ? ztQuer() : ztHoch(); }
+function ztZeig() { ztKopf(); $("#ztHi").hidden = true; $("#ztDlg").dataset.v = ZT.rei ? "r" : ztV(); ZT.rei ? ztReihen() : ztV() === "h" ? ztQuer() : ztHoch(); }
 const ztOb = (k, sz) => seen[k] ? `<em class="${sz || ""}">✓</em>` : watch[k] ? `<em class="${sz || ""} st">★</em>` : "";
 // ↔ Quer: unten mit dem Daumen durchziehen, oben Bild und Infos
 function ztQuer() {
@@ -12468,7 +12549,7 @@ function ztQuer() {
   $("#ztB").innerHTML = `<div class="ztbild" id="ztBild"></div><div class="ztrow" id="ztRow"></div><div class="ztwann"><b id="ztN"></b><span id="ztC"></span></div>
     <div class="ztsw"><div class="zts" id="ztS">${ZT.st.map((s, i) => { if (s.leer) { zu = -9; return `<i class="zlu" style="width:${24 * s.leer}px">${Array.from({ length: s.leer }, (_, j) => s.leer === 1 || j % 4 === 1 ? `<b style="left:${24 * j + 12}px">${s.h + j < 0 ? -s.h - j : s.h + j + 1}. Jh.</b>` : "").join("")}</i>`; } const lb = ztHart(s) && i - zu > 2; if (lb) zu = i; return `<i style="--h:${Math.round(8 + 38 * Math.sqrt(s.l.length / mx))}px"${lb ? ` data-l="${esc(ztKurz(s))}"` : ""}></i>`; }).join("")}</div><u></u></div>`;
   const S = $("#ztS"); S.scrollLeft = ZT.x[ZT.i]; let letzt = -1; ZT.faden = ztFdQuer; ztFdQuer();
-  const lies = () => { const i = ztBei(ZT.x, S.scrollLeft + 12), wo = ztWo(ZT.st[i], Math.floor((S.scrollLeft + 12 - ZT.x[i]) / 24)); if (i === letzt) { if (ZT.st[i].leer) $("#ztN").textContent = wo; return; } const erst = letzt < 0; letzt = ZT.i = i; if (!erst && !ZT.auto) buzz(3); const s = ZT.st[i], sp = ztSpan(s); $("#ztN").textContent = wo; $("#ztC").textContent = s.leer ? ztLeer(s) : [sp !== s.n ? sp : "", plural(s.l.length, "Titel", "Titel")].filter(Boolean).join(" · "); S.querySelector(".on")?.classList.remove("on"); S.children[i].classList.add("on"); clearTimeout(ZT.t); ZT.t = setTimeout(ztFuell, erst ? 0 : 170); };
+  const lies = () => { if (!S.isConnected) return; const i = ztBei(ZT.x, S.scrollLeft + 12), wo = ztWo(ZT.st[i], Math.floor((S.scrollLeft + 12 - ZT.x[i]) / 24)); if (i === letzt) { if (ZT.st[i].leer) $("#ztN").textContent = wo; return; } const erst = letzt < 0; letzt = ZT.i = i; if (!erst && !ZT.auto) buzz(3); const s = ZT.st[i], sp = ztSpan(s); $("#ztN").textContent = wo; $("#ztC").textContent = s.leer ? ztLeer(s) : [sp !== s.n ? sp : "", plural(s.l.length, "Titel", "Titel")].filter(Boolean).join(" · "); S.querySelector(".on")?.classList.remove("on"); S.children[i].classList.add("on"); clearTimeout(ZT.t); ZT.t = setTimeout(ztFuell, erst ? 0 : 170); };
   S.addEventListener("scroll", lies, { passive: true }); S.addEventListener("click", e => { const i = [...S.children].indexOf(e.target.closest("i")); if (i >= 0 && ZT.st[i]) S.scrollTo({ left: ZT.x[i] + (ZT.st[i].leer ? Math.floor((e.clientX - S.children[i].getBoundingClientRect().left) / 24) * 24 : 0), behavior: isRM() ? "instant" : "smooth" }); }); lies();
 }
 async function ztFuell() {
@@ -12483,47 +12564,49 @@ async function ztGross(i, run = ZT.run) {
 }
 // ↕ Liste: Titel links, Zeitstrahl rechts am Rand für den rechten Daumen
 const ZH = 74, ZL = 44, ztLeer = s => s.leer === 1 ? "ohne Titel" : s.leer + " Jahrhunderte ohne Titel", ztH = s => s.leer ? 46 + (s.leer > 1 ? s.leer * ZL : 0) : 54 + s.l.length * ZH;
-const ztZeile = (r, y, i) => { const k = ztKey(r), o = ZT.o.get(k), mehr = o.length > 1; return `<button class="ztz${k === ZT.ziel?.k ? " ziel" : ""}" style="top:${y}px" data-zo="${k}"><u></u><span><b>${esc(r[3])}</b><small>${r[0] ? "Serie" : "Film"}</small></span>${ztOb(k)}${mehr ? `<i class="ztn" data-zn="${k}|${i}" title="Zur nächsten Zeit">${o[0][0] === i ? "↓" : o.at(-1)[0] === i ? "↑" : "↕"}</i>` : ""}</button>`; };
+const ztZeile = (r, y, i) => { const k = ztKey(r), o = ZT.o.get(k), mehr = o.length > 1; return `<button class="ztz${k === ZT.ziel?.k ? " ziel" : ""}" style="top:${y}px" data-zo="${k}"><u data-a="${esc([...r[3]][0] || "")}"></u><span><b>${esc(r[3])}</b><small>${r[0] ? "Serie" : "Film"}</small></span>${ztOb(k)}${mehr ? `<i class="ztn" data-zn="${k}|${i}" title="Zur nächsten Zeit">${o[0][0] === i ? "↓" : o.at(-1)[0] === i ? "↑" : "↕"}</i>` : ""}</button>`; };
 const ztFuell1 = (el, f) => { el.classList.add("da"); if (f.p) el.querySelector("u").style.backgroundImage = `url('${IMG}${imgSz("w185")}${f.p}')`; el.querySelector("b").textContent = f.t; el.querySelector("small").textContent = [/^tv/.test(el.dataset.zo) ? "Serie" : "Film", f.y, f.v ? "★ " + fmt1(f.v) : ""].filter(Boolean).join(" · "); };
 function ztHoch() {   // Alle Titel stehen da, gezeichnet werden nur die Zeilen rund um den Bildschirm: so bleibt das Scrollen flüssig
   let zu = -9; const n = ZT.st.length, B = $("#ztB"), da = new Map();
   B.innerHTML = `<div class="ztl" id="ztL">${ZT.st.map((s, i) => { const sp = ztSpan(s); return `<section data-zs="${i}"${s.leer ? ' class="zlu"' : ""} style="height:${ztH(s)}px"><h3>${esc(s.leer ? s.n.replace("Jahrhundert", "Jh.") : s.n)}<small>${s.leer ? ztLeer(s).replace("Jahrhunderte", "Jh.") : (sp !== s.n ? sp + " · " : "") + s.l.length}</small></h3></section>`; }).join("")}<svg id="ztG" aria-hidden="true"></svg></div><div class="ztr" id="ztR">${ZT.st.map((s, i) => { const lb = ztHart(s) && !s.leer && i - zu >= n / 22; if (lb) zu = i; return lb ? `<i style="top:${(i + .5) / n * 100}%">${esc(ztKurz(s))}</i>` : ""; }).join("")}<u id="ztP"></u></div><div class="ztbl" id="ztBl" hidden></div>`;
   const L = $("#ztL"), R = $("#ztR"), Y = ZT.y;
   let gz = -1; ZT.faden = () => { gz = Math.max(0, Math.floor((L.scrollTop - 500) / 400) * 400); ztFdHoch(gz); };
-  const mal = () => {
-    const t = L.scrollTop, von = t - 400, bis = t + L.clientHeight + 600, soll = new Set();
+  let lz = -1e9;
+  const mal = () => {   // Zeilen in Schüben nachzeichnen: jedes Einfügen kostet Zeit, darum nur alle 150 px. Die Fäden kommen in einem anderen Bild dran
+    const t = L.scrollTop; const gs = Math.max(0, Math.floor((t - 500) / 400) * 400), ruhig = Math.abs(t - lz) < 150; if (gz !== gs && (ruhig || Math.abs(gz - gs) > 400)) ZT.faden(); if (ruhig) return; lz = t; const von = t - 600, bis = t + L.clientHeight + 800, soll = new Set();
     for (let i = ztBei(Y, von); i < n && Y[i] < bis; i++) {
       const s = ZT.st[i], h = s.leer ? ZL : ZH, m = s.leer > 1 ? s.leer : s.l.length, neu = []; let html = "";
       for (let j = Math.max(0, Math.floor((von - Y[i] - 46) / h)); j < m && Y[i] + 46 + j * h < bis; j++) { const k = i + ":" + j; soll.add(k); if (da.has(k)) continue; neu.push([k, j]); html += s.leer ? `<i class="ztj" style="top:${46 + j * h}px">${ztJhN(s.h + j)}</i>` : ztZeile(s.l[j], 46 + j * h, i); }
       if (!neu.length) continue; const el = L.children[i], c = el.childElementCount; el.insertAdjacentHTML("beforeend", html); neu.forEach(([k], q) => { const x = el.children[c + q]; da.set(k, x); const f = !s.leer && ztInf.get(x.dataset.zo); if (f) ztFuell1(x, f); });
     }
     for (const [k, x] of da) if (!soll.has(k) && x !== document.activeElement) { x.remove(); da.delete(k); }
-    if (gz !== Math.max(0, Math.floor((t - 500) / 400) * 400)) ZT.faden();
   }; ZT.mal = mal;
   const bild = () => { if (ztV() !== "v" || !L.isConnected) return; const o = L.getBoundingClientRect(), z = [...L.querySelectorAll(".ztz:not(.da)")].filter(x => { const q = x.getBoundingClientRect(); return q.bottom > o.top - 80 && q.top < o.bottom + 160; }), run = ++ZT.run; pool(z, 6, async x => { if (run !== ZT.run) return; const [a, id] = x.dataset.zo.split(":"); try { ztFuell1(x, await ztInfo([a === "tv" ? 1 : 0, +id, 0, ""])); } catch {} }); };
-  const punkt = () => { $("#ztP").style.top = (ZT.i + .5) / n * 100 + "%"; }; let zieh = false;
-  const wo = () => ztWo(ZT.st[ZT.i], Math.floor((L.scrollTop + 8 - Y[ZT.i] - 46) / ZL));
-  L.addEventListener("scroll", () => { mal(); if (!zieh) { ZT.i = ztBei(Y, L.scrollTop + 8); punkt(); } wo(); clearTimeout(ZT.t); ZT.t = setTimeout(bild, 160); }, { passive: true });
+  let pi = -1; const punkt = () => { if (pi !== ZT.i) $("#ztP").style.top = ((pi = ZT.i) + .5) / n * 100 + "%"; }; let zieh = false;
+  const wo = (t = L.scrollTop) => ztWo(ZT.st[ZT.i], Math.floor((t + 8 - Y[ZT.i] - 46) / ZL));
+  L.addEventListener("scroll", () => { if (!L.isConnected) return; const t = L.scrollTop; if (!zieh) { ZT.i = ztBei(Y, t + 8); punkt(); } wo(t); mal(); clearTimeout(ZT.t); ZT.t = setTimeout(bild, 160); }, { passive: true });
   const geh = e => { const q = R.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor((e.clientY - q.top) / q.height * n))); const bl = $("#ztBl"); bl.hidden = false; bl.style.top = Math.max(50, Math.min(q.height - 10, e.clientY - q.top)) + "px"; bl.textContent = ZT.st[i].n; if (i !== ZT.i || !zieh) { if (zieh) buzz(3); ZT.i = i; punkt(); L.scrollTop = Y[i]; } };
-  R.addEventListener("pointerdown", e => { e.preventDefault(); try { R.setPointerCapture(e.pointerId); } catch {} geh(e); zieh = true; }); R.addEventListener("pointermove", e => { if (zieh) geh(e); }); ["pointerup", "pointercancel"].forEach(x => R.addEventListener(x, () => { zieh = false; $("#ztBl").hidden = true; }));
+  R.addEventListener("pointerdown", e => { e.preventDefault(); try { R.setPointerCapture(e.pointerId); } catch {} geh(e); zieh = true; }); R.addEventListener("pointermove", e => { if (zieh) geh(e); }); ["pointerup", "pointercancel"].forEach(x => R.addEventListener(x, () => { zieh = false; $("#ztBl").hidden = true; clearTimeout(ZT.t); bild(); }));
   L.scrollTop = Y[ZT.i]; mal(); punkt(); wo(); ZT.t = setTimeout(bild, 120);
 }
 $("#ztDlg").addEventListener("click", e => {
-  const b = e.target.closest("[data-zn]") || e.target.closest("[data-zf], [data-zo], [data-zi], [data-zalle], [data-zg], [data-zh], [data-zx], #ztM, #ztI, #ztQ, #ztSx, #ztFd, [data-zk]"); if (!b) { if (!e.target.closest("#ztSu, #ztInf")) { ztSuAuf(false); if (!$("#ztInf").hidden) ztInfoAuf(); } return; } const s = ZT.st[ZT.i];
+  const b = e.target.closest("[data-zn]") || e.target.closest("[data-zf], [data-zo], [data-zi], [data-zalle], [data-zg], [data-zh], [data-zx], [data-zr], [data-zw], [data-zp], #zrN, #ztFe, .zrw a, #ztM, #ztI, #ztQ, #ztSx, #ztFd, [data-zk]"); if (!b) { if (!e.target.closest("#ztSu, #ztInf")) { ztSuAuf(false); if (!$("#ztInf").hidden) ztInfoAuf(); } return; } const s = ZT.st[ZT.i]; if (b.tagName === "A") return;
   if (b.dataset.zo) { ztHalt(); const [t, id] = b.dataset.zo.split(":"); openDetail(t, +id); return; } buzz(6);
   if (b.dataset.zi != null) { +b.dataset.zi === ZT.sel ? openDetail(...(k => [k[0], +k[1]])(ztKey(ZT.l[ZT.sel]).split(":"))) : ztGross(+b.dataset.zi); return; }
+  if (zrKlick(b)) return; if (b.id === "ztFe") { openFeedback(); return; }
   if (b.id === "ztI") { ztSuAuf(false); ztInfoAuf(); return; }
   if (b.id === "ztQ" || b.id === "ztSx") { ztSuAuf(b.id === "ztQ" && $("#ztSu").hidden); return; }
-  if (b.id === "ztFd") { state.opts.ztF = !ztFdAn(); saveOpts(); ztKopf(); ZT.faden?.(); if (ztFdAn()) toast("Farbige Linien verbinden Titel mit mehreren Zeiten. Antippen zeigt, welcher es ist"); return; }
+  if (b.id === "ztFd") { state.opts.ztF = !ztFdAn(); saveOpts(); ztKopf(); ZT.faden?.(); if (ztFdAn()) ztHin("Farbige Linien verbinden Titel mit mehreren Zeiten. Antippen zeigt, welcher es ist."); else $("#ztHi").hidden = true; return; }
   if (b.dataset.zk) { ztHalt(); ztWahl(b.dataset.zk); return; }
   if (b.dataset.zn) { const [k, i] = b.dataset.zn.split("|"); ztHalt(); if (ztWahl(k)) { const o = ZT.ziel.o, g = o.find(x => x[0] > +i) || o[0]; ZT.auto = true; const run = ++ZT.fahrt; ztGleit(g, run, Math.abs(g[0] - i) < 14).then(() => { if (run === ZT.fahrt) ZT.auto = false; }); } return; }
   if (b.dataset.zg) { ztSuAuf(false); document.activeElement?.blur(); ztFahr(b.dataset.zg); return; }
   if (b.dataset.zh != null) { const z = ZT.ziel; if (z) ztGleit(z.h.at(+b.dataset.zh), ++ZT.fahrt); return; }
   if (b.dataset.zx != null) { ztHalt(); ztWahl(null); return; }
   if (b.id === "ztM" || b.dataset.zalle != null) { ztHalt(); state.opts.ztV = ztV() === "h" ? "v" : "h"; saveOpts(); ztZeig(); return; }
-  if (b.dataset.zf) { ztHalt(); const m = s ? (s.a + s.b) / 2 : 1985; ZT.f = b.dataset.zf; ztBau(); let g = 1e9; ZT.st.forEach((x, i) => { if (x.leer) return; const w = Math.abs((x.a + x.b) / 2 - m) + (x.b - x.a) / 1000; if (w < g) { g = w; ZT.i = i; } }); const gl = ZT.st.findIndex(x => s && x.n === s.n && x.a === s.a); if (gl >= 0) ZT.i = gl; ztZeig(); ztZlZeig(); }
+  if (b.dataset.zf === "rei") { ztHalt(); ztWahl(null); ZT.rei = true; ztZeig(); return; }
+  if (b.dataset.zf) { ztHalt(); ZT.rei = false; const m = s ? (s.a + s.b) / 2 : 1985; ZT.f = b.dataset.zf; ztBau(); let g = 1e9; ZT.st.forEach((x, i) => { if (x.leer) return; const w = Math.abs((x.a + x.b) / 2 - m) + (x.b - x.a) / 1000; if (w < g) { g = w; ZT.i = i; } }); const gl = ZT.st.findIndex(x => s && x.n === s.n && x.a === s.a); if (gl >= 0) ZT.i = gl; ztZeig(); ztZlZeig(); }
 });
-$("#ztSq").addEventListener("input", ztSuche); $("#ztSq").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#ztSl [data-zg]")?.click(); } });
+$("#ztSq").addEventListener("input", ztSuche); $("#ztSq").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#ztSl :is([data-zg], [data-zr])")?.click(); } });
 ["pointerdown", "wheel", "keydown"].forEach(x => $("#ztB").addEventListener(x, () => { if (ZT.auto) ztHalt(); }, { passive: true }));   // wer anfasst, übernimmt
 $("#ztDlg").addEventListener("close", () => { ZT.run++; clearTimeout(ZT.t); $("#ztInf").hidden = true; $("#ztI").classList.remove("on"); ztHalt(); ztSuAuf(false); ztWahl(null); });
 
@@ -13742,6 +13825,14 @@ function fdRows(alle) {
 }
 const fdLast = p => (p.name.match(/(?<!\S)(?:(?:de|van|von|der|den|del|di|la|le|bin)\s+)*\S+(?:\s+(?:Jr\.|Sr\.|II|III))?$/i) || [p.name])[0];   // „De Niro“, „Downey Jr.“
 function fdStars(n) { return n ? "★".repeat(Math.round(n)) : ""; }
+const fdAuge = auf => `<svg viewBox="0 0 24 24" aria-hidden="true">${auf ? `<path d="M2 12C5 6.500 8.500 5 12 5s7 1.500 10 7c-3 5.500-6.500 7-10 7s-7-1.500-10-7z"/><circle cx="12" cy="12" r="3.600"/>` : `<path d="M2 9c3 5 6.500 6.500 10 6.500S19 14 22 9M5 13.500l-2 3M9.500 15.400l-1 3.600M14.500 15.400l1 3.600M19 13.500l2 3" stroke-linecap="round"/>`}</svg>`;
+function fdGesehen(k) {   // 👁 am Poster: gesehen an/aus. Der Titel bleibt im Bild, auch wenn er zur gewählten Auswahl nicht mehr passt
+  const o = FD.rows.find(x => x.k === k); if (!o) return; const [type, id] = k.split(":"), t = o.t, w0 = watch[k], neu = () => { FD.auge = k; fdRender(true); FD.auge = null; };
+  FD.ext ||= new Map(); if (!FD.ext.has(k)) FD.ext.set(k, { t: record(t), ids: new Set() }); o.m.forEach(i => { FD.list[i].ks.add(k); FD.ext.get(k).ids.add(FD.list[i].id); }); buzz(10);
+  if (seen[k]) { unsee(k, "Nicht mehr als gesehen markiert", neu); updateCounts(); neu(); return; }
+  markSeenQuick({ type, id: +id, title: t.title, year: t.year, poster: t.poster }, null, true); const put = () => { saveSeen(); saveWatch(); updateCounts(); neu(); }; put();
+  toastUndo(`👁 „${t.title}“ gesehen, ohne Datum`, () => { delete seen[k]; if (w0) watch[k] = w0; put(); });
+}
 function fdRender(ani) {
   const alt = new Map(FD.rows.map(o => [o.k, o])), altP = FD.pts, L = FD.list, rows = FD.rows = fdRows(), col = i => FD_COL[i];
   $("#fdSeg").innerHTML = `<button data-fd="jahr" class="${FD.ord === "jahr" ? "on" : ""}">🎬 Filmjahr</button><button data-fd="weg" class="${FD.ord === "weg" ? "on" : ""}">👁 Mein Weg</button><button data-fd="titel" class="r${FD.was === "seen" || FD.was === "reihe" ? "" : " on"}" data-help="Welche Titel an den Fäden hängen">${FD_WAS[FD.was][0]} ▾</button>`; $("#fdDlg h2").textContent = FD.bsp ? `${FD.bsp.e} ${FD.bsp.n}` : "🪢 Filmfäden";
@@ -13750,7 +13841,7 @@ function fdRender(ani) {
   FD.pts = L.map((_, i) => rows.map(o => [o.fx[i], o.y]));
   const W = $("#fdW"); W.style.height = FD.h + "px";
   W.innerHTML = `<svg aria-hidden="true">${L.map((_, i) => `<g style="--c:${col(i)}" data-g="${i}"></g>`).join("")}</svg>` + rows.map(o => `${o.sec ? `<div class="fdsec" style="top:${o.y - 66}px">${o.sec}</div>` : ""}<div class="fdr${o.zu ? " zu" : ""}${o.m.length > 1 ? " kn" : ""}${o.m.length > 2 ? " k" : ""}" data-k="${o.k}" style="transform:translateY(${o.y}px)">
-    <span class="fdl" style="left:${o.x + 34}px;width:${Math.max(0, 208 - o.x)}px"></span><button class="fdp" data-fdk="${o.k}" aria-label="${esc(o.t.title)}" style="left:${o.x}px;--b:linear-gradient(90deg,${o.m.map((i, j) => `${col(i)} ${j / o.m.length * 100}% ${(j + 1) / o.m.length * 100}%`).join(",")})"><i ${ph(o.t.poster, imgSz("w154"))}></i></button>
+    <span class="fdl" style="left:${o.x + 34}px;width:${Math.max(0, 208 - o.x)}px"></span><button class="fdp" data-fdk="${o.k}" aria-label="${esc(o.t.title)}" style="left:${o.x}px;--b:linear-gradient(90deg,${o.m.map((i, j) => `${col(i)} ${j / o.m.length * 100}% ${(j + 1) / o.m.length * 100}%`).join(",")})"><i ${ph(o.t.poster, imgSz("w154"))}></i></button><button class="fda${o.neu ? "" : " on"}${FD.auge === o.k ? " neu" : ""}" data-fda="${o.k}" aria-pressed="${!o.neu}" aria-label="${esc(o.t.title)}: ${o.neu ? "noch nicht gesehen" : "gesehen"}" data-help="Auge: offen heißt gesehen. Antippen wechselt" style="left:${Math.max(2, o.x - (o.m.length > 1 ? 40 : 37))}px">${fdAuge(!o.neu)}</button>
     <button class="fdt" data-fdk="${o.k}"><b>${esc(o.t.title)}</b><small>${esc(FD.ord === "weg" && o.wann ? "am " + o.wann : o.t.year || "")}${o.zu ? " · gemerkt" : o.neu ? (o.bei ? " · " + esc(o.bei) : "") : o.t.rating ? ` · <s>${fdStars(o.t.rating)}</s>` : ""}</small><small class="w">${o.m.slice(0, 2).map(i => `<em style="color:${col(i)}">${esc(fdLast(L[i]))}</em>`).join(" · ")}${o.m.length > 2 ? ` +${o.m.length - 2}` : ""}</small></button></div>`).join("") + (rows.length ? "" : `<div class="fde"><p>Ohne Gemerkte gibt es hier keinen Treffpunkt.</p></div>`);
   cancelAnimationFrame(FD.raf); fdMark();
   if (!ani || isRM() || !altP) { fdDraw(FD.pts); return; }
@@ -13806,7 +13897,7 @@ function fdUm(p) {   // Leute rund um eine Person: wer sie trifft, möglichst au
 function fdFoot() {
   const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
   if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow">${FD.bsp ? `<button class="small on" data-fd="heim">← Meine Fäden</button>` : ""}<button class="small" data-fd="misch">🔀 Andere Leute</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button><button class="small" data-fd="bsp">🎬 Beispiele</button><button class="small" data-fd="merk" aria-label="Bild merken" data-help="📌 Dieses Bild merken">📌${FD.bsp ? "" : " Bild merken"}</button></div>`; return; }
-  if (s.titel) { B.innerHTML = `<div class="fdh"><div><b>Welche Titel hängen an den Fäden?</b></div>${x}</div><div class="fdwas">${(FD.bsp ? ["reihe", "watch", "dienst", "alle"] : ["seen", "watch", "dienst", "alle"]).map(k => `<button data-fdwas="${k}" class="${FD.was === k ? "on" : ""}"><b>${FD_WAS[k][0]}</b><small>${FD_WAS[k][FD.bsp ? 2 : 1]}</small></button>`).join("")}</div>`; return; }
+  if (s.titel) { B.innerHTML = `<div class="fdh"><div><b>Welche Titel hängen an den Fäden?</b></div>${x}</div><div class="fdwas">${(FD.bsp ? ["reihe", "watch", "dienst", "kino", "alle"] : ["seen", "watch", "dienst", "kino", "alle"]).map(k => `<button data-fdwas="${k}" class="${FD.was === k ? "on" : ""}"><b>${FD_WAS[k][0]}</b><small>${FD_WAS[k][FD.bsp ? 2 : 1]}</small></button>`).join("")}</div>`; return; }
   if (s.bsp) { B.innerHTML = `<div class="fdh"><div><b>Beispiele und gemerkte Bilder</b></div>${x}</div><input type="search" id="fdR" placeholder="Filmreihe suchen, z. B. Toy Story" autocomplete="off" value="${esc(s.r || "")}"><div id="fdRL"></div>`; fdBspListe(); return; }
   if (s.p != null) {
     const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.neu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.neu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
@@ -13826,7 +13917,8 @@ function fdLeer(html) {   // Mitte statt Fußzeile, und nichts Altes bleibt steh
   cancelAnimationFrame(FD.raf); FD.list = []; FD.rows = []; FD.pts = null; FD.sel = null; $("#fdDlg").classList.add("leer"); $("#fdF").innerHTML = $("#fdSeg").innerHTML = $("#fdB").innerHTML = ""; $("#fdW").style.height = ""; $("#fdW").innerHTML = `<div class="fde">${html}</div>`;
 }
 // Welche Titel hängen an den Fäden? [Knopf, Erklärung bei eigenen Fäden, Erklärung in einem Beispiel]
-const FD_WAS = { seen: ["👁 Gesehene", "Nur was du gesehen hast"], reihe: ["🎬 Reihe", "", "Nur diese Reihe"], watch: ["☆ Gemerkte", "Gesehen und gemerkt", "Dazu alles, was du gesehen oder gemerkt hast"], dienst: ["📺 Dienste", "Dazu, was auf deinen Diensten läuft", "Dazu, was auf deinen Diensten läuft"], alle: ["🌍 Alle", "Dazu die bekanntesten Titel dieser Leute", "Dazu die bekanntesten Titel dieser Leute"] };
+const FD_WAS = { seen: ["👁 Gesehene", "Nur was du gesehen hast"], reihe: ["🎬 Reihe", "", "Nur diese Reihe"], watch: ["☆ Gemerkte", "Gesehen und gemerkt", "Dazu alles, was du gesehen oder gemerkt hast"], dienst: ["📺 Dienste", "Dazu, was auf deinen Diensten läuft", "Dazu, was auf deinen Diensten läuft"], kino: ["🍿 Kino", "Dazu, was gerade im Kino läuft oder bald kommt", "Dazu, was gerade im Kino läuft oder bald kommt"], alle: ["🌍 Alle", "Dazu die bekanntesten Titel dieser Leute", "Dazu die bekanntesten Titel dieser Leute"] };
+const FD_EXT = ["dienst", "kino", "alle"];   // hier kommen Titel dazu, die du noch nicht kennst
 const fdDrin = k => FD.bsp ? FD.bsp.ks.has(k) || FD.was !== "reihe" && !!(seen[k] || watch[k]) : !!seen[k] || FD.was !== "seen" && !!watch[k];
 // Beispiele: große Reihen und feste Truppen. c = TMDB-Filmreihen, k = einzelne Titel, dir = Regie, wer = feste Leute
 const FD_BSP = [
@@ -13856,16 +13948,24 @@ function fdBspPick(b, alt) {   // bekannte Gesichter mit möglichst verschiedene
   }
   return fdOrder(out.map(x => x[0]));
 }
+let fdKinoT = null;
+async function fdKino() {   // Kinofilme in Deutschland: "movie:id" → Startdatum. Einmal je Sitzung
+  if (fdKinoT) return fdKinoT; const m = new Map(), heute = today(), alt = new Date(Date.now() - 1e3 * 86400 * 150).toISOString().slice(0, 10), S = [["now_playing", 1], ["now_playing", 2], ["now_playing", 3], ["now_playing", 4], ["upcoming", 1], ["upcoming", 2], ["upcoming", 3], ["upcoming", 4]];
+  await pool(S, 4, async ([p, page]) => { const x = await tmdb(`/movie/${p}`, { language: LANG, region: REGION, page }); (x.results || []).forEach(f => { if (f.release_date && f.release_date >= alt && (p === "now_playing" || f.release_date > heute)) m.set("movie:" + f.id, f.release_date); }); });
+  return (fdKinoT = m);
+}
+const fdKinoN = d => d <= today() ? "im Kino" : "ab " + Number(d.slice(8)) + "." + Number(d.slice(5, 7)) + "." + (d.slice(0, 4) === today().slice(0, 4) ? "" : d.slice(0, 4));
 async function fdExt(L) {   // Titel dazu, die du noch nicht kennst: wo sich zwei der Leute treffen, und je Person die bekanntesten
-  if (FD.was !== "dienst" && FD.was !== "alle") return null;
+  if (!FD_EXT.includes(FD.was)) return null; const ki = FD.was === "kino" ? await fdKino().catch(() => new Map()) : null;
   const m = new Map(), W = await Promise.all(L.map(p => personWorks(p.id).catch(() => new Map())));
-  W.forEach((w, i) => w.forEach((x, k) => { if (!(x.dir || (x.type === "tv" ? x.eps > 2 : x.ord < 15)) || (x.votes || 0) < 60 && !x.dir || seen[k] || watch[k] || FD.bsp?.ks.has(k)) return; const o = m.get(k) || m.set(k, { t: record(x), v: x.votes || 0, ids: new Set() }).get(k); o.ids.add(L[i].id); }));
+  W.forEach((w, i) => w.forEach((x, k) => { if (!(x.dir || (x.type === "tv" ? x.eps > 2 : x.ord < 15)) || (ki ? !ki.has(k) : (x.votes || 0) < 60 && !x.dir) || seen[k] || watch[k] || FD.bsp?.ks.has(k)) return; const o = m.get(k) || m.set(k, { t: record(x), v: x.votes || 0, ids: new Set() }).get(k); o.ids.add(L[i].id); }));
   let l = [...m].sort((a, b) => b[1].ids.size - a[1].ids.size || b[1].v - a[1].v); const nimm = (l, a, b) => { const je = {}; return [...l.filter(x => x[1].ids.size > 1).slice(0, a), ...l.filter(x => x[1].ids.size === 1 && (je[[...x[1].ids][0]] = (je[[...x[1].ids][0]] || 0) + 1) <= b)]; };
   if (FD.was === "dienst") { l = nimm(l, 40, 12); await pool(l, 8, async x => { const id = mineOf(await titleProviders(...x[0].split(":")).catch(() => null))[0]; if (id != null) x[1].bei = provName(id); }); l = l.filter(x => x[1].bei); }
+  if (ki) l.forEach(x => (x[1].bei = fdKinoN(ki.get(x[0]))));
   return new Map(nimm(l, 20, 3));
 }
 async function fdSetz(l, o = {}) {   // neue Leute oder andere Titel: Gesichter und Titel holen, dann zeichnen
-  const run = ++FD.run; if (FD.was === "dienst" || FD.was === "alle") $("#fdB").innerHTML = `<p>Suche passende Titel …</p>`;
+  const run = ++FD.run; if (FD_EXT.includes(FD.was)) $("#fdB").innerHTML = `<p>Suche passende Titel …</p>`;
   const [ext] = await Promise.all([fdExt(l), ...l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })]); if (run !== FD.run || !$("#fdDlg").open) return false;
   FD.list = l; FD.ext = ext; if (!FD.bsp) { state.opts.fdIds = l.map(x => x.id); saveOpts(); } $("#fdDlg").classList.remove("leer"); FD.sel = o.sel ? { p: l.indexOf(o.sel) } : null; if (!o.sel) FD.nur = null; fdRender(); if (!o.sel) $("#fdSc").scrollTop = 0; return true;
 }
@@ -13899,12 +13999,13 @@ async function openFaeden() {
 $("#fdDlg").addEventListener("input", e => { if (e.target.id === "fdR" && FD.sel) { FD.sel.r = e.target.value; fdBspListe(); return; } if (e.target.id === "fdQ" && FD.sel) { FD.sel.q = e.target.value; FD.sel.mehr = null; fdWahlListe(); $("#fdWL").scrollTop = 0; } });
 $("#fdDlg").addEventListener("click", async e => {
   const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], a = q("fd"), L = FD.list; let v;
-  if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
+  if ((v = q("fda"))) fdGesehen(v);
+  else if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
   else if (a === "titel") { fdTausch(false); FD.sel = FD.sel?.titel ? null : { titel: 1 }; buzz(6); fdMark(); }
   else if (a === "bsp") { fdTausch(false); FD.sel = { bsp: 1 }; buzz(6); fdMark(); }
   else if (a === "heim") openFaeden();
   else if (a === "merk") fdMerk();
-  else if ((v = q("fdwas"))) { if (v === "dienst" && !state.selected.length) { toast("Wähle erst deine Dienste in den Einstellungen."); return; } FD.was = v; buzz(6); await fdSetz(L); }
+  else if ((v = q("fdwas"))) { if (v === "dienst" && !state.selected.length) { toast("Wähle erst deine Dienste in den Einstellungen."); return; } FD.was = v; buzz(6); if (await fdSetz(L) && v === "kino" && !FD.ext?.size) toast("Von diesen Leuten läuft gerade nichts Neues im Kino."); }
   else if ((v = q("fdb"))) { buzz(6); await fdZeigBsp(v[0] === "s" ? FD.sel.funde[v.slice(1)] : FD_BSP[v]); }
   else if ((v = q("fdmx"))) { const [m] = fdm.splice(v, 1); store.set("su_fdm", fdm); fdFoot(); toastUndo(`„${m.n}“ entfernt`, () => { fdm.splice(v, 0, m); store.set("su_fdm", fdm); if (FD.sel?.bsp) fdFoot(); }); }
   else if ((v = q("fdm"))) { const m = fdm[v]; buzz(6); if (m.b) await fdZeigBsp(m.b, m.p, m.was); else { FD.bsp = null; FD.ppl = fdPeople(); FD.was = m.was; await fdSetz(fdLeute(m.p)); } }
@@ -13925,6 +14026,7 @@ $("#fdDlg").addEventListener("click", async e => {
   else if ((v = q("fdp")) != null) { FD.sel = FD.sel?.p === +v ? null : { p: +v }; buzz(6); fdMark(); if (FD.sel) fdHin(); }
   else if ((v = q("fdk"))) { FD.sel = FD.sel?.k === v ? null : { k: v }; buzz(6); fdMark(); }
 });
+$("#detail").addEventListener("close", () => { if ($("#fdDlg").open && FD.rows.length) fdRender(true); });   // im Titel-Fenster 👁 oder ☆ geändert: Bild zieht nach
 const UNI_ALL = 600;   // mehr wird am Handy zäh
 // Kräfte wie in Notiz-Graphen: alle stoßen sich ab (auch weit entfernte), Linien sind Federn, dazu ein leichter Zug zur Mitte. Alles kühlt ab und bleibt dann stehen.
 const UNI_F = { rep: 1, len: 1, k: 1, grav: 1 };
@@ -16899,7 +17001,7 @@ async function storageReport() {
   const size = k => { const v = localStorage.getItem(k); return v == null ? 0 : (k.length + v.length) * 2; };
   const cnt = k => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.keys(v).length : null; } catch { return null; } };
   const G = [
-    ["⭐ Merkliste & eigene Listen", ["su_watch", "su_lists", "su_ulist"], "su_watch", "Titel"],
+    ["⭐ Merkliste & eigene Listen", ["su_watch", "su_lists", "su_ulist", "su_lz"], "su_watch", "Titel"],
     ["👁 Gesehen, Sterne & Tagebuch", ["su_seen", "su_diary"], "su_seen", "Titel"],
     ["📺 Serien-Fortschritt", ["su_progress"], "su_progress", "Serien"],
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
@@ -17287,6 +17389,10 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.68": ["🕰 Zeitstrahl: „Reihen“ zeigt 67 Reihen als Balken, zum Beispiel Dune und Star Trek. 📌 heftet deine oben an",
+           "🕰 🔍 findet auch Reihen. Das Scrollen ist ruhiger, und „Fehler melden“ steht unter ⓘ",
+           "🪢 Filmfäden: Das Auge am Poster zeigt, ob du den Titel gesehen hast. Antippen wechselt",
+           "🍿 Filmfäden: Kinofilme deiner Leute dazuhängen, oben rechts unter „Kino“"],
   "4.67": ["🪢 Filmfäden: Beispiele wie Star Wars und Marvel, jede Filmreihe suchen, Bilder merken 📌",
            "🪢 Austauschen zeigt alle deine Leute, mit Suche nach Name oder Titel. Auch Titel deiner Dienste können dazu",
            "🕰 Zeitstrahl: zeigt alle Titel, 🔍 fährt zu einem Titel, 〰 verbindet Titel mit mehreren Zeiten",
@@ -18361,7 +18467,7 @@ function allAtGlanceHTML() {
       R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec"),
       R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel"),
       R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen, dort auch nur Gemerkte (lange drücken: Listen) oder Gesehene", "strm"),
-      R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste. 🔍 fährt zu einem Titel, 〰 verbindet Titel mit mehreren Zeiten", "zeit"),
+      R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste. 🔍 fährt zu einem Titel oder einer Reihe, 〰 verbindet Titel mit mehreren Zeiten, „Reihen“ vergleicht Dune, Star Trek und andere als Balken", "zeit"),
       R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog"),
       R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 Aussehen → 🧸 Kindermodus", "mrch"))}
     ${G("☆ Merkliste &amp; Gesehen",
