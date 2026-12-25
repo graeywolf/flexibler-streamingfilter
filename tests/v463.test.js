@@ -94,7 +94,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
 
   // 14 Erfolge warten (Sonnensystem oder Personen-Fenster ist noch offen)
   await ev(() => { hideToast(); if (!openDialogs().length) $('#calDlg').showModal(); const a = ach(); a.d = Object.fromEntries(ACH.map(x => [x[0], 1])); a.n = ['ticket', 'wuerfel']; store.set('su_ach', a); if (achQ.length) achQ.splice(0, 99, 'ticket', 'wuerfel'); else { achMeld(['ticket']); achMeld(['wuerfel']); } }); await w(1800); check('14 Fenster offen: keine Erfolgs-Meldung', !/Erfolg/.test(await meldung()), await meldung());
-  await zu(); check('14 danach eine gemeinsame', await warte(() => toastDa() && /2 neue Erfolge/.test($('#toast').textContent), null, 6000), await meldung()); await ev(() => hideToast());
+  await zu(); check('14 danach eine gemeinsame', await warte(() => toastDa() && /2 Fundstücke neu oder gewachsen/.test($('#toast').textContent), null, 6000), await meldung()); await ev(() => hideToast());
 
   // 15 Galerie
   await auf('movie', 27205); await ev(() => { openGallery(); }); await warte(() => gal.urls.length > 3 && !$('#gGridBtn').hidden); await p.click('#gGridBtn'); await w(500); await zurueck(); check('15 Zurück aus dem Raster: Einzelbild', await ev(() => $('#gallery').open && $('#gGrid').hidden)); await zurueck(); check('15 dann der Titel', await ev(() => !$('#gallery').open && $('#detail').open)); await zu();

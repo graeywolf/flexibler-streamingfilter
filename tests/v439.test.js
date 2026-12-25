@@ -65,7 +65,7 @@ const path = require('path');
   check('… und sie sitzen im Kreis', await page.evaluate(() => [...$$('#whoBody .nofo')].every(i => { const a = i.getBoundingClientRect(), b = i.parentElement.getBoundingClientRect(); return b.width > 20 && Math.abs(a.left - b.left) < 3 && Math.abs(a.width - b.width) < 5; })));
   await page.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }); await w(400);
   await page.evaluate(() => openDetail('tv', 1396)); await page.waitForSelector('[data-act="ensemble"]', { timeout: 15000 }).catch(() => {}); await page.evaluate(() => $('[data-act="ensemble"]')?.click()); await w(3500); await shot('radar');
-  const rad = await page.evaluate(() => ({ b: $$('#ensDlg image[href^="bilder"], #ensDlg image[href^="beta"]').length, l: [...$$('#ensDlg text.ename')].filter(t => t.textContent.length === 1).length })); check('Radar ohne Buchstaben', rad.b > 0 && !rad.l, JSON.stringify(rad));
+  const rad = await page.evaluate(() => ({ b: $$('#ensDlg image[href^="bilder"], #ensDlg image[href^="beta"], #ensDlg .ensneu img[src^="bilder"], #ensDlg .ensneu img[src^="beta"]').length, l: [...$$('#ensDlg text.ename, #ensDlg .ensneu .wph:not(.nfk)')].filter(t => t.textContent.length === 1).length })); check('Radar ohne Buchstaben', rad.b > 0 && !rad.l, JSON.stringify(rad));
   await page.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }); await w(400);
   await page.evaluate(() => openPath({ kind: 't', type: 'tv', id: 1396, title: 'Test' })); await w(3500); await shot('pfad');
   const pf = await page.evaluate(() => ({ b: $$('.spf .nfk').length, l: $$('.spn.per .spi').length })); check('Pfad ohne Buchstaben', pf.b > 0 && !pf.l, JSON.stringify(pf));
