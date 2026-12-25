@@ -5,6 +5,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.60 – Passende Merkmale und gemerkte Nutzerlisten
+- **⚗️ Alchemie, Selbst wählen:** Nach dem ersten Merkmal werden alle Merkmale, die nicht dazu passen, sofort grau. Passende sind umrandet und tragen die Zahl der Titel. Die Zahlen vor der Auswahl bleiben als Übersicht.
+- **📋 Nutzerlisten merken:** In „Was kommt darin vor?“ eine Liste lange drücken. Gemerkte Listen stehen in der Merkliste unter „📋 Nutzerlisten“, öffnen sich in einem eigenen Fenster und sind in der Sicherung enthalten.
+
 ## v4.59 – Aufgeräumte Kopfzeile
 - **🎬 Kino und 🏢 Studios:** Die leere Zeile unter den Reitern ist weg, der Inhalt rückt nach oben.
 - **Reiter oben** verrutschen nicht mehr um ein paar Pixel nach oben und werden nicht mehr abgeschnitten. Gleiches gilt für Kategorien, Sortierung und Dienste.

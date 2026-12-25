@@ -216,3 +216,5 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 162 | live 4.58 | 📊 **Zähler für „Läuft bald aus“** je Tag, 40 Tage | `su_ausz`, ⚙ und Entwickler-Fenster |
 | 163 | live 4.59 | 🎬 **Kino und Studios ohne leere Zeile**, Leisten oben verrutschen nicht mehr | Test `v459` |
 | 164 | live 4.59 | ⓘ **aufgeräumt:** 7 statt 11 Bereiche, „Alles auf einen Blick“ nach Themen mit Suche | neue Funktionen in die passende Gruppe von `allAtGlanceHTML` eintragen |
+| 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
+| 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
