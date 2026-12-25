@@ -162,7 +162,9 @@ for (const zeit of Object.keys(ZEIT)) { if (!want || want === "raum" || want ===
   if (!want || want === "pflanze") { const c = document.createElement("canvas"); c.width = PFL[2] * 6; c.height = PFL[3]; for (let i = 0; i < 6; i++) c.getContext("2d").drawImage(lw(raumBild(zeit, { pf: i }), ...PFL), i * PFL[2], 0); blatt("pflanze-" + zeit, c, PFL[2] * 3); }
   if (!want || want === "liege") blatt("liege-" + zeit, lw(raumBild(zeit, { nur: "hai", S: 2 }), ...HAI, 2), HAI[2]); }
 if (!want || want === "liege") blatt("fb", lw(raumBild("abend", { nur: "fb", S: 2 }), ...FB, 2), FB[2]);
-if (!want || want === "licht") { const n = { pf: 3, hai: 1 }, k = .5, B = lw(raumBild("nacht", { ...n, S: 1 }), 0, 0, 1000, 1160, k); blatt("licht-steh", diff(lw(raumBild("nacht", { ...n, st: 1, S: 1 }), 0, 0, 1000, 1160, k), B), 250);
+// Licht der Stehlampe je Wuchsstufe, sonst scheint eine fremde Pflanze durch
+if (!want || want === "licht" || want === "steh") for (let pf = 0; pf < 6; pf++) { const n = { pf, hai: 1, S: 1 }, k = .5, B = lw(raumBild("nacht", n), 0, 0, 1000, 1160, k); blatt("licht-steh-" + pf, diff(lw(raumBild("nacht", { ...n, st: 1 }), 0, 0, 1000, 1160, k), B), 250); }
+if (!want || want === "licht") { const n = { pf: 3, hai: 1 };
   const k2 = .25, b2 = lw(raumBild("nacht", { ...n, S: 1 }), 0, 0, 1000, 1160, k2), at = document.createElement("canvas"); at.width = LX[2] * 250; at.height = LY[2] * 290;
   for (let y = 0; y < LY[2]; y++) for (let x = 0; x < LX[2]; x++) at.getContext("2d").drawImage(diff(lw(raumBild("nacht", { ...n, S: 1, gl: [LX[0] + (LX[1] - LX[0]) * x / (LX[2] - 1), LY[0] + (LY[1] - LY[0]) * y / (LY[2] - 1)] }), 0, 0, 1000, 1160, k2), b2), x * 250, y * 290); blatt("licht-gelenk", at, LX[2] * 125); }
 // Kopf der Gelenklampe, zeigt nach unten: links aus, rechts an

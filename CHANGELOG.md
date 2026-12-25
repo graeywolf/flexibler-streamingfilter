@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.67 – Filmfäden für alle, Zeitstrahl und Kompass
+- **🪢 Filmfäden, Beispiele:** 14 fertige Bilder (Star Wars, Marvel, Harry Potter, Star Trek, Nolan …), dazu jede Filmreihe über die Suche. 📌 merkt eigene Bilder (kommen mit in die Sicherung).
+- **🪢 Austauschen:** alle Leute statt zwölf, getrennt nach „Trifft die anderen“ und „Ohne Treffpunkt“, Suche nach Name oder Titel. „🧵 Passende Leute dazu“ baut das Bild um eine Person neu auf.
+- **🪢 Welche Titel:** Gesehene, Gemerkte, dazu was auf deinen Diensten läuft oder die bekanntesten Titel dieser Leute.
+- **🕰 Zeitstrahl:** Die Liste zeigt alle Titel, Jahrhunderte ohne Titel bleiben als Lücke sichtbar, oben ein Maßstab mit gleich breiten Jahren. 🔍 fährt vom Anfang bis zum Ende eines Titels. 〰 zeigt farbige Linien für Titel mit mehreren Zeiten (Standard aus). ⓘ erklärt die Herkunft der Daten.
+- **🧭 Stimmungs-Kompass:** rundes Kompassblatt mit Nadel, ohne Emojis, nichts springt mehr, Titel erscheinen als Welle.
+- **💡 Raum:** Das Licht der Stehlampe passt zur Größe der Pflanze.
+
 ## v4.66 – Urwald im Raum
 - **🌴 Pflanze:** fünf neue Stufen bei 90, 150, 260, 460 und 800 Punkten, von „größer als das Fenster“ bis Urwald, zu allen Tageszeiten. Lange drücken: erreichte Stufe wählen, normal weiterwachsen lassen oder neu einpflanzen. Alles im Raum bleibt antippbar.
 - **🔍 Raum schärfer:** Zimmer und Pflanze in doppelter Auflösung. Das 3D-Modell liegt in `tools/raum3d/`.
