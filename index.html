@@ -13433,8 +13433,9 @@ function galBuild() {
     const C = 2 * Math.PI * (rad + 4);
     const n = spNode({ id: r.k, r: rad, cls: "planet" + (pct >= 1 ? " fin" : ""), html: `<svg class="gring" viewBox="${-rad - 6} ${-rad - 6} ${2 * rad + 12} ${2 * rad + 12}" style="width:${2 * rad + 12}px;height:${2 * rad + 12}px;left:${-rad - 6}px;top:${-rad - 6}px"><circle r="${rad + 4}" class="gbg"/><circle r="${rad + 4}" class="gfg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/></svg>
       <div class="spf">${spImg(r.poster, "w92")}</div><span class="spl">${esc(r.title)}<br><small>${Math.round(pct * 100)}%</small></span>` });
-    n.g0 = r; n.R = R; n.ang = i * 2.39996; n.w = .22 / Math.pow(R / 100, 1.5) * (i % 5 === 3 ? -1 : 1) * .5;
-    n.x = Math.cos(n.ang) * R * g.kx; n.y = Math.sin(n.ang) * R * .92;
+    n.g0 = r; n.R = Math.max(R, (34 + rad + 14) / g.kx);   // nie über der Mitte
+    n.ang = i * 2.39996; n.w = .22 / Math.pow(n.R / 100, 1.5) * (i % 5 === 3 ? -1 : 1) * .5;
+    n.x = Math.cos(n.ang) * n.R * g.kx; n.y = Math.sin(n.ang) * n.R * .92;
   });
   g.sel = null; SP.many = fx("front") && list.length > 8; SP.o.farS = 1.7;   // viele Serien: Namen erst beim Hineinzoomen oder Antippen
   spRender(); galFit();
