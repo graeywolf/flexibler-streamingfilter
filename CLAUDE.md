@@ -77,7 +77,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 
 ## Release-Schritte (Live)
 1. Alte Version archivieren: `git show <letzter-release-commit>:index.html > archiv/flexibler-streamingfilter-v<alt>.html`.
-2. `VERSION`, `WHATSNEW`, `version.json`, `CHANGELOG.md` (neuer Abschnitt `## vX.Y – Titel` oben), `ANLEITUNG.md`, `TODO.md`/`BACKLOG.md` abhaken.
+2. Entwicklungszeit fortschreiben: neue Zeile in `ZEIT.md` und `DEV_TIME` (Fußzeile). `VERSION`, `WHATSNEW`, `version.json`, `CHANGELOG.md` (neuer Abschnitt `## vX.Y – Titel` oben), `ANLEITUNG.md`, `TODO.md`/`BACKLOG.md` abhaken.
 3. `tools/check.sh` und `tests/run.sh` grün.
 4. Commit auf `main` (Text: `vX.Y: …`), pushen, nach ~1 Minute `version.json` live prüfen.
 5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“).
