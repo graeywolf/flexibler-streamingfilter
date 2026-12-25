@@ -78,6 +78,7 @@ const FAELLE = [
   { ic: "📺", t: "Ich verfolge Serien", u: "Folgen abhaken, nächste Folge, Kalender", s: [
     { t: "Öffne deine Merkliste", x: "Für die Übung stehen dort schon ein paar Serien und Filme.", vor: zu + "; demoSaat(); " + disc, el: '#tabs [data-view="watch"]', ok: 'state.view === "watch"' },
     { t: "Öffne eine Serie", x: "Serien erkennst du am Wort „Serie“ unter dem Titel.", el: '#grid > .card[data-type="tv"]', ok: '$("#detail").open && /^tv:/.test(detailKey)' },
+    { t: "Tippe auf „Staffeln“", x: "Unter den Diensten liegen vier Reiter. Folgen und nächste Staffeln stehen in diesem.", el: '#dTabs [data-dtab="r"]', ok: '$("#dP-r") && !$("#dP-r").hidden' },
     { t: "Klappe „Fortschritt“ auf", x: "Dort stehen alle Staffeln und Folgen.", el: "#dProg > summary", ok: '$("#dProg")?.open' },
     { t: "Hake die erste Folge ab", x: "Ein Tipp auf die Zahl genügt, nochmal tippen nimmt den Haken zurück. Mit „alle ✓“ hakst du eine ganze Staffel ab.", el: '#dProg [data-s="1"][data-e="1"]', ok: "Object.values(progress).some(x => Object.values(x.eps || {}).flat().length)" },
     { t: "Hier geht es weiter", x: "Oben in der Merkliste steht jetzt immer deine nächste Folge. „✓ gesehen“ hakt sie direkt ab.", vor: zu + '; state.view = "watch"; renderNav(); loadView(true)', el: "#grid .nextbar" },
