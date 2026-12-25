@@ -219,6 +219,11 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | live 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
+| 185 | in Arbeit | 🔗 **Verbinden:** ähnliche Bereiche zusammenführen oder zu etwas Neuem verbinden, auch neue Darstellungen | Konzept geprüft, bestes kleines Stück in der Beta |
+| 184 | in Arbeit | 🕹 **Spielkonsole im Raum:** kleine Spiele (Schlange, Blöcke, Minen, Raumschiff, Drei gewinnt) in einem Fenster | mindestens zwei Spiele, Test |
+| 183 | in Arbeit | 🏆 **Erfolge mit Stufen:** dasselbe Fundstück wächst und glänzt mit jeder Stufe, statt vieler Einzelner | Stufe sichtbar, alte Erfolge bleiben |
+| 182 | in Arbeit | 🐾 **Begleiter und Raum:** bessere Bewegung, Umdrehen, Tagesrhythmus, eigener Charakter, kleine Würfel-Katze, Raum ausbaubar | Bilder, Test, alles abschaltbar |
+| 181 | in Arbeit | 🎁 **Eigene Decks als Datei weitergeben** (baut auf 112 auf): Datei mit frei gewähltem Namen, beim Einlesen „Deck von …“ | Hin und zurück im Test, eigene Karten unberührt |
 | 180 | bereit | ☀ **Helles Design** als Wahl in ⚙ → 🎨 Aussehen, Standard bleibt dunkel. Niedrige Priorität | jede Ansicht hell angesehen, nichts unlesbar |
 | 179 | bereit | 🧹 **Titel-Fenster aufräumen:** erst Bilder A/B zeigen, der Besitzer wählt | Bilder liegen vor |
 | 178 | bereit | 🔋 **Akku:** messen, was die App im Ruhezustand rechnet und ob im Hintergrund etwas weiterläuft | Messwerte vorher/nachher |
