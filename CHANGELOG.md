@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.72 – Der Computer im Raum führt ein Eigenleben
+- **⌨ Der Computer ist kaputt:** Nach 8 bis 12 Mal Umschalten streikt der Bildschirm. Dein Begleiter versucht es und gibt auf. Tippst du auf die leuchtende Tastatur, öffnet sich eine kleine Befehlszeile mit sechs Schritten (`ls`, `cat`, `cd`, `ls -a`, `mv`, `reboot`), per Knopf oder selbst getippt. Der Bildschirm bleibt kaputt, bis du ihn reparierst. Alles nur nachgemacht.
+- **🏆 Hackerman:** neuer geheimer Erfolg, das Fundstück steht auf dem Schreibtisch. Danach öffnet die Tastatur die Befehlszeile jederzeit.
+- **🌀 App in der App:** Höchstens einmal am Tag läuft auf dem Bildschirm von selbst der Streamingfilter in Pixel-Optik. Begleiter und Katze wundern sich, Antippen holt ihn groß heran. Meist endet es mit einem Fehler, selten mit einem Wurmloch, das den Raum verschluckt. Raus und wieder rein, und alles ist wieder da.
+
 ## v4.71 – Staffel-Erinnerung fragt von selbst
 - **🔔 Neue Staffeln:** Merkst du eine Serie oder gibst ihr ⭐/❤, fragt die App einmal: „An neue Staffeln erinnern?“ Bei Ja kommt die Handy-Erlaubnis. Höchstens zweimal, mindestens eine Woche Abstand, nur in der installierten App.
 - **▤ Zeitstrahl-Reihen:** Statt „Quelle: Wikidata“ unter jedem Werk steht ein Sternchen, die Quellen klappen unten einmal auf.
