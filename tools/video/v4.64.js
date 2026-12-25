@@ -20,7 +20,7 @@ module.exports = {
     });
     await step('raum', async (cut, ende) => {
       await ev(() => { state.opts.pet = 'fuchs' in PETS ? 'fuchs' : 'wolf'; state.opts.roomZeit = 'nacht'; state.opts.roomAlles = true; saveOpts(); GO.raum(); renderNav(); loadView(true); }); await da(() => document.querySelector('.room .pet')); await w(1200);
-      await ev(() => scrollTo({ top: document.querySelector('.room').getBoundingClientRect().top + scrollY - 150, behavior: 'instant' })); await cap('🛋 Es schimmert und wackelt, was man antippen kann'); await w(400); cut(); await w(11000); ende();
+      await ev(() => scrollTo({ top: document.querySelector('.room').getBoundingClientRect().top + scrollY - 150, behavior: 'instant' })); await cap('🛋 Es schimmert und wackelt, was man antippen kann'); await w(400); cut(); await w(9000); ende(); await view('discover');
     });
   },
 };
