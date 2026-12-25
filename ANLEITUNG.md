@@ -60,7 +60,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ✕ | Neben der Suche: Suche löschen. Mehrere Titel bearbeiten: Titel lange drücken → ☑ Mehrere auswählen, weitere antippen. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. ✕ unten beendet die Auswahl |
 | 🗂 Reiter im Titel | Unter den Diensten: 🧭 Entdecken, 📚 Reihe (bei Serien 📺 Staffeln), 🏷 Inhalt, ℹ️ Mehr. Dein Reiter wird für Filme und Serien getrennt gemerkt, angefangene Serien starten bei Staffeln |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
-| 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt Titel links und die Leiste rechts |
+| 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt alle Titel links und die Leiste rechts. Jahrhunderte ohne Titel bleiben als Lücke stehen, auf der dünnen Linie oben ist jedes Jahr gleich breit. 🔍 sucht einen Titel und fährt hin, bei mehreren Zeiten von der ersten bis zur letzten. 〰 verbindet Titel, die zu mehreren Zeiten spielen, mit farbigen Linien (Antippen nennt den Titel, ↓ ↑ springt zur nächsten Zeit). ⓘ sagt, woher die Zeiten kommen und wie genau sie sind |
 | 🎵 Soundtrack | Im Titel-Fenster unter 🏷 Inhalt aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
 | 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
 | 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
@@ -105,7 +105,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
-| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ⇄ tauscht eine Person aus. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
+| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ⇄ tauscht eine Person aus (alle aus deinen Titeln, Suche nach Name oder Titel). Gesicht antippen → „🧵 Passende Leute dazu“ baut das Bild um diese Person neu auf. 🎬 Beispiele: Star Wars, Marvel, Harry Potter und mehr, oder jede Filmreihe über die Suche. 📌 merkt ein Bild. Oben rechts wählst du, welche Titel an den Fäden hängen: gesehene, gemerkte, dazu was auf deinen Diensten läuft oder die bekanntesten. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
 | ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
@@ -169,7 +169,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |
 | ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Fortschritt |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
-| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass |
+| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass (ins runde Feld tippen: leicht oder schwer, ruhig oder spannend. Eine Welle bringt passende Titel, antippen öffnet sie) |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
 | 💬 | Feedback (im Fuß der App, sobald eine Adresse eingetragen ist) |

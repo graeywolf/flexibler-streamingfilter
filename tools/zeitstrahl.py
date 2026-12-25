@@ -14,7 +14,7 @@ rows = lambda n: json.load(open(W / (n + '.json')))['results']['bindings']
 val = lambda x, k: x.get(k, {}).get('value', '')
 def jahr(s):
     m = re.match(r'(-?\d+)-', s); return int(m[1]) if m else None
-DE = {'Hyborian Age': None, 'Thurian Age': None, 'Franco-Diktatur': (1939, 1975), 'Julimonarchie': (1830, 1848), 'Volksrepublik Ungarn': (1949, 1989), 'NS-Staat': (1933, 1945), 'Urgeschichte': (-10000, -3000), 'Sowjetunion': (1922, 1991)}
+DE = {'Hyborian Age': None, 'Thurian Age': None, '40th millennium BC': None, 'Franco-Diktatur': (1939, 1975), 'Julimonarchie': (1830, 1848), 'Volksrepublik Ungarn': (1949, 1989), 'NS-Staat': (1933, 1945), 'Urgeschichte': (-10000, -3000), 'Sowjetunion': (1922, 1991)}
 P = {}
 for x in rows('per'):
     q, n = val(x, 'p').split('/')[-1], val(x, 'pLabel').strip()
@@ -25,6 +25,7 @@ for x in rows('per'):
         a, b = DE[n]
     if (m := re.fullmatch(r'(\d{3,4})(er|s)?', n)): a = int(m[1]); b = a + (99 if m[2] and a % 100 == 0 and m[2] == 's' else 9 if m[2] else 0); n = f'{a}er' if m[2] else n
     elif (m := re.fullmatch(r'(\d+)\. Jahrhundert( v\. Chr\.)?', n)): k = int(m[1]); a, b = (-k * 100 + 1, -k * 100 + 100) if m[2] else (k * 100 - 99, k * 100)
+    elif (m := re.fullmatch(r'(\d+)\. Jahrtausend v\. Chr\.', n)): k = int(m[1]); a, b = -k * 1000 + 1, -k * 1000 + 1000
     elif a is not None and b is None and c is not None: b = c
     elif a is None and c is not None: a = b = c
     if a is None or b is None or b < a: continue
