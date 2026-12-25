@@ -22,7 +22,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await fresh(p); await p.evaluate(() => openDuel()); await p.waitForSelector('[data-dg="🎌 Anime"].on', { timeout: 40000 }); check('⚔️ Auswahl bleibt gemerkt', /^5 Titel/.test(await info()), await info());
 
     // Szenen-Strom
-    await fresh(p); await p.evaluate(() => openStrm()); await p.waitForSelector('#strmBox img.in', { timeout: 40000 }); await p.waitForTimeout(800); await shot('l7-strom');
+    await fresh(p); await p.evaluate(() => { state.opts.strmFly = false; openStrm(); }); await p.waitForSelector('#strmBox img.in', { timeout: 40000 }); await p.waitForTimeout(800); await shot('l7-strom');
     const im = () => p.evaluate(() => { const r = document.querySelector('#strmBox section img').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); });
     const W = await p.evaluate(() => [innerWidth, innerHeight]);
     check('🌫 Reihenfolge: gesehen über lüften', (await p.evaluate(() => [...document.querySelectorAll('.stbtn button')].map(b => b.dataset.st).join())) === 'seen,tell,mark,open');
