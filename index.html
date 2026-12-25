@@ -2803,7 +2803,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 const ST_KEYS = new Set(["su_watch", "su_seen", "su_progress", "su_diary", "su_fav", "su_lists", "su_news", "su_cal", "su_follow", "su_studios", "su_customcats", "su_feels", "su_recipes", "su_opts"]), ST_RAW = new Map(), stBad = new Set();
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm", "su_lz"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
 const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_unireihe", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
@@ -4735,6 +4735,16 @@ function ausVerlauf() {   // 35 Tage als kleine Balken
   const z = store.get("su_ausz", {}) || {}, t = Array.from({ length: 35 }, (_, i) => new Date(Date.now() - (34 - i) * 864e5).toISOString().slice(0, 10)), n = t.map(d => ausTag(z[d])), hoch = Math.max(1, ...n), sum = n.reduce((a, b) => a + b, 0), f = d => `${+d.slice(8)}.${+d.slice(5, 7)}.`;
   return `<div class="avl"><div class="avb" role="img" aria-label="${sum} Abfragen in den letzten 35 Tagen, höchstens ${Math.max(...n)} an einem Tag">${t.map((d, i) => `<i${n[i] ? "" : ' class="leer"'} style="height:${n[i] ? Math.max(8, Math.round(n[i] / hoch * 100)) : 3}%" title="${f(d)} ${n[i]}"></i>`).join("")}</div><div class="avt"><span>${f(t[0])}</span><span>${sum} in 35 Tagen · höchster Tag ${Math.max(...n)}</span><span>heute ${n[34]}</span></div></div>`;
 }
+// 📼 Mitschrift, wann ein gemerkter Titel wo lief: steckt in derselben Antwort, kostet keine Abfrage. su_lz: { k: { t, p, l: [[dienst, art, zusatz, seit, bis, weg]] } }, weg = Tag, an dem er ohne Ankündigung fehlte
+function lzMerk(k, w, o) {
+  if (!w?.title && !w?.p) return; const Z = store.get("su_lz", {}) || {}, tag = s => s ? new Date(s * 1000).toLocaleDateString("sv") : "", heute = today(), e = Z[k] ||= { t: w.title, p: w.poster || "", l: [] }, da = new Set();
+  for (const x of o) {
+    const id = x.service?.id || "", zus = x.addon?.name || "", seit = tag(x.availableSince), bis = tag(x.expiresOn); if (bis && bis < heute) continue;
+    let r = e.l.findLast(y => y[0] === id && y[1] === x.type && y[2] === zus); if (!r || r[5] || r[4] && r[4] < heute && r[4] !== bis) e.l.push(r = [id, x.type, zus, seit || heute, bis, ""]); r[4] = bis; da.add(r);
+  }
+  for (const r of e.l) if (!da.has(r) && !r[5] && !(r[4] && r[4] < heute)) r[5] = heute;
+  if (e.l.length) store.set("su_lz", Z);
+}
 async function ausHol(k, art = "m") {
   ausZahl(art);
   const [t, id] = k.split(":"), r = await fetch(`${SA_URL}/shows/${t}/${id}?country=${REGION.toLowerCase()}&series_granularity=show`, { headers: { "X-API-Key": getSa() }, signal: AbortSignal.timeout?.(20000) }), h = x => r.headers.get(x);
@@ -4742,6 +4752,7 @@ async function ausHol(k, art = "m") {
   if (r.status === 401 || r.status === 403) { AUS.bad = true; throw new Error("BADKEY"); } if (r.status === 429) { AUS.q = { n: 1, max: 1, bis: AUS.q?.bis > Date.now() ? AUS.q.bis : Date.now() + 36e5 }; store.set("su_ausq", AUS.q); throw new Error("LIMIT"); }
   if (!r.ok && r.status !== 404) throw new Error("HTTP " + r.status); const j = r.ok ? await r.json() : {}, o = j.streamingOptions?.[REGION.toLowerCase()] || [], c = AUS.m[k] || {};
   c.t = Date.now(); c.l = o.filter(x => ["subscription", "free", "addon"].includes(x.type)).map(x => [x.service?.id || "", x.type, x.addon?.name || "", x.expiresOn ? new Date(x.expiresOn * 1000).toLocaleDateString("sv") : "", x.expiresSoon ? 1 : 0]); AUS.m[k] = c;
+  if (r.ok) try { lzMerk(k, itemCache.get(k) || watch[k] || progress[k], o.filter(x => ["subscription", "free", "addon"].includes(x.type))); } catch {}
   const i = ausInfo(k), w = watch[k] || progress[k]; if (i && i.l[0].n <= 14 && w && state.opts.notify.watch && c.n !== (i.l[0].tag || "bald")) { c.n = i.l[0].tag || "bald"; const x = itemCache.get(k) || w; addNews({ kind: "watch", type: t, id: Number(id), title: w.title || x.title, poster: w.poster || x.poster, text: i.l[0].tag ? `⏳ Nur noch bis ${fmtDate(i.l[0].tag)} bei ${i.l[0].g.name}` : ausText(k, true) }); }
 }
 var ausKeys = () => [...new Set([...Object.keys(watch), ...Object.keys(progress).filter(k => !progress[k]?.ruht && !seen[k])])].filter(k => mineOf(wlInfo(k)).length);
@@ -16919,7 +16930,7 @@ async function storageReport() {
   const size = k => { const v = localStorage.getItem(k); return v == null ? 0 : (k.length + v.length) * 2; };
   const cnt = k => { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.keys(v).length : null; } catch { return null; } };
   const G = [
-    ["⭐ Merkliste & eigene Listen", ["su_watch", "su_lists", "su_ulist"], "su_watch", "Titel"],
+    ["⭐ Merkliste & eigene Listen", ["su_watch", "su_lists", "su_ulist", "su_lz"], "su_watch", "Titel"],
     ["👁 Gesehen, Sterne & Tagebuch", ["su_seen", "su_diary"], "su_seen", "Titel"],
     ["📺 Serien-Fortschritt", ["su_progress"], "su_progress", "Serien"],
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
