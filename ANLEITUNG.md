@@ -22,6 +22,12 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 
 > Prime-Abo = „Amazon Prime Video“. „Amazon Video“ ist nur der Leih- und Kauf-Shop.
 
+### Feedback geben
+
+Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
+
+<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „💬 Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
+
 ---
 
 ## 2. Die Reiter
@@ -172,7 +178,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass (ins runde Feld tippen: leicht oder schwer, ruhig oder spannend. Eine Welle bringt passende Titel, antippen öffnet sie) |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
-| 💬 | Feedback (im Fuß der App, sobald eine Adresse eingetragen ist) |
+| 💬 | Feedback: ganz unten in der App oder hinter ⓘ (Bild: [So geht’s](#feedback-geben)) |
 
 **Abgedunkelt** heißt: Der Titel läuft nicht auf deinen Diensten.
 **Lange drücken** auf einen Knopf zeigt eine Erklärung.
