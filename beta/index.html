@@ -1139,6 +1139,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .avl { margin-top: 8px; } .avb { display: flex; align-items: flex-end; gap: 2px; height: 44px; border-bottom: 1px solid var(--line); } .avb i { flex: 1; background: var(--accent); border-radius: 2px 2px 0 0; } .avb i.leer { background: var(--line); }
   .avt { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 3px; }
   #hgZeile { margin: -2px 0 4px 30px; }
+  #nav .row2[hidden] { display: none; }
+  /* Platz für die größere Tippfläche (4px oben und unten), sonst verrutschen die Leisten senkrecht und schneiden Knöpfe ab */
+  #tabs, #cats, #nav .row2, #ctlDiscover .filters.nowrap, #ctlMore .filters.nowrap { padding-block: 4px; margin-block: -4px; overflow-y: hidden; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1189,7 +1192,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .subtabs button.on { background: var(--accent, #4aa3ff); color: #08111f; border-color: transparent; font-weight: 600; }
   .sjump { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
   .sjump button { font-size: 12px; padding: 4px 10px; border-radius: 999px; }
-  .goall { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; margin: 4px 0 10px; }
+  .goall { margin: 4px 0 8px; } .gor { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; padding: 5px 0; } .gor[hidden], .gogrp[hidden] { display: none; }
+  .gogrp { border-top: 1px solid var(--line); } .gogrp summary { padding: 9px 0; } #goQ { width: 100%; box-sizing: border-box; margin: 8px 0; } .helpsec h4 { margin: 12px 0 4px; }
   .goall h4 { grid-column: 1 / -1; margin: 10px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
   .goall span small { display: block; color: var(--muted); font-size: 11px; }
   .goall button { font-size: 12px; padding: 3px 9px; }
@@ -2609,7 +2613,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.58";
+const VERSION = "4.59";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -8043,8 +8047,8 @@ function renderNav() {
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.view === v));
   $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
   $("#typeSeg").hidden = v === "people";
-  // Kino (nur Filme) und Studio-Übersicht brauchen keinen Filme/Serien-Umschalter – Platz bleibt, damit nichts springt
-  $("#typeSeg").style.visibility = (v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio))) ? "hidden" : "";
+  // Kino (nur Filme) und Studio-Übersicht brauchen keinen Filme/Serien-Umschalter: Die Zeile fällt ganz weg
+  $("#nav .row2").hidden = v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio));
   const st = $("#subTabs"), subOn = tidy() && (v === "more" || v === "people");
   st.hidden = !subOn;
   if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios &amp; Sender" }[m]}</button>`).join("")
@@ -16052,6 +16056,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.59": ["🎬 Kino und 🏢 Studios: keine leere Zeile mehr, alles rückt nach oben",
+           "Die Reiter oben werden nicht mehr abgeschnitten",
+           "ⓘ aufgeräumt: 7 statt 11 Bereiche. „Alles auf einen Blick“ ist nach Themen sortiert und hat ein Suchfeld"],
   "4.58": ["🌙 Neue Staffeln: Mitteilung auch, wenn die App zu ist. Ein- und ausschalten: ⚙ → 🔔 Benachrichtigungen",
            "🔔 Mitteilung antippen öffnet jetzt gleich den Titel",
            "📊 ⏳ Läuft bald aus: zählt die Abfragen je Tag, 40 Tage lang. Übersicht in ⚙ → 🔑 und im Entwickler-Fenster"],
@@ -16492,9 +16499,9 @@ const IDEAS = [
   ["📷", "Foto oder Video vom Fernseher direkt in der App auswerten", "⚡ Haken",
     "Die App müsste die Titel selbst auf Bildern erkennen. Bei Streamingdiensten stehen sie aber meist als Schriftzug oder Logo im Bild.",
     "⚡ Haken: Einfache Texterkennung im Browser liest solche Schriftzüge schlecht, eine richtige KI bräuchte einen eigenen Schlüssel und kostet Geld. Darum der Umweg über „📋 Prompt kopieren“ und eine KI deiner Wahl."],
-  ["⏳", "„Läuft bald aus“ vorher ankündigen", "⚡ Haken",
-    "Schön wäre: „Verlässt Netflix am 31.“ – bevor es weg ist.",
-    "⚡ Haken: TMDB kennt keine Ablaufdaten, nur JustWatch – und da kommt die App aus dem Browser nicht heran. Machbar ist nur die Meldung, sobald ein gemerkter Titel weg ist (seit 3.5.1 in 🔔)."],
+  ["🔁", "Letterboxd automatisch abgleichen", "⚡ Haken",
+    "Schön wäre: In Letterboxd eingetragen, hier gleich als gesehen markiert.",
+    "⚡ Haken: Letterboxd erlaubt anderen Webseiten nicht, die Einträge zu lesen. Der Import über eine Datei geht (⚙ → 💾 Daten)."],
   ["🔗", "Direktlinks in die App jedes Dienstes", "⚡ Haken",
     "Schön wäre: Antippen öffnet den Titel immer direkt in der Netflix-, Prime- oder Disney+-App. Heute klappt das nur, wenn Wikidata den Link kennt – sonst geht es über JustWatch („Liste“), von dort mit einem Tipp weiter.",
     "⚡ Haken: Wohin du nach JustWatch springst, kann die App nicht sehen, sobald die Netflix-App aufgeht, ist die Webseite raus. JustWatch selbst abzufragen ist nicht erlaubt. Möglicher Weg später: In der Dienst-App „Teilen“ → Streamingfilter, dann merkt sich die App den Link. Ob jeder Dienst brauchbare Links teilt (Prime ist unsicher), müsste man ausprobieren."],
@@ -17044,90 +17051,156 @@ const GO_FN = { hg: () => openSettings("#secNotify"), aus: () => openSettings("#
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
   const R = (name, where, go) => `<span>${name}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}">hinbringen ›</button>` : "<span></span>"}`;
-  return `<div class="goall">
-    <h4>Reiter</h4>
-    ${R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend")}${R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino")}${R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts · lange drücken = 📌 anpinnen", "studio")}
-    ${R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people")}${R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, antippen zeigt sie groß", "room")}${R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Lampen antippen, Gelenklampe ziehen, Pflanze wächst mit deinen gesehenen Titeln, Hai, Wetter, Fernseher mit Merkliste (gedrückt halten öffnet), Begleiter unterwegs (noch im Umbau)", "raum")}${R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards")}${R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🃏 Sammelkarten", "cards")}
-    ${R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand mit 🔎 Lupe, 🪐 Serien-Galaxie", "watch")}${R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen")}
-    ${R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth")}${R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats")}
-    ${R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit")}${R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url")}
-    ${R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 → 🧸 Kindermodus", "mrch")}
-    ${R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 🎬 Titel-Fenster")}${R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen")}
-    ${R("🌙 Neue Staffeln, auch wenn die App zu ist", "Mitteilung aufs Handy, höchstens etwa einmal am Tag geprüft · ⚙ → 🔔", "hg")}${R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus")}${R("🙈 Nicht mein Ding", "Arten, die nie vorgeschlagen werden: ⚙ → 📺 Dienste &amp; Inhalte", "nmd")}${R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz")}
-    ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}${R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen")}
-    ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
-    ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
-    ${R("🎓 Anleitung zum Ausprobieren", "Hier antippen: die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl")}
-    ${R("👀 Umschauen ohne Schlüssel", "Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, nichts wird gespeichert")}${R("⌨ Tastatur am Laptop", "Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt")}
-    ${R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster")}${R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter")}${R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu")}${R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq")}${R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset")}${R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb")}${R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 🎬 Titel-Fenster", "titleset")}${R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber")}${R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Benachrichtigungen")}${R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen")}${R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 🎬 Titel-Fenster", "titleset")}
-    ${R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧫 Experimente", "exp")}
-    ${R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq")}
-    ${R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 🎬 Titel-Fenster", "titleset")}
-    <h4>Kopfzeile</h4>
-    ${R("🎲 Zufall", "🎲 oben", "rnd")}${R("⚔️ Film-Duell", "🎲 oben", "duel")}${R("🍿 Filmabend", "🎲 oben", "night")}${R("🧭 Stimmungs-Kompass", "🎲 oben", "comp")}${R("🎡 Filmabend-Rad", "🎲 oben", "wheel")}${R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col")}${R("🪄 Karten selbst erzeugen", "⚙ → 🛠 Entwickler einschalten, dann Person öffnen", "devset")}${R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🃏 Sammelkarten")}${R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog")}${R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale")}${R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec")}${R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel")}${R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm")}${R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel")}${R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch")}${R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore")}
-    ${R("👋 Was ist dir wichtig?", "vier Fragen stellen die App passend ein, jederzeit wiederholbar", "ein")}${R("🔖 Filter merken", "Entdecken filtern, dann in der Kategorien-Reihe „🔖 Filter merken“. Höchstens drei", "fmk")}${R("⏸ Serie ruht · ⏱ Aufholplan", "in „Weiterschauen“ lange drücken. Wie viel bis zur nächsten Staffel offen ist, steht über dem Fortschritt", "disc")}
-    ${R("📚 Bücherwand", "Merkliste oder Gesehen → 🖼 → 📚: die Vorlagen zu deinen Titeln, antippen zeigt Suche, Wikipedia und Reihe")}${R("★ Deine Merkmale", "lange auf ein Merkmal drücken, z. B. unter „Was kommt darin vor?“ – gesammelt unter 🔍", "mst")}${R("🎛 Merkmale mischen", "🎲 → ⚗️ → „Merkmale mischen“ oder „Selbst wählen“", "alch")}${R("⭐ Neue Staffeln", "Lieblingsserien: wann die nächste Staffel kommt und wo sie online ist, auch ohne Abo. Mit Erinnerung", "staf")}${R("✂ Dienst kündigen", "Links zu den Kündigungsseiten deiner Dienste", "kuend")}
-    ${R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news")}${R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein", "cal")}
-    <h4>Extra-Fenster</h4>
-    ${R("🌌 Titel-Universum", "Statistik → Universum", "uni")}${R("🖋 Unsichtbare Handschrift", "Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand")}${R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy")}${R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti")}
-    ${R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd")}${R("🕸 Personen-Netz", "Reiter 👤", "net")}${R("👣 Wie viele Schritte", "Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt", "hop")}
-    <h4>Im Titel-Fenster</h4>
-    ${R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung")}${R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen")}${R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung")}
-    ${R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset")}${R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset")}
-    ${R("🏷 Merkmal-Suche", "🔍 – „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen, Vorschlag antippen: 1× mit, 2× ohne")}${R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und unter den Diensten – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}${R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video")}${R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "weit unten zum Aufklappen – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset")}
-    ${R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset")}
-    <h4>Im Personen-Fenster</h4>
-    ${R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen")}${R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen")}
-    <h4>Lange drücken</h4>
-    ${R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken")}${R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall")}${R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken; ist sie nicht leer, kommt erst eine Warnung")}${R("💬 Erklärung", "jeden Knopf lange drücken")}
-    <h4>Einstellungen</h4>
-    ${R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Farbe &amp; App-Symbol – wie oft, zum Ansehen, an/aus", "look")}${R("🌲 Startbild", "⚙ → 🎨 Farbe &amp; App-Symbol – Lichtung, Videothek oder Übersicht, wie oft es kommt, und zum Ansehen", "look")}${R("🖼 Poster laden", "⚙ → 🎨 Farbe &amp; App-Symbol – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "look")}${R("👤 Personen ohne Foto", "⚙ → 🎨 Farbe &amp; App-Symbol – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "look")}${R("🪄 Fassungen der Animationen", "⚙ → 🎨 → Bewegungen &amp; Animationen – z. B. Frosch oder Umklappen, Leuchtrand oder graue Sprechblase", "look")}${R("🎃 Saison-Schmuck", "⚙ → 🎨 Farbe &amp; App-Symbol – jede Saison zum Testen vorspielen", "look")}${R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub")}${R("⬆️ Nach oben", "Pfeil unten rechts, sobald du weit gescrollt hast")}${R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Farbe &amp; App-Symbol – Clean, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "look")}${R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Farbe &amp; App-Symbol – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus", "look")}${R("💾 Sichern &amp; Laden", "⚙ → Sichern &amp; Laden", "backup")}${R("🔒 Deine Daten · Speicher-Check", "⚙ → Deine Daten", "store")}${R("🧭 Übersichtlich-Modus", "⚙ → Übersichtlich-Modus", "tidyset")}${R("🛠 Entwicklermodus", "⚙ → Entwickler (Zähler unten links antippen)", "dev")}
-  </div>`;
+  const G = (titel, ...l) => `<details class="gogrp"><summary>${titel} <span class="note">${l.length}</span></summary><div class="goall">${l.map(x => `<div class="gor">${x}</div>`).join("")}</div></details>`;
+  return `<input id="goQ" type="search" placeholder="🔍 Funktion suchen …" autocomplete="off" aria-label="Funktion suchen"><div id="goGrps">
+    ${G("🧭 Reiter",
+      R("🔥 Trends", "Reiter 🔥/🎬/🏢", "trend"),
+      R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino"),
+      R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts · lange drücken = 📌 anpinnen", "studio"),
+      R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people"),
+      R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards"),
+      R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, antippen zeigt sie groß", "room"),
+      R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand mit 🔎 Lupe, 🪐 Serien-Galaxie", "watch"),
+      R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen"),
+      R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth"),
+      R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats"))}
+    ${G("🔍 Entdecken &amp; Suchen",
+      R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz"),
+      R("🏷 Merkmal-Suche", "🔍 – „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen, Vorschlag antippen: 1× mit, 2× ohne"),
+      R("★ Deine Merkmale", "lange auf ein Merkmal drücken, z. B. unter „Was kommt darin vor?“ – gesammelt unter 🔍", "mst"),
+      R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num"),
+      R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art"),
+      R("🔖 Filter merken", "Entdecken filtern, dann in der Kategorien-Reihe „🔖 Filter merken“. Höchstens drei", "fmk"),
+      R("🙈 Nicht mein Ding", "Arten, die nie vorgeschlagen werden: ⚙ → 📺 Dienste &amp; Inhalte", "nmd"),
+      R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld"),
+      R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore"),
+      R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col"))}
+    ${G("🎲 Zufall &amp; Ausprobieren",
+      R("🎲 Zufall", "🎲 oben", "rnd"),
+      R("⚔️ Film-Duell", "🎲 oben", "duel"),
+      R("🍿 Filmabend", "🎲 oben", "night"),
+      R("🎡 Filmabend-Rad", "🎲 oben", "wheel"),
+      R("🧭 Stimmungs-Kompass", "🎲 oben", "comp"),
+      R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch"),
+      R("🎛 Merkmale mischen", "🎲 → ⚗️ → „Merkmale mischen“ oder „Selbst wählen“", "alch"),
+      R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec"),
+      R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel"),
+      R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm"),
+      R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit"),
+      R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog"),
+      R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 Aussehen → 🧸 Kindermodus", "mrch"))}
+    ${G("☆ Merkliste &amp; Gesehen",
+      R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus"),
+      R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein", "cal"),
+      R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber"),
+      R("⏸ Serie ruht · ⏱ Aufholplan", "in „Weiterschauen“ lange drücken. Wie viel bis zur nächsten Staffel offen ist, steht über dem Fortschritt", "disc"),
+      R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen"),
+      R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd"),
+      R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch"),
+      R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen"),
+      R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen"),
+      R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel"),
+      R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken"),
+      R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall"),
+      R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken; ist sie nicht leer, kommt erst eine Warnung"),
+      R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy"),
+      R("📚 Bücherwand", "Merkliste oder Gesehen → 🖼 → 📚: die Vorlagen zu deinen Titeln, antippen zeigt Suche, Wikipedia und Reihe"))}
+    ${G("🎬 Titel-Fenster",
+      R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung"),
+      R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen"),
+      R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung"),
+      R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
+      R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
+      R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
+      R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und unter den Diensten – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "weit unten zum Aufklappen – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset"),
+      R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"))}
+    ${G("👤 Personen &amp; Karten",
+      R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen"),
+      R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
+      R("🕸 Personen-Netz", "Reiter 👤", "net"),
+      R("👣 Wie viele Schritte", "Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt", "hop"),
+      R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧪 Extras → 🧫 Experimente", "exp"),
+      R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen"),
+      R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten", "cards"),
+      R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten"),
+      R("🪄 Karten selbst erzeugen", "⚙ → 🧪 Extras → 🛠 Entwickler einschalten, dann Person öffnen", "devset"),
+      R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Lampen antippen, Gelenklampe ziehen, Pflanze wächst mit deinen gesehenen Titeln, Hai, Wetter, Fernseher mit Merkliste (gedrückt halten öffnet), Begleiter unterwegs (noch im Umbau)", "raum"))}
+    ${G("📊 Auswertungen",
+      R("🌌 Titel-Universum", "Statistik → Universum", "uni"),
+      R("🖋 Unsichtbare Handschrift", "Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand"),
+      R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale"),
+      R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti"))}
+    ${G("🔔 Hinweise &amp; Dienste",
+      R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news"),
+      R("⭐ Neue Staffeln", "Lieblingsserien: wann die nächste Staffel kommt und wo sie online ist, auch ohne Abo. Mit Erinnerung", "staf"),
+      R("🌙 Neue Staffeln, auch wenn die App zu ist", "Mitteilung aufs Handy, höchstens etwa einmal am Tag geprüft · ⚙ → 🔔 Hinweise", "hg"),
+      R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Hinweise"),
+      R("✂ Dienst kündigen", "Links zu den Kündigungsseiten deiner Dienste", "kuend"),
+      R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url"))}
+    ${G("🎨 Aussehen",
+      R("🌲 Startbild", "⚙ → 🎨 Aussehen – Lichtung, Videothek oder Übersicht, wie oft es kommt, und zum Ansehen", "look"),
+      R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub"),
+      R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen – Clean, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "look"),
+      R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Aussehen – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus, teils in mehreren Fassungen", "look"),
+      R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Aussehen – wie oft, zum Ansehen, an/aus", "look"),
+      R("🖼 Poster laden", "⚙ → 🎨 Aussehen – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "look"),
+      R("👤 Personen ohne Foto", "⚙ → 🎨 Aussehen – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "look"),
+      R("🎃 Saison-Schmuck", "⚙ → 🎨 Aussehen – jede Saison zum Testen vorspielen", "look"))}
+    ${G("👆 Bedienung",
+      R("🧵 Spur-Leiste", "in jedem Fenster lange auf ← drücken: dein Weg als kleine Poster"),
+      R("⬆️ Nach oben", "Pfeil unten rechts, sobald du weit gescrollt hast"),
+      R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken"),
+      R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter"),
+      R("🧭 Übersichtlich-Modus", "⚙ → 👆 Bedienung → Übersichtlich-Modus", "tidyset"),
+      R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu"),
+      R("💬 Erklärung", "jeden Knopf lange drücken"),
+      R("⌨ Tastatur am Laptop", "Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt"),
+      R("🎓 Anleitung zum Ausprobieren", "die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl"),
+      R("👀 Umschauen ohne Schlüssel", "Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, nichts wird gespeichert"))}
+    ${G("⚙ Einstellungen &amp; Daten",
+      R("👋 Was ist dir wichtig?", "vier Fragen stellen die App passend ein, jederzeit wiederholbar", "ein"),
+      R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq"),
+      R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq"),
+      R("💾 Sichern &amp; Laden", "⚙ → 💾 Daten → Sichern &amp; Laden", "backup"),
+      R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset"),
+      R("🔒 Deine Daten · Speicher-Check", "⚙ → 💾 Daten → Deine Daten", "store"),
+      R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset"),
+      R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb"),
+      R("🛠 Entwicklermodus", "⚙ → 🧪 Extras → 🛠 Entwickler (Zähler unten links antippen)", "dev"))}</div><p class="help" id="goNix" hidden>Nichts gefunden. Versuche ein anderes Wort.</p>`;
 }
 function openHelp() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>ⓘ So funktioniert's</h2>
     <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft – mit Filtern, Merkliste, Folgen-Fortschritt und Hinweisen auf Neues. Alles bleibt in deinem Browser gespeichert.</p>
-    ${helpSec("🧭 Die Reiter", ul([
-      "<b>Entdecken</b> – Titel auf deinen Diensten filtern, sortieren und suchen",
-      "<b>🔥/🎬/🏢</b> – Trends, Kino und Studios &amp; Sender; nochmal antippen schaltet weiter (das helle Symbol ist gerade aktiv)",
-      "<b>👤</b> – Personen suchen (Schauspiel, Regie, Sprecher) und ihnen folgen",
-      "<b>Merkliste</b> – gemerkte Titel, angefangene Serien und deine eigenen Listen",
-      "<b>Gesehen</b> – alles Geschaute mit deinen Sternen, filter- und sortierbar",
-      "<b>Abo-Check</b> – lohnt sich ein Monat bei einem Dienst, den du nicht hast?",
-      "<b>Statistik</b> – geschaute Zeit, Lieblingsgenres, Bewertungen"]))}
     ${helpSec("🧭 Alles auf einen Blick", allAtGlanceHTML())}
-    ${helpSec("🍅 IMDb-Abfragen: 1000 am Tag", `<div id="omHelp">${ul([
-      "<b>Warum nur 1000?</b> IMDb- und Rotten-Tomatoes-Werte kommen von OMDb. Der kostenlose Schlüssel dort erlaubt 1000 Abfragen am Tag. TMDB und Wikidata haben kein solches Limit.",
-      "<b>Was kostet wie viel?</b> Einen Titel öffnen: 1. Karriere-Kurve mit IMDb oder 🍅: 1 pro Titel, höchstens 80 pro Person. Mit ★ TMDB kostet die Kurve nichts.",
-      "<b>Schon Geladenes ist gratis:</b> Jeder Wert bleibt gemerkt, normalerweise 30 Tage.",
-      "<b>Aufgebraucht?</b> Dann fehlen nur die IMDb-Werte bis zum nächsten Tag. Alles andere läuft weiter."])}
-      <div class="btnrow">${getOmdb() ? `<span class="note">Heute: ${omdbUse().n} von 1000</span>` : ""}<button class="small" data-go="omset">⚙ Kurve, Merkdauer &amp; Hinweis ändern</button><button class="small" data-go="omdev">🛠 Wofür heute?</button></div></div>`)}
-    ${helpSec("⏳ Läuft bald aus: 1000 im Monat", ul([
-      "<b>Wozu?</b> Die App warnt, bevor ein gemerkter Titel deinen Dienst verlässt. TMDB kennt diese Termine nicht.",
-      "<b>Schlüssel holen, etwa 2 Minuten:</b> developers.movieofthenight.com öffnen, E-Mail eingeben und bestätigen, Schlüssel kopieren, unter ⚙ → 🔑 einfügen. Kostenlos, ohne Zahlungsdaten.",
-      "<b>Was kostet wie viel?</b> Eine Abfrage je gemerktem Titel, etwa einmal pro Woche. Kurz vor dem Ende öfter. Die App hört vor dem Monatslimit auf.",
-      "<b>Wie viel ist weg?</b> Steht unter dem Schlüssel in ⚙ → 🔑, mit Verlauf über 35 Tage.",
-      "<b>Wie genau?</b> Dienste ändern Termine manchmal kurzfristig, und nicht jeder nennt welche."]) + `<div class="btnrow"><button class="small" data-go="aus">⚙ Schlüssel eintragen</button></div>`)}
-    ${helpSec("🔣 Symbole", `<div class="symtab">
+    ${helpSec("🔣 Symbole &amp; Bedienung", `<div class="symtab">
       <b>🔍</b><span>Titel oder Person suchen</span>
       <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
       <b>🟩 🟥</b><span>Kategorie: 1× grün = nur das, 2× rot = ohne das, 3× aus</span>
       <b>👁</b><span>Gesehene: aus (ausblenden) · mit · nur gesehene</span>
       <b>☰ ▦</b><span>Liste oder Kacheln</span>
-      <b>📅 ★</b><span>Zeitraum und Mindestbewertung</span>
+      <b>📅 ★</b><span>Zeitraum · Bewertung, Jahr und Laufzeit</span>
       <b>FSK</b><span>Altersfreigabe für Filme &amp; Serien durchschalten: 0 · 6 · 12 · 16 · 18. Lange drücken: genau diese Stufe (Standard), bis oder ab</span>
       <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
       <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
       <b>📋</b><span>im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel</span>
-      <b>direkt / JustWatch</b><span>unter dem Dienst-Logo im Titel: „direkt“ öffnet den Titel sofort, „JustWatch“ zeigt erst die Liste „Wo ansehen“ – dort aufs Logo tippen</span>
+      <b>▶</b><span>Dienst-Logo im Titel antippen: öffnet den Titel direkt beim Dienst, sonst die Liste „Wo ansehen“</span>
       <b>⇅</b><span>Sortier-Richtung umdrehen (Merkliste, Gesehen)</span>
       <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen</span>
       <b>🔔</b><span>Neuigkeiten (neue Folgen, Neues von Personen &amp; Studios)</span>
-      <b>🎲</b><span>3 Vorschläge passend zu deiner freien Zeit</span>
-      <b>⚙</b><span>Schlüssel, Dienste, Kategorien, Benachrichtigungen, Sichern</span>
-    </div>`)}
+      <b>🎲</b><span>Zufall, Duell, Filmabend, Stöbern und vieles mehr zum Ausprobieren</span>
+      <b>⚙</b><span>Schlüssel, Dienste, Aussehen, Benachrichtigungen, Sichern</span>
+    </div>` + ul([
+      "<b>Lange drücken</b> auf einen Knopf erklärt ihn",
+      "<b>Zurück-Geste</b> bzw. ← oben schließt das offene Fenster",
+      "Beim Runterscrollen verschwinden die Reiter – kurz hochwischen holt sie zurück",
+      "Grau/abgedunkelt = läuft nicht auf deinen Diensten"]))}
     ${helpSec("💡 Beispiele", ul([
+      "<b>Einfach beschreiben:</b> 🔍 → „Krimi nach 2015 unter 2 Stunden“ oder „lustige Filme aus den 90ern“",
       "<b>Anime-Abend:</b> Kategorie „Anime“ grün, Sortierung „★ ↓“",
       "<b>Was ist neu?</b> 📅 „≤ 30 T.“ und „Neu ↓“",
       "<b>Ohne Horror:</b> „Horror“ zweimal antippen (rot)",
@@ -17138,16 +17211,20 @@ function openHelp() {
       "<b>Eigene Liste:</b> Merkliste → „＋ Liste“ → im Titel 📂 antippen",
       "<b>Merkliste eines Dienstes retten:</b> Merkliste → „＋ Titel“ → „Landet in: ＋ Von Disney Plus“ → Titel sprechen und ☆ antippen – oder Screenshots machen und über „📋 Liste einfügen“ mit einer KI übernehmen",
       "<b>Familienabend:</b> FSK-Knopf lange drücken → „≤ bis einschließlich“, dann auf 6 – Kategorie „Familie“ grün"]))}
-    ${helpSec("✋ Tipps", ul([
-      "<b>Lange drücken</b> auf einen Knopf erklärt ihn",
-      "<b>Zurück-Geste</b> bzw. ← oben schließt das offene Fenster",
-      "Beim Runterscrollen verschwinden die Reiter – kurz hochwischen holt sie zurück",
-      "„Sichern &amp; Laden“ (⚙) nimmt deine Listen mit – z. B. auf ein neues Handy",
-      "Grau/abgedunkelt = läuft nicht auf deinen Diensten"]))}
-    ${helpSec("📲 Als App auf den Startbildschirm", installHelpHTML())}
+    ${helpSec("🔑 Schlüssel &amp; Abfragen", `<p class="help"><b>🎬 TMDB</b> braucht jeder, kostenlos und ohne Tageslimit. Die beiden anderen sind freiwillig.</p>` + `<div id="omHelp"><h4>🍅 IMDb-Abfragen: 1000 am Tag</h4>${ul([
+      "<b>Warum nur 1000?</b> IMDb- und Rotten-Tomatoes-Werte kommen von OMDb. Der kostenlose Schlüssel dort erlaubt 1000 Abfragen am Tag. TMDB und Wikidata haben kein solches Limit.",
+      "<b>Was kostet wie viel?</b> Einen Titel öffnen: 1. Karriere-Kurve mit IMDb oder 🍅: 1 pro Titel, höchstens 80 pro Person. Mit ★ TMDB kostet die Kurve nichts.",
+      "<b>Schon Geladenes ist gratis:</b> Jeder Wert bleibt gemerkt, normalerweise 30 Tage.",
+      "<b>Aufgebraucht?</b> Dann fehlen nur die IMDb-Werte bis zum nächsten Tag. Alles andere läuft weiter."])}
+      <div class="btnrow">${getOmdb() ? `<span class="note">Heute: ${omdbUse().n} von 1000</span>` : ""}<button class="small" data-go="omset">⚙ Kurve, Merkdauer &amp; Hinweis ändern</button><button class="small" data-go="omdev">🛠 Wofür heute?</button></div></div>` + `<h4>⏳ Läuft bald aus: 1000 im Monat</h4>` + ul([
+      "<b>Wozu?</b> Die App warnt, bevor ein gemerkter Titel deinen Dienst verlässt. TMDB kennt diese Termine nicht.",
+      "<b>Schlüssel holen, etwa 2 Minuten:</b> developers.movieofthenight.com öffnen, E-Mail eingeben und bestätigen, Schlüssel kopieren, unter ⚙ → 🔑 einfügen. Kostenlos, ohne Zahlungsdaten.",
+      "<b>Was kostet wie viel?</b> Eine Abfrage je gemerktem Titel, etwa einmal pro Woche. Kurz vor dem Ende öfter. Die App hört vor dem Monatslimit auf.",
+      "<b>Wie viel ist weg?</b> Steht unter dem Schlüssel in ⚙ → 🔑, mit Verlauf über 35 Tage.",
+      "<b>Wie genau?</b> Dienste ändern Termine manchmal kurzfristig, und nicht jeder nennt welche."]) + `<div class="btnrow"><button class="small" data-go="aus">⚙ Schlüssel eintragen</button></div>`)}
+    ${helpSec("📲 App &amp; Daten", installHelpHTML() + `<p>🔒 Alles liegt nur in diesem Browser auf diesem Gerät, auf keinem Server. „Sichern &amp; Laden“ nimmt deine Listen mit, z. B. auf ein neues Handy.</p><div class="btnrow"><button class="small" data-go="backup">💾 Sichern &amp; Laden</button><button class="small" data-go="store">🔒 Deine Daten</button></div>`)}
     ${helpSec(`🆕 Was ist neu in v${VERSION}`, newsListHTML(null), true)}
     ${helpSec("🔭 Ideen &amp; Grenzen", ideasHTML())}
-    ${helpSec("🔒 Deine Daten", `<p>Alles liegt nur in diesem Browser auf diesem Gerät – nicht bei GitHub, nicht beim Entwickler, auf keinem Server. Details und letzte Sicherung: ⚙ → „🔒 Deine Daten“.</p>`)}
     <div class="actions"><button class="small" id="helpFeedback">💬 Feedback</button><button class="small" id="helpSupport">☕ Unterstützen</button><button class="small" id="helpWelcome">Begrüßung nochmal zeigen</button></div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
@@ -17163,7 +17240,7 @@ function showWelcome() {
     <p class="help">Tipp: <b>Lange drücken</b> auf einen Knopf erklärt ihn. Alle Symbole findest du jederzeit unter <b>ⓘ</b> oben.</p>
     <p class="help">🔒 Deine Listen bleiben <b>nur auf diesem Gerät</b> in diesem Browser – kein Konto, kein Server. Ab und zu über ⚙ sichern schützt vor Verlust.</p>
     <p class="help">Schon eine andere Version genutzt (z. B. die HTML-Datei)? Dort ⚙ → „Sicherung herunterladen“ und hier ⚙ → „Sicherung laden“ – dann sind Merkliste &amp; Co. wieder da.</p>
-    ${isWeb ? `<p class="help">📲 ${isIOS ? "iPhone: Teilen-Symbol → „Zum Home-Bildschirm“ – dann läuft die App im Vollbild und Safari löscht deine Daten nicht." : "Tipp: Über ⓘ → „Als App auf den Startbildschirm“ bekommst du ein eigenes App-Symbol."}</p>` : ""}
+    ${isWeb ? `<p class="help">📲 ${isIOS ? "iPhone: Teilen-Symbol → „Zum Home-Bildschirm“ – dann läuft die App im Vollbild und Safari löscht deine Daten nicht." : "Tipp: Über ⓘ → „App &amp; Daten“ bekommst du ein eigenes App-Symbol."}</p>` : ""}
     <div class="actions"><button data-umsch>👀 Erst mal umschauen</button><button class="on" id="welcomeGo">Los geht's</button></div>
     <p class="note" style="text-align:right">Umschauen geht ohne Schlüssel, mit erfundenen Beispieltiteln.</p>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
@@ -17179,6 +17256,11 @@ function showWhatsNew(fromVer) {
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 $("#btnHelp").addEventListener("click", openHelp);
+$("#helpDlg").addEventListener("input", e => {   // Suche in „Alles auf einen Blick“
+  if (e.target.id !== "goQ") return; const q = setNorm(e.target.value).split(" ").filter(Boolean); let n = 0;
+  for (const g of $$("#goGrps .gogrp")) { const t = setNorm(g.firstElementChild.textContent); let k = 0; for (const z of g.querySelectorAll(".gor")) { const x = t + " " + setNorm(z.textContent), da = q.every(w => x.includes(w)); z.hidden = !da; if (da) k++; } g.hidden = !k; g.open = !!q.length; n += k; }
+  $("#goNix").hidden = n > 0;
+});
 $("#helpDlg").addEventListener("click", e => {
   if (e.target.id === "helpDlg" || e.target.closest("[data-hclose]")) { $("#helpDlg").close(); return; }
   if (e.target.closest("#welcomeGo")) { $("#helpDlg").close(); openSettings(); return; }
