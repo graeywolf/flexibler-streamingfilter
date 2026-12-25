@@ -30,5 +30,6 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   await ev(() => openRoom('r')); await w(1200); await lang('#roomDlg [data-pfl]');
   check('auch im Raum-Fenster liegt das Menü oben', await ev(() => { const r = $('#katMenu').getBoundingClientRect(); return !!document.elementFromPoint(r.left + 20, r.top + 12)?.closest('#katMenu'); }));
 
+  await ev(() => { openDialogs().reverse().forEach(d => d.close()); openFeedback(); }); await w(400); check('Feedback-Link trägt die Version', await ev(() => $('#helpBody a[href*=tally]').href === 'https://tally.so/r/LD0qEJ?version=' + VERSION && $('#helpBody').innerText.includes(VERSION)));
   await browser.close(); finish(errors);
 })();
