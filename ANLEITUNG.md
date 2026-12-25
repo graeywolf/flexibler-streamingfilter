@@ -60,7 +60,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ✕ | Neben der Suche: Suche löschen. Mehrere Titel bearbeiten: Titel lange drücken → ☑ Mehrere auswählen, weitere antippen. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. ✕ unten beendet die Auswahl |
 | 🗂 Reiter im Titel | Unter den Diensten: 🧭 Entdecken, 📚 Reihe (bei Serien 📺 Staffeln), 🏷 Inhalt, ℹ️ Mehr. Dein Reiter wird für Filme und Serien getrennt gemerkt, angefangene Serien starten bei Staffeln |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
-| 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt alle Titel links und die Leiste rechts. Jahrhunderte ohne Titel bleiben als Lücke stehen, auf der dünnen Linie oben ist jedes Jahr gleich breit. 🔍 sucht einen Titel und fährt hin, bei mehreren Zeiten von der ersten bis zur letzten. 〰 verbindet Titel, die zu mehreren Zeiten spielen, mit farbigen Linien (Antippen nennt den Titel, ↓ ↑ springt zur nächsten Zeit). „Reihen“ zeigt Filmreihen, Universen und Buchreihen als Balken untereinander, auch weit in der Zukunft (Dune, Star Trek). Antippen klappt die Titel mit Quelle auf, 📌 heftet eine Reihe zum Vergleichen oben an, die Auswahl darüber vergrößert einen Teil der Achse. Alle Angaben sind ohne Gewähr. ⓘ sagt, woher die Zeiten kommen und wie genau sie sind, dort kannst du auch Fehler melden |
+| 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt alle Titel links und die Leiste rechts. Zeiten ohne Titel sind kurz und laufen im Zeitraffer durch. 📳 gibt bei jedem Zeitraum mit Titeln ein kleines Tak (an/aus oben). Auf der dünnen Linie oben ist jedes Jahr gleich breit. 🔍 sucht einen Titel und fährt hin, bei mehreren Zeiten von der ersten bis zur letzten. 〰 verbindet Titel, die zu mehreren Zeiten spielen, mit farbigen Linien (Antippen nennt den Titel, ↓ ↑ springt zur nächsten Zeit). „Reihen“ zeigt Filmreihen, Universen und Buchreihen als Balken untereinander, auch weit in der Zukunft (Dune, Star Trek). Antippen klappt die Titel mit Quelle auf, 📌 heftet eine Reihe zum Vergleichen oben an, die Auswahl darüber vergrößert einen Teil der Achse. Alle Angaben sind ohne Gewähr. ⓘ sagt, woher die Zeiten kommen und wie genau sie sind, dort kannst du auch Fehler melden |
 | 🎵 Soundtrack | Im Titel-Fenster unter 🏷 Inhalt aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
 | 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
 | 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
@@ -114,7 +114,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🪝 Teilen-Fänger | In einer anderen App „Teilen → Streamingfilter“ (Android, installierte App; nach dem Update kann es etwas dauern oder eine Neuinstallation brauchen – vorher Sicherung machen) |
 | 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |
 | ⚗️ Titel-Alchemie | 🎲 → ⚗️ oder lange auf eine Kachel drücken: zwei Titel mischen, die Begründung steht unter jedem Ergebnis. 🏷 mischt die Merkmale beider Titel, mit 🎛 wählst du sie selbst; die Zahl zeigt, wie viel passt. Nach dem ersten Merkmal wird grau, was nicht dazu passt |
-| 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 🧫 Experimente |
+| 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 👆 Bedienung → 🎲 Würfel-Menü |
 | 👋 Meldung wegwischen | Meldung unten zur Seite oder nach unten schieben |
 | 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
 | 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |
@@ -260,7 +260,7 @@ Alle Bereiche lassen sich auf- und zuklappen.
 
 - **Wann ein Titel zu einem Dienst dazukam**, weiß TMDB nicht. Zeiträume beziehen sich deshalb aufs Erscheinungsdatum.
 - **FSK bei Serien:** TMDB kennt nicht für jede Serie eine deutsche Freigabe. Serien ohne Eintrag fehlen, sobald der FSK-Knopf an ist.
-- **Ablaufdaten** kennt TMDB nicht. Mit einem eigenen kostenlosen Schlüssel (⚙ → 🔑 Zugänge → ⏳ Läuft bald aus) warnt die App bei gemerkten Titeln. Termine können sich ändern.
+- **Ablaufdaten** kennt TMDB nicht. Mit einem eigenen kostenlosen Schlüssel (⚙ → 🔑 Zugänge → 📡 Streaming Availability) warnt die App bei gemerkten Titeln. Termine können sich ändern.
 - **Verfügbarkeit gibt es nur pro Staffel.** Einzelne Folgen kennt keine Quelle. Die Staffel-Einteilung von TMDB weicht bei Anime manchmal ab.
 - **Echte Handy-Benachrichtigungen** bei geschlossener App bräuchten einen eigenen Server. 🔔 sammelt alles beim nächsten Öffnen.
 - **Daten liegen im Browser (localStorage).** Website-Daten löschen heißt Daten weg, deshalb ab und zu ⚙ → Sichern.
