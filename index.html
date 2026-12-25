@@ -193,7 +193,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .dbody { padding: 16px 18px 18px; }
   .detail { display: flex; gap: 14px; }
   .detail .pthumb { width: 92px; border-radius: 8px; align-self: flex-start; cursor: zoom-in; }
-  .detail .info { flex: 1; min-width: 0; }
+  .detail .info { flex: 1; min-width: 0; } .pcol { flex: none; width: 92px; } .pcol .pthumb { display: block; width: 100%; }
+  .stp { position: relative; display: grid; place-items: center; width: 100%; height: 50px; margin: 20px 0 0; padding: 9px 7px 5px; box-sizing: border-box; background: #1d2b4a; border: 1px solid #3a4f80; border-radius: 9px; color: #e6ebf5; box-shadow: 0 5px 12px #0007; transform: rotate(-3deg); transform-origin: 50% 0; } .stp + .stp { transform: rotate(2.5deg); }
+  .stp img { max-width: 100%; max-height: 32px; object-fit: contain; filter: brightness(0) invert(1); opacity: .94; } .stp b { font-size: 11.5px; line-height: 1.15; white-space: normal; overflow-wrap: anywhere; } .stp .stn { position: absolute; left: 50%; top: -14px; width: 16px; height: 21px; margin-left: -8px; transform: rotate(14deg); filter: drop-shadow(1px 2px 1px #0008); }
   .sub { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
   .detail .ratings { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; margin-bottom: 6px; height: 26px; overflow: hidden; white-space: nowrap; }
   .detail .ratings.two { height: 57px; }   /* mit IMDb-Schlüssel: 2 Zeilen fest reserviert */
@@ -466,7 +468,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   @media (max-width: 400px) { h1 { font-size: 15px; } .hbtns { gap: 4px; } .hbtns button { padding: 5px 7px; } }
   @media (max-width: 520px) {
     .grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
-    .detail .pthumb { width: 76px; }
+    .detail .pthumb { width: 76px; } .pcol { width: 76px; } .detail .pcol .pthumb { width: 100%; }
     #gallery .gnav { display: none; }
     .hbar { grid-template-columns: 90px 1fr 30px; }
     .studios { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
@@ -897,8 +899,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #strmWay { position: absolute; z-index: 10; right: 12px; top: max(58px, calc(env(safe-area-inset-top) + 50px)); font-size: 13px; background: #0008; border-color: #ffffff30; color: #fff; }
   /* 4.24 🎲-Menü klappt am Knopf auf */
   #decideDlg.fan { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; animation: none !important; } #decideDlg.fan::backdrop { background: #05070cb8; animation: fanb .3s; } #decideDlg.fan.zu::backdrop { background: #05070c00; transition: background .3s; } @keyframes fanb { from { background: #05070c00; } }
-  #decideDlg.fan .dlg { height: 100%; max-height: none; box-sizing: border-box; padding: var(--top, 60px) 0 14px; margin-left: auto; width: min(88vw, 380px); scrollbar-width: none; } #decideDlg.fan .dtop, #decideDlg.fan h2 { display: none; } #decideDlg.fan .decide { margin: 0; padding: 4px 12px 4px 4px; gap: 7px; perspective: 900px; }
-  #decideDlg.fan .decide button { grid-template-columns: 38px minmax(0, 1fr); padding: 7px 12px 8px 8px; border-radius: 14px; gap: 0 8px; box-shadow: 0 6px 18px #0009; transform-origin: 50% -8px; animation: fanin .5s calc(var(--n) * .04s) cubic-bezier(.3, 1.6, .5, 1) backwards; } #decideDlg.fan .decide button span { font-size: 24px; } #decideDlg.fan .decide button b { font-size: 15.5px; } #decideDlg.fan .decide small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #decideDlg.fan .dlg { height: 100%; max-height: none; box-sizing: border-box; padding: var(--top, 60px) 0 14px; margin-left: auto; width: min(88vw, 380px); scrollbar-width: none; } #decideDlg.fan .dtop, #decideDlg.fan h2 { display: none; } #decideDlg.fan .decide { margin: 0; padding: 4px 12px 4px 4px; gap: 6px; perspective: 900px; }
+  #decideDlg.fan .decide button { grid-template-columns: 38px minmax(0, 1fr); padding: 5px 12px 6px 8px; border-radius: 14px; gap: 0 8px; box-shadow: 0 6px 18px #0009; transform-origin: 50% -8px; animation: fanin .5s calc(var(--n) * .04s) cubic-bezier(.3, 1.6, .5, 1) backwards; } #decideDlg.fan .decide button span { font-size: 24px; } #decideDlg.fan .decide button b { font-size: 15.5px; } #decideDlg.fan .decide small { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @keyframes fanin { from { transform: rotateX(-96deg); opacity: 0; } 25% { opacity: 1; } } #decideDlg.fan.zu .decide button { animation: fanout .2s calc((var(--m) - var(--n)) * .014s) ease-in forwards; } @keyframes fanout { to { transform: rotateX(-96deg); opacity: 0; } } .rm #decideDlg.fan .decide button { animation: none; }
   .grow { position: fixed; margin: 0; padding: 0; border: 0; color: #fff; overflow: hidden; border-radius: 14px; box-shadow: 0 14px 50px #000a; pointer-events: none; } .grow b { position: absolute; left: 14px; top: 12px; font-size: 17px; white-space: nowrap; transform-origin: 0 0; } .grow b i { font-style: normal; font-size: 24px; margin-right: 10px; vertical-align: -3px; }
   .pkt { display: grid; grid-template-columns: repeat(3, min(27vw, 118px)); justify-content: center; align-content: center; gap: 14px 12px; perspective: 1000px; } .pkm { position: relative; aspect-ratio: 5/7.4; padding: 0; border: 0; background: none; transform-style: preserve-3d; color: #fff; } .pkm > * { position: absolute; inset: 0; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 10px 24px #0009; }
@@ -1006,7 +1008,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #rndUhr { display: flex; align-items: center; gap: 12px; margin: 8px 0 0; } #rndUhr[hidden] { display: none; } #rndUhr svg { width: 84px; height: 84px; } #rndUhr small { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .rz > *, .rzb > * { translate: var(--rz, 0) 0; } .rzb > * { transition: translate .36s cubic-bezier(.3,1.5,.5,1); }
   .stars.ges span.f { position: relative; } .stars.ges span.f::after { content: ""; position: absolute; left: 50%; top: 50%; width: .5em; height: .42em; margin: -.14em 0 0 -.25em; background: radial-gradient(circle at 22% 30%, #17130a .065em, #0000 .08em), radial-gradient(circle at 78% 30%, #17130a .065em, #0000 .08em), radial-gradient(ellipse at 50% 74%, #17130a .08em, #0000 .1em); }
-  .ep.wart { background: var(--card); border-color: var(--line); color: var(--muted); font-weight: 400; } .frosch { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -20px 0 0 -13px; pointer-events: none; z-index: 2; } .frosch svg { display: block; overflow: visible; }
+  .ep.wart { background: var(--card); border-color: var(--line); color: var(--muted); font-weight: 400; } .frosch { position: absolute; left: 0; top: 0; width: 26px; height: 26px; margin: -22px 0 0 -13px; transform-origin: 50% 90%; pointer-events: none; z-index: 2; } .frosch svg { display: block; overflow: visible; }
   .lnx .nx { width: 100%; height: 100%; box-sizing: border-box; box-shadow: 0 10px 26px #000a; }
   .lor { perspective: 260px; } .lor i { position: absolute; display: block; } .lor .v { left: 0; right: 0; bottom: 0; height: 30px; transform-origin: 50% 100%; z-index: 3; } .lor .r { inset: 2px 0 0; } .lor .p { left: 17px; top: 4px; width: 24px; height: 36px; border-radius: 3px; background: #333 center/cover; z-index: 2; opacity: 0; font-size: 16px; text-align: center; line-height: 36px; }
   .lor.s .r { background: #d99a14; border-radius: 8px; clip-path: polygon(0 0,42% 0,52% 14%,100% 14%,100% 100%,0 100%); } .lor.s .v { background: #feb81c; border-radius: 6px 6px 9px 9px; } .lor.c .r, .lor.c .v { border: 2px solid #a3a6b3; border-radius: 7px; background: var(--card); box-sizing: border-box; }
@@ -1102,6 +1104,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .zts { display: flex; overflow-x: auto; overflow-y: hidden; height: 88px; padding: 0 calc(50vw - 12px); scrollbar-width: none; overscroll-behavior-x: contain; touch-action: pan-x; } .zts i { flex: 0 0 24px; height: 88px; position: relative; } .zts i::before { content: ""; position: absolute; left: 9px; bottom: 28px; width: 6px; height: var(--h); border-radius: 3px; background: #4b566d; } .zts i.on::before { background: var(--accent); } .zts i[data-l]::after { content: attr(data-l); position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font: 600 11.5px system-ui; color: #b8c0d0; white-space: nowrap; }
   .ztl { position: absolute; inset: 0; overflow-y: auto; padding: 0 64px 40vh 12px; scrollbar-width: none; } .ztl h3 { height: 46px; margin: 0; display: flex; align-items: center; gap: 8px; font-size: 17px; white-space: nowrap; overflow: hidden; } .ztl h3 small { color: var(--muted); font-weight: 400; font-size: 12.5px; } .ztz { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; height: 68px; margin-bottom: 6px; padding: 5px 8px; border: 0; border-radius: 12px; background: #171b25; text-align: left; box-shadow: none; } .ztz u { width: 39px; height: 58px; flex: none; border-radius: 6px; background: #2a3140 center/cover; } .ztz span { min-width: 0; } .ztz b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; white-space: normal; } .ztz small { color: var(--muted); font-weight: 400; } .ztmehr { height: 38px; }
   .ztr { position: absolute; right: 0; top: 6px; bottom: calc(14px + env(safe-area-inset-bottom)); width: 58px; touch-action: none; user-select: none; } .ztr::before { content: ""; position: absolute; right: 9px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: linear-gradient(#8a6d3b, #5d7f8f 35%, var(--accent) 75%, #9b7bff); } .ztr i { position: absolute; right: 20px; transform: translateY(-50%); font: 600 10.5px system-ui; color: #a9b2c4; white-space: nowrap; } .ztr u { position: absolute; right: 1px; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%; background: #fff; border: 4px solid var(--accent); box-sizing: border-box; box-shadow: 0 2px 10px #000a; } .ztbl { position: absolute; right: 70px; transform: translateY(-50%); padding: 10px 16px; border-radius: 14px; background: var(--accent); color: #06121f; font-weight: 800; font-size: 19px; white-space: nowrap; pointer-events: none; box-shadow: 0 6px 22px #000a; }
+  .decide button[data-dec="hand"] { background: linear-gradient(120deg, #2b2f4a, #7b5b8f); border: 0; } .decide button[data-dec="hand"] small { color: #ffffffcc; }
   .decide button[data-dec="zeit"] { background: linear-gradient(120deg, #5c4320, #3f5d78 60%, #5b4aa0); border: 0; }
   /* v4.54 Märchen */
   #mrRow { margin: 0 0 10px; } #mrRow button { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border: 0; border-radius: 16px; background: linear-gradient(110deg, #5a3f86, #8a4f7d); color: #fff; text-align: left; white-space: normal; } #mrRow span:first-child { font-size: 26px; } #mrRow b, #mrRow small { display: block; } #mrRow small { font-weight: 400; opacity: .9; } #mrRow i { margin-left: auto; font-style: normal; font-size: 22px; }
@@ -1655,6 +1658,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wmap { width: 100%; display: block; margin: 4px 0 6px; }
   .wmap g { fill: #2a303d; } .wmap g.wl1 { fill: #1f5f8f; } .wmap g.wl2 { fill: #2b86c4; } .wmap g.wl3 { fill: #45a8ee; } .wmap g.wl4 { fill: #9fdcff; }
   .wmap g:not(.wl0) { cursor: pointer; }
+  .wmap g { transition: opacity .25s; } .wmap.wahl g[data-cc]:not(.an) { opacity: .45; } .wmap g.an { fill: #ffd34d; }
+  .wlc { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .wlc button small { color: var(--muted); font-weight: 600; margin-left: 3px; } .wlc button.on small { color: inherit; } .wlc:not(.alle) .mehr:not(.on) { display: none; }
+  .wlk { margin: 10px 0; padding: 12px 0 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); } .wlk h4 { display: flex; align-items: center; gap: 8px; margin: 0 12px 10px 0; font-size: 16px; } .wlk h4 span { font-size: 24px; line-height: 1; } .wlk h4 small { margin-left: auto; color: var(--muted); font-weight: 500; }
+  .wlr { display: flex; gap: 10px; overflow-x: auto; padding-right: 12px; scrollbar-width: none; } .wlr button { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; flex: 0 0 84px; width: 84px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; font-weight: 400; } .wlr img, .wlr i { display: block; width: 84px; height: 126px; border-radius: 9px; object-fit: cover; background: var(--line); } .wlr i { font: normal 30px/126px sans-serif; text-align: center; } .wlr b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; font-size: 12px; line-height: 1.25; font-weight: 600; white-space: normal; overflow-wrap: anywhere; } .wlr small { color: var(--muted); font-size: 11.5px; } .wlr .st { color: var(--star); } .wlm { align-self: center; flex: none; padding: 0 6px; color: var(--muted); font-size: 13px; }
   .epwrap { overflow-x: auto; margin: 10px -4px; padding: 0 4px 6px; }
   .epgrid { display: flex; flex-direction: column; gap: 3px; width: max-content; }
   .eprow { display: flex; gap: 3px; align-items: center; }
@@ -1994,6 +2001,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
       <label class="tog"><input type="checkbox" id="optDeStart"> 🇩🇪 Deutscher Kinostart bei älteren Filmen <span class="note">(Standard: aus)</span></label>
       <label class="tog"><input type="checkbox" id="optFeat"> 🏷 „Was kommt darin vor?“ ganz unten zeigen</label>
+      <label class="tog"><input type="checkbox" id="optStPin"> 📌 Angepinnte Studios unter dem Poster zeigen</label>
       <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
@@ -2038,7 +2046,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
       <label class="tog"><input type="checkbox" id="nStaf"> ⭐ Neue Staffeln deiner Lieblingsserien, auch bei Diensten, die du nicht hast</label>
         <label class="tog"><input type="checkbox" id="nPush"> 📲 Zusätzlich als Mitteilung aufs Handy <span class="note">(wenn die App geöffnet wird und etwas Neues findet)</span></label>
-        <label class="tog"><input type="checkbox" id="nHg"> 🌙 Neue Staffeln auch melden, wenn die App zu ist</label>
+        <label class="tog"><input type="checkbox" id="nHg"> 🌙 An neue Staffeln erinnern, auch wenn die App zu ist</label>
         <div class="note" id="hgZeile"><span id="hgStand"></span> <button class="small" id="hgProbe" hidden>Jetzt testen</button></div>
         <label class="tog"><input type="checkbox" id="nBackup"> Erinnerung ans Sichern, wenn die letzte Sicherung über 30 Tage her ist</label>
       </div>
@@ -2291,6 +2299,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <button data-dec="col"><span>🎨</span><b>Farbsuche</b><small>Titel nach Posterfarbe finden</small></button>
       <button data-dec="fog"><span>🗺</span><b>Nebelkarte</b><small>Lücken im Filmwissen aufdecken</small></button>
       <button data-dec="zeit"><span>🕰</span><b>Zeitstrahl</b><small>Von der Antike bis in die Zukunft</small></button>
+      <button data-dec="hand"><span>🖋</span><b>Unsichtbare Handschrift</b><small>Wer hinter deinen Titeln steckt</small></button>
       <button data-dec="strm"><span>🌫</span><b>Szenen-Strom</b><small>Nur Szenenbilder: Was zieht dich an?</small></button>
       <button data-dec="feel"><span>🫙</span><b>Gefühls-Haufen</b><small>Titel mit demselben Gefühl sammeln</small></button>
       <button data-dec="alch"><span>⚗️</span><b>Titel-Alchemie</b><small>Zwei Titel mischen, Neues finden</small></button>
@@ -2607,7 +2616,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.60";
+const VERSION = "4.61";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2719,6 +2728,7 @@ store.set("su_customcats", customCats);
 let lastSub = store.get("su_lastsub", {});
 let studios = store.get("su_studios", []);            // angepinnte Studios {kind, id, name, logo}
 if (!localStorage.getItem("su_pinmig")) { studios = []; store.set("su_studios", studios); localStorage.setItem("su_pinmig", "1"); }   // früher automatisch gemerkt → leeren
+if (window.PROBE_ST && !studios.length) studios.push({ ...PROBE_ST[0] });   // Umschauen: ein Studio ist schon angepinnt
 studios.forEach(x => { if (!x.kind) x.kind = "company"; });
 let studioCache = store.get("su_studiocache", {});    // Name/Netz-ID -> {id, name, logo}
 let progress = store.get("su_progress", {});          // "tv:id" -> { title, poster, eps: {Staffel: [Folgen]}, knownLast }
@@ -3412,7 +3422,7 @@ function ampInner(k, rec) {
     ${e.hoch ? `<ul class="ampl"><li class="s2"><b>🔢 ${rec.f != null ? "Freigegeben erst ab " + rec.f : `Ohne FSK-Angabe, anderswo im Mittel erst ab ${e.med}`}</b></li></ul>` : ""}${e.on.length ? `<ul class="ampl">${e.on.map(zeile).join("")}</ul>` : ""}
     ${e.off.length ? `<p class="note">Auch eingetragen, bei dir auf „egal“: ${e.off.map(x => { const c = n(x.c); return `${c[1]} ${esc(c[2])}`; }).join(", ")}</p>` : ""}
     ${land.length || rec.f != null ? `<div class="ftg"><h4>Freigegeben ab</h4><div class="ampa">${rec.f != null ? `<span><b>🇩🇪 ${rec.f}</b></span>` : ""}${land.map(([c, a]) => `<span>${AMP_LAND[c]} ${a}</span>`).join("")}</div></div>` : ""}
-    <div class="ftg"><h4>Genauer nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">Szenen im IMDb-Leitfaden</a>` : ""}<a href="https://www.doesthedogdie.com/search?q=${encodeURIComponent(d?.original_language === "en" ? d.original_title || d.original_name || "" : d?.title || d?.name || "")}" target="_blank" rel="noopener">Does the Dog Die</a></div></div>
+    <div class="ftg"><h4>Genauer nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">Szenen im IMDb-Leitfaden</a>` : ""}${dddLink(k)}</div><p class="note ltip">Dort steht nichts? Dann hat noch niemand etwas eingetragen. Vorkommen kann trotzdem etwas.</p></div>
     <div class="ftg"><h4>Dein Urteil</h4><div class="btnrow"><button class="small${own === 1 ? " on" : ""}" data-ampok="1" aria-pressed="${own === 1}">👍 Passt für uns</button><button class="small${own === -1 ? " on" : ""}" data-ampok="-1" aria-pressed="${own === -1}">👎 Lieber nicht</button></div></div>
     <button class="small ampset" data-ampset>⚙ ${AMP_LV[o.lv][0]} ${AMP_LV[o.lv][1]} · Einstellen</button>`;
 }
@@ -3491,6 +3501,18 @@ function fmkTipp(b) {
 // 🔎 Websuche: welche Suchmaschine Kino-, Buch- und Kündigungs-Links öffnen (⚙ → Titel-Fenster)
 const SUCHEN = { google: ["Google", "https://www.google.com/search?q="], ddg: ["DuckDuckGo", "https://duckduckgo.com/?q="], ecosia: ["Ecosia", "https://www.ecosia.org/search?q="], startpage: ["Startpage", "https://www.startpage.com/sp/search?query="], qwant: ["Qwant", "https://www.qwant.com/?q="], brave: ["Brave", "https://search.brave.com/search?q="] };
 const sucheUrl = q => (SUCHEN[state.opts.suche] || SUCHEN.google)[1] + encodeURIComponent(q);
+// 🐶 Does the Dog Die: Die Seite hat keine verlinkbare Suche mehr. Wikidata kennt bei vielen Titeln die Nummer (P13888) → direkt hin, sonst Websuche nur auf dieser Seite, mit englischem Titel
+const dddC = new Map();   // k → { id, en }, {} = Anfrage läuft
+function dddUrl(k) {
+  const x = dddC.get(k), d = detailCache.get(k); if (x?.id) return "https://www.doesthedogdie.com/media/" + x.id;
+  return sucheUrl(`site:doesthedogdie.com ${x?.en || (d?.original_language === "en" ? d.original_title || d.original_name : d?.title || d?.name) || ""} ${(d?.release_date || d?.first_air_date || "").slice(0, 4)}`.trim());
+}
+function dddLink(k) {
+  if (!dddC.has(k)) { const [t, id] = k.split(":"); dddC.set(k, {});
+    wdSparql(`SELECT ?i ?en WHERE { ?f wdt:${t === "tv" ? "P4983" : "P4947"} "${Number(id)}" . OPTIONAL { ?f wdt:P13888 ?i } OPTIONAL { ?f rdfs:label ?en FILTER(LANG(?en) = "en") } } LIMIT 5`).then(r => {
+      const i = r.map(x => x.i?.value).find(x => /^\d+$/.test(x || "")); dddC.set(k, { id: i || "", en: r[0]?.en?.value || "" }); $$(`a[data-ddd="${k}"]`).forEach(e => { e.href = dddUrl(k); }); }).catch(() => dddC.delete(k)); }
+  return `<a href="${esc(dddUrl(k))}" data-ddd="${esc(k)}" target="_blank" rel="noopener">Does the Dog Die</a>`;
+}
 // ★ Gemerkte Merkmale: [{ key: t<Stichwort> | P…Q…, n }], lange drücken auf ein Merkmal
 var ulist = store.get("su_ulist", []); const ulHat = id => ulist.some(x => x.id === Number(id));   // gemerkte Nutzerlisten {id, name, n, d, p}
 var mst = store.get("su_mst", []); const mstHat = k => mst.some(x => x.key === k);
@@ -4152,6 +4174,7 @@ function loadKino(reset) {
     { noProv: true, extra: it => it.date ? `<div class="note">🎬 ${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : "seit " + fmtDate(it.date)}</div>` : "" });
 }
 async function resolveStudios() {
+  if (window.PROBE_ST) { const fest = x => studios.some(s => s.id === x.id); return [["📌 Angepinnt & gefolgt", PROBE_ST.filter(fest)], ["🎬 Erfundene Studios", PROBE_ST.filter(x => !fest(x))]]; }
   await Promise.all(PRESET_GROUPS.flatMap(([, ids]) => ids).map(async id => {
     const k = "co:" + id;
     if (!studioCache[k]) { try { const c = await tmdb(`/company/${id}`); studioCache[k] = { kind: "company", id, name: c.name, logo: c.logo_path }; } catch {} }
@@ -4161,7 +4184,7 @@ async function resolveStudios() {
     if (!studioCache[k]) { try { const n = await tmdb(`/network/${id}`); studioCache[k] = { kind: "network", id, name: n.name, logo: n.logo_path }; } catch {} }
   }));
   store.set("su_studiocache", studioCache);
-  const az = arr => arr.filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
+  const az = arr => arr.filter(x => x?.name).sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
   const groups = [];
   const top = [...studios];
   Object.values(follows.studios).forEach(f => { if (!top.some(x => x.kind === f.kind && x.id === f.id)) top.push({ kind: f.kind, id: f.id, name: f.name, logo: f.logo }); });
@@ -5299,7 +5322,7 @@ function renderDetail(type, d, prov) {
   $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button>${lstHTML()}</div>
     <div class="dbody">
       <div class="detail">
-        ${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}
+        <div class="pcol">${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}<div id="dPin">${stPinHTML(type, d)}</div></div>
         <div class="info">
           <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, esc(fsk), deStart(type, d)].filter(Boolean).join(" · ")}</div>
@@ -8371,8 +8394,9 @@ function gridClick(e) {
   if (nxt) { const bar = nxt.closest(".nextbar"), closed = bar.classList.toggle("closed"); if (bar.hasAttribute("data-home")) state.opts.nxHomeOpen = !closed; else state.opts.nxClosed = closed; saveOpts(); return; }
   const sb = e.target.closest("[data-story]");
   if (sb) { openStory(Number(sb.dataset.story)); return; }
-  const cc = e.target.closest("[data-cc]");
-  if (cc) { const c = cc.dataset.cc, ex = worldEx[c] || []; toast(`${regionName(c)}: ${plural(ex.length, "Titel", "Titel")} – z. B. ${ex.slice(0, 3).join(", ")}`); return; }
+  const wt = e.target.closest("[data-wt]"); if (wt) { const [t, id] = wt.dataset.wt.split(":"); openDetail(t, Number(id)); return; }
+  const wm = e.target.closest("[data-wmehr]"); if (wm) { wm.closest(".wlc").classList.add("alle"); wm.remove(); return; }
+  const cc = e.target.closest("button[data-cc]")?.dataset.cc || worldNah(e); if (cc) { worldZeig(cc); return; }
   const ty = e.target.closest("[data-ty]");
   if (ty) { const y = ty.dataset.ty, list = Object.values(seen).filter(x => (x.date || String(x.year || "")).slice(0, 4) === y); toast(`${y}: ${list.slice(0, 5).map(x => x.title).join(", ")}${list.length > 5 ? " …" : ""}`); return; }
   if (e.target.closest("[data-fogopen]")) { openFog(); return; } if (e.target.closest("[data-handopen]")) { openHand(); return; } if (e.target.closest("[data-swopen]")) { openScale(); return; }
@@ -9086,7 +9110,7 @@ async function checkEpisodes() {
 // su_staf: "tv:ID" → { id, title, poster, s: letzte gemeldete Staffel, wo: [Dienste], mine, nx: { s, d }, offen: Staffel ohne Abo-Dienst, neu: { s, wo, mine, at, ok }, aus }. ❤ Lieblingsserien sind von selbst dabei.
 var staf = store.get("su_staf", {}); const stafSave = () => { store.set("su_staf", staf); hgBald(); };
 const stafKeys = () => [...new Set([...Object.keys(staf), ...Object.keys(favs).filter(k => k.startsWith("tv:"))])].filter(k => !staf[k]?.aus), stafAn = k => !staf[k]?.aus && !!(staf[k] || favs[k]);
-const stafKnopf = k => { const an = stafAn(k); return `<button class="notel${an ? " has" : ""}" data-act="staf" aria-pressed="${an}" data-help="Meldet sich, sobald eine neue Staffel online ist, auch bei Diensten, die du gerade nicht hast.">${an ? "⭐ Neue Staffel wird gemeldet" : "☆ Neue Staffel melden"}</button>`; };
+const stafKnopf = k => { const an = stafAn(k); return `<button class="notel${an ? " has" : ""}" data-act="staf" aria-pressed="${an}" data-help="Du bekommst Bescheid, sobald eine neue Staffel online ist, auch bei Diensten, die du gerade nicht hast.">${an ? "⭐ Erinnert an neue Staffel" : "☆ An neue Staffel erinnern"}</button>`; };
 const stafRec = k => staf[k] ||= (() => { const x = watch[k] || seen[k] || progress[k] || itemCache.get(k) || {}; return { id: Number(k.split(":")[1]), title: x.title || "", poster: x.poster || null }; })();
 async function stafEine(k) {
   const x = stafRec(k), d = await titleDetails("tv", x.id), h = isoD(new Date()), S = (d.seasons || []).filter(s => s.season_number > 0), da = S.filter(s => s.air_date && s.air_date <= h).map(s => s.season_number), n = Math.max(0, ...da);
@@ -9133,15 +9157,15 @@ if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message",
 const stafText = x => x.neu && !x.neu.ok && x.neu.wo.length ? `<b class="ja">🎉 Staffel ${x.neu.s} online bei ${esc(x.neu.wo.join(", "))}</b>${x.neu.mine ? "" : " · hast du gerade nicht"}` : x.offen && x.offen > (x.s || 0) ? `Staffel ${x.offen} ist gestartet, hier noch bei keinem Dienst` : x.nx ? `Staffel ${x.nx.s} ${x.nx.d ? "ab " + fmtDate(x.nx.d) : "angekündigt, noch ohne Datum"}` : x.s == null ? "wird geprüft …" : `${x.ende ? "Beendet" : "Aktuell"} mit Staffel ${x.s}${x.wo?.length ? " · " + esc(x.wo.join(", ")) : ""}`;
 function stafMal() {
   const rang = x => x.neu && !x.neu.ok ? "0" : x.nx?.d ? "1" + x.nx.d : x.offen ? "2" : x.nx ? "3" : x.ende ? "5" : "4", l = stafKeys().map(k => [k, staf[k] || stafRec(k)]).sort((a, b) => rang(a[1]).localeCompare(rang(b[1])) || a[1].title.localeCompare(b[1].title, "de"));
-  $("#stafList").innerHTML = l.length ? l.map(([k, x]) => `<div class="stz"><button data-stt="${x.id}">${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : "<i></i>"}<span><b>${esc(x.title)}</b><small>${stafText(x)}</small>${(t => t ? `<small>⏱ ${t.replace(/^.*? · /, "")}</small>` : "")(aufPlan(k, detailCache.get(k)))}</span></button><button class="small" data-stx="${esc(k)}" aria-label="${esc(x.title)} nicht mehr melden">✕</button></div>`).join("") : `<p class="help">Noch keine Serie dabei. Öffne eine Serie und tippe auf „☆ Neue Staffel melden“, oder mach sie mit langem Drücken zum ❤ Liebling.</p>`;
+  $("#stafList").innerHTML = l.length ? l.map(([k, x]) => `<div class="stz"><button data-stt="${x.id}">${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : "<i></i>"}<span><b>${esc(x.title)}</b><small>${stafText(x)}</small>${(t => t ? `<small>⏱ ${t.replace(/^.*? · /, "")}</small>` : "")(aufPlan(k, detailCache.get(k)))}</span></button><button class="small" data-stx="${esc(k)}" aria-label="${esc(x.title)} nicht mehr erinnern">✕</button></div>`).join("") : `<p class="help">Noch keine Serie dabei. Öffne eine Serie und tippe auf „☆ An neue Staffel erinnern“, oder mach sie mit langem Drücken zum ❤ Liebling.</p>`;
 }
-function stafAuf() { stafMal(); $("#hgWeg").textContent = hgAn() ? "🌙 Meldet auch, wenn die App zu ist: an" : "🌙 Auch melden, wenn die App zu ist: aus"; $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); else { const l = stafKeys().filter(k => progress[k] && staf[k]?.nx?.d && !detailCache.has(k)); if (l.length) pool(l, 3, k => titleDetails("tv", Number(k.split(":")[1])).catch(() => {})).then(() => { if ($("#stafDlg").open) stafMal(); }); } }
+function stafAuf() { stafMal(); $("#hgWeg").textContent = hgAn() ? "🌙 Erinnert auch, wenn die App zu ist: an" : "🌙 Auch erinnern, wenn die App zu ist: aus"; $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); else { const l = stafKeys().filter(k => progress[k] && staf[k]?.nx?.d && !detailCache.has(k)); if (l.length) pool(l, 3, k => titleDetails("tv", Number(k.split(":")[1])).catch(() => {})).then(() => { if ($("#stafDlg").open) stafMal(); }); } }
 function stafWeg(k) { const alt = staf[k] && { ...staf[k] }; if (favs[k]) staf[k] = { ...stafRec(k), aus: 1 }; else delete staf[k]; stafSave(); return () => { if (alt) staf[k] = alt; else delete staf[k]; stafSave(); if ($("#stafDlg").open) stafMal(); if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k); }; }
 async function stafSchalt(k, it) {
-  if (stafAn(k)) toastUndo("Neue Staffeln werden nicht mehr gemeldet", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); toast("⭐ Neue Staffeln werden gemeldet"); stafEine(k).then(stafSave).catch(() => {}); }
+  if (stafAn(k)) toastUndo("Keine Erinnerung mehr an neue Staffeln", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); toast("⭐ Du wirst an neue Staffeln erinnert"); stafEine(k).then(stafSave).catch(() => {}); }
   if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k);
 }
-$("#stafList").addEventListener("click", e => { const x = e.target.closest("[data-stx]"), t = e.target.closest("[data-stt]"); if (x) { const n = staf[x.dataset.stx]?.title; const z = stafWeg(x.dataset.stx); stafMal(); toastUndo(`${n || "Serie"} wird nicht mehr gemeldet`, z); } else if (t) { stafOk("tv:" + t.dataset.stt); openDetail("tv", Number(t.dataset.stt)); } });
+$("#stafList").addEventListener("click", e => { const x = e.target.closest("[data-stx]"), t = e.target.closest("[data-stt]"); if (x) { const n = staf[x.dataset.stx]?.title; const z = stafWeg(x.dataset.stx); stafMal(); toastUndo(`Keine Erinnerung mehr an ${n || "die Serie"}`, z); } else if (t) { stafOk("tv:" + t.dataset.stt); openDetail("tv", Number(t.dataset.stt)); } });
 function stafOk(k) { if (staf[k]?.neu && !staf[k].neu.ok) { staf[k].neu.ok = 1; stafSave(); } }
 // Erinnerung am unteren Rand: bleibt, bis du sie erledigst, „später“ = 3 Tage Ruhe
 let stafJetzt = "";
@@ -9472,7 +9496,7 @@ const WMAP = {"W": 100, "H": 46, "codes": "CA,GL,NO,RU,US,FI,IS,SE,AX,GB,DK,LV,I
 let worldEx = {};
 function worldHTML(items) {
   const ex = {};
-  items.forEach(s => (s.ctry || []).forEach(c => (ex[c] = ex[c] || []).push(s.title)));
+  items.forEach(s => (s.ctry || []).forEach(c => (ex[c] = ex[c] || []).push(s)));
   const list = Object.entries(ex).map(([c, a]) => [c, a.length]).sort((a, b) => b[1] - a[1]);
   if (!list.length) return "";
   worldEx = ex;
@@ -9485,8 +9509,22 @@ function worldHTML(items) {
   const W = WMAP.W;
   const dots = Object.entries(by).map(([c, is]) => { const n = ex[c]?.length || 0; return `<g class="wl${lv(n)}"${n ? ` data-cc="${c}"` : ""}>${is.map(i => `<circle cx="${i % W + .5}" cy="${Math.floor(i / W) + .5}" r=".43"/>`).join("")}</g>`; }).join("");
   return `<div class="panel"><h3>🌍 Deine Filmwelt</h3><svg class="wmap" viewBox="0 0 ${W} ${WMAP.H}">${dots}</svg>
-    <div class="help">Titel aus <b>${list.length}</b> ${list.length === 1 ? "Land" : "Ländern"}: ${list.slice(0, 6).map(([c, n]) => `${flagOf(c)} ${esc(regionName(c))} ${n}`).join(" · ")}</div>
-    <div data-ex="graph" class="note">Leuchtendes Land antippen zeigt Beispiele.</div></div>`;
+    <div class="wlc">${list.map(([c, n], i) => `<button class="small${i > 5 && list.length > 7 ? " mehr" : ""}" data-cc="${c}" aria-pressed="false">${flagOf(c)} ${esc(wLand(c))} <small>${n}</small></button>`).join("")}${list.length > 7 ? `<button class="small ftm" data-wmehr>+ ${list.length - 6} Länder</button>` : ""}</div>
+    <div id="wlBox"></div><div data-ex="graph" class="note">Land auf der Karte oder unten antippen zeigt deine Titel.</div></div>`;
+}
+const wLand = c => ({ US: "USA", GB: "Großbritannien" })[c] || regionName(c);
+// Punkt auf der Karte: genau das Land oder das nächste leuchtende in der Nähe, denn viele Länder sind nur ein Punkt groß
+function worldNah(e) {
+  const m = e.target.closest(".wmap"); if (!m) return null; let best = null, d = 22;
+  m.querySelectorAll("g[data-cc]").forEach(g => { for (const o of g.children) { const q = o.getBoundingClientRect(), x = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (x < d) { d = x; best = g.dataset.cc; } } }); return best;
+}
+function worldZeig(c) {   // Land hervorheben und seine Titel als Poster zeigen, nochmal antippen schließt
+  const box = $("#wlBox"), P = box?.closest(".panel"); if (!box) return; const zu = box.dataset.c === c; buzz(6);
+  P.querySelectorAll("[data-cc]").forEach(x => { const an = !zu && x.dataset.cc === c; x.classList.toggle("an", an); if (x.matches("button")) { x.classList.toggle("on", an); x.setAttribute("aria-pressed", an); } }); P.querySelector(".wmap").classList.toggle("wahl", !zu);
+  if (zu) { delete box.dataset.c; box.innerHTML = ""; return; } box.dataset.c = c;
+  const l = [...(worldEx[c] || [])].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.vote || 0) - (a.vote || 0)), max = 30;
+  box.innerHTML = `<div class="wlk"><h4><span>${flagOf(c)}</span>${esc(wLand(c))}<small>${plural(l.length, "Titel", "Titel")}</small></h4><div class="wlr">${l.slice(0, max).map(x => `<button data-wt="${x.type}:${x.id}" aria-label="${esc(x.title)}">${x.poster ? `<img src="${IMG}${imgSz("w185")}${esc(x.poster)}" alt="" loading="lazy">` : `<i>🎬</i>`}<b>${esc(x.title)}</b><small>${x.rating ? `<span class="st">${"★".repeat(x.rating)}</span>` : esc(String(x.year || (x.date || "").slice(0, 4)))}</small></button>`).join("")}${l.length > max ? `<span class="wlm">und ${l.length - max} weitere</span>` : ""}</div></div>`;
+  if (motionOn()) box.firstChild.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
 }
 
 // 📈 Karriere-Kurve einer Person: Jahr × Bewertung, Größe = Bekanntheit
@@ -9735,7 +9773,7 @@ $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] ==
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
 $("#nmdBox").addEventListener("click", e => { const b = e.target.closest("[data-nmd]"); if (!b) return; buzz(6); const l = state.opts.nmd || [], i = b.dataset.nmd; state.opts.nmd = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; saveOpts(); provDirty = true; nmdSet(); });
 $("#optEntd").addEventListener("change", e => { state.opts.entdZu = !e.target.checked; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
-for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
+for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
@@ -10558,7 +10596,7 @@ async function fillGap(d, more) {
 $("#decideDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-dec]"), d = $("#decideDlg"); if (!b) { if (d.classList.contains("fan") && !d.classList.contains("zu")) { if (isRM()) dlgBack(d); else { d.classList.add("zu"); setTimeout(() => { if (d.open && d.classList.contains("zu")) dlgBack(d); }, 380); } } return; }   // daneben tippen klappt wieder ein
   d.close();
-  ({ zeit: () => openZeit(), col: () => openColq(), fog: () => openFog(), strm: () => openStrm(), feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
+  ({ hand: () => openHand(), zeit: () => openZeit(), col: () => openColq(), fog: () => openFog(), strm: () => openStrm(), feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
 });
 
 // 🌫 Szenen-Strom: bildschirmfüllende Szenenbilder ohne Titel. Hoch = nächstes, seitlich = umsehen, halten = Titel lüften
@@ -11570,7 +11608,7 @@ function ftInner(k) {
     ${c.kw ? ftSec("h", "Handlung &amp; Themen", g.h, 7) + ftSec("w", "Gut zu wissen", g.w, 8, ` <span class="note">nur Eingetragenes, ohne Gewähr</span>`) + ftSec("m", "Stimmung", g.m, 5) + ftSec("k", "Machart", g.k, 5) : `<div class="note">TMDB lädt …</div>`}${c.wd ? wd : `<div class="note">Wikidata lädt …</div>`}
     ${leer ? `<div class="help">${c.err ? "Gerade nicht erreichbar, bitte später nochmal aufklappen." : "Für diesen Titel hat noch niemand Merkmale eingetragen."}</div>` : c.ekw || c.ewd ? `<div class="note">${c.ekw ? "TMDB" : "Wikidata"} war gerade nicht erreichbar.</div>` : ""}
     <div class="ftg"><h4>Listen von Nutzern${c.li?.length ? ` <span class="note">lange drücken = merken ★</span>` : ""}</h4>${c.li ? c.li.length ? `<div class="ftl">${c.li.map(x => `<button data-ftli="${x.id}" class="${s.li === x.id ? "on" : ""}${ulHat(x.id) ? " stn" : ""}"><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></button>`).join("")}</div>` : `<div class="note">Keine passende Themenliste gefunden, nur Sammlungen wie „Gesehen“.</div>` : `<button class="small" data-ftlists>📋 In welchen Listen steht der Titel?</button>`}</div>
-    <div class="ftg"><h4>Mehr nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/keywords/" target="_blank" rel="noopener">IMDb-Stichwörter</a><a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">IMDb-Leitfaden für Eltern</a>` : ""}<a href="https://www.doesthedogdie.com/search?q=${encodeURIComponent(d?.original_language === "en" ? d.original_title || d.original_name || "" : d?.title || d?.name || "")}" target="_blank" rel="noopener">Does the Dog Die</a></div></div>
+    <div class="ftg"><h4>Mehr nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/keywords/" target="_blank" rel="noopener">IMDb-Stichwörter</a><a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">IMDb-Leitfaden für Eltern</a>` : ""}${dddLink(k)}</div><p class="note ltip">Dort steht nichts? Dann hat noch niemand etwas eingetragen. Vorkommen kann trotzdem etwas.</p></div>
     ${s.sel.length || s.li ? `<div class="ftres"><div class="ftb"><b>${s.li ? "📋 " + esc(c.li?.find(x => x.id === s.li)?.name || "Liste") : s.sel.map(x => esc(x.n)).join(s.and ? " + " : " oder ")}</b><div class="btnrow">${s.sel.length > 1 ? `<button class="small" data-ftand>${s.and ? "Alles davon" : "Eins davon"} ⇄</button>` : ""}<button class="small${s.mine ? " on" : ""}" data-ftmine aria-pressed="${s.mine}">Auf meinen Diensten</button>${stoe ? `<button class="small" data-ftex>🧪 In Stöbern</button>` : ""}<button class="small" data-ftx>✕ Leeren</button></div></div><div class="help" id="ftSt">${esc(s.st)}</div><div class="grid mini" id="ftRes">${s.res}</div>${s.next ? `<button class="small" data-ftnext style="width:100%;margin-top:8px">Mehr zeigen</button>` : ""}</div>` : ""}`;
 }
 const ftHTML = k => { if (state.opts.feat === false) return ""; const s = ftState(k); return `<details class="seasons" id="dFeat"${s.open ? " open" : ""}><summary>🏷 Was kommt darin vor?</summary><div id="ftBody">${s.open ? ftInner(k) : ""}</div></details>`; };
@@ -13029,20 +13067,23 @@ async function openGalaxy() {
   if (!keys.length) { $("#spStatus").textContent = "Noch keine angefangene Serie – hake im Titel-Fenster einer Serie Folgen ab, dann kreist sie hier."; return; }
   $("#spStatus").textContent = "Rechne Fortschritt …";
   const last = {}; for (const x of diary) if (x.k && x.s != null && keys.includes(x.k)) last[x.k] = Math.max(last[x.k] || 0, x.t);
-  const rows = await pool(keys, 4, async k => { try { const d = await titleDetails("tv", Number(k.slice(3))); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status, d }; } catch { return null; } });
+  let fertig = 0; const zahl = () => { fertig++; if (galaxy === me) $("#spStatus").textContent = `Rechne Fortschritt … ${fertig} von ${keys.length}`; };
+  const rows = await pool(keys, 6, async k => { try { const d = await Promise.race([titleDetails("tv", Number(k.slice(3))), new Promise((_, no) => setTimeout(no, 15000))]); zahl(); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status, d }; } catch { return null; } });
   if (galaxy !== me) return;
+  const da = rows.filter(r => r && r.st.aired);
+  if (!da.length) { $("#spStatus").innerHTML = rows.some(Boolean) ? "Von deinen angefangenen Serien ist noch keine Folge erschienen." : `Die Serien ließen sich gerade nicht laden. <button class="small" data-spa="gneu">↻ Nochmal</button>`; return; }
   const f = state.view === "watch" && state.opts.watchFilter !== "ul" ? state.opts.watchFilter : "all";
-  const okF = r => f === "all" || f === "going" ? true : f === "anime" ? isAnimeIt((r.d.genres || []).map(g => g.id), r.d.original_language) : f === "new" ? !!posterHint("tv", r.d) : (watch[r.k]?.lists || []).includes(f);
-  galaxy.list = rows.filter(r => r && r.st.aired && okF(r));
-  galaxy.fname = f === "all" ? "" : f === "anime" ? "🎌 Anime" : f === "going" ? "Angefangen" : f === "new" ? "Neu & bald" : lists.find(l => l.id === f)?.name || "";
-  if (galaxy.fname) $("#spTitle").textContent = `🪐 Serien-Galaxie · ${galaxy.fname}`;
+  const okF = r => f === "all" || f === "going" ? true : f === "anime" ? isAnimeIt((r.d.genres || []).map(g => g.id), r.d.original_language) : f === "new" ? !!posterHint("tv", r.d) : f === "aus" ? !!ausInfo(r.k) : f === "gone" ? !!(watch[r.k] && goneNote(watch[r.k])) : (watch[r.k]?.lists || []).includes(f);
+  galaxy.list = da.filter(okF); galaxy.leer = !galaxy.list.length; if (galaxy.leer) galaxy.list = da;   // Filter passt auf keine angefangene Serie → lieber alle zeigen als nichts
+  galaxy.fname = f === "all" ? "" : f === "anime" ? "🎌 Anime" : f === "going" ? "Angefangen" : f === "new" ? "Neu & bald" : f === "aus" ? "Läuft bald aus" : f === "gone" ? "Nicht mehr da" : lists.find(l => l.id === f)?.name || "";
+  if (galaxy.fname && !galaxy.leer) $("#spTitle").textContent = `🪐 Serien-Galaxie · ${galaxy.fname}`;
   galBuild();
 }
 const GAL_R = d => 90 + 230 * Math.min(1, Math.log1p(Math.max(0, d)) / Math.log1p(400));
 function galBuild() {
   [...SP.nodes].forEach(spDel); $("#spLinks").innerHTML = "";
-  const g = galaxy, list = g.list.filter(r => g.done || r.st.watched < r.st.aired);
-  $("#spChips").innerHTML = `<button class="${g.done ? "" : "on"}" data-spa="gdone" data-v="0">▶ am Schauen</button><button class="${g.done ? "on" : ""}" data-spa="gdone" data-v="1">＋ auch fertige</button>`;
+  const g = galaxy, offen = g.list.filter(r => r.st.watched < r.st.aired), alle = g.done || !offen.length, list = alle ? [...g.list] : offen;   // nichts mehr offen → fertige zeigen statt Leere
+  $("#spChips").innerHTML = `<button class="${alle ? "" : "on"}" data-spa="gdone" data-v="0">▶ am Schauen</button><button class="${alle ? "on" : ""}" data-spa="gdone" data-v="1">＋ auch fertige</button>`;
   $("#spTools").innerHTML = `<button class="icon" data-spa="gpause" title="Anhalten">${g.paused ? "▶" : "⏸"}</button><button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
   // Bahnen: diese Woche, 1 Monat, 6 Monate, 1 Jahr
   const ns = "http://www.w3.org/2000/svg";
@@ -13050,7 +13091,7 @@ function galBuild() {
     const r = GAL_R(d), c = document.createElementNS(ns, "circle"); c.setAttribute("r", r); c.setAttribute("class", "gorb"); $("#spLinks").appendChild(c);
     const t = document.createElementNS(ns, "text"); t.setAttribute("y", -r - 4); t.setAttribute("class", "glab"); t.textContent = l; $("#spLinks").appendChild(t);
   });
-  spNode({ id: "me", x: 0, y: 0, r: 34, fixed: true, cls: "sun me", html: `<div class="spf"><span class="spi">${list.length}</span></div><span class="spl">am Schauen</span>` });
+  spNode({ id: "me", x: 0, y: 0, r: 34, fixed: true, cls: "sun me", html: `<div class="spf"><span class="spi">${list.length}</span></div><span class="spl">${alle ? "Serien" : "am Schauen"}</span>` });
   const maxA = Math.max(1, ...list.map(r => r.st.aired));
   list.sort((a, b) => b.last - a.last).forEach((r, i) => {
     const days = (Date.now() - r.last) / 86400000, R = GAL_R(days), pct = r.st.watched / r.st.aired, rad = 17 + 22 * Math.sqrt(r.st.aired / maxA);
@@ -13062,7 +13103,7 @@ function galBuild() {
   });
   g.sel = null; SP.many = fx("front") && list.length > 8; SP.o.farS = 1.7;   // viele Serien: Namen erst beim Hineinzoomen oder Antippen
   spRender(); spFit(10, 1.5);
-  $("#spStatus").innerHTML = list.length ? `Größe = Folgenzahl · Ring = dein Fortschritt · je weiter draußen, desto länger nicht mehr geschaut · antippen = weiter schauen` : "Alles fertig geschaut 🎉 – mit „＋ auch fertige“ siehst du sie trotzdem.";
+  $("#spStatus").innerHTML = (g.leer ? `Bei „${esc(g.fname || "diesem Filter")}“ ist keine angefangene Serie, darum siehst du alle. ` : "") + (offen.length ? "" : "Alles fertig geschaut 🎉 ") + `Größe = Folgenzahl · Ring = dein Fortschritt · je weiter draußen, desto länger nicht mehr geschaut · antippen = weiter schauen`;
   spKick();
 }
 function galStep(dt) {
@@ -13085,6 +13126,7 @@ function galTap(n) {
 }
 function galAct(a, b) {
   if (!galaxy) return;
+  if (a === "gneu") { openGalaxy(); return; }
   if (a === "gdone") { galaxy.done = b.dataset.v === "1"; state.opts.galDone = galaxy.done; saveOpts(); galBuild(); }
   if (a === "gpause") { galaxy.paused = !galaxy.paused; b.textContent = galaxy.paused ? "▶" : "⏸"; }
 }
@@ -15441,12 +15483,14 @@ function labStars(box, n) {
 async function labEps(L) {
   const v = labV("bis"); if (!v) return false; const host = $("#dProgBody"), n = L.length;
   if (n < 2 || v === "clean") { const st = Math.min(55, 620 / n); L.forEach((b, i) => { b.animate([{ transform: "perspective(300px) rotateX(90deg)", opacity: 0 }, { transform: "perspective(300px) rotateX(-14deg)", opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }], { duration: 280, delay: i * st, easing: "ease-out", fill: "backwards" }); }); return true; }
-  const q = host.getBoundingClientRect(), P = L.map(b => { const r = b.getBoundingClientRect(); return [r.left - q.left + r.width / 2, r.top - q.top + 2]; }), st = Math.min(150, 760 / n); L.forEach(b => b.classList.add("wart")); host.style.position = "relative";
+  // Sprünge: 240 ms je Folge. Ab 15 Folgen nimmt er mehrere auf einmal, damit es unter 4 Sekunden bleibt
+  const H = Math.min(n, 14), Z = Array.from({ length: H }, (_, i) => Math.round((i + 1) * n / H) - 1), T = 240, merk = []; L.forEach(b => b.classList.add("wart")); host.style.position = "relative";
+  const wo = i => { const b = L[Z[i]]; if (b.isConnected) { const q = host.getBoundingClientRect(), r = b.parentElement.getBoundingClientRect(); merk[i] = [r.left - q.left + (b.offsetLeft - b.parentElement.offsetLeft) + b.offsetWidth / 2, r.top - q.top + (b.offsetTop - b.parentElement.offsetTop)]; } return merk[i] || [0, 0]; };   // jedes Mal neu messen: über den Folgen kann sich eine Zeile ändern
   const s = document.createElement("i"); s.className = "frosch"; s.innerHTML = `<svg viewBox="0 0 36 36"><circle cx="10" cy="7" r="6" fill="#7ccf6b"/><circle cx="26" cy="7" r="6" fill="#7ccf6b"/><circle cx="18" cy="19" r="15" fill="#7ccf6b"/><circle cx="10" cy="7" r="3" fill="#17130a"/><circle cx="26" cy="7" r="3" fill="#17130a"/><path d="M11 21q7 6 14 0" fill="none" stroke="#17130a" stroke-width="2" stroke-linecap="round"/></svg>`; host.append(s);
-  let j = -1; const a0 = [P[0][0] - 34, P[0][1]];
-  await lTw(st * n, k => { const z = Math.min(n - 1, Math.floor(k * n)), u = Math.min(1, k * n - z), a = z ? P[z - 1] : a0, b = P[z], h = Math.abs(b[1] - a[1]) > 9 ? 14 : 22, f = u < .12 || u > .88 ? .14 : 0;
-    s.style.transform = `translate(${a[0] + (b[0] - a[0]) * u}px,${a[1] + (b[1] - a[1]) * u - Math.sin(u * 3.1416) * h}px) scale(${1 + f},${1 - f})`; const bis = k >= 1 ? n - 1 : z - 1; while (j < bis) { const x = L[++j]; x.classList.remove("wart"); if (x.isConnected) x.animate([{ transform: "none" }, { transform: "translateY(3px) scale(1.06,.9)", offset: .35 }, { transform: "none" }], 220); } });
-  const e = P[n - 1]; await lTw(260, k => { s.style.transform = `translate(${e[0] + k * 46}px,${e[1] - Math.sin(k * 3) * 26}px) scale(${1 - k})`; }); s.remove(); return true;
+  let j = -1;
+  await lTw(T * H, k => { const z = Math.min(H - 1, Math.floor(k * H)), u = Math.min(1, k * H - z), b = wo(z), a = z ? wo(z - 1) : [b[0] - 34, b[1]], h = Math.abs(b[1] - a[1]) > 9 ? 16 : 24, v = Math.min(1, u / .78), f = v >= 1 ? Math.sin((u - .78) / .22 * 3.1416) * .16 : 0;   // Sprung, dann kurz sitzen und federn
+    s.style.transform = `translate(${a[0] + (b[0] - a[0]) * v}px,${a[1] + (b[1] - a[1]) * v - Math.sin(v * 3.1416) * h}px) scale(${1 + f},${1 - f})`; const bis = k >= 1 ? n - 1 : v >= 1 ? Z[z] : z ? Z[z - 1] : -1; while (j < bis) { const x = L[++j]; x.classList.remove("wart"); if (x.isConnected) x.animate([{ transform: "none" }, { transform: "translateY(3px) scale(1.06,.9)", offset: .35 }, { transform: "none" }], 260); } });
+  await lTw(380, k => { const e = wo(H - 1); s.style.transform = `translate(${e[0] + k * 46}px,${e[1] - Math.sin(k * 3) * 26}px) scale(${1 - k})`; }); s.remove(); return true;
 }
 
 // ▶ Weiterschauen: die abgehakte Folge geht sichtbar, die nächste rückt nach
@@ -15673,6 +15717,13 @@ function stdTools() {
   $("#stdTools").innerHTML = `<button class="icon" data-std="solar" title="Sonnensystem">${wz(0)}</button><button class="icon ${pin ? "on" : ""}" data-std="pin" title="Anpinnen">📌</button>`;
   $("#stdChips").innerHTML = `<button class="small ${fol ? "on" : ""}" data-std="follow">${fol ? "⭐ Gefolgt" : "☆ Folgen"}</button><button class="small ${S.mine ? "" : "on"}" data-std="mine">🌐 Alle</button>`;
 }
+// 📌 Angepinnte Studios als kleines Schild unter dem Poster: nur eigene Pins, höchstens zwei
+const stPinL = (type, d) => { if (state.opts.stPin === false || !d) return []; const da = [...(d.production_companies || []).map(x => ["company", x]), ...(d.networks || []).map(x => ["network", x])];
+  return studios.filter(s => da.some(([k, x]) => k === s.kind && (x.id === s.id || x.name === s.name))).slice(0, 2); };
+const stPinHTML = (type, d) => stPinL(type, d).map((s, i) => `<button class="stp" data-stp="${s.kind}:${s.id}" aria-label="${esc(s.name)}, angepinnt" data-help="📌 ${esc(s.name)} hast du angepinnt. Antippen zeigt alles davon.">${s.logo ? `<img src="${IMG}${imgSz("w185")}${esc(s.logo)}" alt="">` : `<b>${esc(s.name)}</b>`}<svg class="stn" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 14v11" stroke="#c9ced8" stroke-width="1.8" stroke-linecap="round"/><path d="M5.200 1.500h9.600l-1.300 6.200 3 4.300q.6 1.500-1 1.500H4.500q-1.600 0-1-1.500l3-4.300z" fill="#e5383b"/><path d="M7.600 2.800l.9 5.200-1.800 3" fill="none" stroke="#ff9a9a" stroke-width="1.300" stroke-linecap="round"/></svg></button>`).join("");
+function stPinMal() { const b = $("#dPin"), d = detailCache.get(detailKey); if (b && d) b.innerHTML = stPinHTML(detailKey.split(":")[0], d); }
+$("#detail").addEventListener("click", e => { const b = e.target.closest("[data-stp]"); if (!b) return; const s = studios.find(x => x.kind + ":" + x.id === b.dataset.stp); if (s) { buzz(8); openStudioDlg({ ...s }); } });
+$("#detail").addEventListener("error", e => { const b = e.target.closest?.(".stp"); if (!b) return; const s = studios.find(x => x.kind + ":" + x.id === b.dataset.stp); e.target.outerHTML = `<b>${esc(s?.name || "")}</b>`; }, true);
 function openStudioDlg(s) {
   stdS = { s, page: 0, mine: state.opts.moreMine !== false, run: (stdS?.run || 0) + 1, keys: new Set() };
   $("#stdTitle").innerHTML = `${s.logo ? `<img src="${IMG}${imgSz("w185")}${esc(s.logo)}" alt="">` : ""}${esc(s.name)}`;
@@ -15707,7 +15758,7 @@ $("#studioDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-std]"); if (!b || !stdS) return;
   const s = stdS.s, k = s.kind + ":" + s.id;
   if (b.dataset.std === "solar") openSolar({ kind: s.kind, id: s.id, name: s.name, img: s.logo });
-  if (b.dataset.std === "pin") { const i = studios.findIndex(x => x.kind === s.kind && x.id === s.id); if (i >= 0) studios.splice(i, 1); else studios.push({ kind: s.kind, id: s.id, name: s.name, logo: s.logo }); store.set("su_studios", studios); toast(i >= 0 ? `📌 ${s.name} nicht mehr angepinnt` : `📌 ${s.name} steht jetzt oben bei den Studios`); }
+  if (b.dataset.std === "pin") { const i = studios.findIndex(x => x.kind === s.kind && x.id === s.id); if (i >= 0) studios.splice(i, 1); else studios.push({ kind: s.kind, id: s.id, name: s.name, logo: s.logo }); store.set("su_studios", studios); stPinMal(); toast(i >= 0 ? `📌 ${s.name} nicht mehr angepinnt` : `📌 ${s.name} steht jetzt oben bei den Studios`); }
   if (b.dataset.std === "follow") {
     if (follows.studios[k]) delete follows.studios[k];
     else { const rec = follows.studios[k] = { kind: s.kind, id: s.id, name: s.name, logo: s.logo, since: Date.now(), base: null }; checkStudio(rec).then(saveFollows).catch(() => {}); toast(`Du folgst ${s.name} – neue Titel auf deinen Diensten erscheinen unter 🔔.`); }
@@ -16101,6 +16152,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.61": ["📌 Angepinnte Studios hängen als kleines Schild unter dem Poster. Antippen öffnet das Studio",
+           "🌍 Filmwelt in der Statistik: Land antippen zeigt deine Titel von dort als Poster",
+           "🪐 Serien-Galaxie bleibt nicht mehr leer, wenn ein Merkliste-Filter an ist oder alles fertig geschaut ist",
+           "🐶 Does the Dog Die öffnet gleich den richtigen Titel, sonst eine Websuche nur auf dieser Seite",
+           "🖋 Unsichtbare Handschrift jetzt auch unter 🎲 · 🐸 Der Frosch in Staffeln & Folgen hüpft langsamer und trifft"],
   "4.60": ["⚗️ Alchemie → Selbst wählen: ein Merkmal antippen, und alles, was nicht dazu passt, wird sofort grau",
            "📋 Nutzerlisten merken: im Titel unter „Was kommt darin vor?“ eine Liste lange drücken. Sie steht dann in der Merkliste"],
   "4.59": ["🎬 Kino und 🏢 Studios: keine leere Zeile mehr, alles rückt nach oben",
@@ -17154,6 +17210,7 @@ function allAtGlanceHTML() {
       R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy"),
       R("📚 Bücherwand", "Merkliste oder Gesehen → 🖼 → 📚: die Vorlagen zu deinen Titeln, antippen zeigt Suche, Wikipedia und Reihe"))}
     ${G("🎬 Titel-Fenster",
+      R("📌 Angepinnte Studios", "stehen als Schild unter dem Poster. Anpinnen: 🏢 Studios, Kachel lange drücken · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "studio"),
       R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung"),
       R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen"),
       R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung"),
@@ -17179,7 +17236,7 @@ function allAtGlanceHTML() {
       R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Lampen antippen, Gelenklampe ziehen, Pflanze wächst mit deinen gesehenen Titeln, Hai, Wetter, Fernseher mit Merkliste (gedrückt halten öffnet), Begleiter unterwegs (noch im Umbau)", "raum"))}
     ${G("📊 Auswertungen",
       R("🌌 Titel-Universum", "Statistik → Universum", "uni"),
-      R("🖋 Unsichtbare Handschrift", "Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand"),
+      R("🖋 Unsichtbare Handschrift", "🎲 oben oder Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand"),
       R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale"),
       R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti"))}
     ${G("🔔 Hinweise &amp; Dienste",
@@ -17497,7 +17554,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optEntd").checked = !state.opts.entdZu; $("#optPName").value = pNam(); $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optEntd").checked = !state.opts.entdZu; $("#optPName").value = pNam(); $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
@@ -17613,7 +17670,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat bech vorl buchwand entdZu suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat stPin bech vorl buchwand entdZu suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -17786,7 +17843,7 @@ $("#settings").addEventListener("close", () => {
 // 👋 Einrichtung mit Fragen: stellt nur vorhandene Schalter, jede Frage lässt sich überspringen, später unter ⚙ wiederholbar
 const EIN_W = [["find", "🔎", "Schnell etwas finden"], ["serie", "📺", "Serien im Blick behalten"], ["merk", "📝", "Merken und bewerten"], ["leute", "👥", "Schauspieler und Zusammenhänge"], ["spiel", "🎲", "Spielen und Ausprobieren"], ["kind", "🧸", "Mit Kindern schauen"]];
 const EIN_B = { serie: ["ephm", "who"], leute: ["career", "solar", "ensemble", "snet"], spiel: ["tcards", "pcards"] };
-const EIN_LOS = { find: ["🎲 Was schauen?", () => openDecide()], serie: ["⭐ Serie wählen, neue Staffeln melden", () => stafAuf()], merk: ["➕ Titel schnell eintragen", () => openQuickAdd()], leute: ["👤 Personen", () => { state.view = "people"; renderNav(); loadView(true); }], spiel: ["🧪 Stöbern", () => openExplore()], kind: ["🎧 Märchen anhören", () => openMaerchen()] };
+const EIN_LOS = { find: ["🎲 Was schauen?", () => openDecide()], serie: ["⭐ Serie wählen, an neue Staffeln erinnern", () => stafAuf()], merk: ["➕ Titel schnell eintragen", () => openQuickAdd()], leute: ["👤 Personen", () => { state.view = "people"; renderNav(); loadView(true); }], spiel: ["🧪 Stöbern", () => openExplore()], kind: ["🎧 Märchen anhören", () => openMaerchen()] };
 const EIN = { i: 0, w: new Set(), m: "", first: false };
 function einAuf(first) { Object.assign(EIN, { i: 0, w: new Set(state.opts.ein || []), m: "", st: "", first: !!first }); einMal(); $("#mdDlg").showModal(); }
 function einMal() {
