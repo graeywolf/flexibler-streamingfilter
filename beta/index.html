@@ -1152,6 +1152,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   /* Platz für die größere Tippfläche (4px oben und unten), sonst verrutschen die Leisten senkrecht und schneiden Knöpfe ab */
   #tabs, #cats, #nav .row2, #ctlDiscover .filters.nowrap, #ctlMore .filters.nowrap { padding-block: 4px; margin-block: -4px; overflow-y: hidden; }
   .einpv { display: flex; gap: 5px; margin: 7px 0 5px; } .einpv i { font-style: normal; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--bg); } .einlang { border-style: dashed !important; }
+  .lsleer { grid-column: 1/-1; text-align: center; padding: 26px 12px; } .lsleer p { margin: 0 0 12px; color: var(--muted); } body:has(#grid > .lsleer) #status { display: none; }
+  #spChips:has(.snrange), #spChips:has([data-spa="sg"]) { flex-wrap: wrap; overflow: visible; } #spChips [data-spa="sg"], #spChips .capb { font-size: 13px; padding-left: 10px; padding-right: 10px; } #spChips .snrange { flex: 1 0 100%; } #spChips .snrange input { flex: 1; min-width: 0; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1573,7 +1575,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .sprow span { flex: none; width: 64px; text-align: center; cursor: pointer; } .sprow img { width: 64px; border-radius: 6px; display: block; } .sprow small { font-size: 10px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .enssum .note { display: block; margin-top: 4px; }
   .wall { height: 100%; display: flex; flex-direction: column; }
-  #spChips .capb { border-style: dashed; margin-left: 8px; }
+  #spChips .capb { border-style: dashed; }
   #studioDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; border-radius: 0; background: var(--bg); }
   .stdbody { flex: 1; overflow-y: auto; padding: 4px 12px 30px; } .stdbody #stdMore { display: block; margin: 12px auto; }
   #stdTitle img { height: 22px; max-width: 90px; object-fit: contain; vertical-align: middle; margin-right: 6px; background: #fff; border-radius: 4px; padding: 2px 4px; }
@@ -2694,6 +2696,11 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 // ================= Speicher (nur im Browser) =================
 // Eigenes: wird zwischen zwei offenen Fenstern abgeglichen. ST_RAW = Stand, den dieses Fenster zuletzt gelesen oder geschrieben hat
 const ST_KEYS = new Set(["sb_watch", "sb_seen", "sb_progress", "sb_diary", "sb_fav", "sb_lists", "sb_news", "sb_cal", "sb_follow", "sb_studios", "sb_customcats", "sb_feels", "sb_recipes", "sb_opts"]), ST_RAW = new Map(), stBad = new Set();
+const BACKUP_KEYS = ["sb_providers", "sb_opts", "sb_watch", "sb_seen", "sb_customcats", "sb_lastsub", "sb_gsel", "sb_psel", "sb_sort", "sb_type", "sb_studios",
+  "sb_progress", "sb_follow", "sb_news", "sb_diary", "sb_cal", "sb_night", "sb_hiddencats", "sb_catorder", "sb_lists", "sb_catemoji", "sb_provhist", "sb_fav",
+  "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_pflanze", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_mst", "sb_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+// Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
+const stNeu = new Map();
 const ST_CACHE = ["sb_omdbcache", "sb_aus", "sb_boot", "sb_devlog", "sb_ampc", "sb_feelwd", "sb_fog", "sb_castidx", "sb_crewidx", "sb_pmix", "sb_pgen", "sb_cqp", "sb_eprt", "sb_eptot", "sb_recent", "sb_watchinfo"];   // lädt sich alles neu
 const stPut = (k, t) => { try { localStorage.setItem(k, t); return true; } catch { return false; } };
 // Hat ein anderes Fenster inzwischen gespeichert? Dann nur dessen Änderungen übernehmen, die eigenen bleiben
@@ -2708,12 +2715,13 @@ function stMerge(k, live) {
   B = B || {}; T = T || {}; for (const x of new Set([...Object.keys(B), ...Object.keys(T)])) { const b = J(B[x]); if (b === J(T[x]) || J(live[x]) !== b) continue; if (x in T) live[x] = T[x]; else delete live[x]; } return true;
 }
 const store = {
-  get(k, d) { try { const v = localStorage.getItem(k); if (ST_KEYS.has(k) && !ST_RAW.has(k)) ST_RAW.set(k, v); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  get(k, d) { try { const v = stNeu.has(k) ? stNeu.get(k) : localStorage.getItem(k); if (ST_KEYS.has(k) && !ST_RAW.has(k)) ST_RAW.set(k, v); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) {   // voller Speicher: erst Zwischenspeicher leeren, dann deutlich warnen – nie stumm verlieren
     if (ST_RAW.has(k)) stMerge(k, v); const t = JSON.stringify(v); let ok = stPut(k, t);
     if (!ok && ST_CACHE.includes(k)) { try { localStorage.removeItem(k); } catch {} return false; }
     if (!ok) for (const c of ST_CACHE) { if (localStorage.getItem(c) == null) continue; localStorage.removeItem(c); if ((ok = stPut(k, t))) break; }
     if (ST_KEYS.has(k)) { if (ok) { ST_RAW.set(k, t); stBad.delete(k); } else stBad.add(k); setTimeout(stVoll, 0); }
+    else if (BACKUP_KEYS.includes(k) && (!ok || stBad.has(k))) { if (ok) { stNeu.delete(k); stBad.delete(k); } else { stNeu.set(k, t); stBad.add(k); } setTimeout(stVoll, 0); }
     if (ok) store.on?.(k); return ok;
   },
 };
@@ -2759,7 +2767,7 @@ customCats.forEach(c => { if (!c.genres?.length && !c.lang && c.type !== "all") 
 store.set("sb_customcats", customCats);
 let lastSub = store.get("sb_lastsub", {});
 let studios = store.get("sb_studios", []);            // angepinnte Studios {kind, id, name, logo}
-if (!localStorage.getItem("sb_pinmig")) { studios = []; store.set("sb_studios", studios); localStorage.setItem("sb_pinmig", "1"); }   // früher automatisch gemerkt → leeren
+if (!localStorage.getItem("sb_pinmig")) { studios = []; store.set("sb_studios", studios); stPut("sb_pinmig", "1"); }   // früher automatisch gemerkt → leeren
 if (window.PROBE_ST && !studios.length) studios.push({ ...PROBE_ST[0] });   // Umschauen: ein Studio ist schon angepinnt
 studios.forEach(x => { if (!x.kind) x.kind = "company"; });
 let studioCache = store.get("sb_studiocache", {});    // Name/Netz-ID -> {id, name, logo}
@@ -2831,7 +2839,7 @@ function setStatus(text, isErr = false, hint = "") {
 }
 // Leere Seite: ein Satz und Knöpfe, die weiterführen
 function leer(text, ...B) { setStatus(text); if (getKey()) $("#status").insertAdjacentHTML("beforeend", `<div class="leer">${B.map(([a, t], i) => `<button class="small${i ? "" : " on"}" data-leer="${a}">${t}</button>`).join("")}</div>`); }
-document.addEventListener("click", e => { const b = e.target.closest("[data-leer]"); if (b) ({ disc: GO_FN.disc, add: openQuickAdd, imp: GO_FN.impset })[b.dataset.leer](); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-leer]"); if (b) ({ disc: GO_FN.disc, add: openQuickAdd, imp: GO_FN.impset, such: lsUeberall, alle: () => { state.opts[state.view === "seen" ? "seenFilter" : "watchFilter"] = "all"; saveOpts(); renderNav(); loadView(true); } })[b.dataset.leer](); });
 async function again() {   // nach einem Netzfehler: fehlende Startdaten nachholen, dann die Ansicht neu laden
   if (!getKey() || !$("#status").classList.contains("err")) return; setStatus("Lade …");
   try { if (!state.groups?.length) await bootData(); renderNav(); loadView(true); } catch (e) { setStatus(errorText(e), true); }
@@ -3116,7 +3124,7 @@ async function openHub() {
   const leer = '<button disabled><i></i><b>&nbsp;</b><small>&nbsp;</small></button>';
   $("#hubBox").innerHTML = `${ent.length ? `<div id="hubNext"><h3 style="margin-bottom:9px">▶ Weiterschauen</h3><div class="hubn">${leer.repeat(Math.min(3, ent.length))}</div></div>` : ""}<h3>Deine Bereiche</h3><div class="hubg">${l.map(k => { const t = [k === last ? "zuletzt" : "", sub[k]?.() || ""].filter(Boolean).join(" · "); return `<button data-hub="${k}"${k === last ? ' class="last"' : ""}><span>${HUB[k][0]}</span><b${t ? "" : ' style="grid-row:span 2"'}>${esc(HUB[k][1])}</b>${t ? `<small>${t}</small>` : ""}</button>`; }).join("")}</div><div class="note">Auf eine leere Stelle tippen, dann geht es zur App.</div>`;
   d.classList.remove("bye"); raiseDlg(d); d.scrollTop = 0; if (!ent.length) return;
-  const rows = (await Promise.all(ent.map(async ([k, p]) => { const x = await titleDetails("tv", p.id).catch(() => null), st = x && progressStats(k, x); return st?.next && st.watched < st.aired ? { p, x, st } : null; }))).filter(Boolean).slice(0, 3);
+  const rows = (await Promise.all(ent.map(async ([k, p]) => { const x = await titleDetails("tv", p.id).catch(() => null), st = x && progressStats(k, x); return st?.next && st.watched < st.aired && !serFertig(k, x) ? { p, x, st } : null; }))).filter(Boolean).slice(0, 3);
   if (run !== hubRun || !d.open) return; const b = $("#hubNext"); if (!rows.length) { b.remove(); return; }
   b.querySelector(".hubn").innerHTML = rows.map(({ p, x, st }) => `<button data-hubt="${Number(p.id)}"><i${x.poster_path ? ` style="background-image:url('${IMG}${imgSz("w342")}${esc(x.poster_path)}')"` : ""}></i><b>${esc(x.name || p.title || "")}</b><small>S${st.next.s} · F${st.next.e}</small></button>`).join("");
 }
@@ -3133,7 +3141,7 @@ function navTrack() {
   const same = navCur && navCur.view === cur.view && navCur.more === cur.more && navCur.pcards === cur.pcards && navCur.proom === cur.proom && (navCur.studio?.id ?? null) === (cur.studio?.id ?? null);
   try {
     if (!navCur) history.replaceState({ sfNav: cur }, "");
-    else if (!same && !navRestoring && !dlgEntry) history.pushState({ sfNav: cur }, "");
+    else if (!same && !navRestoring && !dlgEntry) history[history.state?.sfSel ? "replaceState" : "pushState"]({ sfNav: cur }, "");
   } catch {}
   if (navCur && !same && !navRestoring) useTick(cur.view === "more" ? cur.more : cur.view === "people" && cur.proom ? "room" : cur.view === "people" && cur.pcards ? "cards" : cur.view);
   navCur = cur; saiView();
@@ -3143,6 +3151,7 @@ addEventListener("popstate", e => {
   if (!dlgEntry) {
     const n = e.state?.sfNav;
     if (!n || openDialogs().length) return;
+    if (state.tools && msel.size) { mselAus(); return; }   // Auswahl läuft: nur sie beenden
     navRestoring = true;
     state.view = n.view; state.more = n.more; state.studio = n.studio || null; state.pcards = !!n.pcards; state.proom = !!n.proom;
     renderNav(); loadView(true);
@@ -3154,6 +3163,7 @@ addEventListener("popstate", e => {
   const d = topDialog(); if (!d) return;
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
   if (d.id === "gallery" && Z.on) { zoomClose(); ensureDlgEntry(); return; }
+  if (d.id === "gallery" && !$("#gGrid").hidden) { galGrid(false); ensureDlgEntry(); return; }   // Raster → erst zurück zum Einzelbild
   if (d.id === "kdDlg" && KD.mode !== "setup") { KD.feed = null; kdSetup(); ensureDlgEntry(); return; }   // erst zurück ins ❓-Menü, dann raus
   d.dataset.bk = "1"; d.close();
   trailBack(d.id);
@@ -3515,7 +3525,7 @@ function fmkHTML(teil) {
   return fmk.length < 3 && fmkAn(j) && !fmk.some(m => fmkKey(m.v) === jk) ? `<button class="add" data-fmk="neu" data-help="Diese Filter-Einstellung merken. Höchstens drei.">🔖${state.opts.catEmoji ? "" : " Filter merken"}</button>` : "";
 }
 function fmkSetz(v) {
-  state.type = v.type; localStorage.setItem("sb_type", v.type); state.sort = { ...v.sort }; store.set("sb_sort", state.sort); state.gsel = { ...v.gsel }; store.set("sb_gsel", state.gsel); state.psel = { ...v.psel }; store.set("sb_psel", state.psel);
+  state.type = v.type; stPut("sb_type", v.type); state.sort = { ...v.sort }; store.set("sb_sort", state.sort); state.gsel = { ...v.gsel }; store.set("sb_gsel", state.gsel); state.psel = { ...v.psel }; store.set("sb_psel", state.psel);
   for (const k in FMK_O) state.opts[k] = v.o[k] === "" ? undefined : v.o[k]; saveOpts(); renderNav(); loadView(true); $("#cats").scrollLeft = 0;
 }
 function fmkTipp(b) {
@@ -4158,7 +4168,7 @@ function loadSearch(reset) {
       if (cf && (!on || state.qSkip)) $("#status").insertAdjacentHTML("beforeend", ` <button class="small" data-qall>${on ? `Alle zeigen (+${state.qSkip})` : esc(cf.txt)}</button>`); andere();
     });
 }
-document.addEventListener("click", e => { if (!e.target.closest("[data-qtyp]")) return; state.type = "all"; localStorage.setItem("sb_type", "all"); renderNav(); loadView(true); });
+document.addEventListener("click", e => { if (!e.target.closest("[data-qtyp]")) return; state.type = "all"; stPut("sb_type", "all"); renderNav(); loadView(true); });
 // Kategorien für die Suche: dieselben Regeln wie bei „Nur gesehene“
 function searchCats() {
   const l = Object.entries(state.gsel).map(([id, st]) => [catById(id), st]).filter(x => x[0]); if (!l.length) return null;
@@ -4361,7 +4371,7 @@ async function yearSweep() {
   if (localStorage.getItem("sb_yearfix") || !getKey() || navigator.onLine === false) return;
   let bad = 0; const ids = [...new Set([...Object.values(watch), ...Object.values(seen)].filter(x => x.type === "movie" && x.id).map(x => x.id))];
   await pool(ids, 3, async id => { try { yearFix("movie:" + id, detailCache.get("movie:" + id) || await tmdb(`/movie/${id}`)); } catch (e) { if (!/404/.test(e?.message)) bad++; } });
-  if (!bad) localStorage.setItem("sb_yearfix", "1");
+  if (!bad) stPut("sb_yearfix", "1");
 }
 // 🇩🇪 Deutscher Kinostart als eigene Angabe, wenn er in einem späteren Jahr lag (nur echte Kinotermine, TV und DVD sind oft lückenhaft)
 function deStart(type, d) {
@@ -4441,7 +4451,7 @@ async function omdbData(imdb, what = "Sonstiges") {
   const data = await res.json().catch(() => ({ Response: "False", Error: "HTTP " + res.status }));
   if (data.Response === "False") {
     if (/limit/i.test(data.Error || "")) {
-      localStorage.setItem("sb_omdblimit", utcDay());
+      stPut("sb_omdblimit", utcDay());
       toast("IMDb-Tageslimit erreicht, morgen geht es weiter.");
       throw new Error("LIMIT");
     }
@@ -4578,6 +4588,8 @@ async function ausDetail(k) {   // Titel-Fenster: gemerkte Titel bei Bedarf sofo
 setTimeout(ausLauf, 9000);
 
 // ================= Ansicht: Merkliste (+ Weiterschauen) =================
+const WL_LEER = { going: ["Angefangen", "Gerade keine angefangene Serie. Hier steht sie, sobald du die erste Folge abhakst."], new: ["Neu & bald", "Gerade nichts Neues. Hier stehen gemerkte Titel, sobald eine neue Folge oder Staffel kommt oder ein Film bald digital erscheint."],
+  anime: ["Anime", "Noch kein Anime gemerkt."], gone: ["Weg", "In den letzten 30 Tagen hat kein gemerkter Titel deine Dienste verlassen."], aus: ["Läuft bald aus", "In den nächsten 31 Tagen läuft bei deinen Diensten nichts davon aus."] };
 const gkeys = ids => [...new Set((ids || []).map(id => groupOf(id)?.key).filter(Boolean))];
 function syncWatch(w, info) {
   if (!info) return;
@@ -4663,7 +4675,10 @@ function wlSave() {
   if (!wl.neu) return; wl.neu = false; saveWatch(); if (!bigIdb) return;
   const o = {}, alt = Date.now() - 90 * 864e5; for (const k in wl.m) if ((watch[k] || progress[k]) && wl.m[k].t > alt) o[k] = wl.m[k]; idb.set("sb_watchinfo", o).catch(() => {});
 }
-const wlGoing = r => (r.st && r.st.watched < r.st.aired ? 1 : 0);
+// Als „gesehen“ markiert, danach nichts mehr abgehakt und keine neue Folge erschienen: fertig, auch wenn Haken fehlen. Wieder gemerkt = wird nochmal geschaut
+function serFertig(k, d) { const s = seen[k]; if (!s || watch[k]) return false; const t = Math.max(s.seenAt || 0, s.addedAt || 0), l = d?.last_episode_to_air?.air_date; return (progress[k]?.updated || 0) <= t && (!l || l <= isoD(new Date(t))); }
+const wlGoing = r => (r.st && r.st.watched < r.st.aired && !serFertig(r.k, r.d) ? 1 : 0);
+const rausTxt = (k, n) => { const r = wlRes(k); return r && !r.inWatch && wlGoing(r) ? `${n ? `„${n}“ nicht` : "Nicht"} mehr gemerkt. Bleibt wegen deiner Haken bei den angefangenen Serien` : n ? `„${n}“ von der Merkliste genommen` : "Von der Merkliste genommen"; };
 function wlRes(k) {
   const w = watch[k] || progress[k]; if (!w) return null; const d = wlD(k);
   return { w, k, inWatch: !!watch[k], d, info: wlInfo(k), st: d && progress[k] ? progressStats(k, d) : null, it: d ? Object.assign(norm(d, w.type), { type: w.type }) : w };
@@ -4678,7 +4693,7 @@ function wlCard(k) {
   const h = cardHTML(r.it, info, lines.join("") + (noteOf(k) ? `<div class="notec">✎ ${esc(noteOf(k))}</div>` : "")); wl.h.set(k, h); return h;
 }
 const wlHere = () => state.view === "watch" && wl.run === state.run && !wallOn("watch");
-function wlStatus() { setStatus(wl.base + (wl.miss && wl.q.length + wl.busy.size ? " · ↻" : "")); }   // im Alltag still, nur beim allerersten Laden ein kleines ↻
+function wlStatus() { const t = wl.base + (wl.miss && wl.q.length + wl.busy.size ? " · ↻" : ""); if (wl.leer) leer(t, ["alle", "Ganze Merkliste zeigen"]); else setStatus(t); }   // im Alltag still, nur beim allerersten Laden ein kleines ↻
 function wlShow(k) {   // eine Kachel an Ort und Stelle erneuern, nur wenn sich etwas geändert hat
   if (!wlHere()) return; const [t, id] = k.split(":"), c = $(`#grid > .card[data-type="${t}"][data-id="${id}"]`); if (!c) return;
   const was = wl.h.get(k), h = wlCard(k); if (!h || h === was) return; c.insertAdjacentHTML("afterend", h); if (c.classList.contains("lsx")) c.nextElementSibling.classList.add("lsx"); c.remove(); if (state.tools || state.lsq) applyLs(true);
@@ -4710,13 +4725,13 @@ function wlFront() {   // was gerade zu sehen ist, zuerst nachsehen
 addEventListener("scroll", () => { if (!wl.q.length) return; clearTimeout(wl.t); wl.t = setTimeout(wlFront, 160); }, { passive: true });
 async function loadWatch() {
   setTimeout(ausLauf, 5000);
-  if (wallOn("watch")) { ++state.run; $("#more").hidden = true; return openWall(); }
-  if (state.opts.watchFilter === "ul") { ++state.run; return ulShow(); }
+  if (wallOn("watch")) { mselAus(); ++state.run; $("#more").hidden = true; return openWall(); }
+  if (state.opts.watchFilter === "ul") { mselAus(); ++state.run; return ulShow(); }
   const run = ++state.run; wl.run = run;
   if (!(GRID_VIEW === "watch" && scrollY > 0)) $("#grid").innerHTML = "";   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
   $("#more").hidden = true;
   const keys = () => [...Object.keys(watch), ...Object.keys(progress).filter(k => !watch[k])].filter(k => typesNow().includes((watch[k] || progress[k]).type));
-  if (!keys().length) { $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); leer("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken.", ["disc", "Titel entdecken"], ["imp", "Aus anderer App holen"]); return; }
+  if (!keys().length) { mselAus(); $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); leer("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken.", ["disc", "Titel entdecken"], ["imp", "Aus anderer App holen"]); return; }
   await wlReady(); if (run !== state.run) return;
   const fehlt = keys().filter(k => progress[k] && !wlD(k));   // angefangene Serien zuerst holen, damit „Als Nächstes“ nicht später hineinrutscht
   if (fehlt.length && navigator.onLine !== false) { await Promise.race([pool(fehlt.sort((a, b) => (progress[b].updated || 0) - (progress[a].updated || 0)), 8, k => titleDetails(k.split(":")[0], Number(k.split(":")[1]), true).catch(() => null)), new Promise(r => setTimeout(r, 1200))]); if (run !== state.run) return; }
@@ -4771,8 +4786,9 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     const avail = rows.filter(r => mineOf(r.info).length).length;
     const lname = lists.find(l => l.id === state.opts.watchFilter)?.name;
     const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
-    if (!rows.length && lname && !ext && !still) hall(lname);
-    if (!rows.length) wl.base = ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : `Hier passt nichts (${total} insgesamt auf der Merkliste).`;
+    const lf = !rows.length && !ext && WL_LEER[state.opts.watchFilter]; wl.leer = !!lf;
+    if (!rows.length && (lname || lf) && !ext && !still) hall(lname || lf[0]);
+    if (!rows.length) wl.base = ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : lf ? lf[1] + (state.type === "all" ? "" : ` Du siehst gerade nur ${state.type === "movie" ? "Filme" : "Serien"}.`) : `Hier passt nichts (${total} insgesamt auf der Merkliste).`;
     else wl.base = `${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${!(navigator.onLine === false || still && !wl.q.length) && res.some(r => !r.info && !wl.bad.has(r.k)) ? "prüfe Verfügbarkeit" : res.every(r => !r.info) ? "Verfügbarkeit gerade nicht prüfbar (offline?)" : `${avail} gerade auf deinen Diensten`}`;
     wlStatus(); return rows.map(r => r.k);
   } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE?.sen.isConnected) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
@@ -4808,11 +4824,11 @@ $("#seenGap").addEventListener("click", e => {
 });
 // ================= Ansicht: Gesehen =================
 async function loadSeen() {
-  if (wallOn("seen")) { ++state.run; $("#more").hidden = true; return openWall(); }
+  if (wallOn("seen")) { mselAus(); ++state.run; $("#more").hidden = true; return openWall(); }
   const run = ++state.run;
   $("#more").hidden = true;
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length) { $("#grid").innerHTML = ""; leer("Noch nichts als gesehen markiert. In einem Titel auf das Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
+  if (!items.length) { mselAus(); $("#grid").innerHTML = ""; leer("Noch nichts als gesehen markiert. In einem Titel auf das Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
   const total = items.length;
   if (["vote", "release"].includes(state.opts.listSort) || state.opts.seenFilter === "anime") {
     if (items.some(s => s.genreIds === undefined || s.minutes === undefined)) setStatus("Lade Infos …");
@@ -4859,7 +4875,8 @@ async function loadSeen() {
   const avg = rated.length ? (rated.reduce((a, s) => a + s.rating, 0) / rated.length).toFixed(1).replace(".", ",") : null;
   const catTxt = scat ? `${catName(scat)}: ` : "";
   setStatus(items.length ? `${catTxt}${items.length}${items.length < total ? " von " + total : ""} gesehen${avg ? ` · Durchschnitt ${avg} ★` : ""}${exOn("list") ? " · Sterne antippen zum Bewerten" : ""}`
-    : `${scat ? `Noch nichts aus „${catName(scat)}“ gesehen` : "Hier passt nichts"} (${total} gesehen insgesamt).`);
+    : !scat && state.opts.seenFilter === "new" ? "Gerade nichts Neues. Hier stehen gesehene Serien, sobald eine neue Folge oder Staffel kommt." : `${scat ? `Noch nichts aus „${catName(scat)}“ gesehen` : "Hier passt nichts"} (${total} gesehen insgesamt).`);
+  if (!items.length && !scat) leer($("#status").textContent, ["alle", "Alles Gesehene zeigen"]);
 }
 // Passt ein gesehener Titel zu einer Kategorie? (Genres alle, Stichwörter mindestens eins, ggf. Sprache)
 function seenInCat(c, s) {
@@ -5608,7 +5625,7 @@ $("#detail").addEventListener("click", e => {
       const w0 = watch[k]; if (w0) vanish($("#detailBody .pthumb"), w0.poster || it.poster, true);
       if (watch[k]) delete watch[k];
       else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
-      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen"); refreshActs(k); if (watch[k]) { animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
+      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : rausTxt(k)); refreshActs(k); if (watch[k]) { animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
       if (!watch[k] && w0) memoUndo(k, w0); break; }
     case "seen":
       if (seen[k]) { unsee(k, "Nicht mehr als gesehen markiert", () => { dirty = true; }); dirty = true; refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink"); break; }
@@ -5802,7 +5819,7 @@ $("#qaRes").addEventListener("click", e => {
   if (st) {
     const k = st.dataset.qk, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
     const lname = lists.find(l => l.id === qaTarget())?.name;
-    let w0; if (qaIn(k)) { if (qaTarget()) watch[k].lists = (watch[k].lists || []).filter(x => x !== qaTarget()); else { w0 = watch[k]; delete watch[k]; } QA.dirty = true; if (w0?.memo) memoUndo(k, w0, qaMarkStars); else toast(qaTarget() ? `Aus „${lname}“ genommen` : "Von der Merkliste genommen", st); }
+    let w0; if (qaIn(k)) { if (qaTarget()) watch[k].lists = (watch[k].lists || []).filter(x => x !== qaTarget()); else { w0 = watch[k]; delete watch[k]; } QA.dirty = true; if (w0?.memo) memoUndo(k, w0, qaMarkStars); else toast(qaTarget() ? `Aus „${lname}“ genommen` : rausTxt(k), st); }
     else { qaMerk(it); flyMark(st.closest(".qai")?.querySelector("img, .qaim"), st); toast(`★ Gemerkt${lname ? ` · in „${lname}“` : ""}`, st); buzz(10); }
     saveWatch(); qaMarkStars();
     if (qaIn(k) && fx("bounce") && !isRM()) { st.classList.remove("pop"); void st.offsetWidth; st.animate([{ transform: "scale(.6) rotate(-90deg)" }, { transform: "scale(1.25) rotate(10deg)" }, { transform: "none" }], { duration: 450, easing: "ease-out" }); }
@@ -6046,10 +6063,11 @@ function applyLs(inner) {
     c.hidden = !ok; tot++; if (ok) n++;
   });
   const nb = g.querySelector(":scope > .nextbar"); if (nb) nb.hidden = !!q;
+  g.querySelector(":scope > .lsleer")?.remove(); if (q && !n && tot) { const x = document.createElement("div"); x.className = "lsleer"; x.innerHTML = `<p>Kein Treffer für „${esc(state.lsq.trim())}“ ${v === "seen" ? "unter Gesehen" : "auf der Merkliste"}${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.</p><button class="small on" data-leer="such">🔍 Überall suchen</button>`; g.appendChild(x); }
   $("#lsN").textContent = q ? `${n} / ${tot}` : "";
   g.classList.toggle("tools", !!state.tools);
   g.querySelectorAll(".card .tq").forEach(b => b.remove());
-  if (msel.size) mselBar();
+  mselNur(); if (msel.size) mselBar();
 }
 function tqClick(b) {
   const c = b.closest(".card"); if (!c) return;
@@ -6086,24 +6104,30 @@ function tqClick(b) {
 $("#lsQ").addEventListener("input", e => { state.lsq = e.target.value; $("#lsX").hidden = !state.lsq; applyLs(); });
 // 🔧 Mehrere auf einmal: Kacheln antippen = auswählen, unten die Leiste
 const msel = new Set();
+function lsUeberall() { const q = state.lsq.trim(); state.view = "discover"; state.searchOpen = true; state.mf = []; state.query = $("#search").value = q; state.qsort = state.qAll = null; state.qNone = false; clearTimeout(searchTimer); renderNav(); loadView(true); scrollTo({ top: 0 }); }
 function mselBar() {
   let b = $("#selBar"); const an = state.tools && ["watch", "seen"].includes(state.view) && msel.size; $$("#grid > .card").forEach(c => c.classList.toggle("msel", !!state.tools && msel.has(keyOf(c.dataset.type, c.dataset.id)))); if (!state.tools) msel.clear();
   if (!an) { b?.remove(); return; } if (!b) { b = document.createElement("div"); b.id = "selBar"; document.body.appendChild(b); } const w = state.view === "watch";
   b.innerHTML = `<button class="small" data-ms="x" title="Auswahl beenden">✕ ${msel.size} gewählt</button><i></i><button class="small" data-ms="move">${w ? "👁 Gesehen" : "☆ Merkliste"}</button>${w ? `<button class="small" data-ms="list">📂 In Liste</button>` : ""}<button class="small" data-ms="fav">❤</button><button class="small" data-ms="weg">🗑</button><div id="selLst" hidden>${lists.map(l => `<button class="small" data-msl="${esc(l.id)}">${esc(l.name)}</button>`).join("")}<button class="small" data-msl="+">＋ neue Liste</button></div>`;
   document.body.style.setProperty("--selH", b.offsetHeight + "px");
 }
-async function mselDo(a, lid) {
-  const w = state.view === "watch", ks = [...msel].filter(k => w ? watch[k] || progress[k] : seen[k]), n = ks.length; if (!n) return; const T = x => plural(x, "Titel", "Titel"), W = {}, S = {}, F = {}, d0 = [...diary]; ks.forEach(k => { W[k] = watch[k] && { ...watch[k] }; S[k] = seen[k]; F[k] = favs[k]; });
-  if (a === "weg") { const m = ks.map(k => (watch[k] || seen[k] || progress[k]).title), nf = ks.filter(k => k.startsWith("movie:")).length; if (!await askDel({ title: w ? "Von der Merkliste nehmen?" : "Aus Gesehen entfernen?", what: "Deine Auswahl", n, has: [nf ? plural(nf, "Film", "Filme") : "", n - nf ? plural(n - nf, "Serie", "Serien") : ""].filter(Boolean).join(" und "), names: m, stays: w ? "Abgehakte Folgen bleiben." : "Sterne und Datum kommen zurück, wenn du sie innerhalb von 60 Tagen wieder als gesehen markierst.", ok: "Entfernen" })) return; }
+function mselNur() {   // nach Filtern oder Suchen: ausgewählt bleibt nur, was noch in der Liste zu sehen ist
+  if (!msel.size) return; const da = new Set($$("#grid > .card:not([hidden])").map(c => keyOf(c.dataset.type, c.dataset.id)));
+  if (GMORE && !qaNormT(state.lsq || "")) GMORE.parts.slice(GMORE.i).forEach(x => x.k && da.add(x.k));   // beim Scrollen noch nicht gebaut
+  msel.forEach(k => { if (!da.has(k)) msel.delete(k); }); if (!msel.size) mselAus();
+}
+async function mselDo(a, lid, ein) {   // ein = nur dieser Titel (Kachelmenü)
+  if (!ein) mselNur(); const w = state.view === "watch", ks = (ein ? [ein] : [...msel]).filter(k => w ? watch[k] || progress[k] : seen[k]), n = ks.length; if (!n) return; const T = x => plural(x, "Titel", "Titel"), W = {}, S = {}, F = {}, d0 = [...diary]; ks.forEach(k => { W[k] = watch[k] && { ...watch[k] }; S[k] = seen[k]; F[k] = favs[k]; });
+  if (a === "weg") { const m = ks.map(k => (watch[k] || seen[k] || progress[k]).title), nf = ks.filter(k => k.startsWith("movie:")).length; if (!await askDel({ title: w ? "Von der Merkliste nehmen?" : "Aus Gesehen entfernen?", what: "Deine Auswahl", n, has: [nf ? plural(nf, "Film", "Filme") : "", n - nf ? plural(n - nf, "Serie", "Serien") : ""].filter(Boolean).join(" und "), names: m, stays: w ? "Abgehakte Folgen bleiben" + (ks.some(k => progress[k]) ? ", angefangene Serien stehen deshalb weiter hier." : ".") : "Sterne und Datum kommen zurück, wenn du sie innerhalb von 60 Tagen wieder als gesehen markierst.", ok: "Entfernen" })) return; }
   ks.forEach(k => {
-    if (a === "weg") { if (w) delete watch[k]; else { gonePut(k, seen[k]); delete seen[k]; } }
+    if (a === "weg") { if (w) delete watch[k]; else { diaryOut(k); gonePut(k, seen[k]); delete seen[k]; } }
     if (a === "fav") favs[k] ||= Date.now();
     if (a === "list" && watch[k]) watch[k].lists = [...new Set([...(watch[k].lists || []), lid])];
-    if (a === "move" && w) { const it = watch[k] || progress[k], [t, id] = k.split(":"); seen[k] = { ...record({ ...it, type: t, id: +id }), seenAt: Date.now(), rating: 0, ...(detailCache.get(k) ? statsInfo(t, detailCache.get(k)) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(goneTake(k) || {}) }; if (t === "movie" && istHeute(seen[k].seenAt)) logDiary(k); delete watch[k]; if (!detailCache.get(k)) titleDetails(t, +id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(t, dd)); saveSeen(); } }).catch(() => {}); }
-    if (a === "move" && !w) { const x = seen[k]; watch[k] = x.wasWatch || { ...record(x), added: Date.now(), lastMine: [] }; gonePut(k, x); delete seen[k]; }
+    if (a === "move" && w) { const it = watch[k] || progress[k], [t, id] = k.split(":"); if (seen[k]) { seen[k] = { ...seen[k] }; if (t === "movie") { seen[k].seenAt = Date.now(); delete seen[k].late; } } else seen[k] = { ...record({ ...it, type: t, id: +id }), seenAt: Date.now(), rating: 0, ...(detailCache.get(k) ? statsInfo(t, detailCache.get(k)) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(goneTake(k) || {}) }; if (t === "movie" && istHeute(seen[k].seenAt) && !diary.some(x => x.k === k && x.s == null && istHeute(x.t))) logDiary(k); delete watch[k]; if (!detailCache.get(k)) titleDetails(t, +id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(t, dd)); saveSeen(); } }).catch(() => {}); }
+    if (a === "move" && !w) { const x = seen[k]; watch[k] = x.wasWatch || { ...record(x), added: Date.now(), lastMine: [] }; diaryOut(k); gonePut(k, x); delete seen[k]; }
   });
   const nm = lists.find(l => l.id === lid)?.name, zu = () => { saveWatch(); saveSeen(); saveFavs(); store.set("sb_diary", diary); updateCounts(); loadView(false); };
-  mselAus(); zu(); toastUndo({ weg: `${T(n)} entfernt`, fav: `❤ ${T(n)} als Liebling`, list: `📂 ${T(n)} in „${nm}“`, move: w ? `👁 ${T(n)} → Gesehen` : `☆ ${T(n)} → Merkliste` }[a], () => { ks.forEach(k => { [[watch, W], [seen, S], [favs, F]].forEach(([o, z]) => { if (z[k]) o[k] = z[k]; else delete o[k]; }); }); diary = d0; zu(); });
+  const tn = ein ? `„${(watch[ein] || seen[ein])?.title || "Titel"}“` : T(n); if (!ein) mselAus(); zu(); toastUndo({ weg: `${T(n)} entfernt`, fav: `❤ ${T(n)} als Liebling`, list: `📂 ${T(n)} in „${nm}“`, move: w ? `👁 ${tn} → Gesehen` : `☆ ${tn} → Merkliste${ein && progress[ein] ? ", Haken bleiben" : ""}` }[a], () => { ks.forEach(k => { [[watch, W], [seen, S], [favs, F]].forEach(([o, z]) => { if (z[k]) o[k] = z[k]; else delete o[k]; }); }); diary = d0; zu(); });
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("#selBar [data-ms]"), l = e.target.closest("#selBar [data-msl]"); if (!b && !l) return; buzz(8);
@@ -6111,8 +6135,10 @@ document.addEventListener("click", e => {
   if (b.dataset.ms === "x") mselAus(); else if (b.dataset.ms === "list") $("#selLst").hidden = !$("#selLst").hidden; else mselDo(b.dataset.ms);
 });
 $("#grid").addEventListener("click", e => { if (!state.tools || !["watch", "seen"].includes(state.view)) return; const c = e.target.closest("#grid > .card"); if (!c || e.target.closest(".tq, .stars")) return; e.stopPropagation(); e.preventDefault(); const k = keyOf(c.dataset.type, c.dataset.id); msel.has(k) ? msel.delete(k) : msel.add(k); buzz(6); if (msel.size) mselBar(); else mselAus(); }, true);
-function mselAn(k) { state.tools = true; msel.clear(); tqBack.clear(); if (k) msel.add(k); applyLs(); mselBar(); toast("☑ Weitere Titel antippen. ✕ unten beendet die Auswahl."); }
-function mselAus() { if (!state.tools) return; state.tools = false; msel.clear(); tqBack.clear(); mselBar(); applyLs(); }
+// Die Auswahl hat einen eigenen Verlaufseintrag: Zurück beendet nur sie. Endet sie anders, kommt er wieder weg
+function selWeg(n = 0) { if (state.tools || !history.state?.sfSel && !dlgEntry && !ignorePop) return; if (history.state?.sfSel && !dlgEntry && !ignorePop) popWeg(); else if (n < 25) setTimeout(selWeg, 60, n + 1); }
+function mselAn(k) { state.tools = true; if (!history.state?.sfSel) try { history.pushState({ sfNav: navCur, sfSel: 1 }, ""); } catch {} msel.clear(); tqBack.clear(); if (k) msel.add(k); applyLs(); mselBar(); toast("☑ Weitere Titel antippen. ✕ unten beendet die Auswahl."); }
+function mselAus() { if (!state.tools) return; state.tools = false; msel.clear(); tqBack.clear(); mselBar(); applyLs(); selWeg(); }
 $("#lsX").addEventListener("click", () => { state.lsq = ""; $("#lsQ").value = ""; $("#lsX").hidden = true; applyLs(); buzz(6); });
 // ⊞ Galerie als Raster
 var gal = { urls: [] };
@@ -7008,7 +7034,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         else seenMilestone?.();
       }
       if (a === "unseen") unsee(k, `${title}: nicht mehr gesehen`, () => $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))));
-      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : "Von der Merkliste genommen", c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); }
+      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
       QA.dirty = true; updateCounts();
@@ -7032,8 +7058,8 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return;
       close(); if (a === "mehr") { mselAn(k); return; }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`); loadView(false); }
-      if (a === "move") { tqClick(c.querySelector(".poster") || c); tqBack.delete(k); loadView(false); if (v === "seen" && progress[k]) toast("☆ Zurück auf der Merkliste, Haken bleiben. Von vorn: lange drücken → 🔄"); }
-      if (a === "raus") { const w0 = watch[k]; delete watch[k]; saveWatch(); loadView(false); toastUndo(`„${title}“ von der Merkliste genommen`, () => { if (!watch[k]) watch[k] = w0; saveWatch(); loadView(false); }); }
+      if (a === "move") mselDo("move", null, k);
+      if (a === "raus") { const w0 = watch[k]; delete watch[k]; saveWatch(); loadView(false); toastUndo(rausTxt(k, title), () => { if (!watch[k]) watch[k] = w0; saveWatch(); loadView(false); }); }
       if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
       if (a === "wieder") wiederGesehen(k, () => loadView(false));
       if (a === "again") (async () => {
@@ -7814,13 +7840,10 @@ $("#catSave").addEventListener("click", () => {
 });
 
 // ================= Sichern & Laden =================
-const BACKUP_KEYS = ["sb_providers", "sb_opts", "sb_watch", "sb_seen", "sb_customcats", "sb_lastsub", "sb_gsel", "sb_psel", "sb_sort", "sb_type", "sb_studios",
-  "sb_progress", "sb_follow", "sb_news", "sb_diary", "sb_cal", "sb_night", "sb_hiddencats", "sb_catorder", "sb_lists", "sb_catemoji", "sb_provhist", "sb_fav",
-  "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_pflanze", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_mst", "sb_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
   const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["sb_key", "sb_omdb", "sb_sakey"] : [])];
   const data = {};
-  for (const k of keys) { const v = stBad.has(k) ? JSON.stringify(ST_LIVE[k]()) : localStorage.getItem(k); if (v != null) data[k] = v; }
+  for (const k of keys) { const v = stNeu.has(k) ? stNeu.get(k) : stBad.has(k) ? JSON.stringify(ST_LIVE[k]()) : localStorage.getItem(k); if (v != null) data[k] = v; }
   return JSON.stringify({ app: "flexibler-streamingfilter", version: VERSION, exported: new Date().toISOString(), data }, null, 1);
 }
 // Was ist hier neuer als die Sicherung? (gemerkt, gesehen, Folgen)
@@ -7857,10 +7880,10 @@ function restoreBackup(text) {
   const neu = `<ul><li>Sicherung vom <b>${dat}</b>: ${count(obj.data.sb_watch)} gemerkt, ${count(obj.data.sb_seen)} gesehen.</li><li>Jetzt hier: ${Object.keys(watch).length} gemerkt, ${Object.keys(seen).length} gesehen. Das wird <b>ersetzt</b>.</li></ul>`;
   askSteps([{ title: "Sicherung laden?", html: neu, ok: nun ? "Jetzigen Stand ersetzen" : "Laden", hold: !!nun }]).then(ok => ok && apply());
 }
-$("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); localStorage.setItem("sb_lastbackup", String(Date.now())); $("#bkNag").hidden = true; labSicher($("#bkDownload")); });
+$("#bkDownload").addEventListener("click", () => { download(`streamingfilter-sicherung-${today()}.json`, backupText(), "application/json"); store.set("sb_lastbackup", Date.now()); $("#bkNag").hidden = true; labSicher($("#bkDownload")); });
 $("#bkCopy").addEventListener("click", async () => {
   const t = backupText();
-  try { await navigator.clipboard.writeText(t); $("#bkCopy").textContent = "✓ Kopiert"; localStorage.setItem("sb_lastbackup", String(Date.now())); labSicher($("#bkCopy")); }
+  try { await navigator.clipboard.writeText(t); $("#bkCopy").textContent = "✓ Kopiert"; store.set("sb_lastbackup", Date.now()); labSicher($("#bkCopy")); }
   catch { $("#bkText").value = t; $("#bkText").select(); $("#bkCopy").textContent = "Text unten markiert – kopieren"; }
   setTimeout(() => ($("#bkCopy").textContent = "📋 Sicherung kopieren"), 2500);
 });
@@ -8249,9 +8272,9 @@ $("#tabs").addEventListener("click", e => {
   } else if (b.dataset.view === "people" && state.view === "people") {   // 👤/🃏/🏆 nochmal antippen = weiterschalten
     pSet({ p: "c", c: "r", r: "p" }[pMode()]); toast(PMODE[pMode()]);
   } else if (b.dataset.view === "people" && !tidy() && !localStorage.getItem("sb_cardhint")) {
-    localStorage.setItem("sb_cardhint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🃏 Sammelkarten und 🏆 Erfolge & Raum"), 600);
+    stPut("sb_cardhint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🃏 Sammelkarten und 🏆 Erfolge & Raum"), 600);
   } else if (b.dataset.view === "more" && !tidy() && !localStorage.getItem("sb_morehint")) {
-    localStorage.setItem("sb_morehint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios"), 600);
+    stPut("sb_morehint", "1"); setTimeout(() => toast("Tipp: Nochmal antippen schaltet weiter zu 🎬 Kino und 🏢 Studios"), 600);
   }
   state.view = b.dataset.view; renderNav(); loadView(true);
 });
@@ -8267,7 +8290,7 @@ $("#moreMine").addEventListener("change", e => { state.opts.moreMine = !e.target
 $("#studioBack").addEventListener("click", () => { state.studio = null; renderNav(); loadView(true); });
 $("#typeSeg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  state.type = b.dataset.type; localStorage.setItem("sb_type", state.type);
+  state.type = b.dataset.type; stPut("sb_type", state.type);
   renderNav(); loadView(true);
 });
 $("#sortSeg").addEventListener("click", e => {
@@ -8409,7 +8432,7 @@ async function renderHomeNext() {
   if (state.view !== "discover" || state.query || state.mf.length || !ent.length) { box.innerHTML = ""; return; }
   const res = await Promise.all(ent.map(async ([k, p]) => { const d = await titleDetails("tv", p.id).catch(() => null); return { k, p, d, st: d ? progressStats(k, d) : null }; }));
   if (run !== homeNextRun || state.view !== "discover" || state.query) return;
-  const rows = res.filter(r => r.st?.next && r.st.watched < r.st.aired).sort((a, b) => (b.p.updated || 0) - (a.p.updated || 0));
+  const rows = res.filter(r => r.st?.next && wlGoing(r)).sort((a, b) => (b.p.updated || 0) - (a.p.updated || 0));
   if (!rows.length) { box.innerHTML = ""; return; }
   const ruh = rows.filter(r => r.p.ruht), wach = rows.filter(r => !r.p.ruht); if (!ruh.length) ruhAuf = false; rows.length = 0; rows.push(...wach);
   box.innerHTML = `<div class="nextbar${state.opts.nxHomeOpen ? "" : " closed"}" data-home><h3 class="nxh" data-nxt><i class="tri">▶</i> Weiterschauen <span class="note">${rows.length}</span></h3><div class="nxrow">
@@ -8996,7 +9019,7 @@ function renderCalendar(auto) {
       ${e.poster ? `<img src="${IMG}${imgSz("w92")}${esc(e.poster)}" alt="">` : `<span class="ph"></span>`}
       <span><b>${esc(e.title || "")}</b><br><span class="note">${esc(e.note || "")}${e.auto ? "" : " · eigener Termin"}</span></span>
       ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`).join("")
-    : "<div class='help'>Keine Termine in diesem Monat. Eigene Termine: im Titel auf 📅 tippen.</div>";
+    : "<div class='help'>Keine Termine in diesem Monat. Eigene Termine: im Titel auf die Filmklappe tippen.</div>";
 }
 $("#calToday").addEventListener("click", () => { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); });
 // Tag mit Terminen antippen → Einträge in der Liste darunter hervorheben (anderer Monat: dorthin blättern)
@@ -9013,7 +9036,10 @@ $("#calNext").addEventListener("click", () => { calMonth = new Date(calMonth.get
 $("#calAuto").addEventListener("change", async e => { state.opts.calAuto = e.target.checked; saveOpts(); renderCalendar(await calAutoEntries()); });
 $("#calList").addEventListener("click", e => {
   const del = e.target.closest("[data-caldel]");
-  if (del) { calEntries = calEntries.filter(c => c.id !== del.dataset.caldel); store.set("sb_cal", calEntries); renderCalendar(($("#calDlg")._all || []).filter(x => x.auto)); return; }
+  if (del) {
+    const i = calEntries.findIndex(c => c.id === del.dataset.caldel), x = calEntries[i]; if (!x) return; const neu = () => { store.set("sb_cal", calEntries); if ($("#calDlg").open) renderCalendar(($("#calDlg")._all || []).filter(y => y.auto)); if (x.k) refreshActs(x.k); };
+    calEntries.splice(i, 1); neu(); toastUndo(`Termin „${x.title || x.note || fmtDate(x.date)}“ gelöscht`, () => { if (!calEntries.some(c => c.id === x.id)) calEntries.splice(i, 0, x); neu(); }); return;
+  }
   const ce = e.target.closest(".ce"); if (!ce || !ce.dataset.k) return;
   const [t, id] = ce.dataset.k.split(":"); openDetail(t, Number(id));
 });
@@ -9223,7 +9249,7 @@ function backupNag() {
   $("#bkNag").hidden = false;
 }
 $("#bkNagGo").addEventListener("click", () => { $("#bkNag").hidden = true; $("#bkDownload").click(); toast("💾 Sicherung heruntergeladen"); });
-$("#bkNagLater").addEventListener("click", () => { $("#bkNag").hidden = true; localStorage.setItem("sb_bknagsnooze", String(Date.now() + 7 * 864e5)); });
+$("#bkNagLater").addEventListener("click", () => { $("#bkNag").hidden = true; stPut("sb_bknagsnooze", String(Date.now() + 7 * 864e5)); });
 setTimeout(backupNag, 5000);
 function checkBackupReminder() {
   if (!state.opts.notify.backup) return;
@@ -9233,7 +9259,7 @@ function checkBackupReminder() {
   const days = Math.floor((Date.now() - (last || since)) / 86400000);
   if (days < 30) return;
   if (Date.now() - Number(localStorage.getItem("sb_backupnag") || 0) < 30 * 86400000) return;
-  localStorage.setItem("sb_backupnag", String(Date.now()));
+  stPut("sb_backupnag", String(Date.now()));
   addNews({ kind: "backup", type: "", id: 0, title: "💾 Zeit für eine Sicherung",
     text: last ? `Letzte Sicherung vor ${days} Tagen – antippen, dann „Sicherung herunterladen“.` : `Noch nie gesichert (${n} Einträge) – antippen, dann „Sicherung herunterladen“.` });
 }
@@ -9254,7 +9280,7 @@ async function checkNews(force = false) {
       for (const s of Object.values(follows.studios)) await checkStudio(s).catch(() => {});
       saveFollows();
     }
-    localStorage.setItem("sb_newscheck", String(Date.now()));
+    stPut("sb_newscheck", String(Date.now()));
   } finally { newsRunning = false; updateCounts(); stafNag(); hgBald(); }
 }
 
@@ -10574,14 +10600,14 @@ function timelineHTML(items) {
   const topD = decs.reduce((a, b) => b.n > a.n ? b : a);
   // Lücke = deutlich weniger als in den Jahrzehnten links und rechts daneben (muss nicht null sein)
   const cur = Math.floor(now / 10) * 10, miss = x => { const nb = decs.filter(y => Math.abs(y.d - x.d) === 10); return nb.reduce((a, y) => a + y.n, 0) / 2 - x.n; };
-  const cand = decs.filter(x => x.d >= 1950 && x.d < cur), gapD = [...cand].sort((a, b) => miss(b) - miss(a))[0], gaps = cand.filter(x => miss(x) > Math.max(2, x.n * .5));
+  const cand = decs.filter(x => x.d >= 1950 && x.d < cur), gapD = [...cand].sort((a, b) => miss(b) - miss(a))[0], gaps = cand.filter(x => miss(x) > Math.max(2, x.n * .5)), nix = decs.filter(x => x.d >= 1950 && !x.n).slice(-3);   // nix: auch das laufende Jahrzehnt, wenn noch gar nichts da ist
   const dn = d => d >= 2000 ? `${d}er` : `${String(d).slice(2)}er`, dnD = d => dn(d) + "n";
   return `<div class="panel"><h3>📅 Dein Leben in Filmen</h3>
     <div data-ex="graph" class="help">Aus welchen Jahren stammt, was du gesehen hast? Balken antippen zeigt Titel.</div>
     ${fx("bars") ? `<div class="tlv idle">mit dem Finger drüberfahren</div>` : ""}<div class="tl"><div class="tlbars${fx("bars") ? " bw" : ""}">${bars}</div><div class="tlax">${ax}</div></div>
     <div class="decs">${decs.map(x => `<button class="dec${x === topD ? " top" : ""}${gaps.includes(x) ? " gap" : ""}" data-gap="${x.d}"><b>${x.n}</b>${dn(x.d)}</button>`).join("")}</div>
     <div class="help" data-ex="graph" style="margin-top:8px">Jahrzehnt antippen: Es zoomt auf, darunter kommen Vorschläge daraus.</div>
-    <div class="help" style="margin-top:8px">Am meisten aus den <b>${dnD(topD.d)}</b>${gaps.length ? ` · vergleichsweise wenig aus den <b>${dnD(gapD.d)}</b>` : cand.some(x => !x.n) ? ` · noch nichts aus den <b>${cand.filter(x => !x.n).slice(-3).map(x => dnD(x.d)).join(", ")}</b>` : " · keine großen Lücken 👏"}</div>
+    <div class="help" style="margin-top:8px">Am meisten aus den <b>${dnD(topD.d)}</b>${gaps.length ? ` · vergleichsweise wenig aus den <b>${dnD(gapD.d)}</b>` : nix.length ? ` · noch nichts aus den <b>${nix.map(x => dnD(x.d)).join(", ")}</b>` : " · keine großen Lücken 👏"}</div>
     ${gapD ? `<button class="small gapbtn" data-gap="${gapD.d}">🎞 ${gaps.length ? `Lücke füllen: ${dn(gapD.d)}` : `Mehr aus den ${dnD(gapD.d)}`}</button><div id="gapBox"></div>` : ""}
   </div>`;
 }
@@ -11463,7 +11489,7 @@ $("#recDlg").addEventListener("click", e => {
 // ✎ Zettel: Warum habe ich das gemerkt? Liegt am Merklisten-Eintrag (und bleibt nach „gesehen“ lesbar)
 const noteOf = k => (watch[k] || seen[k]?.wasWatch)?.memo || "";
 const noteHTML = k => { const n = noteOf(k); return watch[k] ? `<button class="notel${n ? " has" : ""}" data-act="note">✎ ${n ? esc(n) : "Warum gemerkt?"}</button>` : n ? `<div class="notel has">✎ ${esc(n)}</div>` : ""; };
-const memoUndo = (k, w0, after) => toastUndo("Von der Merkliste genommen" + (w0.memo ? ", samt Zettel" : ""), () => {
+const memoUndo = (k, w0, after) => toastUndo(rausTxt(k) + (w0.memo ? ", samt Zettel" : ""), () => {
   if (watch[k] || seen[k]) return; watch[k] = w0; saveWatch(); after?.(); refreshActs(k);
   if ($("#detail").open) dirty = true; else if ($("#qaDlg").open) QA.dirty = true; else if (state.view === "watch") loadView(false);
 });
@@ -11853,7 +11879,7 @@ function satzLies(roh) {
 let satzT = null;
 async function satzGo(t) {
   const K = Object.keys(FMK_O), alt = { type: state.type, sort: { ...state.sort }, gsel: { ...state.gsel }, psel: { ...state.psel }, mf: [...state.mf], o: Object.fromEntries(K.map(k => [k, state.opts[k]])) };
-  const setz = v => { state.type = v.type; localStorage.setItem("sb_type", v.type); state.sort = { ...v.sort }; store.set("sb_sort", state.sort); state.gsel = { ...v.gsel }; store.set("sb_gsel", state.gsel); state.psel = { ...v.psel }; store.set("sb_psel", state.psel); Object.assign(state.opts, v.o); saveOpts(); state.mf = v.mf; state.query = ""; state.qsort = null; $("#search").value = ""; clearTimeout(searchTimer); mfClear(); state.searchOpen = v.mf.length > 0; satzT = null; renderNav(); loadView(true); };
+  const setz = v => { state.type = v.type; stPut("sb_type", v.type); state.sort = { ...v.sort }; store.set("sb_sort", state.sort); state.gsel = { ...v.gsel }; store.set("sb_gsel", state.gsel); state.psel = { ...v.psel }; store.set("sb_psel", state.psel); Object.assign(state.opts, v.o); saveOpts(); state.mf = v.mf; state.query = ""; state.qsort = null; $("#search").value = ""; clearTimeout(searchTimer); mfClear(); state.searchOpen = v.mf.length > 0; satzT = null; renderNav(); loadView(true); };
   const mf = t.sp ? [{ key: "L" + t.sp[0], ic: "🗣", n: t.sp[1], m: 1 }] : []; for (const [en, de, m] of t.mf) { const h = (await mfWort(en).catch(() => [])).find(x => x.name.toLowerCase() === en.toLowerCase()); if (h) mf.push({ key: "t" + h.id, ic: "🏷", n: de, m }); }
   setz({ type: t.typ || "all", sort: t.sort ? { key: t.sort, dir: "desc" } : { key: "pop", dir: "desc" }, gsel: t.g, psel: t.p ? { [t.p]: 1 } : state.psel, mf, o: { ...FMK_O, showAll: state.opts.showAll, seenMode: state.opts.seenMode, ...t.o } });
   scrollTo({ top: 0 }); toastUndo("🪄 Filter gesetzt", () => setz(alt));
@@ -14928,7 +14954,14 @@ function achCheck() {
   for (const [id, , , , ok] of ACH) { if (a.d[id]) continue; let j = false; try { j = ok(); } catch {} if (j) { a.d[id] = Date.now(); neu.push(id); } }
   if (!neu.length && !first) return; if (!first) a.n = [...new Set([...a.n, ...neu])]; if (first) a.s = Object.values(a.d)[0] || Date.now(); store.set("sb_ach", a); achBadge();
   if (first || !neu.length) return; if ($("#roomDlg").open || roomPage() && !topDialog()) roomStay(neu[0]);
-  else if (fx("erfolg") && !window.DEMO) { const x = ACH.find(q => q[0] === neu[0]); toastLater(() => toastAct(neu.length > 1 ? `🏆 ${neu.length} neue Erfolge` : `🏆 Erfolg: ${x[1]}`, "Ansehen", () => openRoom("a"))); }
+  else if (fx("erfolg") && !window.DEMO) { achMeld(neu); }
+}
+let achQ = [];
+async function achMeld(neu) {   // erst melden, wenn kein Fenster mehr offen ist: sonst liegt die Meldung über Rückblick, Pfad oder Sonnensystem
+  const w = achQ.length; achQ.push(...neu); if (w) return;
+  while (openDialogs().length || toastOpen()) await new Promise(r => setTimeout(r, 500));
+  const l = achQ; achQ = []; if (!ach().n.length) return;   // inzwischen schon angesehen
+  toastAct(l.length > 1 ? `🏆 ${l.length} neue Erfolge` : `🏆 Erfolg: ${ACH.find(q => q[0] === l[0])[1]}`, "Ansehen", () => openRoom("a"));
 }
 let achT = null; const achSoon = () => { clearTimeout(achT); achT = setTimeout(achCheck, 1500); };
 document.addEventListener("click", achSoon, true); setTimeout(achCheck, 4000);
@@ -17613,7 +17646,7 @@ function renderDataInfo() {
 }
 // 🔍 Suche in den Einstellungen: liest die vorhandenen Schalter, kennt auch englische und umgangssprachliche Wörter
 const setNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
-const SET_SYN = [["reiter", "tab", "tabs", "leiste", "ubersichtlich", "emoji-reiter", "beschriftung"], ["mood", "stimmung"], ["ampel", "kinder", "eltern", "jugendschutz", "gewalt", "fsk", "parents", "kids", "inhalt"], ["api", "schnittstelle", "kosten", "abfragen"], ["color", "colour", "farbe", "theme", "akzent"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
+const SET_SYN = [["reiter", "tab", "tabs", "leiste", "ubersichtlich", "emoji-reiter", "beschriftung"], ["mood", "stimmung"], ["ampel", "kinder", "eltern", "jugendschutz", "gewalt", "fsk", "parents", "kids", "inhalt"], ["api", "schnittstelle", "kosten", "abfragen"], ["color", "colour", "farbe", "theme", "akzent", "dark", "dunkel", "darkmode", "design"], ["jahresruckblick", "ruckblick", "wrapped", "dein jahr"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
   ["season", "saison", "lichterkette", "schmuck", "schnee", "feuerwerk", "silvester", "fasching", "weihnachten", "christmas", "halloween", "ostern", "easter", "advent"], ["kids", "kinder", "family", "familie"], ["haptic", "vibration", "vibrieren", "rumble"], ["cinema", "theater", "kino"], ["image", "picture", "photo", "foto", "bild"], ["storage", "speicher", "cache"], ["privacy", "datenschutz", "daten"], ["seen", "watched", "gesehen"], ["share", "teilen"], ["button", "knopf", "knopfe"], ["card", "karte", "sammelkarte"], ["icon", "symbol"], ["category", "kategorie", "genre"], ["splash", "startbild"], ["rating", "bewertung", "imdb", "tomatoes", "omdb"], ["account", "konto", "login", "anmelden"], ["sync", "abgleichen"], ["delete", "clear", "loschen", "leeren", "vergessen", "aufraumen"], ["mobile", "datensparen", "datenvolumen", "volumen"], ["help", "hilfe", "erklartexte", "erklarung"], ["simple", "einfach", "ubersichtlich"], ["next", "blattern", "swipe", "wischen"], ["developer", "entwickler", "debug"], ["slow", "langsam", "bewegung reduzieren"], ["sound", "ton", "vibration"]];
 const SET = { hits: [], t: null };
 const setText = el => { const c = el.cloneNode(true); c.querySelectorAll("select, .note, small, input").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
@@ -17865,7 +17898,7 @@ function setupRow() {
 }
 $("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
 $("#settings").addEventListener("close", () => {
-  const first = !localStorage.getItem("sb_setupdone") && !!getKey() && !!state.selected?.length; if (first) localStorage.setItem("sb_setupdone", "1");
+  const first = !localStorage.getItem("sb_setupdone") && !!getKey() && !!state.selected?.length; if (first) stPut("sb_setupdone", "1");
   if (provDirty || first) { provDirty = false; renderNav(); loadView(true); }
   if (first) setTimeout(() => einAuf(true), 450);
 });
@@ -17925,10 +17958,11 @@ async function keyApply(kind) {
     btn.disabled = true; say("Prüfe …"); const res = await keyTest(kind, k); btn.disabled = false;
     if (res !== "ok") return say(res === "bad" ? "Der Schlüssel funktioniert nicht" + (old ? ", der alte bleibt" : "") : "Keine Antwort, bitte nochmal versuchen", true);
   }
+  if (k && !stPut(A ? "sb_sakey" : T ? "sb_key" : "sb_omdb", k)) return say("Der Speicher ist voll, der Schlüssel ließ sich nicht merken", true);
   say("");
-  if (A) { if (k) localStorage.setItem("sb_sakey", k); else localStorage.removeItem("sb_sakey"); AUS.m = {}; AUS.q = null; localStorage.removeItem("sb_aus"); localStorage.removeItem("sb_ausq"); renderKeyState(); toast(k ? "✓ Schlüssel übernommen. Deine Merkliste wird jetzt nach und nach geprüft." : "Schlüssel entfernt"); if (k) ausLauf(); return; }
-  if (!T) { localStorage.setItem("sb_omdb", k); omdbCache.clear(); localStorage.removeItem("sb_omdbcache"); localStorage.removeItem("sb_omdblimit"); renderKeyState(); toast(k ? "✓ Schlüssel übernommen" : "Schlüssel entfernt"); return; }
-  localStorage.setItem("sb_key", k); provDirty = true;
+  if (A) { if (k) stPut("sb_sakey", k); else localStorage.removeItem("sb_sakey"); AUS.m = {}; AUS.q = null; localStorage.removeItem("sb_aus"); localStorage.removeItem("sb_ausq"); renderKeyState(); toast(k ? "✓ Schlüssel übernommen. Deine Merkliste wird jetzt nach und nach geprüft." : "Schlüssel entfernt"); if (k) ausLauf(); return; }
+  if (!T) { stPut("sb_omdb", k); omdbCache.clear(); localStorage.removeItem("sb_omdbcache"); localStorage.removeItem("sb_omdblimit"); renderKeyState(); toast(k ? "✓ Schlüssel übernommen" : "Schlüssel entfernt"); return; }
+  stPut("sb_key", k); provDirty = true;
   state.allProviders = []; state.groups = []; localStorage.removeItem("sb_boot"); provForget(); providerCache.clear(); detailCache.clear();
   renderKeyState(); setupRow(); await showProvidersInDialog();
   if (!k) { toast("Schlüssel entfernt"); return; }
@@ -18005,14 +18039,14 @@ function runShortcut() {
   $("#footVer").textContent = "v" + VERSION;
   $("#footTime").textContent = `⏱ ${DEV_TIME.hours} h Entwicklung seit ${DEV_TIME.from}`; $("#footTime").title = devTimeText();
   state.opts.watchFilter = "all"; state.opts.seenFilter = "all"; state.opts.wTime = 0; state.opts.wMood = "";   // Merkliste & Gesehen starten immer mit „Alle“
-  if (!localStorage.getItem("sb_since")) localStorage.setItem("sb_since", String(Date.now()));
-  if (getKey() && state.selected?.length) localStorage.setItem("sb_setupdone", "1");
+  if (!localStorage.getItem("sb_since")) stPut("sb_since", String(Date.now()));
+  if (getKey() && state.selected?.length) stPut("sb_setupdone", "1");
   updateCounts();
   const bare = !location.search, wo = bare ? woTake() : null, goDlg = runShortcut();
   renderNav(); goDlg?.();
   try { navigator.storage?.persist?.(); } catch {}   // Browser bitten, die Daten nicht automatisch zu löschen
   const lastVer = localStorage.getItem("sb_lastver");
-  localStorage.setItem("sb_lastver", VERSION);
+  stPut("sb_lastver", VERSION);
   if (!getKey()) { noKeyStatus(); if (/[?&]key=1/.test(location.search)) openSettings("#secKey"); else if (!lastVer) showWelcome(); else openSettings(); return; }
   if (lastVer !== VERSION && !window.DEMO) setTimeout(() => showWhatsNew(lastVer), 600);
   if (!goDlg && bare && lastVer === VERSION && !wo && gladeDue() && !topDialog()) openGlade();
