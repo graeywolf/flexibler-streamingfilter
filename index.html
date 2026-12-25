@@ -916,7 +916,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   /* 4.24 Ansichten */
   .spn.vorn { z-index: 6; } .spn.planet .spf, .spn.planet .gring { transform: scale(var(--z, 1)); } .spn.planet .spl { top: calc(var(--r) * var(--z, 1) + 6px); } #spWorld.far .spn.vorn .spl, #spWorld.far .spn.me .spl { display: block; } .spn.planet.vorn .spl { font-size: calc(15px / var(--s, 1)); max-width: none; } .spn.planet.weg { opacity: .3; }
   .stern { stroke: #ffd36b; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sterni .32s calc(var(--v) * .16s) ease-out forwards; filter: drop-shadow(0 0 5px #feb81c); pointer-events: none; } @keyframes sterni { to { stroke-dashoffset: 0; } } .spn.stl .spf { border-color: #ffd36b; animation: sternn .5s calc(var(--v) * .16s) both; } .spn.stl .spl { color: #ffe3a1; opacity: 1; } @keyframes sternn { from { box-shadow: 0 0 0 0 #ffd36b00; } 45% { box-shadow: 0 0 26px 9px #ffd36b; } to { box-shadow: 0 0 13px 3px #ffd36b99; } }
-  #compDots.mv .cdot { left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; will-change: translate; } .cdot.ping { box-shadow: 0 0 0 3px #fff, 0 0 20px 7px #ffffffb0; transition: box-shadow .1s; } .cdot { transition: box-shadow .7s; } .sonar { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .sonar i { position: absolute; width: 200%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
+  .sonar { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .sonar i { position: absolute; translate: -50% -50%; border-radius: 50%; border: 1.5px solid #fff; box-sizing: border-box; }
   #fogMap.wipe { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   #feelJar { text-align: center; } #feelJar canvas { width: 100%; max-width: 420px; height: 210px; touch-action: pan-y; cursor: pointer; }
   .tl i, .tlax span { transition: width .55s cubic-bezier(.4, 1.1, .4, 1), margin .55s, opacity .35s; } .tl.z { overflow-x: hidden; } .tl.z i, .tl.z .tlax span { width: 0; margin-right: -2px; opacity: 0; overflow: hidden; } .tl.z i.an, .tl.z .tlax span.an { width: var(--w); margin-right: 0; opacity: 1; overflow: visible; text-align: center; } .tl.z i.an { position: relative; } .tl.z i.an[data-ty]::before { content: attr(data-n); position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; text-align: center; font: 700 11px system-ui; color: var(--text); } .rm .tl i, .rm .tlax span { transition: none; }
@@ -1580,19 +1580,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wres .wtxt { flex: 1; }
   .wres .wtxt b { font-size: 18px; display: block; margin-bottom: 4px; }
   .decide button[data-dec="comp"] { background: linear-gradient(120deg, #1d4e89, #c06c2b); border: 0; } .decide button[data-dec="comp"] small { color: #ffffffcc; }
-  .compass { position: relative; aspect-ratio: 1; max-width: 420px; margin: 10px auto 6px; border-radius: 22px; overflow: hidden; touch-action: none; cursor: crosshair; border: 1px solid var(--line);
-    background: radial-gradient(circle at 0% 100%, rgba(91,210,138,.55), transparent 58%), radial-gradient(circle at 0% 0%, rgba(255,159,74,.55), transparent 58%), radial-gradient(circle at 100% 100%, rgba(110,120,255,.55), transparent 58%), radial-gradient(circle at 100% 0%, rgba(229,83,75,.6), transparent 58%), #1a1e28; }
-  .compass::before, .compass::after { content: ""; position: absolute; background: rgba(255,255,255,.12); }
-  .compass::before { left: 50%; top: 6%; bottom: 6%; width: 1px; } .compass::after { top: 50%; left: 6%; right: 6%; height: 1px; }
-  .cax { position: absolute; font-size: 11px; font-weight: 700; color: #ffffffb0; text-transform: uppercase; letter-spacing: .08em; pointer-events: none; }
-  .cax.t { top: 6px; left: 50%; transform: translateX(-50%); } .cax.b { bottom: 6px; left: 50%; transform: translateX(-50%); }
-  .cax.l { left: 6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; margin-left: 8px; } .cax.r { right: 6px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right center; margin-right: 8px; }
-  .cq { position: absolute; transform: translate(-50%,-50%); font-size: 28px; text-align: center; pointer-events: none; opacity: .9; line-height: 1; }
-  .cq small { display: block; font-size: 11px; font-weight: 700; color: #fff; margin-top: 3px; text-shadow: 0 1px 3px #000; }
-  .cmark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,.25); box-shadow: 0 0 0 6px rgba(255,255,255,.15), 0 0 24px rgba(255,255,255,.7); pointer-events: none; z-index: 2; animation: cpulse 1.6s ease-in-out infinite; }
-  @keyframes cpulse { 50% { box-shadow: 0 0 0 12px rgba(255,255,255,.06), 0 0 30px rgba(255,255,255,.8); } }
-  .cdot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: #2a303d; cursor: pointer; animation: spin .45s cubic-bezier(.3,1.6,.5,1) both; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
-  .cdot img { width: 100%; height: 100%; object-fit: cover; }
+  .compass { position: relative; aspect-ratio: 1; width: 100%; max-width: min(430px, max(250px, 100dvh - 170px)); margin: 8px auto 0; border-radius: 50%; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; border: 1px solid #ffffff1c; background: linear-gradient(#4a332f, #232631 52%, #1e3040); }
+  .compass svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .compass line { stroke: #ffffff5c; stroke-width: .5; } .compass line.fein { stroke: #ffffff24; } .compass circle { fill: #ffffffb0; } .compass #compNadel { stroke: #fff; stroke-width: .8; stroke-linecap: round; opacity: 0; } .compass.da #compNadel { opacity: .75; }
+  #compLicht { position: absolute; width: 82%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(circle, #ffe7c42e, #ffe7c400 68%); } .compass.da #compLicht { opacity: 1; }
+  .cw { position: absolute; font-size: 12.5px; color: #aab3c6; pointer-events: none; transition: color .5s, opacity .5s; } .cw.t { top: 12px; left: 50%; translate: -50%; } .cw.b { bottom: 12px; left: 50%; translate: -50%; } .cw.l { left: 13px; top: 50%; translate: 0 -50%; } .cw.r { right: 13px; top: 50%; translate: 0 -50%; } .cw.q { translate: -50% -50%; font-size: 14px; font-weight: 600; color: #ffffff70; } .cw.an { color: #fff; } .cw.zu { opacity: 0; }
+  .cmark { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px #000a; pointer-events: none; z-index: 3; }
+  #compSatz { position: sticky; top: -18px; z-index: 4; height: 50px; margin: 0 -18px; display: flex; flex-direction: column; justify-content: center; text-align: center; background: var(--card); color: var(--muted); font-size: 14px; } #compSatz b { color: var(--text); font-weight: 600; font-size: 16px; } #compRes { min-height: 80dvh; align-content: start; transition: opacity .3s; } .sucht #compRes { opacity: .3; } #compDots { transition: opacity .3s; } .sucht #compDots { opacity: .45; }
+  @media (orientation: landscape) and (max-height: 500px) { #compBody { display: grid; grid-template: auto auto 1fr / auto minmax(0, 1fr); column-gap: 16px; } .compass { grid-area: 1 / 1 / 4 / 2; align-self: start; position: sticky; top: 0; width: calc(90vh - 84px); margin: 0; } #compSatz { margin: 0; } }
+  .cdot { position: absolute; left: 0; top: 0; width: var(--cd, 44px); height: var(--cd, 44px); min-height: 0; margin: calc(var(--cd, 44px) / -2) 0 0 calc(var(--cd, 44px) / -2); padding: 0; border: 0; border-radius: 50%; background: #2a303d center 18%/cover; box-shadow: 0 3px 10px #0009; cursor: pointer; z-index: 1; overflow: hidden; } .cdot.weg { pointer-events: none; } .cdot small { display: block; font-size: 9px; line-height: 1.15; white-space: normal; padding: 0 5px; }
   .spk.uk { stroke: #6a7fae; stroke-opacity: .45; }
   .spk.tipk { stroke: #f5c542; stroke-opacity: .5; stroke-dasharray: 3 5; }
   .spn.uni .spf { top: calc(-1.5 * var(--r)); height: calc(3 * var(--r)); border-radius: 16%; }
@@ -2511,7 +2506,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="compDlg">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🧭 Stimmungs-Kompass</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Stimmungs-Kompass</h2>
     <div id="compBody"></div>
   </div>
 </dialog>
@@ -14302,7 +14297,7 @@ const MOOD = {
   tv: { 35: [-.8, -.1], 10751: [-.85, -.55], 10762: [-.95, -.4], 16: [-.6, -.15], 10759: [-.2, .8], 10765: [0, .5], 80: [.45, .55], 9648: [.4, .45], 18: [.65, -.3],
     10768: [.85, .45], 99: [.55, -.75], 37: [.2, .25], 10766: [-.1, -.5], 10764: [-.6, -.4] },
 };
-const MOOD_Q = [["☀️", "Wohlfühlen", -.65, -.6], ["🎢", "Abenteuer", -.6, .65], ["🌧", "Tiefgang", .6, -.6], ["🔪", "Nervenkitzel", .65, .7]];
+const MOOD_Q = [["Wohlfühlen", -.55, -.6], ["Abenteuer", -.55, .6], ["Tiefgang", .55, -.6], ["Nervenkitzel", .55, .6]];
 let comp = null;
 function moodOf(it) {
   const M = MOOD[it.type] || MOOD.movie, pts = (it.genres || []).map(g => M[g]).filter(Boolean);
@@ -14315,57 +14310,63 @@ function openCompass() {
   $("#compDlg").showModal();
   renderCompass();
 }
+// Rundes Kompassblatt mit Nadel: oben warm (spannend), unten kühl (ruhig). Das Feld behält seinen Platz, darunter steht immer, was gewählt ist
 function renderCompass() {
-  const c = comp, P = c.pt;
-  $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
-      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌐 alle Dienste</label></div>
-    <div class="compass" id="compField">
-      <span class="cax t">spannend</span><span class="cax b">ruhig</span><span class="cax l">leicht</span><span class="cax r">schwer</span>
-      ${MOOD_Q.map(([e, n, x, y]) => `<span class="cq" style="left:${(x + 1) * 50}%;top:${(1 - y) * 50}%">${e}<small>${n}</small></span>`).join("")}
-      <div id="compDots"></div>
-      <div class="cmark" id="compMark" ${P ? `style="left:${(P[0] + 1) * 50}%;top:${(1 - P[1]) * 50}%"` : "hidden"}></div>
+  const c = comp, strich = Array.from({ length: 72 }, (_, i) => { const a = i * Math.PI / 36, g = i % 6 === 0, q = g ? 45.5 : 47; return i % 18 === 0 ? "" : `<line class="${g ? "" : "fein"}" x1="${50 + Math.sin(a) * q}" y1="${50 - Math.cos(a) * q}" x2="${50 + Math.sin(a) * 48.6}" y2="${50 - Math.cos(a) * 48.6}"/>`; }).join("");
+  CM.B = []; $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
+      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> alle Dienste</label></div>
+    <div class="compass" id="compField"><svg viewBox="0 0 100 100" aria-hidden="true">${strich}<circle cx="50" cy="50" r="1"/><line id="compNadel" x1="50" y1="50" x2="50" y2="50"/></svg><div id="compLicht"></div>
+      <span class="cw t">spannend</span><span class="cw b">ruhig</span><span class="cw l">leicht</span><span class="cw r">schwer</span>
+      ${MOOD_Q.map(([n, x, y]) => `<span class="cw q" style="left:${(x * .8 + 1) * 50}%;top:${(1 - y * .8) * 50}%">${n}</span>`).join("")}
+      <div id="compDots"></div><div class="cmark" id="compMark" hidden></div>
     </div>
-    <div data-ex="graph" class="help" id="compHint">${P ? "" : "Tippe in das Feld, worauf du Lust hast – oder zieh den Punkt herum."}</div>
+    <div id="compSatz" role="status"></div>
     <div class="grid mini" id="compRes"></div>`;
-  if (c.res.length) drawCompRes();
+  compZeig(); if (c.res.length) drawCompRes(true);
 }
-// Poster schubsen sich: jedes will an seinen Platz im Feld, keins liegt auf einem anderen, und dem Finger weichen sie aus
-const CM = { B: [], raf: 0, calm: 0 };
-function compMove() {
-  cancelAnimationFrame(CM.raf); CM.raf = 0; const box = $("#compDots"), F = $("#compField"); if (!box) return; const W = F.clientWidth, H = F.clientHeight, P = comp.pt, els = [...box.children], push = fx("push"); box.classList.toggle("mv", push);
-  const at = els.map(e => [parseFloat(e.style.left) / 100 * W, parseFloat(e.style.top) / 100 * H]), px = P ? (P[0] + 1) / 2 * W : W / 2, py = P ? (1 - P[1]) / 2 * H : H / 2;
-  if (fxOn("sonar") && P && els.length) { sonar(px, py, 1); els.forEach((e, i) => { const d = Math.hypot(at[i][0] - px, at[i][1] - py) / (W * .9) * 1100; e.style.animationDelay = d + "ms"; setTimeout(() => e.classList.add("ping"), d + 60); setTimeout(() => e.classList.remove("ping"), d + 330); }); }
-  if (!push) return; CM.B = els.map((e, i) => { e.style.left = e.style.top = "0"; return { e, tx: at[i][0], ty: at[i][1], x: at[i][0], y: at[i][1], vx: 0, vy: 0, r: 16 }; }); CM.W = W; CM.H = H;
-  for (let i = 0; i < 90; i++) compStep(.016); compPaint();   // schon sortiert erscheinen
+function compZeig() {   // Punkt, Nadel, Licht und der Satz darunter
+  const P = comp.pt, S = $("#compSatz"); if (!P) { S.innerHTML = `<span>Tippe dahin, wonach dir ist.</span>`; return; }
+  const [x, y] = P, l = (x + 1) * 50, t = (1 - y) * 50; for (const q of ["#compMark", "#compLicht"]) { $(q).style.left = l + "%"; $(q).style.top = t + "%"; } $("#compMark").hidden = false; $("#compField").classList.add("da"); $("#compNadel").setAttribute("x2", l); $("#compNadel").setAttribute("y2", t);
+  const q = MOOD_Q.reduce((a, b) => Math.hypot(b[1] - x, b[2] - y) < Math.hypot(a[1] - x, a[2] - y) ? b : a), mitte = Math.hypot(x, y) < .22;
+  $$("#compField .cw").forEach(w => w.classList.toggle("an", w.matches(".q") ? !mitte && w.textContent === q[0] : w.matches(".t") ? y > .3 : w.matches(".b") ? y < -.3 : w.matches(".l") ? x < -.3 : x > .3));
+  const n = mitte ? "Von allem etwas" : q[0], u = `${x < -.3 ? "leicht" : x > .3 ? "schwer" : "ausgewogen"} und ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "mittendrin"}`; if (S.dataset.t !== n + u) { S.dataset.t = n + u; S.innerHTML = `<b>${n}</b><span>${u}</span>`; }
 }
-function compStep(dt) {
-  const B = CM.B, P = comp.pt, fx0 = P ? (P[0] + 1) / 2 * CM.W : -99, fy0 = P ? (1 - P[1]) / 2 * CM.H : -99; let m = 0;
-  for (const b of B) { b.vx = (b.vx + (b.tx - b.x) * 26 * dt) * .86; b.vy = (b.vy + (b.ty - b.y) * 26 * dt) * .86; b.x += b.vx * dt * 8; b.y += b.vy * dt * 8; m = Math.max(m, Math.abs(b.vx) + Math.abs(b.vy)); }
-  for (let n = 0; n < 5; n++) { for (let i = 0; i < B.length; i++) { const a = B[i]; { const X = a.x - fx0, Y = a.y - fy0, l = Math.hypot(X, Y) || .1, u = a.r + (CM.hold ? 34 : 17) - l; if (u > 0) { a.x += X / l * u; a.y += Y / l * u; } } for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1, Y = b.y - a.y || (i % 2 ? .1 : -.1), l = Math.hypot(X, Y) || .1, u = a.r + b.r + 2 - l; if (u > 0) { const k = u / l * .5; a.x -= X * k; a.y -= Y * k; b.x += X * k; b.y += Y * k; } } a.x = Math.max(a.r + 1, Math.min(CM.W - a.r - 1, a.x)); a.y = Math.max(a.r + 1, Math.min(CM.H - a.r - 1, a.y)); } }
-  return m;
+// Jeder Titel will an seinen Platz, keiner liegt auf einem anderen oder unter dem Punkt. Die Ausschnitte werden so groß, wie es dann noch passt
+const CM = { B: [], raf: 0, calm: 0, R: 20 }, CM_N = 14;
+function compOrdne(l) {
+  const W = CM.W = CM.H = $("#compField").clientWidth, P = comp.pt, px = (P[0] + 1) / 2 * W, py = (1 - P[1]) / 2 * W;
+  for (let R = Math.min(38, W * .1); ; R *= .95) {
+    const klein = R <= 20.5; if (klein) R = 20.5; const M = W / 2 - R - 5, B = l.map(([x, y]) => ({ x: (x * .82 + 1) / 2 * W, y: (1 - y * .82) / 2 * W })); let u = 0;
+    for (let n = 0; n < 420; n++) {
+      for (let i = 0; i < B.length; i++) { const a = B[i]; for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1 * (i - j), Y = b.y - a.y || (i % 2 ? .1 : -.1), d = Math.hypot(X, Y), k = 2 * R + 3 - d; if (k > 0) { a.x -= X / d * k * .5; a.y -= Y / d * k * .5; b.x += X / d * k * .5; b.y += Y / d * k * .5; } } { const X = a.x - px, Y = a.y - py, d = Math.hypot(X, Y) || .1, k = R + 13 - d; if (k > 0) { a.x += X / d * k; a.y += Y / d * k; } } const X = a.x - W / 2, Y = a.y - W / 2, d = Math.hypot(X, Y); if (d > M) { a.x = W / 2 + X / d * M; a.y = W / 2 + Y / d * M; } }
+    }
+    for (let i = 0; i < B.length; i++) { u = Math.max(u, R + 9 - Math.hypot(B[i].x - px, B[i].y - py)); for (let j = i + 1; j < B.length; j++) u = Math.max(u, 2 * R - Math.hypot(B[i].x - B[j].x, B[i].y - B[j].y)); }
+    if (u < .5) { CM.R = R; return B; } if (klein) return compOrdne(l.slice(0, -1));   // sehr kleines Feld: lieber ein Titel weniger
+  }
+}
+function compStep(dt) {   // „Titel weichen dem Finger aus“: solange er zieht, machen sie Platz und kehren danach zurück
+  const B = CM.B, P = comp.pt, R = CM.R, fx0 = (P[0] + 1) / 2 * CM.W, fy0 = (1 - P[1]) / 2 * CM.H, M = CM.W / 2 - R - 5;
+  for (const b of B) { b.vx = (b.vx + (b.tx - b.x) * 26 * dt) * .86; b.vy = (b.vy + (b.ty - b.y) * 26 * dt) * .86; b.x += b.vx * dt * 8; b.y += b.vy * dt * 8; }
+  for (let n = 0; n < 6; n++) for (let i = 0; i < B.length; i++) { const a = B[i]; for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1, Y = b.y - a.y || (i % 2 ? .1 : -.1), l = Math.hypot(X, Y), u = 2 * R + 2 - l; if (u > 0) { const k = u / l * .5; a.x -= X * k; a.y -= Y * k; b.x += X * k; b.y += Y * k; } } { const X = a.x - CM.W / 2, Y = a.y - CM.H / 2, l = Math.hypot(X, Y); if (l > M) { a.x = CM.W / 2 + X / l * M; a.y = CM.H / 2 + Y / l * M; } } const X = a.x - fx0, Y = a.y - fy0, l = Math.hypot(X, Y) || .1, u = R + (CM.hold ? 24 : 11) - l; if (u > 0) { a.x += X / l * u; a.y += Y / l * u; } }
 }
 const compPaint = () => { for (const b of CM.B) b.e.style.translate = `${b.x.toFixed(1)}px ${b.y.toFixed(1)}px`; };
-function compKick() { CM.calm = 0; if (CM.raf || !CM.B.length || !fx("push")) return; let l = 0; const f = t => { CM.raf = 0; if (!CM.B[0]?.e.isConnected || !$("#compDlg").open) return; const o = CM.B.map(b => [b.x, b.y]); compStep(Math.min(.033, (t - (l || t - 16)) / 1000)); l = t; compPaint(); const mv = Math.max(...CM.B.map((b, i) => Math.abs(b.x - o[i][0]) + Math.abs(b.y - o[i][1]))); CM.calm = mv < .15 ? CM.calm + 1 : 0; if (CM.calm < 12) CM.raf = requestAnimationFrame(f); }; CM.raf = requestAnimationFrame(f); }
-// Echolot: Ringe laufen vom Finger los, solange gesucht wird, und einmal kräftig, wenn die Treffer da sind
+function compKick() { CM.calm = 0; if (CM.raf || !CM.B.length || !fxOn("push")) return; let l = 0; const f = t => { CM.raf = 0; if (!CM.B[0]?.e.isConnected || !$("#compDlg").open) return; const o = CM.B.map(b => [b.x, b.y]); compStep(Math.min(.033, (t - (l || t - 16)) / 1000)); l = t; compPaint(); const mv = Math.max(...CM.B.map((b, i) => Math.abs(b.x - o[i][0]) + Math.abs(b.y - o[i][1]))); CM.calm = mv < .15 ? CM.calm + 1 : 0; if (CM.calm < 12) CM.raf = requestAnimationFrame(f); }; CM.raf = requestAnimationFrame(f); }
+// Welle: läuft vom Finger los, klein solange gesucht wird, einmal übers ganze Blatt, wenn die Treffer da sind (dann hebt sie jeden Titel an)
+const CWELLE = 2300;
 function sonar(x, y, big) {
-  const F = $("#compField"); if (!F || !fxOn("sonar")) return; const e = document.createElement("div"); e.className = "sonar"; e.style.left = x + "px"; e.style.top = y + "px"; F.append(e); const D = F.clientWidth * (big ? 1.8 : .7); let n = big ? 3 : 1; const all = n;
-  for (let i = 0; i < all; i++) { const r = document.createElement("i"); e.append(r); Object.assign(r.style, { width: D + "px", left: -D / 2 + "px", top: -D / 2 + "px" }); r.animate([{ transform: "scale(0)", opacity: .9 }, { transform: "scale(1)", opacity: 0 }], { duration: big ? 1100 : 900, delay: i * 170, fill: "both" }).onfinish = () => { if (!--n) e.remove(); }; }
+  const F = $("#compField"); if (!F || !fxOn("sonar")) return; const e = document.createElement("div"); e.className = "sonar"; e.style.left = x + "px"; e.style.top = y + "px"; F.append(e); const D = F.clientWidth * (big ? 2 : .6); let n = big ? 3 : 1; const all = n;
+  for (let i = 0; i < all; i++) { const r = document.createElement("i"); e.append(r); r.animate([{ width: "18px", height: "18px", opacity: big ? .6 : .4 }, { width: D + "px", height: D + "px", opacity: 0 }], { duration: big ? CWELLE : 1300, delay: i * 350, easing: big ? "linear" : "ease-out", fill: "both" }).onfinish = () => { if (!--n) e.remove(); }; }
 }
 function compPoint(e) {
-  const f = $("#compField").getBoundingClientRect();
-  const x = Math.max(-1, Math.min(1, ((e.clientX - f.left) / f.width) * 2 - 1)), y = Math.max(-1, Math.min(1, 1 - ((e.clientY - f.top) / f.height) * 2));
-  comp.pt = [x, y];
-  const cell = Math.round(x * 6) + "," + Math.round(y * 6); if (cell !== comp.cell) { comp.cell = cell; buzz(7); }
-  const m = $("#compMark"); m.hidden = false; m.style.left = (x + 1) * 50 + "%"; m.style.top = (1 - y) * 50 + "%";
-  const q = MOOD_Q.reduce((b, q) => (Math.hypot(q[2] - x, q[3] - y) < Math.hypot(b[2] - x, b[3] - y) ? q : b));
-  CM.hold = true; compKick();
-  $("#compHint").textContent = `${q[0]} eher ${q[1]} · ${x < -.3 ? "leicht" : x > .3 ? "schwer" : "mittel"} & ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "ausgewogen"}`;
+  const f = $("#compField").getBoundingClientRect(); let x = ((e.clientX - f.left) / f.width) * 2 - 1, y = 1 - ((e.clientY - f.top) / f.height) * 2; const k = .9 / Math.max(.9, Math.hypot(x, y)); x *= k; y *= k;
+  comp.pt = [x, y]; const cell = Math.round(x * 6) + "," + Math.round(y * 6); if (cell !== comp.cell) { comp.cell = cell; buzz(7); }
+  CM.hold = true; compZeig(); compKick();
 }
 async function findCompass() {
   const c = comp, [px, py] = c.pt, M = MOOD[c.type], run = c.run = (c.run || 0) + 1; c.done = 0;
   const ranked = Object.entries(M).map(([g, p]) => [Number(g), Math.hypot(p[0] - px, p[1] - py)]).sort((a, b) => a[1] - b[1]);
   const near = ranked.slice(0, 3).map(x => x[0]), far = ranked.filter(x => x[1] > 1.45).map(x => x[0]).filter(g => !near.includes(g));
-  $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">Suche …</div>`;
+  if (!c.res.length) $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">Suche …</div>`; $("#compBody").classList.add("sucht");   // alte Treffer bleiben blass stehen, nichts klappt zusammen
   const prov = activeProviders();
   try {
     const pages = await Promise.all([1, 2, 3].map(pg => tmdb(`/discover/${c.type}`, { language: LANG, include_adult: false, sort_by: "popularity.desc", page: pg, with_genres: near.join("|"), without_genres: far.join(","),
@@ -14376,26 +14377,34 @@ async function findCompass() {
       .filter(it => it.mood && !seen[keyOf(it.type, it.id)])
       .map(it => ({ it, d: Math.hypot(it.mood[0] - px, it.mood[1] - py) - (it.vote - 6.5) * .05 }))
       .sort((a, b) => a.d - b.d).slice(0, 24).map(x => x.it);
+    // Bilder zuerst laden (höchstens zwei Sekunden warten), damit die Welle keine leeren Kreise hebt
+    if (!isRM()) await Promise.race([Promise.all(c.res.slice(0, CM_N).map(it => { if (!it.poster) return; const i = new Image(); i.src = compBild(it); return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 2000))]); if (run !== c.run) return;
     c.done = run; drawCompRes();
-  } catch (e) { if (run === c.run) c.done = run;  $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
+  } catch (e) { if (run !== c.run) return; c.done = run; c.res = []; CM.B = []; $("#compBody").classList.remove("sucht"); $("#compDots").innerHTML = ""; $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
 }
-function drawCompRes() {
-  const c = comp;
-  // Punkte im Feld: leicht gestreut, damit gleiche Genre-Mischungen nicht aufeinander liegen
-  $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
-    return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
-  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
-  compMove();
+const compBild = it => `${IMG}${imgSz("w185")}${it.poster}`;
+function drawCompRes(still) {
+  const c = comp, F = $("#compField"), D = $("#compDots"); cancelAnimationFrame(CM.raf); CM.raf = 0; $("#compBody").classList.remove("sucht"); if (!F || !c.pt) return;
+  const l = c.res.slice(0, CM_N), px = (c.pt[0] + 1) / 2 * F.clientWidth, py = (1 - c.pt[1]) / 2 * F.clientHeight, weg = [...D.children], ruhig = still || isRM();
+  weg.forEach(e => { if (ruhig) e.remove(); else { e.classList.add("weg"); e.animate([{}, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = () => e.remove(); } });
+  // Leicht gestreut, damit gleiche Genre-Mischungen nicht an derselben Stelle beginnen
+  const alle = l.length, O = compOrdne(l.map(it => [it.mood[0] + (((it.id * 9301 + 49297) % 233280) / 233280 - .5) * .14, it.mood[1] + (((it.id * 7) % 97) / 97 - .5) * .14])), R = CM.R; l.length = O.length; F.style.setProperty("--cd", 2 * R + "px");
+  D.insertAdjacentHTML("beforeend", l.map(it => `<button class="cdot" data-k="${keyOf(it.type, it.id)}" aria-label="${esc(it.title)}" title="${esc(it.title)}"${it.poster ? ` style="background-image:url('${esc(compBild(it))}')"` : ""}>${it.poster ? "" : `<small>${esc(it.title)}</small>`}</button>`).join(""));
+  const els = l.length ? [...D.children].slice(-l.length) : []; CM.B = els.map((e, i) => ({ e, tx: O[i].x, ty: O[i].y, x: O[i].x, y: O[i].y, vx: 0, vy: 0 })); compPaint();
+  const f = F.getBoundingClientRect(); $$("#compField .cw").forEach(w => { const q = w.getBoundingClientRect(), x = q.left - f.left, y = q.top - f.top; w.classList.toggle("zu", O.some(o => o.x + R > x && o.x - R < x + q.width && o.y + R > y && o.y - R < y + q.height)); });   // Wörter unter Titeln blenden aus, der Satz darunter sagt es
+  if (!ruhig && els.length) { const w = fxOn("sonar"); sonar(px, py, 1); CM.B.forEach(({ e, x, y }, i) => { const d = Math.hypot(x - px, y - py) || 1, ux = (x - px) / d, uy = (y - py) / d; e.animate(w ? [{ opacity: 0, transform: `translate(${-ux * 16}px,${-uy * 16}px) scale(.55)` }, { opacity: 1, transform: `translate(${ux * 5}px,${uy * 5}px) scale(1.1)`, offset: .45 }, { transform: `translate(${-ux * 2}px,${-uy * 2}px) scale(.97)`, offset: .72 }, { opacity: 1, transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: w ? 850 : 400, delay: w ? Math.min(2100, d / F.clientWidth * CWELLE) : 0, easing: "ease-out", fill: "backwards" }); }); }
+  $("#compRes").innerHTML = alle ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts. Probier „alle Dienste“ oder einen anderen Punkt.</div>`;
+  if (!ruhig) [...$("#compRes").children].slice(0, 9).forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 300 + i * 110, easing: "ease-out", fill: "backwards" }));
 }
 (() => {
-  let dragging = false, t0 = 0;
-  const dlg = $("#compDlg");
-  dlg.addEventListener("pointerdown", e => { if (!e.target.closest("#compField") || e.target.closest(".cdot")) return; dragging = true; t0 = Date.now(); e.target.closest("#compField").setPointerCapture(e.pointerId); compPoint(e); });
-  dlg.addEventListener("pointermove", e => { if (dragging) compPoint(e); });
-  const end = () => { if (!dragging) return; dragging = false; CM.hold = false; compKick(); findCompass(); const run = comp.run, f = $("#compField"), ping = () => { if (!dlg.open || comp.run !== run || comp.done === run || dragging) return; sonar((comp.pt[0] + 1) / 2 * f.clientWidth, (1 - comp.pt[1]) / 2 * f.clientHeight); setTimeout(ping, 620); }; ping(); };
-  dlg.addEventListener("pointerup", end); dlg.addEventListener("pointercancel", end);
+  let dragging = false, auf = null; const dlg = $("#compDlg"), los = e => { auf = null; dragging = true; $("#compField").setPointerCapture(e.pointerId); compPoint(e); };
+  // Auf einem Titel: antippen öffnet ihn, wegziehen setzt den Punkt
+  dlg.addEventListener("pointerdown", e => { if (!e.target.closest("#compField")) return; if (e.target.closest(".cdot")) auf = [e.clientX, e.clientY]; else los(e); });
+  dlg.addEventListener("pointermove", e => { if (auf && Math.hypot(e.clientX - auf[0], e.clientY - auf[1]) > 12) los(e); else if (dragging) compPoint(e); });
+  const end = () => { auf = null; if (!dragging) return; dragging = false; CM.hold = false; compKick(); findCompass(); const run = comp.run, f = $("#compField"), ping = () => { if (!dlg.open || comp.run !== run || comp.done === run || dragging) return; sonar((comp.pt[0] + 1) / 2 * f.clientWidth, (1 - comp.pt[1]) / 2 * f.clientHeight); setTimeout(ping, 900); }; ping(); };
+  dlg.addEventListener("pointerup", end); dlg.addEventListener("pointercancel", end); addEventListener("resize", () => { if (dlg.open && comp.res.length && !dragging && CM.W !== $("#compField").clientWidth) drawCompRes(true); });
   dlg.addEventListener("click", e => {
-    const t = e.target.closest("[data-ct]"); if (t) { comp.type = t.dataset.ct; comp.res = []; renderCompass(); if (comp.pt) findCompass(); return; }
+    const t = e.target.closest("[data-ct]"); if (t) { comp.type = t.dataset.ct; comp.res = []; comp.run = (comp.run || 0) + 1; renderCompass(); if (comp.pt) findCompass(); return; }
     if (e.target.id === "compAll") { comp.all = e.target.checked; if (comp.pt) findCompass(); return; }
     const d = e.target.closest(".cdot,.card");
     if (d) { const [ty, id] = (d.dataset.k || `${d.dataset.type}:${d.dataset.id}`).split(":"); openDetail(ty, Number(id)); }
@@ -14479,8 +14488,8 @@ const FX = [
   ["front", "🪐 Galaxie: angetippte Serie kommt nach vorn, Namen nur dort", true, "a"],
   ["planet", "🪐 Planeten wabbeln und ziehen sich an, die Sonne schaut zu", true, "a"],
   ["faden", "🧵 Verbindungen hängen wie Fäden (Pfad, Sonnensystem, Schritte)", true, "a"],
-  ["push", "🧭 Kompass: Poster schubsen sich, statt sich zu verdecken", true, "a"],
-  ["sonar", "🧭 Kompass: Echolot", true, "a"],
+  ["push", "🧭 Kompass: Titel weichen dem Finger aus", true, "a"],
+  ["sonar", "🧭 Kompass: Welle bringt die Titel", true, "a"],
   ["saison", "🎃 Saison-Schmuck auf Entdecken (Advent, Silvester, Fasching, Ostern, Halloween)", true, "a"],
   ["wipe", "🗺 Nebelkarte: Nebel mit dem Finger wegwischen", true, "a"],
   ["jar", "🫙 Gefühls-Haufen: Einmachglas", true, "a"],
