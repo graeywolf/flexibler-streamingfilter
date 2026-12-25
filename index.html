@@ -1246,6 +1246,11 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #hopDlg .tog { margin-top: 10px; }
   .hand.neu .hnm > b { clip-path: inset(-10% 100% -20% 0); } .hand.neu.da .hnm > b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; }
   .fdf.tausch button i { animation: fdw 1.1s ease-in-out infinite; } .fdf.tausch button { position: relative; } .fdf.tausch button::after { content: "⇄"; position: absolute; top: 28px; left: calc(50% + 8px); width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #06121d; font: 700 13px/20px system-ui; } @keyframes fdw { 50% { transform: scale(.93); } } .rm .fdf.tausch button i { animation: none; }
+  /* v4.66: Quelle im Szenen-Strom, Rad mit dem Finger, ruhiges Titel-Universum */
+  #strmSrc { display: none; position: absolute; left: 12px; bottom: 10px; z-index: 4; gap: 5px; max-width: calc(100vw - 76px); } #strmDlg.fly:not(.da) #strmSrc { display: flex; } #strmSrc > button { padding: 9px 9px; border-radius: 99px; font-size: 12.5px; background: #0009; color: #fff; border: 1px solid #ffffff30; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; } #strmSrc > button:not([data-sq="watch"]) { flex: none; } #strmSrc button.on { background: var(--accent); color: #06121d; border-color: transparent; font-weight: 700; } #strmDlg.fly.eigen .sttop { display: none; }
+  #strmLst { position: absolute; left: 0; bottom: calc(100% + 8px); width: 250px; max-width: 100%; max-height: 50vh; overflow-y: auto; display: grid; gap: 6px; padding: 10px; border-radius: 14px; background: #171c26f5; border: 1px solid #3a3f4b; box-shadow: 0 10px 30px #000a; } #strmLst[hidden] { display: none; } #strmLst button { text-align: left; padding: 9px 12px; border-radius: 10px; } #strmLst small { opacity: .75; line-height: 1.4; }
+  .wheelbox { overflow-x: clip; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .wheelbox.finger { touch-action: none; } .wheelbox.finger svg.wh { cursor: grab; }
+  #spaceDlg.ohneleute #spChips [data-spa=hub], #spaceDlg:not(.ohneleute) #spChips [data-spa=leute] { display: none; } .unil { max-width: 210px; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; animation: unilin .4s; } @keyframes unilin { from { opacity: 0; } } #spaceDlg[data-mode=uni] .spl { transition: opacity .4s; } #spWorld.ruh :is(.unil, .spl) { opacity: 0 !important; transition: none; animation: none; } .unil.pers { color: #cfd8ea; border-color: #ffffff30; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2441,6 +2446,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div><div id="strmFly"><div id="strmBig" hidden><img alt="Szenenbild"><div class="stt"></div></div></div>
   <button class="small" id="strmWay" data-help="Zwei Ansichten: ein Bild nach dem anderen durchwischen, oder viele Bilder ziehen gleichzeitig vorbei.">〰 vorbeiziehen</button>
   <label class="tog sttop"><input type="checkbox" id="strmMine"> nur meine Dienste</label>
+  <div id="strmSrc"><div id="strmLst" hidden></div><button data-sq="" data-help="Ungesehenes zum Entdecken">✨ Neues</button><button data-sq="watch" data-lang="strm" data-help="Nur Szenen aus deiner Merkliste. Lange drücken: Listen wählen."></button><button data-sq="seen" data-help="Nur Szenen aus Titeln, die du schon gesehen hast">👁 Gesehene</button></div>
   <div class="stbtn"><button data-st="seen" title="Gesehen"><i class="ic">👁</i><small>gesehen</small></button><button data-st="tell" title="Titel lüften">🏷<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
   <button id="strmBare" aria-label="Knöpfe aus- und einblenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg></button>
   <button id="strmFull" aria-label="Ganzes Bild, quer oder groß"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h5M20 9V5h-5M4 15v4h5M20 15v4h-5"/></svg></button>
@@ -2786,7 +2792,7 @@ const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_custo
   "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
-const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
+const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_unireihe", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
 const stPut = (k, t) => { try { localStorage.setItem(k, t); return true; } catch { return false; } };
 // Hat ein anderes Fenster inzwischen gespeichert? Dann nur dessen Änderungen übernehmen, die eigenen bleiben
 function stMerge(k, live) {
@@ -3272,7 +3278,7 @@ document.addEventListener("pointerdown", e => {
   if (!el) return;
   pressFired = false; clearTimeout(pressTimer);
   pressTimer = setTimeout(() => {
-    pressFired = true; if (el.dataset.lang != null) { katMenu(el); return; }
+    pressFired = true; if (el.dataset.lang === "strm") { strmListen(true); return; } if (el.dataset.lang != null) { katMenu(el); return; }
     const t = el.dataset.copy;
     if (t != null && navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(`📋 „${t}“ kopiert – beim Anbieter in die Suche einfügen`, el), () => toast(el.dataset.help, el));
     else toast(el.dataset.help, el);
@@ -10867,10 +10873,29 @@ function openStrm() {
   ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
   $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmWay(!!state.opts.strmFly && !isRM()); strmMore();
 }
+// Quelle beim Vorbeiziehen: Neues, nur Gemerkte (auf Wunsch nur bestimmte Listen) oder nur Gesehene. „Einzeln“ zeigt immer Neues
+const strmQ = () => ST.fly ? state.opts.strmSrc || "" : "", strmL = () => (state.opts.strmLists || []).filter(i => lists.some(l => l.id === i));
+const strmEigen = () => { const L = strmL(); return Object.values(strmQ() === "seen" ? seen : watch).filter(w => /^(movie|tv)$/.test(w.type) && (strmQ() === "seen" || !L.length || (w.lists || []).some(i => L.includes(i)))); };
+function strmNeu() { ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, fail: 0, i: 0, q: strmQ() }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; strmSrcMal(); strmMore(); }
+function strmSrcMal() {
+  const L = strmL(), q = state.opts.strmSrc || "", n = L.length === 1 ? lists.find(l => l.id === L[0]).name : L.length + " Listen"; $('#strmSrc [data-sq="watch"]').textContent = L.length ? "📂 " + n : "☆ Gemerkte"; $("#strmDlg").classList.toggle("eigen", !!strmQ());
+  $$("#strmSrc [data-sq]").forEach(b => { b.classList.toggle("on", b.dataset.sq === q); b.setAttribute("aria-pressed", b.dataset.sq === q); });
+}
+function strmListen(auf) {
+  const m = $("#strmLst"), L = strmL(); m.hidden = !auf; if (!auf) return; const z = i => Object.values(watch).filter(w => (w.lists || []).includes(i)).length;
+  m.innerHTML = `<button data-sl="" class="${L.length ? "" : "on"}">☆ Alle Gemerkten</button>` + (lists.length ? lists.map(l => `<button data-sl="${esc(l.id)}" class="${L.includes(l.id) ? "on" : ""}">📂 ${esc(l.name)} <small>${z(l.id)}</small></button>`).join("") : `<small>Eigene Listen legst du im Titel-Fenster über 📂 an.</small>`);
+}
+$("#strmSrc").addEventListener("click", e => {
+  const l = e.target.closest("[data-sl]"), b = e.target.closest("[data-sq]"), o = state.opts;
+  if (l) { const i = l.dataset.sl, L = strmL(); o.strmLists = !i ? [] : L.includes(i) ? L.filter(x => x !== i) : [...L, i]; o.strmSrc = "watch"; saveOpts(); buzz(6); strmWay(true); strmListen(i !== ""); return; }
+  if (!b) return; const q = b.dataset.sq; if (q === (o.strmSrc || "")) { strmListen(q === "watch" && $("#strmLst").hidden); return; } strmListen(false); o.strmSrc = q; saveOpts(); buzz(6); strmWay(true);
+});
 async function strmMore() {
-  if (ST.busy) return; ST.busy = true; const run = ST.run, mine = !state.opts.strmAll && state.selected?.length; let got = [];
+  if (ST.busy) return; ST.busy = true; const run = ST.run, eigen = strmQ(), mine = !state.opts.strmAll && state.selected?.length; let got = [];
   try {
-    for (let n = 0; n < 5 && got.length < 6; n++) {
+    if (eigen) { const a = strmEigen(); if (a.every(w => ST.used.has(keyOf(w.type, w.id)))) ST.used.clear();   // alle dran gewesen: von vorn, mit anderen Szenen
+      got = shuffle(a.filter(w => !ST.used.has(keyOf(w.type, w.id)))).slice(0, 10).map(w => ({ ...w })); got.forEach(w => ST.used.add(keyOf(w.type, w.id))); }
+    else for (let n = 0; n < 5 && got.length < 6; n++) {
       const t = Math.random() < .62 ? "movie" : "tv", key = t + mine, max = Math.min(60, ST.pages[key] || 1), page = 1 + Math.floor(Math.random() * max);
       const r = await tmdb(`/discover/${t}`, { language: LANG, include_adult: false, sort_by: "vote_count.desc", "vote_count.gte": t === "movie" ? 200 : 80, page, ...(t === "tv" ? { without_genres: [...NOSHOW].join(",") } : {}), ...(mine ? { watch_region: REGION, with_watch_providers: state.selected.join("|"), with_watch_monetization_types: MONETIZATION } : {}) });
       if (run !== ST.run) return; const first = !ST.pages[key]; ST.pages[key] = r.total_pages || 1; if (first && r.total_pages > 1 && n < 4) continue;   // erst zählen, dann wirklich zufällig
@@ -10878,7 +10903,7 @@ async function strmMore() {
     }
     const box = $("#strmBox"); box.querySelector(".stload")?.remove();
     shuffle(got).slice(0, 10).forEach(it => { const i = ST.l.length; itemCache.set(keyOf(it.type, it.id), itemCache.get(keyOf(it.type, it.id)) || it); ST.l.push({ it, k: keyOf(it.type, it.id) }); box.insertAdjacentHTML("beforeend", `<section data-i="${i}"><div class="stpan"></div><div class="stt"></div></section>`); strmObs().observe(box.lastElementChild); });
-    ST.fail = 0; if (!ST.l.length) box.innerHTML = `<div class="stload">Nichts Ungesehenes gefunden – oben „nur meine Dienste“ ausschalten.</div>`;
+    ST.fail = 0; if (!ST.l.length) box.innerHTML = `<div class="stload">${eigen === "seen" ? "Du hast noch nichts als gesehen markiert." : eigen ? strmL().length ? "In dieser Liste steht noch nichts." : "Deine Merkliste ist noch leer." : "Nichts Ungesehenes gefunden – oben „nur meine Dienste“ ausschalten."}</div>`;
   } catch (e) { if (run === ST.run) { ST.fail++; if (!ST.l.length) $("#strmBox").innerHTML = `<div class="stload">${esc(errorText(e))}</div>`; else if (ST.fail < 5) setTimeout(() => { if (run === ST.run && $("#strmDlg").open && (ST.i || 0) > ST.l.length - 4) strmMore(); }, 4000); } }
   finally { if (run === ST.run) { ST.busy = false; if (ST.fly) flyFill(); } }
 }
@@ -10886,7 +10911,7 @@ async function strmMore() {
 const FLY = [[2, .5, 27], [13, .82, 17], [27, .6, 23], [40, 1, 14], [56, .55, 25], [67, .9, 16], [83, .62, 21]];   // Höhe %, Tiefe, Sekunden
 const flyAnims = () => [...$$("#strmFly > img")].flatMap(e => e.getAnimations().filter(a => a.id === "zug"));
 function strmWay(on) {
-  const was = ST.fly; ST.fly = on; $("#strmWay").hidden = isRM(); $("#strmWay").textContent = on ? "🖼 einzeln" : "〰 vorbeiziehen"; $("#strmDlg").classList.toggle("fly", on); flyDrop(); $$("#strmFly > img").forEach(e => e.remove()); ST.lane = []; ST.fi = on ? ST.i || 0 : 0;
+  const was = ST.fly; ST.fly = on; $("#strmWay").hidden = isRM(); $("#strmWay").textContent = on ? "🖼 einzeln" : "〰 vorbeiziehen"; $("#strmDlg").classList.toggle("fly", on); flyDrop(); $$("#strmFly > img").forEach(e => e.remove()); ST.lane = []; ST.fi = on ? ST.i || 0 : 0; strmListen(false); strmSrcMal(); if (ST.l.length || ST.busy) if ((ST.q || "") !== strmQ() || ST.ql !== strmL().join()) { ST.ql = strmL().join(); ST.fi = 0; strmNeu(); return; } ST.q = strmQ(); ST.ql = strmL().join();
   if (on) { flyFill(); return; } if (!was) return; $$("#strmBox section").forEach(s => { const x = ST.l[Number(s.dataset.i)]; if (x) x.open = s.querySelector(".stt").classList.contains("on"); }); $(`#strmBox section[data-i="${ST.i || 0}"]`)?.scrollIntoView();
 }
 function flyFill() {
@@ -10895,7 +10920,7 @@ function flyFill() {
   if (ST.l.length && ST.fi > ST.l.length - 5) strmMore();
 }
 async function flyOne(i, n, y, g, d, first) {
-  const x = ST.l[i], lane = ST.lane; x.img = await strmImg(x); const im = new Image(); im.alt = "Szenenbild"; im.draggable = false; im.dataset.f = i; im.src = IMG + imgSz("w780") + x.img; await im.decode(); if (!ST.fly || ST.lane !== lane) return;
+  const x = ST.l[i], lane = ST.lane; x.img = await strmImg(x); if (!x.img) return; const im = new Image(); im.alt = "Szenenbild"; im.draggable = false; im.dataset.f = i; im.src = IMG + imgSz("w780") + x.img; await im.decode(); if (!ST.fly || ST.lane !== lane) return;
   const W = innerWidth, w = Math.min(W * .74, 420) * g; Object.assign(im.style, { width: w + "px", top: y + "%", opacity: .45 + g * .55, zIndex: Math.round(g * 8) }); $("#strmFly").append(im);
   const a = im.animate([{ transform: `translateX(${-w - 20}px)` }, { transform: `translateX(${W + 20}px)` }], { duration: d * 1000 }); a.id = "zug"; if (first) { a.currentTime = d * 1000 * (.2 + n * .37 % .5); im.animate([{ opacity: 0 }, {}], 600); } if (ST.pick != null) a.pause();
   await a.finished.catch(() => {}); im.remove();
@@ -13026,7 +13051,8 @@ function spOpen(title, o = {}) {
 function spCam(ease) {
   const w = $("#spWorld");
   w.classList.toggle("ease", !!ease); w.classList.toggle("far", !!SP.many && SP.cam.s < (SP.o.farS || .75)); w.classList.toggle("nah", SP.cam.s > .95);
-  w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`; SP.o.cam?.();
+  if (SP.o.mode === "uni") w.classList.toggle("nah", SP.cam.s > (w._nah ? .88 : .95)), w._nah = w.classList.contains("nah");   // etwas Spiel, sonst flackern die Namen an der Grenze
+  w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`; SP.o.cam?.(ease);
 }
 // n: {id, x, y, r, html, cls, m?, fixed?, g? (eigene Schwerkraft), q? (Abstoßung)}
 function spNode(n) {
@@ -13145,6 +13171,7 @@ function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="smal
     SP.ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (pinch && SP.ptrs.size === 2) {
       const [a, b] = [...SP.ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y), s = Math.max(.25, Math.min(3.5, pinch.s * d / pinch.d));
+      pinch.cam.y += SP.o.onMove?.() || 0;
       const r = st.getBoundingClientRect(), px = pinch.cx - r.left - SP.W / 2, py = pinch.cy - r.top - SP.H / 2;
       SP.cam.s = s; SP.cam.x = px - (px - pinch.cam.x) * s / pinch.s + ((a.x + b.x) / 2 - pinch.cx); SP.cam.y = py - (py - pinch.cam.y) * s / pinch.s + ((a.y + b.y) / 2 - pinch.cy);
       SP.follow = null; spCam(); return;
@@ -13159,6 +13186,7 @@ function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="smal
     }
     if (pan) {
       if (!pan.moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 7) return;
+      if (!pan.moved) pan.cam.y += SP.o.onMove?.() || 0;
       pan.moved = true; SP.follow = null;
       SP.cam.x = pan.cam.x + e.clientX - pan.sx; SP.cam.y = pan.cam.y + e.clientY - pan.sy; spCam();
     }
@@ -13184,7 +13212,7 @@ function spPop(html) { const p = $("#spPop"); p.innerHTML = `<button class="smal
   };
   st.addEventListener("pointerup", up); st.addEventListener("pointercancel", up);
   st.addEventListener("wheel", e => {
-    e.preventDefault();
+    e.preventDefault(); SP.o.onMove?.();
     const r = st.getBoundingClientRect(), px = e.clientX - r.left - SP.W / 2, py = e.clientY - r.top - SP.H / 2, s0 = SP.cam.s, s = Math.max(.25, Math.min(3.5, s0 * (e.deltaY < 0 ? 1.12 : 1 / 1.12)));
     SP.cam.x = px - (px - SP.cam.x) * s / s0; SP.cam.y = py - (py - SP.cam.y) * s / s0; SP.cam.s = s; SP.follow = null; spCam();
   }, { passive: false });
@@ -13193,7 +13221,7 @@ $("#spaceDlg").addEventListener("close", () => { if ($("#spaceDlg").open) return
 $("#spaceDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-spa]"); if (!b) return;
   if (b.dataset.spa === "popx") { $("#spPop").hidden = true; return; }
-  if (b.dataset.spa === "fit") { galaxy ? galFit() : spFit(); return; }
+  if (b.dataset.spa === "fit") { if (uni) uniLeute(true); galaxy ? galFit() : spFit(); return; }
   if (b.dataset.spa === "open") { const [t, id] = b.dataset.k.split(":"); openDetail(t, Number(id)); return; }
   if (b.dataset.spa === "person") { openPerson(Number(b.dataset.pid), true); return; }
   SP.o.onAct?.(b.dataset.spa, b, e);
@@ -13704,7 +13732,7 @@ const UNI_ALL = 600;   // mehr wird am Handy zäh
 const UNI_F = { rep: 1, len: 1, k: 1, grav: 1 };
 const uniF = () => ({ ...UNI_F, ...(state.opts.uniF || {}) });
 function uniPhys() {
-  const N = SP.nodes, F = uniF(), a = SP.alpha = (SP.alpha ?? 1) * (SP.loose > 0 ? 1 : SP.many && SP.raf0 ? .93 : .975); if (a < .006) return 0;
+  const N = SP.nodes, F = uniF(), a = SP.alpha = (SP.alpha ?? 1) * (SP.loose > 0 ? 1 : SP.many && SP.raf0 ? .93 : .975); if (a < .05 && uni?.wild && !SP.o.step) uniRuhe(true); if (a < .006) return 0;
   const lo = SP.loose > 0; if (lo) SP.loose--;   // erste Phase: Federn fast lose und lang, damit jeder Knoten seinen Platz findet
   const REP = 95 * F.rep * (lo ? 2.2 : 1) * a, GX = .05 * F.grav * (lo ? .5 : 1) * a, GY = SP.H > SP.W * 1.2 ? GX * .55 : GX;
   for (let i = 0; i < N.length; i++) { const p = N[i]; for (let j = i + 1; j < N.length; j++) {
@@ -13721,6 +13749,18 @@ function uniPhys() {
     const g = n.g || 1; n.vx = (n.vx - n.x * GX * g) * .6; n.vy = (n.vy - n.y * GY * g) * .6; const sp = Math.hypot(n.vx, n.vy); if (sp > 45) { n.vx *= 45 / sp; n.vy *= 45 / sp; } n.x += n.vx; n.y += n.vy;
   }
   return 1e9;
+}
+// Solange alles wandert (Schwarzes Loch, Regler, erstes Ordnen) oder die Ansicht heranfährt, sind Schilder und Namen weg. Danach blenden sie einmal ein, statt zu flackern
+function uniRuhe(ja) { if (uni) uni.wild = !ja; uniZeig(); }
+const uniZeig = () => $("#spWorld").classList.toggle("ruh", !!uni && (!!uni.wild || !!uni.faehrt));
+function uniCam(ease) {
+  if (uni && ease && Math.abs(SP.cam.s / (uni.s0 || SP.cam.s) - 1) > .02) { uni.faehrt = true; clearTimeout(uni.ft); const me = uni; uni.ft = setTimeout(() => { me.faehrt = false; if (uni === me) uniZeig(); }, 620); uniZeig(); }
+  if (uni) uni.s0 = SP.cam.s; uniLabels();
+}
+// 👤 Die Namen oben machen Platz, sobald man schiebt oder zoomt. Das Bild bleibt dabei unter dem Finger stehen (Antwort: um wie viel es verschoben wurde)
+function uniLeute(an) {
+  const D = $("#spaceDlg"), st = $("#spStage"); if (D.classList.contains("ohneleute") !== !!an) return 0; if (!an && !$("#spChips [data-spa=hub]")) return 0;
+  const h = st.clientHeight; D.classList.toggle("ohneleute", !an); SP.W = st.clientWidth; SP.H = st.clientHeight; const d = (SP.H - h) / 2; SP.cam.y += d; spCam(); return d;
 }
 // Gruppen finden: Titel, die untereinander besonders viele Verbindungen haben. Zwischen Gruppen werden die Federn weich, so entstehen Inseln statt eines Klumpens.
 function uniGroups() {
@@ -13739,9 +13779,9 @@ const uniLoose = () => { SP.alpha = 1; SP.loose = SP.many ? 40 : 70; };
 // 🕳 Alles ins schwarze Loch und neu sortiert wieder heraus
 function uniHole() {
   if (SP.o.step || !SP.nodes.length) return; const me = uni, back = () => { if (uni !== me) return; delete SP.o.step; uniLoose(); SP.calm = 0; SP.fitWhenCalm = performance.now(); spKick(); };
-  if (!fxOn("hole")) { back(); return; }
+  if (!fxOn("hole")) { uniRuhe(false); back(); return; }
   buzz(20); const h = document.createElement("div"); h.className = "unihole"; $("#spWorld").append(h); const z = 1 / SP.cam.s, N = SP.nodes.map(n => [n, Math.hypot(n.x, n.y), Math.atan2(n.y, n.x)]), M = Math.max(1, ...N.map(x => x[1])); let t = 0; $("#spPop").hidden = true;
-  h.style.transform = "scale(0)";
+  h.style.transform = "scale(0)"; uniRuhe(false);
   SP.o.step = dt => { t += dt; h.style.transform = `scale(${(z * 1.1 * Math.sin(Math.min(1, t / 1.5) * Math.PI)).toFixed(3)})`;
     for (const [n, l, w] of N) { const q = Math.min(1, Math.max(0, t / 1.1 * 1.7 - l / M * .7)), k = q * q * q; n.x = Math.cos(w + k * 5) * l * (1 - k); n.y = Math.sin(w + k * 5) * l * (1 - k); n.vx = n.vy = 0; n.el.style.opacity = k > .97 ? 0 : ""; }
     if (t > 1.3) { N.forEach(([n], i) => { const w = i * 2.39996, R = 8 + Math.sqrt(i) * 5; n.x = Math.cos(w) * R; n.y = Math.sin(w) * R; n.el.style.opacity = ""; }); h.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300 }).onfinish = () => h.remove(); back(); } };
@@ -13751,16 +13791,16 @@ function uniPanel() {
   const f = $("#spFoot"); if (f.childElementCount) { f.innerHTML = ""; spFit(36, 1.3); return; } const F = uniF(), row = (k, l, a, b) => `<span>${l}</span><input type="range" data-uf="${k}" min="${a}" max="${b}" step=".05" value="${F[k]}" aria-label="${l}">`;
   f.innerHTML = `<div class="unif">${row("rep", "Abstand", .3, 4)}${row("len", "Linienlänge", .4, 3)}${row("k", "Federung", .1, 2.5)}${row("grav", "Zug zur Mitte", .1, 3)}<div class="btnrow"><button class="small" data-spa="ureset">↺ Standard</button><span class="note">Federung links = locker, rechts = straff</span></div></div>`; spFit(36, 1.3);
 }
-$("#spFoot").addEventListener("input", e => { const k = e.target.dataset?.uf; if (!k || !uni) return; state.opts.uniF = { ...uniF(), [k]: Number(e.target.value) }; SP.alpha = Math.max(SP.alpha || 0, .6); spKick(); });
+$("#spFoot").addEventListener("input", e => { const k = e.target.dataset?.uf; if (!k || !uni) return; state.opts.uniF = { ...uniF(), [k]: Number(e.target.value) }; SP.alpha = Math.max(SP.alpha || 0, .6); uniRuhe(false); spKick(); });
 $("#spFoot").addEventListener("change", e => { if (e.target.dataset?.uf && uni) { saveOpts(); SP.fitWhenCalm = performance.now(); } });
 async function openUniverse() {
   const me = uni = { cap: state.opts.uniCap || 60, labels: [], ty: state.type || "all" };
-  spOpen("🌌 Titel-Universum", { mode: "uni", phys: uniPhys, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, cam: uniLabels, onClose: () => { if (uni === me) uni = null; } });
+  $("#spaceDlg").classList.remove("ohneleute"); spOpen("🌌 Titel-Universum", { mode: "uni", phys: uniPhys, onMove: () => uniLeute(false), onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, cam: uniCam, onClose: () => { if (uni === me) uni = null; } });
   await uniBuild(me); if (uni !== me) return; const { cap, ty } = me;
   if (await fdLoad(Object.keys(seen).sort((a, b) => (seen[b].rating || 0) - (seen[a].rating || 0))).catch(() => false) && uni === me && me.cap === cap && me.ty === ty && $("#spPop").hidden) uniBuild(me);
 }
 async function uniBuild(me) {
-  spLeerWeg(); uniStars(null); me.pos ||= new Map(); SP.nodes.forEach(n => me.pos.set(n.id, [n.x, n.y])); delete SP.o.step; $$("#spWorld .unihole").forEach(x => x.remove());   // gleiche Titel starten dort, wo sie waren
+  spLeerWeg(); uniStars(null); uniLeute(true); uniRuhe(false); me.pos ||= new Map(); SP.nodes.forEach(n => me.pos.set(n.id, [n.x, n.y])); delete SP.o.step; $$("#spWorld .unihole").forEach(x => x.remove());   // gleiche Titel starten dort, wo sie waren
   [...SP.nodes].forEach(spDel); spClearLinks(); $("#spNodes").querySelectorAll(".unil").forEach(x => x.remove());
   const all = Object.values(seen).filter(s => me.ty === "all" || s.type === me.ty)
     .sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0));
@@ -13798,11 +13838,11 @@ async function uniBuild(me) {
   me.hubs = [...who.values()].filter(p => p.ts.length >= 3).sort((a, b) => b.ts.length - a.ts.length).slice(0, 8);
   me.labels = [];
   if (me.lose.length && !solo) $("#spChips").insertAdjacentHTML("beforeend", `<button data-spa="ulone" data-help="Diese Titel teilen mit keinem anderen hier einen Schauspieler oder die Regie.">◌ ${me.lose.length} ohne Verbindung</button>`);
-  $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join(""));
+  $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join("") + (me.hubs.length ? `<button data-spa="leute">👤 Namen</button>` : ""));
   const many = SP.many = items.length > 150; uniGroups(); uniNamen(me, who); uniLoose();
   if (items.length > 250) { const ids = SP.byId; for (let i = 0; i < 270;) { const t = performance.now(); while (i < 270 && performance.now() - t < 30) { spPhys(.016); i++; } $("#spStatus").textContent = `Ordne ${items.length} Titel … ${Math.round(i / 2.7)} %`; await new Promise(r => setTimeout(r)); if (SP.byId !== ids) return; } spRender(); } else spSettle(many ? 270 : 110);   // sehr viele Titel in Häppchen, damit die App nicht einfriert
   spFit(36, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
-  $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · ${solo ? "noch keine gemeinsamen Schauspieler oder Regie. Mit jedem gesehenen Titel wächst dein Universum." : `Linien = gemeinsame Schauspieler oder Regie${me.labels.length ? " · Schild = wer die Gruppe verbindet" : ""}${me.hubs.length ? " · 👤 oben hebt alle Titel einer Person hervor" : ""}`}`;
+  $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · ${solo ? "noch keine gemeinsamen Schauspieler oder Regie. Mit jedem gesehenen Titel wächst dein Universum." : `Linien = gemeinsame Schauspieler oder Regie${netz.length ? " · Schild = Filmreihe, Universum oder wer die Gruppe verbindet" : ""}${me.hubs.length ? " · 👤 oben hebt alle Titel einer Person hervor" : ""}`}`;
   if (state.opts.uniTips !== false) uniTips(me);
 }
 // ✨ Tipps: das bekannteste noch nicht gesehene Werk deiner Knotenpunkt-Personen
@@ -13833,13 +13873,38 @@ function uniStars(hub) {
   way.forEach((n, i) => { n.el.style.setProperty("--v", isRM() ? 0 : i); n.el.classList.add("stl"); if (!i) return; const e = document.createElementNS("http://www.w3.org/2000/svg", "line"); e.setAttribute("class", "stern"); e.setAttribute("pathLength", 1); e.setAttribute("stroke-width", 3); e.style.setProperty("--v", isRM() ? 0 : i - .5); $("#spLinks").append(e); uni.stars.push({ a: way[i - 1], b: n, el: e }); });
   uniLabels(); SP.fitWhenCalm = 0; spFit(46, 1.5, way);
 }
-function uniNamen(me, who) {
+// Filmreihen und Universen der eigenen Titel, von Wikidata in Paketen (nur TMDB-Nummern). Bleibt 120 Tage gespeichert: Titel → { t, g: [[Name, Rang]] }
+let uniReihe = store.get("su_unireihe", {});
+const uniKurz = n => n.replace(/\s*\((?!\d).*?\)\s*$/, "").replace(/[\s-–]*(Filmreihe|Filmserie|Filmtrilogie|Trilogie|Franchise|Collection|Sammlung|Reihe|film series|franchise)$/i, "").trim();
+const UNI_LISTE = /\b(greatest|best|beste[nrs]?|top \d+|\d{2,} (films|filme)|liste|list of|kanon|registry|ranking|klassiker|classics|meisterwerke)\b/i;   // Bestenlisten sind keine Reihe
+async function uniFrag(ks) {
+  const todo = ks.filter(k => !(uniReihe[k]?.t > Date.now() - 120 * 864e5)); if (!todo.length) return false;
+  for (let i = 0; i < todo.length; i += 120) {
+    const T = todo.slice(i, i + 120), v = (a, p, x) => a.length ? `{ VALUES ?${x} { ${a.map(k => `"${Number(k.split(":")[1])}"`).join(" ")} } ?me wdt:${p} ?${x} }` : "", neu = Object.fromEntries(T.map(k => [k, { t: Date.now(), g: [] }]));
+    const rows = await wdSparql(`SELECT DISTINCT ?mm ?mt ?p ?grpLabel WHERE { ${[v(T.filter(k => k[0] === "m"), "P4947", "mm"), v(T.filter(k => k[0] === "t"), "P4983", "mt")].filter(Boolean).join(" UNION ")} VALUES ?p { wdt:P179 wdt:P8345 wdt:P1434 } ?me ?p ?grp . SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". } } LIMIT 3000`);
+    for (const b of rows) { const n = uniKurz(b.grpLabel?.value || ""), k = b.mm ? "movie:" + b.mm.value : "tv:" + b.mt.value; if (n && !/^Q\d+$/.test(n) && !UNI_LISTE.test(n) && neu[k]) neu[k].g.push([n, ["P179", "P8345", "P1434"].indexOf(b.p.value.split("/").pop())]); }
+    Object.assign(uniReihe, neu);
+  }
+  const ks2 = Object.keys(uniReihe); if (ks2.length > 1500) ks2.slice(0, ks2.length - 1500).forEach(k => delete uniReihe[k]); store.set("su_unireihe", uniReihe); return true;
+}
+// Name einer Gruppe: was die meisten ihrer Titel teilt. Bei Gleichstand Reihe vor Franchise vor Universum. Mindestens zwei Titel und zwei Fünftel der Gruppe
+function uniWelt(ns, weg) {
+  const m = new Map(), add = (n, name, rang) => { if (!name || weg.has(name)) return; const o = m.get(name) || { name, rang, ns: new Set() }; o.ns.add(n); m.set(name, o); };
+  ns.forEach(n => { const k = n.id, c = cardIdx[k]?.coll, d = detailCache.get(k)?.belongs_to_collection; add(n, uniKurz(d?.name || c && cardColl[c]?.n || ""), 0); (uniReihe[k]?.g || []).forEach(([x, q]) => add(n, x, q)); });
+  const b = [...m.values()].sort((x, y) => y.ns.size - x.ns.size || x.rang - y.rang || x.name.length - y.name.length)[0]; return b && b.ns.size >= 2 && b.ns.size >= ns.length * .4 ? b : null;
+}
+function uniNamen(me, who, fertig) {
+  if (!fertig) {   // erst nachsehen, dann beschriften, damit kein Schild den Namen wechselt. Dauert es länger, kommen die Leute zuerst
+    let da = false; const los = () => { if (uni !== me || me.who !== who) return; me.labels.forEach(l => l.el.remove()); me.labels = []; uniNamen(me, who, true); uniLabels(); }; me.who = who;
+    const ks = SP.nodes.filter(n => n.deg).map(n => n.id); if (ks.every(k => uniReihe[k]?.t > Date.now() - 120 * 864e5) || navigator.onLine === false) { los(); return; }
+    const t = setTimeout(() => { da = true; los(); }, 5000); uniFrag(ks).catch(() => false).then(x => { clearTimeout(t); if (!da || x) los(); }); return;
+  }
   const g = new Map(), weg = new Set(), N = SP.nodes.length, max = N > 300 ? 6 : N > 70 ? 8 : 12, min = N > 70 ? 3 : 2; SP.nodes.forEach(n => { if (n.deg) g.set(n.com, [...(g.get(n.com) || []), n]); });
   [...g.values()].filter(l => l.length > 1).sort((a, b) => b.length - a.length).slice(0, max).forEach(ns => {
     const ks = new Set(ns.map(n => n.id)); let b = null, bn = min - 1;   // bei vielen Titeln nur die großen Gruppen, sonst verdecken die Schilder alles
     who.forEach(p => { if (weg.has(p.id) || p.ts.length <= bn) return; const c = p.ts.filter(t => ks.has(t.k)).length; if (c > bn) { bn = c; b = p; } });
-    if (!b) return; weg.add(b.id); const el = document.createElement("div"); el.className = "unil"; el.textContent = b.name; $("#spNodes").append(el);
-    me.labels.push({ ns: ns.filter(n => b.ts.includes(n.t)), el });
+    const r = uniWelt(ns, weg); if (!b && !r) return; weg.add(r ? r.name : b.id); const el = document.createElement("div"); el.className = "unil" + (r ? "" : " pers"); el.textContent = r ? r.name : "👤 " + b.name; $("#spNodes").append(el);
+    me.labels.push({ ns: r ? [...r.ns] : ns.filter(n => b.ts.includes(n.t)), el });
   });
 }
 function uniLabels() {
@@ -13865,9 +13930,10 @@ function uniAct(a, b) {
   if (!uni) return;
   if (a === "ucap") { uni.cap = Number(b.dataset.c); state.opts.uniCap = uni.cap; saveOpts(); uniBuild(uni); }
   if (a === "utype") { uni.ty = b.dataset.v; uniBuild(uni); }
+  if (a === "leute") { uniLeute(true); return; }
   if (a === "uhole") { uniHole(); return; }
   if (a === "uset") { uniPanel(); return; }
-  if (a === "ureset") { delete state.opts.uniF; saveOpts(); $("#spFoot").innerHTML = ""; uniPanel(); SP.alpha = 1; SP.fitWhenCalm = performance.now(); spKick(); return; }
+  if (a === "ureset") { delete state.opts.uniF; saveOpts(); $("#spFoot").innerHTML = ""; uniPanel(); SP.alpha = 1; uniRuhe(false); SP.fitWhenCalm = performance.now(); spKick(); return; }
   if (a === "hub") {
     const on = !b.classList.contains("on"), hub = uni.hubs[Number(b.dataset.i)];
     document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on);
@@ -16618,7 +16684,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
     ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_aus", "su_ausq", "su_ausz", "su_ampc", "su_studiocache", "su_castidx", "su_crewidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_aus", "su_ausq", "su_ausz", "su_ampc", "su_studiocache", "su_castidx", "su_unireihe", "su_crewidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
     ["🖼 Eigene Kartenbilder", ["su_cardpick"], "su_cardpick", "Karten"],
     ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
   ];
@@ -16926,22 +16992,43 @@ function renderWheel() {
     <div class="nopts"><div class="seg" id="whType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small ${o.type === k ? "on" : ""}" data-wt="${k}">${l}</button>`).join("")}</div>
       <div class="seg">${[6, 8, 12].map(k => `<button class="small ${o.n === k ? "on" : ""}" data-wn="${k}">${k} Felder</button>`).join("")}</div></div>
     <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur meine Dienste</label>
+    <label class="tog"><input type="checkbox" id="whHand" ${o.hand ? "checked" : ""}> selbst drehen</label>
     ${lists.length ? `<label class="tog">📂 <select id="whList"><option value="">ganze Merkliste</option>${lists.map(l => `<option value="${esc(l.id)}"${o.list === l.id ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : ""}
     ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's! 🔀 mischt neu." : `Nur ${n} von 2 Titeln ${n ? "passt" : "passen"}. Filter lockern oder auffüllen.`}</p>${wheel.items.length === 1 && wheel.res ? "" : auffKn("wfuell")}<div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">🔀 Neu mischen</button></div>` : `
-    <div class="wheelbox"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
-    <div class="help" style="text-align:center">${n > wheel.items.length ? `${wheel.items.length} von ${n} Titeln ausgelost · ` : ""}Mitte antippen zum Drehen${wheel.items.some(w => w.vor) ? `<br><span class="vorb">✨ = Vorschlag von deinen Diensten</span>` : ""}</div>${n < 4 ? `<div style="text-align:center">${auffKn("wfuell")}</div>` : ""}
+    <div class="wheelbox${o.hand ? " finger" : ""}"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
+    <div class="help" style="text-align:center">${n > wheel.items.length ? `${wheel.items.length} von ${n} Titeln ausgelost · ` : ""}${o.hand ? "Mit Schwung drehen oder Mitte antippen" : "Mitte antippen zum Drehen"}${wheel.items.some(w => w.vor) ? `<br><span class="vorb">✨ = Vorschlag von deinen Diensten</span>` : ""}</div>${n < 4 ? `<div style="text-align:center">${auffKn("wfuell")}</div>` : ""}
     <div id="whRes"></div>
     <div class="actions" style="justify-content:space-between"><button class="small" data-wa="mix">🔀 Neu mischen</button><button class="on" data-wa="spin">🎡 Drehen</button></div>`}`;
   if (wheel.res) wheelShowRes();
 }
-function wheelSpin() {
+// 👆 Selbst drehen: Das Rad folgt dem Finger, los geht es erst ab deutlichem Schwung. Sonst federt es zurück, Wischen zur Mitte hin scrollt weiter
+(() => {
+  let g = null; const B = $("#wheelBody"), win = e => Math.atan2(e.clientY - g.cy, e.clientX - g.cx) * 180 / Math.PI, dreh = (s, a, ms) => { s.style.transition = ms ? `transform ${ms}ms cubic-bezier(.3,1.3,.5,1)` : "none"; s.style.transform = `rotate(${a}deg)`; };
+  B.addEventListener("pointerdown", e => {
+    const b = e.target.closest(".wheelbox.finger"); if (g || !b || e.target.closest("#whSpin") || !wheel || wheel.spinning) return; const r = b.getBoundingClientRect(); g = { id: e.pointerId, b, cx: r.left + r.width / 2, cy: r.top + r.height / 2, x: e.clientX, y: e.clientY, d: 0, h: [], art: "" };
+    if (Math.hypot(g.x - g.cx, g.y - g.cy) > r.width / 2) { g = null; return; } g.w = win(e);
+  });
+  B.addEventListener("pointermove", e => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y, l = Math.hypot(dx, dy);
+    if (!g.art) { if (l < 9) return; const rx = g.x - g.cx, ry = g.y - g.cy, R = Math.hypot(rx, ry) || 1; g.art = Math.abs(dx * rx + dy * ry) / R / l > .72 ? "scroll" : "rad"; g.top = $("#wheelDlg .dlg").scrollTop; try { g.b.setPointerCapture(e.pointerId); } catch {} g.w = win(e); }
+    if (g.art === "scroll") { $("#wheelDlg .dlg").scrollTop = g.top - dy; return; }
+    const w = win(e); g.d += ((w - g.w + 540) % 360) - 180; g.w = w; g.h.push([performance.now(), g.d]); while (g.h.length > 2 && g.h[0][0] < performance.now() - 110) g.h.shift(); dreh($("#whSvg"), wheel.rot + g.d);
+  });
+  const auf = e => {
+    if (!g || e.pointerId !== g.id) return; const q = g, s = $("#whSvg"); g = null; if (q.art !== "rad" || !s) return;
+    const a = q.h[0], b = q.h.at(-1), v = e.type === "pointerup" && q.h.length > 1 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / Math.max(16, b[0] - a[0]) * 1000 : 0;   // Grad je Sekunde
+    if (Math.abs(v) > 380 && Math.abs(q.d) > 35) { wheel.rot += q.d; s.getBoundingClientRect(); s.style.transition = ""; wheelSpin(Math.sign(v), Math.min(9, 4 + Math.round(Math.abs(v) / 400))); } else dreh(s, wheel.rot, 420);
+  };
+  B.addEventListener("dragstart", e => { if (e.target.closest?.(".wheelbox")) e.preventDefault(); }); B.addEventListener("pointerup", auf); B.addEventListener("pointercancel", auf);
+})();
+function wheelSpin(dir = 1, um = 6) {
   if (wheel.spinning || wheel.items.length < 2) return;
   const n = wheel.items.length, seg = 360 / n, i = Math.floor(Math.random() * n);
   const target = (360 - (i + 0.5) * seg + (Math.random() - 0.5) * seg * 0.7 + 3600) % 360;
   const cur = ((wheel.rot % 360) + 360) % 360;
-  wheel.rot += (isRM() ? 360 : 360 * 6) + ((target - cur + 360) % 360);
+  wheel.rot += dir * ((isRM() ? 360 : 360 * um) + ((dir * (target - cur) + 720) % 360));
   wheel.spinning = true; wheel.res = null; $("#whRes").innerHTML = "";
-  const svg = $("#whSvg"), pin = $("#whPin");
+  const svg = $("#whSvg"), pin = $("#whPin"); svg.style.transition = "";
   svg.style.transform = `rotate(${wheel.rot}deg)`;
   let last = -1;
   const tick = () => {
@@ -16974,6 +17061,7 @@ $("#wheelBody").addEventListener("click", e => {
 $("#wheelDlg").addEventListener("close", () => { if (!$("#wheelDlg").open) wheelVor = []; });
 $("#wheelBody").addEventListener("change", e => {
   if (e.target.id === "whMine") { state.opts.wheel = { ...wheelOpts(), mine: e.target.checked }; saveOpts(); wheelShuffle(); }
+  if (e.target.id === "whHand") { state.opts.wheel = { ...wheelOpts(), hand: e.target.checked }; saveOpts(); if (!wheel.spinning) renderWheel(); else $(".wheelbox")?.classList.toggle("finger", e.target.checked); }
   if (e.target.id === "whList") { state.opts.wheel = { ...wheelOpts(), list: e.target.value || null }; saveOpts(); wheelShuffle(); }
 });
 
@@ -17907,6 +17995,7 @@ const DEV_CACHES = [
   ["💾 Zuletzt geöffnete Titel", () => localStorage.getItem("su_recent")?.length || 0, () => { Object.keys(recent).forEach(k => delete recent[k]); detailCache.clear(); providerCache.clear(); localStorage.removeItem("su_recent"); }],
   ["⭐ IMDb/RT-Werte (OMDb)", () => localStorage.getItem("su_omdbcache")?.length || 0, () => { omdbCache.clear(); localStorage.removeItem("su_omdbcache"); }],
   ["👥 Besetzungs-Index (Kennst du das, Personen)", () => localStorage.getItem("su_castidx")?.length || 0, () => { Object.keys(castIdx).forEach(k => delete castIdx[k]); localStorage.removeItem("su_castidx"); }],
+  ["🌌 Reihen und Universen (Titel-Universum)", () => localStorage.getItem("su_unireihe")?.length || 0, () => { uniReihe = {}; localStorage.removeItem("su_unireihe"); }],
   ["🖋 Handschrift-Index (Kamera, Musik …)", () => localStorage.getItem("su_crewidx")?.length || 0, () => { Object.keys(crewIdx).forEach(k => delete crewIdx[k]); localStorage.removeItem("su_crewidx"); }],
   ["🏢 Studios & Sender", () => localStorage.getItem("su_studiocache")?.length || 0, () => { Object.keys(studioCache).forEach(k => delete studioCache[k]); localStorage.removeItem("su_studiocache"); }],
   ["🎨 Posterfarben", () => localStorage.getItem("su_pcol")?.length || 0, () => { Object.keys(pcol).forEach(k => delete pcol[k]); localStorage.removeItem("su_pcol"); }],
@@ -18033,13 +18122,13 @@ function allAtGlanceHTML() {
       R("🎲 Zufall", "🎲 oben", "rnd"),
       R("⚔️ Film-Duell", "🎲 oben. Zu wenig gemerkt? ✨ füllt mit Vorschlägen auf", "duel"),
       R("🍿 Filmabend", "🎲 oben", "night"),
-      R("🎡 Filmabend-Rad", "🎲 oben. Auch hier füllt ✨ auf", "wheel"),
+      R("🎡 Filmabend-Rad", "🎲 oben. Auch hier füllt ✨ auf. Haken „selbst drehen“: mit dem Finger Schwung geben", "wheel"),
       R("🧭 Stimmungs-Kompass", "🎲 oben", "comp"),
       R("⚗️ Titel-Alchemie", "🎲 oben – zwei Titel mischen; auch lange auf eine Kachel drücken", "alch"),
       R("🎛 Merkmale mischen", "🎲 → ⚗️ → „Merkmale mischen“ oder „Selbst wählen“: ein Merkmal antippen, was nicht dazu passt, wird grau", "alch"),
       R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec"),
       R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel"),
-      R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen", "strm"),
+      R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen, dort auch nur Gemerkte (lange drücken: Listen) oder Gesehene", "strm"),
       R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit"),
       R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog"),
       R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 Aussehen → 🧸 Kindermodus", "mrch"))}
