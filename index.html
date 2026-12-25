@@ -17078,6 +17078,7 @@ $("#wheelBody").addEventListener("change", e => {
 const WHATSNEW = {
   "4.66": ["🌴 Die Pflanze im Raum wächst weiter, bis zum Urwald bei 800 Punkten. Lange drücken: Stufe wählen",
            "🔍 Raum doppelt so scharf",
+           "💬 Feedback-Formular: Die App-Version trägt sich selbst ein",
            "🌊 Szenen-Strom beim Vorbeiziehen: Neues, Gemerkte oder Gesehene. Gemerkte lange drücken wählt Listen",
            "🎡 Filmabend-Rad: mit dem Haken „selbst drehen“ schwingst du es mit dem Finger an",
            "🌌 Titel-Universum: Gruppen heißen nach Filmreihe, die Namen oben gehen beim Schieben aus dem Weg"],
@@ -18362,7 +18363,7 @@ $("#footSupport").addEventListener("click", e => { e.preventDefault(); openSuppo
 // 💬 Feedback: nur Links nach außen – die App selbst schickt nichts ab
 function openFeedback() {
   const item = (key, label, sub) => FEEDBACK_LINKS[key]
-    ? `<a class="btnlink" href="${esc(FEEDBACK_LINKS[key])}" target="_blank" rel="noopener">${label}</a><span class="note">${sub}</span>`
+    ? `<a class="btnlink" href="${esc(FEEDBACK_LINKS[key] + (/tally\.so/.test(FEEDBACK_LINKS[key]) ? "?version=" + VERSION : ""))}" target="_blank" rel="noopener">${label}</a><span class="note">${sub}</span>`
     : "";
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>💬 Feedback</h2>
@@ -18371,7 +18372,7 @@ function openFeedback() {
       ${item("form", "📝 Kurzes Formular", "ohne Konto, nur die Sterne sind Pflicht. Öffnet eine Seite von Tally")}
       ${item("board", "💡 Ideen-Board", "öffentlich mit GitHub-Konto – andere sehen deine Idee und können 👍 geben")}
     </div>
-    <p class="help">Gesendet wird nur, was du selbst einträgst. Hilfreich: deine Version (v${VERSION}) und dein Gerät.</p>
+    <p class="help">Die App-Version (${VERSION}) trägt sich im Formular selbst ein, du kannst sie dort löschen. Sonst wird nur gesendet, was du eingibst.</p>
     `;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
