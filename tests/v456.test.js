@@ -82,7 +82,7 @@ const { start, check, finish, OUT } = require('./lib');
   await p.click('.bk[data-k="movie:438631"]');
   check('Buch antippen öffnet sein Fenster', await warte(() => $('#buchDlg').open && /Wüstenplanet/.test($('#buchBox').textContent)));
   const lk = await ev(() => [...document.querySelectorAll('#buchBox .blk')].map(a => a.href));
-  check('Links: gewählte Suchmaschine, Kaufen, Wikipedia', lk.length === 3 && lk[0].startsWith('https://duckduckgo.com/?q=') && /Herbert/.test(lk[0]) && /kaufen/.test(lk[1]) && /GoToLinkedPage/.test(lk[2]));
+  check('Links: gewählte Suchmaschine, Kaufen, Wikipedia', lk.length === 2 && lk[0].startsWith('https://duckduckgo.com/?q=') && /Herbert/.test(lk[0]) && /kaufen/.test(lk[1]) && await ev(() => /GoToLinkedPage/.test($('#buchBox .vkopf').innerHTML)));
   await warte(() => !/Lade die Reihe/.test($('#buchBox').textContent)); await p.screenshot({ path: OUT + '/v456-buch.png' });
   await p.click('#buchBox .on[data-vgo]');
   check('von dort zum Film', await warte(() => $('#detail').open && detailKey === 'movie:438631'));
