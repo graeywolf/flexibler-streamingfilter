@@ -983,7 +983,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .cols .bar.gs { position: relative; border-radius: 12px 12px 3px 3px; } .cols .bar.gs::after { content: ""; position: absolute; left: 50%; top: 9px; width: 17px; height: 6px; margin-left: -8.5px; background: radial-gradient(circle at 3px, #17130a 2.7px, #0000 3.2px), radial-gradient(circle at 14px, #17130a 2.7px, #0000 3.2px); } .cols .bar.gs::before { content: ""; position: absolute; left: 50%; top: 17px; width: 6px; height: 4px; margin-left: -5px; border: 2px solid #17130a; border-top: 0; border-radius: 0 0 8px 8px; }
   .toTop.rak { background: #26304a; } .toTop.rak svg { width: 34px; height: 40px; } .puff { position: fixed; z-index: 4; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #dfe3ea; pointer-events: none; }
   .handbtn { background: linear-gradient(120deg, #3a2a1c, #6d4a2b) !important; } .hsegs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 10px 0 4px; } .hsegs button { padding: 8px 2px; font-size: 13px; } .hsegs button.on { background: var(--accent); color: #06121c; font-weight: 700; }
-  .hand { display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); } .hand .hph { grid-row: span 2; position: relative; width: 58px; height: 80px; border-radius: 10px; overflow: hidden; background: #2a303d center/cover; border: 0; padding: 0; } .hand .hnm { text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .hand .hnm b { display: inline-block; font: italic 600 23px/1.15 "Segoe Script", "Snell Roundhand", "Dancing Script", Georgia, cursive; } .hand .hnm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .hand .hpo { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .hand .hpo button { flex: 0 0 44px; height: 66px; padding: 0; border: 0; border-radius: 6px; background: #2a303d center/cover; font-size: 11px; } .hand.neu .hnm b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; } @keyframes hschr { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+  .hand { display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); } .hand .hph { grid-row: span 2; position: relative; width: 58px; height: 80px; border-radius: 10px; overflow: hidden; background: #2a303d center/cover; border: 0; padding: 0; } .hand .hnm { text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .hand .hnm b { display: inline-block; font: italic 600 23px/1.15 "Segoe Script", "Snell Roundhand", "Dancing Script", cursive, Georgia; } .hand .hnm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .hand .hpo { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .hand .hpo button { flex: 0 0 44px; height: 66px; padding: 0; border: 0; border-radius: 6px; background: #2a303d center/cover; font-size: 11px; } .hand.neu .hnm b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; } @keyframes hschr { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
   /* v4.29 Startbild Übersicht */
   #hubDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(10, 13, 20, .95); overflow: hidden auto; transition: opacity .2s; } #hubDlg.bye { opacity: 0; } #hubDlg::backdrop { background: none; }
   .hub { box-sizing: border-box; min-height: 100%; max-width: 520px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px; } .hub h2 { margin: 0; font-size: 22px; } .hub h3 { margin: 4px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; } .hub .note { text-align: center; margin-top: 8px; }
@@ -1218,6 +1218,13 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   :is(.studio, .stp) img.voll { filter: none; opacity: 1; border-radius: 6px; background: #f4f5f8; padding: 3px 5px; box-sizing: border-box; }
   @media (max-width: 385px) { .book { width: 36px; height: 45px; margin: -50px -8px 0 0; } }
   #spaceDlg[data-mode=galaxy] .spn.planet:not(.vorn) .spl { font-size: calc(10px * var(--gs, 1)); line-height: 1.15; max-width: calc(92px * var(--gs, 1)); text-align: center; }
+  button.tile { border: 0; font: inherit; color: inherit; text-align: left; white-space: normal; display: block; }
+  .title, .hubg b { hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+  .fxst .segs.gfxp button { white-space: nowrap; } [data-freeopen], .have { white-space: nowrap; flex-shrink: 0; } .csec .cdots + .note { margin-top: 6px; }
+  .space .wsort button { padding-left: 11px; padding-right: 11px; }
+  body:has(:is(#toast[popover]:popover-open, #toast:not([popover], [hidden])):not(.at)) .toTop { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  #spaceDlg[data-mode=uni] .wsort { flex-wrap: wrap; }
+  @media (max-width: 385px) { .fxst .segs.gfxp button { font-size: 12px; } .space .wsort { gap: 5px; } .space .wsort button { padding-left: 8px; padding-right: 8px; font-size: 13px; } }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -5100,7 +5107,7 @@ async function loadStats() {
   const best = [...rated].sort((a, b) => b.rating - a.rating || (b.seenAt || 0) - (a.seenAt || 0)).slice(0, 6);
   const hours = Math.round(minutes / 60);
   const sy = new Date().getMonth() === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
-  const radar = radarHTML(items);
+  const radar = radarHTML(items), lang = movies.filter(s => s.minutes).sort((a, b) => b.minutes - a.minutes)[0], laender = new Set(items.flatMap(s => s.ctry || [])).size;   // vierte Kachel
   box.innerHTML = `
     <div class="sjump" id="sJump"></div>
     ${state.opts.yearBox !== false && storyCount(sy) ? `<button class="storybtn" data-story="${sy}"><span>✨</span><span><b>Dein Jahr ${sy}</b><small>als Story ansehen</small></span><span>›</span></button>` : ""}
@@ -5108,6 +5115,7 @@ async function loadStats() {
       <div class="tile"><div class="v">${items.length}</div><div class="l">gesehen · ${plural(movies.length, "Film", "Filme")}, ${plural(shows.length, "Serie", "Serien")}</div></div>
       <div class="tile"><div class="v">ca. ${hours.toLocaleString("de-DE")} Std.</div><div class="l">geschaute Zeit${shows.length ? " (Serien als komplett gerechnet)" : ""}</div></div>
       <div class="tile"><div class="v">${avg} ★</div><div class="l">Ø deine Sterne · ${rated.length} bewertet</div></div>
+      ${lang ? `<button class="tile" data-lb="movie:${lang.id}"><div class="v">${lang.minutes} Min.</div><div class="l">längster Film: ${esc(lang.title)}</div></button>` : laender ? `<div class="tile"><div class="v">${laender}</div><div class="l">${laender === 1 ? "Land, aus dem" : "Länder, aus denen"} deine Titel kommen</div></div>` : ""}
     </div>
     ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>${wz(2)}</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button><button class="storybtn uni" data-faden="1"><span>🪢</span><span><b>Filmfäden</b><small>sechs deiner Leute, und wo sie sich treffen</small></span><span>›</span></button>` : ""}
     ${lookbackHTML()}
@@ -12674,7 +12682,7 @@ async function openDuel() {
   const size = () => o.duelSize || 16; let infos = null, dets = null, more = false;
   body.innerHTML = `<div data-ex="graph" class="help">Zwei Titel treten gegeneinander an – du tippst, was du lieber schauen willst. Bis einer übrig bleibt.</div>
     <div class="nopts"><div class="seg" id="duelType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small" data-dt="${k}">${l}</button>`).join("")}</div>
-    <label class="tog"><input type="checkbox" id="duelMine" ${o.duelMine !== false ? "checked" : ""}> nur auf meinen Diensten</label></div>
+    <label class="tog"><input type="checkbox" id="duelMine" ${o.duelMine !== false ? "checked" : ""}> nur meine Dienste</label></div>
     <div id="duelSrc"></div>
     <div class="nopts"><span class="duell" style="margin:0">Teilnehmer</span><div class="seg" id="duelSize">${[4, 8, 16, 32].map(n => `<button class="small" data-dn="${n}">${n}</button>`).join("")}</div></div>
     <div class="help" id="duelInfo"></div><button class="on" id="duelStart" disabled style="width:100%;margin-top:6px">⚔️ Los geht's</button>`;
@@ -12790,7 +12798,7 @@ function renderNight(results) {
     <div class="nopts"><input id="nName" value="${esc(night.name)}" style="flex:1;min-width:120px" placeholder="Name der Runde">
       <div class="seg">${[["movie", "Film"], ["tv", "Serie"]].map(([k, l]) => `<button class="small ${night.type === k ? "on" : ""}" data-nt="${k}">${l}</button>`).join("")}</div></div>
     <div class="nopts">${night.type === "movie" ? `<label class="tog"><input type="checkbox" id="nShort" ${night.short ? "checked" : ""}> ≤ 2 Std.</label>` : ""}
-      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌐 auch außerhalb meiner Dienste</label></div>
+      <label class="tog" data-help="Aus = auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "" : "checked"}> nur meine Dienste</label></div>
     ${night.people.map((p, i) => {
       const n = p.like.length + p.actors.length;
       return `<div class="nperson" data-pi="${i}">
@@ -12837,7 +12845,7 @@ $("#nightBody").addEventListener("input", e => {
       box.innerHTML = r.results.filter(x => x.known_for_department === "Acting").slice(0, 5).map(x => `<button class="small" data-apick="${x.id}" data-an="${esc(x.name)}">${esc(x.name)}</button>`).join(""); }, 300);
   }
 });
-$("#nightBody").addEventListener("change", e => { nightSt = null; if (e.target.id === "nShort") night.short = e.target.checked; if (e.target.id === "nAll") night.all = e.target.checked; });
+$("#nightBody").addEventListener("change", e => { nightSt = null; if (e.target.id === "nShort") night.short = e.target.checked; if (e.target.id === "nAll") night.all = !e.target.checked; });
 // neue Kategorie aus dem Kategorie-Dialog sofort im Filmabend anzeigen
 $("#catDlg").addEventListener("close", () => { if ($("#nightDlg").open && night) renderNight(); });
 
@@ -12911,7 +12919,7 @@ async function findNight(more) {
     const noNew = more && keep.length <= (st.shown || 0); st.shown = keep.length;
     if (noNew) toast("Keine weiteren Treffer – das sind alle, die TMDB dafür kennt.");
     const card = o => cardHTML(o.it, o.info, `<div class="nwhy">${o.r.why.map(w => w.ok ? `${esc(w.p)}: <b>${esc(w.txt)} ✓</b>` : `${esc(w.p)}: –`).join(" · ")}</div>`);
-    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌐 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
+    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder „nur meine Dienste“ ausschalten?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
       : `${A.length ? `<h3>✓ Passt für alle ${people.length} <span class="note">(${A.length})</span></h3><div class="grid mini">${A.map(card).join("")}</div>` : `<div class="help">Nichts passt für wirklich alle – aber fast:</div>`}
          ${M.length ? `<h3>Passt für ${people.length - 1} von ${people.length} <span class="note">(${M.length})</span></h3><div class="grid mini">${M.map(card).join("")}</div>` : ""}
          ${noNew ? `<div class="help" style="text-align:center;margin-top:10px">Das sind alle Treffer.</div>` : `<button class="small" data-nmore style="width:100%;margin-top:10px">⬇ Mehr suchen</button>`}`);
@@ -14818,7 +14826,7 @@ function flyRun(k) {
 
 // ===== v4.25: Bewegungen aus dem Labor 3 =====
 // 🖼 Poster laden: nur beim ersten Laden, nur sichtbare. Aus dem Zwischenspeicher = sofort da
-const PL = { steig: "Farbe steigt", sofort: "Sofortbild", strahl: "Lichtstrahl", mosaik: "Mosaik", dunkel: "Dunkelkammer", mix: "Im Wechsel" };
+const PL = { steig: "Farbe steigt", sofort: "Sofortbild", strahl: "Lichtstrahl", mosaik: "Mosaik", dunkel: "Dunkel\u00ADkammer", mix: "Im Wechsel" };
 const plNow = () => { const v = PL[state.opts.pload] ? state.opts.pload : "steig", k = Object.keys(PL).slice(0, 5); return v === "mix" ? k[Math.random() * 5 | 0] : v; };
 const devOff = el => { clearTimeout(el._pl); el.classList.remove("dev", "da"); delete el.dataset.pl; el.querySelector(".pmo")?.remove(); };
 function devWait(el, v = plNow()) { devOff(el); if (v === "mosaik" && Math.abs(el.offsetHeight / (el.offsetWidth || 1) - 1.5) > .08) v = "steig"; el.dataset.pl = v; el.classList.add("dev"); }
@@ -16809,7 +16817,7 @@ function renderWheel() {
   $("#wheelBody").innerHTML = `
     <div class="nopts"><div class="seg" id="whType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small ${o.type === k ? "on" : ""}" data-wt="${k}">${l}</button>`).join("")}</div>
       <div class="seg">${[6, 8, 12].map(k => `<button class="small ${o.n === k ? "on" : ""}" data-wn="${k}">${k} Felder</button>`).join("")}</div></div>
-    <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur auf meinen Diensten</label>
+    <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur meine Dienste</label>
     ${lists.length ? `<label class="tog">📂 <select id="whList"><option value="">ganze Merkliste</option>${lists.map(l => `<option value="${esc(l.id)}"${o.list === l.id ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : ""}
     ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's! 🔀 mischt neu." : `Nur ${n} von 2 Titeln ${n ? "passt" : "passen"}. Filter lockern oder auffüllen.`}</p>${wheel.items.length === 1 && wheel.res ? "" : auffKn("wfuell")}<div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">🔀 Neu mischen</button></div>` : `
     <div class="wheelbox"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
@@ -18254,7 +18262,7 @@ function renderProviderList() {
     const list = gs.filter(g => (q || !bundleOf(g) || bundleGroups(bundleOf(g)).length < 2) && (!q || g.name.toLowerCase().includes(q)));
     return list.length ? `<div class="provsec">${title}</div>` + list.map(row).join("") : "";
   });
-  $("#provList").innerHTML = (erst ? secs.slice(0, 3).join("") + freeHTML + secs.slice(3).join("") : freeHTML + secs.join("")) || `<div class="help">Kein Dienst gefunden.</div>`;
+  $("#provList").innerHTML = (erst ? secs.slice(0, 3).join("") + freeHTML + secs.slice(3).join("") : secs.slice(0, 2).join("") + freeHTML + secs.slice(2).join("")) || `<div class="help">Kein Dienst gefunden.</div>`;
   $("#provCount").textContent = chosen.size ? `(${state.groups.filter(g => g.ids.some(id => chosen.has(id))).length} gewählt)` : "";
 }
 const mask = k => (k ? "••••" + k.slice(-4) : "");
