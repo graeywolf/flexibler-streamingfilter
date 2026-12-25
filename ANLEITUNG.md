@@ -104,7 +104,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
-| 🧵 Filmfäden | Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
+| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ⇄ tauscht eine Person aus. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
 | ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
@@ -153,7 +153,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
 | 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → 📺 Fortschritt |
 | 🏁 | Alle Folgen der Staffel sind erschienen |
-| 🖋 | Unsichtbare Handschrift, unter 🎲 und in der Statistik: Kamera, Musik, Buch und Schnitt hinter deinen Titeln |
+| 🖋 | Unsichtbare Handschrift, unter 🎲 und in der Statistik: Kamera, Musik, Drehbuch und Schnitt hinter deinen Titeln |
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
 | ⚪ ● ● ● | Bilder im Titel-Fenster: der helle, breite Punkt zeigt, wo du bist; im Kindermodus hüpft eine gelbe Figur mit (ab elf Bildern steht stattdessen eine Zahl) |
@@ -214,7 +214,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Von einem Film zum nächsten treiben lassen:** Titel öffnen → „🧵 Pfad“ → abwechselnd Personen und Titel antippen.
 - **Heute eher leicht und lustig?** 🎲 → 🧭 → unten links ins Feld tippen.
 - **Woher kenne ich die?** Titel → „🎯 Ensemble-Radar“ → lange auf ein Gesicht drücken.
-- **Kevin-Bacon-Spiel:** 👤 → „🔗 Wie viele Schritte?“ → zwei Personen, Filme oder Serien wählen, auch gemischt. Name entfallen? Film oder Serie eintippen und darunter das Gesicht antippen.
+- **Kevin-Bacon-Spiel:** 🎲 oder 👤 → „👣 Wie viele Schritte?“ → zwei Personen, Filme oder Serien wählen, auch gemischt. Name entfallen? Film oder Serie eintippen und darunter das Gesicht antippen. „🎭 Gastauftritte mitzählen“ nimmt auch kleine Rollen und einzelne Folgen dazu, „in 1 Folge ›“ zeigt welche.
 - **Umzug von Letterboxd:** Bei Letterboxd unter Settings → Data die Daten exportieren. Dann hier ⚙ → Sichern & Laden → „📥 Import“ → ZIP wählen → Übernehmen.
 
 ---
