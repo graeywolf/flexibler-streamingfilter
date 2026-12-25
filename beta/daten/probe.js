@@ -50,8 +50,9 @@
   const besetzung = t => [0, 1, 2, 3, 4].map(j => ({ id: PID((t.i * 5 + j * 3 + (t.type === "tv" ? 4 : 0)) % 12), name: LEUTE[(t.i * 5 + j * 3 + (t.type === "tv" ? 4 : 0)) % 12], character: ROLLEN[j], order: j, profile_path: "/m" + (t.i * 5 + j * 3 + (t.type === "tv" ? 4 : 0)) % 12, known_for_department: "Acting", popularity: 5 - j }));
   const anbieter = t => ({ results: { DE: { link: "", flatrate: DIENST.filter(d => t.x[9].includes(d.provider_id)) } } });
   function staffeln(t) { let n = 0; return t.x[6].map((c, s) => ({ id: t.id * 10 + s, season_number: s + 1, episode_count: c, name: `Staffel ${s + 1}`, air_date: `${t.x[4] + s}-0${s % 8 + 1}-12`, poster_path: t.r.poster_path, overview: "", vote_average: t.x[8], _ab: (n += c) - c })); }
+  const STUD = ["Mondlaterne Film", "Papierboot Studio", "Nordstern Bild", "Kesselhaus Serien"], CID = i => 9400001 + i, stud = i => ({ id: CID(i), name: STUD[i], logo_path: null, origin_country: "DE" }), wessen = t => (t.i + (t.type === "tv" ? 2 : 0)) % STUD.length;
   function voll(t) {
-    const g = t.x[5].map(id => ({ id, name: GEN[t.type][id] || GEN.movie[id] || "" })), fsk = String(t.x[7]), o = { ...t.r, genres: g, tagline: "", status: "Released", homepage: "", spoken_languages: [], production_companies: [{ id: 9400001, name: "Studio Beispiel", logo_path: null, origin_country: "DE" }], production_countries: [{ iso_3166_1: "DE", name: "Germany" }], external_ids: {}, videos: { results: [] }, "watch/providers": anbieter(t) }; delete o.genre_ids; delete o.media_type;
+    const g = t.x[5].map(id => ({ id, name: GEN[t.type][id] || GEN.movie[id] || "" })), fsk = String(t.x[7]), o = { ...t.r, genres: g, tagline: "", status: "Released", homepage: "", spoken_languages: [], production_companies: [stud(wessen(t))], production_countries: [{ iso_3166_1: "DE", name: "Germany" }], external_ids: {}, videos: { results: [] }, "watch/providers": anbieter(t) }; delete o.genre_ids; delete o.media_type;
     if (t.type === "movie") return { ...o, runtime: t.x[6], budget: 0, revenue: 0, belongs_to_collection: null, imdb_id: null, keywords: { keywords: t.kws }, release_dates: { results: [{ iso_3166_1: "DE", release_dates: [{ certification: fsk, type: 3, release_date: t.date + "T00:00:00.000Z" }] }] } };
     const se = staffeln(t), l = se[se.length - 1], w = t.x[12], ep = (s, e, d) => ({ id: t.id * 1000 + s * 50 + e, season_number: s, episode_number: e, name: `Folge ${e}`, air_date: d, overview: "", vote_average: t.x[8], vote_count: 40, runtime: 45, still_path: t.r.backdrop_path });
     if (w) l.air_date = iso(jetzt - 14 * TAG);
@@ -61,7 +62,8 @@
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9ß]+/g, " ").trim(), ids = v => v.split(/[|,]/).map(Number);
   function finde(type, q) {
     const g = k => q.get(k); let l = T.filter(t => t.type === type); const D = type === "movie" ? ["primary_release_date", "release_date"] : ["first_air_date", "air_date"], alle = (v, f) => v.includes("|") ? ids(v).some(f) : ids(v).every(f);
-    if (["with_companies", "with_networks", "with_people", "with_cast", "with_crew"].some(g)) return [];
+    if (g("with_companies")) l = l.filter(t => ids(g("with_companies")).includes(CID(wessen(t))));
+    if (["with_networks", "with_people", "with_cast", "with_crew"].some(g)) return [];
     if (g("with_genres")) l = l.filter(t => alle(g("with_genres"), x => t.x[5].includes(x))); if (g("without_genres")) l = l.filter(t => !ids(g("without_genres")).some(x => t.x[5].includes(x)));
     if (g("with_keywords")) l = l.filter(t => ids(g("with_keywords")).some(x => t.kws.some(k => k.id === x))); if (g("with_watch_providers")) l = l.filter(t => ids(g("with_watch_providers")).some(x => t.x[9].includes(x))); if (g("without_watch_providers")) l = l.filter(t => !ids(g("without_watch_providers")).some(x => t.x[9].includes(x)));
     if (g("with_original_language")) l = l.filter(t => g("with_original_language").split("|").includes(t.r.original_language));
@@ -76,6 +78,7 @@
     if ((m = p.match(/^\/genre\/(movie|tv)\/list$/))) return { genres: Object.entries(GEN[m[1]]).map(([id, name]) => ({ id: +id, name })) };
     if (p === "/watch/providers/regions") return { results: [{ iso_3166_1: "DE", english_name: "Germany", native_name: "Deutschland" }] }; if (/^\/watch\/providers\//.test(p)) return { results: DIENST };
     if ((m = p.match(/^\/discover\/(movie|tv)$/))) return seite(finde(m[1], q), S1);
+    if ((m = p.match(/^\/company\/(\d+)$/))) return STUD[m[1] - CID(0)] ? stud(m[1] - CID(0)) : null; if (p === "/search/company") return seite(STUD.map((_, i) => stud(i)).filter(x => norm(x.name).includes(norm(q.get("query") || "~"))));
     if (/^\/trending\/person/.test(p) || p === "/person/popular") return seite(LEUTE.map((_, i) => mensch(i)), S1);
     if ((m = p.match(/^\/trending\/(all|movie|tv)/))) return seite(T.filter(t => m[1] === "all" || t.type === m[1]).sort((a, b) => (a.i * 7 % 10) - (b.i * 7 % 10)).map(t => t.r), S1);
     if ((m = p.match(/^\/search\/(multi|movie|tv)$/))) { const s = norm(q.get("query") || ""), y = q.get("year") || q.get("primary_release_year") || q.get("first_air_date_year"); return seite(T.filter(t => (m[1] === "multi" || t.type === m[1]) && norm(t.x[0]).includes(s) && (!y || +y === t.x[4])).map(t => t.r), S1); }
@@ -90,6 +93,7 @@
     if (p === "/movie/now_playing" || p === "/movie/upcoming") return seite(T.filter(t => t.type === "movie" && t.x[4] > 2023).map(t => t.r)); if (p === "/configuration/languages") return []; return { page: 1, results: [], total_pages: 1, total_results: 0, keywords: [], backdrops: [], posters: [], logos: [] };
   }
   if (typeof window === "undefined") { globalThis.PROBE = { F, S, DIENST, LEUTE }; return; }
+  window.PROBE_ST = STUD.map((_, i) => ({ kind: "company", id: CID(i), name: STUD[i], logo: null }));
   window.PROBE_IMG = document.currentScript.src.replace(/probe\.js.*$/, "probe.svg#"); window.PROBE_T = [["tv", SID(0), S[0][0], S[0][4]], ["tv", SID(3), S[3][0], S[3][4]], ["tv", SID(9), S[9][0], S[9][4]], ["movie", FID(0), F[0][0], F[0][4]], ["movie", FID(7), F[7][0], F[7][4]], ["movie", FID(15), F[15][0], F[15][4]]];
   // Nichts verlässt das Gerät: TMDB beantwortet die Beispiel-Welt, alle anderen fremden Adressen bekommen eine leere Antwort
   const echt = window.fetch.bind(window), J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
