@@ -1655,6 +1655,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wmap { width: 100%; display: block; margin: 4px 0 6px; }
   .wmap g { fill: #2a303d; } .wmap g.wl1 { fill: #1f5f8f; } .wmap g.wl2 { fill: #2b86c4; } .wmap g.wl3 { fill: #45a8ee; } .wmap g.wl4 { fill: #9fdcff; }
   .wmap g:not(.wl0) { cursor: pointer; }
+  .wmap g { transition: opacity .25s; } .wmap.wahl g[data-cc]:not(.an) { opacity: .45; } .wmap g.an { fill: #ffd34d; }
+  .wlc { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; } .wlc button small { color: var(--muted); font-weight: 600; margin-left: 3px; } .wlc button.on small { color: inherit; } .wlc:not(.alle) .mehr:not(.on) { display: none; }
+  .wlk { margin: 10px 0; padding: 12px 0 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); } .wlk h4 { display: flex; align-items: center; gap: 8px; margin: 0 12px 10px 0; font-size: 16px; } .wlk h4 span { font-size: 24px; line-height: 1; } .wlk h4 small { margin-left: auto; color: var(--muted); font-weight: 500; }
+  .wlr { display: flex; gap: 10px; overflow-x: auto; padding-right: 12px; scrollbar-width: none; } .wlr button { flex: 0 0 84px; width: 84px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; text-align: left; font-weight: 400; } .wlr img, .wlr i { display: block; width: 84px; height: 126px; border-radius: 9px; object-fit: cover; background: var(--line); } .wlr i { font: normal 30px/126px sans-serif; text-align: center; } .wlr b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 5px; font-size: 12px; line-height: 1.25; font-weight: 600; white-space: normal; overflow-wrap: anywhere; } .wlr small { color: var(--muted); font-size: 11.5px; } .wlr .st { color: var(--star); } .wlm { align-self: center; flex: none; padding: 0 6px; color: var(--muted); font-size: 13px; }
   .epwrap { overflow-x: auto; margin: 10px -4px; padding: 0 4px 6px; }
   .epgrid { display: flex; flex-direction: column; gap: 3px; width: max-content; }
   .eprow { display: flex; gap: 3px; align-items: center; }
@@ -8371,8 +8375,9 @@ function gridClick(e) {
   if (nxt) { const bar = nxt.closest(".nextbar"), closed = bar.classList.toggle("closed"); if (bar.hasAttribute("data-home")) state.opts.nxHomeOpen = !closed; else state.opts.nxClosed = closed; saveOpts(); return; }
   const sb = e.target.closest("[data-story]");
   if (sb) { openStory(Number(sb.dataset.story)); return; }
-  const cc = e.target.closest("[data-cc]");
-  if (cc) { const c = cc.dataset.cc, ex = worldEx[c] || []; toast(`${regionName(c)}: ${plural(ex.length, "Titel", "Titel")} – z. B. ${ex.slice(0, 3).join(", ")}`); return; }
+  const wt = e.target.closest("[data-wt]"); if (wt) { const [t, id] = wt.dataset.wt.split(":"); openDetail(t, Number(id)); return; }
+  const wm = e.target.closest("[data-wmehr]"); if (wm) { wm.closest(".wlc").classList.add("alle"); wm.remove(); return; }
+  const cc = e.target.closest("button[data-cc]")?.dataset.cc || worldNah(e); if (cc) { worldZeig(cc); return; }
   const ty = e.target.closest("[data-ty]");
   if (ty) { const y = ty.dataset.ty, list = Object.values(seen).filter(x => (x.date || String(x.year || "")).slice(0, 4) === y); toast(`${y}: ${list.slice(0, 5).map(x => x.title).join(", ")}${list.length > 5 ? " …" : ""}`); return; }
   if (e.target.closest("[data-fogopen]")) { openFog(); return; } if (e.target.closest("[data-handopen]")) { openHand(); return; } if (e.target.closest("[data-swopen]")) { openScale(); return; }
@@ -9472,7 +9477,7 @@ const WMAP = {"W": 100, "H": 46, "codes": "CA,GL,NO,RU,US,FI,IS,SE,AX,GB,DK,LV,I
 let worldEx = {};
 function worldHTML(items) {
   const ex = {};
-  items.forEach(s => (s.ctry || []).forEach(c => (ex[c] = ex[c] || []).push(s.title)));
+  items.forEach(s => (s.ctry || []).forEach(c => (ex[c] = ex[c] || []).push(s)));
   const list = Object.entries(ex).map(([c, a]) => [c, a.length]).sort((a, b) => b[1] - a[1]);
   if (!list.length) return "";
   worldEx = ex;
@@ -9485,8 +9490,22 @@ function worldHTML(items) {
   const W = WMAP.W;
   const dots = Object.entries(by).map(([c, is]) => { const n = ex[c]?.length || 0; return `<g class="wl${lv(n)}"${n ? ` data-cc="${c}"` : ""}>${is.map(i => `<circle cx="${i % W + .5}" cy="${Math.floor(i / W) + .5}" r=".43"/>`).join("")}</g>`; }).join("");
   return `<div class="panel"><h3>🌍 Deine Filmwelt</h3><svg class="wmap" viewBox="0 0 ${W} ${WMAP.H}">${dots}</svg>
-    <div class="help">Titel aus <b>${list.length}</b> ${list.length === 1 ? "Land" : "Ländern"}: ${list.slice(0, 6).map(([c, n]) => `${flagOf(c)} ${esc(regionName(c))} ${n}`).join(" · ")}</div>
-    <div data-ex="graph" class="note">Leuchtendes Land antippen zeigt Beispiele.</div></div>`;
+    <div class="wlc">${list.map(([c, n], i) => `<button class="small${i > 5 && list.length > 7 ? " mehr" : ""}" data-cc="${c}" aria-pressed="false">${flagOf(c)} ${esc(wLand(c))} <small>${n}</small></button>`).join("")}${list.length > 7 ? `<button class="small ftm" data-wmehr>+ ${list.length - 6} Länder</button>` : ""}</div>
+    <div id="wlBox"></div><div data-ex="graph" class="note">Land auf der Karte oder unten antippen zeigt deine Titel.</div></div>`;
+}
+const wLand = c => ({ US: "USA", GB: "Großbritannien" })[c] || regionName(c);
+// Punkt auf der Karte: genau das Land oder das nächste leuchtende in der Nähe, denn viele Länder sind nur ein Punkt groß
+function worldNah(e) {
+  const m = e.target.closest(".wmap"); if (!m) return null; let best = null, d = 22;
+  m.querySelectorAll("g[data-cc]").forEach(g => { for (const o of g.children) { const q = o.getBoundingClientRect(), x = Math.hypot(q.left + q.width / 2 - e.clientX, q.top + q.height / 2 - e.clientY); if (x < d) { d = x; best = g.dataset.cc; } } }); return best;
+}
+function worldZeig(c) {   // Land hervorheben und seine Titel als Poster zeigen, nochmal antippen schließt
+  const box = $("#wlBox"), P = box?.closest(".panel"); if (!box) return; const zu = box.dataset.c === c; buzz(6);
+  P.querySelectorAll("[data-cc]").forEach(x => { const an = !zu && x.dataset.cc === c; x.classList.toggle("an", an); if (x.matches("button")) { x.classList.toggle("on", an); x.setAttribute("aria-pressed", an); } }); P.querySelector(".wmap").classList.toggle("wahl", !zu);
+  if (zu) { delete box.dataset.c; box.innerHTML = ""; return; } box.dataset.c = c;
+  const l = [...(worldEx[c] || [])].sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.vote || 0) - (a.vote || 0)), max = 30;
+  box.innerHTML = `<div class="wlk"><h4><span>${flagOf(c)}</span>${esc(wLand(c))}<small>${plural(l.length, "Titel", "Titel")}</small></h4><div class="wlr">${l.slice(0, max).map(x => `<button data-wt="${x.type}:${x.id}" aria-label="${esc(x.title)}">${x.poster ? `<img src="${IMG}${imgSz("w185")}${esc(x.poster)}" alt="" loading="lazy">` : `<i>🎬</i>`}<b>${esc(x.title)}</b><small>${x.rating ? `<span class="st">${"★".repeat(x.rating)}</span>` : esc(String(x.year || (x.date || "").slice(0, 4)))}</small></button>`).join("")}${l.length > max ? `<span class="wlm">und ${l.length - max} weitere</span>` : ""}</div></div>`;
+  if (motionOn()) box.firstChild.animate([{ opacity: 0, transform: "translateY(-8px)" }, { opacity: 1, transform: "none" }], { duration: 240, easing: "ease-out" });
 }
 
 // 📈 Karriere-Kurve einer Person: Jahr × Bewertung, Größe = Bekanntheit

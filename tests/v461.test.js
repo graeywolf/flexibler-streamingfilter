@@ -1,0 +1,21 @@
+// v4.61: Filmwelt mit Postern
+const { start, check, finish, OUT } = require('./lib');
+(async () => {
+  const { browser, page: p, errors } = await start({ seen: [['movie', 76341], ['movie', 129], ['movie', 496243], ['movie', 238], ['movie', 278], ['movie', 582], ['movie', 194], ['movie', 120], ['movie', 598], ['movie', 637], ['tv', 1429]] });
+  const w = t => p.waitForTimeout(t), ev = (f, a) => p.evaluate(f, a), warte = (f, a, t = 40000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false);
+  await ev(async () => { await Promise.all(Object.entries(seen).map(async ([k, x]) => { const n = norm(await titleDetails(x.type, x.id), x.type); Object.assign(x, { title: n.title, poster: n.poster, year: n.year }); })); });
+  await ev(() => { state.view = 'stats'; renderNav(); loadView(true); });
+  check('Länder als Knöpfe', await warte(() => document.querySelectorAll('.wlc [data-cc]').length > 7 && document.querySelector('.wlc [data-cc="AU"]'), null, 60000)); await w(1500);
+  await ev(() => document.querySelector('.wmap').scrollIntoView({ block: 'center' })); await w(400); await p.screenshot({ path: OUT + '/v461-welt.png' });
+  const sicht = () => ev(() => [...document.querySelectorAll('.wlc [data-cc]')].filter(b => b.offsetWidth).length);
+  check('erst sechs, der Rest auf Antippen', await sicht() === 6); await p.click('[data-wmehr]'); check('alle Länder', await sicht() > 7);
+  const tipp = async c => { const r = await ev(c => { const q = document.querySelector(`.wmap g[data-cc="${c}"] circle:nth-child(1)`).getBoundingClientRect(); return [q.left + q.width / 2, q.top + q.height / 2]; }, c); await p.mouse.click(r[0], r[1] + 1); await w(500); };
+  await tipp('AU'); const a = await ev(() => ({ c: $('#wlBox').dataset.c, t: $('#wlBox').innerText, n: document.querySelectorAll('.wlr button').length, toast: $('#toast').classList.contains('show') }));
+  check('Karte antippen zeigt Poster statt Meldung', a.c === 'AU' && /Mad Max/.test(a.t) && a.n >= 1 && !a.toast, JSON.stringify(a));
+  await p.click('.wlc [data-cc="US"]'); await w(1500); check('Knopf wechselt das Land', await ev(() => $('#wlBox').dataset.c === 'US' && document.querySelectorAll('.wlc .on').length === 1 && document.querySelectorAll('.wmap g.an').length === 1));
+  await ev(() => document.querySelector('.wmap').scrollIntoView({ block: 'start' })); await ev(() => scrollBy(0, -160)); await w(600); await p.screenshot({ path: OUT + '/v461-land.png' });
+  check('nichts ragt heraus', await ev(() => document.documentElement.scrollWidth <= innerWidth + 1));
+  await p.click('.wlr button'); check('Poster öffnet den Titel', await warte(() => $('#detail').open)); await ev(() => $('#detail').close()); await w(700);
+  await p.click('.wlc [data-cc="US"]'); await w(200); check('nochmal antippen schließt', await ev(() => !$('#wlBox').innerHTML && !document.querySelector('.wmap.wahl')));
+  finish(errors); await browser.close();
+})();
