@@ -14,7 +14,7 @@ if (!fs.existsSync(path.join(__dirname, '..', 'beta', 'index.html'))) { console.
   await p.evaluate(() => { localStorage.clear(); localStorage.su_key = 'eyJ.proxy-injected'; localStorage.su_providers = '[8,9]'; localStorage.su_lastver = '9.9';
     localStorage.su_seen = JSON.stringify({ 'movie:671': { type: 'movie', id: 671, title: 'Live-Titel', seenAt: 1 } }); });
   await p.reload(); await p.waitForTimeout(4000);   // echte App einmal fertig starten lassen
-  const before = await p.evaluate(() => JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('su_')).map(k => [k, localStorage[k]]))));
+  const before = await p.evaluate(() => (abfPut(), JSON.stringify(Object.fromEntries(Object.keys(localStorage).filter(k => k.startsWith('su_')).map(k => [k, localStorage[k]])))));
   // Beta öffnen und dort etwas ändern
   await p.goto(BASE + 'beta/index.html'); await p.waitForTimeout(2500);
   check('Beta-Banner sichtbar', await p.evaluate(() => !!document.getElementById('betaBar')));
