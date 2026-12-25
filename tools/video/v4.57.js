@@ -19,13 +19,13 @@ module.exports = {
       await ev(async () => {
         localStorage.setItem('su_sakey', 'demo'); AUS.bad = true; AUS.q = null; const tag = n => new Date(Date.now() + n * 864e5).toLocaleDateString('sv'), g = state.groups.find(x => /^netflix/i.test(x.name)), pr = state.groups.find(x => /^amazon prime/i.test(x.name));
         titleProviders = async (t, id) => { const x = { ids: [...g.ids, ...(id === 27205 ? pr.ids : [])], link: '' }; providerCache.set(t + ':' + id, x); return x; };
-        let i = 0; for (const [id, t] of [[603, 'Matrix'], [27205, 'Inception'], [329, 'Jurassic Park']]) { const k = 'movie:' + id; watch[k] = { type: 'movie', id, title: t, added: Date.now() }; await titleProviders('movie', id); AUS.m[k] = { t: Date.now(), l: [['netflix', 'subscription', '', tag([3, 9, 16][i++]), 1], ...(id === 27205 ? [['prime', 'subscription', '', '', 0]] : [])] }; }
+        let i = 0; for (const [id, t] of [[603, 'Matrix'], [27205, 'Inception'], [329, 'Jurassic Park']]) { const k = 'movie:' + id; watch[k] = { type: 'movie', id, title: t, added: Date.now() }; wl.m[k] = { t: Date.now(), d: await titleDetails('movie', id), p: await titleProviders('movie', id) }; AUS.m[k] = { t: Date.now(), l: [['netflix', 'subscription', '', tag([3, 9, 16][i++]), 1], ...(id === 27205 ? [['prime', 'subscription', '', '', 0]] : [])] }; }
         saveWatch(); state.view = 'watch'; state.type = 'all'; state.opts.watchFilter = 'all'; renderNav(); loadView(true);
       });
       await da(() => $('[data-lf="aus"]')); await ev(() => $('[data-lf="aus"]').scrollIntoView({ inline: 'center', block: 'nearest' })); await cap('⏳ Läuft bald aus: warnt vorher'); await w(600); cut(); await w(1000);
-      await tap('[data-lf="aus"]'); await da(() => document.querySelectorAll('#grid > .card').length === 3); await w(2300);
+      await tap('[data-lf="aus"]'); await da(() => document.querySelectorAll('#grid > .card .note.warn').length >= 3); await w(2300);
       await ev(() => openDetail('movie', 27205)); await da(() => $('#dAus') && !$('#dAus').hidden); await ev(() => $('#dAus').scrollIntoView({ block: 'center' })); await w(2400);
-      await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); openSettings('#secAus'); localStorage.removeItem('su_sakey'); renderKeyState(); }); await cap('Schlüssel in ⚙, etwa 2 Minuten'); await w(2600); await ende();
+      await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); localStorage.removeItem('su_sakey'); openSettings('#secAus'); }); await cap('Schlüssel in ⚙, etwa 2 Minuten'); await w(2600); await ende();
     });
   },
 };
