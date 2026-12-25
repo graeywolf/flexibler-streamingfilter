@@ -230,7 +230,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 182 | in Arbeit | 🐾 **Begleiter und Raum:** bessere Bewegung, Umdrehen, Tagesrhythmus, eigener Charakter, kleine Würfel-Katze, Raum ausbaubar | Bilder, Test, alles abschaltbar |
 | 181 | in Arbeit | 🎁 **Eigene Decks als Datei weitergeben** (baut auf 112 auf): Datei mit frei gewähltem Namen, beim Einlesen „Deck von …“ | Hin und zurück im Test, eigene Karten unberührt |
 | 180 | bereit | ☀ **Helles Design** als Wahl in ⚙ → 🎨 Aussehen, Standard bleibt dunkel. Niedrige Priorität | jede Ansicht hell angesehen, nichts unlesbar |
-| 179 | bereit | 🧹 **Titel-Fenster aufräumen:** erst Bilder A/B zeigen, der Besitzer wählt | Bilder liegen vor |
+| 179 | in Arbeit | 🧹 **Titel-Fenster aufräumen:** gewählt ist Fassung B mit vier Reitern | Bilder liegen vor |
 | 178 | bereit | 🔋 **Akku:** messen, was die App im Ruhezustand rechnet und ob im Hintergrund etwas weiterläuft | Messwerte vorher/nachher |
 | 177 | live 4.62 | 🎨 **Aussehen aufgeteilt:** Farbe & App-Symbol, Animationen, Startbild & Saison, Kindermodus, Personen ohne Foto, Sammelkarten | Test `v462` |
 | 176 | live 4.62 | ✕ **Listen-Suche:** ✕ statt 🔧, mehrere Titel auswählen über langes Drücken | Test `v462`, `v454b` |
