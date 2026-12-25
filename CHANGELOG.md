@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.58 – Neue Staffeln, auch wenn die App zu ist
+- **🌙 Neue Staffeln im Hintergrund:** Android weckt die installierte App höchstens etwa einmal am Tag kurz auf. Gibt es bei einer ⭐/❤ Serie eine neue Staffel, kommt eine Mitteilung. Ein- und ausschalten in ⚙ → 🔔 Benachrichtigungen, mit „Jetzt testen“ und der Zeit der letzten Prüfung. Ohne Server: Die Liste bleibt auf dem Gerät, gefragt wird nur TMDB. Nichts wird doppelt gemeldet.
+- **🔔 Mitteilung antippen** öffnet jetzt gleich den Titel.
+- **📊 Abfragen für „Läuft bald aus“:** Zähler je Tag, 40 Tage lang, auch ohne Entwicklermodus. Monatsstand und Verlauf über 35 Tage in ⚙ → 🔑 und im Entwickler-Fenster, dort auch wofür.
+
 ## v4.57 – Läuft bald aus, Suche in Worten
 - **⏳ Läuft bald aus:** Die App warnt, bevor ein gemerkter oder angefangener Titel deinen Dienst verlässt: in der Merkliste (eigener Filter, was zuerst geht, steht oben), im Titel-Fenster und unter 🔔. Dafür braucht es einen kostenlosen Schlüssel für die Streaming Availability API by Movie of the Night. Anleitung in ⚙ → 🔑 Zugänge und unter ⓘ, Dauer etwa 2 Minuten.
 - **🪄 Suche in Worten:** Unter 🔍 versteht die App Sätze wie „Krimi nach 2015 unter 2 Stunden“, „lustige Filme aus den 90ern“ oder „koreanische Serien ohne Horror“ und stellt die Filter ein. Feste Wortregeln, alles bleibt auf dem Gerät. ↶ stellt die alten Filter wieder her.

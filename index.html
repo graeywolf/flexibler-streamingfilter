@@ -1135,6 +1135,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .alfuss { position: sticky; bottom: 0; z-index: 2; margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--line); background: var(--card); font-size: 14px; } .alfuss .btnrow { margin-top: 8px; }
   .satzb { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; margin: 6px 0; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card, #1a1e28)); } .satzb span { flex: 1; min-width: 0; } .satzb small { display: block; color: var(--muted); } .satzb b { color: var(--accent); white-space: nowrap; }
   .szb { background: none; border: 0; padding: 6px 2px; text-align: left; font-size: 13px; white-space: normal; } .saol { margin: 6px 0; padding-left: 20px; } .saol li { margin: 3px 0; }
+  .avl { margin-top: 8px; } .avb { display: flex; align-items: flex-end; gap: 2px; height: 44px; border-bottom: 1px solid var(--line); } .avb i { flex: 1; background: var(--accent); border-radius: 2px 2px 0 0; } .avb i.leer { background: var(--line); }
+  .avt { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--muted); margin-top: 3px; }
+  #hgZeile { margin: -2px 0 4px 30px; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2018,6 +2021,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     <details class="sgrp" id="grpNote"><summary><span>🔔 Hinweise<small>Benachrichtigungen, Erklärtexte</small></span></summary>
     <details class="sset" id="secNotify"><summary>🔔 Benachrichtigungen</summary>
       <div data-ex="set" class="help">Wird beim Öffnen der App geprüft (höchstens alle 6 Stunden) und unter 🔔 gesammelt.</div>
+      <div data-ex="set" data-ii class="help">🌙 weckt dein Handy die App höchstens etwa einmal am Tag kurz auf. Wann genau, entscheidet Android. Es geht nur, wenn die App auf dem Startbildschirm installiert ist und du sie ab und zu öffnest. Ganz abschalten kannst du Mitteilungen auch in Android: App-Symbol lange drücken → App-Info → Benachrichtigungen.</div>
       <div class="togcol">
         <label class="tog"><input type="checkbox" id="optDayCnt"> 🙂 Einmal am Tag: „An 24 Tagen dabei“</label>
         <label class="tog"><input type="checkbox" id="nEp"> Neue Folgen, Staffelstart &amp; 🏁 Staffel komplett bei Serien, die du schaust oder gemerkt hast</label>
@@ -2025,6 +2029,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
       <label class="tog"><input type="checkbox" id="nStaf"> ⭐ Neue Staffeln deiner Lieblingsserien, auch bei Diensten, die du nicht hast</label>
         <label class="tog"><input type="checkbox" id="nPush"> 📲 Zusätzlich als Mitteilung aufs Handy <span class="note">(wenn die App geöffnet wird und etwas Neues findet)</span></label>
+        <label class="tog"><input type="checkbox" id="nHg"> 🌙 Neue Staffeln auch melden, wenn die App zu ist</label>
+        <div class="note" id="hgZeile"><span id="hgStand"></span> <button class="small" id="hgProbe" hidden>Jetzt testen</button></div>
         <label class="tog"><input type="checkbox" id="nBackup"> Erinnerung ans Sichern, wenn die letzte Sicherung über 30 Tage her ist</label>
       </div>
     </details>
@@ -2154,7 +2160,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optDevWd"> Wikidata-Link bei Personen (neben IMDb und TMDB)</label>
       <label class="tog"><input type="checkbox" id="optCardMk"> 🪄 Karten selbst erzeugen <span class="note">(Standard: aus)</span></label>
       <div data-ii class="help" data-ex="set">An: „🪄 Karte erzeugen“ im Personen-Fenster. Die Karten liegen unter 🃏 → 🗂 Decks und zählen nicht für Sammlung und Erfolge. Ausschalten versteckt sie nur.</div>
-      <div class="note" id="omdbLine"></div>
+      <div class="note" id="omdbLine"></div><div class="note" id="ausLine"></div>
       <label class="tog"><input type="checkbox" id="optDev"> 🛠 Entwicklermodus <span class="note">(Standard: aus)</span></label>
       <div data-ii class="help" data-ex="set">An: unten links ein Zähler für Anfragen und Ladezeit, im Titel-Fenster IDs und Rohdaten. Alles bleibt auf diesem Gerät.</div>
       <button class="small" id="devOpen" style="margin-top:6px">🛠 Entwickler-Fenster öffnen</button>
@@ -2517,7 +2523,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="endDlg" class="kino"><button class="dback" data-dclose title="Zurück">←</button><div class="roll"></div><div class="xtra"></div><p class="hint">gedrückt halten = schneller</p></dialog>
 <dialog id="crawlDlg" class="kino crawl"><button class="dback" data-dclose title="Zurück">←</button><p class="intro">Es war einmal in deiner Merkliste …</p><div><section></section></div></dialog>
-<dialog id="stafDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⭐ Neue Staffeln</h2><div data-ex="graph" data-ii class="help">Deine Lieblingsserien. Hier steht, wann die nächste Staffel kommt und wo sie online ist, auch bei Diensten, die du gerade nicht hast. Geprüft wird, wenn du die App öffnest.</div><div id="stafList"></div></div></dialog>
+<dialog id="stafDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⭐ Neue Staffeln</h2><div data-ex="graph" data-ii class="help">Deine Lieblingsserien. Hier steht, wann die nächste Staffel kommt und wo sie online ist, auch bei Diensten, die du gerade nicht hast. Geprüft wird, wenn du die App öffnest, und mit 🌙 auch, wenn sie zu ist.</div><button class="small" id="hgWeg" data-hg-auf></button><div id="stafList"></div></div></dialog>
 <dialog id="buchDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="buchT"></h2><div id="buchBox"></div></div></dialog>
 <dialog id="kuendDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>✂ Dienst kündigen</h2><div id="kuendList"></div></div></dialog>
 <dialog id="newsDlg">
@@ -2586,7 +2592,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.57";
+const VERSION = "4.58";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3131,7 +3137,7 @@ function devHud() {
     h.hidden = !state?.opts?.dev; if (h.hidden) return;
     const host = topDialog() || document.body; if (h.parentElement !== host) host.appendChild(h);   // auch über offenen Fenstern sichtbar
     const l = DEV.loads[DEV.loads.length - 1];
-    h.textContent = `🛠 ${DEV.req} Anfr.${DEV.active ? " · ⏳ " + DEV.active : ""}${l ? " · " + (l.ms / 1000).toFixed(1).replace(".", ",") + " s" : ""}${DEV.err ? " · ⚠ " + DEV.err : ""}${getOmdb() ? ` · 🍅 ${omdbUse().n}/1000${DEV.omdbPlus ? ` (+${DEV.omdbPlus})` : ""}` : ""}`;
+    h.textContent = `🛠 ${DEV.req} Anfr.${DEV.active ? " · ⏳ " + DEV.active : ""}${l ? " · " + (l.ms / 1000).toFixed(1).replace(".", ",") + " s" : ""}${DEV.err ? " · ⚠ " + DEV.err : ""}${getOmdb() ? ` · 🍅 ${omdbUse().n}/1000${DEV.omdbPlus ? ` (+${DEV.omdbPlus})` : ""}` : ""}${getSa() ? ` · Ablauf ${(a => `${a.n}/${a.max}`)(ausMonat())}` : ""}`;
     h.classList.toggle("busy", !!DEV.active);
   }, 150);
 }
@@ -3431,6 +3437,7 @@ const apiHTML = () => { const n = omdbUse().n; return `<div class="apil">
   <div><b>🎬 TMDB</b><span class="fr">🆓 ohne Tageslimit</span><p>Fast alles: Titel, Bilder, Dienste, Stichwörter, Nutzerlisten, Altersfreigaben, Inhalts-Ampel.</p></div>
   <div><b>📚 Wikidata</b><span class="fr">🆓 ohne Schlüssel</span><p>Universen, Schauplätze, Themen, Sammelkarten.</p></div>
   <div><b>🍅 OMDb</b><span>${getOmdb() ? `heute ${n} von 1000` : "kein Schlüssel eingetragen"}</span><p>Nur IMDb- und Tomaten-Wertung. Verbraucht wird 1 Abfrage, wenn du einen Titel öffnest, dessen Wertung noch nicht gemerkt ist, und bis zu 80 für eine Karriere-Kurve mit IMDb oder 🍅.</p></div>
+  <div><b>⏳ Streaming Availability</b><span>${getSa() ? (a => `${a.n} von ${a.max} im Monat`)(ausMonat()) : "kein Schlüssel eingetragen"}</span><p>Nur für „Läuft bald aus“. 1 Abfrage je gemerktem Titel, etwa einmal pro Woche. Gesendet wird die TMDB-Nummer.</p></div>
   <div><b>📺 TVmaze</b><span class="fr">🆓 ohne Schlüssel</span><p>Bilder von Serienfiguren und Uhrzeit neuer Folgen. Gesendet wird die IMDb-Nummer der Serie.</p></div>
   <div><b>🎵 iTunes (Apple)</b><span class="fr">🆓 ohne Schlüssel</span><p>Hörproben, erst beim Aufklappen. Gesendet wird der Titel.</p></div>
   <div><b>🎧 LibriVox (Internet Archive)</b><span class="fr">🆓 ohne Schlüssel</span><p>Märchen, erst beim Abspielen.</p></div>
@@ -4448,7 +4455,22 @@ function ausText(k, kurz) {
   return `⏳ ${w} bei ${b.map(y => y.g.name).join(", ")}${x.tag && x.n > 1 && !kurz ? ` (bis ${fmtDate(x.tag)})` : ""}${danach.length && !kurz ? ` · danach noch bei ${danach.slice(0, 2).map(g => g.name).join(", ")}${danach.length > 2 ? ` und ${danach.length - 2} weiteren` : ""}` : ""}`;
 }
 var ausFrei = () => { const q = AUS.q; return !q?.max || Date.now() > q.bis ? 1000 : q.max - q.n; };
-async function ausHol(k) {
+// 📊 Abfragen je Tag mitzählen, immer, auch ohne Entwicklermodus. su_ausz: { "2026-12-25": { m: Merkliste, t: Titel-Fenster, k: Schlüsselprüfung } }, 40 Tage. Tage in UTC wie beim Anbieter
+function ausZahl(art) {
+  const z = store.get("su_ausz", {}) || {}, d = utcDay(), x = z[d] ||= {}; x[art] = (x[art] || 0) + 1; const ab = new Date(Date.now() - 40 * 864e5).toISOString().slice(0, 10);
+  for (const k in z) if (k < ab) delete z[k]; try { store.set("su_ausz", z); } catch {} DEV.aus = (DEV.aus || 0) + 1; devHud();
+}
+const ausTag = x => (x?.m || 0) + (x?.t || 0) + (x?.k || 0);
+function ausMonat() {   // Stand des Anbieters, sonst selbst gezählt
+  const q = AUS.q, z = store.get("su_ausz", {}) || {}, mon = utcDay().slice(0, 7), selbst = Object.keys(z).filter(d => d.startsWith(mon)).reduce((a, d) => a + ausTag(z[d]), 0), gilt = q && q.max > 1 && Date.now() < q.bis, j = new Date(), bis = gilt ? q.bis : Date.UTC(j.getUTCFullYear(), j.getUTCMonth() + 1, 1);
+  return { n: Math.max(gilt ? q.n : 0, selbst), max: q?.max > 1 ? q.max : 1000, bis, selbst };
+}
+function ausVerlauf() {   // 35 Tage als kleine Balken
+  const z = store.get("su_ausz", {}) || {}, t = Array.from({ length: 35 }, (_, i) => new Date(Date.now() - (34 - i) * 864e5).toISOString().slice(0, 10)), n = t.map(d => ausTag(z[d])), hoch = Math.max(1, ...n), sum = n.reduce((a, b) => a + b, 0), f = d => `${+d.slice(8)}.${+d.slice(5, 7)}.`;
+  return `<div class="avl"><div class="avb" role="img" aria-label="${sum} Abfragen in den letzten 35 Tagen, höchstens ${Math.max(...n)} an einem Tag">${t.map((d, i) => `<i${n[i] ? "" : ' class="leer"'} style="height:${n[i] ? Math.max(8, Math.round(n[i] / hoch * 100)) : 3}%" title="${f(d)} ${n[i]}"></i>`).join("")}</div><div class="avt"><span>${f(t[0])}</span><span>${sum} in 35 Tagen · höchster Tag ${Math.max(...n)}</span><span>heute ${n[34]}</span></div></div>`;
+}
+async function ausHol(k, art = "m") {
+  ausZahl(art);
   const [t, id] = k.split(":"), r = await fetch(`${SA_URL}/shows/${t}/${id}?country=${REGION.toLowerCase()}&series_granularity=show`, { headers: { "X-API-Key": getSa() }, signal: AbortSignal.timeout?.(20000) }), h = x => r.headers.get(x);
   if (h("x-quota-granted")) { AUS.q = { n: Number(h("x-quota-used")) || 0, max: Number(h("x-quota-granted")) || 1000, bis: Date.parse(h("x-quota-reset")) || Date.now() + 864e5 }; store.set("su_ausq", AUS.q); }
   if (r.status === 401 || r.status === 403) { AUS.bad = true; throw new Error("BADKEY"); } if (r.status === 429) { AUS.q = { n: 1, max: 1, bis: AUS.q?.bis > Date.now() ? AUS.q.bis : Date.now() + 36e5 }; store.set("su_ausq", AUS.q); throw new Error("LIMIT"); }
@@ -4466,11 +4488,14 @@ async function ausLauf() {   // im Hintergrund, zuerst nie Geprüftes, dann das 
     if (n) { for (const k in AUS.m) if (!watch[k] && !progress[k]) delete AUS.m[k]; store.set("su_aus", AUS.m); store.set("su_ausd", { d: heute, n: schon + n }); ausStand(); if (state.view === "watch" && !openDialogs().length) renderNav(); }
   } catch {} finally { AUS.busy = false; }
 }
-function ausStand() { const e = $("#saStand"); if (!e) return; const q = AUS.q, n = Object.keys(AUS.m).length; e.textContent = !getSa() ? "" : AUS.bad ? "⚠ Der Schlüssel wird nicht mehr angenommen." : `${plural(n, "Titel", "Titel")} geprüft${q && q.max > 1 && Date.now() < q.bis ? ` · ${q.n} von ${q.max} Abfragen diesen Monat` : q?.max === 1 ? " · Monatslimit erreicht" : ""}`; }
+function ausStand() {
+  const e = $("#saStand"); if (!e) return; const n = Object.keys(AUS.m).length, a = ausMonat();
+  e.innerHTML = !getSa() ? "" : AUS.bad ? "⚠ Der Schlüssel wird nicht mehr angenommen." : `<b>${a.n} von ${a.max} Abfragen</b> diesen Monat${AUS.q?.max === 1 && Date.now() < AUS.q.bis ? " · Monatslimit erreicht" : ""} · neu ab ${fmtDate(new Date(a.bis).toLocaleDateString("sv"))}<br>${plural(n, "Titel", "Titel")} geprüft${ausVerlauf()}`;
+}
 async function ausDetail(k) {   // Titel-Fenster: gemerkte Titel bei Bedarf sofort nachsehen
   const zeig = () => { const e = $("#dAus"); if (!e || detailKey !== k) return; const t = ausText(k); e.textContent = t; e.hidden = !t; }; zeig(); const c = AUS.m[k];
   if (!getSa() || AUS.bad || !watch[k] && !progress[k] || c && Date.now() - c.t < 3 * 864e5 || ausFrei() < 10 || !mineOf(providerCache.get(k)).length || navigator.onLine === false) return;
-  try { await ausHol(k); store.set("su_aus", AUS.m); zeig(); } catch {}
+  try { await ausHol(k, "t"); store.set("su_aus", AUS.m); zeig(); } catch {}
 }
 setTimeout(ausLauf, 9000);
 
@@ -5828,7 +5853,7 @@ function applyEx() { const h = document.documentElement; ["detail", "list", "gra
 function renderEx() {
   $("#exAll").checked = state.opts.exAll !== false;
   $("#optDevWd").checked = !!state.opts.devWd;
-  $("#optCardMk").checked = mkOn(); $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : "";
+  $("#optCardMk").checked = mkOn(); $("#optDev").checked = !!state.opts.dev; $("#omdbLine").textContent = getOmdb() ? `🍅 Heute ${omdbUse().n} von 1000 IMDb-Abfragen verbraucht (zählt immer mit, auch ohne Entwicklermodus)` : ""; $("#ausLine").textContent = getSa() ? (a => `⏳ ${a.n} von ${a.max} Abfragen für „Läuft bald aus“ diesen Monat`)(ausMonat()) : "";
   $("#optCardDeath").checked = !!state.opts.cardDeath; $("#optCardLogo").checked = cardLogoOn();
   $("#optTvm").checked = tvmOn(); $("#optCardImg").checked = cardImgOn(); renderCardPicks(); $("#optColq").checked = state.opts.expColq !== false; $("#optGlade").value = state.opts.glade || "day"; $("#optGladeArt").value = state.opts.gladeArt || "glade";
   $("#optHoloGlare").checked = state.opts.holoGlare !== false; $("#optHoloDots").checked = state.opts.holoDots !== false;
@@ -8944,8 +8969,8 @@ function addNews(n) {
   news.unshift({ ...n, nid, at: Date.now(), read: false });
   news = news.slice(0, 100);
   saveNews();
-  if (state.opts.notify.push && typeof Notification !== "undefined" && Notification.permission === "granted") {
-    const opts = { body: n.text, icon: n.poster ? IMG + imgSz("w185") + n.poster : "icon-192.png", tag: nid };
+  if (state.opts.notify.push && !hgGemeldet(n) && typeof Notification !== "undefined" && Notification.permission === "granted") {
+    const opts = { body: n.text, icon: n.poster ? IMG + imgSz("w185") + n.poster : "icons/icon-192.png", tag: nid, data: { type: n.type, id: n.id } };
     navigator.serviceWorker?.ready.then(r => r.showNotification(n.title || "Streamingfilter", opts)).catch(() => { try { new Notification(n.title || "Streamingfilter", opts); } catch {} });
   }
 }
@@ -9042,7 +9067,7 @@ async function checkEpisodes() {
 }
 // ===== v4.54: ⭐ Neue Staffeln der Lieblingsserien – wann, und wo online (auch ohne Abo) =====
 // su_staf: "tv:ID" → { id, title, poster, s: letzte gemeldete Staffel, wo: [Dienste], mine, nx: { s, d }, offen: Staffel ohne Abo-Dienst, neu: { s, wo, mine, at, ok }, aus }. ❤ Lieblingsserien sind von selbst dabei.
-var staf = store.get("su_staf", {}); const stafSave = () => store.set("su_staf", staf);
+var staf = store.get("su_staf", {}); const stafSave = () => { store.set("su_staf", staf); hgBald(); };
 const stafKeys = () => [...new Set([...Object.keys(staf), ...Object.keys(favs).filter(k => k.startsWith("tv:"))])].filter(k => !staf[k]?.aus), stafAn = k => !staf[k]?.aus && !!(staf[k] || favs[k]);
 const stafKnopf = k => { const an = stafAn(k); return `<button class="notel${an ? " has" : ""}" data-act="staf" aria-pressed="${an}" data-help="Meldet sich, sobald eine neue Staffel online ist, auch bei Diensten, die du gerade nicht hast.">${an ? "⭐ Neue Staffel wird gemeldet" : "☆ Neue Staffel melden"}</button>`; };
 const stafRec = k => staf[k] ||= (() => { const x = watch[k] || seen[k] || progress[k] || itemCache.get(k) || {}; return { id: Number(k.split(":")[1]), title: x.title || "", poster: x.poster || null }; })();
@@ -9061,12 +9086,39 @@ async function stafEine(k) {
   if (!news.some(m => m.type === "tv" && m.id === x.id && m.text.startsWith(`Staffel ${n} ist gestartet – bei`))) addNews({ kind: "staf", type: "tv", id: x.id, title: x.title, poster: x.poster, text: `Staffel ${n} ist online bei ${x.wo.join(", ")}${x.mine ? "" : " – hast du gerade nicht"}` });
 }
 async function stafPruef() { await pool(stafKeys(), 3, k => stafEine(k).catch(() => {})); stafSave(); if ($("#stafDlg").open) stafMal(); }
+// ===== v4.58: 🌙 Neue Staffeln, auch wenn die App zu ist =====
+// Die App legt für sw.js eine kleine Liste in IndexedDB ab (su_hg, nur auf diesem Gerät). sw.js merkt sich in su_hgs, was es gemeldet hat, damit nichts doppelt kommt.
+var hgT, hgS = null, hgOk = null; const hgBeta = () => location.pathname.includes("/beta/");
+function hgDarf() { return typeof Notification !== "undefined" && Notification.permission === "granted"; }
+function hgAn() { const n = state.opts.notify; return !!(n.hg ?? n.push) && hgDarf(); }
+function hgBald() { clearTimeout(hgT); hgT = setTimeout(() => hgStell().catch(() => {}), 1500); }
+async function hgStell() {
+  if (!isWeb || hgBeta() || window.DEMO || !idb.ok) return; clearTimeout(hgT); const reg = await navigator.serviceWorker?.getRegistration?.(), ps = reg?.periodicSync;
+  const nt = state.opts.notify; if (!(nt.hg ?? nt.push) || nt.staf === false || !getKey()) { await idb.del("su_hg"); hgOk = null; await ps?.unregister("staffeln").catch(() => {}); return hgZeig(); }
+  if (!hgDarf()) return hgZeig();   // nichts löschen: Beim Schließen der App meldet der Browser kurz „verboten“
+  if (state.groups.length) {
+    const P = {}; for (const g of state.groups) for (const i of g.ids) P[i] = [g.name, g.ids.some(x => state.selected.includes(x)) ? 1 : 0];
+    await idb.set("su_hg", { key: getKey(), region: REGION, lang: LANG, P, l: stafKeys().filter(k => staf[k]?.s != null).map(k => { const x = staf[k]; return { k, id: x.id, t: x.title, p: x.poster, s: x.s, st: Math.max(x.st || 0, x.s) }; }) });
+  }
+  try { if (!ps) hgOk = false; else { if (!(await ps.getTags()).includes("staffeln")) await ps.register("staffeln", { minInterval: 864e5 }); hgOk = true; } } catch { hgOk = false; }
+  hgZeig();
+}
+async function hgLies() { if (isWeb && !hgBeta() && !window.DEMO && idb.ok) try { hgS = await idb.get("su_hgs") || null; } catch {} return hgS; }
+async function hgZeig() {
+  await hgLies(); const e = $("#hgStand"), an = hgAn(); if (!e) return; $("#nHg").checked = an; $("#nHg").disabled = hgBeta(); $("#hgProbe").hidden = !an || hgBeta();
+  e.textContent = hgBeta() ? "Geht nur in der normalen App, nicht in der Beta." : !an ? "" : state.opts.notify.staf === false ? "Dafür muss auch ⭐ Neue Staffeln an sein." : hgOk === false ? "⚠ Hier nicht möglich. Die App muss auf dem Startbildschirm installiert sein." : hgS?.last ? `Zuletzt nachgesehen: ${new Date(hgS.last).toLocaleString("de-DE", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })} Uhr, ${plural(hgS.n, "Serie", "Serien")}` : "Bisher noch nicht im Hintergrund gelaufen.";
+}
+const hgGemeldet = n => { const m = n.type === "tv" && /^Staffel (\d+) ist (online|gestartet – bei)?/.exec(n.text), g = m && hgS?.gem?.["tv:" + n.id]; return !!g && g.s >= +m[1] && (!!g.on || !m[2]); };
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", e => {
+  const d = e.data || {}; if (d.auf && /^(movie|tv)$/.test(d.auf[0]) && Number(d.auf[1])) openDetail(d.auf[0], Number(d.auf[1]));
+  if (d.hg) { const b = $("#hgProbe"); b.disabled = false; b.textContent = "Jetzt testen"; hgZeig(); toast(d.hg.fehler ? "Das hat gerade nicht geklappt. Bist du online?" : "🔔 Mitteilung geschickt"); }
+});
 const stafText = x => x.neu && !x.neu.ok && x.neu.wo.length ? `<b class="ja">🎉 Staffel ${x.neu.s} online bei ${esc(x.neu.wo.join(", "))}</b>${x.neu.mine ? "" : " · hast du gerade nicht"}` : x.offen && x.offen > (x.s || 0) ? `Staffel ${x.offen} ist gestartet, hier noch bei keinem Dienst` : x.nx ? `Staffel ${x.nx.s} ${x.nx.d ? "ab " + fmtDate(x.nx.d) : "angekündigt, noch ohne Datum"}` : x.s == null ? "wird geprüft …" : `${x.ende ? "Beendet" : "Aktuell"} mit Staffel ${x.s}${x.wo?.length ? " · " + esc(x.wo.join(", ")) : ""}`;
 function stafMal() {
   const rang = x => x.neu && !x.neu.ok ? "0" : x.nx?.d ? "1" + x.nx.d : x.offen ? "2" : x.nx ? "3" : x.ende ? "5" : "4", l = stafKeys().map(k => [k, staf[k] || stafRec(k)]).sort((a, b) => rang(a[1]).localeCompare(rang(b[1])) || a[1].title.localeCompare(b[1].title, "de"));
   $("#stafList").innerHTML = l.length ? l.map(([k, x]) => `<div class="stz"><button data-stt="${x.id}">${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : "<i></i>"}<span><b>${esc(x.title)}</b><small>${stafText(x)}</small>${(t => t ? `<small>⏱ ${t.replace(/^.*? · /, "")}</small>` : "")(aufPlan(k, detailCache.get(k)))}</span></button><button class="small" data-stx="${esc(k)}" aria-label="${esc(x.title)} nicht mehr melden">✕</button></div>`).join("") : `<p class="help">Noch keine Serie dabei. Öffne eine Serie und tippe auf „☆ Neue Staffel melden“, oder mach sie mit langem Drücken zum ❤ Liebling.</p>`;
 }
-function stafAuf() { stafMal(); $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); else { const l = stafKeys().filter(k => progress[k] && staf[k]?.nx?.d && !detailCache.has(k)); if (l.length) pool(l, 3, k => titleDetails("tv", Number(k.split(":")[1])).catch(() => {})).then(() => { if ($("#stafDlg").open) stafMal(); }); } }
+function stafAuf() { stafMal(); $("#hgWeg").textContent = hgAn() ? "🌙 Meldet auch, wenn die App zu ist: an" : "🌙 Auch melden, wenn die App zu ist: aus"; $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); else { const l = stafKeys().filter(k => progress[k] && staf[k]?.nx?.d && !detailCache.has(k)); if (l.length) pool(l, 3, k => titleDetails("tv", Number(k.split(":")[1])).catch(() => {})).then(() => { if ($("#stafDlg").open) stafMal(); }); } }
 function stafWeg(k) { const alt = staf[k] && { ...staf[k] }; if (favs[k]) staf[k] = { ...stafRec(k), aus: 1 }; else delete staf[k]; stafSave(); return () => { if (alt) staf[k] = alt; else delete staf[k]; stafSave(); if ($("#stafDlg").open) stafMal(); if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k); }; }
 async function stafSchalt(k, it) {
   if (stafAn(k)) toastUndo("Neue Staffeln werden nicht mehr gemeldet", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); toast("⭐ Neue Staffeln werden gemeldet"); stafEine(k).then(stafSave).catch(() => {}); }
@@ -9088,7 +9140,7 @@ function kuendAuf() {
   $("#kuendList").innerHTML = (l.length ? l.map(g => { const x = KUEND.find(k => k[0].test(g.name)); return `<a class="kuz" target="_blank" rel="noopener" href="${x ? x[1] : sucheUrl(g.name + " Abo kündigen")}">${g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : "<i></i>"}<span><b>${esc(g.name)}</b><small>${x ? x[2] || "offizielle Anleitung" : "keine feste Seite bekannt, öffnet die Websuche"}</small></span><em>↗</em></a>`; }).join("") : `<p class="help">Du hast noch keinen Bezahldienst ausgewählt.</p>`)
     + `<p class="note">Über Amazon, Apple, Google oder Telekom gebucht? Dann musst du dort kündigen. Danach den Dienst in ⚙ → Meine Dienste abwählen.</p>`; $("#kuendDlg").showModal();
 }
-document.addEventListener("click", e => { if (e.target.closest("[data-kuend]")) kuendAuf(); else if (e.target.closest("[data-staf-auf]")) stafAuf(); });
+document.addEventListener("click", e => { if (e.target.closest("[data-kuend]")) kuendAuf(); else if (e.target.closest("[data-staf-auf]")) stafAuf(); else if (e.target.closest("[data-hg-auf]")) openSettings("#secNotify"); });
 // 💾 Sichtbare Erinnerung beim Start: alle 30 Tage, „Später“ = 7 Tage Ruhe
 function backupNag() {
   if (!state.opts.notify?.backup) return;
@@ -9116,6 +9168,7 @@ function checkBackupReminder() {
 }
 let newsRunning = false;
 async function checkNews(force = false) {
+  if (!newsRunning) { await hgLies(); if (hgS?.neu > Number(localStorage.getItem("su_newscheck") || 0)) force = true; }   // im Hintergrund etwas gefunden: gleich auch unter 🔔 zeigen
   const last = Number(localStorage.getItem("su_newscheck") || 0);
   if (newsRunning || !getKey() || !state.groups.length || (!force && Date.now() - last < 6 * 3600000)) return;
   newsRunning = true;
@@ -9131,7 +9184,7 @@ async function checkNews(force = false) {
       saveFollows();
     }
     localStorage.setItem("su_newscheck", String(Date.now()));
-  } finally { newsRunning = false; updateCounts(); stafNag(); }
+  } finally { newsRunning = false; updateCounts(); stafNag(); hgBald(); }
 }
 
 // ================= Kategorien verwalten & Benachrichtigungen (Einstellungen) =================
@@ -15624,7 +15677,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
     ["📅 Kalender", ["su_cal"], "su_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["su_recent"], "su_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_aus", "su_ausq", "su_ampc", "su_studiocache", "su_castidx", "su_crewidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["su_omdbcache", "su_aus", "su_ausq", "su_ausz", "su_ampc", "su_studiocache", "su_castidx", "su_crewidx", "su_pcol", "su_providers", "su_omdblimit", "su_omdbuse", "su_eprt", "su_eptot", "su_feelwd", "su_cards", "su_cardvar", "su_cardwd", "su_cardcoll", "su_pmix", "su_cqp"], null, ""],
     ["🖼 Eigene Kartenbilder", ["su_cardpick"], "su_cardpick", "Karten"],
     ["🔄 TMDB-Abgleich", ["su_tmdbAcct", "su_tmdbReq", "su_tmdbSync"], null, ""],
   ];
@@ -15982,6 +16035,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.58": ["🌙 Neue Staffeln: Mitteilung auch, wenn die App zu ist. Ein- und ausschalten: ⚙ → 🔔 Benachrichtigungen",
+           "🔔 Mitteilung antippen öffnet jetzt gleich den Titel",
+           "📊 ⏳ Läuft bald aus: zählt die Abfragen je Tag, 40 Tage lang. Übersicht in ⚙ → 🔑 und im Entwickler-Fenster"],
   "4.57": ["⏳ Läuft bald aus: warnt, bevor ein gemerkter Titel deinen Dienst verlässt. Braucht einen kostenlosen Schlüssel, etwa 2 Minuten: ⚙ → 🔑",
            "🪄 Suche in Worten: „Krimi nach 2015 unter 2 Stunden“ unter 🔍 stellt die Filter ein",
            "🙈 Nicht mein Ding: Arten wählen, die nie mehr vorgeschlagen werden. ⚙ → 📺 Dienste & Inhalte"],
@@ -16906,6 +16962,10 @@ async function renderDev() {
       <span>Seit App-Start</span><b>${f(DEV.omdb)}</b><span>Schon gemerkte Titel <span class="note">· kosten nichts</span></span><b>${f(omdbCache.size)}</b>
       <span class="note" style="grid-column:1/-1">Neuer Tag ab ${new Date(Date.parse(utcDay()) + 864e5).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })} Uhr. TMDB und Wikidata haben kein Tageslimit und zählen hier nicht.</span>
       ${u.l.slice().reverse().slice(0, 25).map(x => `<span>${esc(x.w)} <span class="note">· ${new Date(x.t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}</span></span><b>${x.n}</b>`).join("")}`; })()}
+    ${(() => { const a = ausMonat(), z = store.get("su_ausz", {}) || {}, h = z[utcDay()] || {}, l = Object.entries(z), su = k => l.reduce((x, [, v]) => x + (v[k] || 0), 0); return `<h4>⏳ Läuft bald aus (Streaming Availability)</h4>
+      <span>Diesen Monat verbraucht</span><b>${getSa() ? `${f(a.n)} von ${f(a.max)}` : "kein Schlüssel"}</b><span>Heute / seit App-Start</span><b>${ausTag(h)} / ${DEV.aus || 0}</b><span>Neuer Monat ab</span><b>${new Date(a.bis).toLocaleDateString("de-DE")}</b>
+      <span>Wofür <span class="note">· letzte 40 Tage</span></span><b></b><span class="note">Merkliste und Angefangenes</span><b>${su("m")}</b><span class="note">Titel-Fenster</span><b>${su("t")}</b><span class="note">Schlüssel geprüft</span><b>${su("k")}</b>
+      <div style="grid-column:1/-1">${ausVerlauf()}<span class="note">Zählt immer mit, auch ohne Entwicklermodus. Verbrauch vor 4.58 steht nur in der Monatszahl.</span></div>`; })()}
     <h4>📺 Figurenbilder (TVmaze)</h4><span>Anfragen seit App-Start <span class="note">· Serien gemerkt: ${Object.keys(cardWd).filter(k => k.startsWith("mtv:")).length}</span></span><b>${tvmOn() ? f(DEV.tvm || 0) : "aus"}</b>
     <h4>⏱ Ladezeiten (neueste oben)</h4>
     ${DEV.loads.length ? DEV.loads.slice().reverse().slice(0, 25).map(x => `<span>${esc(x.l)} <span class="note">· ${x.n} Anfr. · ${new Date(x.t).toLocaleTimeString("de-DE")}</span></span><b>${(x.ms / 1000).toFixed(2).replace(".", ",")} s</b>`).join("") : `<span class="note">Noch nichts gemessen – Seite wechseln oder Titel öffnen.</span><span></span>`}
@@ -16961,7 +17021,7 @@ const GO = {
   stats: () => { state.view = "stats"; },
 };
 const ANL = "anleitung.html";
-const GO_FN = { aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+const GO_FN = { hg: () => openSettings("#secNotify"), aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), ein: () => einAuf(), fmk: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
@@ -16976,7 +17036,7 @@ function allAtGlanceHTML() {
     ${R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit")}${R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url")}
     ${R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 → 🧸 Kindermodus", "mrch")}
     ${R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 🎬 Titel-Fenster")}${R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen")}
-    ${R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus")}${R("🙈 Nicht mein Ding", "Arten, die nie vorgeschlagen werden: ⚙ → 📺 Dienste &amp; Inhalte", "nmd")}${R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz")}
+    ${R("🌙 Neue Staffeln, auch wenn die App zu ist", "Mitteilung aufs Handy, höchstens etwa einmal am Tag geprüft · ⚙ → 🔔", "hg")}${R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus")}${R("🙈 Nicht mein Ding", "Arten, die nie vorgeschlagen werden: ⚙ → 📺 Dienste &amp; Inhalte", "nmd")}${R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz")}
     ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}${R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
@@ -17030,6 +17090,7 @@ function openHelp() {
       "<b>Wozu?</b> Die App warnt, bevor ein gemerkter Titel deinen Dienst verlässt. TMDB kennt diese Termine nicht.",
       "<b>Schlüssel holen, etwa 2 Minuten:</b> developers.movieofthenight.com öffnen, E-Mail eingeben und bestätigen, Schlüssel kopieren, unter ⚙ → 🔑 einfügen. Kostenlos, ohne Zahlungsdaten.",
       "<b>Was kostet wie viel?</b> Eine Abfrage je gemerktem Titel, etwa einmal pro Woche. Kurz vor dem Ende öfter. Die App hört vor dem Monatslimit auf.",
+      "<b>Wie viel ist weg?</b> Steht unter dem Schlüssel in ⚙ → 🔑, mit Verlauf über 35 Tage.",
       "<b>Wie genau?</b> Dienste ändern Termine manchmal kurzfristig, und nicht jeder nennt welche."]) + `<div class="btnrow"><button class="small" data-go="aus">⚙ Schlüssel eintragen</button></div>`)}
     ${helpSec("🔣 Symbole", `<div class="symtab">
       <b>🔍</b><span>Titel oder Person suchen</span>
@@ -17399,7 +17460,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); nmdSet(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML(); urlSet();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch; $("#nStaf").checked = state.opts.notify.staf !== false;
-  $("#nBackup").checked = state.opts.notify.backup;
+  $("#nBackup").checked = state.opts.notify.backup; hgZeig();
   $("#nPush").checked = !!state.opts.notify.push && typeof Notification !== "undefined" && Notification.permission === "granted";
   dialogSelection = [...(state.selected || [])];
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
@@ -17523,6 +17584,15 @@ $("#nPush").addEventListener("change", async e => {
   }
   state.opts.notify.push = e.target.checked; saveOpts();
 });
+$("#nHg").addEventListener("change", async e => {
+  const an = e.target.checked; if (an) { if (typeof Notification === "undefined") { toast("Dieser Browser kann keine Mitteilungen"); e.target.checked = false; return; } if (await Notification.requestPermission() !== "granted") { toast("Mitteilungen wurden nicht erlaubt"); e.target.checked = false; return; } }
+  state.opts.notify.hg = an; saveOpts(); if (an && stafKeys().some(k => staf[k]?.s == null)) stafPruef(); await hgStell().catch(() => {});
+});
+$("#hgProbe").addEventListener("click", async e => {
+  await hgStell().catch(() => {}); const r = await navigator.serviceWorker?.getRegistration?.(); if (!r?.active) return toast("Bitte die App einmal neu starten"); e.target.disabled = true; e.target.textContent = "Prüfe …"; r.active.postMessage({ hg: "probe" });
+  setTimeout(() => { if (e.target.disabled) { e.target.disabled = false; e.target.textContent = "Jetzt testen"; toast("Keine Antwort. Bitte die App einmal neu starten"); } }, 45000);
+});
+$("#settings").addEventListener("close", hgBald);
 $("#nBackup").addEventListener("change", e => { state.opts.notify.backup = e.target.checked; saveOpts(); });
 $("#dataInfo").addEventListener("click", e => { if (e.target.closest("#dataBackup")) { $("#bkDownload").click(); setTimeout(renderDataInfo, 300); } });
 async function showProvidersInDialog() {
@@ -17600,7 +17670,7 @@ $("#mdDlg").addEventListener("close", () => { if (EIN.first && isWeb && !isStand
 // 🔑 Schlüssel: erst prüfen, dann übernehmen – der alte bleibt, bis der neue funktioniert
 async function keyTest(kind, k) {
   try {
-    if (kind === "aus") { const x = await fetch(SA_URL + "/genres", { headers: { "X-API-Key": k }, signal: AbortSignal.timeout?.(15000) }); AUS.bad = false; return x.ok || x.status === 429 ? "ok" : x.status === 401 || x.status === 403 ? "bad" : "net"; }
+    if (kind === "aus") { ausZahl("k"); const x = await fetch(SA_URL + "/genres", { headers: { "X-API-Key": k }, signal: AbortSignal.timeout?.(15000) }); AUS.bad = false; return x.ok || x.status === 429 ? "ok" : x.status === 401 || x.status === 403 ? "bad" : "net"; }
     if (kind === "tmdb") { const v = k.startsWith("eyJ"), x = await fetch(API + "/configuration" + (v ? "" : "?api_key=" + encodeURIComponent(k)), { headers: v ? { Authorization: "Bearer " + k } : {}, signal: AbortSignal.timeout?.(15000) }); return x.ok ? "ok" : x.status === 401 ? "bad" : "net"; }
     const x = await fetch(`https://www.omdbapi.com/?i=tt0111161&apikey=${encodeURIComponent(k)}`, { signal: AbortSignal.timeout?.(15000) }), j = await x.json().catch(() => ({}));
     return j.Response === "True" || /limit/i.test(j.Error || "") ? "ok" : x.status === 401 || /key/i.test(j.Error || "") ? "bad" : "net";
@@ -17686,6 +17756,7 @@ function runShortcut() {
   const go = new URLSearchParams(location.search).get("go"); if (!go) return;
   history.replaceState(history.state, "", location.pathname);
   if (!getKey()) return;
+  const auf = /^(movie|tv)-(\d+)$/.exec(go); if (auf) return () => openDetail(auf[1], Number(auf[2]));   // aus einer Mitteilung
   if (go === "decide") return openDecide; if (go === "add") return openQuickAdd;   // Fenster erst nach dem Grundeintrag im Verlauf
   if (go === "search") { state.view = "discover"; $("#btnSearch").click(); } else if (go === "watch") state.view = "watch";
 }
@@ -17711,14 +17782,14 @@ function runShortcut() {
   saveOpts();
   renderNav();
   loadView(true); if (wo) woHin(wo);
-  setTimeout(() => checkNews(), 2500); setTimeout(stafNag, 4000); setTimeout(yearSweep, 15000);
+  setTimeout(() => checkNews(), 2500); setTimeout(hgBald, 6000); setTimeout(stafNag, 4000); setTimeout(yearSweep, 15000);
 })();
 let hidAt = 0;
 // Android beendet Apps im Hintergrund: innerhalb von 30 Minuten geht es an derselben Stelle weiter
 const woSave = () => { if (!getKey() || !state.selected?.length) return; const D = topDialog(); stPut("su_wo", JSON.stringify({ t: Date.now(), v: state.view, m: state.more, c: !!state.pcards, r: !!state.proom, y: Math.round(scrollY), k: D?.id === "detail" ? detailKey : null, dy: D?.id === "detail" ? Math.round($("#detailBody").scrollTop) : 0 })); };
 addEventListener("pagehide", woSave); document.addEventListener("visibilitychange", () => { if (document.hidden) woSave(); });
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState !== "visible") { hidAt = Date.now(); return; } checkNews();
+  if (document.visibilityState !== "visible") { hidAt = Date.now(); hgStell().catch(() => {}); return; } checkNews();
   if (hidAt && Date.now() - hidAt > 30 * 6e4 && getKey() && !topDialog() && gladeDue()) openGlade();   // App lag länger im Hintergrund
 });
 </script>
