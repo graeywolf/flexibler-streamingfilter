@@ -17,5 +17,7 @@ const { start, check, finish, OUT } = require('./lib');
   check('nichts ragt heraus', await ev(() => document.documentElement.scrollWidth <= innerWidth + 1));
   await p.click('.wlr button'); check('Poster öffnet den Titel', await warte(() => $('#detail').open)); await ev(() => $('#detail').close()); await w(700);
   await p.click('.wlc [data-cc="US"]'); await w(200); check('nochmal antippen schließt', await ev(() => !$('#wlBox').innerHTML && !document.querySelector('.wmap.wahl')));
+  await ev(() => scrollTo(0, 0)); await w(500); await p.click('#btnRandom'); await w(900); await p.screenshot({ path: OUT + '/v461-wuerfel.png' }); await p.click('[data-dec="hand"]'); await warte(() => $('#handDlg').open); await w(6000); await p.screenshot({ path: OUT + '/v461-hand.png' });
+  check('🎲 öffnet die unsichtbare Handschrift', await ev(() => $('#handDlg').open && $('#handDlg').innerText.length > 60));
   finish(errors); await browser.close();
 })();

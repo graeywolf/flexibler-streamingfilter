@@ -150,7 +150,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
 | 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → 📺 Fortschritt |
 | 🏁 | Alle Folgen der Staffel sind erschienen |
-| 🖋 | Unsichtbare Handschrift in der Statistik: Kamera, Musik, Buch und Schnitt hinter deinen Titeln |
+| 🖋 | Unsichtbare Handschrift, unter 🎲 und in der Statistik: Kamera, Musik, Buch und Schnitt hinter deinen Titeln |
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
 | ⚪ ● ● ● | Bilder im Titel-Fenster: der helle, breite Punkt zeigt, wo du bist; im Kindermodus hüpft eine gelbe Figur mit (ab elf Bildern steht stattdessen eine Zahl) |
