@@ -1152,8 +1152,18 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   /* Platz für die größere Tippfläche (4px oben und unten), sonst verrutschen die Leisten senkrecht und schneiden Knöpfe ab */
   #tabs, #cats, #nav .row2, #ctlDiscover .filters.nowrap, #ctlMore .filters.nowrap { padding-block: 4px; margin-block: -4px; overflow-y: hidden; }
   .einpv { display: flex; gap: 5px; margin: 7px 0 5px; } .einpv i { font-style: normal; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--bg); } .einlang { border-style: dashed !important; }
-  .lsleer { grid-column: 1/-1; text-align: center; padding: 26px 12px; } .lsleer p { margin: 0 0 12px; color: var(--muted); } body:has(#grid > .lsleer) #status { display: none; }
+  .lsleer { grid-column: 1/-1; } body:has(#grid > .lsleer) #status { display: none; }
   #spChips:has(.snrange), #spChips:has([data-spa="sg"]) { flex-wrap: wrap; overflow: visible; } #spChips [data-spa="sg"], #spChips .capb { font-size: 13px; padding-left: 10px; padding-right: 10px; } #spChips .snrange { flex: 1 0 100%; } #spChips .snrange input { flex: 1; min-width: 0; }
+  /* v4.63 Leere Listen */
+  .leerk { grid-column: 1/-1; text-align: center; padding: 14px 12px 10px; } .leerk p { margin: 0 auto; max-width: 34ch; font-size: 14.5px; line-height: 1.45; color: var(--muted); text-wrap: balance; } .lbild { width: 92px; margin: 0 auto 8px; } dialog .leerk { padding: 6px 4px; } dialog .lbild { width: 72px; }
+  /* v4.63 Reiter im Titel-Fenster */
+  .dtabs { display: flex; justify-content: space-between; gap: 0; border-bottom: 1px solid var(--line); margin: 14px 0 12px; }
+  .dtabs button { flex: 0 1 auto; min-height: 44px; padding: 9px 2px; border: 0; border-bottom: 3px solid transparent; border-radius: 0; margin-bottom: -1px; background: none; box-shadow: none; color: var(--muted); font-size: clamp(12px, 3.45vw, 15px); letter-spacing: -.1px; white-space: nowrap; } .dtabs button i { font-style: normal; }
+  .dtabs button.an { color: var(--text); border-bottom-color: var(--accent); font-weight: 700; }
+  .dgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #dEntd:not([hidden]), .dgrid .known:not(:empty) { display: contents; }
+  .dgrid button.coll, .dgrid .kh { width: 100%; min-width: 0; min-height: 46px; padding: 8px clamp(6px, 2.2vw, 10px); border-radius: 12px; font-size: clamp(12.5px, 3.45vw, 14px); letter-spacing: -.1px; line-height: 1.25; text-align: left; color: var(--text); } .dgrid .kl { grid-column: 1/-1; }
+  .dgrid .kh { white-space: nowrap; } .dpane > details.seasons, #dRev > details.seasons { border-radius: 12px; padding: 0 12px; } .dpane > details.seasons > summary, #dRev > details > summary { padding: 11px 0; font-size: 14px; color: var(--text); } .dpane > details.seasons:not(#dFeat) > :last-child:not(summary), #dRev > details > :last-child { padding-bottom: 10px; } .dpane > #dFeat { margin-top: 8px; padding: 0; } .dpane > #dFeat > summary { padding: 11px 12px; font-weight: 400; }
+  .dpane > details.seasons:first-child, .dpane > button.coll:first-child { margin-top: 0; } #dP-r > button.coll { min-height: 44px; border-radius: 12px; } #collBox:not(:empty) { margin: 8px 0; } .whor { margin-top: 8px; } #recBox:not(:empty) { margin-top: 10px; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1163,7 +1173,6 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #selBar { position: fixed; left: 8px; right: 8px; bottom: 10px; z-index: 45; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; background: #222733; border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; box-shadow: 0 8px 26px #000a; } #selBar i { margin-right: auto; } #selBar button { padding-left: 9px; padding-right: 9px; } #grid > .card.msel .tq { display: none; } #settings .row:has(> .ibt) { flex-wrap: nowrap; } #settings .row:has(> .ibt) > label.tog { flex: 1 1 0; } body:has(#stVoll) #toast { bottom: 96px; } #selBar button { min-height: 36px; } #selLst { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; } #selLst[hidden] { display: none; }
   #grid > .card.msel { outline: 3px solid var(--accent); outline-offset: -1px; } #grid > .card.msel .poster::after { content: "✓"; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #06121f; font: 700 26px/44px system-ui; text-align: center; opacity: 1; inset: auto; left: 50%; top: 50%; }
   .mdw { display: grid; gap: 10px; margin-top: 12px; } .mdw button { display: grid; gap: 3px; text-align: left; padding: 14px 16px; border-radius: 16px; white-space: normal; } .mdw small { color: var(--muted); font-size: 13px; }
-  .entd .btnrow { margin-top: 8px; } #detail .entd summary { min-height: 24px; }
   #tabs button, #cats button, #sortSeg button, #typeSeg button { position: relative; } #tabs button::before, #cats button::before, #sortSeg button::before, #typeSeg button::before { content: ""; position: absolute; inset: -4px 0; }   /* größere Tippfläche, Aussehen gleich */
   #settings label.tog:has(> span.note):not(:has(select)) { display: grid; grid-template-columns: auto 1fr auto; align-items: center; } #settings label.tog > input + *, #settings label.tog > span.note { grid-column: 2; } #settings label.tog:has(> span.note):not(:has(select)) > input { grid-row: 1 / span 2; }
   #settings label.tog:has(select) { min-width: 0; max-width: 100%; } #settings label.tog select { min-width: 0; } #settings .row { flex-wrap: wrap; max-width: 100%; }
@@ -2033,14 +2042,13 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
       <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
       <label class="tog"><input type="checkbox" id="optDeStart"> 🇩🇪 Deutscher Kinostart bei älteren Filmen <span class="note">(Standard: aus)</span></label>
-      <label class="tog"><input type="checkbox" id="optFeat"> 🏷 „Was kommt darin vor?“ ganz unten zeigen</label>
+      <label class="tog"><input type="checkbox" id="optFeat"> 🏷 „Was kommt darin vor?“ zeigen</label>
       <label class="tog"><input type="checkbox" id="optStPin"> 📌 Angepinnte Studios unter dem Poster zeigen</label>
       <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
       <label class="tog"><input type="checkbox" id="optBuch"> 📚 Bücher in der Poster-Wand</label>
       <label class="tog">📺 Namen unter den Diensten <select id="optPName"><option value="kurz">kurz</option><option value="aus">aus, nur Logos</option><option value="voll">ganz, mit Art des Links</option></select></label>
-      <label class="tog"><input type="checkbox" id="optEntd"> 🧭 „Weiter entdecken“ aufgeklappt zeigen</label>
       <label class="tog">🔎 Websuche mit <select id="optSuche"><option value="google">Google</option><option value="ddg">DuckDuckGo</option><option value="ecosia">Ecosia</option><option value="startpage">Startpage</option><option value="qwant">Qwant</option><option value="brave">Brave</option></select></label>
       <div class="help" data-ex="set">Gilt für Kinozeiten, Bücher und Kündigungsseiten. In welchem Browser sich Links öffnen, bestimmt dein Handy.</div>
       <label class="tog"><input type="checkbox" id="optRev"> 💬 Meinungen von Zuschauern <span class="note">(zugeklappt, können Spoiler enthalten)</span></label>
@@ -2837,9 +2845,18 @@ function setStatus(text, isErr = false, hint = "") {
   el.innerHTML = esc(text) + (hint ? `<span class="hint">${esc(hint)}</span>` : "");
   el.classList.toggle("err", isErr); if (isErr && /abgelehnt/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-setkey="1">🔑 Schlüssel prüfen</button>'); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
 }
-// Leere Seite: ein Satz und Knöpfe, die weiterführen
-function leer(text, ...B) { setStatus(text); if (getKey()) $("#status").insertAdjacentHTML("beforeend", `<div class="leer">${B.map(([a, t], i) => `<button class="small${i ? "" : " on"}" data-leer="${a}">${t}</button>`).join("")}</div>`); }
-document.addEventListener("click", e => { const b = e.target.closest("[data-leer]"); if (b) ({ disc: GO_FN.disc, add: openQuickAdd, imp: GO_FN.impset, such: lsUeberall, alle: () => { state.opts[state.view === "seen" ? "seenFilter" : "watchFilter"] = "all"; saveOpts(); renderNav(); loadView(true); } })[b.dataset.leer](); });
+// Leere Seite oder Liste, überall gleich gebaut: kleines Bild (Dinge aus dem Raum), ein Satz, ein Knopf, der weiterhilft
+const LEER_B = "ticket fernb stern popcorn medaille brett tv rahmen karte klappe wuerfel pokal kompass kolben garn farbe lupe kiste schluessel rolle planet tasse mond herz".split(" ");   // Reihenfolge wie ACH
+const leerBild = b => { const i = LEER_B.indexOf(b); return i < 0 ? "" : `<i class="ding lbild" aria-hidden="true" style="--ding:url('${BILD}raum/dinge.webp');${dingCss(i)}"></i>`; };
+const leerKn = B => B.length ? `<div class="leer">${B.map(([a, t], i) => `<button class="small${i ? "" : " on"}" data-leer="${a}">${t}</button>`).join("")}</div>` : "";
+const leerHTML = (bild, text, ...B) => `<div class="leerk">${leerBild(bild)}<p>${esc(text)}</p>${leerKn(B)}</div>`;
+function leer(bild, text, ...B) { setStatus(text); if (getKey()) $("#status").innerHTML = leerHTML(bild, text, ...B); }
+const leerZu = f => () => { openDialogs().forEach(d => d.close()); f(); }, leerFeld = (q, f) => () => { const i = $(q); i.value = ""; f(); i.focus(); };
+const LEER_A = { disc: leerZu(() => GO_FN.disc()), serie: leerZu(() => { state.type = "tv"; GO_FN.disc(); }), leute: leerZu(() => { GO.people(); renderNav(); loadView(true); scrollTo({ top: 0 }); }), dienste: leerZu(() => GO_FN.setdienst()), add: () => openQuickAdd(), imp: () => GO_FN.impset(), such: () => lsUeberall(),
+  alle: () => { state.opts[state.view === "seen" ? "seenFilter" : "watchFilter"] = "all"; if (state.view === "seen") state.opts.seenCat = null; saveOpts(); renderNav(); loadView(true); }, locker: () => { state.opts.wTime = 0; state.opts.wMood = ""; saveOpts(); renderNav(); loadView(true); }, typ: () => { state.type = "all"; renderNav(); loadView(true); },
+  pq: leerFeld("#peopleSearch", () => { state.pquery = ""; loadPeople(); }), sq: leerFeld("#studioSearch", () => showStudios()), cq: leerFeld("#cQ", () => { cardQ = ""; renderCardList(); }),
+  cal: () => { const n = calNaechster(); if (n) { calMonth = new Date(+n.date.slice(0, 4), +n.date.slice(5, 7) - 1, 1); renderCalendar($("#calDlg")._all.filter(e => e.auto)); } } };
+document.addEventListener("click", e => { const b = e.target.closest("[data-leer]"); if (b) LEER_A[b.dataset.leer]?.(); });
 async function again() {   // nach einem Netzfehler: fehlende Startdaten nachholen, dann die Ansicht neu laden
   if (!getKey() || !$("#status").classList.contains("err")) return; setStatus("Lade …");
   try { if (!state.groups?.length) await bootData(); renderNav(); loadView(true); } catch (e) { setStatus(errorText(e), true); }
@@ -3025,14 +3042,14 @@ function trailShowing(e) {
 // Beim Weiterklicken Scrollstelle und Aufgeklapptes merken, beim Zurück dort weitermachen
 function trailKeep() {
   const e = trail[trail.length - 1]; if (!e || !document.getElementById(e.d)?.open) return;
-  if (e.d === "detail" && "t:" + detailKey === e.k) e.sc = { y: $("#detailBody").scrollTop, o: $$("#detailBody details[open][id]").map(x => x.id), r: !!$("#recBox")?.innerHTML, c: !!$("#collBox")?.innerHTML };
+  if (e.d === "detail" && "t:" + detailKey === e.k) e.sc = { y: $("#detailBody").scrollTop, o: $$("#detailBody details[open][id]").map(x => x.id), r: !!$("#recBox")?.innerHTML, c: !!$("#collBox")?.innerHTML, t: $("#dTabs .an")?.dataset.dtab };
   else if (e.d === "credDlg" && trailCred === e.k) e.sc = { y: $("#credBody").scrollTop };
 }
 function trailRest(e) {
-  const z = e.sc; if (!z || !(z.y > 60)) return; const det = e.d === "detail", box = () => $(det ? "#detailBody" : "#credBody"), t0 = Date.now(); let auf = !det, stop = false; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, aus, { once: true, capture: true }));
+  const z = e.sc; if (z?.t && e.d === "detail") { dTabAn = { k: e.k.slice(2), t: z.t }; dTabs(); } if (!z || !(z.y > 60)) return; const det = e.d === "detail", box = () => $(det ? "#detailBody" : "#credBody"), t0 = Date.now(); let auf = !det, stop = false; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, aus, { once: true, capture: true }));
   const tick = () => {
     if (stop || Date.now() - t0 > 6000 || !document.getElementById(e.d)?.open || (det ? "t:" + detailKey !== e.k : trailCred !== e.k)) return; const b = box();
-    if (!auf && $("#dProvLinks")) { auf = true; z.o.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; }); if (z.c) showCollection(); if (z.r) $('#detailBody [data-act="recs"]')?.click(); }
+    if (!auf && $("#dProvLinks")) { auf = true; z.o.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; }); if (z.c && !$("#collBox")?.innerHTML) showCollection(); if (z.r) $('#detailBody [data-act="recs"]')?.click(); }
     if (auf) { const max = b.scrollHeight - b.clientHeight; b.scrollTop = Math.min(z.y, max); if (max >= z.y && Date.now() - t0 > 900) return; } setTimeout(tick, 120);
   }; setTimeout(tick, 30);
 }
@@ -3366,7 +3383,31 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["ephm", "🟩 Folgen-Heatmap", '#detail [data-act="ephm"]', 1], ["epcurve", "📈 Serien-Kurve", '#detail [data-act="epcurve"], #epDlg .epsw', 0], ["snet", "🕸 Serien-Netz", '#detail [data-act="snet"]', 1], ["who", "📺 Wer ist wann dabei?", '#detail [data-act="who"]', 1], ["recs", "Ähnliche Titel", '#detail [data-act="recs"]', 1],
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
-const entdLeer = () => { const e = $("#dEntd"); if (e) e.hidden = ![...e.querySelectorAll("button")].some(b => getComputedStyle(b).display !== "none"); };   // alle Knöpfe ausgeblendet → Kasten weg
+// 4.63: Vier Reiter unter den Diensten: [Schlüssel, Symbole Film/Serie, Name, Name bei Serien]
+const DTABS = [["e", ["🧭", "🧭"], "Entdecken"], ["r", ["📚", "📺"], "Reihe", "Staffeln"], ["i", ["🏷", "🏷"], "Inhalt"], ["m", ["ℹ️", "ℹ️"], "Mehr"]];
+let dTabAn = null;   // { k: Titel, t: Reiter } – für diesen Titel gewählt oder von einem Sprung verlangt
+function serieLaeuft(k) {   // angefangen, ruht nicht und ist noch nicht ganz geschafft
+  const p = progress[k], d = detailCache.get(k); if (!k.startsWith("tv:") || !p || p.ruht || !Object.values(p.eps || {}).some(x => x.length)) return false;
+  if (!d || !["Ended", "Canceled"].includes(d.status)) return true; const st = progressStats(k, d); return st.watched < st.aired;
+}
+const dTabWunsch = k => dTabAn?.k === k ? dTabAn.t : serieLaeuft(k) ? "r" : state.opts.dtab?.[k.split(":")[0]] || "e";
+const dVoll = p => [...p.querySelectorAll("button, a, details, .note")].some(x => !x.hidden && getComputedStyle(x).display !== "none");
+function dTabs() {   // Reiter ohne Inhalt fallen weg; kommt später noch etwas dazu, taucht der Reiter auf
+  const L = $("#dTabs"); if (!L) return; const da = $$("#dPanes > .dpane").filter(dVoll).map(p => p.dataset.dp), w = dTabWunsch(detailKey), an = da.includes(w) ? w : da[0];
+  L.hidden = !da.length; L.querySelectorAll("button").forEach(b => { const t = b.dataset.dtab, x = t === an; b.hidden = !da.includes(t); b.classList.toggle("an", x); b.setAttribute("aria-selected", x); b.tabIndex = x ? 0 : -1; });
+  let neu = false; $$("#dPanes > .dpane").forEach(p => { const x = p.dataset.dp === an; if (x && p.hidden) neu = true; p.hidden = !x; }); if (!neu) return;
+  if (an === "r" && $("#collBox") && !$("#collBox").innerHTML && dVoll($("#dP-r"))) showCollection();   // geladen wird erst, wenn der Reiter offen ist
+  if (an === "r" && $("#detail").classList.contains("kid") && $("#dProgBar") && !$("#dProg .progbar canvas")) worm($("#dProgBar"), parseFloat($("#dProgBar").style.width) || 0);   // 🐛 braucht eine sichtbare Breite
+  if (an === "m" && $("#dMx") && !mxZu.has(detailKey)) $("#dMx").open = true;
+}
+function dTabAuf(t, merken) {   // t: Reiter oder ein Element darin
+  if (t?.closest) t = t.closest(".dpane")?.dataset.dp; const P = $("#dPanes"), B = $("#detailBody"); if (!t || !P) return;
+  P.style.minHeight = Math.max(0, B.clientHeight - (P.getBoundingClientRect().top - B.getBoundingClientRect().top)) + "px";   // kürzerer Reiter: die Stelle bleibt stehen
+  dTabAn = { k: detailKey, t }; if (merken) { state.opts.dtab = { ...(state.opts.dtab || {}), [detailKey.split(":")[0]]: t }; saveOpts(); }
+  dTabs();
+}
+const openStaffeln = id => { openDetail("tv", id); dTabAn = { k: "tv:" + id, t: "r" }; };   // Sprung von einer Staffel-Meldung
+const entdLeer = () => { const e = $("#dEntd"); if (e) e.hidden = ![...e.querySelectorAll("button")].some(b => getComputedStyle(b).display !== "none"); dTabs(); };   // alle Knöpfe ausgeblendet → weg
 function applyBtns() { setTimeout(entdLeer, 0); let el = document.getElementById("btnHide"); if (!el) { el = document.createElement("style"); el.id = "btnHide"; document.head.append(el); } const off = BTNS.filter(b => !btnOn(b)); el.textContent = off.length ? off.map(b => b[2]).join(", ") + " { display: none !important; }" : ""; }
 let bellN = null;
 const TICK = `<svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l5 5 9-11" pathLength="1"/></svg>`;
@@ -4283,8 +4324,8 @@ $("#studioSearch").addEventListener("input", e => {
     try {
       const r = await tmdb("/search/company", { query: q });
       if (run !== state.run) return;
-      $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${r.results.slice(0, 20).map(c => studioTile({ kind: "company", id: c.id, name: c.name, logo: c.logo_path }, "found")).join("") || "<div class='help'>Nichts gefunden.</div>"}</div>`;
-      setStatus(`Treffer für „${q}“ – antippen öffnet das Studio, 📌 behält es oben.`);
+      $("#grid").innerHTML = r.results.length ? `<div class="studios" style="grid-column:1/-1">${r.results.slice(0, 20).map(c => studioTile({ kind: "company", id: c.id, name: c.name, logo: c.logo_path }, "found")).join("")}</div>` : leerHTML("rolle", `Kein Studio zu „${q}“ gefunden.`, ["sq", "Alle Studios zeigen"]);
+      setStatus(!r.results.length ? "" : `Treffer für „${q}“ – antippen öffnet das Studio, 📌 behält es oben.`);
     } catch (err) { setStatus(errorText(err), true); }
   }, 450);
 });
@@ -4588,8 +4629,9 @@ async function ausDetail(k) {   // Titel-Fenster: gemerkte Titel bei Bedarf sofo
 setTimeout(ausLauf, 9000);
 
 // ================= Ansicht: Merkliste (+ Weiterschauen) =================
-const WL_LEER = { going: ["Angefangen", "Gerade keine angefangene Serie. Hier steht sie, sobald du die erste Folge abhakst."], new: ["Neu & bald", "Gerade nichts Neues. Hier stehen gemerkte Titel, sobald eine neue Folge oder Staffel kommt oder ein Film bald digital erscheint."],
-  anime: ["Anime", "Noch kein Anime gemerkt."], gone: ["Weg", "In den letzten 30 Tagen hat kein gemerkter Titel deine Dienste verlassen."], aus: ["Läuft bald aus", "In den nächsten 31 Tagen läuft bei deinen Diensten nichts davon aus."] };
+const WL_LEER = { going: "Gerade keine angefangene Serie. Hier steht sie, sobald du die erste Folge abhakst.", new: "Gerade nichts Neues. Hier stehen gemerkte Titel, sobald eine neue Folge oder Staffel kommt oder ein Film bald digital erscheint.",
+  anime: "Noch kein Anime gemerkt.", gone: "In den letzten 30 Tagen hat kein gemerkter Titel deine Dienste verlassen.", aus: "In den nächsten 31 Tagen läuft bei deinen Diensten nichts davon aus." };
+const LEER_F = { going: "tv", new: "klappe", anime: "stern", gone: "kiste", aus: "tasse" };
 const gkeys = ids => [...new Set((ids || []).map(id => groupOf(id)?.key).filter(Boolean))];
 function syncWatch(w, info) {
   if (!info) return;
@@ -4693,7 +4735,7 @@ function wlCard(k) {
   const h = cardHTML(r.it, info, lines.join("") + (noteOf(k) ? `<div class="notec">✎ ${esc(noteOf(k))}</div>` : "")); wl.h.set(k, h); return h;
 }
 const wlHere = () => state.view === "watch" && wl.run === state.run && !wallOn("watch");
-function wlStatus() { const t = wl.base + (wl.miss && wl.q.length + wl.busy.size ? " · ↻" : ""); if (wl.leer) leer(t, ["alle", "Ganze Merkliste zeigen"]); else setStatus(t); }   // im Alltag still, nur beim allerersten Laden ein kleines ↻
+function wlStatus() { const t = wl.base + (wl.miss && wl.q.length + wl.busy.size ? " · ↻" : ""); if (wl.leer) leer(wl.leer[0], t, wl.leer[1]); else setStatus(t); }   // im Alltag still, nur beim allerersten Laden ein kleines ↻
 function wlShow(k) {   // eine Kachel an Ort und Stelle erneuern, nur wenn sich etwas geändert hat
   if (!wlHere()) return; const [t, id] = k.split(":"), c = $(`#grid > .card[data-type="${t}"][data-id="${id}"]`); if (!c) return;
   const was = wl.h.get(k), h = wlCard(k); if (!h || h === was) return; c.insertAdjacentHTML("afterend", h); if (c.classList.contains("lsx")) c.nextElementSibling.classList.add("lsx"); c.remove(); if (state.tools || state.lsq) applyLs(true);
@@ -4731,7 +4773,7 @@ async function loadWatch() {
   if (!(GRID_VIEW === "watch" && scrollY > 0)) $("#grid").innerHTML = "";   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
   $("#more").hidden = true;
   const keys = () => [...Object.keys(watch), ...Object.keys(progress).filter(k => !watch[k])].filter(k => typesNow().includes((watch[k] || progress[k]).type));
-  if (!keys().length) { mselAus(); $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); leer("Deine Merkliste ist leer. In einem Titel auf ☆ tippen – oder bei Serien Folgen abhaken.", ["disc", "Titel entdecken"], ["imp", "Aus anderer App holen"]); return; }
+  if (!Object.keys(watch).length && !Object.keys(progress).length) { mselAus(); $("#grid").innerHTML = ""; GRID_VIEW = ""; hall("Merk dir einen Titel mit ☆"); leer(fx("hall") ? "" : "stern", "Deine Merkliste ist leer. In einem Titel auf ☆ tippen oder bei Serien Folgen abhaken.", ["disc", "Titel entdecken"], ["imp", "Aus anderer App holen"]); return; }
   await wlReady(); if (run !== state.run) return;
   const fehlt = keys().filter(k => progress[k] && !wlD(k));   // angefangene Serien zuerst holen, damit „Als Nächstes“ nicht später hineinrutscht
   if (fehlt.length && navigator.onLine !== false) { await Promise.race([pool(fehlt.sort((a, b) => (progress[b].updated || 0) - (progress[a].updated || 0)), 8, k => titleDetails(k.split(":")[0], Number(k.split(":")[1]), true).catch(() => null)), new Promise(r => setTimeout(r, 1200))]); if (run !== state.run) return; }
@@ -4786,9 +4828,8 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     const avail = rows.filter(r => mineOf(r.info).length).length;
     const lname = lists.find(l => l.id === state.opts.watchFilter)?.name;
     const ext = [wt && `⏱ bis ${wt} Min.${wt <= 30 ? " (Folge)" : ""}`, wm && wm[0]].filter(Boolean).join(" · ");
-    const lf = !rows.length && !ext && WL_LEER[state.opts.watchFilter]; wl.leer = !!lf;
-    if (!rows.length && (lname || lf) && !ext && !still) hall(lname || lf[0]);
-    if (!rows.length) wl.base = ext ? `Mit ${ext} passt nichts – ⏱ oder 🎭 lockern (${total} insgesamt).` : lname ? `In „${lname}“ ist noch nichts – im Titel auf 📂 tippen.` : lf ? lf[1] + (state.type === "all" ? "" : ` Du siehst gerade nur ${state.type === "movie" ? "Filme" : "Serien"}.`) : `Hier passt nichts (${total} insgesamt auf der Merkliste).`;
+    const lf = !rows.length && !ext && WL_LEER[state.opts.watchFilter]; wl.leer = rows.length ? null : !total && state.type !== "all" ? ["lupe", ["typ", "Filme und Serien zeigen"]] : ext ? ["lupe", ["locker", "Ohne ⏱ und 🎭 zeigen"]] : [lname ? "brett" : LEER_F[state.opts.watchFilter] || "lupe", state.type !== "all" && !lname && !lf ? ["typ", "Filme und Serien zeigen"] : ["alle", "Ganze Merkliste zeigen"]];
+    if (!rows.length) wl.base = !total && state.type !== "all" ? `Keine ${state.type === "movie" ? "Filme" : "Serien"} auf deiner Merkliste.` : ext ? `Mit ${ext} passt gerade nichts von deinen ${total} Titeln.` : lname ? `In „${lname}“ ist noch nichts. Titel sortierst du mit 📂 im Titel-Fenster ein.` : lf ? lf + (state.type === "all" ? "" : ` Du siehst gerade nur ${state.type === "movie" ? "Filme" : "Serien"}.`) : `Hier passt nichts (${total} insgesamt auf der Merkliste).`;
     else wl.base = `${ext ? ext + " · " : ""}${lname ? lname + " · " : ""}${nW} gemerkt${nP ? ` · ${nP} am Weiterschauen` : ""} · ${!(navigator.onLine === false || still && !wl.q.length) && res.some(r => !r.info && !wl.bad.has(r.k)) ? "prüfe Verfügbarkeit" : res.every(r => !r.info) ? "Verfügbarkeit gerade nicht prüfbar (offline?)" : `${avail} gerade auf deinen Diensten`}`;
     wlStatus(); return rows.map(r => r.k);
   } catch (e) { if (run === state.run) { setStatus(errorText(e), true); if (GMORE?.sen.isConnected) gridMoreStep(GMORE, true); } }   // Fehler: alte Kacheln vollständig lassen
@@ -4828,7 +4869,7 @@ async function loadSeen() {
   const run = ++state.run;
   $("#more").hidden = true;
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length) { mselAus(); $("#grid").innerHTML = ""; leer("Noch nichts als gesehen markiert. In einem Titel auf das Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
+  if (!items.length) { mselAus(); $("#grid").innerHTML = ""; if (Object.keys(seen).length) { leer("lupe", `Noch keine ${state.type === "movie" ? "Filme" : "Serien"} als gesehen markiert.`, ["typ", "Filme und Serien zeigen"]); return; } leer("popcorn", "Noch nichts als gesehen markiert. In einem Titel auf das Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
   const total = items.length;
   if (["vote", "release"].includes(state.opts.listSort) || state.opts.seenFilter === "anime") {
     if (items.some(s => s.genreIds === undefined || s.minutes === undefined)) setStatus("Lade Infos …");
@@ -4876,7 +4917,7 @@ async function loadSeen() {
   const catTxt = scat ? `${catName(scat)}: ` : "";
   setStatus(items.length ? `${catTxt}${items.length}${items.length < total ? " von " + total : ""} gesehen${avg ? ` · Durchschnitt ${avg} ★` : ""}${exOn("list") ? " · Sterne antippen zum Bewerten" : ""}`
     : !scat && state.opts.seenFilter === "new" ? "Gerade nichts Neues. Hier stehen gesehene Serien, sobald eine neue Folge oder Staffel kommt." : `${scat ? `Noch nichts aus „${catName(scat)}“ gesehen` : "Hier passt nichts"} (${total} gesehen insgesamt).`);
-  if (!items.length && !scat) leer($("#status").textContent, ["alle", "Alles Gesehene zeigen"]);
+  if (!items.length) leer(!scat && state.opts.seenFilter === "new" ? "klappe" : "lupe", $("#status").textContent, scat ? ["alle", "Zurück zu Gesehen"] : ["alle", "Alles Gesehene zeigen"]);
 }
 // Passt ein gesehener Titel zu einer Kategorie? (Genres alle, Stichwörter mindestens eins, ggf. Sprache)
 function seenInCat(c, s) {
@@ -4979,7 +5020,7 @@ async function loadStats() {
   $("#more").hidden = true;
   const box = $("#stats");
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length && !diary.length) { box.innerHTML = ""; leer("Noch keine Daten – markiere Titel als gesehen, dann füllt sich die Statistik.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
+  if (!items.length && !diary.length) { box.innerHTML = ""; leer("pokal", "Noch keine Daten. Markiere Titel als gesehen, dann füllt sich die Statistik.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
   setStatus("Rechne …");
   await ensureSeenInfo(items, (n, all) => { if (run === state.run && all > 5) setStatus(`Lese deine Titel … ${n} / ${all}`); });
   if (run !== state.run) return;
@@ -5229,7 +5270,7 @@ function detailSkel(k) {
 }
 async function openDetail(type, id) {
   trailKeep();
-  detailKey = keyOf(type, id); ampOpen = null;
+  detailKey = keyOf(type, id); ampOpen = null; dTabAn = null;
   resetPosterTint();
   detailPre(type, id);
   const k0 = keyOf(type, id), it0 = itemCache.get(k0);
@@ -5416,24 +5457,35 @@ function renderDetail(type, d, prov) {
       <div class="provlinks${pNam() === "voll" ? "" : " eng"}" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       ${prov.ids.length && pNam() === "voll" && legZeig() ? `<div class="provleg" data-ex="detail"><span class="l-deep"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App</span><span class="l-srch"><b class="lk srch">Suche</b> = sucht beim Anbieter</span><span class="l-jw"><b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</span></div>` : ""}
       ${kinoLinkHTML(type, d)}
-      ${d.belongs_to_collection ? `<div class="btnrow"><button data-act="coll" class="small coll"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b> ›</button></div><div id="collBox"></div>` : ""}
-      <div id="dVorl"></div>
-      ${mxOn("ost") ? ostHTML() : ""}
-      <details class="seasons entd" id="dEntd"${state.opts.entdZu ? "" : " open"}><summary>🧭 Weiter entdecken</summary><div class="btnrow chips"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">${wz(3)} Universum</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="epcurve" class="small coll" data-help="Serien-Kurve: Bewertung jeder Folge über die ganze Serie, Staffeln farbig">📈 Serien-Kurve</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}${type === "movie" && d.belongs_to_collection ? `<button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button>` : ""}</div></details>
-      <div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div>
-      ${type === "tv" && (d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
-      ${type === "tv" ? `<details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : ""}
-      <div class="links">
+      <div class="dtabs" id="dTabs" role="tablist" aria-label="Mehr zu diesem Titel">${DTABS.map(([t, ic, n, ns]) => `<button role="tab" data-dtab="${t}" aria-controls="dP-${t}" id="dT-${t}" hidden><i>${ic[type === "tv" ? 1 : 0]}</i> ${type === "tv" ? ns || n : n}</button>`).join("")}</div>
+      <div id="dPanes">
+      <div class="dpane" data-dp="e" id="dP-e" role="tabpanel" aria-labelledby="dT-e" hidden>
+        <div class="dgrid"><div class="entd" id="dEntd"><button data-act="ensemble" class="small coll" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">🎯 Ensemble-Radar</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">🧵 Pfad</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">${wz(3)} Universum</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">🃏 ${n} Karte${n === 1 ? "" : "n"}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">🟩 Folgen-Heatmap</button><button data-act="epcurve" class="small coll" data-help="Serien-Kurve: Bewertung jeder Folge über die ganze Serie, Staffeln farbig">📈 Serien-Kurve</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">🕸 Serien-Netz</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">📺 Wer ist wann dabei?</button>` : ""}</div>${!d.recommendations || d.recommendations.results?.length ? `<button data-act="recs" class="small coll" data-help="Ähnliche Titel, die auf deinen Diensten laufen">🎞 Ähnliche Titel</button>` : ""}<div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div></div>
+        <div id="recBox"></div>
+      </div>
+      <div class="dpane" data-dp="r" id="dP-r" role="tabpanel" aria-labelledby="dT-r" hidden>${type === "tv" ? `
+        ${(d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
+        <details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : d.belongs_to_collection ? `
+        <button data-act="coll" class="small coll" data-help="Alle Teile der Reihe zeigen oder einklappen"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b></button><div id="collBox"></div>
+        <button data-act="who" class="small coll whor" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button>` : ""}
+      </div>
+      <div class="dpane" data-dp="i" id="dP-i" role="tabpanel" aria-labelledby="dT-i" hidden>
+        ${ftHTML(k)}
+        <div id="dVorl"></div>
+        ${mxOn("ost") ? ostHTML() : ""}
+        <div id="dRev"></div>
+      </div>
+      <div class="dpane" data-dp="m" id="dP-m" role="tabpanel" aria-labelledby="dT-m" hidden>
+        ${mxHTML(type, d)}
+        <div class="links">
         <a href="https://www.themoviedb.org/${type}/${d.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>
         <a href="${esc(justWatchSearch(title))}" target="_blank" rel="noopener" title="Bei JustWatch suchen">JustWatch</a>
         ${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : `<a href="https://www.imdb.com/find/?q=${encodeURIComponent(title + " " + ((d.release_date || d.first_air_date || "").slice(0, 4)))}" target="_blank" rel="noopener" title="TMDB kennt keine IMDb-Nummer – bei IMDb suchen">IMDb-Suche</a>`}
         ${isAnime ? `<a href="https://myanimelist.net/anime.php?cat=anime&q=${encodeURIComponent(title)}" target="_blank" rel="noopener" title="Bei MyAnimeList suchen">MAL</a>` : ""}
       </div>
-      ${state.opts.dev ? `<div class="note devids">🛠 ${esc(type)}:${d.id}${imdb ? " · " + esc(imdb) : ""}${d.external_ids?.wikidata_id ? " · " + esc(d.external_ids.wikidata_id) : ""} <button class="small" data-act="devraw">Rohdaten</button></div>` : ""}
-      ${!d.recommendations || d.recommendations.results?.length ? `<div class="btnrow"><button data-act="recs" class="small">Ähnliche Titel auf meinen Diensten</button></div><div id="recBox"></div>` : ""}
-      <div id="dRev"></div>
-      ${mxHTML(type, d)}
-      ${ftHTML(keyOf(type, d.id))}
+        ${state.opts.dev ? `<div class="note devids">🛠 ${esc(type)}:${d.id}${imdb ? " · " + esc(imdb) : ""}${d.external_ids?.wikidata_id ? " · " + esc(d.external_ids.wikidata_id) : ""} <button class="small" data-act="devraw">Rohdaten</button></div>` : ""}
+      </div>
+      </div>
     </div>`;
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
   entdLeer();
@@ -5514,7 +5566,7 @@ function loadDetailExtras(type, d, prov) {
   if (type === "tv") {
     Promise.all([seasonTable(d.id, d, prov), omdbP.catch(() => null)]).then(([tab, o]) => {
       if (!still() || !$("#dSeasons")) return;
-      if (!tab) { $("#dSeasons").remove(); return; }
+      if (!tab) { $("#dSeasons").remove(); dTabs(); return; }
       let summary = `Staffeln & Verfügbarkeit (${tab.count})`;
       if (tab.summary) summary += ` – ${tab.summary}`;
       const imdbSeasons = Number(o?.totalSeasons);
@@ -5558,7 +5610,8 @@ async function showRecs() {
     : `<div class='help'>Keine ähnlichen Titel ${all ? "gefunden" : "auf deinen Diensten gefunden"}.</div>`);
 }
 
-$("#detailBody").addEventListener("toggle", e => { if (e.target.id === "dEntd" && e.target.isConnected && !!state.opts.entdZu === e.target.open) { state.opts.entdZu = !e.target.open; saveOpts(); } }, true);   // offen oder zu bleibt gemerkt
+$("#detailBody").addEventListener("click", e => { const b = e.target.closest("[data-dtab]"); if (b) { buzz(6); dTabAuf(b.dataset.dtab, true); } });
+$("#detailBody").addEventListener("keydown", e => { const r = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!r || !e.target.matches?.("[data-dtab]")) return; const l = $$("#dTabs button:not([hidden])"), n = l[(l.indexOf(e.target) + r + l.length) % l.length]; e.preventDefault(); e.stopPropagation(); n.click(); n.focus(); });
 let dirty = false;
 $("#detail").addEventListener("click", e => {
   if (e.target.id === "detail") { $("#detail").close(); return; }
@@ -5715,7 +5768,7 @@ function askAllEps(k, d, fromMenu = false) {
   };
   $("#epAskYes").onclick = () => done(true); $("#epAskNo").onclick = () => done(false);
   $("#epAskEps").hidden = !fromMenu;
-  $("#epAskEps").onclick = () => { dlg.close(); const [t, id] = k.split(":"); openDetail(t, Number(id)); let n = 0; const tick = () => { const p = $("#dProg"); if (p && detailKey === k) { p.open = true; p.scrollIntoView({ block: "start", behavior: "smooth" }); } else if (++n < 25) setTimeout(tick, 200); }; setTimeout(tick, 300); };
+  $("#epAskEps").onclick = () => { dlg.close(); const [t, id] = k.split(":"); openDetail(t, Number(id)); let n = 0; const tick = () => { const p = $("#dProg"); if (p && detailKey === k) { dTabAuf(p); p.open = true; p.scrollIntoView({ block: "start", behavior: "smooth" }); } else if (++n < 25) setTimeout(tick, 200); }; setTimeout(tick, 300); };
   dlg.showModal();
 }
 function markSeenQuick(it, d, late = false) {   // late: aus einer Liste übernommen → „nachgetragen“ statt „heute“
@@ -6063,7 +6116,7 @@ function applyLs(inner) {
     c.hidden = !ok; tot++; if (ok) n++;
   });
   const nb = g.querySelector(":scope > .nextbar"); if (nb) nb.hidden = !!q;
-  g.querySelector(":scope > .lsleer")?.remove(); if (q && !n && tot) { const x = document.createElement("div"); x.className = "lsleer"; x.innerHTML = `<p>Kein Treffer für „${esc(state.lsq.trim())}“ ${v === "seen" ? "unter Gesehen" : "auf der Merkliste"}${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.</p><button class="small on" data-leer="such">🔍 Überall suchen</button>`; g.appendChild(x); }
+  g.querySelector(":scope > .lsleer")?.remove(); if (q && !n && tot) { const x = document.createElement("div"); x.className = "lsleer"; x.innerHTML = leerHTML("lupe", `Kein Treffer für „${state.lsq.trim()}“ ${v === "seen" ? "unter Gesehen" : "auf der Merkliste"}${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.`, ["such", "🔍 Überall suchen"]); g.appendChild(x); }
   $("#lsN").textContent = q ? `${n} / ${tot}` : "";
   g.classList.toggle("tools", !!state.tools);
   g.querySelectorAll(".card .tq").forEach(b => b.remove());
@@ -6436,8 +6489,8 @@ function renderCardList() {
     setStatus(`▦ ${plural(arr.length, "Karte", "Karten")} als Wand${q ? ` für „${cardQ.trim()}“` : ""}`); return;
   }
   if (!list.length) {
-    g.innerHTML = q && all.length ? `<div class="help">Keine Karte zu „${esc(cardQ)}“.</div>` : `<div class="help">Noch keine Karten. Markiere Titel als 👁 gesehen oder hake Folgen ab – dann tauchen hier die Hauptrollen auf.</div>`;
-    setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy ? "🃏 Lese deine Titel …" : "🃏 Noch keine Karten"); cardFoldBtn(); return;
+    g.innerHTML = q && all.length ? leerHTML("lupe", `Keine Karte zu „${cardQ.trim()}“.`, ["cq", "Alle Karten zeigen"]) : cardBusy && cardSources().length ? "" : leerHTML("karte", "Noch keine Karten. Zu jedem gesehenen Titel tauchen hier die Hauptrollen auf.", ["add", "Gesehenes nachtragen"]);
+    setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy && cardSources().length ? "🃏 Lese deine Titel …" : ""); cardFoldBtn(); return;
   }
   const byPid = new Map(); for (const c of list) { if (!byPid.has(c.pid)) byPid.set(c.pid, []); byPid.get(c.pid).push(c); }
   if (so === "person" || so === "faces" || cardOpt.miss) {
@@ -7188,8 +7241,9 @@ function rerenderDetail() {
   const keep = {
     sum: $("#dSeasons summary")?.textContent, body: $("#dSeasonBody")?.innerHTML, pick: $("#dSeasonPick")?.innerHTML, open: $("#dSeasons")?.open,
     ratings: $("#dRatings")?.innerHTML, scroll: $("#detailBody").scrollTop, prog: $("#dProg")?.open,
-    ov: $("#dOv") && !$("#dOv").classList.contains("clamp"), gm: !!$("#gmixBox")?.innerHTML,
+    ov: $("#dOv") && !$("#dOv").classList.contains("clamp"), gm: !!$("#gmixBox")?.innerHTML, mh: $("#dPanes")?.style.minHeight,
   };
+  if (dTabAn?.k !== k) { const t = $("#dTabs .an")?.dataset.dtab; if (t) dTabAn = { k, t }; }
   renderDetail(type, detailCache.get(k), providerCache.get(k));
   if (keep.sum && $("#dSeasons")) {
     $("#dSeasons summary").textContent = keep.sum; $("#dSeasonBody").innerHTML = keep.body; $("#dSeasons").open = keep.open;
@@ -7199,6 +7253,7 @@ function rerenderDetail() {
   if (keep.prog && $("#dProg")) $("#dProg").open = true;
   if (keep.ov && !$("#dOvMore")?.hidden) ovToggle();
   if (keep.gm) renderGmix();
+  if (keep.mh) $("#dPanes").style.minHeight = keep.mh;
   $("#detailBody").scrollTop = keep.scroll;
 }
 $("#detail").addEventListener("close", () => {
@@ -8697,11 +8752,11 @@ async function loadPeople() {
     if (run !== state.run) return;
     const list = r.results.filter(p => !p.adult && (q || (p.profile_path && ["Acting", "Directing"].includes(p.known_for_department) && Math.max(0, ...(p.known_for || []).map(k => k.vote_count || 0)) >= 200)));
     list.forEach(p => { if (!p.profile_path) pgenTop(p.id, p.known_for || []); });
-    html += `<div class="block"><h3>${q ? "Treffer" : "🔥 Diese Woche angesagt"}</h3>${list.length
+    html += `<div class="block">${q && !list.length ? "" : `<h3>${q ? "Treffer" : "🔥 Diese Woche angesagt"}</h3>`}${list.length
       ? `<div class="people">${list.map(p => personTile({ id: p.id, name: p.name, profile_path: p.profile_path, role: knownFor(p) })).join("")}</div>`
-      : "<div class='help'>Niemand gefunden.</div>"}</div>`;
+      : leerHTML("rahmen", q ? `Niemand zu „${q}“ gefunden.` : "Gerade niemand zu sehen.", ...(q ? [["pq", "Suche leeren"]] : []))}</div>`;
     $("#grid").innerHTML = html;
-    setStatus(q ? `${list.length} Personen für „${q}“` : "Person antippen für Infos und Titel – dort kannst du ihr auch folgen.");
+    setStatus(q ? list.length ? `${plural(list.length, "Person", "Personen")} für „${q}“` : "" : "Person antippen für Infos und Titel – dort kannst du ihr auch folgen.");
   } catch (e) { if (run === state.run) setStatus(errorText(e), true); }
 }
 let peopleTimer;
@@ -8998,6 +9053,7 @@ async function openCalendar() {
   $("#calList").innerHTML = "<div class='help'>Lade Termine …</div>";
   renderCalendar(await calAutoEntries());
 }
+const calNaechster = () => { const h = today(), m = isoD(calMonth).slice(0, 7); return ($("#calDlg")._all || []).find(e => e.date >= h && e.date.slice(0, 7) !== m); };
 function renderCalendar(auto) {
   const all = [...auto, ...calEntries].sort((a, b) => a.date.localeCompare(b.date));
   $("#calDlg")._all = all;
@@ -9019,7 +9075,7 @@ function renderCalendar(auto) {
       ${e.poster ? `<img src="${IMG}${imgSz("w92")}${esc(e.poster)}" alt="">` : `<span class="ph"></span>`}
       <span><b>${esc(e.title || "")}</b><br><span class="note">${esc(e.note || "")}${e.auto ? "" : " · eigener Termin"}</span></span>
       ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`).join("")
-    : "<div class='help'>Keine Termine in diesem Monat. Eigene Termine: im Titel auf die Filmklappe tippen.</div>";
+    : leerHTML("klappe", "Keine Termine in diesem Monat. Eigene legst du im Titel mit der Filmklappe an.", calNaechster() ? ["cal", "Zum nächsten Termin"] : ["disc", "Titel entdecken"]);
 }
 $("#calToday").addEventListener("click", () => { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); });
 // Tag mit Terminen antippen → Einträge in der Liste darunter hervorheben (anderer Monat: dorthin blättern)
@@ -9078,7 +9134,7 @@ function renderNews() {
   $("#newsList").innerHTML = news.length ? news.map(n => `<div class="news${n.read ? "" : " unread"}" data-kind="${esc(n.kind)}" data-type="${esc(n.type)}" data-id="${n.id}">
       ${n.poster ? `<img src="${IMG}${imgSz("w92")}${esc(n.poster)}" alt="">` : ""}
       <div><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="when">${new Date(n.at).toLocaleDateString("de-DE")}</div></div></div>`).join("")
-    : "<div class='help'>Noch nichts Neues. Folge Personen oder Studios (👤 bzw. 🏢), hake bei Serien Folgen ab oder merke dir Titel – dann melde ich hier, wenn sich etwas tut.</div>";
+    : leerHTML("mond", "Noch nichts Neues. Folge Personen, hake Folgen ab oder merk dir Titel, dann melde ich mich hier.", ["leute", "Personen entdecken"]);
 }
 $("#btnNews").addEventListener("click", () => {
   bellRun(0);
@@ -9098,7 +9154,7 @@ $("#newsList").addEventListener("click", e => {
   const n = e.target.closest(".news"); if (!n) return;
   $("#newsDlg").close();
   if (n.dataset.kind === "backup") { openSettings("#secBackup"); return; }
-  openDetail(n.dataset.type, Number(n.dataset.id));
+  if (["ep", "staf"].includes(n.dataset.kind)) openStaffeln(Number(n.dataset.id)); else openDetail(n.dataset.type, Number(n.dataset.id));
 });
 const creditOk = r => (r.media_type === "movie" || r.media_type === "tv")
   && !(r.genre_ids || []).some(g => g === 10767 || g === 10763)
@@ -9213,7 +9269,7 @@ if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message",
 const stafText = x => x.neu && !x.neu.ok && x.neu.wo.length ? `<b class="ja">🎉 Staffel ${x.neu.s} online bei ${esc(x.neu.wo.join(", "))}</b>${x.neu.mine ? "" : " · hast du gerade nicht"}` : x.offen && x.offen > (x.s || 0) ? `Staffel ${x.offen} ist gestartet, hier noch bei keinem Dienst` : x.nx ? `Staffel ${x.nx.s} ${x.nx.d ? "ab " + fmtDate(x.nx.d) : "angekündigt, noch ohne Datum"}` : x.s == null ? "wird geprüft …" : `${x.ende ? "Beendet" : "Aktuell"} mit Staffel ${x.s}${x.wo?.length ? " · " + esc(x.wo.join(", ")) : ""}`;
 function stafMal() {
   const rang = x => x.neu && !x.neu.ok ? "0" : x.nx?.d ? "1" + x.nx.d : x.offen ? "2" : x.nx ? "3" : x.ende ? "5" : "4", l = stafKeys().map(k => [k, staf[k] || stafRec(k)]).sort((a, b) => rang(a[1]).localeCompare(rang(b[1])) || a[1].title.localeCompare(b[1].title, "de"));
-  $("#stafList").innerHTML = l.length ? l.map(([k, x]) => `<div class="stz"><button data-stt="${x.id}">${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : "<i></i>"}<span><b>${esc(x.title)}</b><small>${stafText(x)}</small>${(t => t ? `<small>⏱ ${t.replace(/^.*? · /, "")}</small>` : "")(aufPlan(k, detailCache.get(k)))}</span></button><button class="small" data-stx="${esc(k)}" aria-label="${esc(x.title)} nicht mehr erinnern">✕</button></div>`).join("") : `<p class="help">Noch keine Serie dabei. Öffne eine Serie und tippe auf „☆ An neue Staffel erinnern“, oder mach sie mit langem Drücken zum ❤ Liebling.</p>`;
+  $("#stafList").innerHTML = l.length ? l.map(([k, x]) => `<div class="stz"><button data-stt="${x.id}">${x.poster ? `<img src="${IMG}${imgSz("w92")}${esc(x.poster)}" alt="">` : "<i></i>"}<span><b>${esc(x.title)}</b><small>${stafText(x)}</small>${(t => t ? `<small>⏱ ${t.replace(/^.*? · /, "")}</small>` : "")(aufPlan(k, detailCache.get(k)))}</span></button><button class="small" data-stx="${esc(k)}" aria-label="${esc(x.title)} nicht mehr erinnern">✕</button></div>`).join("") : leerHTML("tv", "Noch keine Serie dabei. Öffne eine und tippe auf „☆ An neue Staffel erinnern“.", ["serie", "Serien entdecken"]);
 }
 function stafAuf() { stafMal(); $("#hgWeg").textContent = hgAn() ? "🌙 Erinnert auch, wenn die App zu ist: an" : "🌙 Auch erinnern, wenn die App zu ist: aus"; $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); else { const l = stafKeys().filter(k => progress[k] && staf[k]?.nx?.d && !detailCache.has(k)); if (l.length) pool(l, 3, k => titleDetails("tv", Number(k.split(":")[1])).catch(() => {})).then(() => { if ($("#stafDlg").open) stafMal(); }); } }
 function stafWeg(k) { const alt = staf[k] && { ...staf[k] }; if (favs[k]) staf[k] = { ...stafRec(k), aus: 1 }; else delete staf[k]; stafSave(); return () => { if (alt) staf[k] = alt; else delete staf[k]; stafSave(); if ($("#stafDlg").open) stafMal(); if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k); }; }
@@ -9221,7 +9277,7 @@ async function stafSchalt(k, it) {
   if (stafAn(k)) toastUndo("Keine Erinnerung mehr an neue Staffeln", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); toast("⭐ Du wirst an neue Staffeln erinnert"); stafEine(k).then(stafSave).catch(() => {}); }
   if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k);
 }
-$("#stafList").addEventListener("click", e => { const x = e.target.closest("[data-stx]"), t = e.target.closest("[data-stt]"); if (x) { const n = staf[x.dataset.stx]?.title; const z = stafWeg(x.dataset.stx); stafMal(); toastUndo(`Keine Erinnerung mehr an ${n || "die Serie"}`, z); } else if (t) { stafOk("tv:" + t.dataset.stt); openDetail("tv", Number(t.dataset.stt)); } });
+$("#stafList").addEventListener("click", e => { const x = e.target.closest("[data-stx]"), t = e.target.closest("[data-stt]"); if (x) { const n = staf[x.dataset.stx]?.title; const z = stafWeg(x.dataset.stx); stafMal(); toastUndo(`Keine Erinnerung mehr an ${n || "die Serie"}`, z); } else if (t) { stafOk("tv:" + t.dataset.stt); openStaffeln(Number(t.dataset.stt)); } });
 function stafOk(k) { if (staf[k]?.neu && !staf[k].neu.ok) { staf[k].neu.ok = 1; stafSave(); } }
 // Erinnerung am unteren Rand: bleibt, bis du sie erledigst, „später“ = 3 Tage Ruhe
 let stafJetzt = "";
@@ -9229,12 +9285,12 @@ function stafNag() {
   if (state.opts.notify.staf === false || window.DEMO && window !== window.top) return; const k = stafKeys().find(k => staf[k]?.neu && !staf[k].neu.ok && Date.now() > (staf[k].neu.ruhe || 0)); stafJetzt = k || ""; $("#stNag").hidden = !k || !$("#bkNag").hidden; if (!k) return;
   const x = staf[k]; $("#stNagT").innerHTML = !x.neu.wo.length ? `🎬 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist gestartet, hier aber noch bei keinem Dienst. Ich melde mich, sobald sie online ist.` : `🎉 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist online bei ${esc(x.neu.wo.join(", "))}.${x.neu.mine ? "" : " Den Dienst hast du gerade nicht."}`;
 }
-$("#stNag").addEventListener("click", e => { const a = e.target.closest("[data-stn]")?.dataset.stn, k = stafJetzt; if (!a || !staf[k]) return; if (a === "spaeter") { staf[k].neu.ruhe = Date.now() + 3 * 864e5; stafSave(); } else stafOk(k); stafNag(); if (a === "go") openDetail("tv", staf[k].id); });
+$("#stNag").addEventListener("click", e => { const a = e.target.closest("[data-stn]")?.dataset.stn, k = stafJetzt; if (!a || !staf[k]) return; if (a === "spaeter") { staf[k].neu.ruhe = Date.now() + 3 * 864e5; stafSave(); } else stafOk(k); stafNag(); if (a === "go") openStaffeln(staf[k].id); });
 // ===== v4.54: ✂ Kündigungsseiten (offizielle Hilfeseiten, geprüft am 24.12.2026) =====
 const AMZ = "https://www.amazon.de/gp/help/customer/display.html?nodeId=GTJQ7QZY7QL2HK4Y", KUEND = [[/amazon channel/i, AMZ, "läuft über Amazon, dort bei deinen Abos kündigen"], [/^netflix/i, "https://help.netflix.com/de/node/407"], [/^amazon prime video/i, AMZ, "gehört zu Prime, du kündigst also Prime"], [/^disney/i, "https://help.disneyplus.com/de/article/disneyplus-cancel"], [/^apple tv(?! store)/i, "https://support.apple.com/de-de/118428"], [/^(wow$|sky)/i, "https://www.wowtv.de/hilfe/artikel/wow-kuendigen", "nur im Browser, nicht in der App"], [/^paramount/i, "https://support.paramountplus.com/s/article/PI-How-do-I-cancel-my-subscription"], [/^rtl/i, "https://my.plus.rtl.de/mein-paket/vertraege-kuendigen", "direkt zur Kündigung"], [/^crunchyroll/i, "https://help.crunchyroll.com/hc/en-us/articles/46070271612820-How-can-I-cancel-my-Premium-Membership"], [/^(hbo )?max$|^hbo/i, "https://help.hbomax.com/de-de/answer/detail/000002526"], [/^joyn/i, "https://community.joyn.de/dein-joyn-abo-38/wie-kann-ich-joyn-kuendigen-227"], [/^magenta/i, "https://www.telekom.de/hilfe/tv/magenta-tv-streaming/dienst-kuendigen"]];
 function kuendAuf() {
   const l = state.groups.filter(g => g.ids.some(i => state.selected.includes(i)) && !isFreeGroup(g) && !SHOP.test(g.name));
-  $("#kuendList").innerHTML = (l.length ? l.map(g => { const x = KUEND.find(k => k[0].test(g.name)); return `<a class="kuz" target="_blank" rel="noopener" href="${x ? x[1] : sucheUrl(g.name + " Abo kündigen")}">${g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : "<i></i>"}<span><b>${esc(g.name)}</b><small>${x ? x[2] || "offizielle Anleitung" : "keine feste Seite bekannt, öffnet die Websuche"}</small></span><em>↗</em></a>`; }).join("") : `<p class="help">Du hast noch keinen Bezahldienst ausgewählt.</p>`)
+  $("#kuendList").innerHTML = (l.length ? l.map(g => { const x = KUEND.find(k => k[0].test(g.name)); return `<a class="kuz" target="_blank" rel="noopener" href="${x ? x[1] : sucheUrl(g.name + " Abo kündigen")}">${g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="">` : "<i></i>"}<span><b>${esc(g.name)}</b><small>${x ? x[2] || "offizielle Anleitung" : "keine feste Seite bekannt, öffnet die Websuche"}</small></span><em>↗</em></a>`; }).join("") : leerHTML("fernb", "Du hast noch keinen Bezahldienst ausgewählt.", ["dienste", "Dienste wählen"]))
     + `<p class="note">Über Amazon, Apple, Google oder Telekom gebucht? Dann musst du dort kündigen. Danach den Dienst in ⚙ → Meine Dienste abwählen.</p>`; $("#kuendDlg").showModal();
 }
 document.addEventListener("click", e => { if (e.target.closest("[data-kuend]")) kuendAuf(); else if (e.target.closest("[data-staf-auf]")) stafAuf(); else if (e.target.closest("[data-hg-auf]")) openSettings("#secNotify"); });
@@ -9450,7 +9506,7 @@ async function openOpti() {
   $("#optiDlg").showModal();
   const body = $("#optiBody");
   const items = Object.values(watch).filter(w => !seen[keyOf(w.type, w.id)]);
-  if (!items.length) { body.innerHTML = `<p class="help">Deine Merkliste ist leer. Merk dir ein paar Titel mit ☆, dann rechnet der Optimierer aus, welche Dienste sich dafür lohnen.</p>`; return; }
+  if (!items.length) { body.innerHTML = leerHTML("stern", "Deine Merkliste ist leer. Merk dir ein paar Titel mit ☆, dann rechne ich aus, welche Dienste sich lohnen.", ["disc", "Titel entdecken"]); return; }
   body.innerHTML = `<div class="help">Prüfe ${items.length} Titel deiner Merkliste …</div><div class="impbar"><div id="optiProg"></div></div>`;
   let done = 0;
   const infos = await pool(items, 8, async w => { const r = await titleProviders(w.type, w.id); done++; const pr = $("#optiProg"); if (pr) pr.style.width = done / items.length * 100 + "%"; return r; });
@@ -9828,7 +9884,7 @@ function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button cl
 $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
 $("#nmdBox").addEventListener("click", e => { const b = e.target.closest("[data-nmd]"); if (!b) return; buzz(6); const l = state.opts.nmd || [], i = b.dataset.nmd; state.opts.nmd = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; saveOpts(); provDirty = true; nmdSet(); });
-$("#optEntd").addEventListener("change", e => { state.opts.entdZu = !e.target.checked; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
+$("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
 for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
@@ -11730,7 +11786,7 @@ async function ulSeite(id, page) {   // TMDB liefert große Listen seitenweise, 
 }
 async function ulBild(id) { try { const r = await ulSeite(id, 1), x = ulist.find(y => y.id === id); if (!x) return; x.n = r.n; x.p = r.its.map(y => y.poster).filter(Boolean).slice(0, 3); ulSave(); } catch {} }
 function ulShow() {
-  GRID_VIEW = ""; $("#more").hidden = true; setStatus(ulist.length ? "Listen, die andere bei TMDB angelegt haben. Antippen öffnet sie, ★ nimmt sie wieder weg." : "Noch keine Liste gemerkt. In einem Titel ganz unten „🏷 Was kommt darin vor?“ aufklappen und bei „Listen von Nutzern“ eine lange drücken.");
+  GRID_VIEW = ""; $("#more").hidden = true; ulist.length ? setStatus("Listen, die andere bei TMDB angelegt haben. Antippen öffnet sie, ★ nimmt sie wieder weg.") : leer("brett", "Noch keine Liste gemerkt. Im Titel unter 🏷 Inhalt „Was kommt darin vor?“ aufklappen und eine Liste lange drücken.", ["disc", "Titel entdecken"]);
   $("#grid").innerHTML = ulist.length ? `<div class="ulk">${ulist.map(x => `<div class="ulz"><button class="ulo" data-ulo="${x.id}"><span class="ulp">${x.p?.length ? x.p.map(q => `<img src="${IMG}${imgSz("w154")}${esc(q)}" alt="" loading="lazy">`).join("") : "<i>📋</i>"}</span><span><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></span></button><button class="uls" data-uls="${x.id}" aria-label="Nicht mehr merken">★</button></div>`).join("")}</div>` : "";
 }
 const UL = { id: 0, run: 0, page: 0, mine: false, hab: new Set(), g: 0 };
@@ -11961,7 +12017,7 @@ const imKino = d => { const n = d.release_date ? daysUntil(d.release_date) : 1; 
 const geldOben = (type, d) => { const t = type === "movie" && mxOn("mx") && imKino(d) ? geldTxt(d) : ""; return t ? `<div class="geldz" data-help="${esc(GELD_H)}">💰 ${t}</div>` : ""; };
 // ℹ️ Mehr zum Titel (zugeklappt)
 const mxHost = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.hostname.replace(/^www\./, "") : ""; } catch { return ""; } };
-const mxAuf = new Set(), mxFlag = c => /^[A-Z]{2}$/.test(c || "") ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : "🌍";
+const mxAuf = new Set(), mxZu = new Set(), mxFlag = c => /^[A-Z]{2}$/.test(c || "") ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : "🌍";
 function mxHTML(type, d) { return mxOn("mx") ? `<details class="seasons" id="dMx"${mxAuf.has(keyOf(type, d.id)) ? " open" : ""}><summary>ℹ️ Mehr zum Titel<span id="dMxS"></span></summary><div id="dMxB"></div></details>` : ""; }
 function mxInner(k) {
   const m = MX.get(k) || {}, d = detailCache.get(k); if (!d) return ""; const t = d.title || d.name, o = d.original_title || d.original_name, g = k.startsWith("movie:") ? geldTxt(d) : "", h = mxHost(d.homepage || ""), z = [];
@@ -11981,7 +12037,7 @@ async function mxTitel(k) {
     const vorn = ["US", "GB", "FR", "ES", "IT", "NL", "PL", "SE", "DK", "TR"], rg = x => Math.min(...x[0].map(c => { const i = vorn.indexOf(c); return i < 0 ? 99 : i; })); m.ti = [...je.values()].sort((a, b) => rg(a) - rg(b)); m.ti.forEach(x => { x[0] = [...new Set(x[0])].slice(0, 4); });
   } catch { m.ti = "err"; } m.tiL = false; mxPaint(k);
 }
-$("#detail").addEventListener("toggle", e => { if (e.target.id !== "dMx") return; const k = detailKey; if (e.target.open) { mxAuf.add(k); if (!MX.has(k)) MX.set(k, {}); if (MX.get(k).ti === "err") MX.get(k).ti = null; mxPaint(k); mxTitel(k); } else mxAuf.delete(k); }, true);
+$("#detail").addEventListener("toggle", e => { if (e.target.id !== "dMx") return; const k = detailKey; if (e.target.open) { mxAuf.add(k); mxZu.delete(k); if (!MX.has(k)) MX.set(k, {}); if (MX.get(k).ti === "err") MX.get(k).ti = null; mxPaint(k); mxTitel(k); } else if (e.target.isConnected) { mxAuf.delete(k); mxZu.add(k); } }, true);
 $("#detail").addEventListener("click", e => { if (e.target.closest("[data-mxti]")) { MX.get(detailKey).tiAll = true; mxPaint(detailKey); } });
 // 💬 Meinungen von Zuschauern (TMDB), zugeklappt wegen Spoilern
 const revAuf = new Set(), revTxt = s => String(s || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/https?:\S+/g, "").replace(/[*_#>`]{1,3}/g, "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
@@ -11992,7 +12048,7 @@ function revHTML(k, m) {
 $("#detail").addEventListener("toggle", e => { if (e.target.id === "dRevD") e.target.open ? revAuf.add(detailKey) : revAuf.delete(detailKey); }, true);
 function mxPaint(k) {
   if (detailKey !== k || !$("#dVorl")) return; const m = MX.get(k) || {}; $("#dVorl").innerHTML = vorlHTML(k, m.wd); bechPaint(k);
-  $("#dRev").innerHTML = m.rev ? revHTML(k, m) : ""; const s = $("#dMxS"); if (s) { s.innerHTML = m.kino?.length ? ` <span class="note">· ${plural(m.kino.length, "Folge lief", "Folgen liefen")} im Kino</span>` : ""; if ($("#dMx").open) $("#dMxB").innerHTML = mxInner(k); }
+  $("#dRev").innerHTML = m.rev ? revHTML(k, m) : ""; const s = $("#dMxS"); if (s) { s.innerHTML = m.kino?.length ? ` <span class="note">· ${plural(m.kino.length, "Folge lief", "Folgen liefen")} im Kino</span>` : ""; if ($("#dMx").open) $("#dMxB").innerHTML = mxInner(k); } dTabs();
 }
 function mxLoad(type, d) {
   const k = keyOf(type, d.id), m = MX.get(k) || MX.set(k, {}).get(k), ich = () => detailKey === k; if (MX.size > 80) MX.delete(MX.keys().next().value);
@@ -13738,7 +13794,7 @@ async function loadKnown(k) {
   const list = res.filter(Boolean).slice(0, 5);
   const html = list.length ? `<button class="kh small" data-act="known"><i class="eye">👁</i> Kennst du aus … <b>${list.length}</b> <span class="kar">▾</span></button><div class="kl">` + list.map(x => `<button class="kp" data-act="kperson" data-pid="${x.p.id}"><b>${esc(x.p.name)}</b> <span>${x.hits.slice(0, 2).map(h => esc(h.title) + roleTxt(h)).join(", ")}${x.hits.length > 2 ? ` +${x.hits.length - 2}` : ""}</span></button>`).join("") + `</div>` : "";
   knownCache.set(k, html);
-  if (detailKey === k && $("#dKnown")) $("#dKnown").innerHTML = html;
+  if (detailKey === k && $("#dKnown")) { $("#dKnown").innerHTML = html; dTabs(); }
 }
 
 // ===== v3.3: Genre-DNA auf den Postern =====
@@ -17273,15 +17329,17 @@ function allAtGlanceHTML() {
       R("📚 Bücherwand", "Merkliste oder Gesehen → 🖼 → 📚: die Vorlagen zu deinen Titeln, antippen zeigt Suche, Wikipedia und Reihe"))}
     ${G("🎬 Titel-Fenster",
       R("📌 Angepinnte Studios", "stehen als Schild unter dem Poster. Anpinnen: 🏢 Studios, Kachel lange drücken · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "studio"),
-      R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Knöpfe unter der Beschreibung"),
-      R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien, unter der Beschreibung – 📺 auch bei Filmreihen"),
-      R("📚 Filmreihe · 👁 Kennst du aus …", "unter der Beschreibung"),
-      R("🏷 Was kommt darin vor?", "ganz unten aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("🗂 Vier Reiter", "unter den Diensten: 🧭 Entdecken, 📚 Reihe oder 📺 Staffeln, 🏷 Inhalt, ℹ️ Mehr. Dein Reiter wird gemerkt, angefangene Serien starten bei Staffeln"),
+      R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Reiter 🧭 Entdecken"),
+      R("👁 Kennst du aus … · 🎞 Ähnliche Titel", "Reiter 🧭 Entdecken"),
+      R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien im Reiter 🧭 Entdecken, 📺 auch bei Filmreihen im Reiter 📚 Reihe"),
+      R("📚 Filmreihe", "Reiter 📚 Reihe: alle Teile der Reihe nach"),
+      R("🏷 Was kommt darin vor?", "Reiter 🏷 Inhalt, aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
-      R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
+      R("🎵 Soundtrack reinhören", "Reiter 🏷 Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
       R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
-      R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und unter den Diensten – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
-      R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "weit unten zum Aufklappen – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset"),
+      R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter 🏷 Inhalt – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "Reiter 🏷 Inhalt und ℹ️ Mehr – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset"),
       R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"))}
@@ -17616,7 +17674,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optEntd").checked = !state.opts.entdZu; $("#optPName").value = pNam(); $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
@@ -17732,7 +17790,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat stPin bech vorl buchwand entdZu suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat stPin bech vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["sb_providers", "sb_hiddencats", "sb_catorder", "sb_catemoji"];
 const SU = { l: store.get("sb_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -17923,7 +17981,7 @@ function einTun() {
     if (EIN.m) { if (appMode() === "mine") state.opts.optsMine = modeNow(); const o = modeOf(EIN.m); if (EIN.m === "easy") { for (const w of W) (EIN_B[w] || []).forEach(b => { o.btns[b] = true; }); if (W.has("spiel")) MODE_ON.forEach(k => { o[k] = true; }); } modePut(o); }
     if (EIN.m) state.opts.einM = EIN.m;
     if (EIN.z) { state.opts.catEmoji = EIN.z === "emo"; state.opts.tidy = EIN.z === "wort"; $("#catEmoji").checked = state.opts.catEmoji; $("#optTidy").checked = tidy(); renderMode(); }
-    if (W.has("find")) { state.opts.glade = "off"; state.opts.entdZu = true; }   // schnell ans Ziel: kein Startbild, „Weiter entdecken“ zugeklappt
+    if (W.has("find")) { state.opts.glade = "off"; }   // schnell ans Ziel: kein Startbild
     if (W.has("serie")) { state.opts.notify = { ...state.opts.notify, ep: true, staf: true }; state.opts.nxHomeOpen = true; }
     state.opts.ein = [...W]; saveOpts();
   } finally { SU.busy = false; }
@@ -18019,7 +18077,7 @@ function woTake() {
 }
 function woHin(o) {
   let stop = false; const t0 = Date.now(), run = state.run; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, () => { stop = true; }, { once: true, capture: true }));
-  const m = /^(movie|tv):(\d+)$/.exec(o.k || ""); if (m && localStorage.getItem("sb_lastver") === VERSION && !topDialog()) { openDetail(m[1], +m[2]); trailRest({ d: "detail", k: "t:" + o.k, sc: { y: o.dy, o: [] } }); }
+  const m = /^(movie|tv):(\d+)$/.exec(o.k || ""); if (m && localStorage.getItem("sb_lastver") === VERSION && !topDialog()) { openDetail(m[1], +m[2]); trailRest({ d: "detail", k: "t:" + o.k, sc: { y: o.dy, o: [], t: o.dt } }); }
   if (o.y < 80) return; const tick = () => { if (stop && !m || Date.now() - t0 > 7000 || state.view !== o.v) return; const max = document.documentElement.scrollHeight - innerHeight; if (scrollY < o.y - 2) scrollTo({ top: Math.min(o.y, max), behavior: "instant" }); if (max < o.y || state.loading) setTimeout(tick, 150); }; setTimeout(tick, 200);
 }
 function runShortcut() {
@@ -18058,7 +18116,7 @@ function runShortcut() {
 })();
 let hidAt = 0;
 // Android beendet Apps im Hintergrund: innerhalb von 30 Minuten geht es an derselben Stelle weiter
-const woSave = () => { if (!getKey() || !state.selected?.length) return; const D = topDialog(); stPut("sb_wo", JSON.stringify({ t: Date.now(), v: state.view, m: state.more, c: !!state.pcards, r: !!state.proom, y: Math.round(scrollY), k: D?.id === "detail" ? detailKey : null, dy: D?.id === "detail" ? Math.round($("#detailBody").scrollTop) : 0 })); };
+const woSave = () => { if (!getKey() || !state.selected?.length) return; const D = topDialog(); stPut("sb_wo", JSON.stringify({ t: Date.now(), v: state.view, m: state.more, c: !!state.pcards, r: !!state.proom, y: Math.round(scrollY), k: D?.id === "detail" ? detailKey : null, dy: D?.id === "detail" ? Math.round($("#detailBody").scrollTop) : 0, dt: D?.id === "detail" ? $("#dTabs .an")?.dataset.dtab : undefined })); };
 addEventListener("pagehide", woSave); document.addEventListener("visibilitychange", () => { if (document.hidden) woSave(); });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") { hidAt = Date.now(); hgStell().catch(() => {}); return; } checkNews();
