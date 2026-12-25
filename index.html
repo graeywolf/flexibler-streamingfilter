@@ -43,7 +43,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   button.small { padding: 4px 10px; font-size: 13px; }
   button.inc { background: rgba(91,210,138,.18); border-color: var(--good); color: var(--good); font-weight: 600; }
   button.exc { background: rgba(255,107,107,.15); border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
-  select, input[type=text], input[type=password], input[type=search], input[type=date], textarea {
+  select, input[type=text], input[type=password], input[type=search], input[type=date], input[type=number], textarea {
     font: inherit; font-size: 14px; color: inherit; background: var(--card); border: 1px solid var(--line);
     border-radius: 8px; padding: 6px 8px; min-width: 0; }
   input[type=date] { color-scheme: dark; }
@@ -1149,6 +1149,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #nav .row2[hidden] { display: none; }
   /* Platz für die größere Tippfläche (4px oben und unten), sonst verrutschen die Leisten senkrecht und schneiden Knöpfe ab */
   #tabs, #cats, #nav .row2, #ctlDiscover .filters.nowrap, #ctlMore .filters.nowrap { padding-block: 4px; margin-block: -4px; overflow-y: hidden; }
+  .einpv { display: flex; gap: 5px; margin: 7px 0 5px; } .einpv i { font-style: normal; font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; background: var(--bg); } .einlang { border-style: dashed !important; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2030,9 +2031,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <summary>🗑 Löschen</summary>
       <label class="tog" data-help="Vor dem Löschen einer Liste, eines Haufens, eines Decks oder einer Kategorie steht erst da, was noch drin ist."><input type="checkbox" id="optDelWarn"> ⚠️ Beim Löschen warnen, wenn noch etwas drin ist</label>
     </details>
-    <details class="sset" id="secTidy"><summary>🧭 Übersichtlich-Modus</summary>
-      <label class="tog"><input type="checkbox" id="optTidy"> Übersichtlich-Modus <span class="note">(Standard: aus)</span></label>
-      <div data-ii class="help" data-ex="set">An: 🔥/🎬/🏢, 👤/🃏/🏆 und die Statistik bekommen eine Leiste zum Umschalten. Aus: Reiter nochmal antippen schaltet weiter.</div>
+    <details class="sset" id="secTidy"><summary>🧭 Namen unter den Emoji-Reitern</summary>
+      <label class="tog"><input type="checkbox" id="optTidy"> 🧭 Leiste mit Namen zeigen: 🔥 Trends · 🎬 Kino · 🏢 Studios</label>
+      <div data-ii class="help" data-ex="set">An: Unter 🔥/🎬/🏢 und 👤/🃏/🏆 stehen die Namen zum Antippen, die Statistik bekommt oben Sprungknöpfe. Aus: Reiter nochmal antippen schaltet weiter. Hieß früher Übersichtlich-Modus.</div>
     </details>
     </details>
     <details class="sgrp" id="grpNote"><summary><span>🔔 Hinweise<small>Benachrichtigungen, Erklärtexte</small></span></summary>
@@ -2881,6 +2882,9 @@ function ansagen() {   // Vorlese-Hilfe: Meldung in eine unsichtbare Zeile im ob
   ansT = setTimeout(() => { a.textContent = $("#toast").textContent.replace(/[\p{Extended_Pictographic}\uFE0F↶]/gu, "").replace(/\s+/g, " ").trim(); }, 180);
 }
 function dlgName(d) { const NM = { gallery: "Bilder", gladeDlg: "Startbild", hubDlg: "Schnellauswahl", packDlg: "Kartenpäckchen", storyDlg: "Dein Jahr", cardDlg: "Sammelkarte", endDlg: "Abspann", crawlDlg: "Vorspann" }, t = d.querySelector("h2, h3")?.textContent.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").replace(/\s+/g, " ").trim(); d.setAttribute("aria-label", (NM[d.id] || t || "Fenster").slice(0, 90)); }
+const toastDa = () => { const t = $("#toast"); return toastTop ? t.matches(":popover-open") : !t.hidden; };
+const sternWeg = () => { const t = $("#toast"); if (/jetzt Sterne vergeben$/.test(t.textContent) && !t._undo) { clearTimeout(toastTimer); hideToast(); } };   // „jetzt Sterne vergeben“ ist nach dem Bewerten oder Schließen überholt
+$("#detail").addEventListener("close", () => sternWeg());
 function fadeToast() {   // von selbst weg: kurz absinken, dann schließen
   const t = $("#toast"); if (!fxOn("msg")) { hideToast(); return; }
   t.animate([{ translate: "0 0", scale: 1, opacity: 1 }, { translate: "0 24px", scale: .94, opacity: 0 }], { duration: 210, easing: "ease-in", fill: "forwards" }); toastTimer = setTimeout(hideToast, 200);
@@ -3321,7 +3325,8 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["ephm", "🟩 Folgen-Heatmap", '#detail [data-act="ephm"]', 1], ["epcurve", "📈 Serien-Kurve", '#detail [data-act="epcurve"], #epDlg .epsw', 0], ["snet", "🕸 Serien-Netz", '#detail [data-act="snet"]', 1], ["who", "📺 Wer ist wann dabei?", '#detail [data-act="who"]', 1], ["recs", "Ähnliche Titel", '#detail [data-act="recs"]', 1],
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
-function applyBtns() { let el = document.getElementById("btnHide"); if (!el) { el = document.createElement("style"); el.id = "btnHide"; document.head.append(el); } const off = BTNS.filter(b => !btnOn(b)); el.textContent = off.length ? off.map(b => b[2]).join(", ") + " { display: none !important; }" : ""; }
+const entdLeer = () => { const e = $("#dEntd"); if (e) e.hidden = ![...e.querySelectorAll("button")].some(b => getComputedStyle(b).display !== "none"); };   // alle Knöpfe ausgeblendet → Kasten weg
+function applyBtns() { setTimeout(entdLeer, 0); let el = document.getElementById("btnHide"); if (!el) { el = document.createElement("style"); el.id = "btnHide"; document.head.append(el); } const off = BTNS.filter(b => !btnOn(b)); el.textContent = off.length ? off.map(b => b[2]).join(", ") + " { display: none !important; }" : ""; }
 let bellN = null;
 const TICK = `<svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l5 5 9-11" pathLength="1"/></svg>`;
 // Kleine Filmklappe mit dem heutigen Tag als Kalender-Symbol
@@ -3561,6 +3566,9 @@ const namesOf = (ids, max = Infinity) => {   // max: nur für kurze Hinweise kü
   const all = [...n, ...tail];
   return (all.length > max ? [...all.slice(0, max - 1), `+${all.length - max + 1} weitere`] : all).join(", ");
 };
+// Statuszeile: bis zwei Dienste mit Namen, sonst nur die Zahl. Antippen nennt sie
+const aufN = ids => { const n = namesOf(ids).split(", ").length; return n > 2 ? `auf ${n} Diensten` : "auf " + namesOf(ids); };
+$("#status").addEventListener("click", e => { if (e.target.closest("button, a") || !/auf \d+ Diensten/.test($("#status").textContent)) return; buzz(8); toast("📺 " + namesOf(activeProviders()), $("#status")); });
 // „HBO Max Amazon Channel“ fällt weg, wenn „HBO Max“ schon dabei ist
 const CH = /\s+(amazon|apple tv)\s+channel$/i;
 const uniqGroups = (ids, ctx = ids) => {
@@ -3915,7 +3923,7 @@ function posterHint(type, d) {
       const n = daysUntil(ne.air_date);
       if (n >= 0 && n <= 30) {
         const w = n === 0 ? "heute" : n === 1 ? "morgen" : `in ${n} T.`;
-        return { text: ne.episode_number === 1 ? `Staffel ${ne.season_number} ${w}` : `Neue Folge ${w}` };
+        return { text: ne.episode_number === 1 ? `Staffel ${ne.season_number} ${w}` : `Neue Folge ${w}`, kurz: ne.episode_number === 1 ? `Staffel ${ne.season_number} ${w}` : `Folge ${w}` };
       }
     }
     if (le?.air_date) {
@@ -3994,7 +4002,7 @@ function cardHTML(it, info, extra = "") {
         ${it.poster ? "" : `<div class="noimg">${esc(it.title)}</div>`}
         ${it.votes ? `<span class="rating${it.vote >= 8.5 && it.votes >= 500 && (fx("top9") || kidT(it.genres)) ? " top" : ""}">★ ${dez(it.vote)}</span>` : ""}
         <div class="badges">${badgesHTML(k)}</div>
-        ${hint ? `<div class="ribbon${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
+        ${hint ? `<div class="ribbon${hint.good ? " good" : ""}">${esc(hint.kurz || hint.text)}</div>` : ""}
         ${dnaHTML(it)}${ampKachel(it)}
       </div>
       <div class="meta">
@@ -4059,7 +4067,7 @@ function loadDiscover(reset) {
       return whyNot(it, info, provIds);
     },
     () => {
-      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + namesOf(provIds, 5)}${nmdTxt()}`;
+      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : aufN(provIds)}${nmdTxt()}`;
       if (!state.shown) s = "Nichts gefunden. " + s;
       setStatus(s + reasonsText(), false, rbHint(provIds));
     });
@@ -5059,7 +5067,7 @@ function heatmapHTML() {
   }
   return `<div class="panel"><h3>📔 Dein Seh-Jahr</h3>
     <div class="hmwrap"><div class="hmmonths">${monthsRow.join("")}</div><div class="hmgrid">${cells.join("")}</div></div>
-    <div class="hmleg"><span>${active} aktive Tage · längste Serie ${best} Tage am Stück</span><span>weniger <i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i> mehr</span></div></div>`;
+    <div class="hmleg"><span>${plural(active, "aktiver Tag", "aktive Tage")} · längste Serie ${plural(best, "Tag", "Tage am Stück")}</span><span>weniger <i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i> mehr</span></div></div>`;
 }
 document.addEventListener("click", e => {
   const c = e.target.closest("[data-hm]"); if (!c) return;
@@ -5380,6 +5388,7 @@ function renderDetail(type, d, prov) {
       ${ftHTML(keyOf(type, d.id))}
     </div>`;
   if (keepHero) $("#detailBody > .dtop").insertAdjacentElement("afterend", keepHero);
+  entdLeer();
   const nt = $("#detailBody .pthumb"); if (nt && keepThumb && keepThumb.src === nt.src) { keepThumb.title = nt.title; nt.replaceWith(keepThumb); }
   renderHero(heroPaths); gfxHero(k, d.genres); mxPaint(k);
   const ov = $("#dOv"); if (ov && ov.scrollHeight > ov.clientHeight + 2) { $("#dOvMore").hidden = false; ov.classList.add("can"); }
@@ -5577,7 +5586,8 @@ $("#detail").addEventListener("click", e => {
         seen[k] = { ...record(it), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(it.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
         const alt = goneTake(k), mw = !!watch[k]; if (alt) Object.assign(seen[k], alt); if (it.type === "movie" && (!alt || istHeute(alt.seenAt))) logDiary(k);
         delete watch[k]; saveWatch();
-        const wt = mw ? " und von der Merkliste genommen" : ""; setTimeout(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); }, 0);
+        const wt = mw ? " und von der Merkliste genommen" : ""; const nach = f => { const q = $("#epAskDlg"); if (q.open) q.addEventListener("close", () => setTimeout(() => { if (!toastDa() && detailKey === k && $("#detail").open) f(); }, 60), { once: true }); else f(); };   // bei Serien erst nach „Alles gesehen?“
+        setTimeout(() => nach(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); }), 0);
       }
       saveSeen(); dirty = true; refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
       if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
@@ -7163,7 +7173,7 @@ function rateFromStar(span) {
   const box = span.closest(".stars");
   const k = box.dataset.k, v = Number(span.dataset.v);
   if (!seen[k]) return; const r0 = seen[k].rating || 0;
-  seen[k].rating = seen[k].rating === v ? 0 : v;
+  seen[k].rating = seen[k].rating === v ? 0 : v; sternWeg();
   saveSeen(); if (r0) toastUndo(seen[k].rating ? `${"★".repeat(r0)} → ${"★".repeat(seen[k].rating)}` : `${"★".repeat(r0)} entfernt`, () => { if (!seen[k]) return; seen[k].rating = r0; saveSeen(); $$(`.stars[data-k="${CSS.escape(k)}"] span`).forEach(x => x.classList.toggle("f", Number(x.dataset.v) <= r0)); });
   box.querySelectorAll("span").forEach(s => { const v = Number(s.dataset.v); s.classList.toggle("f", v <= seen[k].rating); s.tabIndex = v === (seen[k].rating || 1) ? 0 : -1; }); box.setAttribute("aria-label", sternText(seen[k].rating));
   box.querySelectorAll("span").forEach(s => s.getAnimations().forEach(x => x.cancel()));   // schnelles Umentscheiden: nichts läuft nach
@@ -8070,7 +8080,7 @@ function renderNav() {
   $("#nav .row2").hidden = v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio));
   const st = $("#subTabs"), subOn = tidy() && (v === "more" || v === "people");
   st.hidden = !subOn;
-  if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios &amp; Sender" }[m]}</button>`).join("")
+  if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios" }[m]}</button>`).join("")
     : [["p", "👤 Personen"], ["c", "🃏 Karten"], ["r", "🏆 Erfolge"]].map(([m, t]) => `<button data-sub="${m}" class="${pMode() === m ? "on" : ""}">${t}</button>`).join("");
   $("#tabMore").innerHTML = ["trend", "kino", "studio"].map(m => `<span class="mo${v === "more" && state.more === m ? " on" : ""}">${MORE_EMO[m]}</span>`).join('<span class="sl">/</span>');
   $("#tabMore").setAttribute("aria-label", "Trends, Kino, Studios" + (v === "more" ? ". Offen: " + { trend: "Trends", kino: "Kino", studio: "Studios" }[state.more] : "")); $("#tabPeople").setAttribute("aria-label", "Personen, Karten, Erfolge" + (v === "people" ? ". Offen: " + { p: "Personen", c: "Karten", r: "Erfolge" }[pMode()] : ""));
@@ -10551,7 +10561,7 @@ function timelineHTML(items) {
     ${fx("bars") ? `<div class="tlv idle">mit dem Finger drüberfahren</div>` : ""}<div class="tl"><div class="tlbars${fx("bars") ? " bw" : ""}">${bars}</div><div class="tlax">${ax}</div></div>
     <div class="decs">${decs.map(x => `<button class="dec${x === topD ? " top" : ""}${gaps.includes(x) ? " gap" : ""}" data-gap="${x.d}"><b>${x.n}</b>${dn(x.d)}</button>`).join("")}</div>
     <div class="help" data-ex="graph" style="margin-top:8px">Jahrzehnt antippen: Es zoomt auf, darunter kommen Vorschläge daraus.</div>
-    <div class="help" style="margin-top:8px">Am meisten aus den <b>${dnD(topD.d)}</b>${gaps.length ? ` · vergleichsweise wenig aus den <b>${dnD(gapD.d)}</b>` : " · keine großen Lücken 👏"}</div>
+    <div class="help" style="margin-top:8px">Am meisten aus den <b>${dnD(topD.d)}</b>${gaps.length ? ` · vergleichsweise wenig aus den <b>${dnD(gapD.d)}</b>` : cand.some(x => !x.n) ? ` · noch nichts aus den <b>${cand.filter(x => !x.n).slice(-3).map(x => dnD(x.d)).join(", ")}</b>` : " · keine großen Lücken 👏"}</div>
     ${gapD ? `<button class="small gapbtn" data-gap="${gapD.d}">🎞 ${gaps.length ? `Lücke füllen: ${dn(gapD.d)}` : `Mehr aus den ${dnD(gapD.d)}`}</button><div id="gapBox"></div>` : ""}
   </div>`;
 }
@@ -13821,7 +13831,7 @@ function renderFxSub() {
   const isOpen = new Set([...box.querySelectorAll("details[open]")].map(d => d.dataset.fg)), on = f => state.opts["fx_" + f[0]] ?? f[2], lv = n => Object.keys(LAB[n]?.v || {}).length > 1 ? `<span class="labv">${Object.entries(LAB[n].v).map(([k, t]) => `<button class="small${labSel(n) === k ? " on" : ""}" data-lv="${n}|${k}">${t}</button>`).join("")}</span>` : "", row = f => `<label class="tog"><input type="checkbox" data-fx="${f[0]}" ${on(f) ? "checked" : ""}> ${f[1]}</label>${lv(f[0])}`;
   const mov = FX.filter(f => f[3] !== "x"), col = FX.filter(f => f[3] === "x"), n = l => `<span class="note">${l.filter(on).length}/${l.length} an</span>`, G = [["k", "Knöpfe &amp; Menüs"], ["p", "Poster"], ["a", "Ansichten"], ["s", "Sonstiges"]];
   const st = fxStyle(), kd = state.opts.kid || "fam", sg = (d, l, v) => `<div class="segs">${l.map(([k, t]) => `<button class="small${v === k ? " on" : ""}" data-${d}="${k}"${k === "mine" && v !== "mine" && !state.opts.fxMine ? " disabled" : ""}>${t}</button>`).join("")}</div>`;
-  box.innerHTML = `<div class="fxst"><b>🎛 Animations-Stil</b>${sg("fxst", [["clean", "Clean"], ["play", "Verspielt"], ["mine", "Eigene"]], st)}<span class="note">${{ clean: "Ruhig: nur Übergänge, die zeigen, was passiert.", play: "Alles an, wie es gedacht ist.", mine: "Deine eigene Auswahl aus der Liste darunter." }[st]}</span></div>
+  box.innerHTML = `<div class="fxst"><b>🎛 Animations-Stil</b>${sg("fxst", [["clean", "Ruhig"], ["play", "Verspielt"], ["mine", "Eigene"]], st)}<span class="note">${{ clean: "Nur Übergänge, die zeigen, was passiert.", play: "Alles an, wie es gedacht ist.", mine: "Deine eigene Auswahl aus der Liste darunter." }[st]}</span></div>
     <div class="fxst"><b>🧸 Kindermodus</b>${sg("kid", [["off", "aus"], ["fam", "bei Kinder &amp; Familie"], ["on", "immer"]], kd)}<span class="note">${{ off: "Keine Kinder-Animationen.", fam: "Raupe, Rakete und Toastbrot nur bei Familien- und Kindertiteln und in Listen mit diesem Filter.", on: "Raupe, Rakete, Toastbrot und Gesichter überall." }[kd]}${kd === "off" ? "" : " <b>Ändert nur das Aussehen und blendet keine Titel aus.</b>"}</span><button class="small" data-mropen>🎧 Märchen anhören</button> <button class="small" data-kidfsk>${state.opts.fsk === 6 && state.opts.fskMode === "lte" ? "✓ Entdecken zeigt nur bis FSK 6 – aufheben" : "👶 In Entdecken nur bis FSK 6 zeigen"}</button><button class="small" data-ampset>🛡 Inhalts-Ampel für Eltern einstellen</button></div>
     <div class="fxst"><b>🖼 Poster laden</b><div class="plrow">${(u => u ? `<div class="poster" id="plPv" role="button" aria-label="Vorschau abspielen" style="background-image:url('${esc(u)}')"></div>` : "")(plPic())}<div class="segs">${Object.entries(PL).map(([k, t]) => `<button class="small${fx("dev") && (PL[state.opts.pload] ? state.opts.pload : "steig") === k ? " on" : ""}" data-pl-set="${k}">${t}</button>`).join("")}</div></div><span class="note">So erscheinen Poster, die neu aus dem Netz kommen. Bild antippen spielt die Animation noch einmal ab.${fx("dev") ? "" : " Gerade aus, eine Auswahl schaltet sie wieder ein."}</span></div>
     ${pstHTML()}
@@ -16185,7 +16195,7 @@ const WHATSNEW = {
            "🃏 Sammelkarten: Titel-Schriftzug im Bild, Originaltitel auf der Rückseite",
            "📱 Quer gehalten bleibt mehr Platz für Titel, am Laptop geht alles mit der Tastatur",
            "⭐ Neue Staffeln deiner Lieblingsserien: wann und wo online, auch bei Diensten ohne Abo, mit Erinnerung",
-           "👋 Was ist dir wichtig? Vier Fragen stellen die App passend ein (ganz oben in ⚙)",
+           "👋 Was ist dir wichtig? Ein paar Fragen stellen die App passend ein (ganz oben in ⚙)",
            "🔖 Bis zu drei Filter merken und mit einem Tipp wieder einstellen",
            "⏸ Serien ruhen lassen: in „Weiterschauen“ lange drücken. ⏱ Aufholplan bis zur nächsten Staffel",
            "✂ Kündigungsseiten deiner Streamingdienste (⚙ → Meine Dienste)",
@@ -17249,7 +17259,7 @@ function allAtGlanceHTML() {
     ${G("🎨 Aussehen",
       R("🌲 Startbild", "⚙ → 🎨 Aussehen – Lichtung, Videothek oder Übersicht, wie oft es kommt, und zum Ansehen", "look"),
       R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub"),
-      R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen – Clean, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "look"),
+      R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen → ✨ Animationen: Ruhig, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "look"),
       R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Aussehen – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus, teils in mehreren Fassungen", "look"),
       R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Aussehen – wie oft, zum Ansehen, an/aus", "look"),
       R("🖼 Poster laden", "⚙ → 🎨 Aussehen – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "look"),
@@ -17260,7 +17270,7 @@ function allAtGlanceHTML() {
       R("⬆️ Nach oben", "Pfeil unten rechts, sobald du weit gescrollt hast"),
       R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken"),
       R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter"),
-      R("🧭 Übersichtlich-Modus", "⚙ → 👆 Bedienung → Übersichtlich-Modus", "tidyset"),
+      R("🧭 Namen unter den Emoji-Reitern", "⚙ → 👆 Bedienung – 🔥 Trends, 🎬 Kino, 🏢 Studios als Leiste statt nur Zeichen", "tidyset"),
       R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu"),
       R("💬 Erklärung", "jeden Knopf lange drücken"),
       R("⌨ Tastatur am Laptop", "Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt"),
@@ -17584,8 +17594,8 @@ function renderDataInfo() {
 }
 // 🔍 Suche in den Einstellungen: liest die vorhandenen Schalter, kennt auch englische und umgangssprachliche Wörter
 const setNorm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/\s+/g, " ").trim();
-const SET_SYN = [["ampel", "kinder", "eltern", "jugendschutz", "gewalt", "fsk", "parents", "kids", "inhalt"], ["api", "schnittstelle", "kosten", "abfragen"], ["color", "colour", "farbe", "theme", "akzent"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
-  ["season", "saison", "weihnachten", "christmas", "halloween", "ostern", "easter", "advent"], ["kids", "kinder", "family", "familie"], ["haptic", "vibration", "vibrieren", "rumble"], ["cinema", "theater", "kino"], ["image", "picture", "photo", "foto", "bild"], ["storage", "speicher", "cache"], ["privacy", "datenschutz", "daten"], ["seen", "watched", "gesehen"], ["share", "teilen"], ["button", "knopf", "knopfe"], ["card", "karte", "sammelkarte"], ["icon", "symbol"], ["category", "kategorie", "genre"], ["splash", "startbild"], ["rating", "bewertung", "imdb", "tomatoes", "omdb"], ["account", "konto", "login", "anmelden"], ["sync", "abgleichen"], ["delete", "clear", "loschen", "leeren", "vergessen", "aufraumen"], ["mobile", "datensparen", "datenvolumen", "volumen"], ["help", "hilfe", "erklartexte", "erklarung"], ["simple", "einfach", "ubersichtlich"], ["next", "blattern", "swipe", "wischen"], ["developer", "entwickler", "debug"], ["slow", "langsam", "bewegung reduzieren"], ["sound", "ton", "vibration"]];
+const SET_SYN = [["reiter", "tab", "tabs", "leiste", "ubersichtlich", "emoji-reiter", "beschriftung"], ["mood", "stimmung"], ["ampel", "kinder", "eltern", "jugendschutz", "gewalt", "fsk", "parents", "kids", "inhalt"], ["api", "schnittstelle", "kosten", "abfragen"], ["color", "colour", "farbe", "theme", "akzent"], ["language", "sprache"], ["import", "ubernehmen", "importieren", "umziehen"], ["export", "csv", "herunterladen"], ["backup", "sicherung", "sichern", "save"], ["restore", "wiederherstellen", "laden"], ["notification", "benachrichtigung", "mitteilung", "push", "hinweis"], ["animation", "bewegung", "effekt", "motion"], ["key", "schlussel", "token", "api"], ["service", "provider", "dienst", "anbieter", "streaming"],
+  ["season", "saison", "lichterkette", "schmuck", "schnee", "feuerwerk", "silvester", "fasching", "weihnachten", "christmas", "halloween", "ostern", "easter", "advent"], ["kids", "kinder", "family", "familie"], ["haptic", "vibration", "vibrieren", "rumble"], ["cinema", "theater", "kino"], ["image", "picture", "photo", "foto", "bild"], ["storage", "speicher", "cache"], ["privacy", "datenschutz", "daten"], ["seen", "watched", "gesehen"], ["share", "teilen"], ["button", "knopf", "knopfe"], ["card", "karte", "sammelkarte"], ["icon", "symbol"], ["category", "kategorie", "genre"], ["splash", "startbild"], ["rating", "bewertung", "imdb", "tomatoes", "omdb"], ["account", "konto", "login", "anmelden"], ["sync", "abgleichen"], ["delete", "clear", "loschen", "leeren", "vergessen", "aufraumen"], ["mobile", "datensparen", "datenvolumen", "volumen"], ["help", "hilfe", "erklartexte", "erklarung"], ["simple", "einfach", "ubersichtlich"], ["next", "blattern", "swipe", "wischen"], ["developer", "entwickler", "debug"], ["slow", "langsam", "bewegung reduzieren"], ["sound", "ton", "vibration"]];
 const SET = { hits: [], t: null };
 const setText = el => { const c = el.cloneNode(true); c.querySelectorAll("select, .note, small, input").forEach(x => x.remove()); return c.textContent.replace(/\s+/g, " ").trim(); };
 function setIndex() {
@@ -17640,10 +17650,10 @@ const appMode = () => { const n = JSON.stringify(modeNow()); return ["normal", "
 function modePut(o) { MODE_ON.forEach(k => (state.opts[k] = o[k] !== false)); state.opts.tidy = !!o.tidy; state.opts.btns = { ...(o.btns || {}) }; saveOpts(); applyBtns(); renderNav(); renderLook(); $("#optTidy").checked = tidy(); $("#optColq").checked = state.opts.expColq !== false; renderMode(); if (state.view === "stats") loadView(false); }
 function setMode(m) {
   const was = appMode(); if (m === was) return; if (was === "mine") state.opts.optsMine = modeNow(); if (m === "mine" && !state.opts.optsMine) return;
-  modePut(m === "mine" ? state.opts.optsMine : modeOf(m)); toastUndo(`🎚 Umfang: ${{ easy: "Einfach", normal: "Normal", mine: "Eigene" }[m]}`, () => suUndo());
+  modePut(m === "mine" ? state.opts.optsMine : modeOf(m)); toastUndo(`🎚 Umfang: ${{ easy: "Einfach", normal: "Alles", mine: "Eigene" }[m]}`, () => suUndo());
 }
 function renderMode() {
-  const m = appMode(); $("#setMode").innerHTML = `<div class="smode"><b class="einz">🎚 Umfang der App<button class="small" data-einneu title="Was ist dir wichtig? Vier Fragen stellen die App passend ein">👋 Fragen</button></b><div class="segs">${[["easy", "Einfach"], ["normal", "Normal"], ["mine", "Eigene"]].map(([k, l]) => `<button data-mode="${k}" class="${m === k ? "on" : ""}"${k === "mine" && m !== "mine" && !state.opts.optsMine ? " disabled" : ""}>${l}</button>`).join("")}</div><span class="note">${{ easy: "Weniger Knöpfe im Titel- und Personen-Fenster, keine Experimente, dafür eine Umschaltleiste. Alles lässt sich einzeln wieder einschalten.", normal: "Alles da, so wie die App gedacht ist.", mine: "Deine eigene Auswahl. Sie bleibt gemerkt, auch wenn du die anderen ausprobierst." }[m]}</span></div>`;
+  const m = appMode(); $("#setMode").innerHTML = `<div class="smode"><b class="einz">🎚 Umfang der App<button class="small" data-einneu title="Was ist dir wichtig? Ein paar Fragen stellen die App passend ein">👋 Fragen</button></b><div class="segs">${[["easy", "Einfach"], ["normal", "Alles"], ["mine", "Eigene"]].map(([k, l]) => `<button data-mode="${k}" class="${m === k ? "on" : ""}"${k === "mine" && m !== "mine" && !state.opts.optsMine ? " disabled" : ""}>${l}</button>`).join("")}</div><span class="note">${{ easy: "Weniger Knöpfe im Titel- und Personen-Fenster, keine Experimente, dafür Namen unter den Emoji-Reitern. Alles lässt sich einzeln wieder einschalten.", normal: "Alles da, so wie die App gedacht ist.", mine: (state.opts.einM ? `Aus deinen Antworten: ${state.opts.einM === "easy" ? "Einfach" : "Alles"}, plus deine Auswahl. ` : "Deine eigene Auswahl. ") + "Sie bleibt gemerkt, auch wenn du die anderen ausprobierst." }[m]}</span></div>`;
 }
 $("#setMode").addEventListener("click", e => { const b = e.target.closest("[data-mode]"); if (b) { buzz(8); setMode(b.dataset.mode); } else if (e.target.closest("[data-einneu]")) einAuf(); });
 ["change", "click"].forEach(ev => $("#settings").addEventListener(ev, e => { if (e.target.closest("#secExp, #secTidy, #btnChips, #setHits")) setTimeout(renderMode, 0); }));
@@ -17670,7 +17680,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat stPin bech vorl buchwand entdZu suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat stPin bech vorl buchwand entdZu suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -17843,30 +17853,35 @@ $("#settings").addEventListener("close", () => {
 // 👋 Einrichtung mit Fragen: stellt nur vorhandene Schalter, jede Frage lässt sich überspringen, später unter ⚙ wiederholbar
 const EIN_W = [["find", "🔎", "Schnell etwas finden"], ["serie", "📺", "Serien im Blick behalten"], ["merk", "📝", "Merken und bewerten"], ["leute", "👥", "Schauspieler und Zusammenhänge"], ["spiel", "🎲", "Spielen und Ausprobieren"], ["kind", "🧸", "Mit Kindern schauen"]];
 const EIN_B = { serie: ["ephm", "who"], leute: ["career", "solar", "ensemble", "snet"], spiel: ["tcards", "pcards"] };
-const EIN_LOS = { find: ["🎲 Was schauen?", () => openDecide()], serie: ["⭐ Serie wählen, an neue Staffeln erinnern", () => stafAuf()], merk: ["➕ Titel schnell eintragen", () => openQuickAdd()], leute: ["👤 Personen", () => { state.view = "people"; renderNav(); loadView(true); }], spiel: ["🧪 Stöbern", () => openExplore()], kind: ["🎧 Märchen anhören", () => openMaerchen()] };
-const EIN = { i: 0, w: new Set(), m: "", first: false };
-function einAuf(first) { Object.assign(EIN, { i: 0, w: new Set(state.opts.ein || []), m: "", st: "", first: !!first }); einMal(); $("#mdDlg").showModal(); }
+const EIN_LOS = { find: ["🎲 Was schauen?", () => openDecide()], serie: ["⭐ Serie wählen, an neue Staffeln erinnern", () => stafAuf()], merk: ["➕ Titel schnell eintragen", () => openQuickAdd()], kd: ["❓ Kennst du das? Gesehenes nachtragen", () => openKd()], leute: ["👤 Personen", () => { state.view = "people"; renderNav(); loadView(true); }], spiel: ["🧪 Stöbern", () => openExplore()], kind: ["🎧 Märchen anhören", () => openMaerchen()] };
+const EIN = { i: 0, w: new Set(), m: "", z: "", first: false };
+function einAuf(first) { Object.assign(EIN, { i: 0, w: new Set(state.opts.ein || []), m: "", z: "", st: "", un: 0, first: !!first }); einMal(); $("#mdDlg").showModal(); }
 function einMal() {
-  const kopf = (h, t) => { $("#mdH").textContent = h; return `<div class="einp" aria-label="Frage ${EIN.i + 1} von 4">${[0, 1, 2, 3].map(i => `<i${i <= EIN.i ? ' class="on"' : ""}></i>`).join("")}</div><p class="help">${t}</p>`; }, fuss = w => `<div class="btnrow einf"><button class="small" data-ein="skip">Überspringen</button>${w ? `<button class="on" data-ein="weiter">Weiter ›</button>` : ""}</div>`;
+  const kopf = (h, t) => { $("#mdH").textContent = h; return `<div class="einp" aria-label="Schritt ${EIN.i + 1} von 5">${[0, 1, 2, 3, 4].map(i => `<i${i <= EIN.i ? ' class="on"' : ""}></i>`).join("")}</div><p class="help">${t}</p>`; }, fuss = w => `<div class="btnrow einf"><button class="small" data-ein="skip">Überspringen</button>${w ? `<button class="on" data-ein="weiter">Weiter ›</button>` : ""}</div>`;
   $("#mdB").innerHTML = EIN.i === 0 ? kopf("👋 Was ist dir wichtig?", "Tippe alles an, was passt. Danach stellt sich die App darauf ein.") + `<div class="einw">${EIN_W.map(([k, e, t]) => `<button data-einw="${k}" aria-pressed="${EIN.w.has(k)}"><span>${e}</span><b>${t}</b></button>`).join("")}</div>` + fuss(1)
-    : EIN.i === 1 ? kopf("Wie viel möchtest du sehen?", "Beides lässt sich jederzeit ganz oben in ⚙ umstellen.") + `<div class="mdw"><button data-md="easy"><b>🌱 Einfach</b><small>Weniger Knöpfe, dazu das, was du eben gewählt hast</small></button><button data-md="normal"><b>🧰 Alles zeigen</b><small>Mit allen Extras zum Stöbern und Ausprobieren</small></button></div>` + fuss()
-    : EIN.i === 2 ? kopf("Wie bewegt darf es sein?", "Einzelne Animationen stellst du unter ⚙ → 🎨 ein.") + `<div class="mdw"><button data-eins="clean"><b>🧊 Ruhig</b><small>Nur Übergänge, die zeigen, was passiert</small></button><button data-eins="play"><b>✨ Verspielt</b><small>Alle Animationen an</small></button></div>` + fuss()
-    : kopf("🎉 Fertig!", "Hast du schon eine Liste bei Letterboxd, IMDb, Trakt oder Netflix? Die kannst du mitbringen.") + `<div class="mdw"><button data-ein="import"><b>📥 Liste übernehmen</b><small>Gesehenes, Sterne und Merkliste aus einer Datei</small></button>${EIN_W.filter(x => EIN.w.has(x[0])).slice(0, 3).map(x => `<button data-einl="${x[0]}"><b>${EIN_LOS[x[0]][0]}</b></button>`).join("")}</div><div class="btnrow einf"><button class="on" data-ein="zu">Los geht’s</button></div>`;
+    : EIN.i === 1 ? kopf("Wie viel möchtest du sehen?", "Beides lässt sich jederzeit ganz oben in ⚙ umstellen.") + `<div class="mdw"><button data-md="easy"><b>🌱 Einfach</b><small>Weniger Knöpfe, dazu das, was du eben gewählt hast</small></button><button data-md="normal"><b>🧰 Alles</b><small>Mit allen Extras zum Stöbern und Ausprobieren</small></button></div>` + fuss()
+    : EIN.i === 2 ? kopf("Emojis oder Wörter?", "Gilt für die Kategorien und die Reiter oben.") + `<div class="mdw einz2"><button data-einz="emo"><b>😀 Nur Emojis</b><span class="einpv"><i>🎌</i><i>🐉</i><i>🚀</i><i>💥</i><i>😂</i></span><small>Kurz und bunt, mehr passt nebeneinander. Lange drücken zeigt den Namen</small></button><button data-einz="wort"><b>🔤 Emojis und Wörter</b><span class="einpv"><i>Anime</i><i>Fantasy</i><i>🎬 Kino</i></span><small>Überall steht der Name dabei</small></button></div>` + fuss()
+    : EIN.i === 3 ? kopf("Wie bewegt darf es sein?", "Einzelne Animationen stellst du unter ⚙ → 🎨 ein.") + `<div class="mdw"><button data-eins="clean"><b>🧊 Ruhig</b><small>Nur Übergänge, die zeigen, was passiert</small></button><button data-eins="play"><b>✨ Verspielt</b><small>Alle Animationen an</small></button></div>` + fuss()
+    : kopf("🎉 Fertig!", (t => t ? `<b>Eingestellt:</b> ${t}<br>` : "")([{ easy: "Einfach", normal: "Alles" }[EIN.m], { emo: "Nur Emojis", wort: "Emojis und Wörter" }[EIN.z], { clean: "Ruhig", play: "Verspielt" }[EIN.st]].filter(Boolean).join(" · ")) + "Später ändern: ⚙ → 👋 Fragen. Hast du schon eine Liste bei Letterboxd, IMDb, Trakt oder Netflix? Die kannst du mitbringen.") + `<div class="mdw"><button data-ein="import"><b>📥 Liste übernehmen</b><small>Gesehenes, Sterne und Merkliste aus einer Datei</small></button>${EIN_W.filter(x => EIN.w.has(x[0])).map(x => x[0]).flatMap(x => x === "merk" ? ["merk", "kd"] : [x]).slice(0, 3).map(x => `<button data-einl="${x}"><b>${EIN_LOS[x][0]}</b></button>`).join("")}<button class="einlang" data-help="👍 Genau so. Das geht auf fast jedem Knopf und erklärt ihn dir."><b>👆 Drück mich mal lange</b></button></div><div class="btnrow einf">${EIN.un ? `<button class="small" data-ein="un">↶ Zurücknehmen</button>` : ""}<button class="on" data-ein="zu">Los geht’s</button></div>`;
 }
 function einTun() {
   const a = suFlat(), W = EIN.w; SU.busy = true;
   try {
     if (EIN.st) { if (fxStyle() !== EIN.st) setFxStyle(EIN.st); if (W.has("kind") && state.opts.kid === "off") { state.opts.kid = "fam"; fxAfter(); } }
     if (EIN.m) { if (appMode() === "mine") state.opts.optsMine = modeNow(); const o = modeOf(EIN.m); if (EIN.m === "easy") { for (const w of W) (EIN_B[w] || []).forEach(b => { o.btns[b] = true; }); if (W.has("spiel")) MODE_ON.forEach(k => { o[k] = true; }); } modePut(o); }
+    if (EIN.m) state.opts.einM = EIN.m;
+    if (EIN.z) { state.opts.catEmoji = EIN.z === "emo"; state.opts.tidy = EIN.z === "wort"; $("#catEmoji").checked = state.opts.catEmoji; $("#optTidy").checked = tidy(); renderMode(); }
+    if (W.has("find")) { state.opts.glade = "off"; state.opts.entdZu = true; }   // schnell ans Ziel: kein Startbild, „Weiter entdecken“ zugeklappt
     if (W.has("serie")) { state.opts.notify = { ...state.opts.notify, ep: true, staf: true }; state.opts.nxHomeOpen = true; }
     state.opts.ein = [...W]; saveOpts();
   } finally { SU.busy = false; }
-  const b = suFlat(), c = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]).map(k => [k, a[k] ?? null, b[k] ?? null]); if (SU.snap) SU.snap = b; if (c.length) { SU.l.push({ at: Date.now(), t: "Einrichtung mit Fragen", s: "", c }); suSave(); }
+  const b = suFlat(), c = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => a[k] !== b[k]).map(k => [k, a[k] ?? null, b[k] ?? null]); if (SU.snap) SU.snap = b; if (c.length) { SU.l.push({ at: Date.now(), t: "Einrichtung mit Fragen", s: "", c }); suSave(); EIN.un = 1; }
   renderNav(); loadView(true);
 }
 $("#mdDlg").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; const d = b.dataset; buzz(8); const vor = n => { EIN.i = n; if (n === 3) einTun(); einMal(); };
-  if (d.einw) { EIN.w.has(d.einw) ? EIN.w.delete(d.einw) : EIN.w.add(d.einw); b.setAttribute("aria-pressed", EIN.w.has(d.einw)); } else if (d.md) { EIN.m = d.md; vor(2); } else if (d.eins) { EIN.st = d.eins; vor(3); }
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset; buzz(8); const vor = n => { EIN.i = n; if (n === 4) einTun(); einMal(); };
+  if (d.einw) { EIN.w.has(d.einw) ? EIN.w.delete(d.einw) : EIN.w.add(d.einw); b.setAttribute("aria-pressed", EIN.w.has(d.einw)); } else if (d.md) { EIN.m = d.md; vor(2); } else if (d.einz) { EIN.z = d.einz; vor(3); } else if (d.eins) { EIN.st = d.eins; vor(4); }
+  else if (d.ein === "un") { suUndo(); EIN.un = 0; EIN.m = EIN.z = EIN.st = ""; einMal(); }
   else if (d.ein === "skip") { if (EIN.i === 0) EIN.w.clear(); vor(EIN.i + 1); } else if (d.ein === "weiter") vor(1); else if (d.ein === "zu") $("#mdDlg").close();
   else if (d.ein === "import" || d.einl) { EIN.first = false; $("#mdDlg").close(); if ($("#settings").open) $("#settings").close(); setTimeout(() => d.einl ? EIN_LOS[d.einl][1]() : openSettings("#secImport"), 250); }
 });
