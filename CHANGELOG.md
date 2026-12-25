@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.73 – Nachtlauf (in der Beta)
+- **🪢 Filmfäden:** „Andere Leute“ bringt nicht mehr ständig dieselbe Filmreihe, höchstens zwei Leute aus einem Universum, schon Gezeigtes tritt zurück. Neu daneben: „✨ Ganz neu“ tauscht alle sechs.
+- **🧵 Entdeckungspfad:** Lange drücken, nochmal antippen und der Knopf unten öffnen jetzt auch Merkmale (alle Titel dazu, mit „🔎 In der Suche eingrenzen“), Filmreihen (Titel, Reiter Reihe, gleich an der richtigen Stelle), Studios und Sender. Bilder und Namen verdecken sich nicht mehr, auch bei vollem Kreis.
+- **🕰 Zeitstrahl:** 59 Angaben berichtigt und 40 bekannte Titel ergänzt, jeweils mit Beleg (`daten/zeitstrahl_hand.json`). Die Handliste gewinnt auch bei jedem Neubau der Daten.
+
 ## v4.72 – Der Computer im Raum führt ein Eigenleben
 - **⌨ Der Computer ist kaputt:** Nach 8 bis 12 Mal Umschalten streikt der Bildschirm. Dein Begleiter versucht es und gibt auf. Tippst du auf die leuchtende Tastatur, öffnet sich eine kleine Befehlszeile mit sechs Schritten (`ls`, `cat`, `cd`, `ls -a`, `mv`, `reboot`), per Knopf oder selbst getippt. Der Bildschirm bleibt kaputt, bis du ihn reparierst. Alles nur nachgemacht.
 - **🏆 Hackerman:** neuer geheimer Erfolg, das Fundstück steht auf dem Schreibtisch. Danach öffnet die Tastatur die Befehlszeile jederzeit.
