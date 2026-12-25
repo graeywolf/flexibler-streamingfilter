@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Anleitung zum Ausprobieren</title>
+<style>
+  :root { --bg: #0f1116; --flaeche: #1b1f29; --linie: #323846; --text: #eceef4; --leise: #a9b1c2; --akzent: #4fb3ff; --gut: #46c98b; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 1px solid var(--linie); background: var(--flaeche); border-radius: 999px; min-height: 44px; padding: 8px 18px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid var(--akzent); outline-offset: 2px; }
+  .voll { background: var(--akzent); border-color: var(--akzent); color: #06121f; font-weight: 700; }
+  #start { max-width: 640px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+  #start > p { color: var(--leise); margin: 0 0 22px; }
+  .fall { display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; width: 100%; text-align: left; border-radius: 18px; padding: 16px; margin-bottom: 10px; }
+  .fall span { grid-row: 1 / span 2; font-size: 30px; align-self: center; }
+  .fall small { color: var(--leise); }
+  h2 { font-size: 18px; margin: 30px 0 10px; }
+  #suche { width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid var(--linie); background: var(--flaeche); padding: 0 16px; }
+  #treffer { margin-top: 8px; }
+  .tr { display: flex; gap: 12px; align-items: center; padding: 12px 2px; border-bottom: 1px solid var(--linie); }
+  .tr div { flex: 1; min-width: 0; } .tr small { display: block; color: var(--leise); } .tr button { flex: none; padding: 6px 14px; }
+  #tour { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--bg); }
+  #tour[hidden], #start[hidden] { display: none; }
+  iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: #000; }
+  #karte { flex: none; padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--flaeche); border-top: 1px solid var(--linie); }
+  #kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  #punkte { flex: 1; display: flex; gap: 5px; } #punkte i { flex: 1; height: 5px; border-radius: 3px; background: var(--linie); } #punkte i.da { background: var(--gut); } #punkte i.hier { background: var(--akzent); }
+  #zu { min-height: 36px; padding: 4px 14px; }
+  #karte b { font-size: 18px; } #karte p { margin: 3px 0 12px; color: var(--leise); } #karte.fertig b::before { content: "✓ "; color: var(--gut); }
+  .knoepfe { display: flex; gap: 10px; } .knoepfe button { flex: 1; }
+  @media (min-width: 900px) { #tour:not([hidden]) { display: grid; grid-template-columns: 430px 380px; justify-content: center; align-items: center; gap: 40px; } iframe { height: min(860px, 94vh); border-radius: 26px; border: 1px solid var(--linie); } #karte { border: 1px solid var(--linie); border-radius: 22px; padding: 22px; } }
+</style>
+</head>
+<body>
+<main id="start">
+  <h1>Was möchtest du machen?</h1>
+  <p>Such dir etwas aus. Du bedienst dabei die echte App mit Beispieldaten. Deine eigenen Daten bleiben unberührt.</p>
+  <div id="faelle"></div>
+  <h2>Oder etwas suchen</h2>
+  <input id="suche" type="search" placeholder="z. B. Zeitstrahl, Sichern, Kalender" autocomplete="off">
+  <div id="treffer"></div>
+</main>
+<section id="tour" hidden>
+  <iframe id="app" title="Die App mit Beispieldaten"></iframe>
+  <div id="karte" aria-live="polite">
+    <div id="kopf"><div id="punkte"></div><button id="zu">Beenden</button></div>
+    <b id="titel"></b><p id="text"></p>
+    <div class="knoepfe"><button id="zeig">Zeig’s mir</button><button id="weiter" class="voll">Weiter</button></div>
+  </div>
+</section>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const app = $("#app"), W = () => app.contentWindow, frag = c => { try { return W().eval(c); } catch { return undefined; } }, zu = "openDialogs().reverse().forEach(d => d.close())", disc = 'state.view = "discover"; renderNav(); loadView(true)';
+// Jeder Schritt: Titel, Erklärung, wohin der Ring zeigt, woran man „geschafft“ erkennt, was „Zeig’s mir“ tut
+const FAELLE = [
+  { ic: "🧒", t: "Ich habe ein Kind", u: "Passende Filme finden, Altersfreigabe, Märchen", s: [
+    { t: "Tippe auf „Filme“", x: "Filme haben in Deutschland eine Altersfreigabe. Serien meistens nicht.", el: '[data-type="movie"]', ok: 'state.type === "movie"' },
+    { t: "Tippe auf „FSK“, bis 6 dasteht", x: "Jeder Tipp schaltet eine Stufe weiter. Langes Drücken wechselt zwischen „genau“ und „bis“.", el: "#optFsk", ok: "state.opts.fsk === 6", tu: 'state.opts.fsk = 6; state.opts.fskMode = "lte"; saveOpts(); renderNav(); loadView(true)' },
+    { t: "Tippe auf „Familie“", x: "Einmal tippen heißt: nur das. Zweimal heißt: ohne das.", el: '[data-cat="family"]', ok: "state.gsel?.family === 1" },
+    { t: "Öffne einen Film, der dir gefällt", x: "Es erscheinen nur Titel auf den ausgewählten Diensten.", el: "#grid > .card", ok: '$("#detail").open' },
+    { t: "Hier steht, was vorkommt", x: "Die Inhalts-Ampel zeigt zum Beispiel Gewalt, Angst oder Tiere in Not. Sie ist eine Hilfe, kein Ersatz fürs Anschauen.", el: "#dAmp", wart: '$("#detail").open' },
+    { t: "Zum Einschlafen: Märchen", x: "Im Kinderbereich steht über den Filmen „Märchen anhören“. Tippe darauf.", vor: zu, el: "#mrRow button", ok: '$("#mrDlg").open' }
+  ], ende: "Du kannst jetzt passende Filme suchen, vorher prüfen, was darin vorkommt, und Märchen abspielen." },
+  { ic: "🌙", t: "Was schaue ich heute Abend?", u: "Zufall, Zeit, gemeinsam entscheiden", s: [
+    { t: "Tippe oben auf den Würfel", x: "Dahinter stecken alle Wege, wenn du nicht weißt, was du schauen sollst.", vor: disc, el: "#btnRandom", ok: '$("#decideDlg").open' },
+    { t: "Nimm „Zufall“", x: "Die App schlägt drei Titel vor, die auf deinen Diensten laufen.", el: '[data-dec="rnd"]', ok: '$("#rndDlg").open' },
+    { t: "Wie viel Zeit hast du?", x: "Tippe auf „≤ 90 Min.“, dann kommen nur kürzere Titel.", el: '#rndTime [data-t="90"]', ok: '$(\'#rndTime [data-t="90"]\').classList.contains("on")' },
+    { t: "Öffne einen Vorschlag", x: "Nichts dabei? „Nochmal“ würfelt neu.", el: "#rndResult .card", ok: '$("#detail").open' },
+    { t: "Merke ihn dir mit dem Stern", x: "So steht er auf deiner Merkliste und du findest ihn wieder.", el: '#detailBody [data-act="watch"]', ok: "Object.keys(watch).length > 0" },
+    { t: "Ihr seid zu mehreren?", x: "Tippe auf „Filmabend“. Alle wischen, am Ende bleibt ein Film, den alle mögen.", vor: zu + "; setTimeout(openDecide, 500)", el: '[data-dec="night"]', ok: '$("#nightDlg").open' }
+  ], ende: "Du kannst dir jetzt etwas vorschlagen lassen, es merken und zusammen entscheiden." },
+  { ic: "📺", t: "Ich verfolge Serien", u: "Folgen abhaken, nächste Folge, Kalender", s: [
+    { t: "Öffne deine Merkliste", x: "Für die Übung stehen dort schon ein paar Serien und Filme.", vor: zu + "; demoSaat(); " + disc, el: '#tabs [data-view="watch"]', ok: 'state.view === "watch"' },
+    { t: "Öffne eine Serie", x: "Serien erkennst du am Wort „Serie“ unter dem Titel.", el: '#grid > .card[data-type="tv"]', ok: '$("#detail").open && /^tv:/.test(detailKey)' },
+    { t: "Tippe auf den Reiter „Staffeln“", x: "Unter den Diensten liegen vier Reiter. Folgen stehen bei „Staffeln“.", el: "#dT-r", ok: '$("#dT-r")?.classList.contains("an")' },
+    { t: "Klappe „Fortschritt“ auf", x: "Dort stehen alle Staffeln und Folgen.", el: "#dProg > summary", ok: '$("#dProg")?.open' },
+    { t: "Hake die erste Folge ab", x: "Ein Tipp auf die Zahl genügt, nochmal tippen nimmt den Haken zurück. Mit „alle ✓“ hakst du eine ganze Staffel ab.", el: '#dProg [data-s="1"][data-e="1"]', ok: "Object.values(progress).some(x => Object.values(x.eps || {}).flat().length)" },
+    { t: "Hier geht es weiter", x: "Oben in der Merkliste steht jetzt immer deine nächste Folge. „✓ gesehen“ hakt sie direkt ab.", vor: zu + '; state.view = "watch"; renderNav(); loadView(true)', el: "#grid .nextbar" },
+    { t: "Öffne den Kalender", x: "Er zeigt, wann neue Folgen und Filme kommen.", el: '[data-lf="__cal"]', ok: '$("#calDlg").open' }
+  ], ende: "Du kannst jetzt Folgen abhaken, findest deine nächste Folge und siehst neue Termine im Kalender." },
+  { ic: "💶", t: "Welches Abo lohnt sich?", u: "Merkliste gegen Dienste rechnen", s: [
+    { t: "Öffne den Abo-Check", x: "Er zeigt, was du bei anderen Diensten verpasst. Die Übung hat schon eine kleine Merkliste.", vor: zu + "; demoSaat(); " + disc, el: '#tabs [data-view="worth"]', ok: 'state.view === "worth"' },
+    { t: "Wähle einen Dienst", x: "Du siehst Titel, die es nur dort gibt und nicht in deinen Abos. Schau dich um, dann geht es weiter.", el: "#worthProv" },
+    { t: "Starte den Optimierer", x: "Er rechnet aus, welche Dienste deine Merkliste am besten abdecken.", el: "#optiBtn", ok: '$("#optiDlg").open' },
+    { t: "Das Ergebnis", x: "Oben steht der Dienst mit den meisten deiner Titel. Je mehr du dir merkst, desto genauer wird es.", el: "#optiBody" },
+    { t: "Dienst dazu oder gekündigt?", x: "Hier hakst du an, was du gerade hast. Alles andere richtet sich danach.", vor: zu + '; setTimeout(() => openSettings("#secProv"), 500)', el: "#secProv" }
+  ], ende: "Du kannst jetzt vergleichen, was ein Dienst bringt, und deine Abos in der App anpassen." },
+  { ic: "📥", t: "Ich komme von einer anderen App", u: "Letterboxd, IMDb, Trakt, Netflix-Verlauf", s: [
+    { t: "Öffne die Einstellungen", x: "Lade vorher in der alten App deine Daten herunter. Für die Übung haben wir schon eine Beispieldatei.", vor: disc, el: "#btnSettings", ok: '$("#settings").open' },
+    { t: "Tippe auf „Daten“", x: "Hier liegen Sicherung und Übernahme.", el: "#grpData > summary", ok: '$("#grpData").open' },
+    { t: "Klappe „Aus anderen Apps“ auf", x: "Dort steht auch, welche Datei die App von welchem Anbieter braucht.", el: "#secImport > summary", ok: '$("#secImport").open' },
+    { t: "Tippe auf „Datei wählen“", x: "Sonst suchst du hier deine Datei aus. In der Übung kommt die Beispieldatei von selbst.", el: "#impBtn", ok: '$("#impDlg").open' },
+    { t: "Übernehmen", x: "Du siehst vorher, was dazukommt. Vorhandenes bleibt, wie es ist.", el: "#impApply", ok: '!$("#impDlg").open && Object.keys(seen).length > 0' },
+    { t: "Zum Schluss: sichern", x: "Deine Listen liegen nur auf diesem Gerät. Lade ab und zu eine Sicherung herunter.", vor: zu + '; setTimeout(() => openSettings("#secBackup"), 500)', el: "#bkDownload" }
+  ], ende: "Du kannst jetzt deine Listen mitnehmen und sie sichern." }
+];
+let fall = null, nr = 0, uhr = 0, ring = null;
+$("#faelle").innerHTML = FAELLE.map((f, i) => `<button class="fall" data-f="${i}"><span>${f.ic}</span><b>${esc(f.t)}</b><small>${esc(f.u)}</small></button>`).join("");
+const laden = () => new Promise((ja, nein) => {
+  if (frag("DEMO") && frag("state.view")) return ja(); app.src = "./?demo=1"; const t0 = Date.now(), t = setInterval(() => { if (frag('window.DEMO && document.querySelectorAll("#grid > .card").length > 3')) { clearInterval(t); ja(); } else if (Date.now() - t0 > 25000) { clearInterval(t); nein(); } }, 250);
+});
+function karte(t, x) { $("#titel").textContent = t; $("#text").textContent = x; $("#karte").classList.remove("fertig"); }
+async function los(i) {
+  fall = FAELLE[i]; nr = 0; $("#start").hidden = true; $("#tour").hidden = false; $("#zeig").hidden = $("#weiter").hidden = true; karte("Einen Moment", "Die App wird geladen."); punkte();
+  try { await laden(); } catch { karte("Die App lädt nicht", frag('getKey()') ? "Prüfe die Verbindung und versuche es nochmal." : "Diese Probe braucht den TMDB-Schlüssel, der in der App in diesem Browser gespeichert ist."); return; } schritt();
+}
+function punkte() { $("#punkte").innerHTML = (fall?.s || []).map((_, i) => `<i class="${i < nr ? "da" : i === nr ? "hier" : ""}"></i>`).join(""); }
+function schritt() {
+  const s = fall.s[nr]; punkte(); clearInterval(uhr);
+  if (!s) { ringWeg(); karte("Geschafft", fall.ende); $("#karte").classList.add("fertig"); $("#zeig").hidden = true; $("#weiter").hidden = false; $("#weiter").textContent = "Zur Übersicht"; return; }
+  karte(s.t, s.x); $("#zeig").hidden = !s.ok; $("#weiter").hidden = !!s.ok; $("#weiter").textContent = "Weiter"; if (s.vor) frag(s.vor);
+  let hin = 0; const t0 = Date.now(); uhr = setInterval(() => {
+    if (s.ok && frag(s.ok)) { clearInterval(uhr); ringWeg(); $("#karte").classList.add("fertig"); setTimeout(() => { nr++; schritt(); }, 900); return; }
+    const e = W().document.querySelector(s.el); if (e && e.offsetParent && Date.now() - t0 > 700) { const q = e.getBoundingClientRect(), gross = q.height > W().innerHeight * .6; if (!hin || (q.right < 12 || q.left > W().innerWidth - 12) && Date.now() - hin > 1500) { hin = Date.now(); e.scrollIntoView({ block: gross ? "start" : "center", inline: "center", behavior: "smooth" }); } ringAn(e); } else ringWeg();
+  }, 200);
+}
+function ringAn(e) {   // der Ring liegt in der App selbst, im obersten Fenster, sonst wäre er verdeckt
+  const D = W().document, o = frag("topDialog()") || D.body; if (!ring || ring.ownerDocument !== D) { ring = D.createElement("div"); ring.style.cssText = "position:fixed;z-index:99999;pointer-events:none;border:3px solid #ffd34d;border-radius:14px;box-shadow:0 0 0 4px #ffd34d44,0 0 22px #ffd34d99;transition:all .18s"; if (!matchMedia("(prefers-reduced-motion: reduce)").matches) ring.animate([{ opacity: 1 }, { opacity: .45 }, { opacity: 1 }], { duration: 1300, iterations: Infinity }); }
+  if (ring.parentNode !== o) o.appendChild(ring); const r = e.getBoundingClientRect(), b = Math.min(r.height, W().innerHeight - 20); Object.assign(ring.style, { left: r.left - 5 + "px", top: r.top - 5 + "px", width: r.width + 10 + "px", height: b + 10 + "px" });
+}
+function ringWeg() { ring?.remove(); }
+function ende() { clearInterval(uhr); ringWeg(); app.src = "about:blank"; $("#tour").hidden = true; $("#start").hidden = false; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-f]"), g = e.target.closest("[data-gehe]"); if (b) los(+b.dataset.f); if (g) gehe(liste[+g.dataset.gehe]); });
+$("#zu").onclick = ende;
+$("#weiter").onclick = () => { if (!fall?.s?.[nr]) return ende(); nr++; schritt(); };
+$("#zeig").onclick = () => { const s = fall.s[nr]; if (s.tu) frag(s.tu); else W().document.querySelector(s.el)?.click(); };
+// Alles andere ist durchsuchbar: Grundlage ist die Übersicht der App selbst, so bleibt die Suche immer aktuell
+let liste = null;
+async function listeLaden() {
+  if (liste) return; const h = await (await fetch("./index.html")).text(), i = h.indexOf("function allAtGlanceHTML()"), a = h.slice(i, h.indexOf("\n}\n", i)); liste = [];
+  for (const m of a.matchAll(/R\("((?:[^"\\]|\\.)*)", "((?:[^"\\]|\\.)*)"(?:, "(\w+)")?\)/g)) { const T = s => { const d = new DOMParser().parseFromString(s, "text/html"); return d.body.textContent; }; liste.push({ n: T(m[1]), w: T(m[2]), g: m[3] || "" }); }
+}
+$("#suche").oninput = async () => {
+  try { await listeLaden(); } catch { $("#treffer").textContent = "Die Suche braucht Netz."; return; } const q = $("#suche").value.trim().toLowerCase().split(/\s+/).filter(Boolean), l = q.length ? liste.map((x, i) => ({ ...x, i })).filter(x => q.every(z => (x.n + " " + x.w).toLowerCase().includes(z))).sort((a, b) => b.n.toLowerCase().includes(q[0]) - a.n.toLowerCase().includes(q[0])).slice(0, 12) : [];
+  $("#treffer").innerHTML = l.map(x => `<div class="tr"><div>${esc(x.n)}<small>${esc(x.w)}</small></div>${x.g ? `<button data-gehe="${x.i}">Zeigen</button>` : ""}</div>`).join("") || (q.length ? `<p>Nichts gefunden. Versuche ein anderes Wort.</p>` : "");
+};
+async function gehe(x) { fall = { s: [], ende: x.w }; nr = 0; $("#start").hidden = true; $("#tour").hidden = false; $("#zeig").hidden = $("#weiter").hidden = true; karte("Einen Moment", "Die App wird geladen."); punkte(); try { await laden(); } catch { karte("Die App lädt nicht", "Prüfe die Verbindung und versuche es nochmal."); return; } frag(`GO_FN[${JSON.stringify(x.g)}]?.()`); schritt(); karte(x.n, x.w); }
+</script>
+</body>
+</html>
