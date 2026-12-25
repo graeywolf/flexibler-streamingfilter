@@ -1227,6 +1227,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   @media (max-width: 385px) { .fxst .segs.gfxp button { font-size: 12px; } .space .wsort { gap: 5px; } .space .wsort button { padding-left: 8px; padding-right: 8px; font-size: 13px; } }
   /* Offenes Fenster: Die Seite dahinter steht still, auch wenn das Fenster selbst nichts zu scrollen hat */
   html:has(dialog:modal) { overflow: hidden; } dialog, .dlg, #detailBody, #credBody { overscroll-behavior: contain; } @media (pointer: fine) { html { scrollbar-gutter: stable; } }
+  .rgl { position: absolute; inset: 0; overflow: hidden; pointer-events: none; } .rgl.tv { clip-path: polygon(.4% 31%, 98% 1%, 100% 66%, 4.6% 100%); } .rgl.pc { clip-path: polygon(4.3% 3.7%, 97.9% 3.7%, 95.7% 91.4%, 3.2% 91.4%); }
+  .rgl u { position: absolute; inset: -10% auto -10% 0; width: 60%; transform: translateX(-110%); background: linear-gradient(105deg, transparent, rgba(255,255,255,.12) 25%, rgba(255,255,255,.5) 50%, rgba(255,255,255,.12) 75%, transparent); }
   /* Vorlage: gleicher Rahmen wie die anderen Bereiche */
   #dVorl details.vorl { scroll-margin-top: 64px; border-radius: 12px; padding: 0 12px; } #dVorl details.vorl > summary { padding: 11px 0; font-size: 14px; line-height: 1.4; color: var(--text); } #dVorl .vlb { margin: 0; padding-bottom: 12px; } #dVorl details.vorl > summary b { overflow-wrap: anywhere; } .vkopf { display: flex; gap: 12px; align-items: center; margin: 2px 0 10px; } .vkopf img { width: 64px; border-radius: 8px; flex: none; box-shadow: 0 4px 14px #0008; } .vkopf div { display: grid; gap: 3px; min-width: 0; } .vkopf a { color: inherit; } .vkopf b { font-weight: 600; }
   .vspr { margin-top: 8px; padding: 8px 2px; min-height: 40px; border: 0; background: none; box-shadow: none; color: var(--accent); font-size: 14px; }
@@ -2766,7 +2768,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 const ST_KEYS = new Set(["su_watch", "su_seen", "su_progress", "su_diary", "su_fav", "su_lists", "su_news", "su_cal", "su_follow", "su_studios", "su_customcats", "su_feels", "su_recipes", "su_opts"]), ST_RAW = new Map(), stBad = new Set();
 const BACKUP_KEYS = ["su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_mst", "su_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_mst", "su_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
 const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
@@ -15841,6 +15843,10 @@ async function petLauf(el, k, ziel) {
 const PET_TUN = {   // Name: [Platz, Gewicht am Tag, Gewicht nachts, was dort passiert]
   fern: ["tisch", 3, 2, async (el, k, sag, g) => { const f = $(".room .fern"); g.wz = 0; f.style.opacity = 0; el.classList.add("hatfern"); await warte(700); if (!petDa(el, k)) return; for (let i = 0; i < 1 + Math.random() * 2; i++) { el.querySelector(".inhand").animate([{ transform: "none" }, { transform: "rotate(-24deg) translateY(-14%)" }, { transform: "none" }], { duration: 380 }); await warte(260); scrNeu("tv"); scrLos(); await warte(1700); if (!petDa(el, k)) return; } sag(["Nein, das auch nicht.", "Das hier!", "Wer hat umgeschaltet?"]); await warte(1500); el.classList.remove("hatfern"); f.style.opacity = ""; }],
   tippen: ["pult", 3, 2, async (el, k, sag, g) => { g.wz = 0; await warte(600); g.pose = "tippen"; await warte(3000); if (!petDa(el, k)) return; if (Math.random() < .6) { const l = ["Blau", "Kernpanik", "Bildfehler", "Keine Rückmeldung", "Fenster", "Mauszeiger-Plage"]; SCR.pc = { k: l[Math.random() * l.length | 0], t: performance.now() }; } else scrNeu("pc"); scrLos(); g.pose = null; await warte(900); if (petDa(el, k)) sag(["Das war so, als ich kam.", "asdfghjkl", "Ich hab nichts gemacht.", "Oh."]); }],
+  hauen: ["tvbank", 2, 1.5, async (el, k, sag, g) => {   // klopft selbst gegen den Fernseher, der schaltet um
+    g.wz = -90; await warte(650); const c = $("#scrTv"), hau = () => el.firstElementChild.animate([{ transform: "none" }, { transform: "translateX(9%) rotate(5deg)", offset: .3 }, { transform: "translateX(-24%) rotate(-11deg)", offset: .55 }, { transform: "none" }], { duration: 430, easing: "ease-in-out" });
+    for (let i = 0; i < 2; i++) { if (!petDa(el, k)) return; if (!isRM()) hau(); await warte(235); c.animate([{ transform: "none" }, { transform: "translate(-3px,1px)" }, { transform: "translate(3px,-1px)" }, { transform: "none" }], { duration: 170, composite: "add" }); if (i) { c.animate([{ filter: "brightness(2.6) saturate(.2)" }, { filter: "none" }], { duration: 380 }); scrNeu("tv"); scrLos(); } await warte(420); }
+    if (!petDa(el, k)) return; g.wz = 0; await warte(400); sag(["Geht doch.", "Das macht man so.", "Der braucht das.", "Hat geklemmt."]); await warte(2300); if (petDa(el, k)) await petLauf(el, k, "tv"); }],
   schau: ["sofa", 2, 2, async (el, k, sag, g) => { g.wz = -40; g.pose = "sitzen"; await warte(1500); if (petDa(el, k)) sag(["Nur noch eine Folge.", "Rutsch mal, Hai.", "Psst, gleich kommt’s."]); await warte(5000); }],
   nah: ["tv", 1, 1, async (el, k, sag, g) => { g.wz = -132; await warte(1800); if (petDa(el, k)) sag(["Zu nah? Quatsch.", "Oh, Pixel!"]); await warte(2500); }],
   giessen: ["pflanze", 2, 1, async (el, k, sag, g) => { g.wz = 40; await warte(500); if (petDa(el, k)) pflTipp(); await warte(2600); }],
@@ -15892,6 +15898,21 @@ const merkJetzt = () => { const l = SCR.merk; return SCR.tv?.k === "Merkliste" &
 document.addEventListener("pointerdown", e => { const b = e.target.closest?.('[data-scr="tv"], .sbig canvas'); clearTimeout(merkDr); if (!b || b.tagName === "CANVAS" && SCR.big !== "tv" || !merkJetzt()) return; const x = e.clientX, y = e.clientY, weg = m => { if (m.type === "pointermove" && Math.hypot(m.clientX - x, m.clientY - y) < 12) return; clearTimeout(merkDr); ["pointermove", "pointerup", "pointercancel"].forEach(n => document.removeEventListener(n, weg)); }; ["pointermove", "pointerup", "pointercancel"].forEach(n => document.addEventListener(n, weg)); merkDr = setTimeout(() => { const m = merkJetzt(); if (!m) return; merkZu = Date.now() + 700; buzz(20); openDetail(m.type, m.id); }, 550); });
 document.addEventListener("click", e => { if (Date.now() < merkZu && e.target.closest?.('[data-scr="tv"], .sbig')) { e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener("contextmenu", e => { if (e.target.closest?.(".room, .sbig")) e.preventDefault(); });
+// Hier lässt sich etwas antippen: Bildschirme schimmern, die Konsole wackelt. Immer nur eins, mit langer Pause, bis man es kennt
+// su_rtipp: { tv, pc, kons: wie oft angetippt }. Bildschirme brauchen zwei Tipps, die Konsole einen
+const RTIPP = { kons: 1, tv: 2, pc: 2 }, rtippOffen = () => { const t = store.get("su_rtipp", {}); return Object.keys(RTIPP).filter(k => (t[k] || 0) < RTIPP[k] && !(k === "kons" && localStorage.getItem("su_spiel"))); };
+function rtippTu(k) { if (!RTIPP[k]) return; const t = store.get("su_rtipp", {}); if ((t[k] || 0) >= RTIPP[k]) return; t[k] = (t[k] || 0) + 1; store.set("su_rtipp", t); }
+function raumWink(ms = 6500 + Math.random() * 3500) {
+  clearTimeout(ROOM.wt); if (isRM() || !rtippOffen().length) return;
+  ROOM.wt = setTimeout(() => {
+    const l = rtippOffen(), R = $(".room"); if (!R || ROOM.tab !== "r" || !l.length || isRM() || !($("#roomDlg").open || roomPage())) return;
+    const q = R.getBoundingClientRect(); if (document.hidden || topDialog() && topDialog().id !== "roomDlg" || !$("#scrBig")?.hidden || q.bottom < 80 || q.top > innerHeight) return raumWink(4000);
+    const k = l.find(x => x !== ROOM.wk) || l[0]; ROOM.wk = k; ROOM.wn = (ROOM.wn || 0) + 1;
+    if (k === "kons") R.querySelector(".kons img").animate([0, -10, 8, -7, 5, -3, 0].map((d, i) => ({ transform: `translateY(${i % 2 ? -3 : 0}%) rotate(${d}deg)` })), { duration: 760, easing: "ease-in-out" });
+    else R.querySelector(`.rgl.${k} u`).animate([{ transform: "translateX(-110%)" }, { transform: "translateX(210%)" }], { duration: 1500, easing: "ease-in-out" });
+    raumWink();
+  }, ms);
+}
 const roomLebt = (R, z, st) => ({   // Schichten des Raums: hinter und vor den Fundstücken
   hinten: `<i class="pfl" style="background-image:url('${R}pflanze-${z}.webp');background-position:${st * 20}% 0"></i><div class="fenw"><canvas width="360" height="280" id="fenC"></canvas></div>${z === "nacht" && roomWetter() === "klar" ? himmelSVG() : ""}<button class="scrb" data-scr="sky" style="left:58%;top:11%;width:33.5%;height:22%" aria-label="Fenster: etwas vorbeifliegen lassen"></button><button class="scrb pflb" data-pfl style="left:44%;top:${[52, 50, 46, 42, 38, 34][st]}%;width:16.5%;height:${67 - [52, 50, 46, 42, 38, 34][st]}%" aria-label="Pflanze gießen"></button>`,
   mitte: `<button class="hais" data-hai aria-label="Kuschelhai drücken"><i style="background-image:url('${R}liege-${z}.webp')"></i></button><i class="trueb" style="opacity:${{ klar: 0, regen: .26, gewitter: .4, nebel: .12 }[roomWetter()] * (z === "nacht" ? .4 : 1)}"></i>`,
@@ -16010,7 +16031,7 @@ function renderRoom(neu) {
     <div class="achh"><b>${n} von ${ACH.length}</b><span class="achbar"><i style="width:${achSumme(a) / achMax() * 100}%"></i></span><span class="note">${achSumme(a)} von ${achMax()} Stufen</span></div>
     <div class="achg">${ACH.map(([id, name, , , , geheim], i) => { const da = a.d[id], st = achStufe(id, a); return `<button data-ach="${id}" class="${da ? `da ak s${st}` : geheim ? "zu geh" : "zu"}${a.n.includes(id) ? " neu" : ""}" style="--sf:${AST_FARB[st]}">${!da && geheim ? "<i>?</i>" : achBild(id, st, i)}<span>${!da && geheim ? "Geheim" : achName(id, st)}</span>${achPkt(id, st)}</button>`; }).join("")}</div><div class="achbig" id="achBig" hidden></div>` : `
     <div class="room"><img src="${R}zimmer-${zeit}.webp" alt="Gemütliches Zimmer mit Regal, Fenster, Sofa, Fernseher und Schreibtisch" draggable="false">${raumDeko(R, zeit)}${lebt.hinten}${raumBild()}
-      ${ACH.map(([id], i) => a.d[id] ? `<i class="ding rdi" style="left:${achPos(i)[0].toFixed(2)}%;top:${achPos(i)[1]}%">${achBild(id, achStufe(id, a), i)}</i>` : "").join("")}${lebt.mitte}<canvas class="scr" id="scrTv"></canvas><canvas class="scr" id="scrPc"></canvas><button class="scrb" data-scr="tv" style="left:2%;top:55%;width:20%;height:17%" aria-label="Fernseher umschalten"></button><button class="scrb" data-scr="pc" style="left:66%;top:38%;width:18.5%;height:9.5%" aria-label="Bildschirm umschalten"></button>
+      ${ACH.map(([id], i) => a.d[id] ? `<i class="ding rdi" style="left:${achPos(i)[0].toFixed(2)}%;top:${achPos(i)[1]}%">${achBild(id, achStufe(id, a), i)}</i>` : "").join("")}${lebt.mitte}<canvas class="scr" id="scrTv"></canvas><canvas class="scr" id="scrPc"></canvas><button class="scrb" data-scr="tv" style="left:2%;top:55%;width:20%;height:17%" aria-label="Fernseher umschalten"><i class="rgl tv"><u></u></i></button><button class="scrb" data-scr="pc" style="left:66%;top:38%;width:18.5%;height:9.5%" aria-label="Bildschirm umschalten"><i class="rgl pc"><u></u></i></button>
       <button class="kons" data-kons aria-label="Spielkonsole öffnen"><img src="${R}konsole.webp" alt="" draggable="false"></button>
       <button class="regal" data-rt="a" aria-label="Regal: Erfolge ansehen"></button>${lebt.vorn}
       <i class="ggS" id="ggS"></i>${wzAn() ? `<i class="ggS" id="wzS"></i>` : ""}<button class="pet" data-pet style="left:${px}%;bottom:${100 - py}%;height:${ph}%" aria-label="${PETS[pet]} streicheln"><i class="ggh"><i class="ggb" style="background-image:url('${R}lauf-${pet}.webp')"></i></i><i class="inhand" style="background-image:url('${R}fern.webp')"></i></button>
@@ -16021,7 +16042,7 @@ function renderRoom(neu) {
     <div class="fxst"><b>Lieblingsplatz</b><div class="segs petat">${Object.entries(PET_AT).map(([k, [t]]) => `<button class="small${k === at ? " on" : ""}" data-petat="${k}">${t}</button>`).join("")}</div></div>
     <div class="fxst"><b>Draußen vor dem Fenster</b><div class="segs">${Object.entries(ROOM_ZEIT).map(([k, t]) => `<button class="small${(ROOM_ZEIT[state.opts.roomZeit] ? state.opts.roomZeit : "echt") === k ? " on" : ""}" data-rzeit="${k}">${t}</button>`).join("")}</div></div>
     ${raumDekoWahl()}${roomWahl()}${petwHTML()}`) + (dlg ? "" : "</div>");
-  if (ROOM.tab === "r") { lampHell(b.querySelector(".room")); ggAuf(); scrLos(); schnuppenLos(); petAblauf(); }
+  if (ROOM.tab === "r") { lampHell(b.querySelector(".room")); ggAuf(); scrLos(); schnuppenLos(); petAblauf(); raumWink(1800); }
   if (ROOM.tab === "a" && a.n.length) { a.n = []; store.set("su_ach", a); achBadge(); }
   if (neu && ROOM.tab === "a") achShow(neu, achStufe(neu) > 1); else if (neu) toast(`🏆 ${achStufe(neu) > 1 ? "Neue Stufe" : "Erfolg"}: ${achName(neu)}`);
 }
@@ -16034,7 +16055,7 @@ function achShow(id, auf) {
 [$("#roomDlg"), $("#grid")].forEach(h => h.addEventListener("click", e => {
   if (h.id === "grid" && !roomPage()) return;
   const q = s => e.target.closest(s), t = q("[data-rt]"), c = q("[data-ach]"), g = q("[data-achgo]")?.dataset.achgo, p = q("[data-petset]"), at = q("[data-petat]");
-  const scr = q("[data-scr]"), rz = q("[data-rzeit]");
+  const scr = q("[data-scr]"), rz = q("[data-rzeit]"); rtippTu(scr?.dataset.scr || q("[data-scrbig]")?.dataset.scrbig || (q("[data-kons]") ? "kons" : ""));
   if (roomKlick(e)) return; const sb = q("[data-scrbig]"), sn = q("[data-scrnav]");
   if (sb) { buzz(8); scrBig(sb.dataset.scrbig); } else if (sn || e.target.id === "scrBig") { buzz(8); const d = Number(sn?.dataset.scrnav || 0); if (d) scrBig(SCR.big, d); else $("#scrBig").hidden = true; }
   else if (scr) { buzz(8); scrNeu(scr.dataset.scr); scrLos(); } else if (rz) { buzz(8); state.opts.roomZeit = rz.dataset.rzeit; saveOpts(); roomStay(); }
