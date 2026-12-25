@@ -10,6 +10,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **↔ Reihenfolge der Kategorien:** lange drücken → links, rechts oder alle ordnen. In ⚙ zusätzlich ⤒ für ganz nach vorn. Aktive stehen immer links.
 - **🎞 Titel-Fenster:** „Ähnliche Titel“ klappt wieder zu. Die Seite hinter einem Fenster scrollt nicht mehr mit.
 - **📖 Vorlage:** Buch, Manga und Comic im selben Rahmen wie die anderen Bereiche, mit Sprung aus dem Reiter „Reihe“.
+- **🎯 Ensemble-Radar:** wieder alle Köpfe auf vier Ringen, ohne Reihen darunter. Abstand zur Mitte = wie gut du sie kennst. Nichts überdeckt sich mehr.
 - **🛋 Raum:** Bildschirme schimmern und die Konsole wackelt, bis man sie angetippt hat. Der Begleiter klopft den Fernseher um.
 - **Ruhiger:** kein Zwischenbild mehr unter 🎲. Fotoblende nur beim Öffnen des großen Titelbilds.
 - **🛡 „ohne rote Ampel“** heißt der Suchfilter jetzt. Langes Drücken erklärt alle Knöpfe dieser Reihe.
