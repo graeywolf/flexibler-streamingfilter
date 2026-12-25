@@ -1134,6 +1134,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .provlinks.eng { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 9px 2px; } .provlinks.eng a { width: auto; min-width: 0; letter-spacing: -.1px; gap: 3px; font-size: 10.5px; line-height: 1.2; } .provlinks.eng .ptile { min-width: 0; } .provlinks.eng a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .provlinks.eng a.mine span { color: var(--text); }
   .alcols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; } .alcol { min-width: 0; } .alcol > b { display: block; font-size: 14px; line-height: 1.25; } .alcol h4 { margin: 10px 0 5px; font-size: 12.5px; color: var(--muted); } .alcol .chips { gap: 6px; padding: 0; } .alcol .chips button { max-width: 100%; white-space: normal; text-align: left; overflow-wrap: anywhere; } .alcol button small { margin-left: 5px; color: var(--muted); font-weight: 600; } .alcol button small:empty { display: none; } .alcol button.null { opacity: .38; }
   .alfuss { position: sticky; bottom: 0; z-index: 2; margin-top: 12px; padding: 10px 0; border-top: 1px solid var(--line); background: var(--card); font-size: 14px; } .alfuss .btnrow { margin-top: 8px; }
+  .satzb { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; margin: 6px 0; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card, #1a1e28)); } .satzb span { flex: 1; min-width: 0; } .satzb small { display: block; color: var(--muted); } .satzb b { color: var(--accent); white-space: nowrap; }
+  .szb { background: none; border: 0; padding: 6px 2px; text-align: left; font-size: 13px; white-space: normal; } .saol { margin: 6px 0; padding-left: 20px; } .saol li { margin: 3px 0; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1906,7 +1908,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ·
-  Serienfiguren &amp; Uhrzeiten: <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA) · Handlungszeit: Wikidata · Hörproben: iTunes · Buchcover: <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> · Manga: <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a><br>
+  Serienfiguren &amp; Uhrzeiten: <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a> (CC BY-SA) · Handlungszeit: Wikidata · Hörproben: iTunes · Buchcover: <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a> · Manga: <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a> · Ablaufdaten: <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener">Streaming Availability API by Movie of the Night</a><br>
   Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.
 </footer>
 
@@ -1932,6 +1934,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <div data-ex="set" data-ii class="help">Haken = sichtbar, mit ↑ ↓ sortieren, aufs Emoji tippen = eigenes Emoji wählen. Langes Drücken auf einen Kategorie-Knopf zeigt immer den Namen.</div>
       <div id="catManage"></div>
       <div class="row" style="margin-top:6px"><button class="small" id="catRestore">Standard wiederherstellen (eigene bleiben)</button></div>
+    </details>
+    <details class="sset" id="secNmd"><summary>🙈 Nicht mein Ding <span class="note" id="nmdHead"></span></summary>
+      <div id="nmdBox"></div>
+      <div data-ex="set" data-ii class="help">Antippen = taucht in Entdecken, Trends, Kino, Stöbern und Empfehlungen nicht mehr auf. Suchst du gezielt danach oder wählst die Kategorie grün, siehst du es trotzdem. Deine Listen bleiben, wie sie sind. Trends und Empfehlungen kennen nur Genres, dort kann z. B. ein Superheldenfilm durchrutschen.</div>
     </details>
     <details class="sset" id="secLang"><summary>🗣 Sprachen <span class="note" id="langCount"></span></summary>
       <label class="tog"><input type="checkbox" id="langOn"> 🗣 Nach Originalsprache filtern</label>
@@ -2093,7 +2099,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <button class="small" id="imgCacheClear" data-help="Löscht die gespeicherte App-Datei und die zwischengespeicherten Titeldaten – nicht deine Listen. Beides wird bei Bedarf frisch geladen.">🧹 App-Speicher aufräumen</button></div>
     </details>
     </details>
-    <details class="sgrp" id="grpKey"><summary><span>🔑 Zugänge<small>TMDB, TMDB-Konto, IMDb &amp; Rotten Tomatoes</small></span></summary>
+    <details class="sgrp" id="grpKey"><summary><span>🔑 Zugänge<small>TMDB, TMDB-Konto, IMDb, Läuft bald aus</small></span></summary>
     <details class="sset" id="secApi"><summary>🔌 Schnittstellen auf einen Blick</summary><div id="apiBox"></div></details>
     <details class="sset" id="secKey"><summary>🔑 TMDB-Schlüssel <span class="keyfehlt">fehlt noch</span></summary>
       <div class="keysaved" id="keySaved" hidden>✅ Gespeichert <code id="keyMask"></code> <button class="small" id="keyChange">Ändern</button></div>
@@ -2135,6 +2141,18 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optOmNote"> ℹ️ Kurzer Hinweis nach 250 und 750 Abfragen am Tag</label>
       <div class="row"><label class="tog">📈 Karriere-Kurve zeigt <select id="optCareerSrc"><option value="tmdb">★ TMDB</option><option value="imdb">IMDb</option><option value="rt">🍅 Rotten Tomatoes</option></select></label></div>
       <div data-ex="set" data-ii class="help">Geht auch mit dem farbigen Knopf über der Kurve. IMDb und 🍅 kosten beim ersten Mal eine Abfrage je Titel (höchstens 80).</div>
+    </details>
+    <details class="sset" id="secAus"><summary>⏳ Läuft bald aus <span class="note">(optional)</span></summary>
+      <div class="help">Warnt dich, <b>bevor</b> ein gemerkter Titel deinen Dienst verlässt. TMDB kennt diese Termine nicht, dafür braucht es einen dritten, kostenlosen Schlüssel.</div>
+      <div class="keysaved" id="saSaved" hidden>✅ Gespeichert <code id="saMask"></code> <button class="small" id="saChange">Ändern</button></div>
+      <div id="saEdit">
+        <ol class="help saol"><li><a href="https://developers.movieofthenight.com/" target="_blank" rel="noopener">developers.movieofthenight.com</a> öffnen und E-Mail eingeben</li><li>Link in der E-Mail bestätigen</li><li>Schlüssel (API Key) kopieren und hier einfügen</li></ol>
+        <div class="note">⏱ Dauert etwa 2 Minuten, ohne Zahlungsdaten.</div>
+        <div class="row"><input id="saInput" class="secret" type="text" placeholder="Schlüssel (optional)" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore></div>
+        <button id="saSave" class="on keygo">Prüfen &amp; übernehmen</button><span class="keymsg" id="saMsg" role="status"></span>
+      </div>
+      <div class="note" id="saStand"></div>
+      <div data-ex="set" data-ii class="help">Geprüft werden nur gemerkte und angefangene Titel, die gerade auf deinen Diensten laufen, etwa einmal pro Woche und im Hintergrund. Kostenlos sind 1000 Abfragen im Monat, die App hört vorher von selbst auf. Der Schlüssel bleibt in diesem Browser. Die Termine stammen von der <a href="https://www.movieofthenight.com/about/api" target="_blank" rel="noopener">Streaming Availability API by Movie of the Night</a> und können sich ändern.</div>
     </details>
     </details>
     <details class="sgrp" id="grpMore"><summary><span>🧪 Extras<small>Experimente, Entwickler</small></span></summary>
@@ -2585,7 +2603,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.56";
+const VERSION = "4.57";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2631,7 +2649,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 // ================= Speicher (nur im Browser) =================
 // Eigenes: wird zwischen zwei offenen Fenstern abgeglichen. ST_RAW = Stand, den dieses Fenster zuletzt gelesen oder geschrieben hat
 const ST_KEYS = new Set(["sb_watch", "sb_seen", "sb_progress", "sb_diary", "sb_fav", "sb_lists", "sb_news", "sb_cal", "sb_follow", "sb_studios", "sb_customcats", "sb_feels", "sb_recipes", "sb_opts"]), ST_RAW = new Map(), stBad = new Set();
-const ST_CACHE = ["sb_omdbcache", "sb_boot", "sb_devlog", "sb_ampc", "sb_feelwd", "sb_fog", "sb_castidx", "sb_crewidx", "sb_pmix", "sb_pgen", "sb_cqp", "sb_eprt", "sb_eptot", "sb_recent", "sb_watchinfo"];   // lädt sich alles neu
+const ST_CACHE = ["sb_omdbcache", "sb_aus", "sb_boot", "sb_devlog", "sb_ampc", "sb_feelwd", "sb_fog", "sb_castidx", "sb_crewidx", "sb_pmix", "sb_pgen", "sb_cqp", "sb_eprt", "sb_eptot", "sb_recent", "sb_watchinfo"];   // lädt sich alles neu
 const stPut = (k, t) => { try { localStorage.setItem(k, t); return true; } catch { return false; } };
 // Hat ein anderes Fenster inzwischen gespeichert? Dann nur dessen Änderungen übernehmen, die eigenen bleiben
 function stMerge(k, live) {
@@ -3162,16 +3180,16 @@ let TMDB_WAIT = 15000;
 async function tmdb(path, params = {}, prio = false) {
   const key = getKey();
   if (!key) throw new Error("NOKEY");
-  const url = new URL(API + path);
+  const url = new URL(API + path), nm = nmdFuer(path, params); if (nm) params = nm.params;
   const headers = { accept: "application/json" };
   if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key; else url.searchParams.set("api_key", key);
-  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== null && v !== "" && k[0] !== "_") url.searchParams.set(k, v);
   return schedule(async () => {
     const t0 = performance.now(); DEV.active++; devHud();
     try {
       for (let attempt = 0; ; attempt++) {
         let res;   // höchstens 15 Sekunden warten, dann ein zweiter Versuch – eine hängende Anfrage hielt sonst die ganze Ansicht auf
-        try { res = await fetch(url, { headers, signal: AbortSignal.timeout?.(attempt ? 25000 : TMDB_WAIT) }); if (res.ok) return await res.json(); }
+        try { res = await fetch(url, { headers, signal: AbortSignal.timeout?.(attempt ? 25000 : TMDB_WAIT) }); if (res.ok) { const j = await res.json(); return nm ? nmdAus(j, nm, path) : j; } }
         catch (e) { if (attempt || navigator.onLine === false) throw new Error("NETZ"); DEV.retry++; await new Promise(r => setTimeout(r, 500)); continue; }
         if (res.status >= 500 && !attempt) { DEV.retry++; await new Promise(r => setTimeout(r, 800)); continue; }
         if (res.status === 429 && attempt < 2) { DEV.retry++; await new Promise(r => setTimeout(r, 1200)); continue; }
@@ -3181,6 +3199,29 @@ async function tmdb(path, params = {}, prio = false) {
     } catch (e) { DEV.err++; devLog("TMDB", path + " → " + (e?.message || e)); throw e; }
     finally { const ms = performance.now() - t0; DEV.req++; DEV.ms += ms; DEV.max = Math.max(DEV.max, ms); DEV.active--; devHud(); }
   }, prio);
+}
+
+// ===== v4.57: 🙈 Nicht mein Ding – Arten, die in Vorschlägen nie auftauchen. Suche, Personen, eigene Listen und bewusst Gewähltes bleiben =====
+var NMD_X = [["x_sup", "🦸", "Superhelden", [9715]], ["x_mus", "🎶", "Musicals", [4344]], ["x_zom", "🧟", "Zombies", [12377]], ["x_vam", "🧛", "Vampire", [3133]], ["x_tru", "🔦", "True Crime", [33722]], ["x_sta", "🎤", "Stand-up", [9716]], ["x_kon", "🎸", "Konzerte", [6029, 156205]], ["x_wre", "🤼", "Wrestling", [5970]]]
+  .map(([id, emoji, name, kw]) => ({ id, emoji, name, applies: () => true, exc: () => ({ without_keywords: kw }), match: it => { const d = detailCache.get(keyOf(it.type, it.id)); return !!d && kwList(d).some(x => kw.includes(x.id)); } }));
+function nmdL() { const l = state.opts.nmd; if (!l?.length) return []; try { const c = [...allCats(), ...NMD_X]; return l.map(id => c.find(x => x.id === id)).filter(x => x && state.gsel?.[x.id] !== 1); } catch { return []; } }
+var NMD_RE = /^\/(discover|trending)\/|^\/(movie|tv)\/(now_playing|popular|upcoming|top_rated|on_the_air|airing_today|\d+(\/(recommendations|similar))?)$/;
+function nmdFuer(path, p) {
+  if (!state.opts.nmd?.length || !NMD_RE.test(path) || p._frei || p.with_cast || p.with_crew || p.with_people) return null;
+  const teile = v => String(v ?? "").split(/[,|]/).filter(Boolean), wg = teile(p.with_genres), wk = teile(p.with_keywords), t = /^\/(?:discover\/)?(movie|tv)/.exec(path)?.[1] || "", g = [], k = [];
+  const l = nmdL().filter(c => { const e = t && c.applies(t) ? c.exc(t) : {}, eg = (e.without_genres || []).map(String), ek = (e.without_keywords || []).map(String); if (eg.some(x => wg.includes(x)) || ek.some(x => wk.includes(x)) || c.id === "anime" && p.with_original_language === "ja") return false; g.push(...eg); k.push(...ek); return true; });
+  if (!l.length) return null; const zu = (a, b) => [...new Set([...teile(a), ...b])].join(",");
+  return { l, t, params: path.startsWith("/discover/") ? { ...p, without_genres: zu(p.without_genres, g), without_keywords: zu(p.without_keywords, k) } : p };
+}
+function nmdAus(j, nm, path) {
+  const ok = x => { const type = x.media_type || nm.t; if (type !== "movie" && type !== "tv" || !x.genre_ids) return true; const it = { id: x.id, type, genres: x.genre_ids, lang: x.original_language }; return !nm.l.some(c => c.applies(type) && c.match(it)); };
+  const f = o => { if (!Array.isArray(o?.results)) return; const n = o.results.length; o.results = o.results.filter(ok); if (n > o.results.length) o._nmd = n - o.results.length; };
+  if (/\/\d+$/.test(path)) { f(j.recommendations); f(j.similar); } else f(j); return j;
+}
+const nmdTxt = () => { const l = nmdL(); return l.length ? ` · 🙈 ohne ${l.slice(0, 3).map(c => catName(c)).join(", ")}${l.length > 3 ? ` +${l.length - 3}` : ""}` : ""; };
+function nmdSet() {
+  const an = state.opts.nmd || [], c = [...allCats(), ...NMD_X], b = x => `<button data-nmd="${esc(x.id)}" class="${an.includes(x.id) ? "exc" : ""}" aria-pressed="${an.includes(x.id)}">${x.emoji || ""} ${esc(catName(x))}</button>`; $("#nmdHead").textContent = an.length ? "· " + an.length : "";
+  $("#nmdBox").innerHTML = `<div class="chips wrap">${c.map(b).join("")}</div>`;
 }
 
 // ================= Dienste (Varianten „mit Werbung“ zusammengefasst) =================
@@ -3204,27 +3245,27 @@ const chanTop = g => { const i = CHAN_TOP.findIndex(re => re.test(String(g.name)
 const NUM_DEF = { vote: ["minVote", "voteMode", "gte"], year: ["yearVal", "yearMode", "gte"], rt: ["rtVal", "rtMode", "lte"] };
 const numV = f => Number(state.opts[NUM_DEF[f][0]]) || 0;
 const numM = f => state.opts[NUM_DEF[f][1]] || NUM_DEF[f][2];
-const NUM_SYM = { gte: "≥", lte: "≤", eq: "=" };
+const NUM_SYM = { gte: "≥", lte: "≤", eq: "=", bw: "" }, jBis = () => numM("year") === "bw" ? "–" + state.opts.yearBis : "";   // bw = von–bis, kommt aus der Suche in Worten
 const numActive = () => ["vote", "year", "rt"].filter(f => numV(f) > 0).length;
 function numText() {
-  return [numV("vote") ? `★ ${NUM_SYM[numM("vote")]} ${numV("vote")}` : "", numV("year") ? `Jahr ${NUM_SYM[numM("year")]} ${numV("year")}` : "", numV("rt") ? `${NUM_SYM[numM("rt")]} ${numV("rt")} Min.` : ""].filter(Boolean).join(" · ");
+  return [numV("vote") ? `★ ${NUM_SYM[numM("vote")]} ${numV("vote")}` : "", numV("year") ? `Jahr ${NUM_SYM[numM("year")]} ${numV("year")}${jBis()}` : "", numV("rt") ? `${NUM_SYM[numM("rt")]} ${numV("rt")} Min.` : ""].filter(Boolean).join(" · ");
 }
 function numLabel() {
   const v = numV("vote"), y = numV("year"), r = numV("rt"), sym = f => numM(f) === "gte" ? "≥" : NUM_SYM[numM(f)];
   if (!v && !y && !r) return "★ alle";
-  if (numActive() === 1) return v ? (numM("vote") === "gte" ? `★ ${v}+` : `★${sym("vote")}${v}`) : y ? `📅${sym("year")}${y}` : `⏱${sym("rt")}${r}`;
+  if (numActive() === 1) return v ? (numM("vote") === "gte" ? `★ ${v}+` : `★${sym("vote")}${v}`) : y ? `📅${sym("year")}${y}${jBis()}` : `⏱${sym("rt")}${r}`;
   return (v ? `★${numM("vote") === "gte" ? v + "+" : sym("vote") + v}` : "") + (y ? "📅" : "") + (r ? "⏱" : "");
 }
 function numParams(t, p) {
   const v = numV("vote"), y = numV("year"), r = numV("rt"), df = dateField(t);
   if (v) { const m = numM("vote"); p["vote_average.gte"] = m === "lte" ? 0.1 : v; if (m !== "gte") p["vote_average.lte"] = m === "eq" ? v + 0.99 : v; }
-  if (y) { const m = numM("year"), lo = m === "lte" ? "" : `${y}-01-01`, hi = m === "gte" ? "" : `${y}-12-31`;
+  if (y) { const m = numM("year"), lo = m === "lte" ? "" : `${y}-01-01`, hi = m === "gte" ? "" : `${m === "bw" ? state.opts.yearBis : y}-12-31`;
     if (lo && !(p[df + ".gte"] > lo)) p[df + ".gte"] = lo;
     if (hi && !(p[df + ".lte"] && p[df + ".lte"] < hi)) p[df + ".lte"] = hi; }
   if (r) { const m = numM("rt"); p["with_runtime.gte"] = m === "lte" ? 1 : m === "eq" ? Math.max(1, r - 10) : r; if (m !== "gte") p["with_runtime.lte"] = m === "eq" ? r + 10 : r; }
 }
 function numOk(it) {   // dasselbe lokal (z. B. „nur gesehene“)
-  const cmp = (f, x, tol = 0) => { const m = numM(f), v = numV(f); return m === "gte" ? x >= v : m === "lte" ? x <= v : Math.abs(x - v) <= tol; };
+  const cmp = (f, x, tol = 0) => { const m = numM(f), v = numV(f); return m === "bw" ? x >= v && x <= state.opts.yearBis : m === "gte" ? x >= v : m === "lte" ? x <= v : Math.abs(x - v) <= tol; };
   if (numV("vote")) { const x = it.vote || 0; if (!x || (numM("vote") === "eq" ? !(x >= numV("vote") && x < numV("vote") + 1) : !cmp("vote", x))) return false; }
   if (numV("year")) { const x = Number(String(it.date || "").slice(0, 4)); if (!x || !cmp("year", x)) return false; }
   if (numV("rt")) { const x = it.type === "movie" ? it.minutes : it.epMin; if (x && !cmp("rt", x, 10)) return false; }
@@ -3414,7 +3455,7 @@ const apiHTML = () => { const n = omdbUse().n; return `<div class="apil">
   <div><b>🐶 Does the Dog Die</b><span>nicht angeschlossen</span><p>Nur als Link in der Inhalts-Ampel und unter „Was kommt darin vor?“.</p></div></div>`; };
 
 // 🔖 Filter-Lesezeichen (v4.54): höchstens drei, vorn in der Kategorien-Reihe. Merkt Filme/Serien, Sortierung, Kategorien, Dienste und die Filterzeile
-var fmk = store.get("sb_fmk", []); const FMK_O = { days: 0, showAll: false, seenMode: "hide", fsk: null, fskMode: "", minVote: 0, voteMode: "", yearVal: 0, yearMode: "", rtVal: 0, rtMode: "" };
+var fmk = store.get("sb_fmk", []); const FMK_O = { days: 0, showAll: false, seenMode: "hide", fsk: null, fskMode: "", minVote: 0, voteMode: "", yearVal: 0, yearMode: "", yearBis: 0, rtVal: 0, rtMode: "" };
 const fmkJetzt = () => ({ type: state.type, sort: { ...state.sort }, gsel: { ...state.gsel }, psel: { ...state.psel }, o: Object.fromEntries(Object.entries(FMK_O).map(([k, v]) => [k, state.opts[k] ?? v])) });
 const fmkKey = v => JSON.stringify([v.type, v.sort.key, v.sort.dir, Object.entries(v.gsel).sort(), Object.entries(v.psel).sort(), Object.keys(FMK_O).map(k => k === "fskMode" && v.o.fsk == null || k === "voteMode" && !v.o.minVote || k === "yearMode" && !v.o.yearVal || k === "rtMode" && !v.o.rtVal ? "" : v.o[k])]);
 const fmkAn = v => Object.keys(v.gsel).length + Object.keys(v.psel).length > 0 || !!(v.o.days || v.o.fsk != null || v.o.minVote || v.o.yearVal || v.o.rtVal || v.o.showAll || v.o.seenMode !== "hide");
@@ -3749,7 +3790,7 @@ function makeSource(specs, cmp) {
     S.page[s.key]++;
     const data = await tmdb(s.path, { ...s.params, page: S.page[s.key] }).catch(e => { S.page[s.key]--; throw e; });
     const total = Math.min(data.total_pages || 1, s.max || 500);
-    if (S.page[s.key] >= total || !data.results.length) S.done[s.key] = true;
+    if (S.page[s.key] >= total || !data.results.length && !data._nmd) S.done[s.key] = true;
     const got = s.map(data.results); if (s.fix) await s.fix(got);
     S.buf[s.key].push(...got);
   }
@@ -3990,7 +4031,7 @@ function loadDiscover(reset) {
       return whyNot(it, info, provIds);
     },
     () => {
-      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + namesOf(provIds, 5)}`;
+      let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : "auf " + namesOf(provIds, 5)}${nmdTxt()}`;
       if (!state.shown) s = "Nichts gefunden. " + s;
       setStatus(s + reasonsText(), false, rbHint(provIds));
     });
@@ -4043,7 +4084,7 @@ function loadSearch(reset) {
     () => {
       if (on && !state.shown && state.qSkip) { state.qAll = state.query; state.qNone = true; loadSearch(true); return; }   // nichts passt: lieber alles zeigen als eine leere Seite
       const andere = () => { if (state.qOther) $("#status").insertAdjacentHTML("beforeend", ` <button class="small" data-qtyp>+ ${state.qOther} ${state.type === "movie" ? (state.qOther === 1 ? "Serie" : "Serien") : (state.qOther === 1 ? "Film" : "Filme")} zeigen</button>`); };
-      if (!state.shown) { setStatus(`Nichts gefunden für „${state.query}“${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.`, false, state.qOther ? "" : "Schreibweise prüfen oder den Originaltitel versuchen."); andere(); return; }
+      if (!state.shown) { setStatus(`Nichts gefunden für „${state.query}“${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.`, false, state.qOther ? "" : satzT ? "Als Beschreibung verstanden: oben auf 🪄 tippen." : "Schreibweise prüfen oder den Originaltitel versuchen."); andere(); return; }
       const q = `Suche „${state.query}“`;
       if (cf && state.qNone) { setStatus(`${q} · Nichts davon passt (${cf.txt}), hier sind alle Treffer`); andere(); return; }
       setStatus(cf ? `${q} · ${on ? cf.txt : "alle Treffer"}` : `${q} · deine Dienste hervorgehoben, andere abgedunkelt`);
@@ -4406,6 +4447,50 @@ async function episodeGroupTable(gid) {
   return `<table>${rows}</table><div data-ex="detail" class="note">Verfügbarkeit gibt es nur für die Standard-Einteilung.</div>`;
 }
 
+// ===== v4.57: ⏳ Läuft bald aus – Termine nur für gemerkte und angefangene Titel, mit eigenem Schlüssel =====
+var getSa = () => (localStorage.getItem("sb_sakey") || "").trim(), SA_URL = "https://api.movieofthenight.com/v4";
+var AUS = { m: store.get("sb_aus", {}) || {}, q: store.get("sb_ausq", null), busy: false, bad: false };   // m: { k: { t, l: [[dienst, art, zusatz, tag, bald]], n } }
+var SA_G = { netflix: /^netflix/i, prime: /^amazon prime/i, disney: /^disney/i, hbo: /^hbo max$/i, apple: /^apple tv/i, wow: /^wow$/i, paramount: /^paramount/i, rtl: /^rtl\+/i, joyn: /^joyn/i, crunchyroll: /^crunchyroll$/i, arte: /^arte$/i, ard: /^ard mediathek$/i, zdf: /^zdf$/i, mubi: /^mubi$/i, magentatv: /^magenta/i, plutotv: /^pluto/i, adn: /^(adn|animation digital)/i, hayu: /^hayu$/i, kanopy: /^kanopy$/i, plex: /^plex/i, curiosity: /^curiosity/i };
+function ausG([id, art, zus]) {
+  const l = selectedGroups(); if (art === "addon") { const z = zus.toLowerCase().replace(/\+/g, " plus").trim(); return l.find(g => { const n = g.name.toLowerCase().replace(/\+/g, " plus"); return n.startsWith(z) && (id === "prime" ? /amazon channel$/.test(n) : id === "apple" && /apple tv channel$/.test(n)); }); }
+  return SA_G[id] && l.find(g => SA_G[id].test(g.name) && !/channel$/i.test(g.name));
+}
+function ausInfo(k) {   // { l: [{ g, tag, n }] bald weg, rest: [Gruppen, die bleiben] } oder null
+  const c = AUS.m[k]; if (!c?.l?.length || !getSa()) return null; const m = new Map(), inf = wlInfo(k), hier = inf && new Set(gkeys(mineOf(inf)));   // nur, was auch TMDB dort sieht
+  for (const e of c.l) { const g = ausG(e); if (!g || hier && !hier.has(g.key)) continue; const n = e[3] ? daysUntil(e[3]) : e[4] ? 14 : 999; if (n < 0) continue; const alt = m.get(g.key); if (!alt || n > alt.n) m.set(g.key, { g, tag: e[3], n }); }
+  const a = [...m.values()].sort((x, y) => x.n - y.n), l = a.filter(x => x.n <= 31); return l.length ? { l, rest: a.filter(x => x.n > 31).map(x => x.g) } : null;
+}
+function ausText(k, kurz) {
+  const i = ausInfo(k); if (!i) return ""; const x = i.l[0], b = i.l.length > 1 && i.l.every(y => y.tag === x.tag) ? i.l : [x], w = !x.tag ? "Bald weg" : x.n === 0 ? "Nur noch heute" : x.n === 1 ? "Noch bis morgen" : `Noch ${x.n} Tage`, danach = [...i.rest, ...i.l.filter(y => !b.includes(y)).map(y => y.g)];
+  return `⏳ ${w} bei ${b.map(y => y.g.name).join(", ")}${x.tag && x.n > 1 && !kurz ? ` (bis ${fmtDate(x.tag)})` : ""}${danach.length && !kurz ? ` · danach noch bei ${danach.slice(0, 2).map(g => g.name).join(", ")}${danach.length > 2 ? ` und ${danach.length - 2} weiteren` : ""}` : ""}`;
+}
+var ausFrei = () => { const q = AUS.q; return !q?.max || Date.now() > q.bis ? 1000 : q.max - q.n; };
+async function ausHol(k) {
+  const [t, id] = k.split(":"), r = await fetch(`${SA_URL}/shows/${t}/${id}?country=${REGION.toLowerCase()}&series_granularity=show`, { headers: { "X-API-Key": getSa() }, signal: AbortSignal.timeout?.(20000) }), h = x => r.headers.get(x);
+  if (h("x-quota-granted")) { AUS.q = { n: Number(h("x-quota-used")) || 0, max: Number(h("x-quota-granted")) || 1000, bis: Date.parse(h("x-quota-reset")) || Date.now() + 864e5 }; store.set("sb_ausq", AUS.q); }
+  if (r.status === 401 || r.status === 403) { AUS.bad = true; throw new Error("BADKEY"); } if (r.status === 429) { AUS.q = { n: 1, max: 1, bis: AUS.q?.bis > Date.now() ? AUS.q.bis : Date.now() + 36e5 }; store.set("sb_ausq", AUS.q); throw new Error("LIMIT"); }
+  if (!r.ok && r.status !== 404) throw new Error("HTTP " + r.status); const j = r.ok ? await r.json() : {}, o = j.streamingOptions?.[REGION.toLowerCase()] || [], c = AUS.m[k] || {};
+  c.t = Date.now(); c.l = o.filter(x => ["subscription", "free", "addon"].includes(x.type)).map(x => [x.service?.id || "", x.type, x.addon?.name || "", x.expiresOn ? new Date(x.expiresOn * 1000).toLocaleDateString("sv") : "", x.expiresSoon ? 1 : 0]); AUS.m[k] = c;
+  const i = ausInfo(k), w = watch[k] || progress[k]; if (i && i.l[0].n <= 14 && w && state.opts.notify.watch && c.n !== (i.l[0].tag || "bald")) { c.n = i.l[0].tag || "bald"; const x = itemCache.get(k) || w; addNews({ kind: "watch", type: t, id: Number(id), title: w.title || x.title, poster: w.poster || x.poster, text: i.l[0].tag ? `⏳ Nur noch bis ${fmtDate(i.l[0].tag)} bei ${i.l[0].g.name}` : ausText(k, true) }); }
+}
+var ausKeys = () => [...new Set([...Object.keys(watch), ...Object.keys(progress).filter(k => !progress[k]?.ruht && !seen[k])])].filter(k => mineOf(wlInfo(k)).length);
+async function ausLauf() {   // im Hintergrund, zuerst nie Geprüftes, dann das Älteste
+  if (!getSa() || AUS.busy || AUS.bad || navigator.onLine === false || !state.groups.length) return; AUS.busy = true;
+  try {
+    await wlReady(); const ks = ausKeys(), tage = Math.max(7, Math.ceil(ks.length * 30 / 700)), da = Object.keys(AUS.m).length, alt = k => { const c = AUS.m[k]; if (!c) return 0; const i = ausInfo(k), weg = c.l.some(e => e[3] && daysUntil(e[3]) < 0); return c.t + (weg ? 1 : i && i.l[0].n <= 10 ? Math.min(3, tage) : tage) * 864e5; };
+    const heute = today(), z = store.get("sb_ausd", null), schon = z?.d === heute ? z.n : 0, l = ks.filter(k => alt(k) < Date.now()).sort((a, b) => alt(a) - alt(b)).slice(0, Math.max(0, Math.min((da ? 40 : 150) - schon, ausFrei() - 30))); let n = 0, stop = false;
+    await pool(l, 2, async k => { if (stop) return; try { await ausHol(k); n++; if (wlHere() && ausInfo(k)) wlShow(k); } catch (e) { if (/BADKEY|LIMIT/.test(e.message)) stop = true; } });
+    if (n) { for (const k in AUS.m) if (!watch[k] && !progress[k]) delete AUS.m[k]; store.set("sb_aus", AUS.m); store.set("sb_ausd", { d: heute, n: schon + n }); ausStand(); if (state.view === "watch" && !openDialogs().length) renderNav(); }
+  } catch {} finally { AUS.busy = false; }
+}
+function ausStand() { const e = $("#saStand"); if (!e) return; const q = AUS.q, n = Object.keys(AUS.m).length; e.textContent = !getSa() ? "" : AUS.bad ? "⚠ Der Schlüssel wird nicht mehr angenommen." : `${plural(n, "Titel", "Titel")} geprüft${q && q.max > 1 && Date.now() < q.bis ? ` · ${q.n} von ${q.max} Abfragen diesen Monat` : q?.max === 1 ? " · Monatslimit erreicht" : ""}`; }
+async function ausDetail(k) {   // Titel-Fenster: gemerkte Titel bei Bedarf sofort nachsehen
+  const zeig = () => { const e = $("#dAus"); if (!e || detailKey !== k) return; const t = ausText(k); e.textContent = t; e.hidden = !t; }; zeig(); const c = AUS.m[k];
+  if (!getSa() || AUS.bad || !watch[k] && !progress[k] || c && Date.now() - c.t < 3 * 864e5 || ausFrei() < 10 || !mineOf(providerCache.get(k)).length || navigator.onLine === false) return;
+  try { await ausHol(k); store.set("sb_aus", AUS.m); zeig(); } catch {}
+}
+setTimeout(ausLauf, 9000);
+
 // ================= Ansicht: Merkliste (+ Weiterschauen) =================
 const gkeys = ids => [...new Set((ids || []).map(id => groupOf(id)?.key).filter(Boolean))];
 function syncWatch(w, info) {
@@ -4465,6 +4550,7 @@ function listChipsHTML() {
   if (v === "watch") return `<button class="add qa" data-lf="__qa" data-help="Schnell merken: Titel sprechen oder tippen und direkt merken – auch ganze Listen aus Screenshots einfügen">＋ Titel</button>` + chip("all", "Alle") + chip("going", "▶ Angefangen", "Serien, bei denen du Folgen abgehakt hast")
     + chip("new", "🆕 Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "🎌 Anime")
     + (Object.values(watch).some(goneNote) || f === "gone" ? chip("gone", "⚠ Weg", "Gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben") : "")
+    + (f === "aus" || getSa() && ausKeys().some(k => ausInfo(k)) ? chip("aus", "⏳ Läuft bald aus", "Gemerkte und angefangene Titel, die in den nächsten 31 Tagen einen deiner Dienste verlassen. Was zuerst geht, steht oben") : "")
     + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über 📂 befüllen · lange drücken = löschen")).join("")
     + (lists.some(l => l.id === f) ? `<button class="add" data-lf="__edit" data-help="Diese Liste umbenennen oder löschen">✎</button>` : "")
     + `<button class="add" data-lf="__new" data-help="Eigene Liste anlegen, z. B. „🎄 Weihnachten“">＋ Liste</button>`
@@ -4500,6 +4586,7 @@ function wlCard(k) {
   const r = wlRes(k); if (!r) return ""; const { w, info, d, st } = r, lines = [];
   if (wlGoing(r)) lines.push(`<div class="note good">▶ ${st.next ? `weiter mit S${st.next.s}E${st.next.e} · ` : ""}noch ${st.aired - st.watched} Folgen</div>`);
   if (w.note && !w.noteGood && Date.now() - (w.noteAt || 0) < 14 * 86400000) lines.push(`<div class="note warn">${esc(w.note.replace(/^Neu bei .*? · (?=Nicht mehr)/, ""))}</div>`);
+  { const a = ausText(k, true); if (a) lines.push(`<div class="note warn">${esc(a)}</div>`); }
   const up = upcomingText(w.type, d);
   if (up) lines.push(`<div class="note warn">${esc(up)}</div>`);
   const h = cardHTML(r.it, info, lines.join("") + (noteOf(k) ? `<div class="notec">✎ ${esc(noteOf(k))}</div>` : "")); wl.h.set(k, h); return h;
@@ -4536,6 +4623,7 @@ function wlFront() {   // was gerade zu sehen ist, zuerst nachsehen
 }
 addEventListener("scroll", () => { if (!wl.q.length) return; clearTimeout(wl.t); wl.t = setTimeout(wlFront, 160); }, { passive: true });
 async function loadWatch() {
+  setTimeout(ausLauf, 5000);
   if (wallOn("watch")) { ++state.run; $("#more").hidden = true; return openWall(); }
   const run = ++state.run; wl.run = run;
   if (!(GRID_VIEW === "watch" && scrollY > 0)) $("#grid").innerHTML = "";   // Neuzeichnen beim Scrollen: alte Kacheln stehen lassen, sonst springt die Seite nach oben
@@ -4553,10 +4641,10 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     let rows = res.filter(r => r.inWatch || going(r));
     const total = rows.length;
     const f = state.opts.watchFilter;
-    if (f !== "all" && !["going", "new", "anime", "gone"].includes(f) && !lists.some(l => l.id === f)) state.opts.watchFilter = "all";
+    if (f !== "all" && !["going", "new", "anime", "gone", "aus"].includes(f) && !lists.some(l => l.id === f)) state.opts.watchFilter = "all";
     const FILTERS = {
       all: () => true, going: r => going(r), new: r => !!posterHint(r.w.type, r.d),
-      anime: r => isAnimeIt(r.it.genres, r.it.lang ?? r.d?.original_language), gone: r => r.inWatch && goneNote(r.w),
+      anime: r => isAnimeIt(r.it.genres, r.it.lang ?? r.d?.original_language), gone: r => r.inWatch && goneNote(r.w), aus: r => !!ausInfo(r.k),
     };
     const fil = FILTERS[state.opts.watchFilter] || (r => r.inWatch && (watch[r.k]?.lists || []).includes(state.opts.watchFilter));
     rows = rows.filter(fil);
@@ -4577,7 +4665,7 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     const cmp = SORTF[state.opts.watchSort] || SORTF.smart, rev = state.opts.watchRev ? -1 : 1;
     rows.sort((a, b) => rev * cmp(a, b));
     const fav = r => (favs[r.k] ? 1 : 0);
-    rows.sort((a, b) => fav(b) - fav(a));   // ❤ zuerst, sonst gleiche Reihenfolge
+    if (state.opts.watchFilter === "aus") rows.sort((a, b) => ausInfo(a.k).l[0].n - ausInfo(b.k).l[0].n); else rows.sort((a, b) => fav(b) - fav(a));   // ❤ zuerst, sonst gleiche Reihenfolge
     const nextRows = state.opts.watchFilter === "all" ? res.filter(r => going(r) && r.st?.next && !progress[r.k]?.ruht).sort((a, b) => fav(b) - fav(a) || (b.w.updated || 0) - (a.w.updated || 0)) : [];
     const soon = state.opts.watchFilter === "all" ? res.filter(r => r.w.type === "tv" && r.d?.next_episode_to_air?.air_date && nextDays(r.d) <= 14 && !nextRows.includes(r)) : [];
     const nxHTML = (nextRows.length || soon.length) ? `<div class="nextbar${state.opts.nxClosed ? " closed" : ""}" style="grid-column:1/-1"><h3 class="nxh" data-nxt><i class="tri">▶</i> Als Nächstes <span class="note">${nextRows.length + soon.length}</span></h3><div class="nxrow">
@@ -5219,7 +5307,7 @@ function renderDetail(type, d, prov) {
       <div class="sub" id="dMyRate"${s ? "" : " hidden"}>${s ? myRate(k) : ""}</div>
       <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
-      ${availability ? `<div class="sub">${availability}</div>` : ""}
+      ${availability ? `<div class="sub">${availability}</div>` : ""}<div class="sub note warn" id="dAus" hidden></div>${(queueMicrotask(() => ausDetail(k)), "")}
       ${state.opts.trip ? `<div class="sub" id="dUrl"></div>` : ""}
       <div class="provlinks${pNam() === "voll" ? "" : " eng"}" id="dProvLinks">${provLinksHTML(d, prov, deepCache.get(k))}</div>
       ${prov.ids.length && pNam() === "voll" && legZeig() ? `<div class="provleg" data-ex="detail"><span class="l-deep"><b class="lk deep">▶ direkt</b> = öffnet den Titel in der App</span><span class="l-srch"><b class="lk srch">Suche</b> = sucht beim Anbieter</span><span class="l-jw"><b class="lk jw">Liste</b> = „Wo ansehen“ bei JustWatch</span></div>` : ""}
@@ -7651,7 +7739,7 @@ const BACKUP_KEYS = ["sb_providers", "sb_opts", "sb_watch", "sb_seen", "sb_custo
   "sb_progress", "sb_follow", "sb_news", "sb_diary", "sb_cal", "sb_night", "sb_hiddencats", "sb_catorder", "sb_lists", "sb_catemoji", "sb_provhist", "sb_fav",
   "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_pflanze", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_mst"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 function backupText() {
-  const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["sb_key", "sb_omdb"] : [])];
+  const keys = [...BACKUP_KEYS, ...($("#bkKeys").checked ? ["sb_key", "sb_omdb", "sb_sakey"] : [])];
   const data = {};
   for (const k of keys) { const v = stBad.has(k) ? JSON.stringify(ST_LIVE[k]()) : localStorage.getItem(k); if (v != null) data[k] = v; }
   return JSON.stringify({ app: "flexibler-streamingfilter", version: VERSION, exported: new Date().toISOString(), data }, null, 1);
@@ -9592,6 +9680,7 @@ $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.c
 function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button class="small${btnOn(b) ? " on" : ""}" data-btn="${b[0]}">${b[1]}</button>`).join(""); }
 $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
+$("#nmdBox").addEventListener("click", e => { const b = e.target.closest("[data-nmd]"); if (!b) return; buzz(6); const l = state.opts.nmd || [], i = b.dataset.nmd; state.opts.nmd = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; saveOpts(); provDirty = true; nmdSet(); });
 $("#optEntd").addEventListener("change", e => { state.opts.entdZu = !e.target.checked; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
 for (const [id, o] of [["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
@@ -11480,8 +11569,8 @@ $("#detail").addEventListener("click", e => {
 // state.mf: [{ key, ic, n, m }] · m 1 = mit, 2 = ohne · key: t<Stichwort> | P840Q… spielt in | P915Q… gedreht in | O2024, Oall, Obest
 let mfSug = null, mfT = 0, mfRun = 0; const mfZ = new Map(), mfL = new Map(), mfW = new Map();
 const mfClear = () => { clearTimeout(mfT); mfRun++; mfSug = null; };
-const mfAt = m => state.mf.filter(x => x.m === m), mfKw = m => mfAt(m).filter(x => x.key[0] === "t").map(x => x.key.slice(1)), mfWd = m => mfAt(m).filter(x => x.key[0] !== "t");
-function mfParams(p) { const j = (a, b) => [a, ...b].filter(Boolean).join(","); if (!state.mf.length) return; p.with_keywords = j(p.with_keywords, mfKw(1)); p.without_keywords = j(p.without_keywords, mfKw(2)); p["vote_count.gte"] = Math.min(p["vote_count.gte"] ?? 5, 5); }
+const mfAt = m => state.mf.filter(x => x.m === m), mfKw = m => mfAt(m).filter(x => x.key[0] === "t").map(x => x.key.slice(1)), mfWd = m => mfAt(m).filter(x => !"tL".includes(x.key[0])), mfSpr = () => state.mf.find(x => x.key[0] === "L")?.key.slice(1) || "";   // L = Originalsprache
+function mfParams(p) { const j = (a, b) => [a, ...b].filter(Boolean).join(","); if (!state.mf.length) return; p._frei = 1; if (mfSpr()) p.with_original_language = mfSpr(); p.with_keywords = j(p.with_keywords, mfKw(1)); p.without_keywords = j(p.without_keywords, mfKw(2)); p["vote_count.gte"] = Math.min(p["vote_count.gte"] ?? 5, 5); }
 const mfTxt = () => mfAt(1).map(x => x.ic + " " + x.n).concat(mfAt(2).map(x => "ohne " + x.n)).join(" + ");
 // Liste der Titel zu einem Wikidata-Merkmal, bekannteste zuerst
 async function mfList(key, gross) {
@@ -11506,7 +11595,7 @@ async function loadMf(reset) {
 function mfSource(ids) {   // feste Liste aus Wikidata, geprüft mit denselben Filtern wie Entdecken
   const cf = searchCats(), mit = mfKw(1), ohne = mfKw(2), fskZ = d => { const m = /\d+/.exec(fskOf(d._t, d) || ""); return m ? +m[0] : null; }; ids = ids.filter(k => typesNow().includes(k.split(":")[0]));
   const lade = async l => { const r = await pool(l, 8, async k => { const [t, id] = k.split(":"), d = await exDetails(t, Number(id)).catch(() => null); if (!d) return null; const it = norm(d, t), kw = kwList(d).map(x => String(x.id)); it.minutes = d.runtime || d.episode_run_time?.[0] || 0; if (state.gsel.mini && t === "tv") await titleDetails("tv", d.id).catch(() => null);
-      if (!mit.every(x => kw.includes(x)) || ohne.some(x => kw.includes(x)) || cf && !cf.ok(it) || !numOk(it) || state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days || daysUntil(it.date) > 0)) return null;
+      if (!mit.every(x => kw.includes(x)) || ohne.some(x => kw.includes(x)) || mfSpr() && it.lang !== mfSpr() || cf && !cf.ok(it) || !numOk(it) || state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days || daysUntil(it.date) > 0)) return null;
       if (state.opts.fsk != null) { const f = fskZ({ ...d, _t: t }), z = +state.opts.fsk, mo = state.opts.fskMode; if (f == null || (mo === "lte" ? f > z : mo === "gte" ? f < z : f !== z)) return null; } return it; }); return r.filter(Boolean); };
   let i = 0, buf = null; if (state.sort.key === "pop") return { next: async () => { const l = ids.slice(i, i += 20); return lade(l); }, exhausted: () => i >= ids.length };
   return { next: async () => { if (!buf) buf = (await lade(ids.slice(0, 300))).sort(sortCmp()); return buf.splice(0, 20); }, exhausted: () => !!buf && !buf.length };
@@ -11542,18 +11631,67 @@ function mfSuggest(roh) {
 }
 let mfMehr = false;
 function mfRender() {
-  const box = $("#mfRow"); if (!box) return; const an = state.view === "discover" && state.searchOpen, sel = state.mf, s = an ? mfSug : null, frei = (s?.l || []).filter(x => !sel.some(y => y.key === x.key)); const eig = an && !s && !$("#search").value.trim() ? mst.filter(x => !sel.some(y => y.key === x.key)) : []; box.hidden = !an || !sel.length && !s && !eig.length; if (box.hidden) { box.innerHTML = ""; return; }
+  const box = $("#mfRow"); if (!box) return; const an = state.view === "discover" && state.searchOpen, sel = state.mf, s = an ? mfSug : null, frei = (s?.l || []).filter(x => !sel.some(y => y.key === x.key)); const eig = an && !s && !$("#search").value.trim() ? mst.filter(x => !sel.some(y => y.key === x.key)) : []; const feld = an ? $("#search").value.trim() : "", bsp = an && !feld && !sel.length; satzT = feld ? satzLies(feld) : null; box.hidden = !an || !sel.length && !s && !eig.length && !satzT && !bsp; if (box.hidden) { box.innerHTML = ""; return; }
   const z = x => x.z ? `<small>${x.z.toLocaleString("de-DE")}</small>` : "", h = "1× = mit (grün), 2× = ohne (rot), 3× = weg";
-  const neu = `${sel.length ? `<div class="chips wrap">${sel.map(x => `<button class="${x.m === 1 ? "inc" : "exc"}" data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.m === 1 ? TICK : "✕ ohne "}${x.ic} ${esc(x.n)}</button>`).join("")}</div>` : ""}${s ? frei.length ? `<div class="chips wrap">${frei.map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.ic} ${esc(x.n)}${z(x)}</button>`).join("")}</div>` : `<div class="note">${s.warte ? "🏷 Suche Merkmale …" : s.ort ? "Ort dazuschreiben, z. B. „spielt in Island“" : sel.length ? "" : "🏷 Kein Merkmal mit diesem Namen"}</div>` : ""}${eig.length ? `<div class="note mstk">★ Deine Merkmale</div><div class="chips wrap">${eig.slice(0, mfMehr ? 200 : 12).map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)}>${esc(x.n)}</button>`).join("")}${eig.length > 12 && !mfMehr ? `<button data-mfmehr>+ ${eig.length - 12}</button>` : ""}</div>` : ""}`;
+  const neu = `${satzT ? `<button class="satzb" data-satz>🪄 <span>${satzT.txt.map(esc).join(" · ")}${satzT.rest.length ? `<small>„${esc(satzT.rest.join(" "))}“ verstehe ich nicht</small>` : ""}</span><b>zeigen ›</b></button>` : ""}${bsp ? `<button class="szb note" data-szb>🪄 Ganze Sätze gehen auch: „${esc(SZ_BSP[szB])}“</button>` : ""}${sel.length ? `<div class="chips wrap">${sel.map(x => `<button class="${x.m === 1 ? "inc" : "exc"}" data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.m === 1 ? TICK : "✕ ohne "}${x.ic} ${esc(x.n)}</button>`).join("")}</div>` : ""}${s ? frei.length ? `<div class="chips wrap">${frei.map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.ic} ${esc(x.n)}${z(x)}</button>`).join("")}</div>` : `<div class="note">${s.warte ? "🏷 Suche Merkmale …" : s.ort ? "Ort dazuschreiben, z. B. „spielt in Island“" : sel.length || satzT ? "" : "🏷 Kein Merkmal mit diesem Namen"}</div>` : ""}${eig.length ? `<div class="note mstk">★ Deine Merkmale</div><div class="chips wrap">${eig.slice(0, mfMehr ? 200 : 12).map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)}>${esc(x.n)}</button>`).join("")}${eig.length > 12 && !mfMehr ? `<button data-mfmehr>+ ${eig.length - 12}</button>` : ""}</div>` : ""}`;
   if (box._h !== neu || !box.innerHTML) { box._h = neu; box.innerHTML = neu; }
 }
 $("#mfRow").addEventListener("click", e => {
   if (e.target.closest("[data-mfmehr]")) { mfMehr = true; mfRender(); return; }
   const b = e.target.closest("[data-mf]"); if (!b) return; buzz(6); const k = b.dataset.mf, i = state.mf.findIndex(x => x.key === k);
   if (i < 0) { const eig = mst.find(y => y.key === k), x = mfSug?.l.find(y => y.key === k) || eig && { ...eig, ic: { P840: "📍", P915: "🎬" }[k.slice(0, 4)] || "🏷" }; if (!x) return; state.mf.push({ ...x, m: 1 }); $("#search").value = ""; state.query = ""; state.qsort = null; clearTimeout(searchTimer); mfClear(); }
-  else if (state.mf[i].m === 1) state.mf[i].m = 2; else state.mf.splice(i, 1);
+  else if (state.mf[i].m === 1 && k[0] !== "L") state.mf[i].m = 2; else state.mf.splice(i, 1);
   renderNav(); loadView(true);
 });
+
+// ===== v4.57: 🪄 Suche in Worten – feste Wortregeln machen aus „Krimi nach 2015 unter 2 Stunden“ die vorhandenen Filter =====
+const SZ_G = [["mini", /^miniserien?$/], ["anime", /^animes?(film|serie|$)/], ["scifi", /^(sci-?fi|sciencefiction|science-fiction|weltraum(film|serie))/], ["fantasy", /^fantasy/], ["action", /^action/], ["comedy", /^(komödien?|comed(y|ies)|lustig|witzig|liebeskomödie)/], ["romance", /^(romantisch|romantik|romanzen?|liebes(film|komödie|geschichte|drama)|romcoms?)/], ["crime", /^(krimis?|kriminal|krimi(film|serie))/], ["thriller", /^(\p{L}*thriller)/u], ["horror", /^(horror|grusel)/], ["doku", /^(dokus?|dokumentation|dokumentar|doku(film|serie))/], ["drama", /^(dramen|dramas?|dramaserie)$/], ["animation", /^(animation|zeichentrick|trickfilm)/], ["family", /^famili(e|en)/], ["kids", /^kinder(film|serie|$)/], ["adventure", /^abenteuer/], ["mystery", /^mystery/], ["war", /^kriegs?(film|serie|drama|$)/], ["western", /^western/], ["history", /^(histor(isch|ien)|geschichtsfilm)/], ["music", /^musikfilm/], ["reality", /^reality/], ["soap", /^soaps?$/], ["talk", /^talk(show)?s?$/]];
+const SZ_L = [["ko", /^(süd)?korea/, "koreanisch"], ["ja", /^japan/, "japanisch"], ["fr", /^(franz|frankreich)/, "französisch"], ["de", /^deutsch/, "deutsch"], ["en", /^(englisch|amerikanisch|britisch|usa$|england)/, "englisch"], ["es", /^(spanisch|spanien)/, "spanisch"], ["it", /^itali/, "italienisch"], ["da", /^(dänisch|dänemark)/, "dänisch"], ["sv", /^(schwedisch|schweden)/, "schwedisch"], ["no", /^norweg/, "norwegisch"], ["tr", /^türk/, "türkisch"], ["hi", /^(indisch|indien|bollywood)/, "indisch"], ["zh", /^chines|^china$/, "chinesisch"], ["pl", /^(polnisch|polen$)/, "polnisch"], ["pt", /^(portugies|brasil)/, "portugiesisch"], ["nl", /^(niederländ|holländ)/, "niederländisch"]];
+const SZ_WEG = new Set("ein eine einen einem einer eines der die das den dem des mit und oder über in im aus von vom für am an auf bei zu zum bitte zeig zeige mir suche such finde ich will möchte mal sehen schauen gucken was wo es gibt etwas irgendwas jahr jahre jahren jahres sind ist wird sein soll der, , nur auch noch so sowie handelt spielt geht um gern gerne heute abend original".split(" "));
+const SZ_Z = "(\\d+(?:[.,]\\d+)?|eine[rn]?|anderthalb|eineinhalb|zweieinhalb|zwei|drei|vier)", szZ = x => ({ anderthalb: 1.5, eineinhalb: 1.5, zweieinhalb: 2.5, zwei: 2, drei: 3, vier: 4 })[x] || (/^eine/.test(x) ? 1 : Number(String(x).replace(",", ".")));
+const SZ_HOCH = "ab|über|mindestens|länger als|mehr als|besser als|nach|seit", SZ_TIEF = "unter|bis zu|bis|maximal|max|höchstens|weniger als|kürzer als|nicht länger als|vor";
+function satzLies(roh) {
+  const J = new Date().getFullYear(), t = { typ: "", g: {}, o: {}, p: null, sp: null, mf: [], sort: "", txt: [], n: 0, rest: [] }; let s = " " + String(roh || "").toLowerCase().replace(/[„“”"!?;:()]/g, " ").replace(/,(?!\d)/g, " , ").replace(/\.(?!\d)/g, " ").replace(/\s+/g, " ").replace(/science fiction/g, "sciencefiction") + " ";
+  if (s.trim().split(" ").length < 2) return null;
+  const nimm = (re, f) => { s = s.replace(new RegExp("(?<![\\p{L}\\d])(?:" + re + ")(?![\\p{L}\\d])", "gu"), (...a) => { const x = f(a); if (!x) return a[0]; t.txt.push(x); t.n++; return " ¦ "; }).replace(/\s+/g, " "); };
+  const art = v => new RegExp("^(" + SZ_HOCH + ")$").test(v) ? "gte" : new RegExp("^(" + SZ_TIEF + ")$").test(v) ? "lte" : "", okJ = y => y >= 1900 && y <= J + 2, zahl = { gte: "ab", lte: "bis", eq: "" };
+  nimm(`(${SZ_HOCH}|${SZ_TIEF})?\\s*fsk\\s*(0|6|12|16|18)`, a => { t.o.fsk = +a[2]; t.o.fskMode = art(a[1]) || "eq"; return `FSK ${{ gte: "≥ ", lte: "≤ " }[t.o.fskMode] || ""}${a[2]}`; });
+  nimm("(?:ab|für)\\s+(6|12|16|18)(?:\\s*-?\\s*jahren?|-?jährige)?(?!\\s*(?:stund|std|h |min|sterne|punkt|,?\\d|jahre alt))", a => { t.o.fsk = +a[1]; t.o.fskMode = "lte"; return "FSK ≤ " + a[1]; });
+  nimm(`(?:(${SZ_HOCH}|${SZ_TIEF})\\s+)?(?:${SZ_Z}\\s*(stunden?|std|h|minuten?|min)(?:\\s*(?:und\\s*)?(\\d{1,2})(?:\\s*min(?:uten)?)?)?|(?:einer |eine )?halben? stunde)`, a => { const v = a[2] ? Math.round(szZ(a[2]) * (/^(s|h)/.test(a[3]) ? 60 : 1) + (+a[4] || 0)) : 30; if (!v || v > 600) return ""; t.o.rtVal = v; t.o.rtMode = art(a[1]) || "eq"; return `${zahl[t.o.rtMode]} ${v} Min.`.trim(); });
+  nimm(`(?:(${SZ_HOCH}|${SZ_TIEF})\\s+)?${SZ_Z}\\s*(?:sternen?|punkten?|★)`, a => { const v = szZ(a[2]); if (!v || v > 10) return ""; t.o.minVote = v; t.o.voteMode = art(a[1]) || "gte"; return `★ ${zahl[t.o.voteMode]} ${v}`.replace(/\s+/g, " ").trim(); });
+  nimm("(?:von |zwischen )?((?:19|20)\\d\\d)\\s*(?:bis|und|-|–)\\s*((?:19|20)\\d\\d)", a => { const [x, y] = [+a[1], +a[2]].sort(); if (!okJ(x) || !okJ(y)) return ""; Object.assign(t.o, { yearVal: x, yearMode: "bw", yearBis: y }); return `${x}–${y}`; });
+  nimm("(?:aus )?(?:den |der )?((?:19|20)?\\d0)er[ns]?(?:[ -]?jahren?)?", a => { const z = +a[1], x = z > 100 ? z : z > 20 ? 1900 + z : 2000 + z; if (!okJ(x)) return ""; Object.assign(t.o, { yearVal: x, yearMode: "bw", yearBis: x + 9 }); return a[1] + "er"; });
+  nimm("(?:der |den |die )?letzten (\\d+|zwei|drei|vier) jahren?", a => { t.o.yearVal = J - szZ(a[1]); t.o.yearMode = "gte"; return "ab " + t.o.yearVal; });
+  nimm(`(?:(${SZ_HOCH}|${SZ_TIEF})\\s+|aus\\s+|von\\s+)?(?:dem jahr )?((?:19|20)\\d\\d)`, a => { let y = +a[2]; if (!okJ(y)) return ""; const m = art(a[1]) || "eq"; if (/^(nach|über)$/.test(a[1])) y++; if (/^(vor|unter)$/.test(a[1])) y--; t.o.yearVal = y; t.o.yearMode = m; return `${zahl[m]} ${y}`.trim(); });
+  for (const g of selectedGroups()) { const n = [g.name, provKurz(g.name), ...(/^amazon prime/i.test(g.name) ? ["prime video", "amazon"] : /^disney/i.test(g.name) ? ["disney+"] : [])].map(x => x.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length); if (!t.p) nimm(`(?:auf|bei)\\s+(?:${n.join("|")})`, () => (t.p = g.key, "auf " + g.name)); }
+  nimm("sehr gut(?:e[rns]?)?(?: bewertet(?:e[rns]?)?)?", () => { t.o.minVote = 8; t.o.voteMode = "gte"; return "★ ab 8"; }); nimm("gut(?:e[rns]?)?(?: bewertet(?:e[rns]?)?)?", () => { if (t.o.minVote) return ""; t.o.minVote = 7; t.o.voteMode = "gte"; return "★ ab 7"; });
+  nimm("(?:die )?(?:neueste[rns]?|aktuelle[rns]?|neue[rns]?)", () => { t.sort = "date"; return "neueste zuerst"; });
+  if (!t.o.rtVal) nimm("kurze[rns]?", () => { t.o.rtVal = 90; t.o.rtMode = "lte"; return "bis 90 Min."; });
+  const w = s.trim().split(" ").filter(Boolean); let neg = false, frisch = false; const zu = (x, m) => { t.txt.push((m === 2 ? "ohne " : "") + x); t.n++; frisch = neg; };
+  for (let i = 0; i < w.length; i++) {
+    const x = w[i]; if (x === "¦") { neg = frisch = false; continue; } if (/^(ohne|kein(e[nrms]?)?|nicht|außer)$/.test(x)) { neg = true; frisch = false; continue; } if (/^(und|oder|,|noch|sowie)$/.test(x)) continue; if (x === "mit") { neg = false; continue; }
+    const k = SZ_WEG.has(x), m = neg ? 2 : 1, gl = k ? [] : SZ_G.filter(y => y[1].test(x)).map(y => y[0]), eig = k ? null : allCats().find(c => c.custom && String(c.name).toLowerCase() === x), typ = /(filme?n?|streifen|movies?)$/.test(x) ? "movie" : /(serien?|shows?)$/.test(x) ? "tv" : "";
+    if (typ && !neg && !/^miniserien?$|^talkshows?$/.test(x)) { t.typ = typ; if (!gl.length) { zu(typ === "movie" ? "🎬 Filme" : "📺 Serien", 1); if (/^(kino|spiel|fernseh|tv-?)?(filme?n?|serien?|shows?|streifen|movies?)$/.test(x)) continue; } }
+    if (eig) { t.g[eig.id] = m; zu((eig.emoji || "") + " " + eig.name, m); continue; }
+    if (gl.length) { for (let g of gl) { if (g === "kids" && t.typ !== "tv") g = "family"; const c = catById(g) || allCats().find(c => c.custom && [g, ...(BUILTIN_ALIAS[g] || []), String(BUILTIN.find(b => b.id === g)?.name).toLowerCase()].includes(String(c.name).toLowerCase())); if (c && !t.g[c.id]) { t.g[c.id] = m; zu((c.emoji || "") + " " + catName(c), m); } } continue; }
+    const sp = !k && !neg && SZ_L.find(y => y[1].test(x)); if (sp) { t.sp = [sp[0], sp[2]]; zu("🗣 " + sp[2], 1); continue; }
+    let da = 0; for (let n = Math.min(3, w.length - i); n && !da; n--) { const wort = w.slice(i, i + n); if (wort.includes("¦") || n === 1 && k) continue; const q = mfNorm(wort.join(" ")); if (q.length < 3) continue; for (const v of [q, q.replace(/[ns]$/, ""), q.replace(/e[ns]$/, ""), q.replace(/en?$/, "")]) { const h = v.length > 2 && mfLokal(v).find(y => y[2] === 0); if (h) { t.mf.push([h[0], h[1], m]); zu("🏷 " + h[1], m); da = n; break; } } }
+    if (da) { i += da - 1; continue; } if (!k) t.rest.push(x);
+  }
+  return t.n && (!t.rest.length || t.n > 1 && t.rest.length === 1 && t.n > t.rest.length + 1) ? t : null;
+}
+let satzT = null;
+async function satzGo(t) {
+  const K = Object.keys(FMK_O), alt = { type: state.type, sort: { ...state.sort }, gsel: { ...state.gsel }, psel: { ...state.psel }, mf: [...state.mf], o: Object.fromEntries(K.map(k => [k, state.opts[k]])) };
+  const setz = v => { state.type = v.type; localStorage.setItem("sb_type", v.type); state.sort = { ...v.sort }; store.set("sb_sort", state.sort); state.gsel = { ...v.gsel }; store.set("sb_gsel", state.gsel); state.psel = { ...v.psel }; store.set("sb_psel", state.psel); Object.assign(state.opts, v.o); saveOpts(); state.mf = v.mf; state.query = ""; state.qsort = null; $("#search").value = ""; clearTimeout(searchTimer); mfClear(); state.searchOpen = v.mf.length > 0; satzT = null; renderNav(); loadView(true); };
+  const mf = t.sp ? [{ key: "L" + t.sp[0], ic: "🗣", n: t.sp[1], m: 1 }] : []; for (const [en, de, m] of t.mf) { const h = (await mfWort(en).catch(() => [])).find(x => x.name.toLowerCase() === en.toLowerCase()); if (h) mf.push({ key: "t" + h.id, ic: "🏷", n: de, m }); }
+  setz({ type: t.typ || "all", sort: t.sort ? { key: t.sort, dir: "desc" } : { key: "pop", dir: "desc" }, gsel: t.g, psel: t.p ? { [t.p]: 1 } : state.psel, mf, o: { ...FMK_O, showAll: state.opts.showAll, seenMode: state.opts.seenMode, ...t.o } });
+  scrollTo({ top: 0 }); toastUndo("🪄 Filter gesetzt", () => setz(alt));
+}
+const SZ_BSP = ["Krimi nach 2015 unter 2 Stunden", "lustige Filme aus den 90ern", "koreanische Serien ohne Horror", "Science-Fiction mit Zeitreise", "gute Filme ab 12 bis 90 Minuten"];
+let szB = Math.floor(Math.random() * SZ_BSP.length);
+$("#mfRow").addEventListener("click", e => { if (e.target.closest("[data-satz]")) { buzz(8); if (satzT) satzGo(satzT); } else if (e.target.closest("[data-szb]")) { const f = $("#search"); f.value = SZ_BSP[szB]; szB = (szB + 1) % SZ_BSP.length; f.dispatchEvent(new Event("input", { bubbles: true })); } });
+$("#search").addEventListener("keydown", e => { if (e.key === "Enter" && satzT && !satzT.rest.length && satzT.n > 1) { e.preventDefault(); e.target.blur(); satzGo(satzT); } });
 
 // ===== v4.51: Mehr zum Titel – Bechdel-Test, Vorlage & Buchreihe, Meinungen, Kosten, Titel woanders, Kinofolgen, Trailer je Staffel =====
 // Je Titel höchstens 1 Wikidata-Anfrage (60 Tage gemerkt) und 1–2 kleine TMDB-Anfragen; der Rest kommt erst beim Antippen
@@ -15503,7 +15641,7 @@ async function storageReport() {
     ["👤 Gefolgt & Neuigkeiten", ["sb_follow", "sb_news", "sb_newscheck", "sb_studios"], null, ""],
     ["📅 Kalender", ["sb_cal"], "sb_cal", "Einträge"],
     ["💾 Zuletzt geöffnete Titel (schnelles Öffnen)", ["sb_recent"], "sb_recent", "Titel"],
-    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["sb_omdbcache", "sb_ampc", "sb_studiocache", "sb_castidx", "sb_crewidx", "sb_pcol", "sb_providers", "sb_omdblimit", "sb_omdbuse", "sb_eprt", "sb_eptot", "sb_feelwd", "sb_cards", "sb_cardvar", "sb_cardwd", "sb_cardcoll", "sb_pmix", "sb_cqp"], null, ""],
+    ["🗂 Zwischenspeicher (IMDb-Werte, Studios, Farben, Dienste)", ["sb_omdbcache", "sb_aus", "sb_ausq", "sb_ampc", "sb_studiocache", "sb_castidx", "sb_crewidx", "sb_pcol", "sb_providers", "sb_omdblimit", "sb_omdbuse", "sb_eprt", "sb_eptot", "sb_feelwd", "sb_cards", "sb_cardvar", "sb_cardwd", "sb_cardcoll", "sb_pmix", "sb_cqp"], null, ""],
     ["🖼 Eigene Kartenbilder", ["sb_cardpick"], "sb_cardpick", "Karten"],
     ["🔄 TMDB-Abgleich", ["sb_tmdbAcct", "sb_tmdbReq", "sb_tmdbSync"], null, ""],
   ];
@@ -15861,6 +15999,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.57": ["⏳ Läuft bald aus: warnt, bevor ein gemerkter Titel deinen Dienst verlässt. Braucht einen kostenlosen Schlüssel, etwa 2 Minuten: ⚙ → 🔑",
+           "🪄 Suche in Worten: „Krimi nach 2015 unter 2 Stunden“ unter 🔍 stellt die Filter ein",
+           "🙈 Nicht mein Ding: Arten wählen, die nie mehr vorgeschlagen werden. ⚙ → 📺 Dienste & Inhalte"],
   "4.56": ["⚗️ Alchemie: 🏷 Merkmale beider Titel mischen, oder mit 🎛 selbst wählen. Zahlen zeigen vorher, was zusammenpasst, Grau passt nicht",
            "★ Merkmale merken: lange auf ein Merkmal drücken. Alle stehen unter 🔍",
            "📚 Bücher antippen: Websuche, kaufen oder leihen, Wikipedia und die ganze Reihe",
@@ -16837,7 +16978,7 @@ const GO = {
   stats: () => { state.view = "stats"; },
 };
 const ANL = "beta/anleitung.html";
-const GO_FN = { mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+const GO_FN = { aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), ein: () => einAuf(), fmk: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
@@ -16852,6 +16993,7 @@ function allAtGlanceHTML() {
     ${R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit")}${R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url")}
     ${R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 → 🧸 Kindermodus", "mrch")}
     ${R("🎵 Soundtrack reinhören", "Titel-Fenster aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 🎬 Titel-Fenster")}${R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen")}
+    ${R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus")}${R("🙈 Nicht mein Ding", "Arten, die nie vorgeschlagen werden: ⚙ → 📺 Dienste &amp; Inhalte", "nmd")}${R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz")}
     ${R("🔧 Mehrere Titel bearbeiten", "Merkliste oder Gesehen → 🔧, Titel antippen, unten Aktion wählen", "watch")}${R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen")}${R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen")}
     ${R("🎚 Zahlen-Filter", "Entdecken → ★-Knopf: Bewertung, Jahr, Laufzeit mit ≥ / ≤ / =", "num")}${R("🔞 FSK = / ≤ / ≥", "Entdecken → FSK antippen = Stufe, lange drücken = Art")}
     ${R("🕘 Zuletzt angesehen", "Entdecken → 🔍 – unter dem leeren Suchfeld")}${R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken")}
@@ -16901,6 +17043,11 @@ function openHelp() {
       "<b>Schon Geladenes ist gratis:</b> Jeder Wert bleibt gemerkt, normalerweise 30 Tage.",
       "<b>Aufgebraucht?</b> Dann fehlen nur die IMDb-Werte bis zum nächsten Tag. Alles andere läuft weiter."])}
       <div class="btnrow">${getOmdb() ? `<span class="note">Heute: ${omdbUse().n} von 1000</span>` : ""}<button class="small" data-go="omset">⚙ Kurve, Merkdauer &amp; Hinweis ändern</button><button class="small" data-go="omdev">🛠 Wofür heute?</button></div></div>`)}
+    ${helpSec("⏳ Läuft bald aus: 1000 im Monat", ul([
+      "<b>Wozu?</b> Die App warnt, bevor ein gemerkter Titel deinen Dienst verlässt. TMDB kennt diese Termine nicht.",
+      "<b>Schlüssel holen, etwa 2 Minuten:</b> developers.movieofthenight.com öffnen, E-Mail eingeben und bestätigen, Schlüssel kopieren, unter ⚙ → 🔑 einfügen. Kostenlos, ohne Zahlungsdaten.",
+      "<b>Was kostet wie viel?</b> Eine Abfrage je gemerktem Titel, etwa einmal pro Woche. Kurz vor dem Ende öfter. Die App hört vor dem Monatslimit auf.",
+      "<b>Wie genau?</b> Dienste ändern Termine manchmal kurzfristig, und nicht jeder nennt welche."]) + `<div class="btnrow"><button class="small" data-go="aus">⚙ Schlüssel eintragen</button></div>`)}
     ${helpSec("🔣 Symbole", `<div class="symtab">
       <b>🔍</b><span>Titel oder Person suchen</span>
       <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
@@ -17146,6 +17293,7 @@ function renderKeyState() {
   const k = getKey(), o = getOmdb();
   $("#keySaved").hidden = !k; $("#keyEdit").hidden = !!k; $("#keyMask").textContent = mask(k);
   $("#omdbSaved").hidden = !o; $("#omdbEdit").hidden = !!o; $("#omdbMask").textContent = mask(o);
+  const a = getSa(); $("#saSaved").hidden = !a; $("#saEdit").hidden = !!a; $("#saMask").textContent = mask(a); ausStand();
 }
 const ACCENTS = { blue: ["#4fb3ff", "Blau"], amber: ["#ffb81c", "Bernstein"], green: ["#5bd28a", "Grün"], mint: ["#5fe0c0", "Mint"], violet: ["#b48cff", "Violett"], pink: ["#ff7eb6", "Pink"] };
 function applyAccent() { document.documentElement.style.setProperty("--accent", (ACCENTS[state.opts.accent] || ACCENTS.blue)[0]); }
@@ -17265,7 +17413,7 @@ function omdbHelp() { openHelp(); const d = $("#omHelp")?.closest("details"); if
 function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optCareerSrc").value = state.opts.careerSrc || "tmdb";
   $("#optOmdbDays").value = String(state.opts.omdbDays ?? 30);
-  renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML(); urlSet();
+  renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); nmdSet(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML(); urlSet();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch; $("#nStaf").checked = state.opts.notify.staf !== false;
   $("#nBackup").checked = state.opts.notify.backup;
@@ -17274,7 +17422,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat bech vorl buchwand entdZu suche pName rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat bech vorl buchwand entdZu suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["sb_providers", "sb_hiddencats", "sb_catorder", "sb_catemoji"];
 const SU = { l: store.get("sb_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -17344,7 +17492,7 @@ async function suDefault() {
 }
 async function openSettings(section) {
   $("#keyInput").value = getKey(); $("#keyInput").classList.add("secret");
-  $("#omdbInput").value = getOmdb();
+  $("#omdbInput").value = getOmdb(); $("#saInput").value = getSa(); $("#saMsg").textContent = "";
   setVals();
   provSnap = null; $("#provFilter").value = ""; $("#keyMsg").textContent = $("#omdbMsg").textContent = ""; setupRow();
   const noKey = !getKey();
@@ -17361,6 +17509,7 @@ async function openSettings(section) {
 $("#keyChange").addEventListener("click", () => { $("#keySaved").hidden = true; $("#keyEdit").hidden = false; $("#keyInput").focus(); });
 $("#optOmdbDays").addEventListener("change", e => { state.opts.omdbDays = Number(e.target.value); saveOpts(); });
 $("#optCareerSrc").addEventListener("change", e => { state.opts.careerSrc = e.target.value; saveOpts(); if (e.target.value !== "tmdb" && !getOmdb()) toast("Dafür erst oben den OMDb-Schlüssel eintragen"); });
+$("#saChange").addEventListener("click", () => { $("#saSaved").hidden = true; $("#saEdit").hidden = false; $("#saInput").focus(); });
 $("#omdbChange").addEventListener("click", () => { $("#omdbSaved").hidden = true; $("#omdbEdit").hidden = false; $("#omdbInput").focus(); });
 $("#accentPick").addEventListener("click", e => { const b = e.target.closest("[data-accent]"); if (!b) return; state.opts.accent = b.dataset.accent; saveOpts(); applyAccent(); renderLook(); });
 $("#iconPick").addEventListener("click", e => { const b = e.target.closest("[data-icon]"); if (!b) return; state.opts.icon = b.dataset.icon; saveOpts(); applyIconChoice(); renderLook(); toast(isStandalone() ? "Gewählt. Auf dem Startbildschirm erst nach Neuinstallation (vorher sichern)." : "Gewählt – beim Installieren bekommt die App dieses Symbol."); });
@@ -17468,23 +17617,25 @@ $("#mdDlg").addEventListener("close", () => { if (EIN.first && isWeb && !isStand
 // 🔑 Schlüssel: erst prüfen, dann übernehmen – der alte bleibt, bis der neue funktioniert
 async function keyTest(kind, k) {
   try {
+    if (kind === "aus") { const x = await fetch(SA_URL + "/genres", { headers: { "X-API-Key": k }, signal: AbortSignal.timeout?.(15000) }); AUS.bad = false; return x.ok || x.status === 429 ? "ok" : x.status === 401 || x.status === 403 ? "bad" : "net"; }
     if (kind === "tmdb") { const v = k.startsWith("eyJ"), x = await fetch(API + "/configuration" + (v ? "" : "?api_key=" + encodeURIComponent(k)), { headers: v ? { Authorization: "Bearer " + k } : {}, signal: AbortSignal.timeout?.(15000) }); return x.ok ? "ok" : x.status === 401 ? "bad" : "net"; }
     const x = await fetch(`https://www.omdbapi.com/?i=tt0111161&apikey=${encodeURIComponent(k)}`, { signal: AbortSignal.timeout?.(15000) }), j = await x.json().catch(() => ({}));
     return j.Response === "True" || /limit/i.test(j.Error || "") ? "ok" : x.status === 401 || /key/i.test(j.Error || "") ? "bad" : "net";
   } catch { return "net"; }
 }
 async function keyApply(kind) {
-  const T = kind === "tmdb", inp = $(T ? "#keyInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : "#omdbSave"), k = inp.value.trim(), old = T ? getKey() : getOmdb();
+  const T = kind === "tmdb", A = kind === "aus", inp = $(T ? "#keyInput" : A ? "#saInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : A ? "#saMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : A ? "#saSave" : "#omdbSave"), k = inp.value.trim(), old = T ? getKey() : A ? getSa() : getOmdb();
   const say = (t, bad) => { msg.textContent = t; msg.classList.remove("good"); msg.classList.toggle("bad", !!bad); };
   if (btn.disabled) return;
   if (!k && !old) return say("Erst einen Schlüssel einfügen", true);
   if (k === old) { renderKeyState(); return; }
-  if (!k) { if (!await askSteps([{ title: "Schlüssel entfernen?", html: T ? "<p>Ohne TMDB-Schlüssel kann die App nichts laden. Deine Listen bleiben erhalten.</p>" : "<p>Ohne diesen Schlüssel fehlen die Werte von IMDb und Rotten Tomatoes.</p>", ok: "Entfernen", hold: true }])) return; }
+  if (!k) { if (!await askSteps([{ title: "Schlüssel entfernen?", html: T ? "<p>Ohne TMDB-Schlüssel kann die App nichts laden. Deine Listen bleiben erhalten.</p>" : A ? "<p>Ohne diesen Schlüssel warnt die App nicht mehr, bevor Titel verschwinden.</p>" : "<p>Ohne diesen Schlüssel fehlen die Werte von IMDb und Rotten Tomatoes.</p>", ok: "Entfernen", hold: true }])) return; }
   else {
     btn.disabled = true; say("Prüfe …"); const res = await keyTest(kind, k); btn.disabled = false;
     if (res !== "ok") return say(res === "bad" ? "Der Schlüssel funktioniert nicht" + (old ? ", der alte bleibt" : "") : "Keine Antwort, bitte nochmal versuchen", true);
   }
   say("");
+  if (A) { if (k) localStorage.setItem("sb_sakey", k); else localStorage.removeItem("sb_sakey"); AUS.m = {}; AUS.q = null; localStorage.removeItem("sb_aus"); localStorage.removeItem("sb_ausq"); renderKeyState(); toast(k ? "✓ Schlüssel übernommen. Deine Merkliste wird jetzt nach und nach geprüft." : "Schlüssel entfernt"); if (k) ausLauf(); return; }
   if (!T) { localStorage.setItem("sb_omdb", k); omdbCache.clear(); localStorage.removeItem("sb_omdbcache"); localStorage.removeItem("sb_omdblimit"); renderKeyState(); toast(k ? "✓ Schlüssel übernommen" : "Schlüssel entfernt"); return; }
   localStorage.setItem("sb_key", k); provDirty = true;
   state.allProviders = []; state.groups = []; localStorage.removeItem("sb_boot"); provForget(); providerCache.clear(); detailCache.clear();
@@ -17493,7 +17644,7 @@ async function keyApply(kind) {
   toast("✓ Schlüssel funktioniert");
   if (!localStorage.getItem("sb_setupdone") && state.groups.length) { $("#grpServ").open = $("#secProv").open = true; $("#provHint").hidden = false; $("#provHint").textContent = `Jetzt die Dienste anhaken, die du hast. Jeder Haken gilt sofort.${state.selected?.length ? ` Schon angehakt: ${namesOf(state.selected)}.` : ""}`; $("#secProv").scrollIntoView({ block: "start" }); }
 }
-for (const [kind, i, b] of [["tmdb", "#keyInput", "#keySave"], ["omdb", "#omdbInput", "#omdbSave"]]) { $(b).addEventListener("click", () => keyApply(kind)); $(i).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keyApply(kind); } }); }
+for (const [kind, i, b] of [["tmdb", "#keyInput", "#keySave"], ["omdb", "#omdbInput", "#omdbSave"], ["aus", "#saInput", "#saSave"]]) { $(b).addEventListener("click", () => keyApply(kind)); $(i).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keyApply(kind); } }); }
 
 // Beim Einfügen sagen, was erkannt wurde – geprüft wird erst mit dem Knopf
 $("#keyInput").addEventListener("input", () => {
