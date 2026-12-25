@@ -11,7 +11,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🎨 Aussehen aufgeteilt:** Farbe & App-Symbol, Animationen, Startbild & Saison, Kindermodus, Personen ohne Foto, Sammelkarten. Der Stimmungs-Filter steht jetzt bei „Merkliste & Gesehen“.
 - **Gleiche Namen:** Umfang „Einfach / Alles“, Bewegung „Ruhig / Verspielt“. „Übersichtlich-Modus“ heißt „Namen unter den Emoji-Reitern“.
 - **Statuszeile:** „auf 4 Diensten“ statt aller Namen, Antippen nennt sie.
-- **Behoben:** leerer Kasten „Weiter entdecken“ bei „Einfach“, helle Zahlenfelder im ★-Menü, „Jetzt Sterne vergeben“ blieb stehen, „1 aktive Tage“, zu langes Band auf dem Poster, „keine großen Lücken“ trotz leerer Jahrzehnte, Einstellungs-Suche findet „Lichterkette“.
+- **Behoben:** leerer Kasten „Weiter entdecken“ bei „Einfach“, helle Zahlenfelder im ★-Menü, „Jetzt Sterne vergeben“ blieb stehen, „1 aktive Tage“, zu langes Band auf dem Poster, „keine großen Lücken“ trotz leerer Jahrzehnte, Einstellungs-Suche findet „Lichterkette“, Hintergrund-Prüfung erkennt die offene App auch direkt nach dem ersten Start.
 
 ## v4.61 – Angepinnte Studios, schönere Filmwelt
 - **📌 Angepinnte Studios:** Gehört ein Titel zu einem angepinnten Studio oder Sender, hängt es als Schild mit rotem Pin unter dem Poster (höchstens zwei). Antippen öffnet das Studio. Aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster.
