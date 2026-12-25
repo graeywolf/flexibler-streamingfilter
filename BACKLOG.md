@@ -219,10 +219,10 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | live 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
-| 177 | auf dev, für 4.62 | 🎨 **Aussehen aufgeteilt:** Farbe & App-Symbol, Animationen, Startbild & Saison, Kindermodus, Personen ohne Foto, Sammelkarten | Test `v462` |
-| 176 | auf dev, für 4.62 | ✕ **Listen-Suche:** ✕ statt 🔧, mehrere Titel auswählen über langes Drücken | Test `v462`, `v454b` |
-| 175 | auf dev, für 4.62 | 👋 **Fragen:** neuer Schritt „Emojis oder Wörter?“, jede Antwort wirkt, Übersicht und ↶ am Ende | Test `v462`, `einrichtung` |
-| 174 | auf dev, für 4.62 | 🔎 **Design-Prüfung, Fehler und Kleinigkeiten:** leerer Kasten, helle Zahlenfelder, Sterne-Meldung, Einzahl, kürzere Statuszeile, gleiche Namen | Test `v462` |
+| 177 | live 4.62 | 🎨 **Aussehen aufgeteilt:** Farbe & App-Symbol, Animationen, Startbild & Saison, Kindermodus, Personen ohne Foto, Sammelkarten | Test `v462` |
+| 176 | live 4.62 | ✕ **Listen-Suche:** ✕ statt 🔧, mehrere Titel auswählen über langes Drücken | Test `v462`, `v454b` |
+| 175 | live 4.62 | 👋 **Fragen:** neuer Schritt „Emojis oder Wörter?“, jede Antwort wirkt, Übersicht und ↶ am Ende | Test `v462`, `einrichtung` |
+| 174 | live 4.62 | 🔎 **Design-Prüfung, Fehler und Kleinigkeiten:** leerer Kasten, helle Zahlenfelder, Sterne-Meldung, Einzahl, kürzere Statuszeile, gleiche Namen | Test `v462` |
 | 173 | live 4.61 | 🪐 **Serien-Galaxie nie mehr leer:** passt der Merkliste-Filter auf keine angefangene Serie, alle zeigen; Ladezähler, Meldung bei Ladefehler | Test `v461` |
 | 172 | live 4.61 | 📌 **Angepinnte Studios** als Schild mit rotem Pin unter dem Poster, abschaltbar | Test `v461` |
 | 171 | live 4.61 | 🐶 **Does the Dog Die:** Link öffnet den Titel direkt (Wikidata P13888), sonst Websuche nur auf der Seite | die alte Suchadresse landet auf der Startseite |
