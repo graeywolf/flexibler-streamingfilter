@@ -27,5 +27,13 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   check('Zeile fürs Titel-Fenster', await ev(() => /^Bei Netflix seit .* · früher bei WOW bis /.test(lzZeile('movie:603')) && lzZeile('movie:99') === ''), await ev(() => lzZeile('movie:603')));
   await p.click('.lzr'); check('Antippen öffnet den Titel, Zeile steht unter „Mehr“', await wart(() => $('#detail').open && $('#dP-m #dLz')?.textContent.includes('MGM+'))); await ev(() => { dTabAuf('m'); $('#dLz').scrollIntoView({ block: 'center' }); }); await w(500); await shot('zeile');
   check('in der Sicherung und in „Alles auf einen Blick“', await ev(() => BACKUP_KEYS.includes('su_abo') && !!GO_FN.abo && !!GO_FN.lz));
+  // Prüfer-Runde: eigenes Ende gilt, Probezeit bleibt, nichts vor der Einrichtung
+  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); aboAuf(); }); const nfx = () => ev(() => aboLade().filter(x => x.n === 'Netflix').map(x => x.bis + (x.hb || '')).join());
+  const setz = async n => { await ev(() => { const x = aboLade().find(x => x.n === 'Netflix'); aboUi.e = x.i; aboMal(); }); const d = await ev(n => aboTagPlus(today(), n), n); await ev(d => { const x = aboLade().find(x => x.n === 'Netflix'), i = $(`[data-abi="${x.i}"] [data-abf="bis"]`); i.value = d; i.dispatchEvent(new Event('change', { bubbles: true })); aboAuf(); }, d); return d; };
+  for (const n of [0, -1, -2]) { const d = await setz(n); check(`Dienst noch an, Ende ${n}: bleibt, kein zweiter Eintrag`, (await nfx()) === d + '1', await nfx()); }
+  { const d = await setz(20); await wahl('Netflix', false); await ev(() => aboSync()); check('gekündigt, läuft noch 20 Tage: Ende bleibt', (await nfx()) === d + '2', await nfx()); await wahl('Netflix', true); check('wieder an: derselbe Eintrag', (await nfx()) === d + '1', await nfx()); }
+  await wahl('Crunchyroll', true); await ev(() => { const x = aboLade().filter(x => x.n === 'Crunchyroll').pop(); x.p = 1; x.bis = aboTagPlus(today(), 7); x.hb = 1; }); await wahl('Crunchyroll', false); check('Probezeit von heute bleibt nach dem Abwählen', await ev(() => aboLade().some(x => x.n === 'Crunchyroll' && x.p && x.bis === aboTagPlus(today(), 7))));
+  await wahl('Disney Plus', false); check('„beendet“ nur einmal gemeldet', await ev(() => aboSync(true).length === 0));
+  check('vor der Einrichtung wird nichts eingetragen', await ev(() => { const a = localStorage.su_abo, l = aboL; localStorage.removeItem('su_setupdone'); localStorage.removeItem('su_abo'); aboL = null; aboSync(); const r = !localStorage.su_abo; localStorage.su_setupdone = '1'; localStorage.su_abo = a; aboL = l; return r; }));
   await browser.close(); finish(errors);
 })().catch(e => { console.error(e.message); process.exit(1); });

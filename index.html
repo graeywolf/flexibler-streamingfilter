@@ -2975,7 +2975,7 @@ const datDe = t => new Date(t).toLocaleDateString("de-DE", { day: "numeric", mon
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return isoD(d); }   // 4.73: Datum am Handy, nicht UTC
 const today = () => isoDaysAgo(0);
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function daysUntil(iso) { const a = new Date(iso + "T00:00:00"), b = new Date(today() + "T00:00:00"); return Math.round((a - b) / 86400000); }
@@ -3122,8 +3122,8 @@ async function losMerk(k) {
 const losDa = x => x.s ? (progress[x.k]?.eps?.[x.s] || []).includes(x.e) || !!seen[x.k] : !!seen[x.k];
 function losFrag() {
   const x = store.get("su_los", null); if (!x?.k || document.hidden) return; const m = (Date.now() - x.t) / 6e4; if (m < 0 || m > 720 || state.opts.losAsk === false || losDa(x)) { localStorage.removeItem("su_los"); return; }
-  if (m < x.min * .7) return; localStorage.removeItem("su_los");
-  toastLater(() => { if (!losDa(x)) toastAct(x.s ? `📺 „${x.n}“ S${x.s}E${x.e} geschaut?` : `👁 „${x.n}“ geschaut?`, x.s ? "✓ Abhaken" : "Ja, gesehen", () => losJa(x), 15000); });
+  if (m < x.min * .7) return;
+  toastLater(() => { if (store.get("su_los", null)?.t !== x.t) return; localStorage.removeItem("su_los"); if (!losDa(x)) toastAct(x.s ? `📺 „${x.n}“ S${x.s}E${x.e} geschaut?` : `👁 „${x.n}“ geschaut?`, x.s ? "✓ Abhaken" : "Ja, gesehen", () => losJa(x), 15000); });
 }
 async function losJa(x) {
   const k = x.k, [type, id] = k.split(":"), d = await titleDetails(type, Number(id)).catch(() => null), neu = () => { if (detailKey === k && $("#detail").open) refreshActs(k); updateCounts(); if (["watch", "seen"].includes(state.view)) loadView(false); else renderHomeNext(); };
@@ -3132,9 +3132,9 @@ async function losJa(x) {
     const w0 = watch[k]; markSeenQuick({ ...norm(d, type), type }, d); seen[k].seenAt = x.t; logDiary(k, { t: x.t }); saveSeen(); saveWatch(); neu();
     toastUndo(`👁 „${x.n}“ ist gesehen`, () => { delete seen[k]; if (w0) watch[k] = w0; const i = diary.findIndex(y => y.k === k && y.t === x.t); if (i >= 0) { diary.splice(i, 1); store.set("su_diary", diary); } saveSeen(); saveWatch(); neu(); }); return;
   }
-  const alt = !!progress[k]; if (!alt) progress[k] = { ...record(Object.assign(norm(d, "tv"), { type: "tv" })), eps: {}, started: Date.now(), knownLast: lastKey(d) };
-  setSeasonEps(k, x.s, [...(progress[k].eps[x.s] || []), x.e]); saveProgress(); if (detailKey === k && $("#detail").open) refreshProg(); neu();
-  toastUndo(`✓ S${x.s}E${x.e} abgehakt`, () => { const p = progress[k]; if (p) { const l = (p.eps[x.s] || []).filter(y => y !== x.e); if (l.length) p.eps[x.s] = l; else delete p.eps[x.s]; if (!alt && !Object.keys(p.eps).length) delete progress[k]; saveProgress(); }
+  const alt = !!progress[k], ruh = progress[k]?.ruht, upd = progress[k]?.updated; if (!alt) progress[k] = { ...record(Object.assign(norm(d, "tv"), { type: "tv" })), eps: {}, started: Date.now(), knownLast: lastKey(d) };
+  setSeasonEps(k, x.s, [...(progress[k].eps[x.s] || []), x.e]); { const y = diary.findLast(y => y.k === k && y.s === x.s && y.e === x.e); if (y) { y.t = x.t; store.set("su_diary", diary); } } saveProgress(); if (detailKey === k && $("#detail").open) refreshProg(); neu();
+  toastUndo(`✓ S${x.s}E${x.e} abgehakt`, () => { const p = progress[k]; if (p) { const l = (p.eps[x.s] || []).filter(y => y !== x.e); if (l.length) p.eps[x.s] = l; else delete p.eps[x.s]; if (ruh) p.ruht = ruh; if (upd) p.updated = upd; if (!alt && !Object.keys(p.eps).length) delete progress[k]; saveProgress(); }
     for (let i = diary.length - 1; i >= 0; i--) if (diary[i].k === k && diary[i].s === x.s && diary[i].e === x.e) { diary.splice(i, 1); store.set("su_diary", diary); break; } if (detailKey === k && $("#detail").open) refreshProg(); neu(); });
 }
 document.addEventListener("click", e => { const a = e.target.closest(".ptile a"); if (!a) return; const k = a.closest(".sieg")?.dataset.sl || (a.closest("#dProvLinks") && detailKey); if (k) losMerk(k); }, true);
@@ -9626,17 +9626,20 @@ function stafNag() {
   const x = staf[k]; $("#stNagT").innerHTML = !x.neu.wo.length ? `🎬 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist gestartet, hier aber noch bei keinem Dienst. Ich melde mich, sobald sie online ist.` : `🎉 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist online bei ${esc(x.neu.wo.join(", "))}.${x.neu.mine ? "" : " Den Dienst hast du gerade nicht."}`;
 }
 $("#stNag").addEventListener("click", e => { const a = e.target.closest("[data-stn]")?.dataset.stn, k = stafJetzt; if (!a || !staf[k]) return; if (a === "spaeter") { staf[k].neu.ruhe = Date.now() + 3 * 864e5; stafSave(); } else stafOk(k); stafNag(); if (a === "go") openStaffeln(staf[k].id); });
-// ===== v4.73: 📔 Abo-Tagebuch. su_abo: [{ i, k: Dienst, n, l: Logo, von, bis, ab: Tag der Erfassung, a: 1 = folgt ⚙ Meine Dienste, p: 1 = Probezeit, w: 1 ja 2 geht so 3 nein, o: Notiz, t: Titel }] =====
+// ===== v4.73: 📔 Abo-Tagebuch. su_abo: [{ i, k: Dienst, n, l: Logo, von, bis, ab: Tag der Erfassung, a: 1 = folgt ⚙ Meine Dienste, p: 1 = Probezeit, w: 1 ja 2 geht so 3 nein, o: Notiz, t: Titel, hb: Ende von Hand gesetzt, 2 = Dienst seitdem abgewählt }] =====
 var aboL = null, aboUi = { v: "t", e: "", f: "alle" }, aboT = 0;
 var aboLade = () => aboL ||= store.get("su_abo", null) || [], aboSave = () => store.set("su_abo", aboLade()), aboOffen = x => !x.bis || x.bis >= today(), aboZahlt = g => !isFreeGroup(g) && !SHOP.test(g.name);
 function aboTagPlus(t, n) { const d = new Date(t + "T12:00:00"); d.setDate(d.getDate() + n); return isoD(d); }
 // Gewählte Dienste mit dem Tagebuch abgleichen. Versehentliches An und Aus am selben Tag hinterlässt nichts
 function aboSync(still) {
-  if (window.PROBE_IMG || !state.groups.length) return []; const erst = !store.get("su_abo", null), L = aboLade(), da = selectedGroups().filter(aboZahlt), h = today(), weg = []; let neu = erst;
-  for (const x of [...L]) if (x.a && aboOffen(x) && !da.some(g => g.key === x.k)) { neu = true; if (x.von === h && !x.o && !x.w) L.splice(L.indexOf(x), 1); else { x.bis = h; weg.push(x); } }
+  if (window.PROBE_IMG || !state.groups.length || !localStorage.getItem("su_setupdone")) return []; const erst = !store.get("su_abo", null), L = aboLade(), da = selectedGroups().filter(aboZahlt), h = today(), weg = []; let neu = erst;
+  for (const x of [...L]) if (x.a && !da.some(g => g.key === x.k)) {
+    if (x.hb) { if (x.hb === 1) { x.hb = 2; neu = true; } continue; } if (!aboOffen(x) || x.bis === h) continue;   // eigenes Ende gilt, Beendetes nicht nochmal melden
+    neu = true; if (x.von === h && !x.o && !x.w && !x.p) L.splice(L.indexOf(x), 1); else { x.bis = h; weg.push(x); } }
   for (const g of da) {
-    const alle = L.filter(x => x.k === g.key), auf = alle.find(x => aboOffen(x) && !(x.a && x.bis === h)); if (auf) { if (!auf.a) { auf.a = 1; neu = true; } continue; }
-    const letzt = alle.filter(x => x.a && x.bis >= aboTagPlus(h, -3) && !x.p).pop(); neu = true; if (letzt) { letzt.bis = ""; continue; }
+    const alle = L.filter(x => x.k === g.key), auf = alle.find(x => aboOffen(x) && !(x.a && x.bis === h && !x.hb)); if (auf) { if (!auf.a || auf.hb === 2) { auf.a = 1; if (auf.hb) auf.hb = 1; neu = true; } continue; }
+    if (alle.some(x => x.a && x.hb === 1 && !x.p && x.bis < h)) continue;   // von Hand beendet, in ⚙ nur noch nicht abgewählt
+    const letzt = alle.filter(x => x.a && x.bis >= aboTagPlus(h, -3) && !x.hb).pop(); neu = true; if (letzt) { letzt.bis = ""; continue; }
     L.push({ i: Date.now().toString(36) + L.length, k: g.key, n: g.name, l: g.logo || "", von: erst ? "" : h, bis: "", ab: h, a: 1 });
   }
   if (neu) aboSave(); if (weg.length && !still) toastAct(`📔 ${weg.map(x => x.n).join(", ")}: im Abo-Tagebuch beendet`, "Hat es sich gelohnt?", () => aboAuf()); return weg;
@@ -9659,7 +9662,7 @@ function aboSchau() {
   for (const s of Object.values(seen)) if (s.seenAt && !s.late) { const k = keyOf(s.type, s.id); (m.get(k) || m.set(k, []).get(k)).push(isoD(new Date(s.seenAt))); } return m;
 }
 async function aboTitel(run) {
-  const S = aboSchau(), L = aboLade(), bei = (x, t) => t >= (x.von || x.ab) && (!x.bis || t <= x.bis), ks = [...S].filter(([, l]) => l.some(t => L.some(x => bei(x, t)))).map(([k]) => k).slice(-400); let neu = false;
+  const S = aboSchau(), L = aboLade(), bei = (x, t) => t >= (x.von || x.ab) && (!x.bis || t <= x.bis), ks = [...S].filter(([, l]) => l.some(t => L.some(x => bei(x, t)))).map(([k, l]) => [k, L.some(x => x.t?.includes(k)) ? 1 : 0, l.reduce((a, b) => a > b ? a : b)]).sort((a, b) => a[1] - b[1] || b[2].localeCompare(a[2])).slice(0, 400).map(x => x[0]); let neu = false;
   await pool(ks, 6, async k => { if (aboUi.run !== run) return; const [t, id] = k.split(":"), inf = providerCache.get(k) || await titleProviders(t, Number(id)).catch(() => null); if (!inf) return;
     const da = new Set(gkeys(inf.ids)); for (const x of L) if (da.has(x.k) && !(x.t || []).includes(k) && S.get(k).some(d => bei(x, d))) { (x.t ||= []).push(k); neu = true; } });
   for (const x of L) if (x.t) { const n = x.t.filter(k => S.get(k)?.some(d => bei(x, d))); if (n.length !== x.t.length) { x.t = n; neu = true; } } if (neu) aboSave(); return S;
@@ -9684,12 +9687,12 @@ $("#aboDlg").addEventListener("click", async e => {
   const x = aboLade().find(x => x.i === q("[data-abi]")?.dataset.abi); if (!x) return; const w = q("[data-abw]"), a = q("[data-aba]")?.dataset.aba;
   if (w) { x.w = x.w === +w.dataset.abw ? 0 : +w.dataset.abw; buzz(8); aboSave(); aboMal(); }
   if (a === "edit") { const zu = aboUi.e === x.i; aboUi.e = zu ? "" : x.i; zu ? aboAuf() : aboMal(); }
-  if (a === "weg" && await askDel({ title: `Eintrag „${x.n}“ löschen?`, what: `Der Eintrag „${x.n}“`, n: 1, has: plUnd([aboZeit(x), x.o && "eine Notiz", x.w && "deine Bewertung"]), stays: "Gesehenes und deine Dienste bleiben, wie sie sind.", ok: "Eintrag löschen" })) { const L = aboLade(); L.splice(L.indexOf(x), 1); if (x.a && aboOffen(x)) { x.von = ""; x.bis = ""; x.ab = today(); delete x.o; delete x.w; delete x.t; delete x.p; L.push(x); } aboSave(); aboUi.e = ""; aboMal(); }
+  if (a === "weg" && await askDel({ title: `Eintrag „${x.n}“ löschen?`, what: `Der Eintrag „${x.n}“`, n: 1, has: plUnd([aboZeit(x), x.o && "eine Notiz", x.w && "deine Bewertung"]), stays: "Gesehenes und deine Dienste bleiben, wie sie sind.", ok: "Eintrag löschen" })) { const L = aboLade(); L.splice(L.indexOf(x), 1); if (x.a && aboOffen(x)) { x.von = ""; x.bis = ""; x.ab = today(); delete x.o; delete x.w; delete x.t; delete x.p; delete x.hb; L.push(x); } aboSave(); aboUi.e = ""; aboMal(); }
 });
 $("#aboDlg").addEventListener("change", e => {
   if (e.target.id === "aboNeu") { const g = groupByKey(e.target.value); if (!g) return; const x = { i: Date.now().toString(36), k: g.key, n: g.name, l: g.logo || "", von: "", bis: aboTagPlus(today(), -1), ab: today() }; aboLade().push(x); aboSave(); aboUi.e = x.i; aboMal(); $(`[data-abi="${x.i}"]`)?.scrollIntoView({ block: "center" }); return; }
   const f = e.target.dataset.abf, x = aboLade().find(x => x.i === e.target.closest("[data-abi]")?.dataset.abi); if (!f || !x) return; const v = e.target.type === "checkbox" ? e.target.checked ? 1 : 0 : e.target.value.trim();
-  if ((f === "von" && v && x.bis && v > x.bis) || (f === "bis" && v && x.von && v < x.von)) { toast("Das Ende liegt vor dem Anfang"); e.target.value = x[f] || ""; return; } x[f] = v; if (f === "bis" || f === "p") delete x.hin; aboSave(); $(`[data-abi="${x.i}"] .aboh small`).innerHTML = aboZeit(x);
+  if ((f === "von" && v && x.bis && v > x.bis) || (f === "bis" && v && x.von && v < x.von)) { toast("Das Ende liegt vor dem Anfang"); e.target.value = x[f] || ""; return; } x[f] = v; if (f === "bis") { if (v) x.hb = selectedGroups().some(g => g.key === x.k) ? 1 : 2; else delete x.hb; } if (f === "bis" || f === "p") delete x.hin; aboSave(); $(`[data-abi="${x.i}"] .aboh small`).innerHTML = aboZeit(x);
 });
 // 📼 Wann lief was? – aus der Mitschrift su_lz, keine Abfrage
 var lzG = ([id, art, zus]) => { if (art === "addon") return { name: zus }; const g = SA_G[id] && state.groups.find(g => SA_G[id].test(g.name) && !/channel$/i.test(g.name)); return g || { name: id ? id[0].toUpperCase() + id.slice(1) : "?" }; };
@@ -19547,7 +19550,7 @@ function setupRow() {
 }
 $("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
 $("#settings").addEventListener("close", () => {
-  const first = !localStorage.getItem("su_setupdone") && !!getKey() && !!state.selected?.length; if (first) stPut("su_setupdone", "1");
+  const first = !localStorage.getItem("su_setupdone") && !!getKey() && !!state.selected?.length; if (first) { stPut("su_setupdone", "1"); aboSync(true); }
   if (provDirty || first) { provDirty = false; renderNav(); loadView(true); }
   if (first) setTimeout(() => einAuf(true), 450);
 });

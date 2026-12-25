@@ -12,6 +12,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **👁 „Geschaut?“:** Wer aus der App zum Streamingdienst geht und nach etwa 70 % der Laufzeit zurückkommt, wird einmal gefragt (Film: gesehen, Serie: nächste Folge abhaken, beides mit ↶). Nach zwölf Stunden vergessen, abschaltbar.
 - **🏆 Vom Sieger direkt los:** Film-Duell und Filmabend-Rad zeigen beim Ergebnis bis zu drei eigene Dienste zum Antippen. Was in 14 Tagen verschwindet, belegt bis zu zwei Plätze sicher (braucht den Schlüssel für „Läuft bald aus“).
 - **✎ Zettel-Suche:** Die Suche in Merkliste und Gesehen findet auch „Warum gemerkt?“.
+- **🕛 „Heute“ nach Mitternacht:** Zwischen 0 und 1 Uhr (im Sommer 2 Uhr) nahm die App noch das Datum vom Vortag. Behoben.
 - **👣 Wie viele Schritte:** Start und Ziel dürfen auch 🌍 Filmwelten sein, z. B. Marvel, Star Wars oder jede Filmreihe. Alle Titel einer Welt zählen dabei als ein Punkt.
 - **🪢 Filmfäden:** „Andere Leute“ bringt nicht mehr ständig dieselbe Filmreihe, höchstens zwei Leute aus einem Universum, schon Gezeigtes tritt zurück. Neu daneben: „✨ Ganz neu“ tauscht alle sechs.
 - **🧵 Entdeckungspfad:** Lange drücken, nochmal antippen und der Knopf unten öffnen jetzt auch Merkmale (alle Titel dazu, mit „🔎 In der Suche eingrenzen“), Filmreihen (Titel, Reiter Reihe, gleich an der richtigen Stelle), Studios und Sender. Bilder und Namen verdecken sich nicht mehr, auch bei vollem Kreis.

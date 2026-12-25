@@ -35,6 +35,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   await ev(() => losMerk('tv:66732')); check('Serie: merkt die nächste Folge', await wart(() => { const x = store.get('su_los', null); return x?.s === 1 && x.e === 3; }));
   await vor(60); await wart(() => /S1E3 geschaut\?/.test($('#toast').innerText)); await p.click('#toast .tbtn');
   check('Abhaken setzt genau diese Folge', await wart(() => progress['tv:66732'].eps[1].join() === '1,2,3'));
+  check('Folge steht am Tag des Starts im Tagebuch', await ev(() => { const y = diary.findLast(y => y.k === 'tv:66732' && y.e === 3); return Date.now() - y.t > 50 * 6e4; }));
   await wart(() => /abgehakt/.test($('#toast').innerText)); await p.click('#toast'); check('↶ nimmt die Folge zurück', await wart(() => progress['tv:66732'].eps[1].join() === '1,2'));
   await vor(800, { k: 'movie:13', n: 'X', min: 100 }); await w(400); check('nach 13 Stunden: vergessen statt gefragt', await ev(() => !store.get('su_los', null) && !/geschaut\?/.test($('#toast').innerText)));
   await ev(() => { state.opts.losAsk = false; return losMerk('movie:13'); }); check('Schalter aus: merkt nichts', await ev(() => !store.get('su_los', null)));
