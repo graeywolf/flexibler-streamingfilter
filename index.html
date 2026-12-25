@@ -1252,6 +1252,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wheelbox { overflow-x: clip; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .wheelbox.finger { touch-action: none; } .wheelbox.finger svg.wh { cursor: grab; }
   #spaceDlg.ohneleute #spChips [data-spa=hub], #spaceDlg:not(.ohneleute) #spChips [data-spa=leute] { display: none; } .unil { max-width: 210px; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; animation: unilin .4s; } @keyframes unilin { from { opacity: 0; } } #spaceDlg[data-mode=uni] .spl { transition: opacity .4s; } #spWorld.ruh :is(.unil, .spl) { opacity: 0 !important; transition: none; animation: none; } .unil.pers { color: #cfd8ea; border-color: #ffffff30; }
   .room .wuchs { filter: brightness(calc(1 + var(--wh) * (var(--ls, 0) + var(--lg, 0)))) sepia(calc(.12 * var(--lg, 0))); transition: filter .28s; } .room [data-wm] { -webkit-mask: linear-gradient(#000 0 0), var(--wm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0), var(--wm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; } .room .wuchs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .pflst { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .pflst button { padding: 0; min-width: 0; height: 36px; } .pflst button.on { background: var(--accent); color: #06121c; border-color: var(--accent); } .pflst button:disabled { opacity: .45; }
+  #fdQ { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdWL { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; margin-top: 4px; } #fdWL h4 { margin: 10px 0 0; font-size: 13px; } #fdWL h4 small { color: var(--muted); font-weight: 400; } #fdWL > .small { margin: 9px auto 2px; display: block; } #fdWL .fdwl i { content-visibility: auto; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -13680,17 +13681,34 @@ function fdHin(k) {   // Auswahl ins Bild holen: nächste Station des Fadens ode
   S.scrollTo({ top: Math.max(0, o.y - S.clientHeight / 2), behavior: isRM() ? "auto" : "smooth" });
 }
 function fdTausch(an) { FD.tausch = an; $("#fdF").classList.toggle("tausch", an); }
-function fdWahl() {   // zwölf zum Austauschen: erst wer die übrigen Fäden kreuzt, dann wer viele Titel hat
-  const L = FD.list.filter((_, i) => i !== FD.sel.p), da = new Set(L.flatMap(p => [...p.ks])), w = q => q.ks.size + 2 * [...q.ks].filter(k => da.has(k)).length;
-  return [...FD.ppl.values()].filter(q => q.n >= 2 && !FD.list.includes(q)).map(q => [w(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => x[1]);
+function fdWahl(s = "") {   // Austauschen: [kreuzt die übrigen Fäden, alle anderen]. Suche findet Namen und Titel, auch Leute mit nur einem Titel
+  const L = FD.list.filter((_, i) => i !== FD.sel.p), da = new Set(L.flatMap(p => [...p.ks])), g = q => [...q.ks].filter(k => da.has(k)).length, z = norma(s), ti = z && new Set([...new Set([...FD.ppl.values()].flatMap(p => [...p.ks]))].filter(k => norma((seen[k] || watch[k])?.title || "").includes(z)));
+  const a = [...FD.ppl.values()].filter(q => !FD.list.includes(q) && (z ? norma(q.name).includes(z) || [...q.ks].some(k => ti.has(k)) : q.ks.size > 1)).map(q => [g(q), q.ks.size, q]), o = l => l.sort((x, y) => (y[1] + 2 * y[0]) - (x[1] + 2 * x[0])).map(x => x[2]);
+  return [o(a.filter(x => x[0])), o(a.filter(x => !x[0]))];
+}
+const norma = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+function fdWahlListe() {
+  const el = $("#fdWL"); if (!el || !FD.sel) return; const s = FD.sel, W = fdWahl(s.q), G = s.mehr ||= [24, 24];
+  const kn = (q, l) => `<button data-fdn="${q.id}" aria-label="${esc(q.name)}, ${plural(q.ks.size, "Titel", "Titel")}"><i ${ph(q.img)}>${q.img ? "" : esc(q.name[0])}</i><small>${esc(l.some(z => z !== q && fdLast(z) === fdLast(q)) ? q.name.split(" ")[0] : fdLast(q))}</small></button>`;
+  const vis = W.map((l, i) => l.slice(0, G[i])); el.innerHTML = W.map((l, i) => l.length ? `<h4>${["Trifft die anderen", "Ohne Treffpunkt mit ihnen"][i]} <small>${l.length}</small></h4><div class="fdwl">${vis[i].map(q => kn(q, vis[i])).join("")}</div>${l.length > G[i] ? `<button class="small" data-fdmehr="${i}">Mehr zeigen</button>` : ""}` : "").join("") || `<p>${s.q ? "Niemand gefunden. Gesucht wird in deinen gesehenen und gemerkten Titeln, nach Schauspieler oder Titel, nicht nach Rollen." : "Sonst hat noch niemand zwei deiner Titel."}</p>`;
+  const ohne = vis.flat().filter(q => q.img == null).slice(0, 24); if (ohne.length) Promise.all(ohne.map(async p => { p.img = await fdFace(p.id).catch(() => ""); })).then(() => { if (FD.sel === s && s.wahl) fdWahlListe(); });
+}
+function fdUm(p) {   // Leute rund um eine Person: wer sie trifft, möglichst auch untereinander und mit eigenen Titeln
+  const out = [p], gem = (a, b) => [...a.ks].filter(k => b.ks.has(k)).length, all = [...FD.ppl.values()].filter(q => q !== p && gem(p, q));
+  while (out.length < FD_N) {
+    let best = null, bs = 0;
+    for (const q of all) { if (out.includes(q)) continue; const gl = out.some(o => gem(o, q) === q.ks.size && q.ks.size === o.ks.size), s = gem(p, q) * 3 + out.reduce((n, o) => n + gem(o, q), 0) / out.length + Math.min(q.ks.size, 8) * .7 - (gl ? 3 : 0) + 4; if (s > bs) { bs = s; best = q; } }
+    if (!best) break; out.push(best);
+  }
+  return fdOrder(out);
 }
 function fdFoot() {
   const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
   if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow"><button class="small" data-fd="misch">🔀 Andere Leute</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button></div>`; return; }
   if (s.p != null) {
     const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.zu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.zu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
-    B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><div class="fdwl">${fdWahl().map((q, _, l) => `<button data-fdn="${q.id}" aria-label="${esc(q.name)}, ${plural(q.ks.size, "Titel", "Titel")}"><i ${ph(q.img)}>${q.img ? "" : esc(q.name[0])}</i><small>${esc(l.some(z => z !== q && fdLast(z) === fdLast(q)) ? q.name.split(" ")[0] : fdLast(q))}</small></button>`).join("")}</div>`
-      : `<div class="fdh"><i style="--c:${FD_COL[s.p]};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${g.length} gesehen${st.length ? ` · Schnitt ${(st.reduce((a, b) => a + b, 0) / st.length).toFixed(1).replace(".", ",")} ★` : ""}${zu.length ? ` · noch offen: ${esc(zu[0].t.title)}` : ""}</div>${mit.length ? `<div class="note">trifft ${mit.slice(0, 3).map(a => `<em style="color:${FD_COL[a[1]]}">${esc(fdLast(a[0]))}</em> ${a[2]}×`).join(", ")}</div>` : ""}</div>${x}</div><div class="btnrow"><button class="small on" data-fd="popen">Person öffnen ›</button><button class="small" data-fd="wahl">⇄ Austauschen</button></div>`; return;
+    B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><input type="search" id="fdQ" placeholder="Name oder Titel, z. B. Breaking Bad" autocomplete="off" value="${esc(s.q || "")}"><div id="fdWL"></div>`
+      : `<div class="fdh"><i style="--c:${FD_COL[s.p]};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${g.length} gesehen${st.length ? ` · Schnitt ${(st.reduce((a, b) => a + b, 0) / st.length).toFixed(1).replace(".", ",")} ★` : ""}${zu.length ? ` · noch offen: ${esc(zu[0].t.title)}` : ""}</div>${mit.length ? `<div class="note">trifft ${mit.slice(0, 3).map(a => `<em style="color:${FD_COL[a[1]]}">${esc(fdLast(a[0]))}</em> ${a[2]}×`).join(", ")}</div>` : `<div class="note">Trifft die anderen in deinen Titeln nicht.</div>`}</div>${x}</div><div class="btnrow"><button class="small${mit.length ? "" : " on"}" data-fd="um">🧵 Passende Leute dazu</button><button class="small" data-fd="wahl">⇄ Austauschen</button><button class="small${mit.length ? " on" : ""}" data-fd="popen">Person öffnen ›</button></div>`; if (s.wahl) fdWahlListe(); return;
   }
   const o = R.find(y => y.k === s.k); if (!o) { FD.sel = null; return; }
   B.innerHTML = `<div class="fdh"><i class="po" ${ph(o.t.poster)}></i><div><b>${esc(o.t.title)}</b> <span class="note">${esc(o.t.year || "")}</span><div class="note">${o.m.length > 1 ? "Hier treffen sich " : "Am Faden von "}${o.m.map(i => `<em style="color:${FD_COL[i]}">${esc(L[i].name)}</em>`).join(", ").replace(/, (?=[^,]*$)/, " und ")}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fd="topen">Titel öffnen ›</button></div>`;
@@ -13711,6 +13729,7 @@ async function openFaeden() {
   await Promise.all(FD.list.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (!dlg.open || run !== FD.run) return;
   dlg.classList.remove("leer"); fdRender(); $("#fdSc").scrollTop = 0; if (!isRM()) $("#fdW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
 }
+$("#fdDlg").addEventListener("input", e => { if (e.target.id === "fdQ" && FD.sel) { FD.sel.q = e.target.value; FD.sel.mehr = null; fdWahlListe(); $("#fdWL").scrollTop = 0; } });
 $("#fdDlg").addEventListener("click", async e => {
   const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], a = q("fd"), L = FD.list; let v;
   if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
@@ -13722,7 +13741,11 @@ $("#fdDlg").addEventListener("click", async e => {
     const v0 = L; let l = null; for (let i = 0; i < 8 && !l; i++) { const n = FD.list = fdPick(FD.ppl, v0); if (n.length > 1 && n.some(p => !v0.includes(p)) && fdRows(true).some(o => o.m.length > 1)) l = n; } FD.list = l || v0; fdTausch(false); buzz(6); if (!l) { toast("Mehr passende Leute gibt es noch nicht. Mit jedem gesehenen Titel werden es mehr."); return; }
     const run = ++FD.run; await Promise.all(l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (run !== FD.run) return; state.opts.fdIds = l.map(x => x.id); saveOpts(); FD.sel = null; fdRender(); $("#fdSc").scrollTop = 0; }
   else if (a === "popen") openPerson(L[FD.sel.p].id, true); else if (a === "topen") { const [t, id] = FD.sel.k.split(":"); openDetail(t, Number(id)); }
-  else if (a === "wahl") { const s = FD.sel; s.wahl = true; fdFoot(); Promise.all(fdWahl().map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })).then(() => { if (FD.sel === s && s.wahl) fdFoot(); }); }
+  else if (a === "wahl") { FD.sel.wahl = true; fdFoot(); }
+  else if ((v = q("fdmehr"))) { FD.sel.mehr[v] += 48; fdWahlListe(); }
+  else if (a === "um") {
+    const p = L[FD.sel.p], l = fdUm(p); if (l.length < 2) { toast(`Zu ${p.name} gibt es in deinen Titeln noch niemanden mit Treffpunkt.`); return; }
+    const run = ++FD.run; await Promise.all(l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (run !== FD.run) return; FD.list = l; FD.nur = null; state.opts.fdIds = l.map(x => x.id); saveOpts(); buzz(6); FD.sel = null; fdRender(); $("#fdSc").scrollTop = 0; }
   else if ((v = q("fdn"))) { const p = FD.ppl.get(Number(v)); p.img ??= await fdFace(p.id).catch(() => ""); const l = [...L]; l[FD.sel.p] = p; FD.list = fdOrder(l); state.opts.fdIds = FD.list.map(x => x.id); saveOpts(); FD.sel = { p: FD.list.indexOf(p) }; fdRender(); }
   else if ((v = q("fdp")) != null && FD.tausch) { fdTausch(false); FD.sel = { p: +v }; buzz(6); fdMark(); fdHin(); $('#fdB [data-fd="wahl"]').click(); }
   else if ((v = q("fdp")) != null) { FD.sel = FD.sel?.p === +v ? null : { p: +v }; buzz(6); fdMark(); if (FD.sel) fdHin(); }
@@ -18184,7 +18207,7 @@ function allAtGlanceHTML() {
       R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen"),
       R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
       R("🕸 Personen-Netz", "Reiter 👤", "net"),
-      R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤", "faden"),
+      R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤. Gesicht antippen: austauschen (mit Suche) oder passende Leute dazu holen", "faden"),
       R("👣 Wie viele Schritte", "🎲 oben oder Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt, auf Wunsch mit Gastauftritten", "hop"),
       R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧪 Extras → 🧫 Experimente", "exp"),
       R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen"),
