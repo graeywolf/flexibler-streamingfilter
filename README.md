@@ -38,7 +38,7 @@ Du filterst, merkst dir Titel und hakst Folgen ab. Kostenlos, ohne Anmeldung bei
 
 <p><img src="bilder/readme/start.webp" width="300" alt="Die beiden Knöpfe beim ersten Start: „Erst mal umschauen“ und „Los geht’s“"></p>
 
-**2. Kostenlosen Schlüssel holen** (einmalig, etwa 5 Minuten). Alle Filmdaten kommen von der Film-Datenbank TMDB. Dafür braucht jeder einen eigenen Schlüssel:
+**2. Kostenlosen Schlüssel holen** (einmalig, etwa 5 Minuten). Alle Filmdaten kommen von der Film-Datenbank TMDB. Dafür braucht jeder einen eigenen Schlüssel, eine Art Bibliotheksausweis ([mehr dazu](ANLEITUNG.md#wozu-brauche-ich-einen-schlüssel)):
 
    1. [Konto bei TMDB anlegen](https://www.themoviedb.org/signup) und die E-Mail bestätigen.
    2. [Schlüssel beantragen](https://www.themoviedb.org/settings/api), Zweck „persönlich“. Klemmt die Seite am Handy: im Browser-Menü „Desktopwebsite“ einschalten.

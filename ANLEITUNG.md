@@ -12,7 +12,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
    - **iPhone/iPad (Safari):** Teilen-Symbol □↑ → „Zum Home-Bildschirm“
    - **PC (Chrome/Edge):** Installieren-Symbol in der Adressleiste
    - Alternativ: `index.html` herunterladen und lokal im Browser öffnen.
-2. **TMDB-Schlüssel holen** (kostenlos):
+2. **TMDB-Schlüssel holen** (kostenlos, [wozu eigentlich?](#wozu-brauche-ich-einen-schlüssel)):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
    - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Prüfen & übernehmen**.
@@ -21,6 +21,16 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 4. Optional: einen **OMDb-Schlüssel** für IMDb, Rotten Tomatoes und Auszeichnungen ([omdbapi.com](https://www.omdbapi.com/apikey.aspx), „FREE“).
 
 > Prime-Abo = „Amazon Prime Video“. „Amazon Video“ ist nur der Leih- und Kauf-Shop.
+
+### Wozu brauche ich einen Schlüssel?
+
+Kurz: Er ist wie ein **Bibliotheksausweis** für die Film-Datenbank TMDB.
+
+- **Was passiert damit?** Die App selbst enthält keine Filme. Titel, Bilder, Bewertungen und wo etwas läuft, holt sie jedes Mal frisch bei TMDB. Dabei zeigt sie deinen Schlüssel vor, und TMDB schickt die Daten.
+- **Warum ein eigener?** Hinter der App steht keine Firma und kein Server. TMDB gibt jeden Schlüssel an eine Person, man darf ihn nicht weiterreichen. Ein gemeinsamer wäre für alle sichtbar und könnte jederzeit gesperrt werden, dann ginge die App bei niemandem mehr. [Schritt für Schritt zum Durchklicken](https://graeywolf.github.io/flexibler-streamingfilter/anleitung.html#schluessel)
+- **Kostet das etwas?** Nein. Ein Konto bei TMDB genügt, Zahlungsdaten brauchst du nicht.
+- **Ist das sicher?** Der Schlüssel bleibt in deinem Browser und geht nur an TMDB. Dein Passwort kennt die App nicht. Gib ihn trotzdem nicht weiter, er gehört zu deinem Konto.
+- **Muss ich programmieren können?** Nein. „API“ heißt hier nur: Ein Programm darf ein anderes nach Daten fragen. Du kopierst einmal eine Zeichenfolge und fügst sie ein.
 
 ### Feedback geben
 

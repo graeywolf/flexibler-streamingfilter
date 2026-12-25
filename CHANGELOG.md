@@ -9,6 +9,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🔔 Neue Staffeln:** Merkst du eine Serie oder gibst ihr ⭐/❤, fragt die App einmal: „An neue Staffeln erinnern?“ Bei Ja kommt die Handy-Erlaubnis. Höchstens zweimal, mindestens eine Woche Abstand, nur in der installierten App.
 - **▤ Zeitstrahl-Reihen:** Statt „Quelle: Wikidata“ unter jedem Werk steht ein Sternchen, die Quellen klappen unten einmal auf.
 - 💬 README und Anleitung zeigen mit Bild, wo du Feedback geben kannst.
+- 🔑 Neuer Einstieg in der Anleitung zum Durchklicken: wozu der Schlüssel da ist, warum jeder einen eigenen braucht, mit kleiner Übung zum Kopieren und Einfügen.
 
 ## v4.70 – Popcorn-Knopf
 - **🍿 Filmfäden:** Kinofilme sind keine eigene Auswahl mehr, sondern ein Knopf links daneben. Er passt zu „Gesehene“, „Gemerkte“, „Dienste“ und „Alle“ und ist bei den eigenen Fäden an. Beispiele zeigen zuerst nur ihre Reihe.
