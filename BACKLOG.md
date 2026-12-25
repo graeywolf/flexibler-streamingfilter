@@ -219,6 +219,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | live 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
+| 221 | offen, später (darf ein Agent machen) | 🔀 **Filmfäden „Andere Leute“ abwechslungsreicher:** Bringt oft wieder Marvel, weil immer die Leute mit den meisten Treffpunkten gewinnen und nur ein bis drei getauscht werden. Nötig: nach ein, zwei Mal ganz andere Leute, höchstens zwei aus derselben Reihe, schon Gezeigtes merken. Dazu ein Knopf „Ganz neu“, der alles verwirft | Mit einer Liste voller Marvel-Titel prüfen |
+| 220 | live 4.70 | 🍿 **Filmfäden: Kino als eigener Knopf** neben der Auswahl, von Anfang an an; Szenen-Strom zieht vorbei; App-Titel nicht markierbar. Muss in Video 3 zu sehen sein | `tests/v471.test.js` |
 | 219 | live 4.69 | 🕰 **Zeitstrahl ohne Leere:** Lücken höchstens 168 px (Liste: eine Zeile), Jahrhunderte im Zeitraffer, 📳 Vibration je Zeitraum | `tests/v470.test.js` |
 | 218 | offen, erst Entwürfe zeigen | 🎲 **Würfel-Menü schöner:** ruhigere Farben passend zu den übrigen Menüs (nur die Farbsuche bleibt bunt), eigene gezeichnete Zeichen statt Handy-Emojis, rechts ein Mini-Bild der jeweiligen Funktion (Zeitstrahl mit Balken, Filmfäden mit bunten Fäden, Gefühls-Haufen mit kleinen Einmachgläsern, Titel-Alchemie mit Buch und Kolben, Kompass …). Unterzeilen bleiben | Ohne Scrollen auf einen Bildschirm |
 | 217 | nur notiert, irgendwann | 🎭 **Mehr Genre-Animationen** (bisher sechs Genres, Punkt 82) | |

@@ -10,7 +10,7 @@ const FILME = [[120, 'Der Herr der Ringe: Die Gefährten'], [121, 'Der Herr der 
     L.slice(0, 10).forEach((x, i) => watch['movie:' + x[0]] = f(x, { added: i, lists: i < 3 ? ['l1'] : i < 4 ? ['l2'] : [] })); L.slice(10).forEach((x, i) => seen['movie:' + x[0]] = f(x, { rating: 5, seenAt: 1e12 - i })); }, FILME);
 
   // 🌫 Quelle
-  await ev(() => { state.opts.strmAll = true; delete state.opts.strmFly; delete state.opts.strmSrc; delete state.opts.strmLists; openStrm(); }); await warte(() => $('#strmBox img.in')); check('einzeln: keine Quellen-Knöpfe', await ev(() => !$('#strmSrc').offsetHeight));
+  await ev(() => { state.opts.strmAll = true; state.opts.strmFly = false; delete state.opts.strmSrc; delete state.opts.strmLists; openStrm(); }); await warte(() => $('#strmBox img.in')); check('einzeln: keine Quellen-Knöpfe', await ev(() => !$('#strmSrc').offsetHeight));
   await p.click('#strmWay'); await warte(() => $$('#strmFly > img').length >= 4); await w(700); check('vorbeiziehen: drei Quellen ohne Überlauf', await ev(() => { const l = $$('#strmSrc > button').map(b => b.getBoundingClientRect()); return l.length === 3 && l.every(r => r.left >= 0 && r.right <= $('#strmBare').getBoundingClientRect().left + 2 && r.height > 25) && $$('#strmSrc > button').every(b => b.scrollWidth <= b.clientWidth + 1) && $('#strmSrc [data-sq=""]').matches('.on'); }));
   const nurAus = q => warte(q => ST.l.length > 0 && ST.l.every(x => q === 'seen' ? seen[x.k] : watch[x.k]) && $$('#strmFly > img').length >= 4, q);
   await p.click('[data-sq="seen"]'); check('nur Gesehene', await nurAus('seen') && await ev(() => state.opts.strmSrc === 'seen' && !$('.sttop').offsetHeight)); await w(900); await shot('strom-gesehen');

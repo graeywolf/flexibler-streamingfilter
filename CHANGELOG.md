@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.70 – Popcorn-Knopf
+- **🍿 Filmfäden:** Kinofilme sind keine eigene Auswahl mehr, sondern ein Knopf links daneben. Er passt zu „Gesehene“, „Gemerkte“, „Dienste“ und „Alle“ und ist bei den eigenen Fäden an. Beispiele zeigen zuerst nur ihre Reihe.
+- **🌫 Szenen-Strom:** „Vorbeiziehen“ ist die Voreinstellung.
+- Der App-Titel oben links lässt sich nicht mehr als Text markieren.
+
 ## v4.69 – Zeitstrahl ohne Leere, Einstellungen aufgeräumt
 - **🕰 Zeitstrahl, Lücken:** Zeiten ohne Titel sind höchstens eine halbe Handybreite lang, in der Liste eine Zeile. Die Jahreszahl läuft darin im Zeitraffer durch, und nichts bleibt in einer Lücke stehen.
 - **📳 Zeitstrahl, Vibration:** Ein kurzes Tak bei jedem Zeitraum mit Titeln, bei vollen etwas kräftiger. Knopf oben neben 〰.
