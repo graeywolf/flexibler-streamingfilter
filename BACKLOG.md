@@ -218,4 +218,5 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 164 | live 4.59 | ⓘ **aufgeräumt:** 7 statt 11 Bereiche, „Alles auf einen Blick“ nach Themen mit Suche | neue Funktionen in die passende Gruppe von `allAtGlanceHTML` eintragen |
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
+| 168 | auf dev, für 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
 | 167 | auf dev, für 4.61 | 🐸 **Frosch** springt langsamer und landet auf den Folgen | misst laufend neu, Test `lauf18` |
