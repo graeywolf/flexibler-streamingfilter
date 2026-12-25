@@ -485,16 +485,18 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #detail.pc .dback { border-color: var(--pc); }
   .btnrow.chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .btnrow.chips button { flex: 1 1 0; width: auto; justify-content: center; text-align: center; white-space: nowrap; }
-  .ens svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
+  .ens > svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
   .ens .ering { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
   .ens .ering.r1 { stroke: var(--accent); stroke-opacity: .5; }
-  .ens .elab { fill: var(--muted); font-size: 8.5px; }
-  .ens .ename { fill: var(--text); font-size: 9px; text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+  .ens .elab { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--card); stroke-width: 5px; }
+  .ens .ename { fill: var(--text); font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
   .ens .ecnt { fill: #06121c; font-size: 8.5px; font-weight: 700; text-anchor: middle; }
   .ens .ebad { fill: var(--accent); }
   .ens .eface { fill: #2a303d; }
   .ens .pop { animation: epop .55s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
-  .ens .person0 image { opacity: .55; }
+  .ensneu { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 9px 4px; margin-top: 6px; } .ensneu button { position: relative; border: 0; background: none; color: inherit; font: 11px/1.2 inherit; font-size: 11px; line-height: 1.2; padding: 0; text-align: center; min-width: 0; -webkit-touch-callout: none; }
+  .ensneu img, .ensneu .wph { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 3px; border-radius: 50%; object-fit: cover; background: #2a303d; overflow: hidden; font-size: 17px; } .ensneu button > span:last-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .ensneu em { position: absolute; left: calc(50% + 10px); top: -3px; min-width: 17px; height: 17px; border-radius: 9px; background: var(--accent); color: #06121c; font: 700 10px/17px system-ui; z-index: 1; }
+  .ens h4 { margin: 14px 0 0; font-size: 14px; }
   @keyframes epop { from { transform: scale(0); opacity: 0; } }
   .ens g[data-pid] { cursor: pointer; }
   .enssum { font-size: 14px; margin-top: 8px; }
@@ -1185,6 +1187,29 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .room .deko { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .room .tep { mix-blend-mode: color; opacity: .7; -webkit-mask: var(--tb) 0 0/100% 100%; mask: var(--tb) 0 0/100% 100%; } .kette .kh { fill: var(--l); opacity: .12; } .kette.an .kh { opacity: .85; } html:not(.rm) .kette.an g { animation: ketan 4s ease-in-out infinite; } @keyframes ketan { 50% { opacity: .55; } } .dst path { fill: #cfd6ff; opacity: .16; } .dst.an path { fill: #fff3c4; opacity: .9; } html:not(.rm) .dst.an path { animation: ketan 5s ease-in-out infinite; }
   .room .rahm { left: 45.6%; top: 28.8%; width: 7.6%; height: 9.6%; border: 2.5px solid #c8943c; border-radius: 2px; background: #1c1a2a center/cover no-repeat; box-shadow: 2px 3px 6px #0008; filter: brightness(var(--hell, 1)); } .room .lava { position: absolute; left: 18.9%; top: 64.4%; width: 8.4%; aspect-ratio: 1; background: 0 0/100% 100%; pointer-events: none; } .lava::before { content: ""; position: absolute; inset: -25%; border-radius: 50%; background: radial-gradient(#ff8a5c77, transparent 65%); mix-blend-mode: plus-lighter; } .lava u { position: absolute; left: 44%; top: 62%; width: 12%; height: 13%; border-radius: 50%; background: #ff9a5c; } .lava u + u { left: 50%; width: 9%; height: 10%; background: #ffb46b; } html:not(.rm) .lava u { animation: lavan 7s ease-in-out infinite; } html:not(.rm) .lava u + u { animation-duration: 9.5s; animation-delay: -4s; } @keyframes lavan { 50% { transform: translateY(-260%) scale(.8, 1.1); } }
   .tepw { display: flex; gap: 8px; margin-top: 8px; } .tepw button { width: 46px; height: 32px; padding: 0; border-radius: 10px; } .tepw .on { outline: 3px solid var(--accent); outline-offset: 2px; }
+  /* Filmfäden */
+  #fdDlg { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--text); background: radial-gradient(circle at 40% 45%, #1a2130, #0d0f14 78%); overflow: hidden; }
+  #fdDlg[open] { display: flex; flex-direction: column; }
+  .fdtop { display: flex; align-items: center; gap: 8px; padding: 10px 12px 4px; } .fdtop h2 { margin: 0; font-size: 19px; flex: 1; }
+  .fdtop .dback { position: static; flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #6b7690; background: #171b24; font-size: 20px; }
+  .fdseg { display: flex; gap: 6px; padding: 4px 12px 8px; } .fdseg button { border: 1px solid var(--line); background: #1a1f2a; border-radius: 99px; padding: 7px 13px; font-size: 14px; white-space: nowrap; } .fdseg button.on { background: var(--accent); color: #06121d; font-weight: 700; border-color: transparent; } .fdseg .r { margin-left: auto; }
+  .fdf { display: flex; position: relative; z-index: 3; border-bottom: 1px solid #ffffff10; padding: 2px 4px 7px; background: #0f1219d9; }
+  .fdf button { flex: 1 1 0; min-width: 0; border: 0; background: none; padding: 0; text-align: center; transition: opacity .25s; } .fdf i { display: block; width: 44px; height: 44px; margin: 0 auto 3px; border-radius: 50%; border: 3px solid var(--c); background: #2a3040 center 20% / cover; font: 700 17px/38px system-ui; }
+  .fdf small { display: block; white-space: nowrap; font-size: 11px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; color: var(--c); font-weight: 600; } .fdf small span { display: block; min-height: 1.15em; } @media (max-width: 380px) { .fdf small span { display: none; } .fdf small { white-space: normal; } } .fdf .weg { opacity: .3; }
+  .fdsc { flex: 1; overflow: hidden auto; position: relative; overscroll-behavior: contain; } .fdw { position: relative; }
+  .fdw svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; } .fdw path { fill: none; stroke: var(--c); stroke-width: 4; stroke-linecap: round; transition: opacity .25s; } .fdw path.vor { opacity: .22; stroke-width: 2; } .fdw path.zu { stroke-dasharray: 1 9; } .fdw path.weg { opacity: .07; }
+  .fdsec { position: absolute; right: 12px; font-weight: 800; font-size: 13px; letter-spacing: .04em; color: #c5cddd; display: flex; align-items: center; gap: 8px; left: 248px; } .fdsec::after { content: ""; flex: 1; height: 1px; background: #ffffff1c; }
+  .fdr { position: absolute; left: 0; top: 0; width: 100%; height: 0; transition: opacity .25s; } .fdr.weg { opacity: .16; }
+  .fdp { position: absolute; width: 54px; height: 78px; margin: -39px 0 0 -27px; padding: 3px; border: 0; border-radius: 10px; background: var(--b); box-shadow: 0 5px 16px #000a; } .fdp i { display: block; width: 100%; height: 100%; border-radius: 7px; background: #232938 center / cover; font: 700 11px/1.1 system-ui; overflow: hidden; }
+  .fdr.kn .fdp { width: 60px; height: 86px; margin: -43px 0 0 -30px; } .fdr.k .fdp { box-shadow: 0 0 0 2px #0d0f14, 0 0 0 4px var(--star), 0 0 20px #f5c54266; } .fdr.zu .fdp i { opacity: .62; } .fdr.zu .fdp::after { content: "☆"; position: absolute; right: -7px; top: -8px; width: 21px; height: 21px; border-radius: 50%; background: var(--star); color: #1a1500; font: 700 14px/20px system-ui; }
+  .fdt { position: absolute; left: 248px; right: 10px; transform: translateY(-50%); border: 0; background: none; padding: 4px 0; text-align: left; } .fdt b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; line-height: 1.2; hyphens: auto; } .fdt small { display: block; font-size: 12px; color: var(--muted); } .fdt small s { text-decoration: none; color: var(--star); letter-spacing: -1px; } .fdt .w { line-height: 1.25; margin-top: 1px; } .fdt .w em { white-space: nowrap; font-style: normal; font-weight: 600; }
+  .fdl { position: absolute; height: 0; border-top: 1px dotted #ffffff30; }
+  .fdb { border-top: 1px solid #ffffff14; background: #151923f2; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); min-height: 62px; } .fdb p { margin: 0; color: var(--muted); font-size: 13px; }
+  .fdh { display: flex; gap: 11px; align-items: center; } .fdh > i { flex: 0 0 46px; height: 46px; border-radius: 50%; border: 3px solid var(--c); background: #2a3040 center 20% / cover; } .fdh > i.po { height: 66px; border-radius: 8px; border: 0; background-position: center; } .fdh > div { flex: 1; min-width: 0; } .fdh b { font-size: 16px; } .fdh .note { color: var(--muted); font-size: 13px; } .fdh .note em { font-style: normal; font-weight: 600; }
+  .fdb .btnrow { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; } .fdb .small { border: 1px solid var(--line); background: #1f2532; border-radius: 99px; padding: 7px 12px; font-size: 13.5px; } .fdb .small.on { background: var(--accent); color: #06121d; font-weight: 700; border: 0; }
+  .fdb .x { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 0; background: #252c3b; align-self: flex-start; } .fdwl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px 4px; margin-top: 8px; } .fdwl button { border: 0; background: none; padding: 0; min-width: 0; } .fdwl i { display: block; width: 46px; height: 46px; margin: 0 auto 2px; border-radius: 50%; background: #2a3040 center 20% / cover; font: 700 17px/46px system-ui; } .fdwl small { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #fdNur button { border: 1px solid var(--line); background: #1a1f2a; border-radius: 99px; padding: 7px 13px; font-size: 14px; white-space: nowrap; } #fdNur button.on { background: var(--accent); color: #06121d; font-weight: 700; border-color: transparent; }
+  .fde { position: absolute; inset: 0; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 34px 60px; gap: 6px; } .fde span { font-size: 46px; opacity: .8; } .fde b { font-size: 18px; } .fde p { margin: 0; color: var(--muted); max-width: 300px; } #fdDlg.leer #fdSeg, #fdDlg.leer #fdF, #fdDlg.leer #fdB, #fdDlg.leer #fdNur { display: none; } #fdDlg.leer #fdW { height: 100%; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1217,6 +1242,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .trw { margin: 6px 0; } .trw .chips { margin-top: 5px; } .trw .note { display: block; margin-top: 7px; }
   .psoc summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 0; } .psoc .links { margin-top: 2px; }
   .geldz { font-size: 13.5px; margin: 0 0 8px; color: var(--muted); } .geldz b { color: var(--text, inherit); }
+  .dxt { display: flex; gap: 9px; overflow-x: auto; align-items: flex-start; padding: 12px 2px 4px; } .dxt button { flex: 0 0 74px; background: none; border: 0; padding: 0; color: var(--text); text-align: left; } .dxt i { position: relative; display: block; aspect-ratio: 2/3; border-radius: 8px; background: #232938 center / cover; } .dxt em { position: absolute; right: 3px; top: 3px; padding: 0 4px; border-radius: 9px; background: #000b; font-style: normal; font-size: 12px; } .dxt small { display: block; font-size: 11px; line-height: 1.2; margin-top: 4px; max-height: 2.4em; overflow: hidden; } .dxt .s { color: #f5c542; } .dk .von { display: block; color: #8fd0ff; } .dxk { display: inline-flex; gap: 3px; } #dxBody .rot { padding: 9px 11px; border-radius: 10px; background: #f5c54222; border: 1px solid #f5c54277; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1311,6 +1337,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .holo { border-color: transparent !important; background: linear-gradient(#1b1e26, #1b1e26) padding-box, linear-gradient(135deg, #ff6fd8, #6fd6ff, #ffe66f, #6fff9e, #ff6fd8) border-box; }
   .holo .cim::before, .cface.holo .cscene::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(rgba(255,255,255,.28) 1px, transparent 1.5px) 0 0/5px 5px; mix-blend-mode: overlay; pointer-events: none; }
   .holo::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,120,220,.22) 42%, rgba(120,220,255,.28) 50%, rgba(255,240,120,.22) 58%, transparent 70%); background-size: 260% 100%; animation: holo 3.8s linear infinite; }
+  .ccard.holo::after { inset: 0 auto 0 -260%; width: 520%; background-size: 50% 100%; animation-name: holot; will-change: transform; } @keyframes holot { from { transform: translateX(-40%); } to { transform: translateX(40%); } }
   html.nohoglare .holo::after { display: none; }
   html.nohodots .holo .cim::before, html.nohodots .cface.holo .cscene::before { display: none; }
   @keyframes holo { from { background-position: 130% 0; } to { background-position: -130% 0; } }
@@ -1513,15 +1540,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .cdot img { width: 100%; height: 100%; object-fit: cover; }
   .spk.uk { stroke: #6a7fae; stroke-opacity: .45; }
   .spk.tipk { stroke: #f5c542; stroke-opacity: .5; stroke-dasharray: 3 5; }
-  .spn.uni .spf { border-radius: 30%; }
-  .spn.uni .spl { font-size: 8.5px; max-width: 80px; opacity: .85; }
+  .spn.uni .spf { top: calc(-1.5 * var(--r)); height: calc(3 * var(--r)); border-radius: 16%; }
+  .spn.uni .spl { top: calc(1.5 * var(--r) + 2px); font-size: 8.5px; max-width: 80px; opacity: .85; } #spaceDlg[data-mode=uni] #spWorld:not(.nah) .spn.uni:not(.stl) .spl { display: none; }
   .spn.uni.fav .spf { border-color: var(--star); }
-  .unil { font-size: 10px; opacity: .75; padding: 1px 6px; }
-  .spn.lone { opacity: .55; } .spn.lone .spl { display: none; }
-  .spn.tip .spf { border: 2px dashed #f5c542; box-shadow: 0 0 18px rgba(245,197,66,.6); animation: spin .5s both, tipglow 2.4s ease-in-out infinite alternate; }
+  .unilo { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; margin-top: 8px; } .unilo button { border: 0; background: none; color: inherit; padding: 0; font: inherit; min-width: 0; } .unilo img, .unilo i { display: grid; place-items: center; width: 100%; aspect-ratio: 2/3; border-radius: 7px; object-fit: cover; background: #2a303d; font-style: normal; } .unilo small { display: block; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .spn.tip .spf { border: 2px dashed #f5c542; box-shadow: 0 0 18px rgba(245,197,66,.6); animation: spin .5s both; } .spn.tip::before { content: ""; position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); border-radius: 50%; box-shadow: 0 0 28px 6px rgba(245,197,66,.75); opacity: 0; will-change: opacity; animation: tipglow 2.4s ease-in-out infinite alternate; }
   .spb.tipb { background: none; font-size: 14px; }
-  @keyframes tipglow { to { box-shadow: 0 0 28px 6px rgba(245,197,66,.75); } }
-  .unil { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 12px; font-weight: 800; color: #f5c542; background: rgba(18,20,25,.7); padding: 2px 8px; border-radius: 10px; white-space: nowrap; border: 1px solid rgba(245,197,66,.35); }
+  @keyframes tipglow { to { opacity: 1; } }
+  .unil { position: absolute; left: 0; top: 0; pointer-events: none; font-size: 11.5px; font-weight: 800; color: #f5c542; background: rgba(18,20,25,.7); padding: 1px 8px; z-index: 5; transform-origin: 0 0; border-radius: 10px; white-space: nowrap; border: 1px solid rgba(245,197,66,.35); }
   .unil small { color: var(--muted); font-weight: 600; }
   .storybtn.uni { background: linear-gradient(120deg, #1b2440, #2a1f45); }
   .spn.pt .spf { border-radius: 8px; width: calc(1.5 * var(--r)); left: calc(-.75 * var(--r)); height: calc(2.2 * var(--r)); top: calc(-1.1 * var(--r)); }
@@ -2137,6 +2163,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <button id="bkLoadFile">⬆ Sicherung laden (Datei)</button>
         <input type="file" id="bkFile" accept=".json,application/json" hidden>
       </div>
+      <div class="row" style="margin-top:8px"><button data-dxin>📥 Deck oder Kategorie einlesen</button></div>
       <div class="help">Oder Sicherungstext hier einfügen:</div>
       <textarea id="bkText" placeholder="{ … }"></textarea>
       <div class="row"><button id="bkLoadText" class="small">Aus Text laden</button></div>
@@ -2301,9 +2328,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     </details>
     <div id="catExistingWrap">
       <h3>Deine Kategorien</h3>
-      <div class="help">✕ zum Löschen</div>
+      <div class="help">✕ zum Löschen · 📤 zum Weitergeben</div>
       <div class="existing" id="catExisting"></div>
     </div>
+    <button class="small" data-dxin style="margin-top:10px">📥 Kategorie einlesen</button>
     <div class="actions">
       <button id="catClose">Schließen</button>
       <button id="catSave" class="on">Kategorie speichern</button>
@@ -2409,6 +2437,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="scaleDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⚖️ Geschmacks-Waage</h2><div id="scaleBody"></div></div></dialog>
 <dialog id="deckDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="deckT">🗂 Deck</h2><div id="deckBody"></div></div></dialog>
 <dialog id="mkDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="mkBody"></div></div></dialog>
+<dialog id="dxDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="dxT"></h2><div id="dxBody"></div></div></dialog><input type="file" id="dxFile" accept=".json,.txt,application/json,text/plain" hidden>
 <dialog id="deckPutDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="deckPutBody"></div></div></dialog>
 <dialog id="deckPickDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>✎ Karten wählen</h2><div id="deckPickBody"></div><div class="fpdone"><button class="on" id="dkDone">✓ Fertig</button></div></div></dialog>
 <dialog id="colDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎨 Farbsuche</h2>
@@ -2454,6 +2483,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="hubDlg"><div class="hub" id="hubBox"></div></dialog>
 <dialog id="gladeDlg"><canvas id="gladeCv"></canvas><div id="gangBox"><video muted playsinline></video></div><p>antippen</p></dialog>
 <dialog id="packDlg"><div id="pkBox"></div></dialog>
+<dialog id="fdDlg"><div class="fdtop"><button class="dback" data-dclose title="Zurück">←</button><h2>🪢 Filmfäden</h2><span id="fdNur"></span></div>
+  <div class="fdseg" id="fdSeg"></div><div class="fdf" id="fdF"></div><div class="fdsc" id="fdSc"><div class="fdw" id="fdW"></div></div><div class="fdb" id="fdB"></div></dialog>
 <dialog id="spaceDlg">
   <div class="space">
     <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="spTitle"></h2><span class="wz" id="spTools"></span></div>
@@ -2492,7 +2523,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="ensDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎯 Ensemble-Radar</h2>
-    <div data-ex="graph" class="help">Je näher an der Mitte, desto mehr hast du von dieser Person schon gesehen. Antippen öffnet die Person, lange drücken zeigt, woher du sie kennst.</div>
+    <div data-ex="graph" class="help">Je näher am Poster, desto mehr hast du von dieser Person schon gesehen. Darunter stehen die neuen Gesichter. Antippen öffnet die Person, lange drücken zeigt, woher du sie kennst.</div>
     <div id="ensBody"></div>
   </div>
 </dialog>
@@ -2728,7 +2759,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 const ST_KEYS = new Set(["sb_watch", "sb_seen", "sb_progress", "sb_diary", "sb_fav", "sb_lists", "sb_news", "sb_cal", "sb_follow", "sb_studios", "sb_customcats", "sb_feels", "sb_recipes", "sb_opts"]), ST_RAW = new Map(), stBad = new Set();
 const BACKUP_KEYS = ["sb_providers", "sb_opts", "sb_watch", "sb_seen", "sb_customcats", "sb_lastsub", "sb_gsel", "sb_psel", "sb_sort", "sb_type", "sb_studios",
   "sb_progress", "sb_follow", "sb_news", "sb_diary", "sb_cal", "sb_night", "sb_hiddencats", "sb_catorder", "sb_lists", "sb_catemoji", "sb_provhist", "sb_fav",
-  "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_achz", "sb_spiel", "sb_pflanze", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_mst", "sb_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_achz", "sb_spiel", "sb_pflanze", "sb_decksin", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_mst", "sb_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
 const ST_CACHE = ["sb_omdbcache", "sb_aus", "sb_boot", "sb_devlog", "sb_ampc", "sb_feelwd", "sb_fog", "sb_castidx", "sb_crewidx", "sb_pmix", "sb_pgen", "sb_cqp", "sb_eprt", "sb_eptot", "sb_recent", "sb_watchinfo"];   // lädt sich alles neu
@@ -2874,7 +2905,7 @@ const leerKn = B => B.length ? `<div class="leer">${B.map(([a, t], i) => `<butto
 const leerHTML = (bild, text, ...B) => `<div class="leerk">${leerBild(bild)}<p>${esc(text)}</p>${leerKn(B)}</div>`;
 function leer(bild, text, ...B) { setStatus(text); if (getKey()) $("#status").innerHTML = leerHTML(bild, text, ...B); }
 const leerZu = f => () => { openDialogs().forEach(d => d.close()); f(); }, leerFeld = (q, f) => () => { const i = $(q); i.value = ""; f(); i.focus(); };
-const LEER_A = { disc: leerZu(() => GO_FN.disc()), serie: leerZu(() => { state.type = "tv"; GO_FN.disc(); }), leute: leerZu(() => { GO.people(); renderNav(); loadView(true); scrollTo({ top: 0 }); }), dienste: leerZu(() => GO_FN.setdienst()), add: () => openQuickAdd(), imp: () => GO_FN.impset(), such: () => lsUeberall(),
+const LEER_A = { dxin: () => $("#dxFile").click(), disc: leerZu(() => GO_FN.disc()), serie: leerZu(() => { state.type = "tv"; GO_FN.disc(); }), leute: leerZu(() => { GO.people(); renderNav(); loadView(true); scrollTo({ top: 0 }); }), dienste: leerZu(() => GO_FN.setdienst()), add: () => openQuickAdd(), imp: () => GO_FN.impset(), such: () => lsUeberall(),
   alle: () => { state.opts[state.view === "seen" ? "seenFilter" : "watchFilter"] = "all"; if (state.view === "seen") state.opts.seenCat = null; saveOpts(); renderNav(); loadView(true); }, locker: () => { state.opts.wTime = 0; state.opts.wMood = ""; saveOpts(); renderNav(); loadView(true); }, typ: () => { state.type = "all"; renderNav(); loadView(true); },
   pq: leerFeld("#peopleSearch", () => { state.pquery = ""; loadPeople(); }), sq: leerFeld("#studioSearch", () => showStudios()), cq: leerFeld("#cQ", () => { cardQ = ""; renderCardList(); }),
   cal: () => { const n = calNaechster(); if (n) { calMonth = new Date(+n.date.slice(0, 4), +n.date.slice(5, 7) - 1, 1); renderCalendar($("#calDlg")._all.filter(e => e.auto)); } } };
@@ -3046,7 +3077,7 @@ function popWeg() { ignorePop++; clearTimeout(dlgWart); dlgWart = setTimeout(() 
 function ensureDlgEntry() { if (ignorePop) return; if (!dlgEntry) { try { history.pushState({ sfDlg: 1 }, ""); dlgEntry = true; } catch {} } }
 const origShowModal = HTMLDialogElement.prototype.showModal;
 // 4.5: Seiten-Verlauf der Fenster – Zurück öffnet wieder, was vorher zu sehen war (auch wenn es inzwischen ersetzt/geschlossen wurde)
-const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "sdDlg", "mdDlg", "pepDlg", "bisDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg", "mkDlg", "gladeDlg", "hubDlg", "packDlg", "endDlg", "crawlDlg"]);
+const trail = [], TRAIL_SKIP = new Set(["dangerDlg", "epAskDlg", "calAddDlg", "catDlg", "newsDlg", "kdAskDlg", "sdDlg", "mdDlg", "pepDlg", "bisDlg", "feelItDlg", "feelPickDlg", "deckPutDlg", "deckPickDlg", "dxDlg", "mkDlg", "gladeDlg", "hubDlg", "packDlg", "endDlg", "crawlDlg"]);
 let trailCred = null;   // welche Person gerade im Personen-Fenster steht
 function trailPush(d, k, re) {
   if (TRAIL_SKIP.has(d)) return;
@@ -5073,7 +5104,7 @@ async function loadStats() {
       <div class="tile"><div class="v">ca. ${hours.toLocaleString("de-DE")} Std.</div><div class="l">geschaute Zeit${shows.length ? " (Serien als komplett gerechnet)" : ""}</div></div>
       <div class="tile"><div class="v">${avg} ★</div><div class="l">Ø deine Sterne · ${rated.length} bewertet</div></div>
     </div>
-    ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>${wz(2)}</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button>` : ""}
+    ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>${wz(2)}</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button><button class="storybtn uni" data-faden="1"><span>🪢</span><span><b>Filmfäden</b><small>sechs deiner Leute, und wo sie sich treffen</small></span><span>›</span></button>` : ""}
     ${lookbackHTML()}
     ${monthHTML()}
     ${heatmapHTML()}
@@ -6501,7 +6532,7 @@ function renderCardList() {
   let html = "";
   if (!$("#cardDlg").open) cardShown = [];   // offene große Karte behält ihre Reihenfolge
   const sb = $("#cStat"); if (sb) sb.innerHTML = cardOpt.stat ? cardStatsHTML(all, cnt) : "";
-  if (so === "deck" && !cardOpt.miss && !q && (all.length || mkOn())) { g.innerHTML = deckShelfHTML(); setStatus(`🗂 ${plural(deckOwn().length, "eigenes Deck", "eigene Decks")}`); cardFoldBtn(); return; }
+  if (so === "deck" && !cardOpt.miss && !q) { g.innerHTML = deckShelfHTML(); setStatus(`🗂 ${plural(deckOwn().length, "eigenes Deck", "eigene Decks")}`); cardFoldBtn(); return; }
   if (cardOpt.wall && list.length) {
     const sc = c => (c.holo ? 10 : 0) + cardRk(c, cnt);
     const fmW = so === "faces" ? cardFaceMin() : null;
@@ -6511,7 +6542,7 @@ function renderCardList() {
     setStatus(`▦ ${plural(arr.length, "Karte", "Karten")} als Wand${q ? ` für „${cardQ.trim()}“` : ""}`); return;
   }
   if (!list.length) {
-    g.innerHTML = q && all.length ? leerHTML("lupe", `Keine Karte zu „${cardQ.trim()}“.`, ["cq", "Alle Karten zeigen"]) : cardBusy && cardSources().length ? "" : leerHTML("karte", "Noch keine Karten. Zu jedem gesehenen Titel tauchen hier die Hauptrollen auf.", ["add", "Gesehenes nachtragen"]);
+    g.innerHTML = q && all.length ? leerHTML("lupe", `Keine Karte zu „${cardQ.trim()}“.`, ["cq", "Alle Karten zeigen"]) : cardBusy && cardSources().length ? "" : leerHTML("karte", "Noch keine Karten. Zu jedem gesehenen Titel tauchen hier die Hauptrollen auf.", ["add", "Gesehenes nachtragen"], ["dxin", "📥 Deck einlesen"]);
     setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy && cardSources().length ? "🃏 Lese deine Titel …" : ""); cardFoldBtn(); return;
   }
   const byPid = new Map(); for (const c of list) { if (!byPid.has(c.pid)) byPid.set(c.pid, []); byPid.get(c.pid).push(c); }
@@ -6906,10 +6937,10 @@ function cardFrontHTML(c, wd, rank) {
   const uni = w?.P1434?.[0] ? esc(w.P1434[0].l) + (U.length ? ": " + wdWorks(U, 5) : "") : "";
   const welt = [cl("Basiert auf", wdWorks(w?.P144, 2)), cl("Inspiriert von", wdWorks(w?.P941, 3)), cl("Spielt in", wdL(w, "P840")), cl("Gedreht in", wdL(w, "P915")), cl("Themen", wdL(w, "P921", 4)), cl("Universum", uni)].join("");
   const aAge = cardAge(tp?.b, e.start), cAge = cardAge(ch?.P569?.[0]?.l, e.start);
-  const st = [c.k.startsWith("tv:") ? [(c.eps || "–") + (e.aired && c.eps ? `<small>/${e.aired}</small>` : ""), "Folgen", "ceps"] : c.collName ? [Math.round(c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
+  const st = [c.k.startsWith("tv:") ? [(c.eps || "–") + (e.aired && c.eps ? `<small>/${e.aired}</small>` : ""), "Folgen", "ceps"] : c.collName ? [Math.round((c.fd ? e.run : c.ks.reduce((a, k) => a + (cardIdx[k]?.run || 0), 0)) / 60) + " h", "Laufzeit gesamt"] : [e.run ? e.run + "′" : "–", "Laufzeit"], [aAge ?? "–", "Alter beim Dreh"], [cAge ?? "–", "Alter der Figur"], [e.vote ? fmt1(e.vote) : "–", "TMDB ★"]];
   st.push(st.shift()); st.unshift(st.splice(2, 1)[0]);   // Folgen/Laufzeit rechts außen (Daumen), TMDB ★ links
   const loading = !wd ? `<div class="cload">Lade Infos zur Figur …</div>` : "";
-  return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.mk ? "🪄 erzeugt · " : ""}${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
+  return `<div class="chd"><span class="rk r${rank}${c.holo ? " ho" : ""}">${[c.holo ? "✨ Holo" : "", rank ? CARD_RANK[rank] : ""].filter(Boolean).join(" · ") || "Karte"}</span><span>${c.fd ? `👤 von ${esc(c.fd)} · ` : c.mk ? "🪄 erzeugt · " : ""}${c.k.startsWith("tv:") ? "📺 Serie" : "🎬 Film"}</span></div>
     <h2>${esc(c.char)}</h2><div class="csub">${esc(c.name)} · <button class="lnk" data-ck="${esc(c.k)}" style="background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline dotted">${esc(c.collName || e.t)}</button>${c.collName ? (c.yr ? " · " + c.yr : "") : e.y ? " · " + e.y : ""}${(c.ks || []).length > 1 ? ` · ${c.ks.length} ${c.k.startsWith("tv:") ? "Serien" : "Filme"}` : ""}</div>
     ${tImg ? `<div class="cscene tb${/^https:/.test(tImg) ? " tall" : ""}"><u style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></u><i style="background-image:url('${esc(cardSrc(tImg, imgSz("w780")))}')"></i>${cardLogo(c, pic)}</div>` : `<div class="cscene" ${bg}>${cardLogo(c, pic)}</div>`}${/tvmaze\.com/.test(pic.p || "") ? `<a class="csrc" href="${esc(cardWd["m" + c.k]?.u || "https://www.tvmaze.com")}" target="_blank" rel="noopener">Bild: TVmaze</a>` : ""}
     ${loading}${figur ? `<div class="csec"><h4>Die Figur</h4>${figur}</div>` : ""}${wd && !figur ? cardTitleInfo(c) : ""}${welt ? `<div class="csec"><h4>Welt</h4>${welt}</div>` : ""}
@@ -6982,7 +7013,7 @@ async function openCard(i, keep = false) {
   if (!keep && i !== cardCur) cardEpOpen = null; if (!keep) cardPkClose();
   cardCur = i; const c = cardShown[i]; if (!c) return;
   const dlg = $("#cardDlg"), cnt = cardCounts()[c.pid] || 0, rank = c.mk ? c.rk : cardRank(c.pid, cnt);
-  $("#cMk").hidden = !c.mk; if (c.mk) $("#cImg").hidden = true; else if (!keep) $("#cImg").hidden = !cardImgOn();
+  $("#cMk").hidden = !c.mk || !!c.fd; $("#cDeck").hidden = !!c.fd; if (c.mk) $("#cImg").hidden = true; else if (!keep) $("#cImg").hidden = !cardImgOn();
   const paint = wd => {
     if (cardShown[cardCur] !== c) return;
     for (const [sel, html] of [["#cFront", cardFrontHTML(c, wd, rank)], ["#cBack", cardBackHTML(c, wd, rank, cnt)]]) {
@@ -7823,7 +7854,7 @@ $("#catType").addEventListener("change", loadCatGenres);
 $("#catName").addEventListener("input", () => { catNameTouched = true; });
 function renderExistingCats() {
   $("#catExistingWrap").hidden = !customCats.length;
-  $("#catExisting").innerHTML = customCats.map(c => `<button class="small" data-del="${esc(c.id)}">${c.emoji ? esc(c.emoji) + " " : ""}${esc(c.name)}${c.type === "all" ? "" : ` (${typeName(c.type)})`} ✕</button>`).join("");
+  $("#catExisting").innerHTML = customCats.map(c => `<span class="dxk"><button class="small" data-del="${esc(c.id)}">${c.emoji ? esc(c.emoji) + " " : ""}${esc(c.name)}${c.type === "all" ? "" : ` (${typeName(c.type)})`} ✕</button><button class="small" data-dxkat="${esc(c.id)}" aria-label="${esc(c.name)} weitergeben">📤</button></span>`).join("");
 }
 function renderKwChosen() {
   const older = kwChosen.filter(k => !kwLast.some(x => x.id === k.id));   // aus früheren Suchen – sonst stehen sie oben schon angehakt
@@ -7932,6 +7963,7 @@ function newerThan(t) {
 function restoreBackup(text) {
   let obj;
   try { obj = JSON.parse(text); } catch { alert("Das ist keine gültige Sicherung (kein JSON)."); return; }
+  if (obj?.app === DX.app) { dxLesen(text); return; }
   if (obj?.app !== "flexibler-streamingfilter" || typeof obj.data !== "object") { alert("Das ist keine Sicherung vom Flexiblen Streamingfilter."); return; }
   const count = s => { try { return Object.keys(JSON.parse(s || "{}")).length; } catch { return 0; } };
   const exp = Date.parse(obj.exported), nw = exp ? newerThan(exp) : { sum: 0 };
@@ -8535,7 +8567,7 @@ function gridClick(e) {
   const dr = e.target.closest(".drow");
   if (dr) { openDetail(dr.dataset.type, Number(dr.dataset.id)); return; }
   const pn = e.target.closest("[data-pnet]");
-  if (pn) { pn.dataset.pnet === "net" ? openNet() : openHop(); return; }
+  if (pn) { const z = pn.dataset.pnet; z === "net" ? openNet() : z === "faden" ? openFaeden() : openHop(); return; }
   const nxok = e.target.closest("[data-nx]");
   if (nxok) {
     e.stopPropagation();
@@ -8763,7 +8795,7 @@ async function loadPeople() {
   const q = state.pquery;
   const fp = Object.values(follows.persons), fs = Object.values(follows.studios);
   let html = "";
-  if (!q) html += `<div class="netbtns"><button class="small" data-pnet="net">🕸 Personen-Netz</button><button class="small" data-pnet="hop">🔗 Wie viele Schritte?</button></div>`;
+  if (!q) html += `<div class="netbtns"><button class="small" data-pnet="net">🕸 Personen-Netz</button><button class="small" data-pnet="hop">🔗 Wie viele Schritte?</button><button class="small" data-pnet="faden">🪢 Filmfäden</button></div>`;
   if (!q && (fp.length || fs.length)) html += `<div class="block"><h3>⭐ Du folgst</h3>
     ${fp.length ? `<div class="people">${fp.map(p => personTile({ ...p, role: "" })).join("")}</div>` : ""}
     ${fs.length ? `<div class="studios" style="margin-top:10px">${fs.map(s => studioTile(s)).join("")}</div>` : ""}</div>`;
@@ -10448,31 +10480,37 @@ async function openEnsemble(k, d) {
   const seenKeys = new Set(Object.keys(seen));
   const rows = await pool(uniqCast, 6, async p => { const w = await personWorks(p.id); const hits = [...w.values()].filter(x => x.k !== k && seenKeys.has(x.k)); return { ...p, n: hits.length, hits }; });
   const people = rows.filter(Boolean);
-  const lvl = n => n >= 5 ? 0 : n >= 3 ? 1 : n >= 1 ? 2 : 3;
-  const R = [78, 118, 156, 194], C = 222, rings = [[], [], [], []];
-  people.sort((a, b) => b.n - a.n).forEach(p => rings[lvl(p.n)].push(p));
-  // volle Ringe nach außen überlaufen lassen
-  for (let i = 0; i < 3; i++) { const cap = Math.floor(2 * Math.PI * R[i] / 40); while (rings[i].length > cap) rings[i + 1].unshift(rings[i].pop()); }
-  let nodes = "";
-  rings.forEach((list, ri) => list.forEach((p, j) => {
-    const a = -Math.PI / 2 + (j / list.length) * 2 * Math.PI + ri * .45, x = C + Math.cos(a) * R[ri], y = C + Math.sin(a) * R[ri];
-    const name = p.name.split(" ").filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0] || p.name;
-    nodes += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><g class="pop person${p.n ? 1 : 0}" style="animation-delay:${(.15 + ri * .18 + j * .03).toFixed(2)}s" data-pid="${p.id}">
-      <circle r="17" class="eface"/>${p.img ? `<image href="${IMG}${imgSz("w92")}${esc(p.img)}" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : persSvg(p) || `<text class="ename" y="4">${esc(p.name[0])}</text>`}
-      <circle r="17" fill="none" stroke="${ri === 0 ? "var(--accent)" : "var(--line)"}" stroke-width="${ri === 0 ? 2.5 : 1}"/>
-      ${p.n ? `<circle cx="13" cy="-12" r="7" class="ebad"/><text x="13" y="-9" class="ecnt">${p.n > 99 ? "99" : p.n}</text>` : ""}
-      <text y="29" class="ename">${esc(name)}</text></g></g>`;
-  }));
-  const poster = d?.poster_path ? `<image href="${IMG}${imgSz("w185")}${esc(d.poster_path)}" x="${C - 30}" y="${C - 45}" width="60" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensPclip)"/>` : `<circle cx="${C}" cy="${C}" r="30" class="eface"/>`;
-  const known = people.filter(p => p.n), top = people[0];
-  body.innerHTML = `<div class="ens"><svg viewBox="0 0 444 444">
-    <defs><clipPath id="ensClip"><circle r="17"/></clipPath><clipPath id="ensPclip"><rect x="${C - 30}" y="${C - 45}" width="60" height="90" rx="8"/></clipPath></defs>
-    ${R.map((r, i) => `<circle cx="${C}" cy="${C}" r="${r}" class="ering r${i + 1}"/>`).join("")}
-    <text x="${C}" y="${C - R[0] + 11}" class="elab" text-anchor="middle">5+</text><text x="${C}" y="${C - R[1] + 11}" class="elab" text-anchor="middle">3–4</text><text x="${C}" y="${C - R[2] + 11}" class="elab" text-anchor="middle">1–2</text><text x="${C}" y="${C - R[3] + 11}" class="elab" text-anchor="middle">neu für dich</text>
-    ${poster}${nodes}</svg>
-    <div class="enssum">Du kennst <b>${known.length} von ${people.length}</b> aus der Besetzung.${top && top.n ? ` Am vertrautesten: <b>${esc(top.name)}</b> – ${plural(top.n, "Titel", "Titel")} gesehen.<span class="note">z. B. ${top.hits.slice(0, 4).map(h => esc(h.title)).join(" · ")}</span>` : " Alles neue Gesichter – spannend!"}</div></div>`;
+  // Nur belegte Ringe zeichnen, von innen nach außen; so bleibt keine leere Mitte. Höchstens 12 am Radar, der Rest steht mit Zahl in der Reihe
+  const kurz = p => { const w = p.name.split(" ").filter(x => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(x)); return w.slice(w.length > 1 && /^(de|del|di|van|von|der|la|le|du)$/i.test(w[w.length - 2]) ? -2 : -1).join(" ") || p.name; };
+  const known = people.filter(p => p.n).sort((a, b) => b.n - a.n), neu = people.filter(p => !p.n), top = known[0], C = 180, KAP = [6, 9, 9], ringe = [];
+  for (const [min, txt] of [[5, "5 und mehr"], [3, "3–4 Titel"], [1, "1–2 Titel"]]) { const l = known.filter(p => p.n >= min && !ringe.some(x => x.l.includes(p))); if (l.length) ringe.push({ txt, l }); }
+  const rest = []; let am = 0; ringe.forEach((g, i) => { const platz = Math.max(0, Math.min(ringe.length === 1 ? 8 : KAP[i], 12 - am)); rest.push(...g.l.splice(platz)); am += g.l.length; });
+  const da = ringe.filter(g => g.l.length), N = [];
+  da.forEach((g, i) => { g.rx = da.length === 1 ? (g.l.length < 3 ? 78 : 108) : da.length === 2 ? [84, 136][i] : [80, 112, 142][i]; g.ry = g.rx * 1.2 + (i ? 4 : 8); const r = [27, 23, 20][i];
+    g.l.forEach((p, j) => { const n = { p, g, r, name: kurz(p), a: -Math.PI / 2 + (j + (i % 2) / 2) / g.l.length * 6.283 + i * .4 }; n.w = Math.max(r * 2 + 8, Math.min(104, Math.min(14, n.name.length) * 7.1 + 6)); N.push(n); }); });
+  const ort = n => { n.x = Math.max(n.w / 2 + 2, Math.min(358 - n.w / 2, C + Math.cos(n.a) * n.g.rx * (n.k || 1))); n.y = Math.sin(n.a) * n.g.ry * (n.k || 1); }; N.forEach(ort);
+  // Gesichter samt Namen auf ihrem Ring auseinanderschieben, bis nichts mehr übereinander liegt
+  for (let it = 0, stoss = 1; it < 400 && stoss; it++) { stoss = 0; for (const n of N) if (Math.abs(n.x - C) < n.w / 2 + 30 && n.y - n.r < 47 && n.y + n.r + 17 > -47 && (n.k || 1) < 1.35) { n.k = (n.k || 1) + .02; ort(n); stoss = 1; }   // nicht aufs Poster
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
+    const a = N[i], b = N[j]; if (Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || a.y - a.r - 5 >= b.y + b.r + 17 || b.y - b.r - 5 >= a.y + a.r + 17) continue;
+    stoss = 1; const d = Math.sin(b.a - a.a) || .01, s = (d > 0 ? 1 : -1) * .035; a.a -= s; b.a += s * 1.1; ort(a); ort(b); } }
+  const oben = Math.min(-50, ...N.map(n => n.y - n.r - 6), ...da.map(g => -g.ry - 6)), unten = Math.max(50, ...N.map(n => n.y + n.r + 18), ...da.map(g => g.ry + 6)), H = unten - oben, CY = -oben;
+  // Beschriftung an die freieste Stelle ihres Rings
+  const lab = da.map(g => { let best = null, bd = -1; for (let i = 0; i < 48; i++) { const a = i * .1309, x = C + Math.cos(a) * g.rx, y = Math.sin(a) * g.ry; if (x < 34 || x > 326) continue; const d = Math.min(...N.map(n => Math.hypot((x - n.x) / 1.5, y - n.y - 5) - n.r)); if (d > bd) { bd = d; best = [x, y]; } } return bd < 9 ? "" : `<text x="${best[0].toFixed(1)}" y="${(best[1] + CY + 3).toFixed(1)}" class="elab" text-anchor="middle">${g.txt}</text>`; }).join("");
+  const nodes = N.map((n, i) => `<g transform="translate(${n.x.toFixed(1)},${(n.y + CY).toFixed(1)})"><g class="pop person1" style="animation-delay:${(.12 + i * .05).toFixed(2)}s" data-pid="${n.p.id}">
+      <g transform="scale(${(n.r / 17).toFixed(3)})"><circle r="17" class="eface"/>${n.p.img ? `<image href="${IMG}${imgSz("w185")}${esc(n.p.img)}" x="-17" y="-19" width="34" height="51" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : persSvg(n.p) || `<text class="ename" y="4">${esc(n.p.name[0])}</text>`}</g>
+      <circle r="${n.r}" fill="none" stroke="${n.g === da[0] ? "var(--accent)" : "var(--line)"}" stroke-width="${n.g === da[0] ? 2.5 : 1.5}"/>
+      <circle cx="${n.r * .75}" cy="${-n.r * .72}" r="9" class="ebad"/><text x="${n.r * .75}" y="${-n.r * .72 + 3.5}" class="ecnt" style="font-size:10px">${n.p.n > 99 ? "99" : n.p.n}</text>
+      <text y="${n.r + 13}" class="ename">${esc(n.name.length > 14 ? n.name.slice(0, 13) + "…" : n.name)}</text></g></g>`).join("");
+  const poster = d?.poster_path ? `<image href="${IMG}${imgSz("w185")}${esc(d.poster_path)}" x="${C - 30}" y="${CY - 45}" width="60" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensPclip)"/>` : `<circle cx="${C}" cy="${CY}" r="30" class="eface"/>`;
+  const reihe = l => `<div class="ensneu">${l.map(p => `<button data-pid="${p.id}" aria-label="${esc(p.name)}">${p.n ? `<em>${p.n > 99 ? 99 : p.n}</em>` : ""}${p.img ? `<img src="${IMG}${imgSz("w185")}${esc(p.img)}" alt="" loading="lazy" draggable="false">` : persLetter(p, `<span class="wph">${esc(p.name[0])}</span>`)}<span>${esc(kurz(p))}</span></button>`).join("")}</div>`;
+  body.innerHTML = `<div class="ens">${N.length ? `<svg viewBox="0 0 360 ${H.toFixed(0)}">
+    <defs><clipPath id="ensClip"><circle r="17"/></clipPath><clipPath id="ensPclip"><rect x="${C - 30}" y="${CY - 45}" width="60" height="90" rx="8"/></clipPath></defs>
+    ${da.map((g, i) => `<ellipse cx="${C}" cy="${CY}" rx="${g.rx}" ry="${g.ry}" class="ering r${i + 1}"/>`).join("")}${lab}${poster}${nodes}</svg>` : ""}
+    <div class="enssum">${top ? `Du kennst <b>${known.length} von ${people.length}</b> aus der Besetzung. Am vertrautesten: <b>${esc(top.name)}</b> – ${plural(top.n, "Titel", "Titel")} gesehen.<span class="note">z. B. ${top.hits.slice(0, 4).map(h => esc(h.title)).join(" · ")}</span>` : "Alles neue Gesichter – spannend!"}</div>
+    ${rest.length ? `<h4>Kennst du auch (${rest.length})</h4>${reihe(rest)}` : ""}${neu.length ? `<h4>Neu für dich (${neu.length})</h4>${reihe(neu)}` : ""}</div>`;
   // Tippen = Person öffnen · lange drücken = Titel zeigen, woher du die Person kennst
-  const svgEl = body.querySelector("svg"), byId = new Map(people.map(p => [String(p.id), p]));
+  const svgEl = body.querySelector(".ens"), byId = new Map(people.map(p => [String(p.id), p]));
   let lt = 0, longDone = false;
   svgEl.addEventListener("contextmenu", ev => ev.preventDefault());
   svgEl.addEventListener("pointerdown", ev => { const g = ev.target.closest("[data-pid]"); longDone = false; clearTimeout(lt); if (g) lt = setTimeout(() => { longDone = true; ensWhy(byId.get(g.dataset.pid)); }, 480); });
@@ -12405,20 +12443,20 @@ function deckAll() {
   return { own, auto, all, cnt };
 }
 function deckShelfHTML() {
-  const { own, auto, cnt } = deckAll(), t = d => `<button class="dk" data-dk="${esc(d.id)}"><span class="dks">${d.cards.slice(0, 3).reverse().map(c => `<i class="r${cardRk(c, cnt)}" ${ph(c.img, imgSz("w185", true))}></i>`).join("") || "<i></i>"}</span><b>${esc(d.name)}</b><small>${plural(d.cards.length, "Karte", "Karten")}</small></button>`;
-  return `<h3 class="dkh">Meine Decks</h3><div class="dkg">${own.map(t).join("")}<button class="dk new" data-dk="+"><span class="dks">＋</span><b>Neues Deck</b></button></div>${auto.length ? `<h3 class="dkh">Fertige Stapel</h3><div class="dkg">${auto.map(t).join("")}</div>` : ""}`;
+  const { own, auto, cnt, all } = deckAll(), t = d => `<button class="dk" data-dk="${esc(d.id)}"><span class="dks">${d.cards.slice(0, 3).reverse().map(c => `<i class="r${cardRk(c, cnt)}" ${ph(c.img, imgSz("w185", true))}></i>`).join("") || "<i></i>"}</span><b>${esc(d.name)}</b><small>${plural(d.cards.length, "Karte", "Karten")}</small></button>`;
+  return `<h3 class="dkh">Meine Decks</h3><div class="dkg">${own.map(t).join("")}<button class="dk new" data-dk="+"><span class="dks">＋</span><b>Neues Deck</b></button></div><h3 class="dkh">Von anderen</h3>${all.length || own.some(d => d.cards.length) ? "" : `<div class="help">Du hast noch keine eigenen Karten. Decks von anderen kannst du trotzdem ansehen.</div>`}<div class="dkg">${dxDecks().map(d => t(d).replace(/<\/button>$/, `<small class="von">von ${esc(d.von)}</small></button>`)).join("")}<button class="dk new" data-dxin><span class="dks">📥</span><b>Deck einlesen</b></button></div>${auto.length ? `<h3 class="dkh">Fertige Stapel</h3><div class="dkg">${auto.map(t).join("")}</div>` : ""}`;
 }
 const DK = { id: null, cards: [], i: 0, own: false, busy: false };
 function openDeck(id) {
-  const { own, auto } = deckAll(), d = [...own, ...auto].find(x => x.id === id); if (!d) return;
-  Object.assign(DK, { id, cards: d.cards, own: !!d.own, name: d.name, i: 0, busy: false }); deckRender(); raiseDlg($("#deckDlg")); if (d.own && !d.cards.length) openDeckPick(id);
+  const { own, auto } = deckAll(), d = [...own, ...auto, ...dxDecks()].find(x => x.id === id); if (!d) return;
+  Object.assign(DK, { id, cards: d.cards, own: !!d.own, fd: d.fd || null, name: d.fd ? `${d.name} · von ${d.von}` : d.name, i: 0, busy: false }); deckRender(); raiseDlg($("#deckDlg")); if (d.own && !d.cards.length) openDeckPick(id);
 }
 const deckAt = o => { const n = DK.cards.length; return DK.cards[((DK.i + o) % n + n) % n]; };
 function deckCard(c, cls, cnt) { const r = cardRk(c, cnt); return `<div class="ccard dkc ${cls} r${r}${c.holo ? " holo" : ""}"><div class="cim" ${ph(c.img, imgSz("w500", true))}>${c.img ? "" : noPic(c.pid)}</div>${c.holo ? `<span class="crk">✨ Holo</span>` : r ? `<span class="crk">${CARD_RANK[r]}</span>` : ""}<div class="cnm">${esc(c.char)}</div><div class="cac">${esc(c.name)}</div><div class="cac">${esc(c.collName || c.e.t)}</div></div>`; }
 function deckRender() {
   const n = DK.cards.length, cnt = cardCounts(); $("#deckT").textContent = DK.name;
   $("#deckBody").innerHTML = `<div class="dkst" id="dkSt">${n ? [3, 2, 1, 0].filter(o => o < n).map(o => deckCard(deckAt(o), "p" + o, cnt)).join("") : `<div class="help" style="padding:0 24px">${DK.id === "mk" ? "Noch leer. Öffne eine Person und tippe auf 🪄 Karte erzeugen." : "Noch keine Karten in diesem Deck."}</div>`}</div>
-    <div class="dkn">${n ? `${DK.i + 1} / ${n}` : ""}</div><div class="btnrow" style="justify-content:center">${n ? `<button class="small" data-dkb="put">🗂 Karte in Deck …</button><button class="small" data-dkb="shuf">🔀 Mischen</button>` : ""}${n && DK.id === "mk" ? `<button class="small" data-dkb="mkall">🗑 Alle löschen</button>` : ""}${DK.own ? `<button class="small" data-dkb="pick">✎ Karten wählen</button><button class="small" data-dkb="name">Umbenennen</button><button class="small" data-dkb="del">🗑</button>` : ""}</div>${n > 1 ? `<div class="help" data-ex="graph" style="text-align:center">Wischen = blättern · antippen = große Karte</div>` : ""}`;
+    <div class="dkn">${n ? `${DK.i + 1} / ${n}` : ""}</div>${DK.fd ? dxFuss(DK.fd) : ""}<div class="btnrow" style="justify-content:center"${DK.fd ? " hidden" : ""}>${n ? `<button class="small" data-dkb="put">🗂 Karte in Deck …</button><button class="small" data-dkb="shuf">🔀 Mischen</button>` : ""}${n && DK.id === "mk" ? `<button class="small" data-dkb="mkall">🗑 Alle löschen</button>` : ""}${DK.own && DK.id !== "mk" ? `<button class="small" data-dkb="teil">📤 Weitergeben</button>` : ""}${DK.own ? `<button class="small" data-dkb="pick">✎ Karten wählen</button><button class="small" data-dkb="name">Umbenennen</button><button class="small" data-dkb="del">🗑</button>` : ""}</div>${n > 1 ? `<div class="help" data-ex="graph" style="text-align:center">Wischen = blättern · antippen = große Karte</div>` : ""}`;
 }
 (() => {   // Finger: links = nächste, rechts = vorige
   let g = null; const box = $("#deckBody");
@@ -12461,6 +12499,121 @@ function deckPickList() { const d = deckOwn().find(x => x.id === DK.id); if (!d)
 $("#deckPickDlg").addEventListener("input", e => { if (e.target.id === "dkQ") { dkQ = e.target.value; deckPickList(); } });
 $("#deckPickDlg").addEventListener("click", e => { if (e.target.closest("#dkDone")) { dlgBack($("#deckPickDlg")); return; } const el = e.target.closest(".ccard[data-cid]"), d = deckOwn().find(x => x.id === DK.id); if (!el || !d) return; const i = el.dataset.cid, on = !d.ids.includes(i); d.ids = on ? [...d.ids, i] : d.ids.filter(x => x !== i); el.classList.toggle("got", on); buzz(8); deckSave(); });
 $("#deckPickDlg").addEventListener("close", deckRef);
+// ===== 📤 Decks und Kategorien weitergeben (112). Einfügen direkt vor „// große Karte: seitlich wischen“ =====
+// Eigener Speicher sb_decksin: fremde Karten kommen nie in cardList(), cardOpt.decks, Zahlen oder Erfolge
+const DX = { app: "streamingfilter-deck", v: 1, max: 200, decks: 20, zeichen: 3e5 };
+const dxNr = () => [...crypto.getRandomValues(new Uint8Array(12))].map(b => "abcdefghijklmnopqrstuvwxyz234567"[b & 31]).join("");   // reiner Zufall, sagt nichts über Gerät oder Person
+const dxTxt = (x, n) => typeof x === "string" ? x.replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, " ").replace(/\s+/g, " ").trim().slice(0, n) : "";   // auch unsichtbare und umdrehende Zeichen raus
+const dxMuster = (x, re) => typeof x === "string" && re.test(x) ? x : "", dxZahl = (x, a, b) => typeof x === "number" && x >= a && x <= b ? x : 0, dxGanz = (x, b = 1e8) => Number.isInteger(x) && x > 0 && x <= b;
+const dxBild = x => dxMuster(x, /^\/[\w-]{1,80}\.(jpg|jpeg|png|webp)$/i), dxJahr = x => dxMuster(x, /^(18|19|20)\d\d$/);
+const dxTag = x => { const s = dxMuster(x, /^(18|19|20)\d\d-\d\d-\d\d$/), t = s ? new Date(s + "T00:00:00Z") : NaN; return s && !isNaN(t) && t.toISOString().slice(0, 10) === s ? s : ""; };   // 1999-99-99 gibt es nicht
+const dxVon = n => n || "einem Freund", dxWann = s => s ? "Stand " + fmtDate(s) : "ohne Datum";
+function dxPack(d, cards, von, sterne) {   // nur diese Felder, nie das ganze Objekt
+  const cnt = cardCounts(); return JSON.stringify({ app: DX.app, v: DX.v, art: "karten", id: d.nr, name: d.name, von: dxTxt(von, 30), stand: today(),
+    karten: cards.slice(0, DX.max).map(c => {
+      const reihe = c.collName && !c.k.startsWith("tv:") ? (c.ks || []).filter(k => k !== c.k && cardIdx[k]).slice(0, 30) : null, run = [c.k, ...(reihe || [])].reduce((a, k) => a + (k === c.k ? c.e.run : cardIdx[k].run || 0), 0) || 0;
+      return { k: c.k, p: c.pid, n: c.name, f: c.char, b: dxBild(c.img), t: c.e.t, j: c.e.y || "", d: c.e.start || "", po: dxBild(c.e.po), r: run, w: c.e.vote || 0, g: cardRk(c, cnt), h: c.holo ? 1 : 0, ...(reihe ? { rn: c.collName, rt: reihe.map(k => { const e = cardIdx[k]; return [Number(k.split(":")[1]), e.t, e.y || "", dxBild(e.po)]; }) } : {}), ...(sterne && seen[c.k]?.rating ? { s: seen[c.k].rating } : {}) };
+    }) });
+}
+function dxPruef(text) {   // → { deck } oder { fehler }. Baut alles neu auf, übernimmt nie fremde Felder
+  if (typeof text !== "string" || text.length > DX.zeichen) return { fehler: "Die Datei ist zu groß für ein Deck." };
+  let o; try { o = JSON.parse(text.replace(/^\ufeff/, "")); } catch { return { fehler: "Das ist keine Deck-Datei." }; }
+  if (o?.app === "flexibler-streamingfilter") return { fehler: "Das ist eine Sicherung, kein Deck. Nimm „⬆ Sicherung laden“ unter ⚙ → Daten." };
+  if (o?.app !== DX.app || !dxMuster(o.id, /^[a-z2-7]{12}$/)) return { fehler: "Das ist keine Deck-Datei." };
+  if (o.v !== DX.v) return { fehler: typeof o.v === "number" && o.v > DX.v ? "Das Deck stammt aus einer neueren App-Version. Bitte zuerst aktualisieren." : "Das ist keine Deck-Datei." };
+  const name = dxTxt(o.name, 40) || "Deck", von = dxTxt(o.von, 30), stand = dxTag(o.stand);
+  if (o.art === "kategorie") {
+    const k = o.kat || {}, ids = l => (Array.isArray(l) ? l : []).slice(0, 20), kw = ids(k.keywords).filter(x => dxGanz(x?.id)).map(x => ({ id: x.id, name: dxTxt(x.name, 60) || "Stichwort" })), g = ids(k.genres).filter(x => dxGanz(x)), lang = dxMuster(k.lang, /^[a-z]{2}$/);
+    return kw.length || g.length || lang ? { deck: { art: "kategorie", id: o.id, name, von, stand, kat: { name, emoji: dxTxt(k.emoji, 8), type: ["movie", "tv"].includes(k.type) ? k.type : "all", genres: g, keywords: kw, lang } } } : { fehler: "In dieser Kategorie steht nichts drin." };
+  }
+  if (o.art !== "karten" || !Array.isArray(o.karten)) return { fehler: "Das ist keine Deck-Datei." };
+  const da = new Set(), karten = [], l = o.karten.slice(0, DX.max);
+  for (const c of l) {
+    if (!c || !dxMuster(c.k, /^(movie|tv):[1-9]\d{0,7}$/) || !dxGanz(c.p)) continue;
+    const n = dxTxt(c.n, 60), t = dxTxt(c.t, 120), f = dxTxt(c.f, 60) || n, key = c.k + "|" + c.p + "|" + f.toLowerCase(); if (!n || !t || da.has(key)) continue; da.add(key);
+    const rn = c.k.startsWith("movie:") ? dxTxt(c.rn, 80) : "", rt = rn && Array.isArray(c.rt) ? c.rt.slice(0, 30).filter(x => Array.isArray(x) && dxGanz(x[0], 99999999) && dxTxt(x[1], 120)).map(x => [x[0], dxTxt(x[1], 120), dxJahr(x[2]), dxBild(x[3])]) : [];
+    karten.push({ k: c.k, p: c.p, n, f, b: dxBild(c.b), t, j: dxJahr(c.j), d: dxTag(c.d), po: dxBild(c.po), r: Math.round(dxZahl(c.r, 1, 9999)), w: Math.round(dxZahl(c.w, 0, 10) * 10) / 10, g: Number.isInteger(c.g) ? dxZahl(c.g, 0, 3) : 0, h: c.h === 1 ? 1 : 0, ...(rn && rt.length ? { rn, rt } : {}), ...(dxZahl(c.s, .5, 5) ? { s: Math.round(c.s * 2) / 2 } : {}) });
+  }
+  return karten.length ? { deck: { art: "karten", id: o.id, name, von, stand, karten }, weg: l.length - karten.length, alle: o.karten.length } : { fehler: "In diesem Deck steht keine lesbare Karte." };
+}
+// Gespeichertes geht durch dieselbe Prüfung: ein kaputter Stand (z. B. aus einer Sicherung) reißt nichts mit
+const dxLade = () => { const l = store.get("sb_decksin", []), da = new Set(); return (Array.isArray(l) ? l : []).slice(0, DX.decks).map(d => dxPruef(JSON.stringify({ ...d, app: DX.app, v: DX.v })).deck).filter(d => d?.art === "karten" && !da.has(d.id) && da.add(d.id)); };
+let dxIn = dxLade();
+function dxHalt(k, v) {   // speichern oder gar nicht: Bei vollem Speicher bleibt der alte Stand, und die Warnung nennt nichts, was es nicht gibt
+  const war = stBad.has(k), neu = typeof stNeu === "undefined" ? null : stNeu, alt = neu?.get(k); if (store.set(k, v)) return true;
+  if (neu) { if (alt == null) neu.delete(k); else neu.set(k, alt); } if (!war) stBad.delete(k); setTimeout(stVoll, 0); return false;
+}
+const dxVoll = () => toast("Speicher voll, nichts übernommen. Platz schaffen: ⚙ → Daten → Aufräumen.");
+const dxSetz = l => { if (!dxHalt("sb_decksin", l)) return false; dxIn = l; return true; }, dxZeig = () => { if (state.view === "people" && state.pcards) renderCardList(); };
+// Gespeichertes Deck → Karten in der Form, die deckCard/openCard erwarten. mk: Grad kommt aus der Datei; fd: fremd, nicht änderbar
+const dxCards = d => d.karten.map((c, i) => { const ys = [c.j, ...(c.rt || []).map(x => x[2])].filter(Boolean).sort(); return { id: "fd" + d.id + "|" + i, wid: c.k + "|" + c.p, k: c.k, ks: [c.k, ...(c.rt || []).map(x => "movie:" + x[0])], pid: c.p, name: c.n, img: c.b, char: c.f, eps: 0, rk: c.g, holo: !!c.h, mk: true, fd: dxVon(d.von), pic: null, lead: true, done: false, ts: 0,
+  ...(c.rn ? { collName: c.rn, yr: ys.length ? ys[0] === ys[ys.length - 1] ? ys[0] : ys[0] + "–" + ys[ys.length - 1] : "" } : {}), e: { t: c.t, y: c.j, po: c.po, bd: "", vote: c.w || 0, run: c.r || 0, start: c.d } }; });
+const dxDecks = () => dxIn.map(d => ({ id: "fd" + d.id, fd: d, name: d.name, von: dxVon(d.von), cards: dxCards(d) }));
+const dxTitel = d => { const m = new Map(); d.karten.forEach(c => { const [type, id] = c.k.split(":"), z = m.get(c.k); if (!z) m.set(c.k, { type, id: Number(id), title: c.t, year: c.j, poster: c.po, s: c.s || 0 }); else z.s ||= c.s || 0; (c.rt || []).forEach(x => { const k = "movie:" + x[0]; if (!m.has(k)) m.set(k, { type: "movie", id: x[0], title: x[1], year: x[2], poster: x[3], s: 0 }); }); }); return [...m.values()]; };
+const dxOffen = d => dxTitel(d).filter(t => !seen[keyOf(t.type, t.id)] && !watch[keyOf(t.type, t.id)]);
+async function dxMerk(d, b) {   // Titel, Jahr und Poster kommen frisch von TMDB, nie aus der Datei
+  const l = dxOffen(d); if (!l.length) return; if (b) { b.disabled = true; b.textContent = `Lade ${plural(l.length, "Titel", "Titel")} …`; }
+  await pool(l, 6, t => exItem(t.type, t.id).catch(() => null)); await merkMissing(l.map(t => ({ type: t.type, id: t.id, date: "1900-01-01" })), () => { if ($("#deckDlg").open) deckRender(); }); if (b?.isConnected) deckRender();
+}
+function dxTeilen(d, kat) {   // eigenes Deck oder eigene Kategorie: Name und Sterne wählen, dann teilen oder speichern
+  const cards = kat ? [] : deckAll().own.find(x => x.id === d.id)?.cards || []; if (!kat && !cards.length) { toast("Lege erst Karten in das Deck"); return; }
+  if (!d.nr) { d.nr = dxNr(); if (kat) store.set("sb_customcats", customCats); else deckSave(); } const st = cards.some(c => seen[c.k]?.rating), n = Math.min(cards.length, DX.max);
+  $("#dxT").textContent = kat ? "📤 Kategorie weitergeben" : "📤 Deck weitergeben"; $("#dxBody").innerHTML = `<label class="mkn"><b>Dein Name (freiwillig)</b><input id="dxN" maxlength="30" autocomplete="off" placeholder="leer = „von einem Freund“" value="${esc(state.opts.dxName || "")}"></label>
+    ${st ? `<label class="tog" style="margin:10px 0 4px"><input type="checkbox" id="dxS"> ★ Meine Sterne mitgeben</label>` : ""}<div class="help">In der Datei stehen der Name „<b>${esc(d.name)}</b>“ und ${kat ? "die Stichwörter, Genres und Sprache der Kategorie." : `<b>${cards.length > n ? `${n} von ${cards.length}` : n} ${n === 1 ? "Karte" : "Karten"}</b>${cards.length > n ? " (mehr passen nicht in eine Datei)" : ""}. Karten gibt es nur für Gesehenes: Wer die Datei bekommt, weiß also, dass du diese Titel gesehen hast. Bronze, Silber und Gold zeigen, wie viel du von jemandem kennst.`}</div><div class="help">Nicht drin: Notizen, Datum und alles über dein Gerät.</div>
+    <div class="btnrow">${navigator.canShare ? `<button class="on" data-dx="teil">📤 Teilen …</button>` : ""}<button data-dx="lade">⬇ Als Datei speichern</button></div>`;
+  Object.assign($("#dxDlg"), { _d: d, _k: !!kat }); raiseDlg($("#dxDlg"));
+}
+$("#dxDlg").addEventListener("click", async e => {
+  const a = e.target.closest("[data-dx]")?.dataset.dx, d = $("#dxDlg")._d, kat = $("#dxDlg")._k; if (!a || !d) return;
+  state.opts.dxName = dxTxt($("#dxN").value, 30); saveOpts();
+  const text = kat ? dxKatText(d, state.opts.dxName) : dxPack(d, deckAll().own.find(x => x.id === d.id)?.cards || [], state.opts.dxName, !!$("#dxS")?.checked), name = (kat ? "kategorie-" : "deck-") + (d.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "karten");
+  if (a === "teil") { const f = new File([text], name + ".txt", { type: "text/plain" }); if (navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: d.name }); $("#dxDlg").close(); } catch (x) { if (x.name !== "AbortError") toast("Teilen ging nicht, nimm „Als Datei speichern“"); } return; } }   // .txt: viele Browser teilen .json nicht
+  download(name + ".json", text, "application/json"); $("#dxDlg").close(); toast(kat ? "⬇ Kategorie gespeichert" : "⬇ Deck gespeichert");
+});
+const dxKatText = (c, von) => JSON.stringify({ app: DX.app, v: DX.v, art: "kategorie", id: c.nr ||= dxNr(), name: c.name, von: dxTxt(von, 30), stand: today(), kat: { emoji: c.emoji || "", type: c.type, genres: c.genres || [], keywords: (c.keywords || []).map(k => ({ id: k.id, name: k.name })), lang: c.lang || "" } });
+function dxFrage(titel, html, knopf) {   // freundliche Rückfrage mit einem oder zwei Wegen, dangerDlg (rot) bleibt fürs Löschen. Antwort: Nummer des Knopfs oder null
+  const dl = $("#dxDlg"); dl._d = null; $("#dxT").textContent = titel; $("#dxBody").innerHTML = `${html}<div class="btnrow">${knopf.map((k, i) => `<button ${i ? `data-dxalt` : `class="on" data-dxok`}>${k}</button>`).join("")}<button data-dxno>Abbrechen</button></div>`; raiseDlg(dl);
+  return new Promise(res => { let r = null; [...$("#dxBody .btnrow").children].forEach((b, i) => (b.onclick = () => { r = i < knopf.length ? i : null; dl.close(); })); dl.addEventListener("close", () => res(r), { once: true }); });
+}
+const dxNamen = b => [...(typeof b.name === "function" ? [b.name("movie"), b.name("tv")] : [b.name]), ...(BUILTIN_ALIAS[b.id] || [])].map(x => String(x || "").trim().toLowerCase());
+function dxKatName(name, von, id) {   // gleicher Name würde eine eingebaute Kategorie ausblenden (builtinTaken): dann „Horror (Toni)“
+  const da = new Set([...BUILTIN.flatMap(dxNamen), ...customCats.filter(c => c.id !== id).map(c => c.name.trim().toLowerCase())]); let n = name, i = 1; while (da.has(n.trim().toLowerCase())) n = `${name} (${von || "Freund"}${i > 1 ? " " + i : ""})`, i++; return n;
+}
+async function dxKatLesen(d) {
+  if (customCats.some(c => c.nr === d.id)) { toast("Das ist deine eigene Kategorie, sie ist schon da"); return null; }
+  const i = customCats.findIndex(c => c.vnr === d.id), alt = customCats[i], name = dxKatName(d.name, d.von, alt?.id), neu = { ...d.kat, name, id: alt?.id || "c" + Date.now(), vnr: d.id, von: dxVon(d.von), stand: d.stand };
+  const r = await dxFrage(alt ? "Kategorie aktualisieren?" : "Kategorie dazunehmen?", `<p><b>${esc(d.name)}</b> von ${esc(dxVon(d.von))}, ${dxWann(d.stand)}</p>${name !== d.name ? `<p class="help">„${esc(d.name)}“ gibt es bei dir schon. Sie heißt hier „${esc(name)}“, deine bleibt, wie sie ist.</p>` : ""}${alt ? `<p class="help">Ersetzt „${esc(alt.name)}“ von ${esc(alt.von)}, ${dxWann(alt.stand)}.</p>` : ""}`, [alt ? "Aktualisieren" : "Dazunehmen"]); if (r == null) return null;
+  const vor = customCats, zeig = () => { renderExistingCats(); renderNav(); }; const l = alt ? vor.map(c => c === alt ? neu : c) : [...vor, neu]; if (!dxHalt("sb_customcats", l)) { dxVoll(); return null; }
+  customCats = l; zeig(); toastUndo(`Kategorie „${name}“ ${alt ? "aktualisiert" : "dazugenommen"}`, () => { customCats = alt ? customCats.map(c => c.id === neu.id ? alt : c) : customCats.filter(c => c.id !== neu.id); delete state.gsel[neu.id]; store.set("sb_gsel", state.gsel); store.set("sb_customcats", customCats); zeig(); }); return d;
+}
+async function dxLesen(text) {
+  const { deck: d, fehler, weg, alle } = dxPruef(text); if (!d) { toast(fehler); return null; } if (d.art === "kategorie") return dxKatLesen(d);
+  if (deckOwn().some(x => x.nr === d.id)) { toast("Das ist dein eigenes Deck, es ist schon da"); return null; }
+  dxIn = dxLade(); const alt = dxIn.find(x => x.id === d.id), T = dxTitel(d), da = T.filter(t => seen[keyOf(t.type, t.id)]).length, platz = dxIn.length < DX.decks; if (!alt && !platz) { toast(`Höchstens ${DX.decks} Decks von anderen. Lösche erst eins.`); return null; }
+  if (alt && JSON.stringify(alt) === JSON.stringify(d)) { toast("Dieses Deck hast du schon"); openDeck("fd" + d.id); return null; }
+  const fremd = alt && alt.von !== d.von, aelter = alt && (!d.stand || d.stand < alt.stand), warn = fremd || aelter, key = c => c.k + "|" + c.p + "|" + c.f, neu = alt ? d.karten.filter(c => !alt.karten.some(x => key(x) === key(c))).length : 0;
+  const html = `<p><b>${esc(d.name)}</b> von ${esc(dxVon(d.von))}, ${dxWann(d.stand)}</p>${warn ? `<p class="rot" role="alert">⚠ ${fremd ? `Dein gespeichertes Deck ist von <b>${esc(dxVon(alt.von))}</b>, diese Datei von <b>${esc(dxVon(d.von))}</b>.` : ""}${aelter ? ` Die Datei ist ${d.stand ? "älter als dein Stand" : "ohne Datum"}.` : ""} Im Zweifel als neues Deck danebenlegen.</p>` : ""}<ul style="padding-left:20px"><li>${plural(d.karten.length, "Karte", "Karten")} aus ${plural(T.length, "Titel", "Titeln")}, ${da} davon kennst du.</li>${alt ? `<li>Du hast: „${esc(alt.name)}“ mit ${plural(alt.karten.length, "Karte", "Karten")}, ${dxWann(alt.stand)}. ${neu ? `${neu} sind neu.` : "Neue Karten sind nicht dabei."}</li>` : ""}${alle > DX.max ? `<li>${DX.max} von ${alle} Karten, mehr passen nicht in ein Deck.</li>` : ""}${weg ? `<li>${plural(weg, "Karte ist", "Karten sind")} doppelt oder unlesbar und fehlen.</li>` : ""}<li>Deine eigenen Karten bleiben, wie sie sind.</li></ul>`;
+  const wege = !alt ? ["Dazunehmen"] : !platz ? ["Aktualisieren"] : warn ? ["Als neues Deck", "Trotzdem ersetzen"] : ["Aktualisieren", "Als neues Deck"], r = await dxFrage(alt ? "Deck aktualisieren?" : "Deck dazunehmen?", html, wege); if (r == null) return null;
+  dxIn = dxLade(); const vor = dxIn, dazu = !alt || wege[r] === "Als neues Deck"; if (alt && dazu) d.id = dxNr();
+  if (!dxSetz(dazu ? [...vor, d] : vor.map(x => x.id === d.id ? d : x))) { dxVoll(); return null; }
+  cardOpt.sort = "deck"; dxZeig(); openDeck("fd" + d.id);
+  toastUndo(`Deck „${d.name}“ ${dazu ? "dazugenommen" : "aktualisiert"}`, () => { dxSetz(dazu ? dxIn.filter(x => x.id !== d.id) : dxIn.map(x => x.id === d.id ? alt : x)); dxZeig(); if (DK.id !== "fd" + d.id || !$("#deckDlg").open) return; if (dazu) $("#deckDlg").close(); else openDeck("fd" + d.id); }); return d;
+}
+$("#dxFile").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; if (f.size > DX.zeichen * 3) { toast("Die Datei ist zu groß für ein Deck."); return; } dxLesen(await f.text()); });
+document.addEventListener("click", e => { if (e.target.closest("[data-dxin]")) $("#dxFile").click(); const k = e.target.closest("[data-dxkat]"), c = k && customCats.find(x => x.id === k.dataset.dxkat); if (c) dxTeilen(c, true); });
+async function dxWeg(id) {
+  const d = dxIn.find(x => "fd" + x.id === id), i = dxIn.indexOf(d); if (!d || !await askDel({ title: `Deck „${d.name}“ löschen?`, what: `Das Deck „${d.name}“ von ${dxVon(d.von)}`, n: d.karten.length, has: plural(d.karten.length, "Karte", "Karten"), stays: "Deine eigenen Karten und gemerkte Titel bleiben.", ok: "Deck löschen" })) return;
+  if (!dxSetz(dxIn.filter(x => x.id !== d.id))) { dxVoll(); return; } $("#deckDlg").close(); dxZeig(); toastUndo(`Deck „${d.name}“ gelöscht`, () => { const l = dxIn.filter(x => x.id !== d.id); l.splice(i, 0, d); if (!dxSetz(l)) dxVoll(); dxZeig(); });
+}
+function dxFuss(d) {   // unter dem Stapel eines fremden Decks: von wann, merken, und alle Titel daraus
+  const T = dxTitel(d), n = dxOffen(d).length, x = $("#deckBody .dxt")?.scrollLeft || 0; if (x) queueMicrotask(() => { const b = $("#deckBody .dxt"); if (b) b.scrollLeft = x; });
+  return `<div class="btnrow" style="justify-content:center">${n ? `<button class="small on" data-dkb="dxmerk">☆ ${n > 1 ? `Alle ${n}` : "Titel"} merken</button>` : ""}<button class="small" data-dkb="shuf">🔀 Mischen</button><button class="small" data-dkb="dxdel" aria-label="Deck löschen">🗑</button></div>
+    <div class="dxt">${T.map(t => { const k = keyOf(t.type, t.id); return `<button data-dxt="${k}"><i ${ph(t.poster, imgSz("w185", true))}>${seen[k] ? "<em>👁</em>" : watch[k] ? "<em>☆</em>" : ""}</i><small>${esc(t.title)}</small>${t.s ? `<small class="s">★ ${String(t.s).replace(".", ",")}</small>` : ""}</button>`; }).join("")}</div>`;
+}
+$("#deckDlg").addEventListener("click", e => {
+  const t = e.target.closest("[data-dxt]"), b = e.target.closest("[data-dkb]"), a = b?.dataset.dkb, f = dxIn.find(x => "fd" + x.id === DK.id); if (t) { const [ty, id] = t.dataset.dxt.split(":"); openDetail(ty, Number(id)); return; }
+  if (a === "teil") { const d = deckOwn().find(x => x.id === DK.id); if (d) dxTeilen(d); } if (a === "dxmerk" && f) dxMerk(f, b); if (a === "dxdel") dxWeg(DK.id);
+});
 // große Karte: seitlich wischen = nächste/vorige
 (() => {
   const f = $("#cFlip"); let g = null, ate = 0;
@@ -12746,8 +12899,8 @@ function spOpen(title, o = {}) {
 }
 function spCam(ease) {
   const w = $("#spWorld");
-  w.classList.toggle("ease", !!ease); w.classList.toggle("far", !!SP.many && SP.cam.s < (SP.o.farS || .75));
-  w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`;
+  w.classList.toggle("ease", !!ease); w.classList.toggle("far", !!SP.many && SP.cam.s < (SP.o.farS || .75)); w.classList.toggle("nah", SP.cam.s > .95);
+  w.style.transform = `translate(${(SP.W / 2 + SP.cam.x).toFixed(1)}px,${(SP.H / 2 + SP.cam.y).toFixed(1)}px) scale(${SP.cam.s.toFixed(3)})`; SP.o.cam?.();
 }
 // n: {id, x, y, r, html, cls, m?, fixed?, g? (eigene Schwerkraft), q? (Abstoßung)}
 function spNode(n) {
@@ -12824,7 +12977,7 @@ function spTick(t) {
   spRender();
   if (SP.follow) { const f = SP.follow; SP.cam.x += (-f.x * SP.cam.s - SP.cam.x) * .08; SP.cam.y += (-f.y * SP.cam.s - SP.cam.y) * .08; spCam(); if (Math.abs(-f.x * SP.cam.s - SP.cam.x) + Math.abs(-f.y * SP.cam.s - SP.cam.y) > 1) energy += 1; }
   SP.calm = energy < .02 * Math.max(1, SP.nodes.length) && !SP.drag ? SP.calm + 1 : 0;
-  if (SP.fitWhenCalm && SP.o.phys) { if (!SP.drag && t - (SP.fitAt || 0) > 350 && !SP.o.step) { SP.fitAt = t; spFit(16, 1.3); } if (SP.calm > 2) { SP.fitWhenCalm = 0; spFit(16, 1.3); } }   // Ansicht läuft mit, bis alles ruht
+  if (SP.fitWhenCalm && SP.o.phys) { if (!SP.drag && t - (SP.fitAt || 0) > 350 && !SP.o.step) { SP.fitAt = t; spFit(36, 1.3); } if (SP.calm > 2) { SP.fitWhenCalm = 0; spFit(36, 1.3); } }   // Ansicht läuft mit, bis alles ruht
   else if (SP.fitWhenCalm && (SP.calm > 25 || t - SP.fitWhenCalm > 4000)) { SP.fitWhenCalm = 0; spFit(); }
   if ($("#spaceDlg").open && !document.hidden && (SP.o.step || SP.calm < 40)) SP.raf = requestAnimationFrame(spTick);
 }
@@ -13271,6 +13424,135 @@ $("#btnGalaxy").addEventListener("click", openGalaxy);
 let castIdx = store.get("sb_castidx", {});
 let uni = null;
 function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 1000) ks.slice(0, ks.length - 1000).forEach(k => delete castIdx[k]); store.set("sb_castidx", castIdx); }
+// ================= 🪢 Filmfäden: jede Person ein Faden, jeder Titel eine Station, gemeinsame Titel sind Knoten =================
+// Daten: seen, watch, castIdx (füllt das Titel-Universum schon). Oben die Gesichter, nach unten läuft die Zeit.
+const fdFace = async id => follows.persons[id]?.profile_path || (await tmdb(`/person/${id}`)).profile_path || "";
+const FD_COL = ["#4fb3ff", "#ff7a7a", "#5bd28a", "#b48cff", "#ff9f4a", "#3fd6cb"], FD_H = 106, FD_N = 6, FD_VIEL = 30;   // ab FD_VIEL Stationen zeigt es zuerst nur die Treffpunkte
+const FD = { ord: "jahr", zu: true, ppl: new Map(), rows: [], sel: null, nur: null, run: 0, raf: 0 };
+function fdPeople() {   // Person → Titel. Nebenrollen (ab Platz 11) bleiben weg, Regie (viertes Feld = 1) zählt immer
+  const m = new Map(), add = (k, t, zu) => (castIdx[k] || []).forEach(([id, name, img, regie], i) => { if (i >= 10 && !regie) return; if (!m.has(id)) m.set(id, { id, name, regie: 0, ks: new Set(), n: 0 }); const p = m.get(id); if (p.ks.has(k)) return; if (img) p.img ||= img; p.ks.add(k); if (!zu) p.n++; if (regie) p.regie++; });
+  for (const k in seen) add(k, seen[k]); for (const k in watch) if (!seen[k]) add(k, watch[k], true);
+  return m;
+}
+function fdPick(m) {   // Fäden mit vielen Titeln, die sich mit anderen kreuzen. Fast gleiche (drei Hobbits, dieselben drei Filme) nur einmal
+  const all = [...m.values()].filter(p => p.n >= 2).sort((a, b) => b.ks.size - a.ks.size).slice(0, 120), out = [], gem = (a, b) => [...a.ks].filter(k => b.ks.has(k)).length;
+  const nah = new Map(all.map(p => [p, all.filter(q => q !== p && gem(p, q) && gem(p, q) < Math.min(p.ks.size, q.ks.size)).length]));   // wie viele andere kreuzt der Faden, ohne dass beide gleich sind?
+  while (out.length < FD_N) {
+    let best = null, bs = 0;
+    for (const p of all) {
+      if (out.includes(p) || out.some(q => gem(p, q) >= Math.min(p.ks.size, q.ks.size) * .99)) continue;
+      const da = new Set(out.flatMap(q => [...q.ks])), alt = [...p.ks].filter(k => da.has(k)).length, s = (p.ks.size - alt) + alt * 3 + (follows.persons[p.id] ? .6 : 0) + p.n * .2 + (out.length ? 0 : nah.get(p) * .8);
+      if (s > bs) { bs = s; best = p; }
+    }
+    if (!best) break; out.push(best);
+  }
+  return fdOrder(out);
+}
+function fdOrder(l) {   // Reihenfolge der Fäden: so, dass Verbundene nebeneinander hängen (höchstens 720 Möglichkeiten)
+  const ks = [...new Set(l.flatMap(p => [...p.ks]))].map(k => l.map((p, i) => p.ks.has(k) ? i : -1).filter(i => i >= 0)).filter(a => a.length > 1); let best = l, bc = Infinity;
+  const go = (rest, pos) => { if (!rest.length) { let c = 0; for (const a of ks) { const x = a.map(i => pos.indexOf(i)); c += Math.max(...x) - Math.min(...x) - a.length + 1; } if (c < bc) { bc = c; best = pos.map(i => l[i]); } return; } rest.forEach((r, i) => go(rest.filter((_, j) => j !== i), [...pos, r])); };
+  go(l.map((_, i) => i), []); return best;
+}
+function fdRows(alle) {
+  const L = FD.list, ks = new Set(L.flatMap(p => [...p.ks])), n = L.length, X = i => n > 1 ? 32 + i * 180 / (n - 1) : 120;
+  const kn = FD.nur ?? [...ks].filter(k => seen[k] || FD.zu && watch[k]).length >= FD_VIEL; FD.kn = kn;
+  let r = [...ks].filter(k => seen[k] || FD.zu && watch[k]).map(k => { const t = seen[k] || watch[k]; return { k, t, zu: !seen[k], m: L.map((p, i) => p.ks.has(k) ? i : -1).filter(i => i >= 0) }; }); if (alle) return r; FD.n = r.length; FD.k = r.filter(o => o.m.length > 1).length; if (kn) r = r.filter(o => o.m.length > 1);
+  r.sort(FD.ord === "jahr" ? (a, b) => (+a.t.year || 9999) - (+b.t.year || 9999) || a.t.title.localeCompare(b.t.title) : (a, b) => a.zu - b.zu || (a.t.seenAt || 0) - (b.t.seenAt || 0) || (+a.t.year || 0) - (+b.t.year || 0));
+  let y = 116, last = null;
+  r.forEach(o => {
+    const d = new Date(o.t.seenAt || 0), sec = FD.ord === "jahr" ? (o.t.year ? String(o.t.year).slice(0, 3) + "0er" : "Ohne Jahr") : o.zu ? "Noch vor dir" : o.t.seenAt > 1e11 ? String(d.getFullYear()) : "Früher"; o.wann = o.t.seenAt > 1e11 ? d.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) : "";
+    o.sec = sec !== last ? sec : ""; if (o.sec && last !== null) y += 26; last = sec; o.y = y; y += FD_H;
+    o.x = o.m.reduce((a, i) => a + X(i), 0) / o.m.length; o.fx = L.map((_, i) => X(i));
+    o.m.forEach((i, j) => (o.fx[i] = o.x + (j - (o.m.length - 1) / 2) * 9));
+    const weg = L.map((_, i) => i).filter(i => !o.m.includes(i) && Math.abs(X(i) - o.x) < 40), li = weg.filter(i => X(i) < o.x || X(i) === o.x && o.x > 120), re = weg.filter(i => !li.includes(i));   // fremde Fäden weichen dem Poster aus
+    li.reverse().forEach((i, j) => (o.fx[i] = Math.max(5 + 5 * (li.length - 1 - j), o.x - 39 - 7 * j))); re.forEach((i, j) => (o.fx[i] = o.x + 39 + 7 * j));
+  });
+  FD.h = y - 20; return r;
+}
+const fdLast = p => (p.name.match(/(?<!\S)(?:(?:de|van|von|der|den|del|di|la|le|bin)\s+)*\S+(?:\s+(?:Jr\.|Sr\.|II|III))?$/i) || [p.name])[0];   // „De Niro“, „Downey Jr.“
+function fdStars(n) { return n ? "★".repeat(Math.round(n)) : ""; }
+function fdRender(ani) {
+  const alt = new Map(FD.rows.map(o => [o.k, o])), altP = FD.pts, L = FD.list, rows = FD.rows = fdRows(), col = i => FD_COL[i];
+  $("#fdSeg").innerHTML = `<button data-fd="jahr" class="${FD.ord === "jahr" ? "on" : ""}">🎬 Filmjahr</button><button data-fd="weg" class="${FD.ord === "weg" ? "on" : ""}">👁 Mein Weg</button><button data-fd="zu" class="r${FD.zu ? " on" : ""}" aria-pressed="${FD.zu}">☆ Gemerkte</button>`;
+  $("#fdNur").innerHTML = `<button data-fd="nur" class="${FD.kn ? "on" : ""}" aria-pressed="${FD.kn}">Nur Treffpunkte</button>`;
+  $("#fdF").innerHTML = L.map((p, i) => `<button data-fdp="${i}" style="--c:${col(i)}" aria-label="${esc(p.name)}"><i ${ph(p.img)}>${p.img ? "" : esc(p.name[0])}</i><small><span>${esc(p.name.slice(0, -fdLast(p).length).trim())}</span>${esc(fdLast(p))}</small></button>`).join("");
+  FD.pts = L.map((_, i) => rows.map(o => [o.fx[i], o.y]));
+  const W = $("#fdW"); W.style.height = FD.h + "px";
+  W.innerHTML = `<svg aria-hidden="true">${L.map((_, i) => `<g style="--c:${col(i)}" data-g="${i}"></g>`).join("")}</svg>` + rows.map(o => `${o.sec ? `<div class="fdsec" style="top:${o.y - 66}px">${o.sec}</div>` : ""}<div class="fdr${o.zu ? " zu" : ""}${o.m.length > 1 ? " kn" : ""}${o.m.length > 2 ? " k" : ""}" data-k="${o.k}" style="transform:translateY(${o.y}px)">
+    <span class="fdl" style="left:${o.x + 34}px;width:${Math.max(0, 208 - o.x)}px"></span><button class="fdp" data-fdk="${o.k}" aria-label="${esc(o.t.title)}" style="left:${o.x}px;--b:linear-gradient(90deg,${o.m.map((i, j) => `${col(i)} ${j / o.m.length * 100}% ${(j + 1) / o.m.length * 100}%`).join(",")})"><i ${ph(o.t.poster, imgSz("w154"))}></i></button>
+    <button class="fdt" data-fdk="${o.k}"><b>${esc(o.t.title)}</b><small>${esc(FD.ord === "weg" && o.wann ? "am " + o.wann : o.t.year || "")}${o.zu ? " · gemerkt" : o.t.rating ? ` · <s>${fdStars(o.t.rating)}</s>` : ""}</small><small class="w">${o.m.slice(0, 2).map(i => `<em style="color:${col(i)}">${esc(fdLast(L[i]))}</em>`).join(" · ")}${o.m.length > 2 ? ` +${o.m.length - 2}` : ""}</small></button></div>`).join("") + (rows.length ? "" : `<div class="fde"><p>Ohne Gemerkte gibt es hier keinen Treffpunkt.</p></div>`);
+  cancelAnimationFrame(FD.raf); fdMark();
+  if (!ani || isRM() || !altP) { fdDraw(FD.pts); return; }
+  W.querySelectorAll(".fdsec").forEach(x => x.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 950 }));
+  const t0 = performance.now(), els = [...W.querySelectorAll(".fdr")], step = t => {   // Umsortieren: Poster wandern, Fäden ziehen mit
+    const q = Math.min(1, (t - t0) / 750), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, by = new Map();
+    els.forEach(el => { const o = rows.find(x => x.k === el.dataset.k), a = alt.get(o.k), y = a ? a.y + (o.y - a.y) * e : o.y; by.set(o.k, y); el.style.transform = `translateY(${y}px)`; if (!a) el.style.opacity = e; });
+    fdDraw(FD.pts.map((l, i) => l.map(([x, y], j) => { const a = altP[i]?.[j]; return a ? [a[0] + (x - a[0]) * e, a[1] + (y - a[1]) * e] : [x, y]; })));
+    if (q < 1) FD.raf = requestAnimationFrame(step); else els.forEach(el => (el.style.opacity = "")); };
+  FD.raf = requestAnimationFrame(step);
+}
+function fdDraw(P) {
+  const n = FD.list.length, W = $("#fdW").clientWidth || 412;
+  P.forEach((l, i) => {
+    const m = FD.rows.map((o, j) => o.m.includes(i) ? j : -1).filter(j => j >= 0), f = v => v.toFixed(1), x0 = 4 + (W - 8) * (i + .5) / n;
+    const leg = (a, b) => { let d = `M${f(l[a][0])} ${f(l[a][1])}`; for (let j = a; j < b; j++) { const [x1, y1] = l[j], [x2, y2] = l[j + 1], u = y1 + 40, v = Math.max(u + 1, y2 - 40), h = (v - u) * .5 + 8; d += `L${f(x1)} ${f(u)}C${f(x1)} ${f(u + h)} ${f(x2)} ${f(v - h)} ${f(x2)} ${f(v)}L${f(x2)} ${f(y2)}`; } return d; };
+    let h = ""; if (m.length) { const [a, b] = l[0]; h += `<path class="${m[0] ? "vor" : ""}" d="M${f(x0)} 0C${f(x0)} 46 ${f(a)} 30 ${f(a)} ${f(b - 40)}L${f(a)} ${f(b)}${m[0] ? leg(0, m[0]).replace(/^M[^LC]*/, "") : ""}"/>`; for (let j = 1; j < m.length; j++) h += `<path class="${FD.rows[m[j]].zu || FD.rows[m[j - 1]].zu ? "zu" : ""}" d="${leg(m[j - 1], m[j])}"/>`; }
+    const g = $(`#fdW [data-g="${i}"]`); if (g) g.innerHTML = h;
+  }); fdMark(true);
+}
+function fdMark(nur) {   // Auswahl: Person hebt ihren Faden hervor, Titel alle Fäden, die sich dort treffen
+  const s = FD.sel, an = s == null ? null : s.p != null ? [s.p] : FD.rows.find(o => o.k === s.k)?.m || null;
+  FD.list.forEach((_, i) => { const w = !!an && !an.includes(i); $(`#fdF [data-fdp="${i}"]`)?.classList.toggle("weg", w); document.querySelectorAll(`#fdW [data-g="${i}"] path`).forEach(p => p.classList.toggle("weg", w)); });
+  if (nur) return; document.querySelectorAll("#fdW .fdr").forEach(el => { const o = FD.rows.find(x => x.k === el.dataset.k); el.classList.toggle("weg", !!an && !(s.k ? o.k === s.k || o.m.some(i => an.includes(i)) : o.m.includes(s.p))); }); fdFoot();
+}
+function fdHin(k) {   // Auswahl ins Bild holen: nächste Station des Fadens oder der Titel selbst
+  const S = $("#fdSc"), m = S.scrollTop + S.clientHeight / 2, l = FD.rows.filter(o => k ? o.k === k : o.m.includes(FD.sel?.p)); if (!l.length) return;
+  const o = l.reduce((a, b) => Math.abs(b.y - m) < Math.abs(a.y - m) ? b : a); if (!k && o.y > S.scrollTop + 60 && o.y < S.scrollTop + S.clientHeight - 60) return;
+  S.scrollTo({ top: Math.max(0, o.y - S.clientHeight / 2), behavior: isRM() ? "auto" : "smooth" });
+}
+function fdWahl() {   // zwölf zum Austauschen: erst wer die übrigen Fäden kreuzt, dann wer viele Titel hat
+  const L = FD.list.filter((_, i) => i !== FD.sel.p), da = new Set(L.flatMap(p => [...p.ks])), w = q => q.ks.size + 2 * [...q.ks].filter(k => da.has(k)).length;
+  return [...FD.ppl.values()].filter(q => q.n >= 2 && !FD.list.includes(q)).map(q => [w(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => x[1]);
+}
+function fdFoot() {
+  const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
+  if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p>`; return; }
+  if (s.p != null) {
+    const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.zu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.zu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
+    B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><div class="fdwl">${fdWahl().map((q, _, l) => `<button data-fdn="${q.id}" aria-label="${esc(q.name)}, ${plural(q.ks.size, "Titel", "Titel")}"><i ${ph(q.img)}>${q.img ? "" : esc(q.name[0])}</i><small>${esc(l.some(z => z !== q && fdLast(z) === fdLast(q)) ? q.name.split(" ")[0] : fdLast(q))}</small></button>`).join("")}</div>`
+      : `<div class="fdh"><i style="--c:${FD_COL[s.p]};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${g.length} gesehen${st.length ? ` · Schnitt ${(st.reduce((a, b) => a + b, 0) / st.length).toFixed(1).replace(".", ",")} ★` : ""}${zu.length ? ` · noch offen: ${esc(zu[0].t.title)}` : ""}</div>${mit.length ? `<div class="note">trifft ${mit.slice(0, 3).map(a => `<em style="color:${FD_COL[a[1]]}">${esc(fdLast(a[0]))}</em> ${a[2]}×`).join(", ")}</div>` : ""}</div>${x}</div><div class="btnrow"><button class="small on" data-fd="popen">Person öffnen ›</button><button class="small" data-fd="wahl">⇄ Austauschen</button></div>`; return;
+  }
+  const o = R.find(y => y.k === s.k); if (!o) { FD.sel = null; return; }
+  B.innerHTML = `<div class="fdh"><i class="po" ${ph(o.t.poster)}></i><div><b>${esc(o.t.title)}</b> <span class="note">${esc(o.t.year || "")}</span><div class="note">${o.m.length > 1 ? "Hier treffen sich " : "Am Faden von "}${o.m.map(i => `<em style="color:${FD_COL[i]}">${esc(L[i].name)}</em>`).join(", ").replace(/, (?=[^,]*$)/, " und ")}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fd="topen">Titel öffnen ›</button></div>`;
+}
+const castFeld = c => c.slice(0, 18).map(p => [p.id, p.name, p.img || null, "self" in p ? 0 : 1]), fdOhne = new Set();   // viertes Feld: Regie. Sonst fällt sie bei kurzen Besetzungen unter die Nebenrollen
+async function fdLoad(ks) {   // mit ks: nur diese auffrischen, still im Hintergrund. Antwort: Kam eine Regie dazu, die vorher als Nebenrolle durchfiel? Ohne ks: fehlende Besetzungen holen, alte ohne Regie-Feld einmal auffrischen. Gleicher Speicher wie Titel-Universum und „Kennst du das?“
+  const all = ks || [...new Set([...Object.keys(seen).sort((a, b) => (seen[b].seenAt || 0) - (seen[a].seenAt || 0)), ...Object.keys(watch)])], alt = k => castIdx[k]?.[0]?.length < 4 && !fdOhne.has(k); let mehr = false;
+  const todo = [...(ks ? [] : all).filter(k => !castIdx[k]?.length && !fdOhne.has(k)).slice(0, 300), ...all.filter(alt).slice(0, 150)]; if (!todo.length) return mehr; let n = 0;
+  await pool(todo, 6, async k => { const c = await titleCast(k).catch(() => []); if (c.length) { castIdx[k] = castFeld(c); mehr ||= castIdx[k].some((p, i) => p[3] && i >= 10 && i < 15); } else fdOhne.add(k); const el = $("#fdL"); n++; if (el) el.textContent = `Schaue Besetzungen nach … ${n} von ${todo.length}`; }); saveCastIdx(); return mehr;
+}
+function fdLeer(html) {   // Mitte statt Fußzeile, und nichts Altes bleibt stehen
+  cancelAnimationFrame(FD.raf); FD.list = []; FD.rows = []; FD.pts = null; FD.sel = null; $("#fdDlg").classList.add("leer"); $("#fdF").innerHTML = $("#fdSeg").innerHTML = $("#fdB").innerHTML = ""; $("#fdW").style.height = ""; $("#fdW").innerHTML = `<div class="fde">${html}</div>`;
+}
+async function openFaeden() {
+  const dlg = $("#fdDlg"), run = ++FD.run; raiseDlg(dlg); fdLeer("<p id=\"fdL\">Lade …</p>"); await fdLoad(); if (!dlg.open || run !== FD.run) return; FD.ppl = fdPeople(); 
+  const fest = (state.opts.fdIds || []).map(i => FD.ppl.get(i)).filter(Boolean); FD.list = fest.length > 1 ? fest : fdPick(FD.ppl);
+  FD.zu = true; if (FD.list.length < 2 || !fdRows(true).some(o => o.m.length > 1)) { const n = Object.keys(seen).length; fdLeer(leerHTML("garn", `Noch keine Treffpunkte. ${n ? `Du hast ${plural(n, "Titel", "Titel")} als gesehen markiert.` : "Du hast noch nichts als gesehen markiert."} Sobald in zweien dieselben Leute stecken, laufen hier ihre Fäden zusammen.`, ["add", "Gesehenes nachtragen"])); return; }
+  await Promise.all(FD.list.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (!dlg.open || run !== FD.run) return;
+  dlg.classList.remove("leer"); fdRender(); $("#fdSc").scrollTop = 0; if (!isRM()) $("#fdW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
+}
+$("#fdDlg").addEventListener("click", async e => {
+  const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], a = q("fd"), L = FD.list; let v;
+  if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
+  else if (a === "zu") { FD.zu = !FD.zu; if (FD.sel?.k && !seen[FD.sel.k]) FD.sel = null; fdRender(); }
+  else if (a === "nur") { FD.nur = !FD.kn; if (FD.nur && FD.sel?.k && FD.rows.find(o => o.k === FD.sel.k)?.m.length < 2) FD.sel = null; buzz(6); fdRender(); $("#fdSc").scrollTop = 0; if (FD.sel) fdHin(FD.sel.k); }
+  else if (a === "aus") { FD.sel = null; fdMark(); }
+  else if (a === "popen") openPerson(L[FD.sel.p].id, true); else if (a === "topen") { const [t, id] = FD.sel.k.split(":"); openDetail(t, Number(id)); }
+  else if (a === "wahl") { const s = FD.sel; s.wahl = true; fdFoot(); Promise.all(fdWahl().map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })).then(() => { if (FD.sel === s && s.wahl) fdFoot(); }); }
+  else if ((v = q("fdn"))) { const p = FD.ppl.get(Number(v)); p.img ??= await fdFace(p.id).catch(() => ""); const l = [...L]; l[FD.sel.p] = p; FD.list = fdOrder(l); state.opts.fdIds = FD.list.map(x => x.id); saveOpts(); FD.sel = { p: FD.list.indexOf(p) }; fdRender(); }
+  else if ((v = q("fdp")) != null) { FD.sel = FD.sel?.p === +v ? null : { p: +v }; buzz(6); fdMark(); if (FD.sel) fdHin(); }
+  else if ((v = q("fdk"))) { FD.sel = FD.sel?.k === v ? null : { k: v }; buzz(6); fdMark(); }
+});
 const UNI_ALL = 600;   // mehr wird am Handy zäh
 // Kräfte wie in Notiz-Graphen: alle stoßen sich ab (auch weit entfernte), Linien sind Federn, dazu ein leichter Zug zur Mitte. Alles kühlt ab und bleibt dann stehen.
 const UNI_F = { rep: 1, len: 1, k: 1, grav: 1 };
@@ -13281,7 +13563,7 @@ function uniPhys() {
   const REP = 95 * F.rep * (lo ? 2.2 : 1) * a, GX = .05 * F.grav * (lo ? .5 : 1) * a, GY = SP.H > SP.W * 1.2 ? GX * .55 : GX;
   for (let i = 0; i < N.length; i++) { const p = N[i]; for (let j = i + 1; j < N.length; j++) {
     const q = N[j]; let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy; if (d2 < 1) { dx = Math.random() - .5; dy = Math.random() - .5; d2 = 1; }
-    let f = REP * (p.com === q.com ? 1 : 1.7) / Math.max(d2, 500); const min = p.r + q.r + 12; if (d2 < min * min) { const d = Math.sqrt(d2); f += (min - d) / d * .35; }
+    let f = REP * (p.com === q.com ? 1 : 1.7) / Math.max(d2, 500); const min = p.r + q.r + 10, ex = dx * dx + dy * dy / 2.1; if (ex < min * min) { const d = Math.sqrt(ex) || 1; f += (min - d) / d * .35; }
     p.vx += dx * f; p.vy += dy * f; q.vx -= dx * f; q.vy -= dy * f;
   } }
   for (const L of SP.links) {
@@ -13320,15 +13602,16 @@ function uniHole() {
   spKick();
 }
 function uniPanel() {
-  const f = $("#spFoot"); if (f.childElementCount) { f.innerHTML = ""; spFit(16, 1.3); return; } const F = uniF(), row = (k, l, a, b) => `<span>${l}</span><input type="range" data-uf="${k}" min="${a}" max="${b}" step=".05" value="${F[k]}" aria-label="${l}">`;
-  f.innerHTML = `<div class="unif">${row("rep", "Abstand", .3, 4)}${row("len", "Linienlänge", .4, 3)}${row("k", "Federung", .1, 2.5)}${row("grav", "Zug zur Mitte", .1, 3)}<div class="btnrow"><button class="small" data-spa="ureset">↺ Standard</button><span class="note">Federung links = locker, rechts = straff</span></div></div>`; spFit(16, 1.3);
+  const f = $("#spFoot"); if (f.childElementCount) { f.innerHTML = ""; spFit(36, 1.3); return; } const F = uniF(), row = (k, l, a, b) => `<span>${l}</span><input type="range" data-uf="${k}" min="${a}" max="${b}" step=".05" value="${F[k]}" aria-label="${l}">`;
+  f.innerHTML = `<div class="unif">${row("rep", "Abstand", .3, 4)}${row("len", "Linienlänge", .4, 3)}${row("k", "Federung", .1, 2.5)}${row("grav", "Zug zur Mitte", .1, 3)}<div class="btnrow"><button class="small" data-spa="ureset">↺ Standard</button><span class="note">Federung links = locker, rechts = straff</span></div></div>`; spFit(36, 1.3);
 }
 $("#spFoot").addEventListener("input", e => { const k = e.target.dataset?.uf; if (!k || !uni) return; state.opts.uniF = { ...uniF(), [k]: Number(e.target.value) }; SP.alpha = Math.max(SP.alpha || 0, .6); spKick(); });
 $("#spFoot").addEventListener("change", e => { if (e.target.dataset?.uf && uni) { saveOpts(); SP.fitWhenCalm = performance.now(); } });
 async function openUniverse() {
   const me = uni = { cap: state.opts.uniCap || 60, labels: [], ty: state.type || "all" };
-  spOpen("🌌 Titel-Universum", { mode: "uni", phys: uniPhys, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, onClose: () => { if (uni === me) uni = null; } });
-  await uniBuild(me);
+  spOpen("🌌 Titel-Universum", { mode: "uni", phys: uniPhys, onTap: uniTap, onLong: n => n.t && openDetail(n.t.type, n.t.id), onAct: uniAct, render: uniLabels, cam: uniLabels, onClose: () => { if (uni === me) uni = null; } });
+  await uniBuild(me); if (uni !== me) return; const { cap, ty } = me;
+  if (await fdLoad(Object.keys(seen).sort((a, b) => (seen[b].rating || 0) - (seen[a].rating || 0))).catch(() => false) && uni === me && me.cap === cap && me.ty === ty && $("#spPop").hidden) uniBuild(me);
 }
 async function uniBuild(me) {
   uniStars(null); me.pos ||= new Map(); SP.nodes.forEach(n => me.pos.set(n.id, [n.x, n.y])); delete SP.o.step; $$("#spWorld .unihole").forEach(x => x.remove());   // gleiche Titel starten dort, wo sie waren
@@ -13341,25 +13624,26 @@ async function uniBuild(me) {
   if (items.length < 3) { $("#spStatus").textContent = "Markiere ein paar mehr Titel als gesehen – dann entsteht hier dein Universum."; return; }
   const todo = items.filter(t => !castIdx[t.k]); let done = 0;
   if (todo.length) $("#spStatus").textContent = `Schaue Besetzungen nach … 0/${todo.length}`;
-  await pool(todo, 6, async t => { const c = await titleCast(t.k).catch(() => []); castIdx[t.k] = c.slice(0, 18).map(p => [p.id, p.name]); if (uni === me) $("#spStatus").textContent = `Schaue Besetzungen nach … ${++done}/${todo.length}`; });
+  await pool(todo, 6, async t => { const c = await titleCast(t.k).catch(() => []); castIdx[t.k] = castFeld(c); if (uni === me) $("#spStatus").textContent = `Schaue Besetzungen nach … ${++done}/${todo.length}`; });
   if (todo.length) saveCastIdx();
   if (uni !== me) return;
   // Person -> Titel
   const who = new Map();
   // nur Hauptrollen (erste 10 der Besetzung) und Regie verbinden – sonst hängt alles über Nebenrollen zusammen
-  items.forEach(t => { const c = castIdx[t.k] || []; c.forEach(([id, name], i) => { if (i >= 10 && i < 15) return; if (!who.has(id)) who.set(id, { id, name, ts: [] }); who.get(id).ts.push(t); }); });
+  items.forEach(t => { const c = castIdx[t.k] || []; c.forEach(([id, name, , regie], i) => { if (i >= 10 && i < 15 && !regie) return; if (!who.has(id)) who.set(id, { id, name, ts: [] }); const l = who.get(id).ts; if (l[l.length - 1] !== t) l.push(t); }); });
   // Kanten: gemeinsame Personen
   const pair = new Map();
   who.forEach(p => { if (p.ts.length < 2 || p.ts.length > 25) return; for (let i = 0; i < p.ts.length; i++) for (let j = i + 1; j < p.ts.length; j++) { const key = p.ts[i].k < p.ts[j].k ? p.ts[i].k + "|" + p.ts[j].k : p.ts[j].k + "|" + p.ts[i].k; if (!pair.has(key)) pair.set(key, { a: p.ts[i], b: p.ts[j], ppl: [] }); pair.get(key).ppl.push(p.name); } });
   const deg = new Map(); [...pair.values()].forEach(e => { deg.set(e.a.k, (deg.get(e.a.k) || 0) + 1); deg.set(e.b.k, (deg.get(e.b.k) || 0) + 1); });
-  items.forEach((t, i) => {
-    const d = deg.get(t.k) || 0, a = i * 2.39996, R = d ? 60 + i * 3 : 260 + Math.random() * 60;
-    const n = spNode({ id: t.k, x: Math.cos(a) * R, y: Math.sin(a) * R, r: 10 + Math.min(7, d) + (t.rating >= 5 ? 3 : 0), cls: "t uni" + (d ? "" : " lone") + (t.rating >= 5 ? " fav" : ""), html: `<div class="spf">${spImg(t.poster, "w92") || `<span class="spi">${esc(t.title[0])}</span>`}</div><span class="spl">${esc(t.title)}</span>` });
-    n.t = t; if (!d) n.g = .8; const o = me.pos.get(t.k); if (o) [n.x, n.y] = o;
+  me.lose = items.filter(t => !deg.get(t.k)); const netz = items.filter(t => deg.get(t.k)), solo = !netz.length;   // noch gar keine Verbindung: dann alle locker zeigen
+  (solo ? items : netz).forEach((t, i) => {
+    const d = deg.get(t.k) || 0, a = i * 2.39996, R = 60 + i * 3;
+    const n = spNode({ id: t.k, x: Math.cos(a) * R, y: Math.sin(a) * R, r: 17 + Math.min(7, d) + (t.rating >= 5 ? 3 : 0), cls: "t uni" + (t.rating >= 5 ? " fav" : ""), html: `<div class="spf">${spImg(t.poster, "w92") || `<span class="spi">${esc(t.title[0])}</span>`}</div><span class="spl">${esc(t.title)}</span>` });
+    n.t = t; const o = me.pos.get(t.k); if (o) [n.x, n.y] = o;
   });
   const per = new Map();
   [...pair.values()].sort((x, y) => y.ppl.length - x.ppl.length).forEach(e => {
-    const ca = per.get(e.a.k) || 0, cb = per.get(e.b.k) || 0; if ((ca >= 4 || cb >= 4) && e.ppl.length < 3) return;
+    const ca = per.get(e.a.k) || 0, cb = per.get(e.b.k) || 0; if (ca && cb && (ca >= 4 || cb >= 4) && e.ppl.length < 3) return;
     per.set(e.a.k, ca + 1); per.set(e.b.k, cb + 1);
     const L = spLink(SP.byId.get(e.a.k), SP.byId.get(e.b.k), { len: 70 + 110 / e.ppl.length, k: e.ppl.length === 1 ? .003 : .006 * Math.min(5, e.ppl.length), w: Math.min(5, .8 + e.ppl.length * .9), cls: "uk" });
     L.ppl = e.ppl;
@@ -13367,12 +13651,12 @@ async function uniBuild(me) {
   // Knotenpunkte: Personen mit 3+ Titeln bekommen ein Schild in der Mitte ihrer Titel
   me.hubs = [...who.values()].filter(p => p.ts.length >= 3).sort((a, b) => b.ts.length - a.ts.length).slice(0, 8);
   me.labels = [];
+  if (me.lose.length && !solo) $("#spChips").insertAdjacentHTML("beforeend", `<button data-spa="ulone" data-help="Diese Titel teilen mit keinem anderen hier einen Schauspieler oder die Regie.">◌ ${me.lose.length} ohne Verbindung</button>`);
   $("#spChips").insertAdjacentHTML("beforeend", me.hubs.slice(0, 6).map((p, i) => `<button data-spa="hub" data-i="${i}">👤 ${esc(p.name)} <small>${p.ts.length}</small></button>`).join(""));
-  const many = SP.many = items.length > 150; uniGroups(); uniLoose();
+  const many = SP.many = items.length > 150; uniGroups(); uniNamen(me, who); uniLoose();
   if (items.length > 250) { const ids = SP.byId; for (let i = 0; i < 270;) { const t = performance.now(); while (i < 270 && performance.now() - t < 30) { spPhys(.016); i++; } $("#spStatus").textContent = `Ordne ${items.length} Titel … ${Math.round(i / 2.7)} %`; await new Promise(r => setTimeout(r)); if (SP.byId !== ids) return; } spRender(); } else spSettle(many ? 270 : 110);   // sehr viele Titel in Häppchen, damit die App nicht einfriert
-  spFit(16, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
-  const lone = items.filter(t => !deg.get(t.k)).length;
-  $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · Linien = gemeinsame Schauspieler oder Regie · ${lone ? `${lone} ohne Verbindung schweben außen · ` : ""}👤 oben = deine Knotenpunkte (antippen hebt ihre Titel hervor)`;
+  spFit(36, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
+  $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · ${solo ? "noch keine gemeinsamen Schauspieler oder Regie. Mit jedem gesehenen Titel wächst dein Universum." : `Linien = gemeinsame Schauspieler oder Regie${me.labels.length ? " · Schild = wer die Gruppe verbindet" : ""}${me.hubs.length ? " · 👤 oben hebt alle Titel einer Person hervor" : ""}`}`;
   if (state.opts.uniTips !== false) uniTips(me);
 }
 // ✨ Tipps: das bekannteste noch nicht gesehene Werk deiner Knotenpunkt-Personen
@@ -13403,24 +13687,24 @@ function uniStars(hub) {
   way.forEach((n, i) => { n.el.style.setProperty("--v", isRM() ? 0 : i); n.el.classList.add("stl"); if (!i) return; const e = document.createElementNS("http://www.w3.org/2000/svg", "line"); e.setAttribute("class", "stern"); e.setAttribute("pathLength", 1); e.setAttribute("stroke-width", 3); e.style.setProperty("--v", isRM() ? 0 : i - .5); $("#spLinks").append(e); uni.stars.push({ a: way[i - 1], b: n, el: e }); });
   uniLabels(); SP.fitWhenCalm = 0; spFit(46, 1.5, way);
 }
+function uniNamen(me, who) {
+  const g = new Map(), weg = new Set(), N = SP.nodes.length, max = N > 300 ? 6 : N > 70 ? 8 : 12, min = N > 70 ? 3 : 2; SP.nodes.forEach(n => { if (n.deg) g.set(n.com, [...(g.get(n.com) || []), n]); });
+  [...g.values()].filter(l => l.length > 1).sort((a, b) => b.length - a.length).slice(0, max).forEach(ns => {
+    const ks = new Set(ns.map(n => n.id)); let b = null, bn = min - 1;   // bei vielen Titeln nur die großen Gruppen, sonst verdecken die Schilder alles
+    who.forEach(p => { if (weg.has(p.id) || p.ts.length <= bn) return; const c = p.ts.filter(t => ks.has(t.k)).length; if (c > bn) { bn = c; b = p; } });
+    if (!b) return; weg.add(b.id); const el = document.createElement("div"); el.className = "unil"; el.textContent = b.name; $("#spNodes").append(el);
+    me.labels.push({ ns: ns.filter(n => b.ts.includes(n.t)), el });
+  });
+}
 function uniLabels() {
   for (const l of uni?.stars || []) { l.el.setAttribute("x1", l.a.x); l.el.setAttribute("y1", l.a.y); l.el.setAttribute("x2", l.b.x); l.el.setAttribute("y2", l.b.y); }
-  if (!uni?.labels) return;
-  for (const { p, el } of uni.labels) {
-    const ns = p.ts.map(t => SP.byId.get(t.k)).filter(Boolean); if (!ns.length) continue;
-    const x = ns.reduce((s, n) => s + n.x, 0) / ns.length, y = ns.reduce((s, n) => s + n.y, 0) / ns.length;
-    const spread = ns.reduce((a, n) => a + Math.hypot(n.x - x, n.y - y), 0) / ns.length;
-    el.style.display = spread < 150 ? "" : "none";
-    el._x = spread < 150 ? x : null; el._y = y;
-  }
-  // Schilder nicht übereinander: nach unten schieben
-  const ls = uni.labels.map(l => l.el).filter(e => e._x != null).sort((a, b) => a._y - b._y), placed = [];
-  for (const el of ls) {
-    const w = el.offsetWidth || 90; let y = el._y;
-    for (let k = 0; k < 8; k++) { const hit = placed.find(p => Math.abs(p.x - el._x) < (p.w + w) / 2 && Math.abs(p.y - y) < 20); if (!hit) break; y = hit.y + 21; }
-    placed.push({ x: el._x, y, w });
-    el.style.transform = `translate(${el._x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`;
-  }
+  if (!uni?.labels?.length) return;
+  const z = 1 / SP.cam.s, on = !uni.stars?.length, placed = [];   // Schilder bleiben beim Zoomen gleich groß und weichen einander nach oben aus
+  uni.labels.map(l => ({ ...l, w: (l.el._w ||= l.el.offsetWidth || 90) * z, x: l.ns.reduce((s, n) => s + n.x, 0) / l.ns.length, y: Math.min(...l.ns.map(n => n.y - n.r * 1.5)) - 5 * z })).sort((a, b) => b.y - a.y).forEach(l => {
+    for (let k = 0; k < 12; k++) { const hit = placed.find(p => Math.abs(p.x - l.x) < (p.w + l.w) / 2 && Math.abs(p.y - l.y) < 21 * z); if (!hit) break; l.y = hit.y - 21.5 * z; }
+    placed.push(l); l.el.style.opacity = on ? "" : 0;
+    l.el.style.transform = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) scale(${z.toFixed(3)}) translate(-50%,-100%)`;
+  });
 }
 function uniTap(n) {
   if (!n.t) return;
@@ -13441,8 +13725,12 @@ function uniAct(a, b) {
   if (a === "hub") {
     const on = !b.classList.contains("on"), hub = uni.hubs[Number(b.dataset.i)];
     document.querySelectorAll("#spChips [data-spa=hub]").forEach(x => x.classList.remove("on")); b.classList.toggle("on", on);
-    const ks = new Set(hub.ts.map(t => t.k)); SP.nodes.forEach(n => n.el.classList.toggle("dim", on && !ks.has(n.id) && n.tipFrom !== hub)); uniStars(on ? hub : null); if (!on && fx("stars")) spFit(16, 1.3);
+    const ks = new Set(hub.ts.map(t => t.k)); SP.nodes.forEach(n => n.el.classList.toggle("dim", on && !ks.has(n.id) && n.tipFrom !== hub)); uniStars(on ? hub : null); if (!on && fx("stars")) spFit(36, 1.3);
     $("#spPop").hidden = true; return;
+  }
+  if (a === "ulone") {
+    if (!$("#spPop").hidden && $("#spPop .unilo")) { $("#spPop").hidden = true; return; }
+    spPop(`<b>◌ Noch ohne Verbindung</b><div class="note">Kein gemeinsamer Schauspieler, keine gemeinsame Regie.</div><div class="unilo">${uni.lose.map(t => `<button data-spa="open" data-k="${t.k}">${spImg(t.poster, "w92") || `<i>${esc(t.title[0])}</i>`}<small>${esc(t.title)}</small></button>`).join("")}</div>`); return;
   }
   if (a === "utips") { state.opts.uniTips = state.opts.uniTips === false; saveOpts(); uniBuild(uni); }
 }
@@ -13677,7 +13965,7 @@ function pathAct(a, b) {
   if (a === "crumb") pathStep(P.trail[Number(b.dataset.i)]);
   if (a === "popen") pathOpen(P.trail[P.trail.length - 1]);
 }
-$("#stats").addEventListener("click", e => { if (e.target.closest("[data-uni]")) openUniverse(); });
+$("#stats").addEventListener("click", e => { if (e.target.closest("[data-uni]")) openUniverse(); if (e.target.closest("[data-faden]")) openFaeden(); });
 // Sprungleiste: aus den Überschriften der Felder gebaut (neue Felder kommen automatisch dazu)
 function statJump() {
   const j = $("#sJump"); if (!j) return;
@@ -14830,7 +15118,7 @@ function saiView(neu) {   // Schmuck am Kopf der Seite; Ostern sitzt auf der ers
     g.classList.add("saio"); const y = k[0].offsetTop, reihe = k.filter(c => c.offsetTop === y), p = g.offsetParent || document.body; if (reihe.length < 2) return; const q = p.getBoundingClientRect().left; los(p, { x: reihe.slice(0, 3).map(c => c.getBoundingClientRect().left - q), sp: reihe[0].offsetWidth }, k[0].getBoundingClientRect().top - p.getBoundingClientRect().top - j.o.h);
   }; warte();
 }
-const SAI_NO = new Set(["gladeDlg", "hubDlg", "spaceDlg", "storyDlg", "gallery", "endDlg", "crawlDlg", "packDlg", "strmDlg"]);
+const SAI_NO = new Set(["gladeDlg", "fdDlg", "hubDlg", "spaceDlg", "storyDlg", "gallery", "endDlg", "crawlDlg", "packDlg", "strmDlg"]);
 function saiDlg(d) {   // nur beim Vorspielen: auch oben in jedem Fenster
   if (!SAI || SAI_NO.has(d.id)) return; d.querySelector(":scope > canvas.sai")?.remove(); const id = SAI.test(), o = id && SAI.SAISON.find(x => x.id === id); if (!o || o.oster) return;
   setTimeout(() => { if (!d.open || d.querySelector(":scope > canvas.sai")) return; const c = document.createElement("canvas"); c.className = "sai f"; c.setAttribute("aria-hidden", "true"); d.append(c); if (getComputedStyle(d).position === "static") d.style.position = "relative"; SAI.lauf(c, o, { advent: 4 }, true); }, 320);
@@ -15289,7 +15577,7 @@ let snT = 0; function schnuppenLos(ms = 2500 + Math.random() * 3500) { clearTime
 // 🐾 Der Begleiter läuft ab und zu durchs Bild. Wie oft am Tag: state.opts.petW (0 = nie, Standard 1). sb_petw: { d: Tag, n: schon gelaufen }
 const PETW = [1, 2, 5, 10], petwN = () => fx("petgeht") ? state.opts.petW ?? 1 : 0;
 const petwHTML = () => `<div class="fxst"><b>🐾 Begleiter-Besuche am Tag</b><span class="note" data-ii>Ab und zu kommt dein Begleiter unten vorbei, schaut um die Ecke oder kratzt am Rand. Antippen streichelt ihn. Nie beim Tippen oder in Vollbild-Ansichten.</span><div class="segs gfxp">${PETW.map(n => `<button class="small${petwN() === n ? " on" : ""}" data-petw="${n}">${n}×</button>`).join("")}<button class="small${petwN() ? "" : " on"}" data-petw="0">nie</button><button class="small" data-petw="zeig">▶</button></div></div>`;
-const PET_NICHT = new Set(["roomDlg", "ksDlg", "gallery", "gladeDlg", "hubDlg", "strmDlg", "spaceDlg", "storyDlg", "crawlDlg", "endDlg", "packDlg", "dangerDlg"]);
+const PET_NICHT = new Set(["roomDlg", "fdDlg", "ksDlg", "gallery", "gladeDlg", "hubDlg", "strmDlg", "spaceDlg", "storyDlg", "crawlDlg", "endDlg", "packDlg", "dangerDlg"]);
 let petwAb = Date.now() + 9e4;
 function petwTick() {
   const n = petwN(); if (!n || isRM() || document.hidden || !getKey() || Date.now() < petwAb) return; const h = today(), z = store.get("sb_petw", null), a = z?.d === h ? z.n : 0; if (a >= n) return;
@@ -15726,7 +16014,7 @@ $("#handDlg").addEventListener("click", e => {
 });
 // ===== v4.28: Bewegungs-Labor 5, Rest =====
 // 🪟 Fenster kennt seinen Knopf: kommt aus dem angetippten Knopf, geht beim Schließen dorthin zurück. Das Schließen selbst passiert sofort (Verlauf, Zurück-Taste), nur das Bild läuft per CSS noch 240 ms nach.
-const FW_SKIP = new Set(["detail", "credDlg", "decideDlg", "spaceDlg", "storyDlg", "gladeDlg", "hubDlg", "packDlg", "strmDlg", "gallery", "endDlg", "crawlDlg", "cardDlg", "tcardDlg"]); let fwBtn = null;
+const FW_SKIP = new Set(["detail", "fdDlg", "credDlg", "decideDlg", "spaceDlg", "storyDlg", "gladeDlg", "hubDlg", "packDlg", "strmDlg", "gallery", "endDlg", "crawlDlg", "cardDlg", "tcardDlg"]); let fwBtn = null;
 document.addEventListener("click", e => { const el = e.target.closest?.("button, a, summary, label, .card, [data-help]"); fwBtn = el && !el.closest(".dback") ? { el, r: el.getBoundingClientRect(), t: Date.now() } : null; }, true);
 const fwTo = (a, b) => `translate(${(a.left + a.width / 2 - b.left - b.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - b.top - b.height / 2).toFixed(1)}px) scale(${Math.max(.05, a.width / b.width).toFixed(3)},${Math.max(.03, a.height / b.height).toFixed(3)})`;
 function dlgFrom(d) {
@@ -17058,9 +17346,9 @@ async function kdKnownPeople(status) {
   const items = Object.values(seen).sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0)).slice(0, 150).map(s => keyOf(s.type, s.id));
   Object.keys(progress).forEach(k => { if (!items.includes(k)) items.push(k); });
   const todo = items.filter(k => !castIdx[k]); let done = 0;
-  if (todo.length) { await pool(todo, 6, async k => { const c = await titleCast(k).catch(() => []); castIdx[k] = c.slice(0, 18).map(p => [p.id, p.name, p.img || null]); status?.(`Schaue Besetzungen nach … ${++done}/${todo.length}`); }); saveCastIdx(); }
+  if (todo.length) { await pool(todo, 6, async k => { const c = await titleCast(k).catch(() => []); castIdx[k] = castFeld(c); status?.(`Schaue Besetzungen nach … ${++done}/${todo.length}`); }); saveCastIdx(); }
   const m = new Map();
-  items.forEach(k => (castIdx[k] || []).forEach(([id, name, img], i) => { if (i >= 10 && i < 15) return; const x = m.get(id) || { id, name, img: null, n: 0 }; x.n++; if (!x.img && img) x.img = img; m.set(id, x); }));
+  items.forEach(k => (castIdx[k] || []).forEach(([id, name, img, regie], i) => { if (i >= 10 && i < 15 && !regie) return; const x = m.get(id) || { id, name, img: null, n: 0 }; if (x.k !== k) { x.k = k; x.n++; } if (!x.img && img) x.img = img; m.set(id, x); }));
   return [...m.values()].filter(x => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 40);
 }
 async function kdPeopleList(q = "") {
@@ -17527,8 +17815,8 @@ const GO = {
   stats: () => { state.view = "stats"; },
 };
 const ANL = "beta/anleitung.html";
-const GO_FN = { spiele: () => ksAuf(), ul: () => { state.view = "watch"; state.opts.watchFilter = "ul"; state.opts.wallIn_watch = false; saveOpts(); renderNav(); loadView(true); }, hg: () => openSettings("#secNotify"), aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
-  uni: () => openUniverse(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), ein: () => einAuf(), fmk: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
+const GO_FN = { dx: () => { cardOpt.sort = "deck"; cardOpt.miss = false; state.view = "people"; state.pcards = true; renderNav(); loadView(true); scrollTo({ top: 0 }); }, spiele: () => ksAuf(), ul: () => { state.view = "watch"; state.opts.watchFilter = "ul"; state.opts.wallIn_watch = false; saveOpts(); renderNav(); loadView(true); }, hg: () => openSettings("#secNotify"), aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
+  uni: () => openUniverse(), faden: () => openFaeden(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), ein: () => einAuf(), fmk: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), anim: () => openSettings("#secAnim"), startb: () => openSettings("#secStart"), kidset: () => openSettings("#secKid"), fotoset: () => openSettings("#secFoto"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
@@ -17608,9 +17896,11 @@ function allAtGlanceHTML() {
       R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen"),
       R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
       R("🕸 Personen-Netz", "Reiter 👤", "net"),
+      R("🪢 Filmfäden", "Statistik → unter dem Titel-Universum · Reiter 👤", "faden"),
       R("👣 Wie viele Schritte", "Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt", "hop"),
       R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧪 Extras → 🧫 Experimente", "exp"),
       R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen"),
+      R("📤 Decks weitergeben", "🃏 → 🗂 Decks → eigenes Deck → 📤 · einlesen: 📥 im Regal oder ⚙ → Daten · Kategorien: „+ Kategorie“", "dx"),
       R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten", "cards"),
       R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten"),
       R("🪄 Karten selbst erzeugen", "⚙ → 🧪 Extras → 🛠 Entwickler einschalten, dann Person öffnen", "devset"),
