@@ -18,6 +18,10 @@ module.exports = {
       await ev(() => document.querySelector('#dT-r').click()); await da(() => [...document.querySelectorAll('#dTabs ~ * *')].some(x => x.childElementCount === 0 && /Buchreihe ansehen/.test(x.textContent))); await w(900); await ev(() => document.querySelector('#dTabs').scrollIntoView({ block: 'center' })); await w(500);
       await cap('📖 Vom Reiter Reihe zur Buchreihe'); cut(); await w(1300); await p.locator('#detail :text("Buchreihe ansehen")').first().click(); await w(3200); ende(); await view('discover');
     });
+    await step('radar', async (cut, ende) => {
+      await ev(async () => { for (const id of [27205, 155, 1124, 49026, 64682, 106646, 281957, 640, 1422, 37724, 272]) { const d = await titleDetails('movie', id); seen['movie:' + id] = { ...record(norm(d, 'movie')), rating: 4, seenAt: Date.now() }; } });
+      await ev(async () => { const d = await titleDetails('movie', 577922); openEnsemble('movie:577922', d); }); await da(() => document.querySelectorAll('#ensBody svg g[data-pid]').length > 9); await cap('🎯 Radar: je näher an der Mitte, desto vertrauter'); await w(300); cut(); await w(3800); ende(); await view('discover');
+    });
     await step('raum', async (cut, ende) => {
       await ev(() => { state.opts.pet = 'fuchs' in PETS ? 'fuchs' : 'wolf'; state.opts.roomZeit = 'nacht'; state.opts.roomAlles = true; saveOpts(); GO.raum(); renderNav(); loadView(true); }); await da(() => document.querySelector('.room .pet')); await w(1200);
       await ev(() => scrollTo({ top: document.querySelector('.room').getBoundingClientRect().top + scrollY - 150, behavior: 'instant' })); await cap('🛋 Es schimmert und wackelt, was man antippen kann'); await w(400); cut(); await w(9000); ende(); await view('discover');
