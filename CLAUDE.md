@@ -75,6 +75,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 3. `tools/check.sh` und `tests/run.sh` grün.
 4. Commit auf `main` (Text: `vX.Y: …`), pushen, nach ~1 Minute `version.json` live prüfen.
 5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“).
+6. Hat sich das Aussehen geändert: prüfen, ob README-Bilder (`bilder/readme/`), interaktive Anleitung (`anleitung.html`), `ANLEITUNG.md` und Video-Szenen noch passen. Veraltetes in `BACKLOG.md` eintragen und dem Besitzer sagen.
 
 ## Autonomer Lauf („Lange Schicht“)
 Wenn der Besitzer einen Lauf mit Zeitbudget freigibt (z. B. „2–3 Stunden, Punkte aus BACKLOG“):
