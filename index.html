@@ -1302,6 +1302,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #shTipp { display: flex; align-items: center; gap: 10px; font-size: 14px; } #shTipp[hidden] { display: none; } #shTipp img { height: 46px; } #shTipp span { padding: 8px 12px; border-radius: 14px; background: #fff; color: #1c1a22; font-weight: 600; }
   #shKn { display: flex; flex-wrap: wrap; gap: 8px; } #shKn button { flex: 1 1 28%; min-height: 48px; padding: 6px 10px; border-radius: 14px; font: 600 15px ui-monospace, Menlo, Consolas, monospace; color: #6fffa8; border-color: #2b6a4b; background: #12231b; white-space: nowrap; } #shForm { display: flex; align-items: center; gap: 8px; } #shForm label { color: #6fffa8; font: 700 18px ui-monospace, monospace; } #shIn { flex: 1; min-width: 0; font: 16px ui-monospace, Menlo, Consolas, monospace; background: #101c17; color: #fff; border: 1px solid #2b4a3b; border-radius: 12px; padding: 10px 12px; } #shForm button { width: 48px; height: 44px; padding: 0; font-size: 19px; }
   .room .wurmc { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; } .room .wurmzu { position: absolute; inset: 0; z-index: 5; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 24px; text-align: center; background: #000; color: #cdbfff; font-size: 15px; line-height: 1.4; } .wurmzu b { font-size: 18px; color: #fff; } .wurmzu > * { animation: wurmda .9s 2.2s both; } .wurmzu .kr { font-size: 26px; animation-delay: 1s; } @keyframes wurmda { from { opacity: 0; } }
+  /* v4.73 Schritte mit Filmwelten */
+  .hopw { width: 100%; } .hopw summary { cursor: pointer; padding: 6px 0; font-size: 14px; } .hopw > div { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0 6px; } .hopchain .hp.wl { cursor: default; } #hopFav:has(.hopw[open]) { max-height: none; } .hopchain .hp.wl > * { position: relative; z-index: 1; } .hopchain .hp.wl > i { background: var(--card); font-style: normal; width: 64px; height: 64px; border-radius: 18px; border: 2px dashed var(--accent); display: grid; place-items: center; font-size: 32px; }
   /* v4.73 Abo-Tagebuch */
   #aboDlg .chips { flex-wrap: wrap; margin: 10px 0; } .aboz { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 10px 0; } .aboz.zu { opacity: .86; } .aboh { display: flex; align-items: center; gap: 10px; } .aboh > img, .aboh > i { width: 38px; height: 38px; border-radius: 9px; flex: none; background: var(--line); } .aboh > span { flex: 1; min-width: 0; } .aboh b { display: block; overflow-wrap: anywhere; } .aboh small, .lzr small { color: var(--muted); }
   .abop { display: flex; gap: 5px; margin: 9px 0 2px; } .abop button { padding: 0; border: 0; background: var(--line); border-radius: 5px; width: 34px; height: 51px; overflow: hidden; flex: none; font-size: 10px; } .abop img { width: 100%; height: 100%; object-fit: cover; display: block; } .abop em { align-self: center; font-style: normal; color: var(--muted); font-size: 13px; }
@@ -2642,8 +2644,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="hopDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>👣 Wie viele Schritte?</h2>
-    <div data-ex="graph" data-ii class="help">Zwei Personen oder Titel wählen, die App sucht die kürzeste Verbindung. Name entfallen? Film eingeben, Gesicht antippen.</div>
-    <div class="hoppick"><input id="hopA" type="search" placeholder="Person, Film oder Serie" autocomplete="off"><div class="hopsug" id="hopSugA"></div></div><div class="hopsel" id="hopSelA"></div>
+    <div data-ex="graph" data-ii class="help">Zwei Personen, Titel oder 🌍 Filmwelten wählen, die App sucht die kürzeste Verbindung. Name entfallen? Film eingeben, Gesicht antippen.</div>
+    <div class="hoppick"><input id="hopA" type="search" placeholder="Person, Titel oder Filmwelt" autocomplete="off"><div class="hopsug" id="hopSugA"></div></div><div class="hopsel" id="hopSelA"></div>
     <div class="hoppick"><input id="hopB" type="search" placeholder="… und noch eins" autocomplete="off"><div class="hopsug" id="hopSugB"></div></div><div class="hopsel" id="hopSelB"></div>
     <div class="chips wrap" id="hopFav"></div>
     <label class="tog" data-help="Zählt auch kleine Rollen und Auftritte in einer einzelnen Folge, aber nur bei deinen beiden Titeln oder Personen."><input type="checkbox" id="hopGast"> 🎭 Gastauftritte mitzählen</label>
@@ -9179,8 +9181,21 @@ $("#netWrap").addEventListener("click", e => { if (!e.target.closest("#netPop") 
 const hopSel = { A: null, B: null }, hopTimers = {}, hopRun = { A: 0, B: 0, go: 0 };
 const hopNode = x => { const t = x.media_type || x.type || "person"; return t === "person" ? { k: "p:" + x.id, type: "person", id: x.id, name: x.name, img: x.profile_path || x.img || null, pop: x.popularity || x.pop || 0 }
   : { k: t + ":" + x.id, type: t, id: x.id, title: x.title || x.name, poster: x.poster_path || x.poster || null, year: x.year || (x.release_date || x.first_air_date || "").slice(0, 4), pop: x.popularity || x.pop || 0 }; };
-const hopPic = (n, sz = "w92") => { const p = n.type === "person" ? n.img : n.poster; return p ? `<img src="${IMG}${imgSz(sz)}${esc(p)}" alt="">` : `<i>${n.type === "person" ? noPic(n.id) : n.type === "tv" ? "📺" : "🎬"}</i>`; };
-const hopWhat = n => n.type === "person" ? "Person" : (n.type === "tv" ? "Serie" : "Film") + (n.year ? " · " + n.year : "");
+// 🌍 Filmwelt als Start oder Ziel: alle ihre Titel zählen zusammen als ein Punkt. Eigene Welten aus den Filmfäden-Beispielen, dazu die Filmreihen von TMDB
+const hopWelten = () => FD_BSP.filter(b => b.c || b.k).map((b, i) => ({ k: "w:b" + i, type: "welt", title: b.n, e: b.e, c: b.c || [], ks: b.k || [], pop: 0 }));
+const hopNorm = t => t.toLowerCase().replace(/filmreihe|reihe|collection|universum|saga|[^\p{L}\d]/gu, "");
+async function hopWeltSuche(q) {
+  const n = hopNorm(q); if (n.length < 3) return []; const eig = hopWelten().filter(w => hopNorm(w.title).includes(n)), ids = new Set(eig.flatMap(w => w.c));
+  const r = eig.length > 1 ? [] : ((await tmdb("/search/collection", { query: q, language: LANG, include_adult: false }, true).catch(() => ({}))).results || []).filter(x => !x.adult && x.poster_path && !ids.has(x.id) && hopNorm(x.name).startsWith(n));
+  return [...eig, ...r.map(x => ({ k: "w:c" + x.id, type: "welt", title: x.name.replace(/\s*(Filmreihe|Collection)$/i, ""), poster: x.poster_path, c: [x.id], ks: [], pop: 0 }))].slice(0, 2);
+}
+async function hopWeltTitel(w) {
+  if (w.l) return w.l; const l = await Promise.all([...w.c.map(async id => { if (!collCache.has(id)) collCache.set(id, await tmdb(`/collection/${id}`, { language: LANG })); return (collCache.get(id).parts || []).filter(p => p.release_date).map(p => hopNode({ ...p, media_type: "movie" })); }),
+    pool(w.ks, 6, async k => { const [t, id] = k.split(":"); return hopNode({ ...await titleDetails(t, Number(id)), media_type: t }); })]);
+  return w.l = [...new Map(l.flat().filter(Boolean).map(x => [x.k, x])).values()];
+}
+const hopPic = (n, sz = "w92") => { const p = n.type === "person" ? n.img : n.poster; return p ? `<img src="${IMG}${imgSz(sz)}${esc(p)}" alt="">` : `<i>${n.type === "person" ? noPic(n.id) : n.type === "welt" ? n.e || "🌍" : n.type === "tv" ? "📺" : "🎬"}</i>`; };
+const hopWhat = n => n.type === "person" ? "Person" : n.type === "welt" ? "Filmwelt" : (n.type === "tv" ? "Serie" : "Film") + (n.year ? " · " + n.year : "");
 const hopFound = async q => ((await tmdb("/search/multi", { query: q, language: LANG, include_adult: false }, true)).results || []).filter(x => ["person", "movie", "tv"].includes(x.media_type) && !x.adult);
 // Gesichter eines Films oder einer Serie, die bekanntesten zuerst
 async function hopFaces(el, X, k) {
@@ -9189,26 +9204,28 @@ async function hopFaces(el, X, k) {
 }
 function hopSet(X, n) {
   hopSel[X] = n; hopRun[X]++; clearTimeout(hopTimers[X]); $("#hopSug" + X).innerHTML = ""; const box = $("#hopSel" + X); if (!n) { box.innerHTML = ""; return; }
-  $("#hop" + X).value = n.name || n.title; box.innerHTML = `<div class="hs">${hopPic(n)}<span><b>${esc(n.name || n.title)}</b><small>${hopWhat(n)}</small></span></div>${n.type === "person" ? "" : `<small class="note">Doch lieber eine Person daraus?</small><div class="hopfaces"></div>`}`;
+  $("#hop" + X).value = n.name || n.title; box.innerHTML = `<div class="hs">${hopPic(n)}<span><b>${esc(n.name || n.title)}</b><small>${hopWhat(n)}</small></span></div>${n.type === "person" || n.type === "welt" ? "" : `<small class="note">Doch lieber eine Person daraus?</small><div class="hopfaces"></div>`}`;
   const f = box.querySelector(".hopfaces"); if (f) hopFaces(f, X, n.k);
 }
 function openHop() {
   hopRun.go++; $("#hopOut").innerHTML = ""; $("#hopGast").checked = !!state.opts.hopGast; raiseDlg($("#hopDlg"));
   const favs = Object.values(follows.persons);
   $("#hopFav").innerHTML = favs.length ? `<span class="help">Schnell wählen:</span>` + favs.map(p => `<button class="small" data-hf="${p.id}">${esc(p.name)}</button>`).join("") : "";
+  $("#hopFav").innerHTML += `<details class="hopw"><summary>🌍 Filmwelten verbinden</summary><div>${hopWelten().map(x => `<button class="small" data-hw="${x.k}">${x.e} ${esc(x.title)}</button>`).join("")}</div></details>`;
 }
 ["A", "B"].forEach(X => $("#hop" + X).addEventListener("input", e => {
   const q = e.target.value.trim(); hopSel[X] = null; $("#hopSel" + X).innerHTML = ""; clearTimeout(hopTimers[X]); const run = ++hopRun[X];
   if (q.length < 2) { $("#hopSug" + X).innerHTML = ""; return; }
   hopTimers[X] = setTimeout(async () => {
-    const l = (await hopFound(q).catch(() => [])).slice(0, 6).map(hopNode), box = $("#hopSug" + X); if (run !== hopRun[X]) return;
+    const [wl, fl] = await Promise.all([hopWeltSuche(q), hopFound(q).catch(() => [])]), fn = fl.slice(0, 6).map(hopNode), vorn = wl[0]?.e && hopNorm(wl[0].title) === hopNorm(q) && hopNorm(fn[0]?.title || "") !== hopNorm(q), l = vorn ? [...wl, ...fn] : [...fn.slice(0, 1), ...wl, ...fn.slice(1)], box = $("#hopSug" + X); if (run !== hopRun[X]) return;
     box._l = l; box.innerHTML = l.map((n, i) => `<div data-hs="${X}" data-i="${i}">${hopPic(n)}<span>${esc(n.name || n.title)}<small>${hopWhat(n)}</small></span></div>`).join("");
-    let c = 0; l.forEach((n, i) => { if (n.type === "person" || c++ >= 3) return; const f = document.createElement("p"); f.className = "hopfaces"; box.querySelector(`[data-i="${i}"]`).after(f); hopFaces(f, X, n.k); });
+    let c = 0; l.forEach((n, i) => { if (n.type === "person" || n.type === "welt" || c++ >= 3) return; const f = document.createElement("p"); f.className = "hopfaces"; box.querySelector(`[data-i="${i}"]`).after(f); hopFaces(f, X, n.k); });
   }, 350);
 }));
 $("#hopDlg").addEventListener("click", e => {
   const c = e.target.closest("[data-hc]"); if (c) { hopSet(c.dataset.hc, hopNode({ id: Number(c.dataset.id), name: c.dataset.name, img: c.dataset.img })); buzz(6); return; }
   const s = e.target.closest("[data-hs]"); if (s) { const X = s.dataset.hs, n = $("#hopSug" + X)._l?.[Number(s.dataset.i)]; if (n) hopSet(X, n); return; }
+  const we = e.target.closest("[data-hw]"); if (we) { hopSet(hopSel.A ? "B" : "A", hopWelten().find(x => x.k === we.dataset.hw)); buzz(6); return; }
   const f = e.target.closest("[data-hf]"); if (f) { hopSet(hopSel.A ? "B" : "A", hopNode({ ...follows.persons[f.dataset.hf], type: "person" })); return; }
   const ff = e.target.closest("[data-hopf]"); if (ff) { const i = +ff.dataset.hopf, w = $("#hopOut")._w, [a, b] = w[i].type === "person" ? [w[i], w[i + 1]] : [w[i + 1], w[i]]; pepZeig(b.k, a.name, b.title, (w.rolle[i].cid || []).filter(Boolean)); return; }
   const hp = e.target.closest("[data-hpid]"); if (hp) { openPerson(Number(hp.dataset.hpid), true); return; }
@@ -9218,6 +9235,7 @@ $("#hopGast").addEventListener("change", e => { state.opts.hopGast = e.target.ch
 async function hopResolve(X) {
   if (hopSel[X]) return hopSel[X];
   const q = $("#hop" + X).value.trim(); if (!q) return null;
+  const we = hopWelten().find(x => hopNorm(x.title) === hopNorm(q)); if (we) { hopSet(X, we); return we; }
   const l = await hopFound(q), n = l.find(x => (x.name || x.title || "").toLowerCase() === q.toLowerCase()) || l[0]; if (!n) return null; hopSet(X, hopNode(n)); return hopSel[X];
 }
 // Nachbarn: Person → ihre Filme & Serien, Film/Serie → Besetzung und Regie. Weiter gesucht wird nur über die bekanntesten
@@ -9230,6 +9248,8 @@ async function hopNext(n, end, gast) {
 // Von beiden Seiten gleichzeitig suchen, bis sich die Kreise treffen (höchstens 6 Kanten = 3 Schritte)
 async function hopFind(A, B, say = () => {}, gast = !!state.opts.hopGast) {
   const S = [A, B].map(n => ({ seen: new Map([[n.k, { n, d: 0, from: null }]]), edge: [n], d: 0 }));
+  for (const [i, n] of [A, B].entries()) if (n.type === "welt") { const l = await hopWeltTitel(n); S[i].edge = l; l.forEach(x => S[i].seen.set(x.k, { n: x, d: 0, from: n.k })); }
+  { const [a, b] = S, k = [...a.seen.keys()].find(k => k[0] !== "w" && b.seen.has(k)); if (k) return Object.assign([...(a.seen.get(k).from ? [A] : []), a.seen.get(k).n, ...(b.seen.get(k).from ? [B] : [])], { rolle: [] }); }
   while (S[0].d + S[1].d < 6) {
     const i = S[0].d <= S[1].d ? 0 : 1, me = S[i], ot = S[1 - i], next = []; if (!me.edge.length) return null;
     say(me.d + ot.d); const cut = me.edge[0].type === "person" ? 30 : 25, l = [...me.edge].sort((a, b) => b.pop - a.pop).slice(0, cut), res = []; await pool(l.map((n, j) => [n, j]), 10, async ([n, j]) => { res[j] = await hopNext(n, !me.d, gast); });
@@ -9243,14 +9263,15 @@ $("#hopGo").addEventListener("click", async () => {
   const out = $("#hopOut"), run = ++hopRun.go, say = t => { if (run === hopRun.go) out.innerHTML = `<div class='help'>${t}</div>`; }; $("#hopSugA").innerHTML = ""; $("#hopSugB").innerHTML = "";
   try {
     const A = await hopResolve("A"), B = await hopResolve("B"); if (run !== hopRun.go) return;
-    if (!A || !B) { say("Bitte oben zwei Personen, Filme oder Serien wählen."); return; }
-    if (A.k === B.k) { out.innerHTML = `<div class='hopres'>0 Schritte – das ist ${A.type === "person" ? "dieselbe Person" : "derselbe Titel"} 😄</div>`; return; }
+    if (!A || !B) { say("Bitte oben zwei Personen, Titel oder Filmwelten wählen."); return; }
+    if (A.k === B.k) { out.innerHTML = `<div class='hopres'>0 Schritte – das ist ${A.type === "person" ? "dieselbe Person" : A.type === "welt" ? "dieselbe Filmwelt" : "derselbe Titel"} 😄</div>`; return; }
     const path = await hopFind(A, B, d => say(d < 2 ? "Suche Verbindung … 🎬" : d < 4 ? "Nichts direkt gemeinsam – suche über Kollegen …" : "Noch weiter weg – prüfe die Kollegen der Kollegen …")); if (run !== hopRun.go) return;
     if (!path) { out.innerHTML = `<div class='hopres'>Mehr als 3 Schritte 🌌</div><div class='help' style='text-align:center'>Die beiden bewegen sich in ganz anderen Welten.${state.opts.hopGast ? "" : " Oder jemand hatte nur einen Gastauftritt."}</div>`; return; }
-    const steps = Math.floor((path.length - 1) / 2), last = path.length - 1;
+    const steps = Math.floor((path.filter(x => x.type !== "welt").length - 1) / 2), last = path.length - 1;
     const folgen = i => { const a = path[i], b = path[i + 1], [x, y] = a?.type === "person" ? [a, b] : [b, a], n = path.rolle?.[i]?.eps; return y?.type === "tv" && x?.type === "person" && n ? `<button class="hopf" data-hopf="${i}">in ${plural(n, "Folge", "Folgen")} ›</button>` : ""; };
     out._w = path; out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `👣 ${steps} Schritte`}</div><div class="hopchain" style="--hd:${(last * .25 + .4).toFixed(2)}s">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
       if (x.type === "person") return `<div class="hp"${dl} data-hpid="${x.id}"><div class="ph" style="background-image:url('${x.img ? IMG + imgSz("w185") + esc(x.img) : ""}')">${x.img ? "" : noPic(x.id)}</div><b>${esc(x.name)}</b></div>`;
+      if (x.type === "welt") return `<div class="hp tt wl"${dl}>${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>Filmwelt</small></div>`;
       if (end) return `${i ? `<div class="ha"${dl}><i class="pf">↓</i>${folgen(i - 1)}</div>` : ""}<div class="hp tt"${dl} data-htk="${esc(x.k)}">${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>${hopWhat(x)}</small></div>${i ? "" : `<div class="ha"${dl}><i class="pf">↓</i>${folgen(0)}</div>`}`;
       const v = folgen(i - 1), h = folgen(i), z = t => t ? `<div class="ha"${dl}>${t}</div>` : "";
       return z(v) + `<div class="ht"${dl} data-htk="${esc(x.k)}"><i class="pf">↓</i> ${x.poster ? hopPic(x) : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> <i class="pf">↓</i></div>` + z(h); }).join("")}</div>`;
@@ -17703,7 +17724,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.73": ["📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
+  "4.73": ["👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
+           "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
            "📼 Wann lief was? Für Gemerktes und Angefangenes, im Abo-Tagebuch",
            "🪢 Filmfäden: „Andere Leute“ mischt jetzt wirklich, „Ganz neu“ tauscht alle sechs",
            "🧵 Entdeckungspfad: Lange drücken öffnet auch Merkmale, Reihen und Studios. Die Namen verdecken sich nicht mehr",
@@ -18841,7 +18863,7 @@ function allAtGlanceHTML() {
       R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
       R("🕸 Personen-Netz", "Reiter 👤", "net"),
       R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤. Gesicht antippen: austauschen (mit Suche) oder passende Leute dazu holen. „Andere Leute“ mischt, „Ganz neu“ tauscht alle sechs. 🎬 Beispiele wie Star Wars, eigene Bilder merken, auch Titel deiner Dienste", "faden"),
-      R("👣 Wie viele Schritte", "🎲 oben oder Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt, auf Wunsch mit Gastauftritten", "hop"),
+      R("👣 Wie viele Schritte", "🎲 oben oder Reiter 👤 – zwei Personen, Titel oder 🌍 Filmwelten (Marvel, Star Wars …), auch gemischt, auf Wunsch mit Gastauftritten", "hop"),
       R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 👆 Bedienung → 🎲 Würfel-Menü", "exp"),
       R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen"),
       R("📤 Decks weitergeben", "🃏 → 🗂 Decks → eigenes Deck → 📤 · einlesen: 📥 im Regal oder ⚙ → Daten · Kategorien: „+ Kategorie“", "dx"),
