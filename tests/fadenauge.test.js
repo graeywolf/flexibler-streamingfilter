@@ -1,0 +1,25 @@
+// 🪢 Filmfäden: Auge am Poster, offen = gesehen, antippen wechselt
+const { start, check, finish, OUT } = require('./lib'), path = require('path');
+(async () => {
+  const { browser, page: p, errors } = await start({}), w = t => p.waitForTimeout(t), ev = (f, a) => p.evaluate(f, a), shot = n => p.screenshot({ path: path.join(OUT, `fadenauge-${n}.png`) });
+  const warte = (f, a, t = 40000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false), auf = k => ev(k => $(`[data-fda="${k}"]`)?.classList.contains('on'), k);
+  await p.setViewportSize({ width: 360, height: 740 });
+  await ev(async () => { seen = {}; watch = {}; for (const id of [11, 1891]) { const d = await titleDetails('movie', id); seen['movie:' + id] = { ...record(norm(d, 'movie')), ...statsInfo('movie', d), rating: 4, seenAt: Date.now() }; } watch['movie:1892'] = { ...record(norm(await titleDetails('movie', 1892), 'movie')), added: 1 }; saveSeen(); saveWatch(); await openFaeden(); fdZeigBsp(FD_BSP[0]); });
+  check('Star Wars da', await warte(() => FD.bsp?.n === 'Star Wars' && FD.rows.length > 5)); await w(1200);
+  check('jedes Poster hat ein Auge, offen nur bei Gesehenen', await ev(() => $$('.fda').length === FD.rows.length && FD.rows.every(o => $(`[data-fda="${o.k}"]`).classList.contains('on') === !!seen[o.k]) && $$('.fda.on').length === 2), await ev(() => $$('.fda').length)); await shot('vorher');
+  check('Auge sitzt in der Ecke, nichts ragt links raus', await ev(() => $$('.fdr').every(r => { const a = r.querySelector('.fda').getBoundingClientRect(), b = r.querySelector('.fdp').getBoundingClientRect(); return a.left >= 0 && a.right < b.left + b.width * .45 && a.bottom < b.top + 24; })));
+  const n = await ev(() => FD.rows.length), sc = await ev(() => $('#fdSc').scrollTop); await p.locator('[data-fda="movie:1892"]').scrollIntoViewIfNeeded(); await p.click('[data-fda="movie:1892"]'); await w(200);
+  check('zu → offen, als gesehen ohne Datum', await auf('movie:1892') && await ev(() => seen['movie:1892']?.late === 1 && seen['movie:1892'].seenAt === 0 && !watch['movie:1892'] && !!JSON.parse(localStorage.su_seen)['movie:1892']));
+  check('nur das Auge reagiert, Bild bleibt stehen', await ev(n => !FD.sel && FD.rows.length === n && !$('#detail').open, n), 'Höhe vorher ' + sc); await w(700); await shot('nachher');
+  await ev(() => $('#toast').click()); await w(300); check('↶ macht es wieder zu, Merkliste zurück', await auf('movie:1892') === false && await ev(() => !!watch['movie:1892'] && !seen['movie:1892']));
+  await p.click('[data-fda="movie:11"]'); await w(200); check('offen → zu', await auf('movie:11') === false && await ev(() => !seen['movie:11'])); await ev(() => $('#toast').click()); await w(300); check('↶ holt Sterne und Datum zurück', await auf('movie:11') && await ev(() => seen['movie:11'].rating === 4 && seen['movie:11'].seenAt > 1e11));
+  await p.click('.fdp[data-fdk="movie:11"]'); await w(300); check('Poster antippen wählt weiter den Titel', await ev(() => FD.sel?.k === 'movie:11'));
+  // eigene Fäden, nur Gesehene: der Titel bleibt stehen
+  await ev(async () => { for (const id of [155, 27205, 1124, 272, 49026, 157336]) { const d = await titleDetails('movie', id); seen['movie:' + id] = { ...record(norm(d, 'movie')), ...statsInfo('movie', d), rating: 4, seenAt: Date.now() - id }; } saveSeen(); await openFaeden(); }); await warte(() => !FD.bsp && FD.rows.length > 3); await ev(() => $('[data-fd="titel"]').click()); await ev(() => $('[data-fdwas="seen"]').click()); await w(700);
+  const k = await ev(() => FD.rows[0].k), tipp = k => ev(k => $(`[data-fda="${k}"]`).click(), k); await tipp(k); await w(900); check('nur Gesehene: zugemachter Titel verschwindet nicht', await auf(k) === false, k); await tipp(k); await w(300); check('und geht wieder auf', await auf(k));
+  await ev(() => $('[data-fd="weg"]').click()); await w(900); await tipp(k); await w(1000); check('„Mein Weg“: rückt zu „Noch vor dir“', await ev(k => FD.rows.at(-1).k === k && /Noch vor dir/.test($('#fdW').innerText), k)); await shot('weg');
+  await ev(() => $('[data-fd="titel"]').click()); await w(200); await ev(() => $('[data-fdwas="alle"]').click()); await warte(() => FD.was === 'alle' && FD.rows.some(o => o.neu && !o.zu)); await w(300); const a = await ev(() => FD.rows.find(o => o.neu && !o.zu).k); await tipp(a); await w(300); await ev(async () => { await fdSetz(FD.list); }); check('fremder Titel: gesehen und noch da nach dem Neuladen', await auf(a), a);
+  await ev(k => { const [t, id] = k.split(':'); openDetail(t, +id); }, a); await warte(() => $('#detail').open && $('#detailBody .dacts')); await ev(k => unsee(k, 'weg'), a); await p.goBack(); check('im Titel-Fenster geändert: Auge zieht nach', await warte(k => !$('#detail').open && !$(`[data-fda="${k}"]`)?.classList.contains('on'), a, 8000));
+  check('kein seitliches Scrollen', await ev(() => ['#fdDlg', '#fdSc'].every(s => $(s).scrollWidth <= $(s).clientWidth + 1)));
+  await browser.close(); finish(errors);
+})().catch(e => { console.error(e.message); process.exit(1); });
