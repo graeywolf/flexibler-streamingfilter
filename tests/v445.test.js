@@ -3,7 +3,7 @@ const { start, check, finish, OUT } = require('./lib'); const path = require('pa
 (async () => {
   const { browser, page, errors } = await start({}), w = ms => page.waitForTimeout(ms), ev = (f, a) => page.evaluate(f, a), shot = n => page.screenshot({ path: path.join(OUT, `v445-${n}.png`) });
   const zaehl = []; page.on('request', r => { if (/keywords|\/lists|sparql|omdbapi/.test(r.url()) && r.method() !== 'OPTIONS') zaehl.push(r.url()); });
-  const auf = async (t, id) => { await ev(() => $$('dialog[open]').forEach(d => d.close())); await ev(([t, id]) => openDetail(t, id), [t, id]); await page.waitForFunction(k => detailKey === k && $('#dFeat'), t + ':' + id, { timeout: 20000 }); await w(500); };
+  const auf = async (t, id) => { await ev(() => $$('dialog[open]').forEach(d => d.close())); await ev(([t, id]) => openDetail(t, id), [t, id]); await page.waitForFunction(k => detailKey === k && $('#dFeat'), t + ':' + id, { timeout: 20000 }); await ev(() => dTabAuf($('#dFeat'))); await w(500); };
   const klapp = async () => { await page.click('#dFeat > summary'); await page.waitForFunction(() => { const c = ftCache.get(detailKey); return c && c.kw && c.wd; }, null, { timeout: 90000 }); await w(200); };
   const fertig = () => page.waitForFunction(() => FT.st && FT.st !== 'Suche …', null, { timeout: 90000 }), sicht = s => ev(s => $(s).scrollIntoView({ block: 'start' }), s), breit = () => ev(() => { const d = $('#detail .dlg') || $('#detail'); return d.scrollWidth <= d.clientWidth + 1; });
   // Film

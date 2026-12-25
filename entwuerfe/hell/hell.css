@@ -1,0 +1,82 @@
+/* Helles Design – Entwurf zu 4.62. Wirkt nur unter :root[data-thema="hell"], Dunkel bleibt unverändert.
+   --akz = kräftige Akzentfarbe als Fläche (kommt aus applyAccent), --accent = abgedunkelt für Schrift und Linien. */
+
+/* 1. Grundfarben */
+:root[data-thema="hell"] {
+  color-scheme: light;
+  --bg: #f3eee4; --card: #fdfaf4; --line: #d9d0c0; --text: #2a2620; --muted: #696154;
+  --good: #1f7443; --bad: #b8322f; --warn: #855800; --star: #b57100;
+  --akz: #4fb3ff; --accent: color-mix(in oklab, var(--akz) 48%, #10203a) !important;
+  --rund: #fdfaf4e8; --rundl: #cfc4b0;   /* runde Zurück- und Blätterknöpfe */
+  --fl: #ebe4d6; --fl2: #e0d7c6; --chip: #ebe4d6;   /* Flächen, die im Dunkeln fest eingetragen sind */
+  --schatten: 0 8px 28px #4a3b2433;
+}
+/* 2. Dunkle Inseln: hier gelten wieder die dunklen Farben, samt Akzent */
+:root[data-thema="hell"] :is(#spaceDlg, #strmDlg, #packDlg, #gladeDlg, #hubDlg, #storyDlg, #ztDlg, #cardDlg, #gallery, dialog.kino, .achbig, .room, .compass, .fgrid, .poster, .hero, .studio, .stp, .decide button, .storybtn:not(#stats *), .packbtn, .ccard:not(.miss), .cface, #gangBox, #mrRow button, #demoBar, .book, .bkc, .wp, .kdh, #devHud, .cscene, .pkp, .pkm, .flyp, .lte, .optpick button, .halt) {
+  color-scheme: dark;
+  --bg: #121419; --card: #1c1f27; --line: #2c303b; --text: #e8e9ed; --muted: #9aa0ad;
+  --good: #5bd28a; --bad: #ff6b6b; --warn: #f2c14e; --star: #ffcc4d; --accent: var(--akz) !important;
+  --fl: #20242d; --fl2: #2a303d; --chip: #232833; --rund: #121419cc; --rundl: #ffffff47; color: var(--text);
+}
+/* 3. Akzent als Fläche: kräftige Farbe, dunkle Schrift */
+:root[data-thema="hell"] :is(button.on, .filters.frow .tog:has(input:checked), #updBar, .ep.w, .collitem .cnum, .dacts .tr, #searchClose, #lsX, #numMenu .nmr button.on, .toTop, .fxst .segs button.on, .hsegs button.on, .smode .segs button.on, .keylink, .ztbl, #zuTiteln, .subtabs button.on, .qast.on, .tglide):not(.inc, .exc, .rak) { background-color: var(--akz); border-color: color-mix(in oklab, var(--akz) 78%, #3a2c10); color: #14171c; }
+:root[data-thema="hell"] .fx-glide .tabs.gl button.on, :root[data-thema="hell"].fx-glide .tabs.gl button.on { background: transparent; border-color: transparent; }
+:root[data-thema="hell"] :is(.pstb.on > span, #grid > .card.msel .poster)::after { background: var(--akz); }
+:root[data-thema="hell"] :is(.provbar button.p-inc i, .kds.on::after, .fpgrid .vw.got::after) { background: #5bd28a; }
+/* 4. Fest eingetragene dunkle Flächen */
+:root[data-thema="hell"] :is(#fskMenu, #tileMenu, #rateMenu, #numMenu, .fsk) { background: var(--card); border-color: var(--line); box-shadow: var(--schatten); }
+:root[data-thema="hell"] :is(.person .ph, .phead .ph, .nxp, i.hm, .netpop .pt img, .netpop .pt .ph, .hopchain .hp .ph, .calgrid .day .dots i, .callist .ce img, .callist .ce .ph, .sprow i.noimg, .kdask, .kdp img, .kdp i, .kdr img, .pall .pi img, .pall .pi .pe, #whoBody .wface img, #whoBody .wface .wph, #whoBody .wname img, #whoBody .wname .wph, .vwp, .alp, .kf-drop, .kf-hit, .spurl i, .gapt img, .gapt .noimg, .notel.has, #noteQ, .rcp, .swi, .swl img, .swl .noimg, .dks i, .cqp, .cpl i, .hopfaces img, .hopfaces i, .hand .hph, .hand .hpo button, #omNote, .lor .p, .mkn input, .mkg i, .ampth button.on, .pepl img, .pepl u, .cepl .er .tr, .cgoal .bar, .qai img, .qai .noimg, .cdot, .dc .dp, .duelwin .dp, .epc.lx) { background-color: var(--fl); }
+:root[data-thema="hell"] :is(.dks i, .mkn input) { border-color: var(--line); }
+:root[data-thema="hell"] :is(#whoBody .wc, .cqsk) { background: #6b54281a; }
+:root[data-thema="hell"] :is(#bkNag, #stNag, #selBar, .lsi, .spur, #spur) { background: var(--card); box-shadow: var(--schatten); }
+:root[data-thema="hell"] :is(#toast, #toast.at::after) { background: #fffdf8; }
+:root[data-thema="hell"] #toast { box-shadow: 0 6px 26px #4a3b2447, 0 0 0 1px var(--line); }
+:root[data-thema="hell"].fx-msg #toast.runs::before { background: #ece3d0; }
+:root[data-thema="hell"] :is(#toast.brot, #toast.at.b-suess) { color: #2b2013; }
+:root[data-thema="hell"] #toast.at.b-leucht, :root[data-thema="hell"] #toast.at.b-leucht::after { background: #fffdf8; }
+:root[data-thema="hell"] :is(.skel .sp, .skel .sm i) { background-image: linear-gradient(100deg, #e6dece 30%, #f6f0e4 50%, #e6dece 70%); }
+:root[data-thema="hell"] :is(.dskel i, .detail .ratings > span.rsk) { background-image: linear-gradient(90deg, #6b542814 25%, #6b542829 50%, #6b542814 75%); }
+:root[data-thema="hell"] .card.lazyt .poster { background-color: #ddd4c3; }
+:root[data-thema="hell"]:is(.fx-sw) :is(#settings .tog input[type=checkbox], label.tog input[type=checkbox]):not(:checked) { background-color: #b9ae9a; }
+:root[data-thema="hell"] i.hm.l1 { background: #bcdcf2; } :root[data-thema="hell"] i.hm.l2 { background: #7dbde8; }
+:root[data-thema="hell"] .kdp.on { background: #dcefe0; } :root[data-thema="hell"] .kdsta.on { background: #f6e7bd; }
+:root[data-thema="hell"] html.ohneNetz body::after, :root[data-thema="hell"].ohneNetz body::after { background: #f6e7bd; color: #5c4200; }
+/* 5. Schrift, die fest hell oder leuchtend eingetragen ist */
+:root[data-thema="hell"] :is(.nohit, #bkOldGo, .keymsg.bad, .nokeyc i, #dangerDlg h2, .stt.cxl, .mon .cst small.dn, #whoBody .wc.sum i, .bech.b0 i, .fwt.hot) { color: var(--bad); }
+:root[data-thema="hell"] :is(.fint, .keymsg.good, .stz .ja, .bech.b1 i, .mon .cst small.up, #whoBody .wc.sum b, .qai .qprov.mine) { color: var(--good); }
+:root[data-thema="hell"] :is(.stt.end, .bech.b2 i, .ulz .uls, .ftl button.stn b::before, .rk.r3:not(#cardDlg *, .achbig *), .cstat .cst .r3 b, .cl.dev.gold span:last-child::before) { color: var(--warn); }
+:root[data-thema="hell"] .stt.run:not(#cardDlg *, .achbig *) { color: #0a6d7a; }
+:root[data-thema="hell"] :is(.notel.has, .notec, .cbio, .rk.r2, .cstat .cst .r2 b):not(#cardDlg *, .achbig *) { color: #575e6b; }
+:root[data-thema="hell"] :is(.rk.r1, .cstat .cst .r1 b):not(#cardDlg *, .achbig *) { color: #95521c; } :root[data-thema="hell"] .rk.ho:not(#cardDlg *, .achbig *) { color: #7a3fb0; }
+/* 6. Titel-Fenster: helle Tönung aus dem Poster, Akzent abgedunkelt */
+:root[data-thema="hell"] #detail.pc { --accent: color-mix(in oklab, var(--pc) 52%, #1c1a22) !important; --akz: var(--pc) !important; }
+:root[data-thema="hell"] #detail.pc .dlg { background: linear-gradient(180deg, color-mix(in oklab, var(--pc) 24%, var(--card)) 0, color-mix(in oklab, var(--pc) 8%, var(--card)) 420px, var(--card) 800px); }
+/* Farbiger Akzent bleibt sattfarben, wo der Browser es kann */
+@supports (color: oklch(from red l c h)) {
+  :root[data-thema="hell"] { --accent: oklch(from var(--akz) .49 min(c, .125) h) !important; }
+  :root[data-thema="hell"] #detail.pc { --accent: oklch(from var(--pc) .45 min(c, .115) h) !important; }
+  :root[data-thema="hell"] :is(.fx-gtext .lx.gen span, .fx-dgen .sub .dg) { color: oklch(from var(--gc) .48 min(c, .14) h); }
+  :root[data-thema="hell"]:is(.fx-gtext, .fx-dgen) :is(.lx.gen span, .sub .dg) { color: oklch(from var(--gc) .48 min(c, .14) h); }
+  :root[data-thema="hell"] .poster .lx.gen span { color: color-mix(in srgb, var(--gc) 82%, #fff); }
+}
+/* 7. Kanten statt Leuchten */
+:root[data-thema="hell"] dialog { box-shadow: 0 18px 60px #3a2c1840; }
+:root[data-thema="hell"] dialog::backdrop { background: #3a30207a; }
+/* 8. Einzelne Stellen */
+:root[data-thema="hell"] :is(.dback, .dnav button) { background: var(--rund); border-color: var(--rundl); }
+:root[data-thema="hell"] :is(.hero .dback, .hero .dnav button) { color: #2a2620; }
+:root[data-thema="hell"] #toast { color-scheme: light; --card: #fdfaf4; --line: #d9d0c0; --text: #2a2620; --muted: #696154; --good: #1f7443; --star: #b57100; --accent: color-mix(in oklab, var(--akz) 48%, #10203a) !important; color: var(--text); }
+@supports (color: oklch(from red l c h)) { :root[data-thema="hell"] #toast { --accent: oklch(from var(--akz) .49 min(c, .125) h) !important; } }
+:root[data-thema="hell"] :is(.stars span:not(.f), #grid .meta .stars span:not(.f)) { color: #c9bda7; }
+:root[data-thema="hell"] .ccard.miss { opacity: 1; background: #ece5d8; border-color: #cdc2ae; }
+:root[data-thema="hell"] .ccard.miss .cim { background: repeating-linear-gradient(45deg, #e2d9c8 0 8px, #dad0bd 8px 16px); color: #8b806d; }
+:root[data-thema="hell"] .wmap g.wl0 { fill: #d5cbb8; } :root[data-thema="hell"] .wmap g.wl1 { fill: #8fc1e6; } :root[data-thema="hell"] .wmap g.wl2 { fill: #4f9bd4; } :root[data-thema="hell"] .wmap g.wl3 { fill: #2473b3; } :root[data-thema="hell"] .wmap g.wl4 { fill: #124a7e; } :root[data-thema="hell"] .wmap g.an { fill: #e08a00; }
+:root[data-thema="hell"] #whoBody .wc.on { color: var(--text); text-shadow: none; background: color-mix(in oklab, var(--akz) calc(20% + var(--a) * 55%), var(--card)); }
+:root[data-thema="hell"] svg.epcurve :is(.epline, .epsep, .cgrid) { stroke: #6b542838; } :root[data-thema="hell"] svg.epcurve circle:is(.epseen, .sel), :root[data-thema="hell"] circle.csel { stroke: #2a2620; }
+:root[data-thema="hell"] .cax { color: #fff; text-shadow: 0 1px 3px #000a; }
+:root[data-thema="hell"] .mrk { background: #ece4f3; color: #2f2440; } :root[data-thema="hell"] .mrk small, :root[data-thema="hell"] .mrt small { color: #665a7a; } :root[data-thema="hell"] .mrk.on { background: #cdbbea; color: #2f2440; } :root[data-thema="hell"] .mrk.on small { color: #4c3f63; } :root[data-thema="hell"] #mrP { background: #e2d6f1; box-shadow: 0 -4px 20px #4a3b2426; }
+:root[data-thema="hell"] :is(.dskel i) { background-color: #ece5d8; }
+:root[data-thema="hell"] :is(.hbar .fill, .cols .c .bar, .progbar div) { background-color: color-mix(in oklab, var(--akz) 72%, var(--accent)); }
+:root[data-thema="hell"] #dStaf .notel { opacity: 1; }
+/* Uhr im Zufall: Zifferblatt ist als SVG mit festen Farben gezeichnet, CSS geht vor */
+:root[data-thema="hell"] #rndUhr circle[fill="#2f3543"] { fill: #cfc4b0; } :root[data-thema="hell"] #rndUhr circle[fill="#191c25"] { fill: #fbf3e2; } :root[data-thema="hell"] #rndUhr path[stroke="#fff9"] { stroke: #2a262099; }

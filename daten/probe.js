@@ -95,6 +95,17 @@
   if (typeof window === "undefined") { globalThis.PROBE = { F, S, DIENST, LEUTE }; return; }
   window.PROBE_ST = STUD.map((_, i) => ({ kind: "company", id: CID(i), name: STUD[i], logo: null }));
   window.PROBE_IMG = document.currentScript.src.replace(/probe\.js.*$/, "probe.svg#"); window.PROBE_T = [["tv", SID(0), S[0][0], S[0][4]], ["tv", SID(3), S[3][0], S[3][4]], ["tv", SID(9), S[9][0], S[9][4]], ["movie", FID(0), F[0][0], F[0][4]], ["movie", FID(7), F[7][0], F[7][4]], ["movie", FID(15), F[15][0], F[15][4]]];
+  // 🌱 Umschauen mit Leben: etwas Gesehenes, Gemerktes und zwei laufende Serien, damit Statistik, Universum, Duell und Rad gleich etwas zeigen.
+  // Nur im eigenen Fenster: Die Übungen in anleitung.html (Rahmen) fangen weiter leer an. localStorage ist hier der Ersatz aus index.html, er vergisst alles beim Beenden
+  if (window === window.top) {
+    const t = (type, i) => T.find(x => x.type === type && x.i === i), k = x => x.type + ":" + x.id, rec = x => ({ type: x.type, id: x.id, title: x.x[0], year: String(x.x[4]), poster: x.r.poster_path }), S0 = {}, W0 = {}, P0 = {}, D0 = [], j = (n, v) => localStorage.setItem(n, JSON.stringify(v));
+    [["movie", 7, 5, 3], ["movie", 2, 4, 9], ["tv", 5, 4.5, 16], ["movie", 15, 4, 24], ["movie", 6, 3.5, 33], ["movie", 10, 4.5, 47], ["tv", 7, 4, 60], ["movie", 16, 3, 82], ["movie", 21, 5, 118], ["movie", 4, 4, 160]].forEach(([y, i, rating, vor]) => { const x = t(y, i), at = jetzt - vor * TAG; S0[k(x)] = { ...rec(x), seenAt: at, rating }; D0.push({ t: at, k: k(x) }); });
+    [["movie", 0, 2], ["tv", 0, 5], ["movie", 5, 8], ["tv", 3, 12], ["movie", 11, 19], ["movie", 18, 26]].forEach(([y, i, vor]) => { const x = t(y, i); W0[k(x)] = { ...rec(x), added: jetzt - vor * TAG, lastMine: x.x[9].filter(d => [8, 9, 337, 350].includes(d)) }; });
+    const folgen = n => Array.from({ length: n }, (_, e) => e + 1), lauf = (i, eps, start) => { const x = t("tv", i), l = voll(x).last_episode_to_air; P0[k(x)] = { ...rec(x), eps, started: jetzt - start * TAG, knownLast: l.season_number + ":" + l.episode_number }; };
+    lauf(0, { 1: folgen(8), 2: folgen(5) }, 70); lauf(3, { 1: folgen(4) }, 20); lauf(5, { 1: folgen(8) }, 30); lauf(7, { 1: folgen(6) }, 75);
+    [[0, 2, 3, 13], [0, 2, 4, 6], [0, 2, 5, 1], [3, 1, 3, 11], [3, 1, 4, 4]].forEach(([i, s, e, vor]) => D0.push({ t: jetzt - vor * TAG, k: k(t("tv", i)), s, e }));
+    j("su_seen", S0); j("su_watch", W0); j("su_progress", P0); j("su_diary", D0.sort((a, b) => a.t - b.t));
+  }
   // Nichts verlässt das Gerät: TMDB beantwortet die Beispiel-Welt, alle anderen fremden Adressen bekommen eine leere Antwort
   const echt = window.fetch.bind(window), J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
   // 🕰 Zeitstrahl der Beispiel-Welt: in welchem Jahr die erfundenen Titel spielen

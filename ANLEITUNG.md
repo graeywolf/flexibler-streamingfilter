@@ -58,13 +58,14 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | „Alles gesehen?“ | Beim Markieren einer Serie als gesehen: alle erschienenen Folgen abhaken (zählen nicht im Tagebuch als heute geschaut). Abschaltbar: ⚙ → 👁 Gesehen & Fortschritt |
 | 🔍 neben Alle/Filme/Serien | In Merkliste und Gesehen: sucht nur in dieser Liste |
 | ✕ | Neben der Suche: Suche löschen. Mehrere Titel bearbeiten: Titel lange drücken → ☑ Mehrere auswählen, weitere antippen. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. ✕ unten beendet die Auswahl |
+| 🗂 Reiter im Titel | Unter den Diensten: 🧭 Entdecken, 📚 Reihe (bei Serien 📺 Staffeln), 🏷 Inhalt, ℹ️ Mehr. Dein Reiter wird für Filme und Serien getrennt gemerkt, angefangene Serien starten bei Staffeln |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
 | 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt Titel links und die Leiste rechts |
-| 🎵 Soundtrack | Im Titel-Fenster aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
+| 🎵 Soundtrack | Im Titel-Fenster unter 🏷 Inhalt aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
 | 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
 | 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
 | 🎓 Üben | `anleitung.html`: die App mit Beispieldaten ausprobieren, eigene Daten bleiben unberührt. Fünf Anlässe, geht auch ohne Schlüssel |
-| 👀 Umschauen | Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, ohne Schlüssel |
+| 👀 Umschauen | Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, ohne Schlüssel. Etwas ist schon gesehen, gemerkt und angefangen, damit auch Statistik, Duell und Universum etwas zeigen |
 | ⌨ Tastatur | Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt |
 | 🏖 Urlaub | ⚙ → 📺 Dienste & Inhalte → Urlaubsmodus: Land wählen, dann steht in jedem Titel, ob er dort läuft |
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
@@ -72,17 +73,17 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🆓 | Gratis-Dienste & Mediatheken als ein Knopf in der Leiste. Auswahl: ⚙ → Meine Dienste ganz oben |
 | 📈 Bewertung | Karriere-Kurve: farbigen Knopf über der Kurve antippen = TMDB → IMDb → 🍅 Rotten Tomatoes (gilt für alle); lange auf die Kurve drücken = Auswahl |
 | 👀 Bekannte Gesichter | Sammelkarten-Sortierung: wen du am längsten auf dem Bildschirm hattest |
-| 🌠 Universum | Im Titel-Fenster: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
+| 🌠 Universum | Im Titel-Fenster unter 🧭 Entdecken: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
 | 🛡 Inhalts-Ampel | Gesicht unter den Knöpfen im Titel-Fenster: 🟢 nichts Auffälliges eingetragen, 🟡 ein Blick lohnt sich, 🔴 bitte vorher anschauen, ⚪ zu wenig Angaben. Antippen zeigt warum. Einstellen: ⚙ → 👆 Bedienung → Inhalts-Ampel. Grün ist keine Garantie |
 | 🪄 Suche in Worten | 🔍 antippen und beschreiben: „Krimi nach 2015 unter 2 Stunden“, „lustige Filme aus den 90ern“, „koreanische Serien ohne Horror“, „gute Filme ab 12 auf Netflix“. Den Vorschlag antippen stellt die Filter ein, ↶ nimmt es zurück |
 | 🙈 Nicht mein Ding | ⚙ → 📺 Dienste & Inhalte: Arten antippen, die nie vorgeschlagen werden sollen. Gezielte Suche und deine Listen bleiben, wie sie sind |
 | ⏳ Läuft bald aus | Braucht einen kostenlosen Schlüssel (⚙ → 🔑 Zugänge, etwa 2 Minuten). Danach zeigt die Merkliste, was deine Dienste bald verlässt, und 🔔 meldet es |
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
-| 📖 Nach dem Buch … | Unter den Diensten: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
+| 📖 Nach dem Buch … | Im Titel-Fenster unter 🏷 Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
-| 💬 Meinungen · ℹ️ Mehr zum Titel | Weit unten im Titel-Fenster aufklappen |
-| 🏷 Was kommt darin vor? | Ganz unten im Titel-Fenster aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden. Lange drücken = mit ★ merken, alle gemerkten stehen unter 🔍 |
+| 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter 🏷 Inhalt und ℹ️ Mehr |
+| 🏷 Was kommt darin vor? | Im Titel-Fenster unter 🏷 Inhalt aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden. Lange drücken = mit ★ merken, alle gemerkten stehen unter 🔍 |
 | 📋 Nutzerlisten merken | In „Was kommt darin vor?“ bei „Listen von Nutzern“ eine Liste lange drücken = ★. Übersicht: Merkliste → 📋 Nutzerlisten. Antippen öffnet die Liste, ★ nimmt sie wieder weg |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
 | 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |
@@ -102,7 +103,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
-| 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck |
+| 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
+| 🧵 Filmfäden | Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
+| ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
 | 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
@@ -168,7 +171,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
-| 💬 | Feedback (im Fuß der App) |
+| 💬 | Feedback (im Fuß der App, sobald eine Adresse eingetragen ist) |
 
 **Abgedunkelt** heißt: Der Titel läuft nicht auf deinen Diensten.
 **Lange drücken** auf einen Knopf zeigt eine Erklärung.
@@ -194,9 +197,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Kinderabend:** Filme, FSK ≤ 6.
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
 - **Termine im Handy-Kalender:** Merkliste → 🎬 Kalender → „.ics exportieren“ → Datei mit dem Kalender öffnen.
-- **Ganze Filmreihe:** Film öffnen → „📚 Teil der Reihe“.
-- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht.
-- **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
+- **Ganze Filmreihe:** Film öffnen → Reiter „📚 Reihe“.
+- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht. Zu wenig gemerkt? „✨ Mit Vorschlägen auffüllen“ nimmt beliebte Titel deiner Dienste dazu, auch beim 🎡 Rad. Gemerkt werden sie nur mit ☆.
+- **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. „nur meine Dienste“ aus zeigt auch alles andere; „⬇ Mehr suchen“ lädt weitere Treffer.
 - **Welches Jahr steht am Titel?** Das Jahr, in dem der Film zuerst regulär ins Kino kam, meist im Herkunftsland. Bei Serien die erste Ausstrahlung. Kam er in Deutschland erst in einem späteren Jahr ins Kino, kannst du das im Titel-Fenster einblenden (⚙ → Bedienung → 🎬 Titel-Fenster, Standard aus).
 - **Welche Horrorfilme habe ich gesehen?** Gesehen → 🏷 → „Horror“ antippen.
 - **Poster-Regenbogen:** Gesehen → 🖼 → „🌈 Farbe“.

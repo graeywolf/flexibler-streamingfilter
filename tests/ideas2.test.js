@@ -17,7 +17,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await fresh(p);
     await p.evaluate(() => { seen['movie:671'] = { type: 'movie', id: 671, title: 'HP1', seenAt: Date.now(), rating: 0 }; watch['movie:672'] = { type: 'movie', id: 672, title: 'HP2', added: 1 }; openDetail('movie', 671); });
     await p.waitForFunction(() => document.querySelector('[data-act="coll"]'), null, { timeout: 30000 });
-    await p.evaluate(() => document.querySelector('[data-act="coll"]').click());
+    await p.evaluate(() => $('#dTabs [data-dtab="r"]').click());
     await p.waitForSelector('[data-collmiss]', { timeout: 60000 });
     const t = await p.evaluate(() => document.querySelector('[data-collmiss]').textContent);
     check('Filmreihe: Knopf nennt 6 fehlende (8 − gesehen − gemerkt)', /6 fehlende/.test(t), t);
@@ -52,7 +52,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await p.evaluate(() => $('#rndDlg').close());
     // #16 Ähnliche Titel: 🌐 Alle
     await p.evaluate(() => { state.opts.recAll = false; state.opts.showAll = false; saveOpts(); openDetail('movie', 603); });
-    await p.waitForSelector('[data-act="recs"]', { timeout: 30000 }); await p.click('[data-act="recs"]');
+    await p.waitForSelector('[data-act="recs"]', { state: 'attached', timeout: 30000 }); await p.evaluate(() => dTabAuf($('#recBox'))); await p.click('[data-act="recs"]');
     await p.waitForSelector('[data-recall]', { timeout: 60000 });
     const r1 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length }));
     await p.click('#recBox label.tog'); await p.waitForFunction(() => document.querySelector('[data-recall]')?.checked, null, { timeout: 60000 }); await p.waitForTimeout(500);

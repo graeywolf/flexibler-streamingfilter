@@ -27,7 +27,7 @@ const { start, check, finish, OUT } = require('./lib');
 
   // Nutzerlisten
   check('ohne gemerkte Liste kein Knopf', await ev(() => { state.view = 'watch'; renderNav(); return !document.querySelector('[data-lf="ul"]'); }));
-  await ev(() => openDetail('movie', 278)); await warte(() => detailKey === 'movie:278' && $('#dFeat')); await ev(() => { $('#dFeat').open = true; }); await warte(() => $('[data-ftlists]')); await w(500); await ev(() => $('[data-ftlists]').click());
+  await ev(() => openDetail('movie', 278)); await warte(() => detailKey === 'movie:278' && $('#dFeat')); await ev(() => { dTabAuf($('#dFeat')); $('#dFeat').open = true; }); await warte(() => $('[data-ftlists]')); await w(500); await ev(() => $('[data-ftlists]').click());
   check('Listen da', await warte(() => document.querySelectorAll('[data-ftli]').length > 1)); await w(500);
   await lang('[data-ftli]');
   check('lange drücken merkt, ohne zu öffnen', await ev(() => ulist.length === 1 && !FT.li && $('[data-ftli]').classList.contains('stn')));
