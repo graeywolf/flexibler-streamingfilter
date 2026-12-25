@@ -21,8 +21,8 @@ const path = require('path');
   check('neuer Erfolg meldet sich und ist als neu markiert', await page.evaluate(() => /Glückswurf/.test($('#toast').textContent) && ach().n.includes('wuerfel')));
   // ---- Raum
   await page.evaluate(() => { hideToast(); openRoom('r'); }); await w(900);
-  let r = await page.evaluate(() => { const b = $('.room').getBoundingClientRect(), p = $('.room .pet').getBoundingClientRect(); return { dinge: $$('.room .ding').length, da: Object.keys(ach().d).length, drin: p.left >= b.left && p.right <= b.right && p.height > 30, bilder: [...$$('.room img')].every(i => i.complete && i.naturalWidth), schild: !!$('.room .schild'), breit: $('#roomDlg').scrollWidth <= $('#roomDlg').clientWidth + 1 }; });
-  check('Raum: je Erfolg ein Fundstück, Begleiter und Schild da, Bilder geladen', r.dinge === r.da && r.drin && r.bilder && r.schild && r.breit, JSON.stringify(r)); await shot('raum');
+  let r = await page.evaluate(() => { const b = $('.room').getBoundingClientRect(), p = $('.room .pet').getBoundingClientRect(); return { dinge: $$('.room .ding').length, da: Object.keys(ach().d).length, drin: p.left >= b.left && p.right <= b.right && p.height > 30, bilder: [...$$('.room img')].every(i => i.complete && i.naturalWidth), schild: !$('.room .schild'), breit: $('#roomDlg').scrollWidth <= $('#roomDlg').clientWidth + 1 }; });
+  check('Raum: je Erfolg ein Fundstück, Begleiter da, Umbau-Schild weg, Bilder geladen', r.dinge === r.da && r.drin && r.bilder && r.schild && r.breit, JSON.stringify(r)); await shot('raum');
   for (const k of ['sofa', 'kissen', 'pult']) { await page.click(`[data-petat="${k}"]`); await w(150); check('Lieblingsplatz ' + k + ' liegt im Bild', await page.evaluate(() => { const b = $('.room').getBoundingClientRect(), p = $('.room .pet').getBoundingClientRect(); return p.left >= b.left - 1 && p.right <= b.right + 1 && p.bottom <= b.bottom; })); }
   await page.click('[data-petset="katze"]'); await w(300); await shot('raum-katze');
   await page.evaluate(() => $('#roomBody').scrollTop = 0); for (let i = 0; i < 5; i++) { await page.locator('[data-pet]').click({ force: true }); await w(80); }
