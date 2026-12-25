@@ -1290,6 +1290,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #ztVb { min-height: 36px; min-width: 40px; padding: 0 8px; } #ztVb:not(.on) { opacity: .5; } @media (max-width: 440px) { #ztM span { display: none; } #ztM { min-width: 40px; font-size: 17px; } }
   .fdseg button i { font-style: normal; } .fdseg .ki { padding: 7px 11px; } .fdseg .ki:not(.on) { filter: grayscale(1); opacity: .6; } @media (max-width: 440px) { .fdseg button i { display: none; } }
   #strmFly:not(:has(> img)) { pointer-events: none; }   /* noch keine Bilder: der Hinweis darunter bleibt antippbar */
+  .zrw sup { opacity: .55; margin-left: 1px; line-height: 0; } .zrq { width: fit-content; background: var(--bg); border: 0; padding: 0; margin: 10px 0 2px; } .zrq summary { font-size: 12px; font-weight: 400; color: var(--muted); padding: 6px 0; list-style: none; cursor: pointer; } .zrq summary::-webkit-details-marker, .zrq summary::before { display: none; } .zrq p { margin: 0 0 6px; font-size: 12px; line-height: 1.4; color: var(--muted); } .zrq a { color: inherit; }
+  #hgFr { position: fixed; inset: auto 14px calc(18px + env(safe-area-inset-bottom)); width: auto; max-width: 420px; margin: 0 auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); color: var(--text); box-shadow: 0 12px 40px #000a; }
+  #hgFr b { font-size: 16px; } #hgFr p { margin: 5px 0 12px; font-size: 14px; line-height: 1.4; color: var(--muted); } #hgFr div { display: flex; justify-content: flex-end; gap: 8px; } #hgFr .on { background: var(--accent); color: #06121f; border: 0; border-radius: 999px; padding: 9px 16px; font-weight: 700; }
+  .keywozu { margin: 10px 0; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; } .keywozu summary { padding: 11px 0; font-size: 14px; font-weight: 600; cursor: pointer; } .keywozu p { margin: 0 0 10px; font-size: 14px; line-height: 1.45; color: var(--muted); } .keywozu a { color: var(--accent); }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2293,6 +2297,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         </div>
         <button id="keySave" class="on keygo">Prüfen &amp; übernehmen</button><span class="keymsg" id="keyMsg" role="status"></span>
         <div class="keywhy"><b>❗ Ohne diesen Schlüssel kann die App keine Filme und Serien laden.</b> Er ist kostenlos und sehr einfach einzurichten, ungefähr 5 Minuten, nur einmal.</div>
+        <details class="keywozu"><summary>Wozu ist der gut, und warum brauche ich einen eigenen?</summary><p>Er ist wie ein Bibliotheksausweis. Die App selbst enthält keine Filme. Sie holt Titel, Bilder und wo etwas läuft jedes Mal frisch bei TMDB und zeigt dabei deinen Schlüssel vor.</p><p>TMDB gibt jeden Schlüssel an eine Person, man darf ihn nicht weiterreichen. Ein gemeinsamer wäre für alle sichtbar und könnte jederzeit gesperrt werden. <a href="anleitung.html#schluessel" target="_blank" rel="noopener">Schritt für Schritt mit Übung ↗</a></p></details>
         <ol class="keysteps">
           <li><b>Konto anlegen.</b> TMDB ist die Film-Datenbank, aus der alles kommt.<a class="keylink" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">1. TMDB-Konto anlegen ↗</a></li>
           <li><b>E-Mail bestätigen.</b> TMDB schickt dir eine Mail, dort den Link antippen. Danach hierher zurück.</li>
@@ -2793,7 +2798,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.70";
+const VERSION = "4.71";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -5886,7 +5891,7 @@ $("#detail").addEventListener("click", e => {
     case "revmore": { const m = MX.get(k); if (m) { m.revN = (m.revN || 5) + 10; mxPaint(k); } break; }
     case "gmix": if (boxZu($("#gmixBox"))) gmix.seq++; else loadGmix(1, true); break;
     case "gmixmore": b.disabled = true; loadGmix(gmix.page + 1); break;
-    case "staf": stafSchalt(k, it); break;
+    case "staf": stafSchalt(k, it); hgFrag(k); break;
     case "lists": animIc("lists", "a-fold"); if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
     case "newlist": { const l = newListPrompt(); if (l && watch[k]) { watch[k].lists = [...(watch[k].lists || []), l.id]; saveWatch(); dirty = true; } renderListBox(k); updateListBtn(k); break; }
     case "sdate": sdOpen(k); break;
@@ -5897,7 +5902,7 @@ $("#detail").addEventListener("click", e => {
       if (watch[k]) delete watch[k];
       else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
       saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : rausTxt(k)); refreshActs(k); if (watch[k]) { animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
-      if (!watch[k] && w0) memoUndo(k, w0); break; }
+      if (!watch[k] && w0) memoUndo(k, w0); if (watch[k]) hgFrag(k); break; }
     case "seen":
       if (seen[k]) { unsee(k, "Nicht mehr als gesehen markiert", () => { dirty = true; }); dirty = true; refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink"); break; }
       else {
@@ -7311,8 +7316,8 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         else seenMilestone?.();
       }
       if (a === "unseen") unsee(k, `${title}: nicht mehr gesehen`, () => $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))));
-      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); }
-      if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); }
+      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); if (watch[k]) hgFrag(k); }
+      if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); if (favs[k]) hgFrag(k); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
       QA.dirty = true; updateCounts();
     });
@@ -9498,6 +9503,28 @@ async function hgZeig() {
   await hgLies(); const e = $("#hgStand"), an = hgAn(); if (!e) return; $("#nHg").checked = an; $("#nHg").disabled = hgBeta(); $("#hgProbe").hidden = !an || hgBeta();
   e.textContent = hgBeta() ? "Geht nur in der normalen App, nicht in der Beta." : !an ? "" : state.opts.notify.staf === false ? "Dafür muss auch ⭐ Neue Staffeln an sein." : hgOk === false ? "⚠ Hier nicht möglich. Die App muss auf dem Startbildschirm installiert sein." : hgS?.last ? `Zuletzt nachgesehen: ${new Date(hgS.last).toLocaleString("de-DE", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })} Uhr, ${plural(hgS.n, "Serie", "Serien")}` : "Bisher noch nicht im Hintergrund gelaufen.";
 }
+// 🔔 4.71: einmal von selbst anbieten, wenn man eine Serie merkt oder ⭐/❤ gibt, sonst beim Start mit ⭐-Serien. Höchstens zweimal, dazwischen eine Woche. Nur wo es wirklich geht (installierte App) und nie, wer den Schalter selbst ausgestellt hat
+async function hgGeht() {
+  if (!isWeb || hgBeta() || window.DEMO || typeof Notification === "undefined" || Notification.permission === "denied") return false; const reg = await navigator.serviceWorker?.getRegistration?.(); if (!reg?.periodicSync) return false;
+  try { return (await navigator.permissions.query({ name: "periodic-background-sync" })).state === "granted"; } catch { return false; }
+}
+let hgFr = 0;
+async function hgFrag(k) {
+  const n = state.opts.notify, z = store.get("sb_hgfr", { n: 0, t: 0 }); if (hgFr || (k && !k.startsWith("tv:")) || (!k && !stafKeys().length) || hgAn() || n.hg === false || z.n >= 2 || Date.now() - z.t < 7 * 864e5) return;
+  hgFr = 1; await new Promise(f => setTimeout(f, 1400)); const ok = await hgGeht().catch(() => false); if (!ok) { hgFr = 0; return; }
+  toastLater(() => {
+    hgFr = 0; if (k ? !(watch[k] || stafAn(k)) : openDialogs().length || document.hidden) return; store.set("sb_hgfr", { n: z.n + 1, t: Date.now() }); $("#hgFr")?.remove();
+    const t = k && (staf[k]?.title || watch[k]?.title || itemCache.get(k)?.title), e = document.createElement("section"); e.id = "hgFr"; e.popover = "manual"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "An neue Staffeln erinnern?");
+    e.innerHTML = `<b>🔔 An neue Staffeln erinnern?</b><p>${t ? `Bei „${esc(t)}“ und allen Serien mit ⭐ oder ❤` : "Bei allen Serien mit ⭐ oder ❤"}, auch wenn die App zu ist.</p><div><button class="small" data-hgf="">Später</button><button class="on" data-hgf="1">Ja, gern</button></div>`;
+    (openDialogs().at(-1) || document.body).append(e); e.showPopover();
+    e.addEventListener("click", async ev => {
+      const b = ev.target.closest("[data-hgf]"); if (!b) return; ev.stopPropagation(); buzz(8); e.remove(); if (!b.dataset.hgf) return;
+      if (await Notification.requestPermission() !== "granted") return toast("Nicht erlaubt. Später geht es unter ⚙ → 🔔 Hinweise");
+      state.opts.notify.hg = true; state.opts.notify.staf = true; saveOpts(); if (k) { stafRec(k); delete staf[k].aus; stafSave(); } toast("🔔 Du bekommst Bescheid. Ausschalten: ⚙ → 🔔 Hinweise"); if (stafKeys().some(q => staf[q]?.s == null)) await stafPruef().catch(() => {}); await hgStell().catch(() => {});
+    });
+  });
+}
+setTimeout(() => hgFrag(), 9000);
 const hgGemeldet = n => { const m = n.type === "tv" && /^Staffel (\d+) ist (online|gestartet – bei)?/.exec(n.text), g = m && hgS?.gem?.["tv:" + n.id]; return !!g && g.s >= +m[1] && (!!g.on || !m[2]); };
 if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", e => {
   const d = e.data || {}; if (d.auf && /^(movie|tv)$/.test(d.auf[0]) && Number(d.auf[1])) openDetail(d.auf[0], Number(d.auf[1]));
@@ -12526,11 +12553,12 @@ async function zrLad() { if (ZR.d) return ZR.d; if (window.PROBE_IMG) throw new 
 const zrOben = () => state.opts.ztO || ["Dune", "Star Trek"], ZR_O = { s: ["bekannte zuerst", (x, y) => y.s - x.s], a: ["nach Beginn", (x, y) => x.a - y.a || x.b - y.b], l: ["längste zuerst", (x, y) => (y.b - y.a) - (x.b - x.a)] }, zrOrd = () => ZR_O[state.opts.ztS] ? state.opts.ztS : "s";
 const zrBalken = (z, c) => `<span class="zrb" style="--c:${c}"><u data-ya="${z[0][0]}" data-yb="${Math.max(...z.map(q => q[1]))}"></u>${z.map(q => `<i data-ya="${q[0]}" data-yb="${q[1]}"></i>`).join("")}</span>`;
 const zrFb = g => FD_COL[g.i % FD_COL.length];
+const zrQuelle = w => [w.b ? `TMDB: „${esc(w.b)}“${w.r ? " (gerechnet: 10.191 minus 10.000)" : ""}` : "", w.q ? `<a href="https://www.wikidata.org/wiki/${w.q}" target="_blank" rel="noopener">Wikidata</a>${w.c > 1 ? `, ${w.c} ${w.f ? "Folgen oder Staffeln" : "Einträge"}` : ""}` : w.c > 1 ? `Wikidata, ${w.c} einzelne Einträge` : ""].filter(Boolean).join(" · ");
 function zrWerk(w, c) {
-  const n = w.z.map(q => zrSp(...q)), zeit = (w.r ? "etwa " : "") + (n.length > 4 ? n.slice(0, 2).join(", ") + " … " + n.at(-1) : n.join(", ")), q = [w.b ? `TMDB: „${esc(w.b)}“${w.r ? " (gerechnet: 10.191 minus 10.000)" : ""}` : "", w.q ? `<a href="https://www.wikidata.org/wiki/${w.q}" target="_blank" rel="noopener">Wikidata</a>${w.c > 1 ? `, ${w.c} ${w.f ? "Folgen oder Staffeln" : "Einträge"}` : ""}` : w.c > 1 ? `Wikidata, ${w.c} einzelne Einträge` : ""].filter(Boolean).join(" · ");
-  return `<div class="zrw">${w.k ? `<button data-zo="${w.k}"><b>${esc(w.n)}</b><small>${zeit}</small></button>` : `<div><b>${esc(w.n)}</b><small>${zeit}</small></div>`}${zrBalken(w.z, c)}<p>Quelle: ${q}</p></div>`;
+  const n = w.z.map(q => zrSp(...q)), zeit = (w.r ? "etwa " : "") + (n.length > 4 ? n.slice(0, 2).join(", ") + " … " + n.at(-1) : n.join(", ")) + "<sup>*</sup>";
+  return `<div class="zrw">${w.k ? `<button data-zo="${w.k}"><b>${esc(w.n)}</b><small>${zeit}</small></button>` : `<div><b>${esc(w.n)}</b><small>${zeit}</small></div>`}${zrBalken(w.z, c)}</div>`;
 }
-const zrAuf = g => `<div class="zrd">${g.w.map(w => zrWerk(w, zrFb(g))).join("")}${g.o.length ? `<div class="zro"><b>Hier ist kein Jahr eingetragen</b>${g.o.map(o => `<button data-zo="${o[0]}">${esc(o[1])}</button>`).join("")}${g.on > g.o.length ? `<small>und ${g.on - g.o.length} weitere</small>` : ""}</div>` : ""}</div>`;
+const zrAuf = g => `<div class="zrd">${g.w.map(w => zrWerk(w, zrFb(g))).join("")}${g.o.length ? `<div class="zro"><b>Hier ist kein Jahr eingetragen</b>${g.o.map(o => `<button data-zo="${o[0]}">${esc(o[1])}</button>`).join("")}${g.on > g.o.length ? `<small>und ${g.on - g.o.length} weitere</small>` : ""}</div>` : ""}<details class="zrq"><summary>* Woher kommen die Jahre?</summary>${g.w.map(w => `<p><b>${esc(w.n)}</b> ${zrQuelle(w)}</p>`).join("")}</details></div>`;
 function zrZeile(g) {
   const c = zrFb(g), auf = ZR.auf === g.i, ob = zrOben().includes(g.n);
   return `<section class="zrz${auf ? " auf" : ""}" data-zgr="${g.i}"><div class="zrk"><button data-zr="${g.i}" aria-expanded="${auf}"><b>${esc(g.n)}</b><small>${zrSp(g.a, g.b)}</small></button><button data-zp="${g.i}" class="${ob ? "on" : ""}" aria-pressed="${ob}" aria-label="${esc(g.n)} oben anheften" data-help="Oben anheften: So stehen Reihen zum Vergleichen direkt untereinander">📌</button></div><button class="zrt" data-zr="${g.i}" tabindex="-1" aria-hidden="true">${zrBalken(g.z, c)}</button>${auf ? zrAuf(g) : ""}</section>`;
@@ -17453,6 +17481,9 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.71": ["🔔 Neue Staffeln: Die App fragt einmal von selbst, ob sie dich erinnern soll, auch wenn sie zu ist",
+           "🔑 Neu dabei? Die Anleitung erklärt Schritt für Schritt, wozu der Schlüssel da ist und wie du ihn holst",
+           "▤ Zeitstrahl-Reihen: aufgeräumt, die Quellen stehen gesammelt hinter einem Sternchen"],
   "4.70": ["🍿 Filmfäden: Kino ist jetzt ein eigener Knopf und passt zu jeder Auswahl. Bei deinen Fäden ist er von Anfang an an",
            "🌫 Szenen-Strom: Die Bilder ziehen gleich vorbei. „einzeln“ bleibt gemerkt"],
   "4.69": ["🕰 Zeitstrahl: Leere Jahrhunderte sind jetzt kurz und rasen durch, statt über viele Bildschirme zu gehen",
@@ -18736,7 +18767,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "25.12.2026", hours: 73 };
+const DEV_TIME = { from: "18.12.2026", to: "25.12.2026", hours: 78 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {
