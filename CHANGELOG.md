@@ -5,7 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## v4.69 – Einstellungen aufgeräumt
+## v4.69 – Zeitstrahl ohne Leere, Einstellungen aufgeräumt
+- **🕰 Zeitstrahl, Lücken:** Zeiten ohne Titel sind höchstens eine halbe Handybreite lang, in der Liste eine Zeile. Die Jahreszahl läuft darin im Zeitraffer durch, und nichts bleibt in einer Lücke stehen.
+- **📳 Zeitstrahl, Vibration:** Ein kurzes Tak bei jedem Zeitraum mit Titeln, bei vollen etwas kräftiger. Knopf oben neben 〰.
 - **🛡 Inhalts-Ampel:** Beispielposter zeigen bei jeder Auswahl, welche Titel ein Gesicht bekommen und was bei Locker, Mittel und Streng gemeldet wird. Statt der Kosten steht dort klein, wie viele Abfragen anfallen.
 - **🔑 Zugänge:** Verlauf der letzten 35 Tage auch bei TMDB und Rotten Tomatoes (zählt ab dieser Version). „Läuft bald aus“ heißt jetzt „📡 Streaming Availability (⏳ läuft bald aus)“.
 - **🎲 Würfel-Menü & Entdecken:** Die früheren Experimente liegen unter 👆 Bedienung.
