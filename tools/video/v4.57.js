@@ -4,7 +4,7 @@ module.exports = {
   seed: async () => { localStorage.su_newscheck = String(Date.now()); },
   scenes: async h => {
     const { step, cap, ev, w, tap, page: p } = h, da = (f, a) => p.waitForFunction(f, a, { timeout: 60000 }).catch(() => {});
-    const ende = () => ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); Object.assign(state.opts, FMK_O, { nmd: [], watchFilter: 'all' }); state.gsel = {}; state.mf = []; state.query = ''; state.searchOpen = false; $('#search').value = ''; saveOpts(); state.view = 'discover'; renderNav(); loadView(true); });
+    const ende = async () => { await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(900); await ev(() => { Object.assign(state.opts, FMK_O, { nmd: [], watchFilter: 'all' }); state.gsel = {}; state.mf = []; state.query = ''; state.searchOpen = false; $('#search').value = ''; saveOpts(); state.view = 'discover'; renderNav(); loadView(true); }); await w(600); };
     await step('satz', async cut => {
       await da(() => document.querySelectorAll('#grid > .card').length > 3); await tap('#btnSearch'); await cap('🪄 Suche in Worten'); await w(500); cut();
       await p.locator('#search').pressSequentially('Krimi nach 2015 unter 2 Stunden', { delay: 65 }); await da(() => $('#mfRow [data-satz]')); await w(1300);
