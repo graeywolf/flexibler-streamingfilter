@@ -92,6 +92,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 👤 → 🃏 | Im Reiter Personen nochmal auf 👤 tippen: deine Sammelkarten. Jede Hauptrolle aus gesehenen Titeln wird eine Karte; antippen = groß, nochmal = umdrehen. Bronze/Silber/Gold nach gemeinsam gesehenen Titeln, ✨ Holo bei kompletter Serie oder Filmreihe. Filmreihen ergeben eine Karte pro Figur für die ganze Reihe. 🔍 sucht nach Figur, Person oder Titel; Namen antippen klappt eine Gruppe zu |
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
 | 🏆 Erfolge & Raum | Dritte Seite im Reiter 👤/🃏/🏆 (nochmal antippen schaltet weiter): 24 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt, er ist auch selbst unterwegs). Beide Lampen antippen schaltet sie, die Gelenklampe lässt sich ziehen. Die Pflanze wächst mit neu gesehenen Titeln. Wetter wählbar. Zeigt der Fernseher deine Merkliste, öffnet Gedrückthalten den Titel. Fernseher und Bildschirm antippen schaltet um (je rund 50 Programme), darunter gibt es beide in groß, das Fenster zeigt die Tageszeit, nachts mit funkelnden Sternen und Sternschnuppen (antippen schickt sofort eine) |
+| 🌴 Pflanze im Raum | Wächst mit jedem Titel, den du nach dem Einpflanzen als gesehen einträgst (Datum egal, fünf Folgen zählen wie einer), in elf Stufen bis zum Urwald. Lange drücken: Stufe wählen, normal weiterwachsen lassen, neu einpflanzen |
 | 🐾 Begleiter läuft | Kommt ab und zu durchs Bild, von Haus aus einmal am Tag. Wie oft oder nie: ⚙ → 🎨 oder unter dem Raum |
 | 🎭 Genre-Animationen | ⚙ → 🎨 Farbe & App-Symbol: wie oft sie im Titel-Fenster und unter der Filterleiste kommen, aus, ansehen |
 | 💡 Roter Faden | Leuchtpunkt an etwas, das du noch nie benutzt hast, höchstens einmal am Tag. Aus: ⚙ → 🎨 |
@@ -108,7 +109,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
-| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
+| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig, auf Wunsch nur ☆ Gemerkte (lange drücken: Listen wählen) oder 👁 Gesehene. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
 | 🧵 Spur-Leiste | In jedem Fenster lange auf ← drücken und zu einer früheren Station springen |
 | 🪝 Teilen-Fänger | In einer anderen App „Teilen → Streamingfilter“ (Android, installierte App; nach dem Update kann es etwas dauern oder eine Neuinstallation brauchen – vorher Sicherung machen) |
 | 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |
@@ -168,7 +169,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |
 | ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Fortschritt |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
-| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
+| 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
 | 💬 | Feedback (im Fuß der App, sobald eine Adresse eingetragen ist) |
@@ -210,7 +211,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Was fehlt mir noch von Ghibli?** 🏢 Studios → Studio Ghibli → 🌞 → „👁 Dein Stand“.
 - **Wer gehört bei einer Serie zum Kern?** Serie öffnen → „🕸 Serien-Netz“ → ▶ und zusehen, wie das Netz wächst.
 - **Welche Serie habe ich liegen lassen?** Merkliste → 🪐 → die Planeten ganz außen.
-- **Neues über Lieblingsleute finden:** Statistik → „🌌 Dein Titel-Universum“ → ✨ Tipps antippen. Zu eng? 🎛 stellt den Abstand ein, 🕳 sortiert neu.
+- **Neues über Lieblingsleute finden:** Statistik → „🌌 Dein Titel-Universum“ → ✨ Tipps antippen. Zu eng? 🎛 stellt den Abstand ein, 🕳 sortiert neu. Die Schilder nennen Filmreihe oder Universum, sonst mit 👤 die Person, die verbindet.
 - **Von einem Film zum nächsten treiben lassen:** Titel öffnen → „🧵 Pfad“ → abwechselnd Personen und Titel antippen.
 - **Heute eher leicht und lustig?** 🎲 → 🧭 → unten links ins Feld tippen.
 - **Woher kenne ich die?** Titel → „🎯 Ensemble-Radar“ → lange auf ein Gesicht drücken.

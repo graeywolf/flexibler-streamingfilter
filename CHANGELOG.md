@@ -5,6 +5,14 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.66 – Urwald im Raum
+- **🌴 Pflanze:** fünf neue Stufen bei 90, 150, 260, 460 und 800 Punkten, von „größer als das Fenster“ bis Urwald, zu allen Tageszeiten. Lange drücken: erreichte Stufe wählen, normal weiterwachsen lassen oder neu einpflanzen. Alles im Raum bleibt antippbar.
+- **🔍 Raum schärfer:** Zimmer und Pflanze in doppelter Auflösung. Das 3D-Modell liegt in `tools/raum3d/`.
+- **🌊 Szenen-Strom:** beim Vorbeiziehen Neues, Gemerkte oder Gesehene. Gemerkte lange drücken wählt die Listen.
+- **🎡 Filmabend-Rad:** Haken „selbst drehen“ (Standard aus), dreht erst ab deutlichem Schwung. Es verschiebt sich nicht mehr seitlich.
+- **🌌 Titel-Universum:** Gruppen heißen nach Filmreihe oder Universum. Namen oben verschwinden beim Schieben und Zoomen, „👤 Namen“ holt sie zurück. Beschriftung flackert nicht mehr.
+- **💬 Feedback:** Das Formular bekommt die App-Version über den Link und trägt sie sichtbar ein, sonst nichts.
+
 ## v4.65 – Gastauftritte und mehr unter dem Würfel
 - **🎭 Wie viele Schritte:** Schalter „Gastauftritte mitzählen“ (Standard aus) nimmt bei Start und Ziel auch kleine Rollen dazu. An Serien steht „in 1 Folge ›“, Antippen zeigt welche.
 - **🎲 Unter dem Würfel:** Filmfäden, Schritte und „Kennst du das?“ als kleine Kacheln.
