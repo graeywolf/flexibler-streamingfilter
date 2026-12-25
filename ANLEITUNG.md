@@ -65,7 +65,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
 | 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
 | 🎓 Üben | `anleitung.html`: die App mit Beispieldaten ausprobieren, eigene Daten bleiben unberührt. Fünf Anlässe, geht auch ohne Schlüssel |
-| 👀 Umschauen | Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, ohne Schlüssel |
+| 👀 Umschauen | Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, ohne Schlüssel. Etwas ist schon gesehen, gemerkt und angefangen, damit auch Statistik, Duell und Universum etwas zeigen |
 | ⌨ Tastatur | Tab springt weiter, Enter öffnet, Pfeile wechseln die Sterne, Esc schließt |
 | 🏖 Urlaub | ⚙ → 📺 Dienste & Inhalte → Urlaubsmodus: Land wählen, dann steht in jedem Titel, ob er dort läuft |
 | ● läuft weiter / ✓ abgeschlossen / abgesetzt :/ | Serienstatus im Titel-Fenster. Bei abgeschlossenen und abgesetzten Serien: letzte Folge abgehakt → automatisch zu Gesehen (abschaltbar) |
@@ -169,7 +169,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |
-| 💬 | Feedback (im Fuß der App) |
+| 💬 | Feedback (im Fuß der App, sobald eine Adresse eingetragen ist) |
 
 **Abgedunkelt** heißt: Der Titel läuft nicht auf deinen Diensten.
 **Lange drücken** auf einen Knopf zeigt eine Erklärung.
@@ -196,7 +196,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
 - **Termine im Handy-Kalender:** Merkliste → 🎬 Kalender → „.ics exportieren“ → Datei mit dem Kalender öffnen.
 - **Ganze Filmreihe:** Film öffnen → Reiter „📚 Reihe“.
-- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht.
+- **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht. Zu wenig gemerkt? „✨ Mit Vorschlägen auffüllen“ nimmt beliebte Titel deiner Dienste dazu, auch beim 🎡 Rad. Gemerkt werden sie nur mit ☆.
 - **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. Mit 🌐 auch Titel außerhalb deiner Dienste; „⬇ Mehr suchen“ lädt weitere Treffer.
 - **Welches Jahr steht am Titel?** Das Jahr, in dem der Film zuerst regulär ins Kino kam, meist im Herkunftsland. Bei Serien die erste Ausstrahlung. Kam er in Deutschland erst in einem späteren Jahr ins Kino, kannst du das im Titel-Fenster einblenden (⚙ → Bedienung → 🎬 Titel-Fenster, Standard aus).
 - **Welche Horrorfilme habe ich gesehen?** Gesehen → 🏷 → „Horror“ antippen.
