@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.73 – Nachtlauf (in der Beta)
+- **📔 Abo-Tagebuch:** Schreibt von selbst mit, welchen Bezahldienst du wann hattest, sobald du ihn in ⚙ an- oder abwählst. Dazu, was du in der Zeit dort geschaut hast, eine Notiz und „gelohnt? 👍 😐 👎“. Früheres lässt sich nachtragen, bei Probezeiten erinnert die App zwei Tage vor dem Ende. Zu finden in ⚙ → Meine Dienste und in der Statistik.
+- **📼 Wann lief was?** Zweite Seite im Abo-Tagebuch: gemerkte und angefangene Titel, seit wann und bis wann sie bei welchem Dienst liefen, mit „Nicht mehr da“, „Bald weg“ und „Nur kurz da“. Unscheinbar steht dasselbe im Titel-Fenster ganz unten unter „Mehr“. Kostet keine Abfragen.
 - **🪢 Filmfäden:** „Andere Leute“ bringt nicht mehr ständig dieselbe Filmreihe, höchstens zwei Leute aus einem Universum, schon Gezeigtes tritt zurück. Neu daneben: „✨ Ganz neu“ tauscht alle sechs.
 - **🧵 Entdeckungspfad:** Lange drücken, nochmal antippen und der Knopf unten öffnen jetzt auch Merkmale (alle Titel dazu, mit „🔎 In der Suche eingrenzen“), Filmreihen (Titel, Reiter Reihe, gleich an der richtigen Stelle), Studios und Sender. Bilder und Namen verdecken sich nicht mehr, auch bei vollem Kreis.
 - **🕰 Zeitstrahl:** 59 Angaben berichtigt und 40 bekannte Titel ergänzt, jeweils mit Beleg (`daten/zeitstrahl_hand.json`). Die Handliste gewinnt auch bei jedem Neubau der Daten.
