@@ -219,6 +219,9 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | live 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
+| 188 | in Arbeit | 📖 **README für neue Leute** mit kurzen bewegten Bildern aus der Beispiel-Welt | Besitzer sieht Plus/Minus vorher |
+| 187 | in Arbeit | 📔 **Abo-Tagebuch:** Verlauf der eigenen Dienste (auch Probewochen und Channels) mit Zeitraum, „Hat es sich gelohnt?“, Notiz und Titeln, die in der Zeit dort geschaut wurden | Eintrag entsteht beim Entfernen eines Dienstes oder von Hand, in der Sicherung |
+| 186 | in Arbeit | 🏁 **Abo-Endspurt:** Enddatum eintragen, zeigt gemerkte Titel, die es nur dort gibt, mit Stunden; Countdown im Kalender | Test |
 | 185 | in Arbeit | 🔗 **Verbinden:** ähnliche Bereiche zusammenführen oder zu etwas Neuem verbinden, auch neue Darstellungen | Konzept geprüft, bestes kleines Stück in der Beta |
 | 184 | in Arbeit | 🕹 **Spielkonsole im Raum:** kleine Spiele (Schlange, Blöcke, Minen, Raumschiff, Drei gewinnt) in einem Fenster | mindestens zwei Spiele, Test |
 | 183 | in Arbeit | 🏆 **Erfolge mit Stufen:** dasselbe Fundstück wächst und glänzt mit jeder Stufe, statt vieler Einzelner | Stufe sichtbar, alte Erfolge bleiben |
