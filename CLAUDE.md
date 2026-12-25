@@ -87,6 +87,15 @@ Wenn der Besitzer einen Lauf mit Zeitbudget freigibt (z. B. „2–3 Stunden, Pu
 - Am Ende: kurze Zusammenfassung (was ist in der Beta, Screenshots, offene Fragen) und auf die Freigabe warten.
 - Zeitbudget einhalten; lieber einen Punkt sauber fertig als drei halb.
 
+### Vor jedem Lauf: an das 5-Stunden-Limit erinnern (Wunsch des Besitzers vom 25.12.2026)
+Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Agenten, „wir wechseln auf Beta“, „mach mal alleine weiter“.
+- **Vor dem Start von selbst fragen**, sinngemäß: „Du wolltest an das 5-Stunden-Fenster denken. Neues Volumen kommt um HH:MM Uhr. Soll ich den Wecker stellen? Wie viel Prozent sind noch frei?“ Uhrzeit in deutscher Zeit nennen. Antwortet er nicht mehr (schläft schon), den Wecker einfach stellen.
+- **Zeitpunkt nachsehen:** `get_session` ohne Nummer → `external_metadata.rate_limit_info.resetsAt` (Unix-Zeit). Den Verbrauch in Prozent sieht Claude nicht, nur der Besitzer (Einstellungen → Nutzung).
+- **Wecker stellen:** `send_later` auf 5 Minuten nach `resetsAt`, mit der Liste der laufenden Agenten und Aufträge. Beim Aufwachen nur Abgebrochenes fortsetzen. Dauert der Lauf länger, danach den nächsten Wecker stellen.
+- **Bei wenig Rest** nur ein bis zwei Agenten starten, die übrigen erst nach dem Neustart. Auch sonst höchstens drei bis vier gleichzeitig: einer baut, einer prüft, ein bis zwei entwerfen.
+- Kleine Pakete (drei bis fünf Punkte), jedes sofort testen und in die Beta bringen. Nach einer Hauptsache für den Lauf fragen.
+- Gegen das Wochenlimit hilft der Wecker nicht.
+
 ## Bekannte Stolperfallen
 - Programmgesteuertes Schließen vieler Fenster in Tests kann den Verlauf bis `about:blank` zurückspringen lassen → zwischen Testteilen neu laden (`fresh()` in `tests/lib.js`).
 - Beim Start erscheint ggf. „Neu in Version“ – in Tests offene Fenster schließen.
