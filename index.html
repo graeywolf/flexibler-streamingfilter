@@ -485,16 +485,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .btnrow.chips { display: flex; gap: 8px; flex-wrap: wrap; }
   .btnrow.chips button { flex: 1 1 0; width: auto; justify-content: center; text-align: center; white-space: nowrap; }
   .ens > svg { width: 100%; max-width: 420px; display: block; margin: 0 auto; }
-  .ens .ering { fill: none; stroke: var(--line); stroke-dasharray: 3 5; }
-  .ens .ering.r1 { stroke: var(--accent); stroke-opacity: .5; }
+  .ens .ering { fill: none; stroke: var(--muted); stroke-opacity: .45; stroke-dasharray: 3 5; }
+  .ens .ering.r1 { stroke: var(--accent); stroke-opacity: .7; }
   .ens .elab { fill: var(--muted); font-size: 10px; paint-order: stroke; stroke: var(--card); stroke-width: 5px; }
   .ens .ename { fill: var(--text); font-size: 11px; font-weight: 600; text-anchor: middle; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
   .ens .ecnt { fill: #06121c; font-size: 8.5px; font-weight: 700; text-anchor: middle; }
   .ens .ebad { fill: var(--accent); }
   .ens .eface { fill: #2a303d; }
   .ens .pop { animation: epop .55s cubic-bezier(.3,1.6,.5,1) both; transform-box: fill-box; transform-origin: center; }
-  .ensneu { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 9px 4px; margin-top: 6px; } .ensneu button { position: relative; border: 0; background: none; color: inherit; font: 11px/1.2 inherit; font-size: 11px; line-height: 1.2; padding: 0; text-align: center; min-width: 0; -webkit-touch-callout: none; }
-  .ensneu img, .ensneu .wph { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 3px; border-radius: 50%; object-fit: cover; background: #2a303d; overflow: hidden; font-size: 17px; } .ensneu button > span:last-child { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); } .ensneu em { position: absolute; left: calc(50% + 10px); top: -3px; min-width: 17px; height: 17px; border-radius: 9px; background: var(--accent); color: #06121c; font: 700 10px/17px system-ui; z-index: 1; }
   .ens h4 { margin: 14px 0 0; font-size: 14px; }
   @keyframes epop { from { transform: scale(0); opacity: 0; } }
   .ens g[data-pid] { cursor: pointer; }
@@ -2547,7 +2545,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="ensDlg">
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎯 Ensemble-Radar</h2>
-    <div data-ex="graph" class="help">Je näher am Poster, desto mehr hast du von dieser Person schon gesehen. Darunter stehen die neuen Gesichter. Antippen öffnet die Person, lange drücken zeigt, woher du sie kennst.</div>
+    <div data-ex="graph" class="help">Je näher am Poster, desto mehr hast du von dieser Person schon gesehen. Ganz außen stehen die neuen Gesichter. Antippen öffnet die Person, lange drücken zeigt, woher du sie kennst.</div>
     <div id="ensBody"></div>
   </div>
 </dialog>
@@ -2736,7 +2734,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.63";
+const VERSION = "4.64";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -10575,35 +10573,32 @@ async function openEnsemble(k, d) {
   const seenKeys = new Set(Object.keys(seen));
   const rows = await pool(uniqCast, 6, async p => { const w = await personWorks(p.id); const hits = [...w.values()].filter(x => x.k !== k && seenKeys.has(x.k)); return { ...p, n: hits.length, hits }; });
   const people = rows.filter(Boolean);
-  // Nur belegte Ringe zeichnen, von innen nach außen; so bleibt keine leere Mitte. Höchstens 12 am Radar, der Rest steht mit Zahl in der Reihe
+  // Alle auf einen Blick: Je näher an der Mitte, desto mehr kennst du von der Person. Vier feste Ringe, der äußere = neu für dich
   const kurz = p => { const w = p.name.split(" ").filter(x => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(x)); return w.slice(w.length > 1 && /^(de|del|di|van|von|der|la|le|du)$/i.test(w[w.length - 2]) ? -2 : -1).join(" ") || p.name; };
-  const known = people.filter(p => p.n).sort((a, b) => b.n - a.n), neu = people.filter(p => !p.n), top = known[0], C = 180, KAP = [6, 9, 9], ringe = [];
-  for (const [min, txt] of [[5, "5 und mehr"], [3, "3–4 Titel"], [1, "1–2 Titel"]]) { const l = known.filter(p => p.n >= min && !ringe.some(x => x.l.includes(p))); if (l.length) ringe.push({ txt, l }); }
-  const rest = []; let am = 0; ringe.forEach((g, i) => { const platz = Math.max(0, Math.min(ringe.length === 1 ? 8 : KAP[i], 12 - am)); rest.push(...g.l.splice(platz)); am += g.l.length; });
-  const da = ringe.filter(g => g.l.length), N = [];
-  da.forEach((g, i) => { g.rx = da.length === 1 ? (g.l.length < 3 ? 78 : 108) : da.length === 2 ? [84, 136][i] : [80, 112, 142][i]; g.ry = g.rx * 1.2 + (i ? 4 : 8); const r = [27, 23, 20][i];
-    g.l.forEach((p, j) => { const n = { p, g, r, name: kurz(p), a: -Math.PI / 2 + (j + (i % 2) / 2) / g.l.length * 6.283 + i * .4 }; n.w = Math.max(r * 2 + 8, Math.min(104, Math.min(14, n.name.length) * 7.1 + 6)); N.push(n); }); });
-  const ort = n => { n.x = Math.max(n.w / 2 + 2, Math.min(358 - n.w / 2, C + Math.cos(n.a) * n.g.rx * (n.k || 1))); n.y = Math.sin(n.a) * n.g.ry * (n.k || 1); }; N.forEach(ort);
-  // Gesichter samt Namen auf ihrem Ring auseinanderschieben, bis nichts mehr übereinander liegt
-  for (let it = 0, stoss = 1; it < 400 && stoss; it++) { stoss = 0; for (const n of N) if (Math.abs(n.x - C) < n.w / 2 + 30 && n.y - n.r < 47 && n.y + n.r + 17 > -47 && (n.k || 1) < 1.35) { n.k = (n.k || 1) + .02; ort(n); stoss = 1; }   // nicht aufs Poster
-    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) {
-    const a = N[i], b = N[j]; if (Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || a.y - a.r - 5 >= b.y + b.r + 17 || b.y - b.r - 5 >= a.y + a.r + 17) continue;
-    stoss = 1; const d = Math.sin(b.a - a.a) || .01, s = (d > 0 ? 1 : -1) * .035; a.a -= s; b.a += s * 1.1; ort(a); ort(b); } }
-  const oben = Math.min(-50, ...N.map(n => n.y - n.r - 6), ...da.map(g => -g.ry - 6)), unten = Math.max(50, ...N.map(n => n.y + n.r + 18), ...da.map(g => g.ry + 6)), H = unten - oben, CY = -oben;
-  // Beschriftung an die freieste Stelle ihres Rings
-  const lab = da.map(g => { let best = null, bd = -1; for (let i = 0; i < 48; i++) { const a = i * .1309, x = C + Math.cos(a) * g.rx, y = Math.sin(a) * g.ry; if (x < 34 || x > 326) continue; const d = Math.min(...N.map(n => Math.hypot((x - n.x) / 1.5, y - n.y - 5) - n.r)); if (d > bd) { bd = d; best = [x, y]; } } return bd < 9 ? "" : `<text x="${best[0].toFixed(1)}" y="${(best[1] + CY + 3).toFixed(1)}" class="elab" text-anchor="middle">${g.txt}</text>`; }).join("");
-  const nodes = N.map((n, i) => `<g transform="translate(${n.x.toFixed(1)},${(n.y + CY).toFixed(1)})"><g class="pop person1" style="animation-delay:${(.12 + i * .05).toFixed(2)}s" data-pid="${n.p.id}">
-      <g transform="scale(${(n.r / 17).toFixed(3)})"><circle r="17" class="eface"/>${n.p.img ? `<image href="${IMG}${imgSz("w185")}${esc(n.p.img)}" x="-17" y="-19" width="34" height="51" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : persSvg(n.p) || `<text class="ename" y="4">${esc(n.p.name[0])}</text>`}</g>
-      <circle r="${n.r}" fill="none" stroke="${n.g === da[0] ? "var(--accent)" : "var(--line)"}" stroke-width="${n.g === da[0] ? 2.5 : 1.5}"/>
-      <circle cx="${n.r * .75}" cy="${-n.r * .72}" r="9" class="ebad"/><text x="${n.r * .75}" y="${-n.r * .72 + 3.5}" class="ecnt" style="font-size:10px">${n.p.n > 99 ? "99" : n.p.n}</text>
-      <text y="${n.r + 13}" class="ename">${esc(n.name.length > 14 ? n.name.slice(0, 13) + "…" : n.name)}</text></g></g>`).join("");
-  const poster = d?.poster_path ? `<image href="${IMG}${imgSz("w185")}${esc(d.poster_path)}" x="${C - 30}" y="${CY - 45}" width="60" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensPclip)"/>` : `<circle cx="${C}" cy="${CY}" r="30" class="eface"/>`;
-  const reihe = l => `<div class="ensneu">${l.map(p => `<button data-pid="${p.id}" aria-label="${esc(p.name)}">${p.n ? `<em>${p.n > 99 ? 99 : p.n}</em>` : ""}${p.img ? `<img src="${IMG}${imgSz("w185")}${esc(p.img)}" alt="" loading="lazy" draggable="false">` : persLetter(p, `<span class="wph">${esc(p.name[0])}</span>`)}<span>${esc(kurz(p))}</span></button>`).join("")}</div>`;
-  body.innerHTML = `<div class="ens">${N.length ? `<svg viewBox="0 0 360 ${H.toFixed(0)}">
-    <defs><clipPath id="ensClip"><circle r="17"/></clipPath><clipPath id="ensPclip"><rect x="${C - 30}" y="${CY - 45}" width="60" height="90" rx="8"/></clipPath></defs>
-    ${da.map((g, i) => `<ellipse cx="${C}" cy="${CY}" rx="${g.rx}" ry="${g.ry}" class="ering r${i + 1}"/>`).join("")}${lab}${poster}${nodes}</svg>` : ""}
-    <div class="enssum">${top ? `Du kennst <b>${known.length} von ${people.length}</b> aus der Besetzung. Am vertrautesten: <b>${esc(top.name)}</b> – ${plural(top.n, "Titel", "Titel")} gesehen.<span class="note">z. B. ${top.hits.slice(0, 4).map(h => esc(h.title)).join(" · ")}</span>` : "Alles neue Gesichter – spannend!"}</div>
-    ${rest.length ? `<h4>Kennst du auch (${rest.length})</h4>${reihe(rest)}` : ""}${neu.length ? `<h4>Neu für dich (${neu.length})</h4>${reihe(neu)}` : ""}</div>`;
+  const TXT = ["5+", "3–4", "1–2", "neu für dich"], stufe = n => n >= 5 ? 0 : n >= 3 ? 1 : n >= 1 ? 2 : 3, C = 222, HO = 1.24, R0 = [80, 120, 158, 194], platz = r => Math.floor(7 * r / 64);
+  people.sort((a, b) => b.n - a.n); const known = people.filter(p => p.n), top = known[0], G = [0, 1, 2, 3].map(i => people.filter(p => stufe(p.n) === i));
+  let ringe = G.map((l, i) => ({ l, s: i, r: R0[i] }));
+  if (ringe.some(g => g.l.length > platz(g.r))) {   // zu viele für einen Ring: zweiter Ring mit derselben Zahl daneben, statt jemanden falsch einzuordnen
+    ringe = []; G.forEach((l, s) => { for (let i = 0; i < l.length;) { const n = platz(R0[Math.min(3, ringe.length)]); ringe.push({ l: l.slice(i, i + n), s, r: 0 }); i += n; } });
+    ringe.forEach((g, i) => { g.r = ringe.length < 3 ? [108, 178][i] : ringe.length < 5 ? R0[i] : 80 + 114 * i / (ringe.length - 1); });
+  }
+  const N = ringe.flatMap((g, gi) => g.l.map((p, j) => { const name = kurz(p), kn = name.length > 11 ? name.slice(0, 10) + "…" : name; return { p, g, name: kn, w: Math.max(40, kn.length * 6.4 + 4), a: -Math.PI / 2 + (j + .5) / g.l.length * 6.283 + gi * .45 }; }));
+  const ort = n => { n.x = C + Math.cos(n.a) * n.g.r; n.y = C + Math.sin(n.a) * n.g.r * HO; }; N.forEach(ort);
+  // nur auf dem eigenen Ring verschieben, der Abstand zur Mitte bleibt genau
+  for (let it = 0, stoss = 1; it < 900 && stoss; it++) { stoss = 0;
+    for (const n of N) if (Math.abs(n.x - C) < n.w / 2 + 31 && n.y - 18 < C + 47 && n.y + 33 > C - 47) { n.a += (Math.cos(n.a) * Math.sin(n.a) > 0 ? -1 : 1) * .03; ort(n); stoss = 1; }   // nicht aufs Poster
+    for (let i = 0; i < N.length; i++) for (let j = i + 1; j < N.length; j++) { const a = N[i], b = N[j]; if (Math.abs(a.x - b.x) >= (a.w + b.w) / 2 || a.y - 20 >= b.y + 33 || b.y - 20 >= a.y + 33) continue; stoss = 1; const d = Math.sin(b.a - a.a) || .01, s = (d > 0 ? 1 : -1) * .025; a.a -= s; b.a += s * 1.15; ort(a); ort(b); } }
+  const lab = ringe.map((g, i) => { if (ringe[i - 1]?.s === g.s) return ""; let best = null, bd = -1; for (let k = 0; k < 60; k++) { const a = -Math.PI / 2 + k * .1047, x = C + Math.cos(a) * g.r, y = C + Math.sin(a) * g.r * HO; if (x < 40 || x > 404) continue; const d = Math.min(99, ...N.map(n => Math.hypot((x - n.x) / 1.4, y - n.y - 6) - 20)) - k * .001; if (d > bd) { bd = d; best = [x, y]; } } return `<text x="${best ? best[0].toFixed(1) : C}" y="${((best ? best[1] : C - g.r * HO) + 4).toFixed(1)}" class="elab" text-anchor="middle">${TXT[g.s]}</text>`; }).join("");
+  const nodes = N.map((n, i) => `<g transform="translate(${n.x.toFixed(1)},${n.y.toFixed(1)})"><g class="pop person${n.p.n ? 1 : 0}" style="animation-delay:${(.12 + i * .035).toFixed(2)}s" data-pid="${n.p.id}">
+      <circle r="17" class="eface"/>${n.p.img ? `<image href="${IMG}${imgSz("w185")}${esc(n.p.img)}" x="-17" y="-19" width="34" height="51" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensClip)"/>` : persSvg(n.p) || `<text class="ename" y="4">${esc(n.p.name[0])}</text>`}
+      <circle r="17" fill="none" stroke="${n.g.s === 0 ? "var(--accent)" : "var(--line)"}" stroke-width="${n.g.s === 0 ? 2.5 : 1}"/>
+      ${n.p.n ? `<circle cx="13" cy="-13" r="8" class="ebad"/><text x="13" y="-9.5" class="ecnt">${n.p.n > 99 ? "99" : n.p.n}</text>` : ""}
+      <text y="30" class="ename">${esc(n.name)}</text></g></g>`).join("");
+  const poster = d?.poster_path ? `<image href="${IMG}${imgSz("w185")}${esc(d.poster_path)}" x="${C - 30}" y="${C - 45}" width="60" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#ensPclip)"/>` : `<circle cx="${C}" cy="${C}" r="30" class="eface"/>`;
+  body.innerHTML = `<div class="ens"><svg viewBox="-10 -42 464 540">
+    <defs><clipPath id="ensClip"><circle r="17"/></clipPath><clipPath id="ensPclip"><rect x="${C - 30}" y="${C - 45}" width="60" height="90" rx="8"/></clipPath></defs>
+    ${ringe.map(g => `<ellipse cx="${C}" cy="${C}" rx="${g.r}" ry="${(g.r * HO).toFixed(1)}" class="ering r${g.s + 1}"/>`).join("")}${lab}${poster}${nodes}</svg>
+    <div class="enssum">Du kennst <b>${known.length} von ${people.length}</b> aus der Besetzung.${top ? ` Am vertrautesten: <b>${esc(top.name)}</b> – ${plural(top.n, "Titel", "Titel")} gesehen.<span class="note">z. B. ${top.hits.slice(0, 4).map(h => esc(h.title)).join(" · ")}</span>` : " Alles neue Gesichter – spannend!"}</div></div>`;
   // Tippen = Person öffnen · lange drücken = Titel zeigen, woher du die Person kennst
   const svgEl = body.querySelector(".ens"), byId = new Map(people.map(p => [String(p.id), p]));
   let lt = 0, longDone = false;
@@ -16983,6 +16978,13 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.64": ["🔖 Gemerkte Filter: 1× grün, 2× rot (ohne das), 3× aus. Was du sonst gewählt hast, bleibt an",
+           "↔ Kategorie lange drücken: nach links, nach rechts oder alle neu ordnen",
+           "🎞 Titel-Fenster: „Ähnliche Titel“ klappt wieder zu, die Seite dahinter steht still",
+           "📖 Buch- und Mangavorlage im neuen Aussehen, vom Reiter „Reihe“ direkt erreichbar",
+           "🎯 Ensemble-Radar: wieder alle auf einen Blick, je näher an der Mitte, desto vertrauter",
+           "🛋 Raum: Schimmern und Wackeln zeigen, was man antippen kann. Dein Begleiter schaltet auch mal um",
+           "🎬 Ruhiger: kein Zwischenbild mehr unter 🎲, die Fotoblende kommt nur beim großen Titelbild"],
   "4.63": ["🎞 Titel-Fenster mit vier Reitern: Entdecken, Reihe oder Staffeln, Inhalt, Mehr",
            "🧵 Neu in der Statistik: Filmfäden. Sechs deiner Leute und die Titel, in denen sie sich treffen",
            "🌌 Titel-Universum und 🎯 Ensemble-Radar neu gestaltet, 🪐 Serien-Galaxie passt ins Bild",

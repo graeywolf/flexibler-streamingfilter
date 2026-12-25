@@ -1,4 +1,4 @@
-// 🎯 Ensemble-Radar: Bekannte ums Poster ohne Überdeckung, Neue als Reihe darunter
+// 🎯 Ensemble-Radar: alle auf vier Ringen ums Poster, ohne Überdeckung, Abstand = wie gut man sie kennt
 const fs = require('fs');
 const { start, check, finish, fresh, OUT } = require(process.env.LIB || './lib');
 (async () => {
@@ -19,14 +19,15 @@ const { start, check, finish, fresh, OUT } = require(process.env.LIB || './lib')
         const r = await ev(() => {
           const ens = $('#ensBody .ens'), svg = ens.querySelector('svg'), S = svg?.getBoundingClientRect(), g = [...ens.querySelectorAll('svg g[data-pid]')].map(e => { const f = e.querySelector(':scope > circle').getBoundingClientRect(), t = [...e.querySelectorAll(':scope > text')].pop().getBoundingClientRect(); return [f, t]; }), po = svg?.querySelector(':scope > image')?.getBoundingClientRect();
           const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2; let ue = 0; g.forEach((a, i) => { g.forEach((b, j) => { if (j > i && a.some(x => b.some(y => hit(x, y)))) ue++; }); if (po && a.some(x => hit(x, po))) ue++; });
-          return { am: g.length, reihe: ens.querySelectorAll('.ensneu [data-pid]').length, ue, raus: g.flat().filter(b => b.left < S.left - 1 || b.right > S.right + 1 || b.top < S.top - 1 || b.bottom > S.bottom + 1).length, hoehe: S ? Math.round(S.height) : 0, quer: $('#ensDlg').scrollWidth > $('#ensDlg').clientWidth + 1 };
+          const V = svg.viewBox.baseVal, mal = V.width / S.width, ab = [...svg.querySelectorAll('g[data-pid]')].map(e => { const b = e.querySelector(':scope > circle').getBoundingClientRect(), z = e.querySelector('.ecnt'); return [Math.hypot((b.left + b.right) / 2 - S.left - (222 - V.x) / mal, ((b.top + b.bottom) / 2 - S.top - (222 - V.y) / mal) / 1.24) * mal, z ? +z.textContent : 0]; }), ring = ab.every(a => ab.every(b => a[1] <= b[1] || a[0] <= b[0] + 2));
+          return { ring, am: g.length, reihe: ens.querySelectorAll('.ensneu [data-pid]').length, ue, raus: g.flat().filter(b => b.left < S.left - 1 || b.right > S.right + 1 || b.top < S.top - 1 || b.bottom > S.bottom + 1).length, hoehe: S ? Math.round(S.height) : 0, quer: $('#ensDlg').scrollWidth > $('#ensDlg').clientWidth + 1 };
         });
-        check(`${W} px, ${f}: niemand fehlt, nichts überdeckt oder abgeschnitten`, r.am + r.reihe === 18 && !r.ue && !r.raus && !r.quer, JSON.stringify(r)); await p.screenshot({ path: `${OUT}/radar-${W}-${f}.png` });
+        check(`${W} px, ${f}: niemand fehlt, nichts überdeckt oder abgeschnitten`, r.am === 18 && !r.reihe && r.ring && !r.ue && !r.raus && !r.quer, JSON.stringify(r)); await p.screenshot({ path: `${OUT}/radar-${W}-${f}.png` });
       }
       await ev(() => { window.pid = 0; window.opAlt ||= openPerson; openPerson = id => { window.pid = id; }; });
       const lang = async s => { const b = await p.locator(s).first().boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + 15); await p.mouse.down(); await w(650); await p.mouse.up(); await w(300); };
       await lang('#ensBody svg g[data-pid]'); check(`${W} px: lange drücken zeigt „Kennst du aus“`, await ev(() => /Kennst du aus/.test($('.enspop')?.textContent || '') && $('#ensDlg').open)); await ev(() => $('.enspop [data-ex]').click());
-      await p.locator('#ensBody .ensneu [data-pid]').first().tap(); await w(300); check(`${W} px: Antippen in der Reihe öffnet die Person`, await ev(() => window.pid > 0 && !$('#ensDlg').open));
+      await p.locator('#ensBody svg g[data-pid]').last().tap(); await w(300); check(`${W} px: Antippen öffnet die Person`, await ev(() => window.pid > 0 && !$('#ensDlg').open));
     }
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors); await browser.close();
