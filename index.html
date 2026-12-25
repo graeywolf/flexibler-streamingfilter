@@ -1225,6 +1225,13 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   body:has(:is(#toast[popover]:popover-open, #toast:not([popover], [hidden])):not(.at)) .toTop { bottom: calc(92px + env(safe-area-inset-bottom)); }
   #spaceDlg[data-mode=uni] .wsort { flex-wrap: wrap; }
   @media (max-width: 385px) { .fxst .segs.gfxp button { font-size: 12px; } .space .wsort { gap: 5px; } .space .wsort button { padding-left: 8px; padding-right: 8px; font-size: 13px; } }
+  /* Offenes Fenster: Die Seite dahinter steht still, auch wenn das Fenster selbst nichts zu scrollen hat */
+  html:has(dialog:modal) { overflow: hidden; } dialog, .dlg, #detailBody, #credBody { overscroll-behavior: contain; } @media (pointer: fine) { html { scrollbar-gutter: stable; } }
+  /* Vorlage: gleicher Rahmen wie die anderen Bereiche */
+  #dVorl details.vorl { scroll-margin-top: 64px; border-radius: 12px; padding: 0 12px; } #dVorl details.vorl > summary { padding: 11px 0; font-size: 14px; line-height: 1.4; color: var(--text); } #dVorl .vlb { margin: 0; padding-bottom: 12px; } #dVorl details.vorl > summary b { overflow-wrap: anywhere; } .vkopf { display: flex; gap: 12px; align-items: center; margin: 2px 0 10px; } .vkopf img { width: 64px; border-radius: 8px; flex: none; box-shadow: 0 4px 14px #0008; } .vkopf div { display: grid; gap: 3px; min-width: 0; } .vkopf a { color: inherit; } .vkopf b { font-weight: 600; }
+  .vspr { margin-top: 8px; padding: 8px 2px; min-height: 40px; border: 0; background: none; box-shadow: none; color: var(--accent); font-size: 14px; }
+  .vlb .blks { gap: 6px; margin: 0 0 10px; } .vlb .blk { padding: 4px 11px; font-size: 13px; background: color-mix(in srgb, var(--text) 6%, transparent); } .vreihe { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; }
+  .vlb ol.ohne li { grid-template-columns: 1fr auto; } .vlb li b.n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; align-self: center; font-size: 12.5px; background: color-mix(in srgb, var(--text) 9%, transparent); } .vlb li.here b.n { background: var(--accent); color: #0b1220; } .vlb li:first-child { border-top: 0; } .vlb ol { margin-bottom: 0; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -3102,7 +3109,7 @@ function trailRest(e) {
   const z = e.sc; if (z?.t && e.d === "detail") { dTabAn = { k: e.k.slice(2), t: z.t }; dTabs(); } if (!z || !(z.y > 60)) return; const det = e.d === "detail", box = () => $(det ? "#detailBody" : "#credBody"), t0 = Date.now(); let auf = !det, stop = false; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, aus, { once: true, capture: true }));
   const tick = () => {
     if (stop || Date.now() - t0 > 6000 || !document.getElementById(e.d)?.open || (det ? "t:" + detailKey !== e.k : trailCred !== e.k)) return; const b = box();
-    if (!auf && $("#dProvLinks")) { auf = true; z.o.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; }); if (z.c && !$("#collBox")?.innerHTML) showCollection(); if (z.r) $('#detailBody [data-act="recs"]')?.click(); }
+    if (!auf && $("#dProvLinks")) { auf = true; z.o.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; }); if (z.c && !$("#collBox")?.innerHTML) showCollection(); if (z.r && !$("#recBox")?.innerHTML) showRecs(); }
     if (auf) { const max = b.scrollHeight - b.clientHeight; b.scrollTop = Math.min(z.y, max); if (max >= z.y && Date.now() - t0 > 900) return; } setTimeout(tick, 120);
   }; setTimeout(tick, 30);
 }
@@ -3445,7 +3452,7 @@ function serieLaeuft(k) {   // angefangen, ruht nicht und ist noch nicht ganz ge
   if (!d || !["Ended", "Canceled"].includes(d.status)) return true; const st = progressStats(k, d); return st.watched < st.aired;
 }
 const dTabWunsch = k => dTabAn?.k === k ? dTabAn.t : serieLaeuft(k) ? "r" : state.opts.dtab?.[k.split(":")[0]] || "e";
-const dVoll = p => [...p.querySelectorAll("button, a, details, .note")].some(x => !x.hidden && getComputedStyle(x).display !== "none");
+const dVoll = p => [...p.querySelectorAll("button, a, details, .note")].some(x => !x.hidden && x.dataset.act !== "vsprung" && getComputedStyle(x).display !== "none");   // der Sprung zur Buchreihe allein ist kein Reiter
 function dTabs() {   // Reiter ohne Inhalt fallen weg; kommt später noch etwas dazu, taucht der Reiter auf
   const L = $("#dTabs"); if (!L) return; const da = $$("#dPanes > .dpane").filter(dVoll).map(p => p.dataset.dp), w = dTabWunsch(detailKey), an = da.includes(w) ? w : da[0];
   L.hidden = !da.length; L.querySelectorAll("button").forEach(b => { const t = b.dataset.dtab, x = t === an; b.hidden = !da.includes(t); b.classList.toggle("an", x); b.setAttribute("aria-selected", x); b.tabIndex = x ? 0 : -1; });
@@ -5533,7 +5540,7 @@ function renderDetail(type, d, prov) {
         ${(d.seasons || []).some(x => x.season_number > 0) ? progressBlock(k, d) : ""}
         <details class="seasons" id="dSeasons"><summary>Staffeln &amp; Verfügbarkeit – lädt …</summary><div id="dSeasonPick"></div><div id="dSeasonBody"></div></details>` : d.belongs_to_collection ? `
         <button data-act="coll" class="small coll" data-help="Alle Teile der Reihe zeigen oder einklappen"><i class="ic">📚</i> Teil der Reihe: <b>${esc(d.belongs_to_collection.name)}</b></button><div id="collBox"></div>
-        <button data-act="who" class="small coll whor" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button>` : ""}
+        <button data-act="who" class="small coll whor" data-help="Wer ist wann dabei? Raster: Person × Teil der Filmreihe">📺 Wer ist wann dabei?</button><div id="dVorlS"></div>` : ""}
       </div>
       <div class="dpane" data-dp="i" id="dP-i" role="tabpanel" aria-labelledby="dT-i" hidden>
         ${ftHTML(k)}
@@ -5576,19 +5583,19 @@ async function merkMissing(items, after) {
 async function showCollection() {
   const k = detailKey, [type, id] = k.split(":");
   const d = detailCache.get(k); const c = d?.belongs_to_collection; if (!c) return;
-  const box = $("#collBox");
+  const box = $("#collBox"), nr = boxAuf(box);
   box.innerHTML = "<div class='help'>Lade die Reihe …</div>";
   try {
     if (!collCache.has(c.id)) collCache.set(c.id, await tmdb(`/collection/${c.id}`, { language: LANG }));
     const col = collCache.get(c.id);
     const parts = (col.parts || []).filter(p => p.release_date || p.poster_path).sort((a, b) => (a.release_date || "9999").localeCompare(b.release_date || "9999")).map(p => norm(p, "movie"));
     const infos = await Promise.all(parts.map(it => titleProviders("movie", it.id).catch(() => null)));
-    if (detailKey !== k) return;
+    if (detailKey !== k || box._nr !== nr) return;
     box._parts = parts;
     const nSeen = parts.filter(it => seen[keyOf("movie", it.id)]).length;
     box.innerHTML = `<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
       <div class="collrow">${parts.map((it, i) => `<div class="collitem${String(it.id) === id ? " here" : ""}"><span class="cnum">${i + 1}</span>${cardHTML(it, infos[i])}</div>`).join("")}</div>`;
-  } catch (e) { box.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
+  } catch (e) { if (box._nr === nr) box.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 
 // „Won 3 Oscars. 59 wins & 120 nominations total“ → „3 Oscars · 59 Preise · 120 Nominierungen“
@@ -5655,17 +5662,24 @@ function loadDetailExtras(type, d, prov) {
   }
 }
 
+// Zweites Tippen klappt wieder zu. Jede Runde hat eine Nummer: Was danach noch lädt, macht nichts mehr auf
+const boxNr = b => (b._nr = (b._nr || 0) + 1);
+function boxZu(b) {
+  if (!b.innerHTML || b._zu) return false; boxNr(b); const h = b.offsetHeight, weg = () => { if (b._zu !== a) return; b._zu = null; b.innerHTML = b.style.cssText = ""; }; let a = b._zu = 1;
+  if (!h || isRM()) { weg(); return true; } b.style.overflow = "hidden"; a = b._zu = b.animate([{ height: h + "px", opacity: 1 }, { height: 0, opacity: 0, marginTop: 0 }], { duration: Math.min(320, 160 + h / 6), easing: "ease-in-out", fill: "forwards" }); a.onfinish = () => { weg(); a.cancel(); }; return true;
+}
+const boxAuf = b => { const a = b._zu; b._zu = null; if (a?.cancel) { a.onfinish = null; a.cancel(); b.style.cssText = ""; } return boxNr(b); };
 async function showRecs() {
   const k = detailKey, [type] = k.split(":");
   const d = detailCache.get(k);
-  const box = $("#recBox");
+  const box = $("#recBox"), nr = boxAuf(box), da = () => detailKey === k && box._nr === nr;
   box.innerHTML = "<div class='help'>Suche ähnliche Titel …</div>";
   if (!d.recommendations) { try { d.recommendations = await tmdb(`/${type}/${d.id}/recommendations`, { language: LANG }, true); } catch { d.recommendations = { results: [] }; } }
-  if (detailKey !== k) return;
+  if (!da()) return;
   box.innerHTML = "<div class='help'>Prüfe Verfügbarkeit …</div>";
   const recs = (d.recommendations?.results || []).slice(0, 20).map(r => norm(r, type));
   const infos = await Promise.all(recs.map(it => titleProviders(it.type, it.id).catch(() => null)));
-  if (detailKey !== k) return;
+  if (!da()) return;
   box._k = k;
   const all = !!state.opts.recAll, base = recs.map((it, i) => ({ it, info: infos[i] })).filter(r => !seen[keyOf(r.it.type, r.it.id)]);
   const rows = all ? base.sort((a, b) => (mineOf(b.info).length ? 1 : 0) - (mineOf(a.info).length ? 1 : 0)) : base.filter(r => mineOf(r.info).length);   // 4.15: 🌐 Alle = auch fremde (abgedunkelt, hinten)
@@ -5703,9 +5717,9 @@ $("#detail").addEventListener("click", e => {
   switch (b.dataset.act) {
     case "close": dlgBack($("#detail")); break;
     case "gallery": openPosterBig(); break;
-    case "recs": { b.disabled = true; const end = ringBtn(b); Promise.resolve(showRecs()).finally(() => end()); break; }
+    case "recs": { if (boxZu($("#recBox"))) break; const end = ringBtn(b); Promise.resolve(showRecs()).finally(() => end()); break; }
     case "devraw": devRaw(detailKey, detailCache.get(detailKey)); break;
-    case "coll": { animIc("coll", "a-fold"); const box = $("#collBox"); if (box.innerHTML) { box.innerHTML = ""; break; } showCollection(); break; }
+    case "coll": { animIc("coll", "a-fold"); if (!boxZu($("#collBox"))) showCollection(); break; }
     case "credits": openCredits(); break;
     case "kinoset": { openSettings("#secKino"); break; }
     case "caladd": { const k = detailKey; if (clap(b)) setTimeout(() => { if (detailKey === k && $("#detail").open && !$("#calAddDlg").open) openCalAdd(); }, 300); else openCalAdd(); break; }
@@ -5726,13 +5740,13 @@ $("#detail").addEventListener("click", e => {
     case "kperson": openPerson(Number(b.dataset.pid), true); break;
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": ovToggle(); break;
-    case "vorl": vorlToggle(Number(b.dataset.i)); break;
+    case "vsprung": vorlHin(b.dataset.i); break;
     case "bech": toast(b.dataset.help, b); break;
     case "trs": trSeason(Number(b.dataset.s)); break;
     case "trv": trPlay(b.dataset.yt); break;
     case "trmore": TR.all = true; trPaint(); break;
     case "revmore": { const m = MX.get(k); if (m) { m.revN = (m.revN || 5) + 10; mxPaint(k); } break; }
-    case "gmix": { const box = $("#gmixBox"); if (box.innerHTML) { box.innerHTML = ""; break; } loadGmix(1, true); break; }
+    case "gmix": if (boxZu($("#gmixBox"))) gmix.seq++; else loadGmix(1, true); break;
     case "gmixmore": b.disabled = true; loadGmix(gmix.page + 1); break;
     case "staf": stafSchalt(k, it); break;
     case "lists": animIc("lists", "a-fold"); if ($("#listBox").innerHTML) $("#listBox").innerHTML = ""; else renderListBox(k); break;
@@ -5780,7 +5794,7 @@ async function loadGmix(page, scroll) {
   const seq = ++gmix.seq;
   if (page === 1) { gmix.items = []; gmix.page = 0; gmix.total = 0; gmix.pages = 0; }
   const on = gmix.all.filter(g => !gmix.off.has(g.id));
-  gmix.busy = !!on.length; renderGmix();
+  gmix.busy = !!on.length; boxAuf($("#gmixBox")); renderGmix();
   if (scroll) $("#gmixBox").scrollIntoView({ block: "nearest", behavior: isRM() ? "auto" : "smooth" });
   if (!on.length) return;
   const prov = activeProviders().length ? activeProviders() : state.selected;
@@ -12063,19 +12077,27 @@ async function vorlTeile(v) {
 const vorlOffen = new Set();
 function vorlHTML(k, e) {
   if (!mxOn("vorl") || !e?.v.length) return "";
-  return e.v.map((v, i) => { const [, ic, w] = vKind(v.ty), auf = vorlOffen.has(k + i); return `<div class="btnrow"><button data-act="vorl" data-i="${i}" class="small coll" aria-expanded="${auf}"><i class="ic">${ic}</i> ${w}: <b>${esc(v.n)}</b>${v.o ? ` · ${ic === "👾" ? "Teil" : "Band"} ${v.o}` : ""} ›</button></div>${auf ? `<div class="vlb" data-vl="${i}">${vorlBox(v)}</div>` : ""}`; }).join("");
+  return e.v.map((v, i) => { const [, ic, w] = vKind(v.ty), auf = vorlOffen.has(k + i); return `<details class="seasons vorl" data-vl="${i}"${auf ? " open" : ""}><summary data-act="vorl">${ic} ${w}: <b>${esc(v.n)}</b>${v.o ? ` · ${ic === "👾" ? "Teil" : "Band"} ${v.o}` : ""}</summary><div class="vlb">${auf ? vorlBox(v) : ""}</div></details>`; }).join("");
 }
 // Mehr zum Buch: Websuche, Wikipedia (deutsch, sonst englisch). Nur Druckwerke, bei Figuren und Spielen ohne „Kaufen oder leihen“
 const buchWort = v => ({ "📖": "Buch", "🎌": "Manga", "💬": "Comic", "👾": "Spiel" })[vKind(v.ty)[1]] || "", buchLinks = v => { const w = buchWort(v), q = [v.n, v.a[0], w].filter(Boolean).join(" "), a = (u, t) => `<a class="blk" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-  return `<div class="btnrow blks">${a(sucheUrl(q), "🔎 Suchen")}${w && w !== "Spiel" ? a(sucheUrl(q + " kaufen oder leihen"), "🛒 Kaufen oder leihen") : ""}${/^Q\d+$/.test(v.q) ? a("https://www.wikidata.org/wiki/Special:GoToLinkedPage?site=dewiki,enwiki&itemid=" + v.q, "Wikipedia") : ""}</div>`; };
+  return `<div class="btnrow blks">${a(sucheUrl(q), "🔎 Suchen")}${w && w !== "Spiel" ? a(sucheUrl(q + " kaufen oder leihen"), "🛒 Kaufen oder leihen") : ""}</div>`; };
 function vorlBox(v) {
-  const l = vTeile.get(v.sr || v.q), art = [v.a.length ? "von " + v.a.slice(0, 3).join(", ") : "", v.y].filter(Boolean).join(" · "), w = v.tm ? "movie:" + v.tm : v.tt ? "tv:" + v.tt : "";
-  return `${art ? `<div class="note">${esc(art)}</div>` : ""}${vBildHTML(v)}${buchLinks(v)}${w ? `<div class="btnrow"><button class="small" data-vgo="${w}">🎬 ${esc(v.n)} öffnen</button></div>` : ""}${!l ? `<div class="help">Lade die Reihe …</div>` : l === "err" ? `<div class="help">Wikidata ist gerade nicht erreichbar. Zum Wiederholen zuklappen und neu öffnen.</div>` : l.length < 2 ? (art || w ? "" : `<div class="help">Mehr ist dazu nicht eingetragen.</div>`) : `<b>${esc(v.sn || v.n)}</b> <span class="note">${plural(l.length, "Teil", "Teile")}</span><ol>${l.map(x => `<li class="${x.q === v.q ? "here" : ""}${x.bald ? " bald" : ""}"><b class="n">${x.o || "·"}</b><span>${x.art ? `<a href="${esc(x.art)}" target="_blank" rel="noopener" title="Bei Wikipedia nachlesen">${esc(x.n)}</a>` : `<a href="${esc(sucheUrl([x.n, v.a[0], buchWort(v)].filter(Boolean).join(" ")))}" target="_blank" rel="noopener" title="Im Web suchen">${esc(x.n)}</a>`}</span><small>${x.bald ? "noch nicht da" : x.y}</small></li>`).join("")}</ol>`}`;
+  const l = vTeile.get(v.sr || v.q), art = [v.a.length ? "von " + v.a.slice(0, 3).join(", ") : "", v.y].filter(Boolean).join(" · "), w = v.tm ? "movie:" + v.tm : v.tt ? "tv:" + v.tt : "", e = vBild.get(v.q), num = Array.isArray(l) && l.some(x => x.o);
+  const mehr = [e?.p || e?.t ? [e.u, e.h] : 0, /^Q\d+$/.test(v.q) ? ["https://www.wikidata.org/wiki/Special:GoToLinkedPage?site=dewiki,enwiki&itemid=" + v.q, "Wikipedia"] : 0].filter(Boolean).map(([u, t]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : t).join(" · ");
+  const kopf = art || mehr || e?.t ? `<div class="vkopf${e?.p || e?.t ? " vcov" : ""}">${e?.p ? `<img src="${esc(e.p)}" alt="Cover" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div>${art ? `<b>${esc(art)}</b>` : ""}${e?.t ? `<span>${esc(e.t)}</span>` : ""}${mehr ? `<span class="note">${mehr}</span>` : ""}</div></div>` : "";
+  return `${kopf}${buchLinks(v)}${w ? `<div class="btnrow"><button class="small" data-vgo="${w}">🎬 ${esc(v.n)} öffnen</button></div>` : ""}${!l ? `<div class="help">Lade die Reihe …</div>` : l === "err" ? `<div class="help">Wikidata ist gerade nicht erreichbar. Zum Wiederholen zuklappen und neu öffnen.</div>` : l.length < 2 ? (art || w ? "" : `<div class="help">Mehr ist dazu nicht eingetragen.</div>`) : `<div class="vreihe"><b>${esc(v.sn || v.n)}</b><span class="note">${plural(l.length, "Teil", "Teile")}</span></div><ol${num ? "" : ` class="ohne"`}>${l.map(x => `<li class="${x.q === v.q ? "here" : ""}${x.bald ? " bald" : ""}">${num ? `<b class="n">${x.o || "·"}</b>` : ""}<span>${x.art ? `<a href="${esc(x.art)}" target="_blank" rel="noopener" title="Bei Wikipedia nachlesen">${esc(x.n)}</a>` : `<a href="${esc(sucheUrl([x.n, v.a[0], buchWort(v)].filter(Boolean).join(" ")))}" target="_blank" rel="noopener" title="Im Web suchen">${esc(x.n)}</a>`}</span><small>${x.bald ? "noch nicht da" : x.y}</small></li>`).join("")}</ol>`}`;
 }
-async function vorlToggle(i) {
-  const k = detailKey, id = k + i, v = MX.get(k)?.wd?.v[i]; if (!v) return; if (vorlOffen.delete(id)) return mxPaint(k); vorlOffen.add(id); const r = v.sr || v.q; if (vTeile.get(r) === "err") vTeile.delete(r); mxPaint(k); vBildLade(v, k);
-  try { await vorlTeile(v); } catch { vTeile.set(r, "err"); } if (detailKey === k) mxPaint(k);
+// Kleine Zeile im Reiter Reihe: springt zur Buchreihe im Reiter Inhalt
+const vReihe = v => !!buchWort(v) && buchWort(v) !== "Spiel" && (!!v.sr || v.ty.some(t => /reihe|serie|zyklus|logie/i.test(t)) || buchWort(v) !== "Buch");
+function vorlSprung(e) { const i = mxOn("vorl") && e?.v ? e.v.findIndex(vReihe) : -1; if (i < 0) return ""; const w = buchWort(e.v[i]); return `<button data-act="vsprung" data-i="${i}" class="vspr">${vKind(e.v[i].ty)[1]} ${w === "Buch" ? "Buchreihe" : w === "Comic" ? "Comics" : w} ansehen ›</button>`; }
+function vorlHin(i) { const D = $(`#dVorl [data-vl="${i}"]`); if (!D) return; buzz(6); dTabAuf(D); D.open = true; D.scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); }
+async function vorlToggle(D) {
+  const i = Number(D.dataset.vl), k = detailKey, id = k + i, v = MX.get(k)?.wd?.v[i], mal = () => { const B = $(`#dVorl [data-vl="${i}"] .vlb`); if (B && detailKey === k && vorlOffen.has(id)) B.innerHTML = vorlBox(v); }; if (!v) return;
+  if (!D.open) { vorlOffen.delete(id); return; } if (vorlOffen.has(id)) return; vorlOffen.add(id); const r = v.sr || v.q; if (vTeile.get(r) === "err") vTeile.delete(r); mal(); vBildLade(v, k, mal);
+  try { await vorlTeile(v); } catch { vTeile.set(r, "err"); } mal();
 }
+$("#detailBody").addEventListener("toggle", e => { if (e.target.matches?.("details.vorl")) vorlToggle(e.target); }, true);
 $("#detail").addEventListener("click", e => { const b = e.target.closest("[data-vgo]"); if (b) { const [t, id] = b.dataset.vgo.split(":"); openDetail(t, Number(id)); return; } const p = e.target.closest(".rvw p"); if (p && !String(getSelection())) p.classList.toggle("zu"); });
 // 👭 Bechdel-Test
 const BECH = { 1: ["✓", "bestanden"], 0: ["✗", "nicht bestanden"], 2: ["~", "umstritten"] };
@@ -12128,7 +12150,7 @@ function revHTML(k, m) {
 }
 $("#detail").addEventListener("toggle", e => { if (e.target.id === "dRevD") e.target.open ? revAuf.add(detailKey) : revAuf.delete(detailKey); }, true);
 function mxPaint(k) {
-  if (detailKey !== k || !$("#dVorl")) return; const m = MX.get(k) || {}; $("#dVorl").innerHTML = vorlHTML(k, m.wd); bechPaint(k);
+  if (detailKey !== k || !$("#dVorl")) return; const m = MX.get(k) || {}; $("#dVorl").innerHTML = vorlHTML(k, m.wd); const vs = $("#dVorlS"); if (vs) vs.innerHTML = vorlSprung(m.wd); bechPaint(k);
   $("#dRev").innerHTML = m.rev ? revHTML(k, m) : ""; const s = $("#dMxS"); if (s) { s.innerHTML = m.kino?.length ? ` <span class="note">· ${plural(m.kino.length, "Folge lief", "Folgen liefen")} im Kino</span>` : ""; if ($("#dMx").open) $("#dMxB").innerHTML = mxInner(k); } dTabs();
 }
 function mxLoad(type, d) {
@@ -12209,10 +12231,10 @@ $("#detailBody").addEventListener("click", e => { const a = e.target.closest("[d
 $("#detail").addEventListener("close", ostStop); document.addEventListener("visibilitychange", () => { if (document.hidden && OST.i >= 0) ostStop(); });
 // 📚 Buchcover (Open Library) und 🎌 Manga-Umfang (AniList) in der Vorlagen-Box
 const vBild = new Map();
-async function vBildLade(v, k) {
+async function vBildLade(v, k, mal = () => mxPaint(k)) {
   const id = v.q; if (vBild.has(id)) return; vBild.set(id, null); let e;
   try { e = await vBildHol(v, detailCache.get(k)); } catch { vBild.delete(id); return; }
-  vBild.set(id, e); if (detailKey === k && (e.p || e.t)) mxPaint(k);
+  vBild.set(id, e); if (detailKey === k && (e.p || e.t)) mal();
 }
 async function vBildHol(v, d) {
   const art = vKind(v.ty)[1]; let e = {};
@@ -12226,7 +12248,6 @@ async function vBildHol(v, d) {
     }
   return e;
 }
-const vBildHTML = v => { const e = vBild.get(v.q); return e?.p || e?.t ? `<div class="vcov">${e.p ? `<img src="${esc(e.p)}" alt="Cover" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div>${e.t ? `<b>${esc(e.t)}</b>` : ""}<span class="note">${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener">${e.h} ↗</a>` : e.h}</span></div></div>` : ""; };
 // 🕕 Uhrzeit der nächsten Folge (TVmaze). Streamingdienste nennen meist keine, dann bleibt es beim Datum
 async function uhrLade(k, d) {
   const ne = d?.next_episode_to_air, n = ne?.air_date ? daysUntil(ne.air_date) : -1; if (!tvmOn() || !k.startsWith("tv:") || n < 0 || n > 14 || navigator.onLine === false) return;
