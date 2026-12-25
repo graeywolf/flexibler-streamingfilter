@@ -917,7 +917,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   /* 4.24 Ansichten */
   .spn.vorn { z-index: 6; } .spn.planet .spf, .spn.planet .gring { transform: scale(var(--z, 1)); } .spn.planet .spl { top: calc(var(--r) * var(--z, 1) + 6px); } #spWorld.far .spn.vorn .spl, #spWorld.far .spn.me .spl { display: block; } .spn.planet.vorn .spl { font-size: calc(15px / var(--s, 1)); max-width: none; } .spn.planet.weg { opacity: .3; }
   .stern { stroke: #ffd36b; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: sterni .32s calc(var(--v) * .16s) ease-out forwards; filter: drop-shadow(0 0 5px #feb81c); pointer-events: none; } @keyframes sterni { to { stroke-dashoffset: 0; } } .spn.stl .spf { border-color: #ffd36b; animation: sternn .5s calc(var(--v) * .16s) both; } .spn.stl .spl { color: #ffe3a1; opacity: 1; } @keyframes sternn { from { box-shadow: 0 0 0 0 #ffd36b00; } 45% { box-shadow: 0 0 26px 9px #ffd36b; } to { box-shadow: 0 0 13px 3px #ffd36b99; } }
-  #compDots.mv .cdot { left: 0; top: 0; width: 30px; height: 30px; margin: -15px 0 0 -15px; will-change: translate; } .cdot.ping { box-shadow: 0 0 0 3px #fff, 0 0 20px 7px #ffffffb0; transition: box-shadow .1s; } .cdot { transition: box-shadow .7s; } .sonar { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .sonar i { position: absolute; width: 200%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #fff; box-sizing: border-box; }
+  .sonar { position: absolute; width: 0; height: 0; pointer-events: none; z-index: 1; } .sonar i { position: absolute; translate: -50% -50%; border-radius: 50%; border: 1.5px solid #fff; box-sizing: border-box; }
   #fogMap.wipe { touch-action: pan-y; user-select: none; -webkit-user-select: none; }
   #feelJar { text-align: center; } #feelJar canvas { width: 100%; max-width: 420px; height: 210px; touch-action: pan-y; cursor: pointer; }
   .tl i, .tlax span { transition: width .55s cubic-bezier(.4, 1.1, .4, 1), margin .55s, opacity .35s; } .tl.z { overflow-x: hidden; } .tl.z i, .tl.z .tlax span { width: 0; margin-right: -2px; opacity: 0; overflow: hidden; } .tl.z i.an, .tl.z .tlax span.an { width: var(--w); margin-right: 0; opacity: 1; overflow: visible; text-align: center; } .tl.z i.an { position: relative; } .tl.z i.an[data-ty]::before { content: attr(data-n); position: absolute; bottom: calc(100% + 1px); left: 0; right: 0; text-align: center; font: 700 11px system-ui; color: var(--text); } .rm .tl i, .rm .tlax span { transition: none; }
@@ -1253,6 +1253,23 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wheelbox { overflow-x: clip; touch-action: pan-y; -webkit-user-select: none; user-select: none; } .wheelbox.finger { touch-action: none; } .wheelbox.finger svg.wh { cursor: grab; }
   #spaceDlg.ohneleute #spChips [data-spa=hub], #spaceDlg:not(.ohneleute) #spChips [data-spa=leute] { display: none; } .unil { max-width: 210px; overflow: hidden; text-overflow: ellipsis; transition: opacity .4s; animation: unilin .4s; } @keyframes unilin { from { opacity: 0; } } #spaceDlg[data-mode=uni] .spl { transition: opacity .4s; } #spWorld.ruh :is(.unil, .spl) { opacity: 0 !important; transition: none; animation: none; } .unil.pers { color: #cfd8ea; border-color: #ffffff30; }
   .room .wuchs { filter: brightness(calc(1 + var(--wh) * (var(--ls, 0) + var(--lg, 0)))) sepia(calc(.12 * var(--lg, 0))); transition: filter .28s; } .room [data-wm] { -webkit-mask: linear-gradient(#000 0 0), var(--wm) 0 0 / 100% 100% no-repeat; -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0), var(--wm) 0 0 / 100% 100% no-repeat; mask-composite: exclude; } .room .wuchs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .pflst { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; } .pflst button { padding: 0; min-width: 0; height: 36px; } .pflst button.on { background: var(--accent); color: #06121c; border-color: var(--accent); } .pflst button:disabled { opacity: .45; }
+  #fdQ { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdWL { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; margin-top: 4px; } #fdWL h4 { margin: 10px 0 0; font-size: 13px; } #fdWL h4 small { color: var(--muted); font-weight: 400; } #fdWL > .small { margin: 9px auto 2px; display: block; } #fdWL .fdwl i { content-visibility: auto; }
+  #fdR { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdRL { max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; } #fdRL h4 { margin: 11px 0 6px; font-size: 13px; } .fdbs { display: flex; flex-wrap: wrap; gap: 7px; } #fdRL > .fdbs:first-child { margin-top: 10px; } .fde .fdbs { justify-content: center; margin-top: 6px; } .fdbs > button, .fdbs > span { border: 1px solid var(--line); background: #1f2532; border-radius: 99px; font-size: 14px; } .fdbs > button, .fdbs > span > button { padding: 8px 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fdbs > span { display: flex; max-width: 100%; } .fdbs > span > button { border: 0; background: none; } .fdbs > span > button:last-child { flex: none; padding: 8px 13px 8px 4px; color: var(--muted); }
+  @media (max-width: 400px) { .fdseg { gap: 5px; } .fdseg button { padding: 7px 10px; font-size: 13.5px; } }
+  .fdwas { display: grid; gap: 6px; margin-top: 9px; } .fdwas button { text-align: left; border: 1px solid var(--line); background: #1f2532; border-radius: 12px; padding: 8px 12px; } .fdwas button.on { color: var(--text); font-weight: inherit; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .fdwas b { font-size: 14px; } .fdwas small { display: block; color: var(--muted); }
+  /* v4.67 Zeitstrahl: alles zeigen, Lücken, Maßstab */
+  #ztI { min-height: 36px; min-width: 40px; padding: 0 10px; } #ztI.on { background: var(--accent); color: #06121c; } #ztInf { position: absolute; left: 0; right: 0; z-index: 5; box-shadow: 0 14px 40px #000c; border: 1px solid #2c3446; max-height: 70%; overflow-y: auto; margin: 0 12px 10px; padding: 12px 14px 2px; border-radius: 14px; background: #171b25; font-size: 13.5px; line-height: 1.45; } #ztInf p { margin: 2px 0 10px; color: #b8c0d0; } #ztInf a { color: var(--accent); }
+  #ztMs { flex: none; position: relative; height: 24px; margin: 0 26px 6px 24px; font: 500 10px system-ui; color: var(--muted); } #ztMs::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 2px; border-radius: 1px; background: #39425a; } #ztMs b { position: absolute; top: 11px; translate: -50%; font-weight: 500; white-space: nowrap; } #ztMs b:first-of-type { translate: -12px; } #ztMs b::before { content: ""; position: absolute; left: 50%; top: -9px; width: 1px; height: 6px; background: #5a657f; } #ztMs b:first-of-type::before { left: 12px; }
+  #ztMs i { position: absolute; z-index: 1; top: 1px; height: 8px; min-width: 3px; margin-left: -1px; border-radius: 3px; background: var(--accent); } #ztMs[data-aus=l] i, #ztMs[data-aus=r] i { width: 0 !important; min-width: 0; height: 0; margin: 0; border: 5px solid #0000; border-radius: 0; background: none; top: 0; } #ztMs[data-aus=r] i { border-left-color: var(--accent); margin-left: 4px; } #ztMs[data-aus=l] i { border-right-color: var(--accent); margin-left: -14px; }
+  .ztk .segs { flex: 1 1 auto; } #ztQ, #ztI { order: 6; } #ztQ { min-height: 36px; min-width: 40px; padding: 0 10px; } #ztQ.on { background: var(--accent); }
+  #ztSu { position: absolute; left: 0; right: 0; z-index: 6; margin: 0 12px; padding: 10px; border-radius: 14px; background: #171b25; border: 1px solid #2c3446; box-shadow: 0 14px 40px #000c; } #ztSu > div:first-child { display: flex; gap: 8px; } #ztSq { flex: 1; min-width: 0; } #ztSx { min-width: 42px; padding: 0; } #ztSl { max-height: 46dvh; overflow-y: auto; overscroll-behavior: contain; } #ztSl > * { display: grid; gap: 1px; width: 100%; min-height: 46px; padding: 7px 6px; border: 0; border-bottom: 1px solid #262d3c; border-radius: 0; background: none; box-shadow: none; text-align: left; white-space: normal; box-sizing: border-box; align-content: center; } #ztSl > :first-child { margin-top: 6px; } #ztSl b { font-size: 14.5px; } #ztSl small { color: var(--muted); font-weight: 400; } #ztSl > div b { color: var(--muted); font-weight: 500; }
+  #ztZl { flex: none; display: flex; gap: 6px; align-items: center; margin: 0 12px 8px; padding: 5px 5px 5px 10px; border-radius: 12px; background: #2a2413; border: 1px solid #ffd16655; } #ztZl[hidden] { display: none; } #ztZl button { min-height: 36px; padding: 0 9px; font-size: 13px; background: #0000; border-color: #ffd16644; } #ztZl .t { flex: 1; min-width: 0; display: grid; padding: 0; border: 0; box-shadow: none; text-align: left; } #ztZl .t > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } #ztZl .t b { font-size: 14px; color: #ffd166; } #ztZl .t small { color: #cdbf95; font-weight: 400; font-size: 12px; } #ztFd { min-height: 36px; min-width: 40px; padding: 0 10px; } #ztFd.on { background: var(--accent); color: #06121c; } .ztl.mf { padding-right: 104px; } .ztl.mz { padding-right: 82px; } .ztl.mf.mz { padding-right: 113px; }
+  svg#ztG { position: absolute; overflow: hidden; pointer-events: none; } #ztG path { fill: none; stroke-width: 2.5; } #ztG circle { stroke: none; } #ztG path.gr { stroke: #0000; stroke-width: 9; pointer-events: stroke; cursor: pointer; } .ztn { display: none; position: absolute; right: 0; bottom: 0; width: 38px; height: 40px; font: 700 15px/46px system-ui; text-align: center; color: var(--accent); } .mf .ztn, .ztz.ziel .ztn { display: block; } .mf .ztz span, .ztz.ziel span { padding-right: 22px; }
+  .ztsw { --fz: 0px; } .zts { height: calc(88px + var(--fz)); align-items: flex-end; position: relative; } .ztsw > u { height: calc(62px + var(--fz)); z-index: 1; opacity: .85; } div#ztG { position: absolute; left: 0; top: 0; } div#ztG button { position: absolute; height: 16px; min-height: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(var(--c), var(--c)) 0 13px/100% 2.5px no-repeat; box-shadow: none; text-align: left; overflow: visible; } div#ztG span { position: sticky; left: calc(18px - 50vw); display: inline-block; max-width: calc(100% - 6px); padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 10.5px/13px system-ui; color: var(--c); vertical-align: top; } div#ztG i { position: absolute; top: 11px; flex: none; width: 7px; height: 7px; margin-left: -3px; border-radius: 50%; background: var(--c); } div#ztG i::before { content: none; }
+  .ztz.ziel { box-shadow: 0 0 0 2px #ffd166; }
+  .ztl section { position: relative; } .ztl h3 { position: sticky; top: 0; z-index: 2; background: #0b0d12; } .ztl section > .ztz { position: absolute; left: 0; margin: 0; } .ztl .zlu h3 { color: #8993a8; } .ztj { position: absolute; left: 0; right: 0; height: 44px; font: 500 12px/44px system-ui; color: #66718a; padding-left: 22px; } .ztj::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; border-left: 2px dotted #39425a; } .ztj::after { content: ""; position: absolute; left: 2px; top: 21px; width: 10px; height: 2px; background: #4b566d; }
+  .zts i.zlu { flex: none; } .zts i.zlu::before { left: 0; right: 0; bottom: 28px; width: auto; height: 5px; border-radius: 0; background: radial-gradient(circle, #4b566d 2px, #0000 2.6px) 0 0/24px 5px !important; } .zts i.zlu b { position: absolute; bottom: 4px; transform: translateX(-50%); font: 600 11.5px system-ui; color: #66718a; white-space: nowrap; } .ztstill { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 20px; text-align: center; background: #0f121a; } .ztstill b { font-size: 21px; color: #aeb6c6; } .ztstill span { color: var(--muted); }
+  @media (orientation: landscape) and (max-height: 500px) { #ztMs { display: none; } #ztB:has(#ztG button) .ztbild p { display: none; } #ztB:has(#ztG button) .ztrow { padding: 4px 12px; } #ztB:has(#ztG button) .ztrow button { height: 88px; flex-basis: 59px; } }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -1568,19 +1585,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wres .wtxt { flex: 1; }
   .wres .wtxt b { font-size: 18px; display: block; margin-bottom: 4px; }
   .decide button[data-dec="comp"] { background: linear-gradient(120deg, #1d4e89, #c06c2b); border: 0; } .decide button[data-dec="comp"] small { color: #ffffffcc; }
-  .compass { position: relative; aspect-ratio: 1; max-width: 420px; margin: 10px auto 6px; border-radius: 22px; overflow: hidden; touch-action: none; cursor: crosshair; border: 1px solid var(--line);
-    background: radial-gradient(circle at 0% 100%, rgba(91,210,138,.55), transparent 58%), radial-gradient(circle at 0% 0%, rgba(255,159,74,.55), transparent 58%), radial-gradient(circle at 100% 100%, rgba(110,120,255,.55), transparent 58%), radial-gradient(circle at 100% 0%, rgba(229,83,75,.6), transparent 58%), #1a1e28; }
-  .compass::before, .compass::after { content: ""; position: absolute; background: rgba(255,255,255,.12); }
-  .compass::before { left: 50%; top: 6%; bottom: 6%; width: 1px; } .compass::after { top: 50%; left: 6%; right: 6%; height: 1px; }
-  .cax { position: absolute; font-size: 11px; font-weight: 700; color: #ffffffb0; text-transform: uppercase; letter-spacing: .08em; pointer-events: none; }
-  .cax.t { top: 6px; left: 50%; transform: translateX(-50%); } .cax.b { bottom: 6px; left: 50%; transform: translateX(-50%); }
-  .cax.l { left: 6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left center; margin-left: 8px; } .cax.r { right: 6px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right center; margin-right: 8px; }
-  .cq { position: absolute; transform: translate(-50%,-50%); font-size: 28px; text-align: center; pointer-events: none; opacity: .9; line-height: 1; }
-  .cq small { display: block; font-size: 11px; font-weight: 700; color: #fff; margin-top: 3px; text-shadow: 0 1px 3px #000; }
-  .cmark { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff; background: rgba(255,255,255,.25); box-shadow: 0 0 0 6px rgba(255,255,255,.15), 0 0 24px rgba(255,255,255,.7); pointer-events: none; z-index: 2; animation: cpulse 1.6s ease-in-out infinite; }
-  @keyframes cpulse { 50% { box-shadow: 0 0 0 12px rgba(255,255,255,.06), 0 0 30px rgba(255,255,255,.8); } }
-  .cdot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: #2a303d; cursor: pointer; animation: spin .45s cubic-bezier(.3,1.6,.5,1) both; z-index: 1; box-shadow: 0 2px 8px rgba(0,0,0,.5); }
-  .cdot img { width: 100%; height: 100%; object-fit: cover; }
+  .compass { position: relative; aspect-ratio: 1; width: 100%; max-width: min(430px, max(250px, 100dvh - 170px)); margin: 8px auto 0; border-radius: 50%; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; -webkit-user-select: none; border: 1px solid #ffffff1c; background: linear-gradient(#4a332f, #232631 52%, #1e3040); }
+  .compass svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .compass line { stroke: #ffffff5c; stroke-width: .5; } .compass line.fein { stroke: #ffffff24; } .compass circle { fill: #ffffffb0; } .compass #compNadel { stroke: #fff; stroke-width: .8; stroke-linecap: round; opacity: 0; } .compass.da #compNadel { opacity: .75; }
+  #compLicht { position: absolute; width: 82%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(circle, #ffe7c42e, #ffe7c400 68%); } .compass.da #compLicht { opacity: 1; }
+  .cw { position: absolute; font-size: 12.5px; color: #aab3c6; pointer-events: none; transition: color .5s, opacity .5s; } .cw.t { top: 12px; left: 50%; translate: -50%; } .cw.b { bottom: 12px; left: 50%; translate: -50%; } .cw.l { left: 13px; top: 50%; translate: 0 -50%; } .cw.r { right: 13px; top: 50%; translate: 0 -50%; } .cw.q { translate: -50% -50%; font-size: 14px; font-weight: 600; color: #ffffff70; } .cw.an { color: #fff; } .cw.zu { opacity: 0; }
+  .cmark { position: absolute; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px #000a; pointer-events: none; z-index: 3; }
+  #compSatz { position: sticky; top: -18px; z-index: 4; height: 50px; margin: 0 -18px; display: flex; flex-direction: column; justify-content: center; text-align: center; background: var(--card); color: var(--muted); font-size: 14px; } #compSatz b { color: var(--text); font-weight: 600; font-size: 16px; } #compRes { min-height: 80dvh; align-content: start; transition: opacity .3s; } .sucht #compRes { opacity: .3; } #compDots { transition: opacity .3s; } .sucht #compDots { opacity: .45; }
+  @media (orientation: landscape) and (max-height: 500px) { #compBody { display: grid; grid-template: auto auto 1fr / auto minmax(0, 1fr); column-gap: 16px; } .compass { grid-area: 1 / 1 / 4 / 2; align-self: start; position: sticky; top: 0; width: calc(90vh - 84px); margin: 0; } #compSatz { margin: 0; } }
+  .cdot { position: absolute; left: 0; top: 0; width: var(--cd, 44px); height: var(--cd, 44px); min-height: 0; margin: calc(var(--cd, 44px) / -2) 0 0 calc(var(--cd, 44px) / -2); padding: 0; border: 0; border-radius: 50%; background: #2a303d center 18%/cover; box-shadow: 0 3px 10px #0009; cursor: pointer; z-index: 1; overflow: hidden; } .cdot.weg { pointer-events: none; } .cdot small { display: block; font-size: 9px; line-height: 1.15; white-space: normal; padding: 0 5px; }
   .spk.uk { stroke: #6a7fae; stroke-opacity: .45; }
   .spk.tipk { stroke: #f5c542; stroke-opacity: .5; stroke-dasharray: 3 5; }
   .spn.uni .spf { top: calc(-1.5 * var(--r)); height: calc(3 * var(--r)); border-radius: 16%; }
@@ -2472,7 +2484,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="recDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🌿 Rezeptbuch</h2><div id="recBody"></div></div></dialog>
 <dialog id="bisDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📖 Was bisher geschah</h2><b id="bisT"></b><div id="bisBody"></div></div></dialog>
 <dialog id="mdDlg"><div class="dlg"><h2 id="mdH"></h2><div id="mdB"></div></div></dialog>
-<dialog id="ztDlg"><div class="ztk"><button class="dback" data-dclose title="Zurück">←</button><h2>🕰 Zeitstrahl</h2><div class="segs" id="ztF"></div><button class="small" id="ztM"></button></div><div id="ztB"></div></dialog>
+<dialog id="ztDlg"><div class="ztk"><button class="dback" data-dclose title="Zurück">←</button><h2>🕰 Zeitstrahl</h2><div class="segs" id="ztF"></div><button class="small" id="ztQ" aria-label="Titel suchen" data-help="Titel suchen: Der Zeitstrahl fährt dorthin">🔍</button><button class="small" id="ztI" aria-label="Woher kommen die Zeiten?" data-help="Woher die Zeiten kommen und wie genau sie sind">ⓘ</button><button class="small" id="ztFd" aria-label="Fäden zeigen" data-help="Fäden: Eine farbige Linie verbindet Titel, die zu mehreren Zeiten spielen">〰</button><button class="small" id="ztM"></button></div><div><div id="ztInf" hidden></div><div id="ztSu" hidden><div><input id="ztSq" type="search" placeholder="Film oder Serie" autocomplete="off" enterkeyhint="go"><button id="ztSx" aria-label="Suche schließen">✕</button></div><div id="ztSl"></div></div></div><div id="ztMs" aria-hidden="true"><i></i><b style="left:0">1000 v. Chr.</b><b style="left:25%">Jahr 1</b><b style="left:50%">1000</b><b style="left:75%">2000</b><b style="left:100%">3000</b></div><div id="ztZl" hidden></div><div id="ztB"></div></dialog>
 <dialog id="mrDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎧 Märchen</h2><div class="chips wrap" id="mrF"></div><div class="mrl" id="mrL"></div><div class="note" style="margin-top:12px">Alte Originaltexte, ausgesucht von Hand. Manche Stelle ist gruselig, am besten vorher kurz reinhören. Aufnahmen: <a href="https://librivox.org" target="_blank" rel="noopener">LibriVox</a>, gemeinfrei.</div><div id="mrP" hidden></div></div></dialog>
 <dialog id="pepDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📺 Welche Folgen?</h2><b id="pepT"></b><div id="pepB"></div></div></dialog>
 <dialog id="sdDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📅 Wann gesehen?</h2><b id="sdT"></b><div class="btnrow" style="margin-top:12px"><button data-sd="0">Heute</button><button data-sd="1">Gestern</button><button data-sd="x">Ohne Datum</button></div><div class="btnrow"><input type="date" id="sdIn"><button class="on" data-sd="ok">Übernehmen</button></div></div></dialog>
@@ -2515,7 +2527,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="compDlg">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🧭 Stimmungs-Kompass</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Stimmungs-Kompass</h2>
     <div id="compBody"></div>
   </div>
 </dialog>
@@ -2758,7 +2770,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.66";
+const VERSION = "4.67";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2807,7 +2819,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 const ST_KEYS = new Set(["sb_watch", "sb_seen", "sb_progress", "sb_diary", "sb_fav", "sb_lists", "sb_news", "sb_cal", "sb_follow", "sb_studios", "sb_customcats", "sb_feels", "sb_recipes", "sb_opts"]), ST_RAW = new Map(), stBad = new Set();
 const BACKUP_KEYS = ["sb_providers", "sb_opts", "sb_watch", "sb_seen", "sb_customcats", "sb_lastsub", "sb_gsel", "sb_psel", "sb_sort", "sb_type", "sb_studios",
   "sb_progress", "sb_follow", "sb_news", "sb_diary", "sb_cal", "sb_night", "sb_hiddencats", "sb_catorder", "sb_lists", "sb_catemoji", "sb_provhist", "sb_fav",
-  "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_achz", "sb_spiel", "sb_pflanze", "sb_rtipp", "sb_decksin", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_fmkan", "sb_mst", "sb_ulist"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "sb_kd", "sb_kdpend", "sb_cardopt", "sb_feels", "sb_recipes", "sb_scale", "sb_cardpick", "sb_pack", "sb_ach", "sb_achz", "sb_spiel", "sb_pflanze", "sb_rtipp", "sb_decksin", "sb_cardmk", "sb_ampok", "sb_mrch", "sb_staf", "sb_fmk", "sb_fmkan", "sb_mst", "sb_ulist", "sb_fdm"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
 const ST_CACHE = ["sb_omdbcache", "sb_aus", "sb_boot", "sb_devlog", "sb_ampc", "sb_feelwd", "sb_fog", "sb_castidx", "sb_unireihe", "sb_crewidx", "sb_pmix", "sb_pgen", "sb_cqp", "sb_eprt", "sb_eptot", "sb_recent", "sb_watchinfo"];   // lädt sich alles neu
@@ -7776,7 +7788,7 @@ $("#gNext").addEventListener("click", () => $("#gStrip").scrollBy({ left: $("#gS
 // ⌨ Tastatur: Karten, Personen und Sterne sind keine echten Knöpfe. Beim ersten Tab werden sie erreichbar, Enter und Leertaste tippen an, Pfeile wechseln den Stern
 $("#zuTiteln").addEventListener("click", () => { document.querySelectorAll(TAB_ZU).forEach(x => { x.tabIndex = 0; x.setAttribute("role", "button"); }); $("#grid").querySelector("[tabindex='0'], button")?.focus(); });
 const TAB_ZU = ".card[data-id] .title:not([tabindex]), .person[data-pid]:not(button):not([tabindex]), .nx[data-id]:not([tabindex]), .studio:not(button):not([tabindex]), .cim:not(button):not([tabindex]), #calDlg .day.has:not([tabindex]), #calDlg .ce:not(button):not([tabindex]), #credDlg .bio:not([tabindex]), .gmixb:not(button):not([tabindex])";
-addEventListener("keydown", e => { if (!/^Arrow(Left|Right)$/.test(e.key) || topDialog()?.id !== "ztDlg" || !$("#ztS") || e.target.matches("input")) return; e.preventDefault(); $("#ztS").scrollLeft = Math.max(0, Math.min(ZT.st.length - 1, ZT.i + (e.key === "ArrowRight" ? 1 : -1))) * 24; });
+addEventListener("keydown", e => { if (!/^Arrow(Left|Right)$/.test(e.key) || topDialog()?.id !== "ztDlg" || !$("#ztS") || e.target.matches("input")) return; e.preventDefault(); $("#ztS").scrollLeft = ZT.x[Math.max(0, Math.min(ZT.st.length - 1, ZT.i + (e.key === "ArrowRight" ? 1 : -1)))]; });
 document.addEventListener("keydown", e => {
   const t = e.target; if (e.key === "Tab") { (topDialog() || document).querySelectorAll(TAB_ZU).forEach(x => { x.tabIndex = 0; x.setAttribute("role", "button"); }); return; }
   if (!t.matches?.('[role="button"][tabindex]:not(button)') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -8983,7 +8995,7 @@ async function personWorks(pid) {
   for (const x of c.crew || []) if (ok(x) && x.job === "Director") {
     const kk = x.media_type + ":" + x.id;
     if (m.has(kk)) m.get(kk).dir = true;
-    else m.set(kk, { k: kk, type: x.media_type, id: x.id, title: x.title || x.name, poster: x.poster_path, pop: x.popularity || 0, year: (x.release_date || x.first_air_date || "").slice(0, 4), dir: true });
+    else m.set(kk, { k: kk, type: x.media_type, id: x.id, title: x.title || x.name, poster: x.poster_path, pop: x.popularity || 0, votes: x.vote_count || 0, year: (x.release_date || x.first_air_date || "").slice(0, 4), dir: true });
   }
   credCache.set(pid, m); return m;
 }
@@ -12370,19 +12382,89 @@ async function pepZeig(k, name, titel, cid, spielt) {
 }
 $("#credBody").addEventListener("click", e => { const b = e.target.closest("button[data-epn]"); if (!b) return; e.stopPropagation(); e.preventDefault(); pepAuf(b.dataset.epn); }, true);
 // ===== v4.54: 🕰 Zeitstrahl – wann spielen Filme und Serien? (daten/zeitstrahl.json, Wikidata CC0) =====
-const ZT = { d: null, st: [], i: -1, f: "all", t: 0, run: 0, sel: 0 }, ztInf = new Map();
-const ztV = () => state.opts.ztV === "v" ? "v" : "h", ztJ = y => y <= 0 ? `${1 - y} v. Chr.` : String(y), ztSpan = s => s.a === s.b ? ztJ(s.a) : /^\d+er$/.test(s.n) && s.b - s.a === 9 ? s.n : `${ztJ(s.a)}–${ztJ(s.b)}`, ztKey = r => (r[0] ? "tv:" : "movie:") + r[1];
+const ZT = { d: null, st: [], x: [], y: [], i: -1, f: "all", t: 0, run: 0, sel: 0, l: [], o: new Map(), ziel: null, fahrt: 0, sun: 0 }, ztInf = new Map();
+const ztV = () => state.opts.ztV === "v" ? "v" : "h", ztJ = y => y <= 0 ? `${1 - y} v. Chr.` : String(y), ztSpan = s => s.a === s.b ? ztJ(s.a) : /^\d+er$/.test(s.n) && s.b - s.a === 9 ? s.n : `${s.b <= 0 ? 1 - s.a : ztJ(s.a)}–${ztJ(s.b)}`, ztKey = r => (r[0] ? "tv:" : "movie:") + r[1];
 function ztBau() {   // Stationen: eigene Zeiträume ab drei Titeln, der Rest landet im passenden Jahrzehnt oder Jahrhundert
   const { p, t } = ZT.d, m = new Map(), l = t.filter(r => ZT.f === "all" || r[0] === (ZT.f === "tv" ? 1 : 0)), n = new Map(); l.forEach(r => n.set(r[2], (n.get(r[2]) || 0) + 1));
   const st = (a, b, x) => { const k = a + "_" + b; if (!m.has(k)) m.set(k, { a, b, n: x, l: [], k: new Set() }); return m.get(k); };
   for (const r of l) {
-    const [a, b, x] = p[r[2]]; let s; if (n.get(r[2]) > 2) s = st(a, b, x); else { const y = Math.floor((a + b) / 2), z = Math.floor(y / 10) * 10, h = Math.floor((y - 1) / 100); s = y >= 1800 && y < 2100 ? st(z, z + 9, z + "er") : y > 0 ? st(h * 100 + 1, h * 100 + 100, h + 1 + ". Jahrhundert") : st(-9999, 0, "Vor Christus"); }
+    const [a, b, x] = p[r[2]]; let s; if (n.get(r[2]) > 2) s = st(a, b, x); else { const y = Math.floor((a + b) / 2), z = Math.floor(y / 10) * 10, h = Math.floor((y - 1) / 100); s = b - a > 100 ? st(a, b, x) : y >= 1800 && y < 2100 ? st(z, z + 9, z + "er") : st(h * 100 + 1, h * 100 + 100, ztJhN(h)); }
     const k = ztKey(r); if (!s.k.has(k)) { s.k.add(k); s.l.push(r); }
   }
-  ZT.st = [...m.values()].sort((x, y) => (x.a === -9999 ? -1e4 : (x.a + x.b) / 2) - (y.a === -9999 ? -1e4 : (y.a + y.b) / 2) || (y.b - y.a) - (x.b - x.a)); ZT.st.forEach(s => s.l.sort((x, y) => y[4] - x[4]));
+  const l2 = [...m.values()].sort((x, y) => (x.a + x.b) - (y.a + y.b) || (y.b - y.a) - (x.b - x.a)); l2.forEach(s => s.l.sort((x, y) => y[4] - x[4]));
+  // Jahrhunderte ohne Titel bleiben als Lücke stehen, so lang wie sie sind: sonst läge das 120. direkt neben dem 30.
+  ZT.st = []; l2.forEach((s, i) => { if (i) { const h = ztJh(l2[i - 1]) + 1, e = ztJh(s) - 1; if (e >= h) ZT.st.push({ a: h * 100 + 1, b: e * 100 + 100, n: h === e ? ztJhN(h) : (h < 0 && e >= 0 ? ztJhN(h) : ztJhN(h).replace(/ .*/, "")) + " bis " + ztJhN(e), l: [], k: new Set(), leer: e - h + 1, h }); } ZT.st.push(s); });
+  let x = 0; ZT.x = ZT.st.map(s => { const o = x; x += 24 * (s.leer || 1); return o; }); let y = 0; ZT.y = ZT.st.map(s => { const o = y; y += ztH(s); return o; });
+  ZT.fd = null; ZT.o = new Map(); ZT.st.forEach((s, i) => s.l.forEach((r, j) => { const k = ztKey(r); ZT.o.has(k) ? ZT.o.get(k).push([i, j]) : ZT.o.set(k, [[i, j]]); })); if (ZT.ziel) ZT.ziel = ztZiel(ZT.ziel.k);
 }
-const ztHart = s => /^\d+er$/.test(s.n) || /Jahrhundert$|^Vor Christus$/.test(s.n);   // Beschriftung nur an Jahrzehnten und Jahrhunderten
-const ztKurz = s => s.n.replace(/(\d+)\. Jahrhundert( v\. Chr\.)?/, (_, a, v) => a + ". Jh." + (v ? " v." : "")).replace("Vor Christus", "v. Chr.");
+// 〰 Fäden (als Wahl): Titel, die zu mehreren Zeiten spielen, bekommen eine farbige Linie. Vier Bahnen, die bekanntesten Titel zuerst; die übrigen haben nur den Knopf ↕. Der gesuchte Titel hat immer seine eigene, goldene Bahn
+const ZF_N = 4, ZF_G = "#ffd166", ztFdAn = () => !!state.opts.ztF;
+function ztBahnen() {
+  if (ZT.fd) return ZT.fd; const b = Array.from({ length: ZF_N }, () => []), l = []; ZT.fk = new Set();
+  [...ZT.o].filter(x => x[1].length > 1).sort((x, y) => ztNam().get(y[0]).r[4] - ztNam().get(x[0]).r[4]).forEach(([k, o]) => { ZT.fk.add(k); const v = o[0][0], e = o.at(-1)[0], n = b.findIndex(q => q.every(([a, c]) => e < a || v > c)); if (n < 0) return; b[n].push([v, e]); l.push({ k, o, n, c: FD_COL[n] }); });
+  return ZT.fd = l;
+}
+function ztLinien() { const z = ZT.ziel, l = ztFdAn() ? ztBahnen().filter(x => x.k !== z?.k) : []; if (z && z.h.length > 1) l.push({ k: z.k, o: z.h, n: ztFdAn() ? ZF_N : 0, c: ZF_G, weit: !!z.weit, eig: z.o }); return l; }
+function ztFdHoch(von) {   // Nur das Stück rund um den Bildschirm wird gezeichnet
+  const L = $("#ztL"), G = $("#ztG"), l = ztLinien(); if (!L || !G) return; L.classList.toggle("mf", ztFdAn()); L.classList.toggle("mz", l.some(x => x.c === ZF_G)); if (!l.length) { G.innerHTML = ""; return; }
+  const H = Math.min(L.clientHeight + 1400, ZT.y.at(-1) + ztH(ZT.st.at(-1)) - von), B = 60, y = ([i, j]) => ZT.y[i] + (j < 0 ? 23 : 80 + j * ZH) - von; G.style.top = von + "px"; G.style.left = L.children[0].offsetWidth + 12 + "px"; G.setAttribute("width", B); G.setAttribute("height", H);
+  G.innerHTML = l.map(f => {
+    const q = f.o.map(y), a = q[0], e = q.at(-1), x = 9 + f.n * 9; if (e < -40 || a > H + 40) return ""; const ast = m => `M${x} ${m - 24}Q${x} ${m} 0 ${m}Q${x} ${m} ${x} ${m + 24}`;
+    let d = a > -40 ? f.weit ? `M${x} ${a}` : `M0 ${a}Q${x} ${a} ${x} ${a + 24}` : `M${x} -40`; d += e < H + 40 ? f.weit ? `V${e}` : `V${e - 24}Q${x} ${e} 0 ${e}` : `V${H + 40}`; const m = (f.weit ? f.eig.map(y) : q.slice(1, -1)).filter(v => v > -40 && v < H + 40); d += m.map(ast).join("");
+    const pu = f.weit ? [[x, a], [x, e], ...m.map(v => [1, v])] : q.map(v => [1, v]);
+    return `<g data-zk="${f.k}" stroke="${f.c}" fill="${f.c}"><path class="gr" d="${d}"/><path d="${d}"/>${pu.filter(v => v[1] > -10 && v[1] < H + 10).map(v => `<circle cx="${v[0]}" cy="${v[1]}" r="3.5"/>`).join("")}</g>`;
+  }).join("");
+}
+function ztFdQuer() {
+  const S = $("#ztS"); if (!S) return; let G = $("#ztG"); if (!G) { G = document.createElement("div"); G.id = "ztG"; S.append(G); } const l = ztLinien(), n = l.length ? Math.max(...l.map(x => x.n)) + 1 : 0; S.parentNode.style.setProperty("--fz", (ztFdAn() ? Math.max(n, ZF_N) : n) * 16 + "px");
+  G.innerHTML = l.map(f => { const a = ZT.x[f.o[0][0]], e = ZT.x[f.o.at(-1)[0]]; return `<button data-zk="${f.k}" style="--c:${f.c};left:calc(50vw + ${a}px);width:${e - a}px;top:${f.n * 16}px">${(f.weit ? [...f.o, ...f.eig] : f.o).map(o => `<i style="left:${ZT.x[o[0]] - a}px"></i>`).join("")}<span>${esc(ztNam().get(f.k).r[3])}</span></button>`; }).join(""); ztFdRow();
+}
+function ztFdRow() { const m = new Map(ztLinien().map(f => [f.k, f.c])); $$("#ztRow [data-zi]").forEach(b => { const c = m.get(ztKey(ZT.l[+b.dataset.zi])); b.style.boxShadow = c ? `inset 0 -5px ${c}` : ""; }); }
+// 🔍 Titel suchen, der Zeitstrahl fährt hin. Halte: jede eingetragene Zeit; ist es nur eine sehr lange (Mittelalter), Anfang und Ende davon
+function ztNam() { if (!ZT.nam) { ZT.nam = new Map(); for (const r of ZT.d.t) { const k = ztKey(r), x = ZT.nam.get(k); x ? x.z.push(ZT.d.p[r[2]]) : ZT.nam.set(k, { k, r, n: qaNormT(r[3]), z: [ZT.d.p[r[2]]] }); } ZT.nam.forEach(x => x.z.sort((a, b) => a[0] - b[0] || a[1] - b[1])); } return ZT.nam; }
+const ztZeiten = x => [...new Set(x.z.map(([a, b, n]) => ztSpan({ a, b, n })))].join(", ");
+function ztZiel(k) {
+  const x = ztNam().get(k), o = ZT.o.get(k); if (!x || !o) return null; const a = x.z[0][0], b = Math.max(...x.z.map(q => q[1])), z = { k, x, o, a, b };
+  const bei = y => { let g = 0, w = 1e9; ZT.st.forEach((s, i) => { const q = s.a <= y && y <= s.b ? s.b - s.a : 1e5 + Math.min(Math.abs(s.a - y), Math.abs(s.b - y)); if (q < w) { w = q; g = i; } }); return g; };
+  if (o.length === 1 && b - a >= 20) { const v = bei(a), e = bei(b); if (v < e) z.weit = [[v, -1], [e, -1]]; } z.h = z.weit || o; return z;
+}
+const ztOrt = ([i, j]) => ztV() === "h" ? ZT.x[i] : ZT.y[i] + (j < 0 ? 0 : Math.max(0, 46 + j * ZH - $("#ztL").clientHeight * .36));
+function ztGleit(o, run, weit) {   // weit: die ganze Strecke zeigen, sonst nur das letzte Stück
+  const q = ztV() === "h", el = $(q ? "#ztS" : "#ztL"), P = q ? "scrollLeft" : "scrollTop", z = ztOrt(o), G = q ? el.clientWidth : el.clientHeight; if (isRM()) { el[P] = z; return Promise.resolve(run === ZT.fahrt); }
+  if (!weit && Math.abs(z - el[P]) > G * 1.5) el[P] = z - Math.sign(z - el[P]) * G * 1.5; const a = el[P], st = Math.abs(o[0] - ZT.i), ms = weit ? Math.min(5500, 900 + 330 * Math.sqrt(st)) : 650, t0 = performance.now();
+  return new Promise(ok => { const f = t => { if (run !== ZT.fahrt || !el.isConnected) return ok(false); const p = Math.min(1, Math.max(0, t - t0) / ms); el[P] = a + (z - a) * (p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2); if (!q) ZT.mal?.(); p < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); });
+}
+async function ztFahr(k) {
+  if (!ZT.o.has(k)) { ZT.f = "all"; ztBau(); ztZeig(); } if (!ztWahl(k)) return; const z = ZT.ziel, run = ++ZT.fahrt, w = t => new Promise(f => setTimeout(f, t)); ZT.auto = true;
+  try { if (isRM()) { await ztGleit(z.o[0], run); return; } if (!await ztGleit(z.h[0], run) || z.h.length < 2) return; await w(900); if (run !== ZT.fahrt || !await ztGleit(z.h.at(-1), run, true) || !z.weit) return; await w(1100); if (run === ZT.fahrt) await ztGleit(z.o[0], run); } finally { if (run === ZT.fahrt) ZT.auto = false; }
+}
+const ztHalt = () => { ZT.fahrt++; ZT.auto = false; };
+function ztWahl(k) { ZT.ziel = k ? ztZiel(k) : null; ztZlZeig(); $$("#ztL .ztz").forEach(b => b.classList.toggle("ziel", b.dataset.zo === ZT.ziel?.k)); ZT.faden?.(); return ZT.ziel; }
+function ztZlZeig() {
+  const z = ZT.ziel, B = $("#ztZl"); B.hidden = !z; if (!z) return;
+  B.innerHTML = `<button class="t" data-zo="${z.k}"><b>${esc(z.x.r[3])}</b><small>${ztZeiten(z.x)}</small></button>${z.h.length > 1 ? `<button data-zh="0">Anfang</button><button data-zh="-1">Ende</button>` : ""}<button data-zx aria-label="Auswahl aufheben">✕</button>`;
+}
+function ztSuAuf(an) { const B = $("#ztSu"); B.hidden = !an; $("#ztQ").classList.toggle("on", an); clearTimeout(ZT.sut); ZT.su = 0; if (an) { $("#ztInf").hidden = true; $("#ztI").classList.remove("on"); $("#ztSq").value = ""; $("#ztSl").innerHTML = ""; $("#ztSq").focus(); } }
+function ztSuche() {
+  const q = qaNormT($("#ztSq").value), L = $("#ztSl"), run = ++ZT.sun; clearTimeout(ZT.sut); if (!q || !ZT.d) { L.innerHTML = ""; return; }
+  const tr = [...ztNam().values()].map(x => [x, x.n === q ? 4 : x.n.startsWith(q) ? 3 : (" " + x.n).includes(" " + q) ? 2 : q.length > 2 && x.n.includes(q) ? 1 : 0]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || b[0].r[4] - a[0].r[4]).slice(0, 14).map(x => x[0]);
+  const zei = (l, ohne = []) => { L.innerHTML = l.map(x => `<button data-zg="${x.k}"><b>${esc(x.r[3])}</b><small>${x.r[0] ? "Serie" : "Film"} · spielt ${ztZeiten(x)}</small></button>`).join("") + ohne.map(x => `<div><b>${esc(x.title || x.name)}</b><small>${[x.media_type === "tv" ? "Serie" : "Film", (x.release_date || x.first_air_date || "").slice(0, 4)].filter(Boolean).join(" · ")} · keine Zeit eingetragen</small></div>`).join(""); };
+  zei(tr); if (!tr.length) L.innerHTML = `<div><small>Suche weiter …</small></div>`;
+  // Andere Schreibweisen und Originaltitel kennt TMDB. Fehlt der Titel in der Liste, sagt sie das
+  ZT.sut = setTimeout(async () => { let a = []; try { a = ((await tmdb("/search/multi", { query: $("#ztSq").value.trim(), language: LANG, include_adult: false }, true)).results || []).filter(x => x.media_type === "tv" || x.media_type === "movie"); } catch {} if (run !== ZT.sun) return; const da = new Set(tr.map(x => x.k)), l = [...tr], ohne = []; a.forEach(x => { const k = x.media_type + ":" + x.id, y = ztNam().get(k); if (y) { if (!da.has(k)) l.push(y); } else if (ohne.length < 3 && (x.popularity > 3 || x.vote_count > 100)) ohne.push(x); }); zei(l, ohne); if (!l.length && !ohne.length) L.innerHTML = `<div><small>Dazu finde ich keinen Titel.</small></div>`; }, 450);
+}
+const ztJh = s => Math.floor(((s.a + s.b) / 2 - 1) / 100), ztJhN = h => h < 0 ? `${-h}. Jahrhundert v. Chr.` : `${h + 1}. Jahrhundert`;
+const ztBei = (l, v) => { let a = 0, b = l.length - 1; while (a < b) { const m = (a + b + 1) >> 1; l[m] <= v ? a = m : b = m - 1; } return a; };   // letzte Station, die bei v schon begonnen hat
+const ztHart = s => /^\d+er$/.test(s.n) || /Jahrhundert( v\. Chr\.)?$/.test(s.n);   // Beschriftung nur an Jahrzehnten und Jahrhunderten
+const ztKurz = s => s.leer > 1 ? "…" : s.n.replace(/(\d+)\. Jahrhundert( v\. Chr\.)?/, (_, a, v) => a + ". Jh." + (v ? " v." : ""));
+// Maßstab: jedes Jahr gleich breit. Zeigt, wo die Stelle in der ganzen Geschichte liegt
+const ZM = [-1000, 3000], zmP = y => Math.max(0, Math.min(100, (y - ZM[0]) / (ZM[1] - ZM[0]) * 100));
+function ztMass(a, b) { const M = $("#ztMs i"), l = zmP(a), r = zmP(b + 1); if (!M) return; M.style.left = l + "%"; M.style.width = r - l + "%"; M.parentNode.dataset.aus = b < ZM[0] ? "l" : a > ZM[1] ? "r" : ""; }
+function ztWo(s, j) { const h = s.h + Math.max(0, Math.min(s.leer - 1, j)); s.leer ? ztMass(h * 100 + 1, h * 100 + 100) : ztMass(s.a, s.b); return s.leer ? ztJhN(h) : s.n; }
+function ztInfoAuf() {
+  const I = $("#ztInf"), auf = I.hidden, n = ZT.d ? new Set(ZT.d.t.map(ztKey)).size : 0; I.hidden = !auf; $("#ztI").classList.toggle("on", auf); if (!auf) return; I.scrollTop = 0;
+  I.innerHTML = `<b>Woher kommen die Zeiten?</b><p>${ZT.d?.q === "erfunden" ? "In dieser Vorführung sind sie erfunden. In der App kommen sie a" : "A"}us <a href="https://www.wikidata.org/wiki/Property:P2408" target="_blank" rel="noopener">Wikidata</a>, einer freien Datenbank, die Freiwillige pflegen. Bilder und Texte sind von TMDB.${n ? ` In der Liste stehen ${n.toLocaleString("de-DE")} Titel.` : ""}</p><b>Stimmt das immer?</b><p>Nein. Einträge können falsch, ungenau oder unvollständig sein. Viele Titel fehlen, weil niemand ihre Zeit eingetragen hat.</p><b>Was zeigt der Strahl?</b><p>Zwischen 1800 und 2100 Jahrzehnte, davor und danach Jahrhunderte. Jahre und Ereignisse mit mindestens drei Titeln haben ihren eigenen Platz. Jahrhunderte ohne Titel bleiben als Lücke stehen.</p><p>〰 zeigt farbige Linien für Titel, die zu mehreren Zeiten spielen. Platz ist für vier zugleich, die bekanntesten zuerst. ↓ oder ↑ an einem Titel führt zu seiner nächsten Zeit.</p><p>Auf der dünnen Linie oben ist jedes Jahr gleich breit. Dort siehst du, wie lang eine Zeit wirklich war.</p>`;
+}
 async function ztInfo(r) {
   const k = ztKey(r); if (ztInf.has(k)) return ztInf.get(k); const d = detailCache.get(k) || await tmdb(`/${r[0] ? "tv" : "movie"}/${r[1]}`, { language: LANG });
   const x = { t: d.title || d.name || r[3], p: d.poster_path || "", b: d.backdrop_path || "", o: d.overview || "", y: (d.release_date || d.first_air_date || "").slice(0, 4), v: d.vote_average || 0, d }; ztInf.set(k, x); return x;
@@ -12393,7 +12475,7 @@ async function openZeit() {
   if (!ZT.st.length) ztBau(); if (ZT.i < 0) ZT.i = Math.max(0, ZT.st.findIndex(s => s.n === "1980er")); ztZeig();
 }
 function ztKopf() {
-  $("#ztF").innerHTML = [["all", "Alle"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button data-zf="${k}" class="${ZT.f === k ? "on" : ""}">${l}</button>`).join(""); const v = ztV(); $("#ztM").textContent = v === "h" ? "↕ Liste" : "↔ Quer"; $("#ztM").dataset.help = v === "h" ? "Andere Ansicht: Titel als Liste, Zeitstrahl rechts am Rand" : "Andere Ansicht: großes Bild oben, Zeitstrahl unten zum Durchziehen";
+  $("#ztF").innerHTML = [["all", "Alle"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button data-zf="${k}" class="${ZT.f === k ? "on" : ""}">${l}</button>`).join(""); const v = ztV(); $("#ztFd").classList.toggle("on", ztFdAn()); $("#ztFd").setAttribute("aria-pressed", ztFdAn()); $("#ztM").textContent = v === "h" ? "↕ Liste" : "↔ Quer"; $("#ztM").dataset.help = v === "h" ? "Andere Ansicht: Titel als Liste, Zeitstrahl rechts am Rand" : "Andere Ansicht: großes Bild oben, Zeitstrahl unten zum Durchziehen";
 }
 function ztZeig() { ztKopf(); $("#ztDlg").dataset.v = ztV(); ztV() === "h" ? ztQuer() : ztHoch(); }
 const ztOb = (k, sz) => seen[k] ? `<em class="${sz || ""}">✓</em>` : watch[k] ? `<em class="${sz || ""} st">★</em>` : "";
@@ -12401,46 +12483,66 @@ const ztOb = (k, sz) => seen[k] ? `<em class="${sz || ""}">✓</em>` : watch[k] 
 function ztQuer() {
   const mx = Math.max(...ZT.st.map(s => s.l.length)); let zu = -9;
   $("#ztB").innerHTML = `<div class="ztbild" id="ztBild"></div><div class="ztrow" id="ztRow"></div><div class="ztwann"><b id="ztN"></b><span id="ztC"></span></div>
-    <div class="ztsw"><div class="zts" id="ztS">${ZT.st.map((s, i) => { const lb = ztHart(s) && i - zu > 2; if (lb) zu = i; return `<i style="--h:${Math.round(8 + 38 * Math.sqrt(s.l.length / mx))}px"${lb ? ` data-l="${esc(ztKurz(s))}"` : ""}></i>`; }).join("")}</div><u></u></div>`;
-  const S = $("#ztS"); S.scrollLeft = ZT.i * 24; let letzt = -1;
-  const lies = () => { const i = Math.max(0, Math.min(ZT.st.length - 1, Math.round(S.scrollLeft / 24))); if (i === letzt) return; const erst = letzt < 0; letzt = ZT.i = i; if (!erst) buzz(3); const s = ZT.st[i], sp = ztSpan(s); $("#ztN").textContent = s.n; $("#ztC").textContent = [sp !== s.n ? sp : "", plural(s.l.length, "Titel", "Titel")].filter(Boolean).join(" · "); S.querySelector(".on")?.classList.remove("on"); S.children[i].classList.add("on"); clearTimeout(ZT.t); ZT.t = setTimeout(ztFuell, erst ? 0 : 170); };
-  S.addEventListener("scroll", lies, { passive: true }); S.addEventListener("click", e => { const i = [...S.children].indexOf(e.target); if (i >= 0) S.scrollTo({ left: i * 24, behavior: isRM() ? "instant" : "smooth" }); }); lies();
+    <div class="ztsw"><div class="zts" id="ztS">${ZT.st.map((s, i) => { if (s.leer) { zu = -9; return `<i class="zlu" style="width:${24 * s.leer}px">${Array.from({ length: s.leer }, (_, j) => s.leer === 1 || j % 4 === 1 ? `<b style="left:${24 * j + 12}px">${s.h + j < 0 ? -s.h - j : s.h + j + 1}. Jh.</b>` : "").join("")}</i>`; } const lb = ztHart(s) && i - zu > 2; if (lb) zu = i; return `<i style="--h:${Math.round(8 + 38 * Math.sqrt(s.l.length / mx))}px"${lb ? ` data-l="${esc(ztKurz(s))}"` : ""}></i>`; }).join("")}</div><u></u></div>`;
+  const S = $("#ztS"); S.scrollLeft = ZT.x[ZT.i]; let letzt = -1; ZT.faden = ztFdQuer; ztFdQuer();
+  const lies = () => { const i = ztBei(ZT.x, S.scrollLeft + 12), wo = ztWo(ZT.st[i], Math.floor((S.scrollLeft + 12 - ZT.x[i]) / 24)); if (i === letzt) { if (ZT.st[i].leer) $("#ztN").textContent = wo; return; } const erst = letzt < 0; letzt = ZT.i = i; if (!erst && !ZT.auto) buzz(3); const s = ZT.st[i], sp = ztSpan(s); $("#ztN").textContent = wo; $("#ztC").textContent = s.leer ? ztLeer(s) : [sp !== s.n ? sp : "", plural(s.l.length, "Titel", "Titel")].filter(Boolean).join(" · "); S.querySelector(".on")?.classList.remove("on"); S.children[i].classList.add("on"); clearTimeout(ZT.t); ZT.t = setTimeout(ztFuell, erst ? 0 : 170); };
+  S.addEventListener("scroll", lies, { passive: true }); S.addEventListener("click", e => { const i = [...S.children].indexOf(e.target.closest("i")); if (i >= 0 && ZT.st[i]) S.scrollTo({ left: ZT.x[i] + (ZT.st[i].leer ? Math.floor((e.clientX - S.children[i].getBoundingClientRect().left) / 24) * 24 : 0), behavior: isRM() ? "instant" : "smooth" }); }); lies();
 }
 async function ztFuell() {
-  const run = ++ZT.run, s = ZT.st[ZT.i], l = s.l.slice(0, 24), R = $("#ztRow"); if (!R) return; ZT.sel = 0; R.scrollLeft = 0;
-  R.innerHTML = l.map((r, i) => `<button data-zi="${i}" title="${esc(r[3])}"><span>${esc(r[3])}</span></button>`).join("") + (s.l.length > 24 ? `<button class="alle" data-zalle>alle ${s.l.length} ansehen</button>` : ""); ztGross(0, run);
+  const run = ++ZT.run, s = ZT.st[ZT.i], zi = s.l.find(r => ztKey(r) === ZT.ziel?.k), l = ZT.l = (zi ? [zi, ...s.l.filter(r => r !== zi)] : s.l).slice(0, 24), R = $("#ztRow"); if (!R) return; ZT.sel = 0; R.scrollLeft = 0; if (s.leer) { R.innerHTML = ""; $("#ztBild").innerHTML = `<div class="ztstill"><b>${s.leer === 1 ? "Ein Jahrhundert" : s.leer + " Jahrhunderte"} Stille</b><span>Aus dieser Zeit kennt die Liste keinen Titel.</span></div>`; return; }
+  R.innerHTML = l.map((r, i) => `<button data-zi="${i}" title="${esc(r[3])}"><span>${esc(r[3])}</span></button>`).join("") + (s.l.length > 24 ? `<button class="alle" data-zalle>alle ${s.l.length} ansehen</button>` : ""); ztFdRow(); ztGross(0, run);
   await pool(l.map((r, i) => i), 6, async i => { if (run !== ZT.run) return; try { const x = await ztInfo(l[i]); const b = R.querySelector(`[data-zi="${i}"]`); if (run === ZT.run && b && x.p) { b.style.backgroundImage = `url('${IMG}${imgSz("w185")}${x.p}')`; b.classList.add("da"); b.insertAdjacentHTML("beforeend", ztOb(ztKey(l[i]))); } } catch {} });
 }
 async function ztGross(i, run = ZT.run) {
-  const r = ZT.st[ZT.i].l[i], B = $("#ztBild"); if (!r || !B) return; ZT.sel = i; $$("#ztRow [data-zi]").forEach(b => b.classList.toggle("on", +b.dataset.zi === i)); let x; try { x = await ztInfo(r); } catch (e) { x = { t: r[3], o: errorText(e) }; } if (run !== ZT.run || ZT.sel !== i) return;
+  const r = ZT.l[i], B = $("#ztBild"); if (!r || !B) return; ZT.sel = i; $$("#ztRow [data-zi]").forEach(b => b.classList.toggle("on", +b.dataset.zi === i)); let x; try { x = await ztInfo(r); } catch (e) { x = { t: r[3], o: errorText(e) }; } if (run !== ZT.run || ZT.sel !== i) return;
   const im = x.b || x.p, f = document.createElement("button"); f.dataset.zo = ztKey(r); if (im) f.style.backgroundImage = `linear-gradient(#0000 35%, #0b0d12e8 88%), url('${IMG}${imgSz(x.b ? "w780" : "w500")}${im}')`; f.innerHTML = `<b>${esc(x.t)}</b><span>${[r[0] ? "Serie" : "Film", x.y ? "von " + x.y : "", x.v ? "★ " + fmt1(x.v) : "", seen[ztKey(r)] ? "👁 gesehen" : watch[ztKey(r)] ? "★ gemerkt" : ""].filter(Boolean).join(" · ")}</span><p>${esc(x.o)}</p>`;
   const alt = [...B.children]; B.append(f); if (alt.length && !isRM()) f.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }).finished.catch(() => {}).finally(() => alt.forEach(a => a.remove())); else alt.forEach(a => a.remove());
 }
 // ↕ Liste: Titel links, Zeitstrahl rechts am Rand für den rechten Daumen
-const ZH = 74, ztN = s => Math.min(s.l.length, s.auf ? 1e4 : 8), ztH = s => 46 + ztN(s) * ZH + (s.l.length > ztN(s) ? 46 : 0);
-const ztZeile = r => `<button class="ztz" data-zo="${ztKey(r)}" data-zr="${ztKey(r)}"><u></u><span><b>${esc(r[3])}</b><small>${r[0] ? "Serie" : "Film"}</small></span>${ztOb(ztKey(r))}</button>`;
-let ztObs = null;
-function ztHoch() {
-  ztObs?.disconnect(); let zu = -9; const n = ZT.st.length, B = $("#ztB");
-  B.innerHTML = `<div class="ztl" id="ztL">${ZT.st.map((s, i) => `<section data-zs="${i}" style="height:${ztH(s)}px"></section>`).join("")}</div><div class="ztr" id="ztR">${ZT.st.map((s, i) => { const lb = ztHart(s) && i - zu >= n / 22; if (lb) zu = i; return lb ? `<i style="top:${(i + .5) / n * 100}%">${esc(ztKurz(s))}</i>` : ""; }).join("")}<u id="ztP"></u></div><div class="ztbl" id="ztBl" hidden></div>`;
-  const L = $("#ztL"), R = $("#ztR"), top = i => ZT.st.slice(0, i).reduce((a, s) => a + ztH(s), 0), mal = el => { if (el.childElementCount) return; const s = ZT.st[+el.dataset.zs], sp = ztSpan(s); el.innerHTML = `<h3>${esc(s.n)}<small>${sp !== s.n ? sp + " · " : ""}${s.l.length}</small></h3>${s.l.slice(0, ztN(s)).map(ztZeile).join("")}${s.l.length > ztN(s) ? `<button class="small ztmehr" data-zm="${el.dataset.zs}">+ ${s.l.length - ztN(s)} weitere</button>` : ""}`; };
-  const bild = () => { if (ztV() !== "v" || !L.isConnected) return; const o = L.getBoundingClientRect(), z = [...L.querySelectorAll(".ztz:not(.da)")].filter(x => { const q = x.getBoundingClientRect(); return q.bottom > o.top - 80 && q.top < o.bottom + 160; }), run = ++ZT.run; pool(z, 6, async x => { if (run !== ZT.run) return; const [a, id] = x.dataset.zr.split(":"); try { const f = await ztInfo([a === "tv" ? 1 : 0, +id, 0, ""]); x.classList.add("da"); if (f.p) x.querySelector("u").style.backgroundImage = `url('${IMG}${imgSz("w185")}${f.p}')`; x.querySelector("b").textContent = f.t; x.querySelector("small").textContent = [a === "tv" ? "Serie" : "Film", f.y, f.v ? "★ " + fmt1(f.v) : ""].filter(Boolean).join(" · "); } catch {} }); };
-  ZT.bild = bild; ztObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mal(e.target); }), { root: L, rootMargin: "400px 0px" }); L.querySelectorAll("section").forEach(x => ztObs.observe(x));
+const ZH = 74, ZL = 44, ztLeer = s => s.leer === 1 ? "ohne Titel" : s.leer + " Jahrhunderte ohne Titel", ztH = s => s.leer ? 46 + (s.leer > 1 ? s.leer * ZL : 0) : 54 + s.l.length * ZH;
+const ztZeile = (r, y, i) => { const k = ztKey(r), o = ZT.o.get(k), mehr = o.length > 1; return `<button class="ztz${k === ZT.ziel?.k ? " ziel" : ""}" style="top:${y}px" data-zo="${k}"><u></u><span><b>${esc(r[3])}</b><small>${r[0] ? "Serie" : "Film"}</small></span>${ztOb(k)}${mehr ? `<i class="ztn" data-zn="${k}|${i}" title="Zur nächsten Zeit">${o[0][0] === i ? "↓" : o.at(-1)[0] === i ? "↑" : "↕"}</i>` : ""}</button>`; };
+const ztFuell1 = (el, f) => { el.classList.add("da"); if (f.p) el.querySelector("u").style.backgroundImage = `url('${IMG}${imgSz("w185")}${f.p}')`; el.querySelector("b").textContent = f.t; el.querySelector("small").textContent = [/^tv/.test(el.dataset.zo) ? "Serie" : "Film", f.y, f.v ? "★ " + fmt1(f.v) : ""].filter(Boolean).join(" · "); };
+function ztHoch() {   // Alle Titel stehen da, gezeichnet werden nur die Zeilen rund um den Bildschirm: so bleibt das Scrollen flüssig
+  let zu = -9; const n = ZT.st.length, B = $("#ztB"), da = new Map();
+  B.innerHTML = `<div class="ztl" id="ztL">${ZT.st.map((s, i) => { const sp = ztSpan(s); return `<section data-zs="${i}"${s.leer ? ' class="zlu"' : ""} style="height:${ztH(s)}px"><h3>${esc(s.leer ? s.n.replace("Jahrhundert", "Jh.") : s.n)}<small>${s.leer ? ztLeer(s).replace("Jahrhunderte", "Jh.") : (sp !== s.n ? sp + " · " : "") + s.l.length}</small></h3></section>`; }).join("")}<svg id="ztG" aria-hidden="true"></svg></div><div class="ztr" id="ztR">${ZT.st.map((s, i) => { const lb = ztHart(s) && !s.leer && i - zu >= n / 22; if (lb) zu = i; return lb ? `<i style="top:${(i + .5) / n * 100}%">${esc(ztKurz(s))}</i>` : ""; }).join("")}<u id="ztP"></u></div><div class="ztbl" id="ztBl" hidden></div>`;
+  const L = $("#ztL"), R = $("#ztR"), Y = ZT.y;
+  let gz = -1; ZT.faden = () => { gz = Math.max(0, Math.floor((L.scrollTop - 500) / 400) * 400); ztFdHoch(gz); };
+  const mal = () => {
+    const t = L.scrollTop, von = t - 400, bis = t + L.clientHeight + 600, soll = new Set();
+    for (let i = ztBei(Y, von); i < n && Y[i] < bis; i++) {
+      const s = ZT.st[i], h = s.leer ? ZL : ZH, m = s.leer > 1 ? s.leer : s.l.length, neu = []; let html = "";
+      for (let j = Math.max(0, Math.floor((von - Y[i] - 46) / h)); j < m && Y[i] + 46 + j * h < bis; j++) { const k = i + ":" + j; soll.add(k); if (da.has(k)) continue; neu.push([k, j]); html += s.leer ? `<i class="ztj" style="top:${46 + j * h}px">${ztJhN(s.h + j)}</i>` : ztZeile(s.l[j], 46 + j * h, i); }
+      if (!neu.length) continue; const el = L.children[i], c = el.childElementCount; el.insertAdjacentHTML("beforeend", html); neu.forEach(([k], q) => { const x = el.children[c + q]; da.set(k, x); const f = !s.leer && ztInf.get(x.dataset.zo); if (f) ztFuell1(x, f); });
+    }
+    for (const [k, x] of da) if (!soll.has(k) && x !== document.activeElement) { x.remove(); da.delete(k); }
+    if (gz !== Math.max(0, Math.floor((t - 500) / 400) * 400)) ZT.faden();
+  }; ZT.mal = mal;
+  const bild = () => { if (ztV() !== "v" || !L.isConnected) return; const o = L.getBoundingClientRect(), z = [...L.querySelectorAll(".ztz:not(.da)")].filter(x => { const q = x.getBoundingClientRect(); return q.bottom > o.top - 80 && q.top < o.bottom + 160; }), run = ++ZT.run; pool(z, 6, async x => { if (run !== ZT.run) return; const [a, id] = x.dataset.zo.split(":"); try { ztFuell1(x, await ztInfo([a === "tv" ? 1 : 0, +id, 0, ""])); } catch {} }); };
   const punkt = () => { $("#ztP").style.top = (ZT.i + .5) / n * 100 + "%"; }; let zieh = false;
-  L.addEventListener("scroll", () => { if (!zieh) { let y = L.scrollTop + 60, i = 0; while (i < n - 1 && (y -= ztH(ZT.st[i])) > 0) i++; ZT.i = i; punkt(); } clearTimeout(ZT.t); ZT.t = setTimeout(bild, 160); }, { passive: true });
-  const geh = e => { const q = R.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor((e.clientY - q.top) / q.height * n))); const bl = $("#ztBl"); bl.hidden = false; bl.style.top = Math.max(50, Math.min(q.height - 10, e.clientY - q.top)) + "px"; bl.textContent = ZT.st[i].n; if (i !== ZT.i || !zieh) { if (zieh) buzz(3); ZT.i = i; punkt(); L.scrollTop = top(i); } };
+  const wo = () => ztWo(ZT.st[ZT.i], Math.floor((L.scrollTop + 8 - Y[ZT.i] - 46) / ZL));
+  L.addEventListener("scroll", () => { mal(); if (!zieh) { ZT.i = ztBei(Y, L.scrollTop + 8); punkt(); } wo(); clearTimeout(ZT.t); ZT.t = setTimeout(bild, 160); }, { passive: true });
+  const geh = e => { const q = R.getBoundingClientRect(), i = Math.max(0, Math.min(n - 1, Math.floor((e.clientY - q.top) / q.height * n))); const bl = $("#ztBl"); bl.hidden = false; bl.style.top = Math.max(50, Math.min(q.height - 10, e.clientY - q.top)) + "px"; bl.textContent = ZT.st[i].n; if (i !== ZT.i || !zieh) { if (zieh) buzz(3); ZT.i = i; punkt(); L.scrollTop = Y[i]; } };
   R.addEventListener("pointerdown", e => { e.preventDefault(); try { R.setPointerCapture(e.pointerId); } catch {} geh(e); zieh = true; }); R.addEventListener("pointermove", e => { if (zieh) geh(e); }); ["pointerup", "pointercancel"].forEach(x => R.addEventListener(x, () => { zieh = false; $("#ztBl").hidden = true; }));
-  L.scrollTop = top(ZT.i); punkt(); ZT.t = setTimeout(bild, 120);
+  L.scrollTop = Y[ZT.i]; mal(); punkt(); wo(); ZT.t = setTimeout(bild, 120);
 }
 $("#ztDlg").addEventListener("click", e => {
-  const b = e.target.closest("[data-zf], [data-zo], [data-zi], [data-zm], [data-zalle], #ztM"); if (!b) return; const s = ZT.st[ZT.i];
-  if (b.dataset.zo) { const [t, id] = b.dataset.zo.split(":"); openDetail(t, +id); return; } buzz(6);
-  if (b.dataset.zi != null) { +b.dataset.zi === ZT.sel ? openDetail(...(k => [k[0], +k[1]])(ztKey(s.l[ZT.sel]).split(":"))) : ztGross(+b.dataset.zi); return; }
-  if (b.id === "ztM" || b.dataset.zalle != null) { if (b.dataset.zalle != null) s.auf = true; state.opts.ztV = ztV() === "h" ? "v" : "h"; saveOpts(); ztZeig(); return; }
-  if (b.dataset.zm != null) { const x = ZT.st[+b.dataset.zm], el = b.closest("section"); x.auf = true; b.remove(); el.style.height = ztH(x) + "px"; el.insertAdjacentHTML("beforeend", x.l.slice(8).map(ztZeile).join("")); ZT.bild?.(); return; }
-  if (b.dataset.zf) { const m = s ? (s.a + s.b) / 2 : 1985; ZT.f = b.dataset.zf; ztBau(); let g = 1e9; ZT.st.forEach((x, i) => { const w = Math.abs((x.a + x.b) / 2 - m) + (x.b - x.a) / 1000; if (w < g) { g = w; ZT.i = i; } }); const gl = ZT.st.findIndex(x => s && x.n === s.n && x.a === s.a); if (gl >= 0) ZT.i = gl; ztZeig(); }
+  const b = e.target.closest("[data-zn]") || e.target.closest("[data-zf], [data-zo], [data-zi], [data-zalle], [data-zg], [data-zh], [data-zx], #ztM, #ztI, #ztQ, #ztSx, #ztFd, [data-zk]"); if (!b) { if (!e.target.closest("#ztSu, #ztInf")) { ztSuAuf(false); if (!$("#ztInf").hidden) ztInfoAuf(); } return; } const s = ZT.st[ZT.i];
+  if (b.dataset.zo) { ztHalt(); const [t, id] = b.dataset.zo.split(":"); openDetail(t, +id); return; } buzz(6);
+  if (b.dataset.zi != null) { +b.dataset.zi === ZT.sel ? openDetail(...(k => [k[0], +k[1]])(ztKey(ZT.l[ZT.sel]).split(":"))) : ztGross(+b.dataset.zi); return; }
+  if (b.id === "ztI") { ztSuAuf(false); ztInfoAuf(); return; }
+  if (b.id === "ztQ" || b.id === "ztSx") { ztSuAuf(b.id === "ztQ" && $("#ztSu").hidden); return; }
+  if (b.id === "ztFd") { state.opts.ztF = !ztFdAn(); saveOpts(); ztKopf(); ZT.faden?.(); if (ztFdAn()) toast("Farbige Linien verbinden Titel mit mehreren Zeiten. Antippen zeigt, welcher es ist"); return; }
+  if (b.dataset.zk) { ztHalt(); ztWahl(b.dataset.zk); return; }
+  if (b.dataset.zn) { const [k, i] = b.dataset.zn.split("|"); ztHalt(); if (ztWahl(k)) { const o = ZT.ziel.o, g = o.find(x => x[0] > +i) || o[0]; ZT.auto = true; const run = ++ZT.fahrt; ztGleit(g, run, Math.abs(g[0] - i) < 14).then(() => { if (run === ZT.fahrt) ZT.auto = false; }); } return; }
+  if (b.dataset.zg) { ztSuAuf(false); document.activeElement?.blur(); ztFahr(b.dataset.zg); return; }
+  if (b.dataset.zh != null) { const z = ZT.ziel; if (z) ztGleit(z.h.at(+b.dataset.zh), ++ZT.fahrt); return; }
+  if (b.dataset.zx != null) { ztHalt(); ztWahl(null); return; }
+  if (b.id === "ztM" || b.dataset.zalle != null) { ztHalt(); state.opts.ztV = ztV() === "h" ? "v" : "h"; saveOpts(); ztZeig(); return; }
+  if (b.dataset.zf) { ztHalt(); const m = s ? (s.a + s.b) / 2 : 1985; ZT.f = b.dataset.zf; ztBau(); let g = 1e9; ZT.st.forEach((x, i) => { if (x.leer) return; const w = Math.abs((x.a + x.b) / 2 - m) + (x.b - x.a) / 1000; if (w < g) { g = w; ZT.i = i; } }); const gl = ZT.st.findIndex(x => s && x.n === s.n && x.a === s.a); if (gl >= 0) ZT.i = gl; ztZeig(); ztZlZeig(); }
 });
-$("#ztDlg").addEventListener("close", () => { ZT.run++; clearTimeout(ZT.t); ztObs?.disconnect(); });
+$("#ztSq").addEventListener("input", ztSuche); $("#ztSq").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#ztSl [data-zg]")?.click(); } });
+["pointerdown", "wheel", "keydown"].forEach(x => $("#ztB").addEventListener(x, () => { if (ZT.auto) ztHalt(); }, { passive: true }));   // wer anfasst, übernimmt
+$("#ztDlg").addEventListener("close", () => { ZT.run++; clearTimeout(ZT.t); $("#ztInf").hidden = true; $("#ztI").classList.remove("on"); ztHalt(); ztSuAuf(false); ztWahl(null); });
 
 // ===== v4.54: 🏖 Urlaubsmodus – läuft der Titel auch im Reiseland? =====
 const URL_L = ["AT", "CH", "ES", "IT", "FR", "GR", "HR", "TR", "NL", "DK", "PT", "PL", "GB", "US", "TH", "EG"], urlC = new Map();
@@ -13608,7 +13710,7 @@ function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 1000) 
 // Daten: seen, watch, castIdx (füllt das Titel-Universum schon). Oben die Gesichter, nach unten läuft die Zeit.
 const fdFace = async id => follows.persons[id]?.profile_path || (await tmdb(`/person/${id}`)).profile_path || "";
 const FD_COL = ["#4fb3ff", "#ff7a7a", "#5bd28a", "#b48cff", "#ff9f4a", "#3fd6cb"], FD_H = 106, FD_N = 6, FD_VIEL = 30;   // ab FD_VIEL Stationen zeigt es zuerst nur die Treffpunkte
-const FD = { ord: "jahr", zu: true, ppl: new Map(), rows: [], sel: null, nur: null, run: 0, raf: 0 };
+const FD = { ord: "jahr", was: "watch", bsp: null, ext: null, ppl: new Map(), rows: [], sel: null, nur: null, run: 0, raf: 0 };
 function fdPeople() {   // Person → Titel. Nebenrollen (ab Platz 11) bleiben weg, Regie (viertes Feld = 1) zählt immer
   const m = new Map(), add = (k, t, zu) => (castIdx[k] || []).forEach(([id, name, img, regie], i) => { if (i >= 10 && !regie) return; if (!m.has(id)) m.set(id, { id, name, regie: 0, ks: new Set(), n: 0 }); const p = m.get(id); if (p.ks.has(k)) return; if (img) p.img ||= img; p.ks.add(k); if (!zu) p.n++; if (regie) p.regie++; });
   for (const k in seen) add(k, seen[k]); for (const k in watch) if (!seen[k]) add(k, watch[k], true);
@@ -13640,13 +13742,13 @@ function fdOrder(l) {   // Reihenfolge der Fäden: so, dass Verbundene nebeneina
   go(l.map((_, i) => i), []); return best;
 }
 function fdRows(alle) {
-  const L = FD.list, ks = new Set(L.flatMap(p => [...p.ks])), n = L.length, X = i => n > 1 ? 32 + i * 180 / (n - 1) : 120;
-  const kn = FD.nur ?? [...ks].filter(k => seen[k] || FD.zu && watch[k]).length >= FD_VIEL; FD.kn = kn;
-  let r = [...ks].filter(k => seen[k] || FD.zu && watch[k]).map(k => { const t = seen[k] || watch[k]; return { k, t, zu: !seen[k], m: L.map((p, i) => p.ks.has(k) ? i : -1).filter(i => i >= 0) }; }); if (alle) return r; FD.n = r.length; FD.k = r.filter(o => o.m.length > 1).length; if (kn) r = r.filter(o => o.m.length > 1);
-  r.sort(FD.ord === "jahr" ? (a, b) => (+a.t.year || 9999) - (+b.t.year || 9999) || a.t.title.localeCompare(b.t.title) : (a, b) => a.zu - b.zu || (a.t.seenAt || 0) - (b.t.seenAt || 0) || (+a.t.year || 0) - (+b.t.year || 0));
+  const L = FD.list, ks = new Set(L.flatMap(p => [...p.ks])), n = L.length, da = k => fdDrin(k) || FD.ext?.has(k), hat = (p, k) => p.ks.has(k) || FD.ext?.get(k)?.ids.has(p.id), X = i => n > 1 ? 32 + i * 180 / (n - 1) : 120;
+  FD.ext?.forEach((_, k) => ks.add(k)); const kn = FD.nur ?? [...ks].filter(da).length >= FD_VIEL; FD.kn = kn;
+  let r = [...ks].filter(da).map(k => { const t = seen[k] || watch[k] || FD.bsp?.ks.get(k) || FD.ext.get(k).t; return { k, t, zu: !seen[k] && !!watch[k], neu: !seen[k], bei: FD.ext?.get(k)?.bei, m: L.map((p, i) => hat(p, k) ? i : -1).filter(i => i >= 0) }; }).filter(o => o.m.length); if (alle) return r; FD.n = r.length; FD.k = r.filter(o => o.m.length > 1).length; if (kn) r = r.filter(o => o.m.length > 1);
+  r.sort(FD.ord === "jahr" ? (a, b) => (+a.t.year || 9999) - (+b.t.year || 9999) || a.t.title.localeCompare(b.t.title) : (a, b) => a.neu - b.neu || (a.t.seenAt || 0) - (b.t.seenAt || 0) || (+a.t.year || 0) - (+b.t.year || 0));
   let y = 116, last = null;
   r.forEach(o => {
-    const d = new Date(o.t.seenAt || 0), sec = FD.ord === "jahr" ? (o.t.year ? String(o.t.year).slice(0, 3) + "0er" : "Ohne Jahr") : o.zu ? "Noch vor dir" : o.t.seenAt > 1e11 ? String(d.getFullYear()) : "Früher"; o.wann = o.t.seenAt > 1e11 ? d.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) : "";
+    const d = new Date(o.t.seenAt || 0), sec = FD.ord === "jahr" ? (o.t.year ? String(o.t.year).slice(0, 3) + "0er" : "Ohne Jahr") : o.neu ? "Noch vor dir" : o.t.seenAt > 1e11 ? String(d.getFullYear()) : "Früher"; o.wann = o.t.seenAt > 1e11 ? d.toLocaleDateString("de-DE", { day: "numeric", month: "short" }) : "";
     o.sec = sec !== last ? sec : ""; if (o.sec && last !== null) y += 26; last = sec; o.y = y; y += FD_H;
     o.x = o.m.reduce((a, i) => a + X(i), 0) / o.m.length; o.fx = L.map((_, i) => X(i));
     o.m.forEach((i, j) => (o.fx[i] = o.x + (j - (o.m.length - 1) / 2) * 9));
@@ -13659,14 +13761,14 @@ const fdLast = p => (p.name.match(/(?<!\S)(?:(?:de|van|von|der|den|del|di|la|le|
 function fdStars(n) { return n ? "★".repeat(Math.round(n)) : ""; }
 function fdRender(ani) {
   const alt = new Map(FD.rows.map(o => [o.k, o])), altP = FD.pts, L = FD.list, rows = FD.rows = fdRows(), col = i => FD_COL[i];
-  $("#fdSeg").innerHTML = `<button data-fd="jahr" class="${FD.ord === "jahr" ? "on" : ""}">🎬 Filmjahr</button><button data-fd="weg" class="${FD.ord === "weg" ? "on" : ""}">👁 Mein Weg</button><button data-fd="zu" class="r${FD.zu ? " on" : ""}" aria-pressed="${FD.zu}">☆ Gemerkte</button>`;
+  $("#fdSeg").innerHTML = `<button data-fd="jahr" class="${FD.ord === "jahr" ? "on" : ""}">🎬 Filmjahr</button><button data-fd="weg" class="${FD.ord === "weg" ? "on" : ""}">👁 Mein Weg</button><button data-fd="titel" class="r${FD.was === "seen" || FD.was === "reihe" ? "" : " on"}" data-help="Welche Titel an den Fäden hängen">${FD_WAS[FD.was][0]} ▾</button>`; $("#fdDlg h2").textContent = FD.bsp ? `${FD.bsp.e} ${FD.bsp.n}` : "🪢 Filmfäden";
   $("#fdNur").innerHTML = `<button data-fd="nur" class="${FD.kn ? "on" : ""}" aria-pressed="${FD.kn}">Nur Treffpunkte</button>`;
   $("#fdF").innerHTML = L.map((p, i) => `<button data-fdp="${i}" style="--c:${col(i)}" aria-label="${esc(p.name)}"><i ${ph(p.img)}>${p.img ? "" : esc(p.name[0])}</i><small><span>${esc(p.name.slice(0, -fdLast(p).length).trim())}</span>${esc(fdLast(p))}</small></button>`).join("");
   FD.pts = L.map((_, i) => rows.map(o => [o.fx[i], o.y]));
   const W = $("#fdW"); W.style.height = FD.h + "px";
   W.innerHTML = `<svg aria-hidden="true">${L.map((_, i) => `<g style="--c:${col(i)}" data-g="${i}"></g>`).join("")}</svg>` + rows.map(o => `${o.sec ? `<div class="fdsec" style="top:${o.y - 66}px">${o.sec}</div>` : ""}<div class="fdr${o.zu ? " zu" : ""}${o.m.length > 1 ? " kn" : ""}${o.m.length > 2 ? " k" : ""}" data-k="${o.k}" style="transform:translateY(${o.y}px)">
     <span class="fdl" style="left:${o.x + 34}px;width:${Math.max(0, 208 - o.x)}px"></span><button class="fdp" data-fdk="${o.k}" aria-label="${esc(o.t.title)}" style="left:${o.x}px;--b:linear-gradient(90deg,${o.m.map((i, j) => `${col(i)} ${j / o.m.length * 100}% ${(j + 1) / o.m.length * 100}%`).join(",")})"><i ${ph(o.t.poster, imgSz("w154"))}></i></button>
-    <button class="fdt" data-fdk="${o.k}"><b>${esc(o.t.title)}</b><small>${esc(FD.ord === "weg" && o.wann ? "am " + o.wann : o.t.year || "")}${o.zu ? " · gemerkt" : o.t.rating ? ` · <s>${fdStars(o.t.rating)}</s>` : ""}</small><small class="w">${o.m.slice(0, 2).map(i => `<em style="color:${col(i)}">${esc(fdLast(L[i]))}</em>`).join(" · ")}${o.m.length > 2 ? ` +${o.m.length - 2}` : ""}</small></button></div>`).join("") + (rows.length ? "" : `<div class="fde"><p>Ohne Gemerkte gibt es hier keinen Treffpunkt.</p></div>`);
+    <button class="fdt" data-fdk="${o.k}"><b>${esc(o.t.title)}</b><small>${esc(FD.ord === "weg" && o.wann ? "am " + o.wann : o.t.year || "")}${o.zu ? " · gemerkt" : o.neu ? (o.bei ? " · " + esc(o.bei) : "") : o.t.rating ? ` · <s>${fdStars(o.t.rating)}</s>` : ""}</small><small class="w">${o.m.slice(0, 2).map(i => `<em style="color:${col(i)}">${esc(fdLast(L[i]))}</em>`).join(" · ")}${o.m.length > 2 ? ` +${o.m.length - 2}` : ""}</small></button></div>`).join("") + (rows.length ? "" : `<div class="fde"><p>Ohne Gemerkte gibt es hier keinen Treffpunkt.</p></div>`);
   cancelAnimationFrame(FD.raf); fdMark();
   if (!ani || isRM() || !altP) { fdDraw(FD.pts); return; }
   W.querySelectorAll(".fdsec").forEach(x => x.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 950 }));
@@ -13697,19 +13799,38 @@ function fdHin(k) {   // Auswahl ins Bild holen: nächste Station des Fadens ode
   S.scrollTo({ top: Math.max(0, o.y - S.clientHeight / 2), behavior: isRM() ? "auto" : "smooth" });
 }
 function fdTausch(an) { FD.tausch = an; $("#fdF").classList.toggle("tausch", an); }
-function fdWahl() {   // zwölf zum Austauschen: erst wer die übrigen Fäden kreuzt, dann wer viele Titel hat
-  const L = FD.list.filter((_, i) => i !== FD.sel.p), da = new Set(L.flatMap(p => [...p.ks])), w = q => q.ks.size + 2 * [...q.ks].filter(k => da.has(k)).length;
-  return [...FD.ppl.values()].filter(q => q.n >= 2 && !FD.list.includes(q)).map(q => [w(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => x[1]);
+function fdWahl(s = "") {   // Austauschen: [kreuzt die übrigen Fäden, alle anderen]. Suche findet Namen und Titel, auch Leute mit nur einem Titel
+  const L = FD.list.filter((_, i) => i !== FD.sel.p), da = new Set(L.flatMap(p => [...p.ks])), g = q => [...q.ks].filter(k => da.has(k)).length, z = norma(s), ti = z && new Set([...new Set([...FD.ppl.values()].flatMap(p => [...p.ks]))].filter(k => norma((seen[k] || watch[k])?.title || "").includes(z)));
+  const a = [...FD.ppl.values()].filter(q => !FD.list.includes(q) && (z ? norma(q.name).includes(z) || [...q.ks].some(k => ti.has(k)) : q.ks.size > 1)).map(q => [g(q), q.ks.size, q]), o = l => l.sort((x, y) => (y[1] + 2 * y[0]) - (x[1] + 2 * x[0])).map(x => x[2]);
+  return [o(a.filter(x => x[0])), o(a.filter(x => !x[0]))];
+}
+const norma = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+function fdWahlListe() {
+  const el = $("#fdWL"); if (!el || !FD.sel) return; const s = FD.sel, W = fdWahl(s.q), G = s.mehr ||= [24, 24];
+  const kn = (q, l) => `<button data-fdn="${q.id}" aria-label="${esc(q.name)}, ${plural(q.ks.size, "Titel", "Titel")}"><i ${ph(q.img)}>${q.img ? "" : esc(q.name[0])}</i><small>${esc(l.some(z => z !== q && fdLast(z) === fdLast(q)) ? q.name.split(" ")[0] : fdLast(q))}</small></button>`;
+  const vis = W.map((l, i) => l.slice(0, G[i])); el.innerHTML = W.map((l, i) => l.length ? `<h4>${["Trifft die anderen", "Ohne Treffpunkt mit ihnen"][i]} <small>${l.length}</small></h4><div class="fdwl">${vis[i].map(q => kn(q, vis[i])).join("")}</div>${l.length > G[i] ? `<button class="small" data-fdmehr="${i}">Mehr zeigen</button>` : ""}` : "").join("") || `<p>${s.q ? "Niemand gefunden. Gesucht wird in deinen gesehenen und gemerkten Titeln, nach Schauspieler oder Titel, nicht nach Rollen." : "Sonst hat noch niemand zwei deiner Titel."}</p>`;
+  const ohne = vis.flat().filter(q => q.img == null).slice(0, 24); if (ohne.length) Promise.all(ohne.map(async p => { p.img = await fdFace(p.id).catch(() => ""); })).then(() => { if (FD.sel === s && s.wahl) fdWahlListe(); });
+}
+function fdUm(p) {   // Leute rund um eine Person: wer sie trifft, möglichst auch untereinander und mit eigenen Titeln
+  const out = [p], gem = (a, b) => [...a.ks].filter(k => b.ks.has(k)).length, all = [...FD.ppl.values()].filter(q => q !== p && gem(p, q));
+  while (out.length < FD_N) {
+    let best = null, bs = 0;
+    for (const q of all) { if (out.includes(q)) continue; const gl = out.some(o => gem(o, q) === q.ks.size && q.ks.size === o.ks.size), s = gem(p, q) * 3 + out.reduce((n, o) => n + gem(o, q), 0) / out.length + Math.min(q.ks.size, 8) * .7 - (gl ? 3 : 0) + 4; if (s > bs) { bs = s; best = q; } }
+    if (!best) break; out.push(best);
+  }
+  return fdOrder(out);
 }
 function fdFoot() {
   const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
-  if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow"><button class="small" data-fd="misch">🔀 Andere Leute</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button></div>`; return; }
+  if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow">${FD.bsp ? `<button class="small on" data-fd="heim">← Meine Fäden</button>` : ""}<button class="small" data-fd="misch">🔀 Andere Leute</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button><button class="small" data-fd="bsp">🎬 Beispiele</button><button class="small" data-fd="merk" aria-label="Bild merken" data-help="📌 Dieses Bild merken">📌${FD.bsp ? "" : " Bild merken"}</button></div>`; return; }
+  if (s.titel) { B.innerHTML = `<div class="fdh"><div><b>Welche Titel hängen an den Fäden?</b></div>${x}</div><div class="fdwas">${(FD.bsp ? ["reihe", "watch", "dienst", "alle"] : ["seen", "watch", "dienst", "alle"]).map(k => `<button data-fdwas="${k}" class="${FD.was === k ? "on" : ""}"><b>${FD_WAS[k][0]}</b><small>${FD_WAS[k][FD.bsp ? 2 : 1]}</small></button>`).join("")}</div>`; return; }
+  if (s.bsp) { B.innerHTML = `<div class="fdh"><div><b>Beispiele und gemerkte Bilder</b></div>${x}</div><input type="search" id="fdR" placeholder="Filmreihe suchen, z. B. Toy Story" autocomplete="off" value="${esc(s.r || "")}"><div id="fdRL"></div>`; fdBspListe(); return; }
   if (s.p != null) {
-    const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.zu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.zu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
-    B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><div class="fdwl">${fdWahl().map((q, _, l) => `<button data-fdn="${q.id}" aria-label="${esc(q.name)}, ${plural(q.ks.size, "Titel", "Titel")}"><i ${ph(q.img)}>${q.img ? "" : esc(q.name[0])}</i><small>${esc(l.some(z => z !== q && fdLast(z) === fdLast(q)) ? q.name.split(" ")[0] : fdLast(q))}</small></button>`).join("")}</div>`
-      : `<div class="fdh"><i style="--c:${FD_COL[s.p]};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${g.length} gesehen${st.length ? ` · Schnitt ${(st.reduce((a, b) => a + b, 0) / st.length).toFixed(1).replace(".", ",")} ★` : ""}${zu.length ? ` · noch offen: ${esc(zu[0].t.title)}` : ""}</div>${mit.length ? `<div class="note">trifft ${mit.slice(0, 3).map(a => `<em style="color:${FD_COL[a[1]]}">${esc(fdLast(a[0]))}</em> ${a[2]}×`).join(", ")}</div>` : ""}</div>${x}</div><div class="btnrow"><button class="small on" data-fd="popen">Person öffnen ›</button><button class="small" data-fd="wahl">⇄ Austauschen</button></div>`; return;
+    const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.neu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.neu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
+    B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><input type="search" id="fdQ" placeholder="Name oder Titel, z. B. Breaking Bad" autocomplete="off" value="${esc(s.q || "")}"><div id="fdWL"></div>`
+      : `<div class="fdh"><i style="--c:${FD_COL[s.p]};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${g.length} gesehen${st.length ? ` · Schnitt ${(st.reduce((a, b) => a + b, 0) / st.length).toFixed(1).replace(".", ",")} ★` : ""}${zu.length ? ` · noch offen: ${esc(zu[0].t.title)}` : ""}</div>${mit.length ? `<div class="note">trifft ${mit.slice(0, 3).map(a => `<em style="color:${FD_COL[a[1]]}">${esc(fdLast(a[0]))}</em> ${a[2]}×`).join(", ")}</div>` : `<div class="note">Trifft die anderen in deinen Titeln nicht.</div>`}</div>${x}</div><div class="btnrow"><button class="small${mit.length ? "" : " on"}" data-fd="um">🧵 Passende Leute dazu</button><button class="small" data-fd="wahl">⇄ Austauschen</button><button class="small${mit.length ? " on" : ""}" data-fd="popen">Person öffnen ›</button></div>`; if (s.wahl) fdWahlListe(); return;
   }
-  const o = R.find(y => y.k === s.k); if (!o) { FD.sel = null; return; }
+  if (!s.k) return; const o = R.find(y => y.k === s.k); if (!o) { FD.sel = null; return; }
   B.innerHTML = `<div class="fdh"><i class="po" ${ph(o.t.poster)}></i><div><b>${esc(o.t.title)}</b> <span class="note">${esc(o.t.year || "")}</span><div class="note">${o.m.length > 1 ? "Hier treffen sich " : "Am Faden von "}${o.m.map(i => `<em style="color:${FD_COL[i]}">${esc(L[i].name)}</em>`).join(", ").replace(/, (?=[^,]*$)/, " und ")}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fd="topen">Titel öffnen ›</button></div>`;
 }
 const castFeld = c => c.slice(0, 18).map(p => [p.id, p.name, p.img || null, "self" in p ? 0 : 1]), fdOhne = new Set();   // viertes Feld: Regie. Sonst fällt sie bei kurzen Besetzungen unter die Nebenrollen
@@ -13721,26 +13842,102 @@ async function fdLoad(ks) {   // mit ks: nur diese auffrischen, still im Hinterg
 function fdLeer(html) {   // Mitte statt Fußzeile, und nichts Altes bleibt stehen
   cancelAnimationFrame(FD.raf); FD.list = []; FD.rows = []; FD.pts = null; FD.sel = null; $("#fdDlg").classList.add("leer"); $("#fdF").innerHTML = $("#fdSeg").innerHTML = $("#fdB").innerHTML = ""; $("#fdW").style.height = ""; $("#fdW").innerHTML = `<div class="fde">${html}</div>`;
 }
+// Welche Titel hängen an den Fäden? [Knopf, Erklärung bei eigenen Fäden, Erklärung in einem Beispiel]
+const FD_WAS = { seen: ["👁 Gesehene", "Nur was du gesehen hast"], reihe: ["🎬 Reihe", "", "Nur diese Reihe"], watch: ["☆ Gemerkte", "Gesehen und gemerkt", "Dazu alles, was du gesehen oder gemerkt hast"], dienst: ["📺 Dienste", "Dazu, was auf deinen Diensten läuft", "Dazu, was auf deinen Diensten läuft"], alle: ["🌍 Alle", "Dazu die bekanntesten Titel dieser Leute", "Dazu die bekanntesten Titel dieser Leute"] };
+const fdDrin = k => FD.bsp ? FD.bsp.ks.has(k) || FD.was !== "reihe" && !!(seen[k] || watch[k]) : !!seen[k] || FD.was !== "seen" && !!watch[k];
+// Beispiele: große Reihen und feste Truppen. c = TMDB-Filmreihen, k = einzelne Titel, dir = Regie, wer = feste Leute
+const FD_BSP = [
+  { n: "Star Wars", e: "⚔️", c: [10], k: ["movie:330459", "movie:348350", "tv:82856", "tv:83867", "tv:92830", "tv:114461", "tv:115036"] }, { n: "Harry Potter", e: "⚡", c: [1241] }, { n: "Mittelerde", e: "💍", c: [119, 121938] },
+  { n: "Marvel", e: "🦸", k: [1726, 10138, 68721, 1771, 100402, 271110, 10195, 76338, 284053, 24428, 99861, 299536, 299534, 102899, 363088, 640146, 822119, 617126, 1003596].map(i => "movie:" + i), wer: [3223, 16828, 74568, 53650, 22226, 1253360] },
+  { n: "Star Trek", e: "🖖", c: [151, 115570, 115575], k: ["tv:253", "tv:655", "tv:580", "tv:1855", "tv:314", "tv:67198", "tv:85949", "tv:103516"] }, { n: "James Bond", e: "🍸", c: [645] }, { n: "Breaking Bad", e: "🧪", k: ["tv:1396", "tv:60059", "movie:559969"] }, { n: "X-Men", e: "🧬", c: [748], k: ["movie:263115", "movie:533535", "movie:383498"] },
+  { n: "Fluch der Karibik", e: "🏴‍☠️", c: [295] }, { n: "Fast & Furious", e: "🏎️", c: [9485] }, { n: "Jurassic Park", e: "🦖", c: [328] }, { n: "Dune", e: "🏜️", c: [726871] }, { n: "Christopher Nolan", e: "🌀", dir: 525 }, { n: "Wes Anderson", e: "🎨", dir: 5655 },
+];
+let fdm = store.get("sb_fdm", []);   // 📌 gemerkte Bilder: { t, n, e, b: Beispiel, was, p: [[id, Name, Bild]] }
+async function fdBspLade(b) {   // Beispiel → Titel und Leute. Eigene Leute bleiben zum Austauschen dabei
+  const ks = new Map(), dazu = it => { if (it.date && it.date <= today()) ks.set(keyOf(it.type, it.id), record(it)); }, R = await Promise.all([
+    ...(b.c || []).map(async id => { if (!collCache.has(id)) collCache.set(id, await tmdb(`/collection/${id}`, { language: LANG })); return (collCache.get(id).parts || []).map(p => norm({ ...p, media_type: "movie" }, "movie")); }),
+    pool(b.k || [], 6, async k => { const [ty, id] = k.split(":"); return norm({ ...await titleDetails(ty, Number(id)), media_type: ty }, ty); }),
+    b.dir ? personWorks(b.dir).then(m => [...m.values()].filter(x => x.dir && x.type === "movie" && x.votes > 800).map(x => ({ ...x, date: x.year }))) : []]);
+  R.flat().filter(Boolean).forEach(dazu);
+  const ppl = fdPeople(), B = new Map(); await pool([...ks.keys()], 6, async k => { (await titleCast(k)).forEach((p, i) => {
+    const regie = !("self" in p); if (p.self || p.id === b.dir) return; if (!ppl.has(p.id)) ppl.set(p.id, { id: p.id, name: p.name, regie: 0, ks: new Set(), n: 0 }); const q = ppl.get(p.id); if (p.img) q.img ||= p.img; q.ks.add(k); if (!regie) B.set(q, (B.get(q) || 0) + 1 / (1 + i / 5)); }); });
+  return { ...b, ks, ppl, stark: B };
+}
+function fdBspPick(b, alt) {   // bekannte Gesichter mit möglichst verschiedenen Wegen durch die Reihe
+  const all = [...b.stark].filter(([p]) => p.img).map(([p, s]) => [p, s, [...p.ks].filter(k => b.ks.has(k))]), out = [];
+  while (out.length < FD_N) {
+    let best = null, bs = 0;
+    for (const x of all) { if (out.includes(x)) continue; const g = out.map(o => o[2].filter(k => x[2].includes(k)).length), gl = out.filter((o, i) => g[i] === x[2].length && o[2].length === x[2].length).length;
+      const s = x[1] * (x[2].length > 1 ? 1 : .4) * .5 ** gl * (out.length && !g.some(Boolean) ? .25 : 1) * (alt ? .25 + Math.random() : 1) * (alt?.includes(x[0]) ? .3 : 1); if (s > bs) { bs = s; best = x; } }
+    if (!best) break; out.push(best);
+  }
+  return fdOrder(out.map(x => x[0]));
+}
+async function fdExt(L) {   // Titel dazu, die du noch nicht kennst: wo sich zwei der Leute treffen, und je Person die bekanntesten
+  if (FD.was !== "dienst" && FD.was !== "alle") return null;
+  const m = new Map(), W = await Promise.all(L.map(p => personWorks(p.id).catch(() => new Map())));
+  W.forEach((w, i) => w.forEach((x, k) => { if (!(x.dir || (x.type === "tv" ? x.eps > 2 : x.ord < 15)) || (x.votes || 0) < 60 && !x.dir || seen[k] || watch[k] || FD.bsp?.ks.has(k)) return; const o = m.get(k) || m.set(k, { t: record(x), v: x.votes || 0, ids: new Set() }).get(k); o.ids.add(L[i].id); }));
+  let l = [...m].sort((a, b) => b[1].ids.size - a[1].ids.size || b[1].v - a[1].v); const nimm = (l, a, b) => { const je = {}; return [...l.filter(x => x[1].ids.size > 1).slice(0, a), ...l.filter(x => x[1].ids.size === 1 && (je[[...x[1].ids][0]] = (je[[...x[1].ids][0]] || 0) + 1) <= b)]; };
+  if (FD.was === "dienst") { l = nimm(l, 40, 12); await pool(l, 8, async x => { const id = mineOf(await titleProviders(...x[0].split(":")).catch(() => null))[0]; if (id != null) x[1].bei = provName(id); }); l = l.filter(x => x[1].bei); }
+  return new Map(nimm(l, 20, 3));
+}
+async function fdSetz(l, o = {}) {   // neue Leute oder andere Titel: Gesichter und Titel holen, dann zeichnen
+  const run = ++FD.run; if (FD.was === "dienst" || FD.was === "alle") $("#fdB").innerHTML = `<p>Suche passende Titel …</p>`;
+  const [ext] = await Promise.all([fdExt(l), ...l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })]); if (run !== FD.run || !$("#fdDlg").open) return false;
+  FD.list = l; FD.ext = ext; if (!FD.bsp) { state.opts.fdIds = l.map(x => x.id); saveOpts(); } $("#fdDlg").classList.remove("leer"); FD.sel = o.sel ? { p: l.indexOf(o.sel) } : null; if (!o.sel) FD.nur = null; fdRender(); if (!o.sel) $("#fdSc").scrollTop = 0; return true;
+}
+async function fdZeigBsp(b, wer, was = "reihe") {
+  const run = ++FD.run; fdLeer(`<p>Hole ${esc(b.n)} …</p>`); let g; try { g = await fdBspLade(b); } catch { g = null; } if (run !== FD.run || !$("#fdDlg").open) return;
+  if (!g || g.ks.size < 2) { toast(g ? "Dazu gibt es zu wenige Titel für Fäden." : "Das ließ sich gerade nicht laden."); openFaeden(); return; }
+  FD.bsp = g; FD.ppl = g.ppl; FD.was = was; let l = fdLeute(wer || b.wer?.map(i => [i])); if (l.length < 2) l = fdBspPick(g); await fdSetz(l);
+}
+const fdLeute = l => (l || []).map(([id, name, img]) => { if (!FD.ppl.has(id) && name) FD.ppl.set(id, { id, name, img, regie: 0, ks: new Set(), n: 0 }); return FD.ppl.get(id); }).filter(Boolean);
+const fdKn = (a, b) => `<button data-fdb="${a}">${b.e} ${esc(b.n)}</button>`;
+let fdRT = 0;
+async function fdBspListe() {
+  const el = $("#fdRL"), s = FD.sel; if (!el || !s) return; const q = (s.r || "").trim();
+  if (q.length < 2) { el.innerHTML = `${fdm.length ? `<h4>📌 Deine Bilder</h4><div class="fdbs">${fdm.map((m, i) => `<span><button data-fdm="${i}">${m.e} ${esc(m.n)}</button><button data-fdmx="${i}" aria-label="${esc(m.n)} entfernen">✕</button></span>`).join("")}</div>` : ""}<h4>Beispiele</h4><div class="fdbs">${FD_BSP.map((b, i) => fdKn(i, b)).join("")}</div>`; return; }
+  clearTimeout(fdRT); fdRT = setTimeout(async () => { const R = await tmdb("/search/collection", { query: q, language: LANG }).catch(() => null); if (FD.sel !== s || (s.r || "").trim() !== q || !$("#fdRL")) return;
+    s.funde = (R?.results || []).slice(0, 12).map(x => ({ n: x.name.replace(/[\s-]*(Filmreihe|Collection|Kollektion|Reihe)$/i, ""), e: "🎬", c: [x.id] })); $("#fdRL").innerHTML = s.funde.length ? `<div class="fdbs">${s.funde.map((b, i) => fdKn("s" + i, b)).join("")}</div>` : `<p>${R ? "Keine Filmreihe gefunden." : "Das ließ sich gerade nicht laden."}</p>`; }, 300);
+}
+function fdMerk() {
+  const L = FD.list, id = JSON.stringify([L.map(p => p.id).sort(), FD.bsp?.n]); if (fdm.some(m => JSON.stringify([m.p.map(x => x[0]).sort(), m.b?.n]) === id)) { toast("Dieses Bild hast du schon gemerkt."); return; }
+  if (fdm.length >= 20) { toast("20 Bilder sind gemerkt. Entferne erst eins unter 🎬 Beispiele."); return; }
+  const b = FD.bsp && { n: FD.bsp.n, e: FD.bsp.e, c: FD.bsp.c, k: FD.bsp.k, dir: FD.bsp.dir }; fdm.unshift({ t: Date.now(), n: (b ? b.n + ": " : "") + L.slice(0, 2).map(fdLast).join(", ") + (L.length > 2 ? ` +${L.length - 2}` : ""), e: b ? b.e : "🪢", b, was: FD.was, p: L.map(p => [p.id, p.name, p.img || ""]) });
+  store.set("sb_fdm", fdm); buzz(8); toast("📌 Gemerkt. Du findest es unter 🎬 Beispiele.");
+}
 async function openFaeden() {
-  const dlg = $("#fdDlg"), run = ++FD.run; raiseDlg(dlg); fdTausch(false); fdLeer("<p id=\"fdL\">Lade …</p>"); await fdLoad(); if (!dlg.open || run !== FD.run) return; FD.ppl = fdPeople(); 
+  const dlg = $("#fdDlg"), run = ++FD.run; raiseDlg(dlg); fdTausch(false); fdLeer("<p id=\"fdL\">Lade …</p>"); await fdLoad(); if (!dlg.open || run !== FD.run) return; FD.ppl = fdPeople(); FD.bsp = FD.ext = null; FD.was = "watch";
   const fest = (state.opts.fdIds || []).map(i => FD.ppl.get(i)).filter(Boolean); FD.list = fest.length > 1 ? fest : fdPick(FD.ppl);
-  FD.zu = true; if (FD.list.length < 2 || !fdRows(true).some(o => o.m.length > 1)) { const n = Object.keys(seen).length; fdLeer(leerHTML("garn", `Noch keine Treffpunkte. ${n ? `Du hast ${plural(n, "Titel", "Titel")} als gesehen markiert.` : "Du hast noch nichts als gesehen markiert."} Sobald in zweien dieselben Leute stecken, laufen hier ihre Fäden zusammen.`, ["add", "Gesehenes nachtragen"])); return; }
+  if (FD.list.length < 2 || !fdRows(true).some(o => o.m.length > 1)) { const n = Object.keys(seen).length; fdLeer(leerHTML("garn", `Noch keine Treffpunkte. ${n ? `Du hast ${plural(n, "Titel", "Titel")} als gesehen markiert.` : "Du hast noch nichts als gesehen markiert."} Sobald in zweien dieselben Leute stecken, laufen hier ihre Fäden zusammen.`, ["add", "Gesehenes nachtragen"]) + `<p>Oder schau dir ein Beispiel an:</p><div class="fdbs">${FD_BSP.map((b, i) => fdKn(i, b)).join("")}</div>`); return; }
   await Promise.all(FD.list.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (!dlg.open || run !== FD.run) return;
   dlg.classList.remove("leer"); fdRender(); $("#fdSc").scrollTop = 0; if (!isRM()) $("#fdW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
 }
+$("#fdDlg").addEventListener("input", e => { if (e.target.id === "fdR" && FD.sel) { FD.sel.r = e.target.value; fdBspListe(); return; } if (e.target.id === "fdQ" && FD.sel) { FD.sel.q = e.target.value; FD.sel.mehr = null; fdWahlListe(); $("#fdWL").scrollTop = 0; } });
 $("#fdDlg").addEventListener("click", async e => {
   const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], a = q("fd"), L = FD.list; let v;
   if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
-  else if (a === "zu") { FD.zu = !FD.zu; if (FD.sel?.k && !seen[FD.sel.k]) FD.sel = null; fdRender(); }
+  else if (a === "titel") { fdTausch(false); FD.sel = FD.sel?.titel ? null : { titel: 1 }; buzz(6); fdMark(); }
+  else if (a === "bsp") { fdTausch(false); FD.sel = { bsp: 1 }; buzz(6); fdMark(); }
+  else if (a === "heim") openFaeden();
+  else if (a === "merk") fdMerk();
+  else if ((v = q("fdwas"))) { if (v === "dienst" && !state.selected.length) { toast("Wähle erst deine Dienste in den Einstellungen."); return; } FD.was = v; buzz(6); await fdSetz(L); }
+  else if ((v = q("fdb"))) { buzz(6); await fdZeigBsp(v[0] === "s" ? FD.sel.funde[v.slice(1)] : FD_BSP[v]); }
+  else if ((v = q("fdmx"))) { const [m] = fdm.splice(v, 1); store.set("sb_fdm", fdm); fdFoot(); toastUndo(`„${m.n}“ entfernt`, () => { fdm.splice(v, 0, m); store.set("sb_fdm", fdm); if (FD.sel?.bsp) fdFoot(); }); }
+  else if ((v = q("fdm"))) { const m = fdm[v]; buzz(6); if (m.b) await fdZeigBsp(m.b, m.p, m.was); else { FD.bsp = null; FD.ppl = fdPeople(); FD.was = m.was; await fdSetz(fdLeute(m.p)); } }
   else if (a === "nur") { FD.nur = !FD.kn; if (FD.nur && FD.sel?.k && FD.rows.find(o => o.k === FD.sel.k)?.m.length < 2) FD.sel = null; buzz(6); fdRender(); $("#fdSc").scrollTop = 0; if (FD.sel) fdHin(FD.sel.k); }
   else if (a === "aus") { FD.sel = null; fdMark(); }
   else if (a === "tausch") { fdTausch(!FD.tausch); fdFoot(); buzz(6); }
   else if (a === "misch") {
-    const v0 = L; let l = null; for (let i = 0; i < 8 && !l; i++) { const n = FD.list = fdPick(FD.ppl, v0); if (n.length > 1 && n.some(p => !v0.includes(p)) && fdRows(true).some(o => o.m.length > 1)) l = n; } FD.list = l || v0; fdTausch(false); buzz(6); if (!l) { toast("Mehr passende Leute gibt es noch nicht. Mit jedem gesehenen Titel werden es mehr."); return; }
-    const run = ++FD.run; await Promise.all(l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (run !== FD.run) return; state.opts.fdIds = l.map(x => x.id); saveOpts(); FD.sel = null; fdRender(); $("#fdSc").scrollTop = 0; }
+    const v0 = L; let l = null; for (let i = 0; i < 8 && !l; i++) { const n = FD.list = FD.bsp ? fdBspPick(FD.bsp, v0) : fdPick(FD.ppl, v0); if (n.length > 1 && n.some(p => !v0.includes(p)) && fdRows(true).some(o => o.m.length > 1)) l = n; } FD.list = l || v0; fdTausch(false); buzz(6); if (!l) { toast("Mehr passende Leute gibt es noch nicht. Mit jedem gesehenen Titel werden es mehr."); return; }
+    FD.list = v0; await fdSetz(l); }
   else if (a === "popen") openPerson(L[FD.sel.p].id, true); else if (a === "topen") { const [t, id] = FD.sel.k.split(":"); openDetail(t, Number(id)); }
-  else if (a === "wahl") { const s = FD.sel; s.wahl = true; fdFoot(); Promise.all(fdWahl().map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })).then(() => { if (FD.sel === s && s.wahl) fdFoot(); }); }
-  else if ((v = q("fdn"))) { const p = FD.ppl.get(Number(v)); p.img ??= await fdFace(p.id).catch(() => ""); const l = [...L]; l[FD.sel.p] = p; FD.list = fdOrder(l); state.opts.fdIds = FD.list.map(x => x.id); saveOpts(); FD.sel = { p: FD.list.indexOf(p) }; fdRender(); }
+  else if (a === "wahl") { FD.sel.wahl = true; fdFoot(); }
+  else if ((v = q("fdmehr"))) { FD.sel.mehr[v] += 48; fdWahlListe(); }
+  else if (a === "um") {
+    const p = L[FD.sel.p], l = fdUm(p); if (l.length < 2) { toast(`Zu ${p.name} gibt es in deinen Titeln noch niemanden mit Treffpunkt.`); return; }
+    if (FD.bsp && FD.was === "reihe" && l.some(q => ![...q.ks].some(k => FD.bsp.ks.has(k)))) FD.was = "watch"; buzz(6); await fdSetz(l); }
+  else if ((v = q("fdn"))) { const p = FD.ppl.get(Number(v)); p.img ??= await fdFace(p.id).catch(() => ""); const l = [...L]; l[FD.sel.p] = p; if (FD.bsp && FD.was === "reihe" && ![...p.ks].some(k => FD.bsp.ks.has(k))) FD.was = "watch"; await fdSetz(fdOrder(l), { sel: p }); }
   else if ((v = q("fdp")) != null && FD.tausch) { fdTausch(false); FD.sel = { p: +v }; buzz(6); fdMark(); fdHin(); $('#fdB [data-fd="wahl"]').click(); }
   else if ((v = q("fdp")) != null) { FD.sel = FD.sel?.p === +v ? null : { p: +v }; buzz(6); fdMark(); if (FD.sel) fdHin(); }
   else if ((v = q("fdk"))) { FD.sel = FD.sel?.k === v ? null : { k: v }; buzz(6); fdMark(); }
@@ -14216,7 +14413,7 @@ const MOOD = {
   tv: { 35: [-.8, -.1], 10751: [-.85, -.55], 10762: [-.95, -.4], 16: [-.6, -.15], 10759: [-.2, .8], 10765: [0, .5], 80: [.45, .55], 9648: [.4, .45], 18: [.65, -.3],
     10768: [.85, .45], 99: [.55, -.75], 37: [.2, .25], 10766: [-.1, -.5], 10764: [-.6, -.4] },
 };
-const MOOD_Q = [["☀️", "Wohlfühlen", -.65, -.6], ["🎢", "Abenteuer", -.6, .65], ["🌧", "Tiefgang", .6, -.6], ["🔪", "Nervenkitzel", .65, .7]];
+const MOOD_Q = [["Wohlfühlen", -.55, -.6], ["Abenteuer", -.55, .6], ["Tiefgang", .55, -.6], ["Nervenkitzel", .55, .6]];
 let comp = null;
 function moodOf(it) {
   const M = MOOD[it.type] || MOOD.movie, pts = (it.genres || []).map(g => M[g]).filter(Boolean);
@@ -14229,57 +14426,63 @@ function openCompass() {
   $("#compDlg").showModal();
   renderCompass();
 }
+// Rundes Kompassblatt mit Nadel: oben warm (spannend), unten kühl (ruhig). Das Feld behält seinen Platz, darunter steht immer, was gewählt ist
 function renderCompass() {
-  const c = comp, P = c.pt;
-  $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
-      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> 🌐 alle Dienste</label></div>
-    <div class="compass" id="compField">
-      <span class="cax t">spannend</span><span class="cax b">ruhig</span><span class="cax l">leicht</span><span class="cax r">schwer</span>
-      ${MOOD_Q.map(([e, n, x, y]) => `<span class="cq" style="left:${(x + 1) * 50}%;top:${(1 - y) * 50}%">${e}<small>${n}</small></span>`).join("")}
-      <div id="compDots"></div>
-      <div class="cmark" id="compMark" ${P ? `style="left:${(P[0] + 1) * 50}%;top:${(1 - P[1]) * 50}%"` : "hidden"}></div>
+  const c = comp, strich = Array.from({ length: 72 }, (_, i) => { const a = i * Math.PI / 36, g = i % 6 === 0, q = g ? 45.5 : 47; return i % 18 === 0 ? "" : `<line class="${g ? "" : "fein"}" x1="${50 + Math.sin(a) * q}" y1="${50 - Math.cos(a) * q}" x2="${50 + Math.sin(a) * 48.6}" y2="${50 - Math.cos(a) * 48.6}"/>`; }).join("");
+  CM.B = []; $("#compBody").innerHTML = `<div class="filters"><div class="seg"><button data-ct="movie" class="${c.type === "movie" ? "on" : ""}">Film</button><button data-ct="tv" class="${c.type === "tv" ? "on" : ""}">Serie</button></div>
+      <label class="tog"><input type="checkbox" id="compAll" ${c.all ? "checked" : ""}> alle Dienste</label></div>
+    <div class="compass" id="compField"><svg viewBox="0 0 100 100" aria-hidden="true">${strich}<circle cx="50" cy="50" r="1"/><line id="compNadel" x1="50" y1="50" x2="50" y2="50"/></svg><div id="compLicht"></div>
+      <span class="cw t">spannend</span><span class="cw b">ruhig</span><span class="cw l">leicht</span><span class="cw r">schwer</span>
+      ${MOOD_Q.map(([n, x, y]) => `<span class="cw q" style="left:${(x * .8 + 1) * 50}%;top:${(1 - y * .8) * 50}%">${n}</span>`).join("")}
+      <div id="compDots"></div><div class="cmark" id="compMark" hidden></div>
     </div>
-    <div data-ex="graph" class="help" id="compHint">${P ? "" : "Tippe in das Feld, worauf du Lust hast – oder zieh den Punkt herum."}</div>
+    <div id="compSatz" role="status"></div>
     <div class="grid mini" id="compRes"></div>`;
-  if (c.res.length) drawCompRes();
+  compZeig(); if (c.res.length) drawCompRes(true);
 }
-// Poster schubsen sich: jedes will an seinen Platz im Feld, keins liegt auf einem anderen, und dem Finger weichen sie aus
-const CM = { B: [], raf: 0, calm: 0 };
-function compMove() {
-  cancelAnimationFrame(CM.raf); CM.raf = 0; const box = $("#compDots"), F = $("#compField"); if (!box) return; const W = F.clientWidth, H = F.clientHeight, P = comp.pt, els = [...box.children], push = fx("push"); box.classList.toggle("mv", push);
-  const at = els.map(e => [parseFloat(e.style.left) / 100 * W, parseFloat(e.style.top) / 100 * H]), px = P ? (P[0] + 1) / 2 * W : W / 2, py = P ? (1 - P[1]) / 2 * H : H / 2;
-  if (fxOn("sonar") && P && els.length) { sonar(px, py, 1); els.forEach((e, i) => { const d = Math.hypot(at[i][0] - px, at[i][1] - py) / (W * .9) * 1100; e.style.animationDelay = d + "ms"; setTimeout(() => e.classList.add("ping"), d + 60); setTimeout(() => e.classList.remove("ping"), d + 330); }); }
-  if (!push) return; CM.B = els.map((e, i) => { e.style.left = e.style.top = "0"; return { e, tx: at[i][0], ty: at[i][1], x: at[i][0], y: at[i][1], vx: 0, vy: 0, r: 16 }; }); CM.W = W; CM.H = H;
-  for (let i = 0; i < 90; i++) compStep(.016); compPaint();   // schon sortiert erscheinen
+function compZeig() {   // Punkt, Nadel, Licht und der Satz darunter
+  const P = comp.pt, S = $("#compSatz"); if (!P) { S.innerHTML = `<span>Tippe dahin, wonach dir ist.</span>`; return; }
+  const [x, y] = P, l = (x + 1) * 50, t = (1 - y) * 50; for (const q of ["#compMark", "#compLicht"]) { $(q).style.left = l + "%"; $(q).style.top = t + "%"; } $("#compMark").hidden = false; $("#compField").classList.add("da"); $("#compNadel").setAttribute("x2", l); $("#compNadel").setAttribute("y2", t);
+  const q = MOOD_Q.reduce((a, b) => Math.hypot(b[1] - x, b[2] - y) < Math.hypot(a[1] - x, a[2] - y) ? b : a), mitte = Math.hypot(x, y) < .22;
+  $$("#compField .cw").forEach(w => w.classList.toggle("an", w.matches(".q") ? !mitte && w.textContent === q[0] : w.matches(".t") ? y > .3 : w.matches(".b") ? y < -.3 : w.matches(".l") ? x < -.3 : x > .3));
+  const n = mitte ? "Von allem etwas" : q[0], u = `${x < -.3 ? "leicht" : x > .3 ? "schwer" : "ausgewogen"} und ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "mittendrin"}`; if (S.dataset.t !== n + u) { S.dataset.t = n + u; S.innerHTML = `<b>${n}</b><span>${u}</span>`; }
 }
-function compStep(dt) {
-  const B = CM.B, P = comp.pt, fx0 = P ? (P[0] + 1) / 2 * CM.W : -99, fy0 = P ? (1 - P[1]) / 2 * CM.H : -99; let m = 0;
-  for (const b of B) { b.vx = (b.vx + (b.tx - b.x) * 26 * dt) * .86; b.vy = (b.vy + (b.ty - b.y) * 26 * dt) * .86; b.x += b.vx * dt * 8; b.y += b.vy * dt * 8; m = Math.max(m, Math.abs(b.vx) + Math.abs(b.vy)); }
-  for (let n = 0; n < 5; n++) { for (let i = 0; i < B.length; i++) { const a = B[i]; { const X = a.x - fx0, Y = a.y - fy0, l = Math.hypot(X, Y) || .1, u = a.r + (CM.hold ? 34 : 17) - l; if (u > 0) { a.x += X / l * u; a.y += Y / l * u; } } for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1, Y = b.y - a.y || (i % 2 ? .1 : -.1), l = Math.hypot(X, Y) || .1, u = a.r + b.r + 2 - l; if (u > 0) { const k = u / l * .5; a.x -= X * k; a.y -= Y * k; b.x += X * k; b.y += Y * k; } } a.x = Math.max(a.r + 1, Math.min(CM.W - a.r - 1, a.x)); a.y = Math.max(a.r + 1, Math.min(CM.H - a.r - 1, a.y)); } }
-  return m;
+// Jeder Titel will an seinen Platz, keiner liegt auf einem anderen oder unter dem Punkt. Die Ausschnitte werden so groß, wie es dann noch passt
+const CM = { B: [], raf: 0, calm: 0, R: 20 }, CM_N = 14;
+function compOrdne(l) {
+  const W = CM.W = CM.H = $("#compField").clientWidth, P = comp.pt, px = (P[0] + 1) / 2 * W, py = (1 - P[1]) / 2 * W;
+  for (let R = Math.min(38, W * .1); ; R *= .95) {
+    const klein = R <= 20.5; if (klein) R = 20.5; const M = W / 2 - R - 5, B = l.map(([x, y]) => ({ x: (x * .82 + 1) / 2 * W, y: (1 - y * .82) / 2 * W })); let u = 0;
+    for (let n = 0; n < 420; n++) {
+      for (let i = 0; i < B.length; i++) { const a = B[i]; for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1 * (i - j), Y = b.y - a.y || (i % 2 ? .1 : -.1), d = Math.hypot(X, Y), k = 2 * R + 3 - d; if (k > 0) { a.x -= X / d * k * .5; a.y -= Y / d * k * .5; b.x += X / d * k * .5; b.y += Y / d * k * .5; } } { const X = a.x - px, Y = a.y - py, d = Math.hypot(X, Y) || .1, k = R + 13 - d; if (k > 0) { a.x += X / d * k; a.y += Y / d * k; } } const X = a.x - W / 2, Y = a.y - W / 2, d = Math.hypot(X, Y); if (d > M) { a.x = W / 2 + X / d * M; a.y = W / 2 + Y / d * M; } }
+    }
+    for (let i = 0; i < B.length; i++) { u = Math.max(u, R + 9 - Math.hypot(B[i].x - px, B[i].y - py)); for (let j = i + 1; j < B.length; j++) u = Math.max(u, 2 * R - Math.hypot(B[i].x - B[j].x, B[i].y - B[j].y)); }
+    if (u < .5) { CM.R = R; return B; } if (klein) return compOrdne(l.slice(0, -1));   // sehr kleines Feld: lieber ein Titel weniger
+  }
+}
+function compStep(dt) {   // „Titel weichen dem Finger aus“: solange er zieht, machen sie Platz und kehren danach zurück
+  const B = CM.B, P = comp.pt, R = CM.R, fx0 = (P[0] + 1) / 2 * CM.W, fy0 = (1 - P[1]) / 2 * CM.H, M = CM.W / 2 - R - 5;
+  for (const b of B) { b.vx = (b.vx + (b.tx - b.x) * 26 * dt) * .86; b.vy = (b.vy + (b.ty - b.y) * 26 * dt) * .86; b.x += b.vx * dt * 8; b.y += b.vy * dt * 8; }
+  for (let n = 0; n < 6; n++) for (let i = 0; i < B.length; i++) { const a = B[i]; for (let j = i + 1; j < B.length; j++) { const b = B[j], X = b.x - a.x || .1, Y = b.y - a.y || (i % 2 ? .1 : -.1), l = Math.hypot(X, Y), u = 2 * R + 2 - l; if (u > 0) { const k = u / l * .5; a.x -= X * k; a.y -= Y * k; b.x += X * k; b.y += Y * k; } } { const X = a.x - CM.W / 2, Y = a.y - CM.H / 2, l = Math.hypot(X, Y); if (l > M) { a.x = CM.W / 2 + X / l * M; a.y = CM.H / 2 + Y / l * M; } } const X = a.x - fx0, Y = a.y - fy0, l = Math.hypot(X, Y) || .1, u = R + (CM.hold ? 24 : 11) - l; if (u > 0) { a.x += X / l * u; a.y += Y / l * u; } }
 }
 const compPaint = () => { for (const b of CM.B) b.e.style.translate = `${b.x.toFixed(1)}px ${b.y.toFixed(1)}px`; };
-function compKick() { CM.calm = 0; if (CM.raf || !CM.B.length || !fx("push")) return; let l = 0; const f = t => { CM.raf = 0; if (!CM.B[0]?.e.isConnected || !$("#compDlg").open) return; const o = CM.B.map(b => [b.x, b.y]); compStep(Math.min(.033, (t - (l || t - 16)) / 1000)); l = t; compPaint(); const mv = Math.max(...CM.B.map((b, i) => Math.abs(b.x - o[i][0]) + Math.abs(b.y - o[i][1]))); CM.calm = mv < .15 ? CM.calm + 1 : 0; if (CM.calm < 12) CM.raf = requestAnimationFrame(f); }; CM.raf = requestAnimationFrame(f); }
-// Echolot: Ringe laufen vom Finger los, solange gesucht wird, und einmal kräftig, wenn die Treffer da sind
+function compKick() { CM.calm = 0; if (CM.raf || !CM.B.length || !fxOn("push")) return; let l = 0; const f = t => { CM.raf = 0; if (!CM.B[0]?.e.isConnected || !$("#compDlg").open) return; const o = CM.B.map(b => [b.x, b.y]); compStep(Math.min(.033, (t - (l || t - 16)) / 1000)); l = t; compPaint(); const mv = Math.max(...CM.B.map((b, i) => Math.abs(b.x - o[i][0]) + Math.abs(b.y - o[i][1]))); CM.calm = mv < .15 ? CM.calm + 1 : 0; if (CM.calm < 12) CM.raf = requestAnimationFrame(f); }; CM.raf = requestAnimationFrame(f); }
+// Welle: läuft vom Finger los, klein solange gesucht wird, einmal übers ganze Blatt, wenn die Treffer da sind (dann hebt sie jeden Titel an)
+const CWELLE = 2300;
 function sonar(x, y, big) {
-  const F = $("#compField"); if (!F || !fxOn("sonar")) return; const e = document.createElement("div"); e.className = "sonar"; e.style.left = x + "px"; e.style.top = y + "px"; F.append(e); const D = F.clientWidth * (big ? 1.8 : .7); let n = big ? 3 : 1; const all = n;
-  for (let i = 0; i < all; i++) { const r = document.createElement("i"); e.append(r); Object.assign(r.style, { width: D + "px", left: -D / 2 + "px", top: -D / 2 + "px" }); r.animate([{ transform: "scale(0)", opacity: .9 }, { transform: "scale(1)", opacity: 0 }], { duration: big ? 1100 : 900, delay: i * 170, fill: "both" }).onfinish = () => { if (!--n) e.remove(); }; }
+  const F = $("#compField"); if (!F || !fxOn("sonar")) return; const e = document.createElement("div"); e.className = "sonar"; e.style.left = x + "px"; e.style.top = y + "px"; F.append(e); const D = F.clientWidth * (big ? 2 : .6); let n = big ? 3 : 1; const all = n;
+  for (let i = 0; i < all; i++) { const r = document.createElement("i"); e.append(r); r.animate([{ width: "18px", height: "18px", opacity: big ? .6 : .4 }, { width: D + "px", height: D + "px", opacity: 0 }], { duration: big ? CWELLE : 1300, delay: i * 350, easing: big ? "linear" : "ease-out", fill: "both" }).onfinish = () => { if (!--n) e.remove(); }; }
 }
 function compPoint(e) {
-  const f = $("#compField").getBoundingClientRect();
-  const x = Math.max(-1, Math.min(1, ((e.clientX - f.left) / f.width) * 2 - 1)), y = Math.max(-1, Math.min(1, 1 - ((e.clientY - f.top) / f.height) * 2));
-  comp.pt = [x, y];
-  const cell = Math.round(x * 6) + "," + Math.round(y * 6); if (cell !== comp.cell) { comp.cell = cell; buzz(7); }
-  const m = $("#compMark"); m.hidden = false; m.style.left = (x + 1) * 50 + "%"; m.style.top = (1 - y) * 50 + "%";
-  const q = MOOD_Q.reduce((b, q) => (Math.hypot(q[2] - x, q[3] - y) < Math.hypot(b[2] - x, b[3] - y) ? q : b));
-  CM.hold = true; compKick();
-  $("#compHint").textContent = `${q[0]} eher ${q[1]} · ${x < -.3 ? "leicht" : x > .3 ? "schwer" : "mittel"} & ${y > .3 ? "spannend" : y < -.3 ? "ruhig" : "ausgewogen"}`;
+  const f = $("#compField").getBoundingClientRect(); let x = ((e.clientX - f.left) / f.width) * 2 - 1, y = 1 - ((e.clientY - f.top) / f.height) * 2; const k = .9 / Math.max(.9, Math.hypot(x, y)); x *= k; y *= k;
+  comp.pt = [x, y]; const cell = Math.round(x * 6) + "," + Math.round(y * 6); if (cell !== comp.cell) { comp.cell = cell; buzz(7); }
+  CM.hold = true; compZeig(); compKick();
 }
 async function findCompass() {
   const c = comp, [px, py] = c.pt, M = MOOD[c.type], run = c.run = (c.run || 0) + 1; c.done = 0;
   const ranked = Object.entries(M).map(([g, p]) => [Number(g), Math.hypot(p[0] - px, p[1] - py)]).sort((a, b) => a[1] - b[1]);
   const near = ranked.slice(0, 3).map(x => x[0]), far = ranked.filter(x => x[1] > 1.45).map(x => x[0]).filter(g => !near.includes(g));
-  $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">Suche …</div>`;
+  if (!c.res.length) $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">Suche …</div>`; $("#compBody").classList.add("sucht");   // alte Treffer bleiben blass stehen, nichts klappt zusammen
   const prov = activeProviders();
   try {
     const pages = await Promise.all([1, 2, 3].map(pg => tmdb(`/discover/${c.type}`, { language: LANG, include_adult: false, sort_by: "popularity.desc", page: pg, with_genres: near.join("|"), without_genres: far.join(","),
@@ -14290,26 +14493,34 @@ async function findCompass() {
       .filter(it => it.mood && !seen[keyOf(it.type, it.id)])
       .map(it => ({ it, d: Math.hypot(it.mood[0] - px, it.mood[1] - py) - (it.vote - 6.5) * .05 }))
       .sort((a, b) => a.d - b.d).slice(0, 24).map(x => x.it);
+    // Bilder zuerst laden (höchstens zwei Sekunden warten), damit die Welle keine leeren Kreise hebt
+    if (!isRM()) await Promise.race([Promise.all(c.res.slice(0, CM_N).map(it => { if (!it.poster) return; const i = new Image(); i.src = compBild(it); return i.decode().catch(() => {}); })), new Promise(f => setTimeout(f, 2000))]); if (run !== c.run) return;
     c.done = run; drawCompRes();
-  } catch (e) { if (run === c.run) c.done = run;  $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
+  } catch (e) { if (run !== c.run) return; c.done = run; c.res = []; CM.B = []; $("#compBody").classList.remove("sucht"); $("#compDots").innerHTML = ""; $("#compRes").innerHTML = `<div class="help" style="grid-column:1/-1">${esc(errorText(e))}</div>`; }
 }
-function drawCompRes() {
-  const c = comp;
-  // Punkte im Feld: leicht gestreut, damit gleiche Genre-Mischungen nicht aufeinander liegen
-  $("#compDots").innerHTML = c.res.map((it, i) => { const j = ((it.id * 9301 + 49297) % 233280) / 233280, jx = (j - .5) * .14, jy = (((it.id * 7) % 97) / 97 - .5) * .14;
-    return `<span class="cdot" data-k="${keyOf(it.type, it.id)}" style="left:${(Math.max(-.96, Math.min(.96, it.mood[0] + jx)) + 1) * 50}%;top:${(1 - Math.max(-.96, Math.min(.96, it.mood[1] + jy))) * 50}%;animation-delay:${i * 30}ms">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="">` : ""}</span>`; }).join("");
-  $("#compRes").innerHTML = c.res.length ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts – probier 🌐 alle Dienste oder einen anderen Punkt.</div>`;
-  compMove();
+const compBild = it => `${IMG}${imgSz("w185")}${it.poster}`;
+function drawCompRes(still) {
+  const c = comp, F = $("#compField"), D = $("#compDots"); cancelAnimationFrame(CM.raf); CM.raf = 0; $("#compBody").classList.remove("sucht"); if (!F || !c.pt) return;
+  const l = c.res.slice(0, CM_N), px = (c.pt[0] + 1) / 2 * F.clientWidth, py = (1 - c.pt[1]) / 2 * F.clientHeight, weg = [...D.children], ruhig = still || isRM();
+  weg.forEach(e => { if (ruhig) e.remove(); else { e.classList.add("weg"); e.animate([{}, { opacity: 0 }], { duration: 260, fill: "forwards" }).onfinish = () => e.remove(); } });
+  // Leicht gestreut, damit gleiche Genre-Mischungen nicht an derselben Stelle beginnen
+  const alle = l.length, O = compOrdne(l.map(it => [it.mood[0] + (((it.id * 9301 + 49297) % 233280) / 233280 - .5) * .14, it.mood[1] + (((it.id * 7) % 97) / 97 - .5) * .14])), R = CM.R; l.length = O.length; F.style.setProperty("--cd", 2 * R + "px");
+  D.insertAdjacentHTML("beforeend", l.map(it => `<button class="cdot" data-k="${keyOf(it.type, it.id)}" aria-label="${esc(it.title)}" title="${esc(it.title)}"${it.poster ? ` style="background-image:url('${esc(compBild(it))}')"` : ""}>${it.poster ? "" : `<small>${esc(it.title)}</small>`}</button>`).join(""));
+  const els = l.length ? [...D.children].slice(-l.length) : []; CM.B = els.map((e, i) => ({ e, tx: O[i].x, ty: O[i].y, x: O[i].x, y: O[i].y, vx: 0, vy: 0 })); compPaint();
+  const f = F.getBoundingClientRect(); $$("#compField .cw").forEach(w => { const q = w.getBoundingClientRect(), x = q.left - f.left, y = q.top - f.top; w.classList.toggle("zu", O.some(o => o.x + R > x && o.x - R < x + q.width && o.y + R > y && o.y - R < y + q.height)); });   // Wörter unter Titeln blenden aus, der Satz darunter sagt es
+  if (!ruhig && els.length) { const w = fxOn("sonar"); sonar(px, py, 1); CM.B.forEach(({ e, x, y }, i) => { const d = Math.hypot(x - px, y - py) || 1, ux = (x - px) / d, uy = (y - py) / d; e.animate(w ? [{ opacity: 0, transform: `translate(${-ux * 16}px,${-uy * 16}px) scale(.55)` }, { opacity: 1, transform: `translate(${ux * 5}px,${uy * 5}px) scale(1.1)`, offset: .45 }, { transform: `translate(${-ux * 2}px,${-uy * 2}px) scale(.97)`, offset: .72 }, { opacity: 1, transform: "none" }] : [{ opacity: 0 }, { opacity: 1 }], { duration: w ? 850 : 400, delay: w ? Math.min(2100, d / F.clientWidth * CWELLE) : 0, easing: "ease-out", fill: "backwards" }); }); }
+  $("#compRes").innerHTML = alle ? c.res.map(it => cardHTML(it, null)).join("") : `<div class="help" style="grid-column:1/-1">Hier ist auf deinen Diensten gerade nichts. Probier „alle Dienste“ oder einen anderen Punkt.</div>`;
+  if (!ruhig) [...$("#compRes").children].slice(0, 9).forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: 300 + i * 110, easing: "ease-out", fill: "backwards" }));
 }
 (() => {
-  let dragging = false, t0 = 0;
-  const dlg = $("#compDlg");
-  dlg.addEventListener("pointerdown", e => { if (!e.target.closest("#compField") || e.target.closest(".cdot")) return; dragging = true; t0 = Date.now(); e.target.closest("#compField").setPointerCapture(e.pointerId); compPoint(e); });
-  dlg.addEventListener("pointermove", e => { if (dragging) compPoint(e); });
-  const end = () => { if (!dragging) return; dragging = false; CM.hold = false; compKick(); findCompass(); const run = comp.run, f = $("#compField"), ping = () => { if (!dlg.open || comp.run !== run || comp.done === run || dragging) return; sonar((comp.pt[0] + 1) / 2 * f.clientWidth, (1 - comp.pt[1]) / 2 * f.clientHeight); setTimeout(ping, 620); }; ping(); };
-  dlg.addEventListener("pointerup", end); dlg.addEventListener("pointercancel", end);
+  let dragging = false, auf = null; const dlg = $("#compDlg"), los = e => { auf = null; dragging = true; $("#compField").setPointerCapture(e.pointerId); compPoint(e); };
+  // Auf einem Titel: antippen öffnet ihn, wegziehen setzt den Punkt
+  dlg.addEventListener("pointerdown", e => { if (!e.target.closest("#compField")) return; if (e.target.closest(".cdot")) auf = [e.clientX, e.clientY]; else los(e); });
+  dlg.addEventListener("pointermove", e => { if (auf && Math.hypot(e.clientX - auf[0], e.clientY - auf[1]) > 12) los(e); else if (dragging) compPoint(e); });
+  const end = () => { auf = null; if (!dragging) return; dragging = false; CM.hold = false; compKick(); findCompass(); const run = comp.run, f = $("#compField"), ping = () => { if (!dlg.open || comp.run !== run || comp.done === run || dragging) return; sonar((comp.pt[0] + 1) / 2 * f.clientWidth, (1 - comp.pt[1]) / 2 * f.clientHeight); setTimeout(ping, 900); }; ping(); };
+  dlg.addEventListener("pointerup", end); dlg.addEventListener("pointercancel", end); addEventListener("resize", () => { if (dlg.open && comp.res.length && !dragging && CM.W !== $("#compField").clientWidth) drawCompRes(true); });
   dlg.addEventListener("click", e => {
-    const t = e.target.closest("[data-ct]"); if (t) { comp.type = t.dataset.ct; comp.res = []; renderCompass(); if (comp.pt) findCompass(); return; }
+    const t = e.target.closest("[data-ct]"); if (t) { comp.type = t.dataset.ct; comp.res = []; comp.run = (comp.run || 0) + 1; renderCompass(); if (comp.pt) findCompass(); return; }
     if (e.target.id === "compAll") { comp.all = e.target.checked; if (comp.pt) findCompass(); return; }
     const d = e.target.closest(".cdot,.card");
     if (d) { const [ty, id] = (d.dataset.k || `${d.dataset.type}:${d.dataset.id}`).split(":"); openDetail(ty, Number(id)); }
@@ -14393,8 +14604,8 @@ const FX = [
   ["front", "🪐 Galaxie: angetippte Serie kommt nach vorn, Namen nur dort", true, "a"],
   ["planet", "🪐 Planeten wabbeln und ziehen sich an, die Sonne schaut zu", true, "a"],
   ["faden", "🧵 Verbindungen hängen wie Fäden (Pfad, Sonnensystem, Schritte)", true, "a"],
-  ["push", "🧭 Kompass: Poster schubsen sich, statt sich zu verdecken", true, "a"],
-  ["sonar", "🧭 Kompass: Echolot", true, "a"],
+  ["push", "🧭 Kompass: Titel weichen dem Finger aus", true, "a"],
+  ["sonar", "🧭 Kompass: Welle bringt die Titel", true, "a"],
   ["saison", "🎃 Saison-Schmuck auf Entdecken (Advent, Silvester, Fasching, Ostern, Halloween)", true, "a"],
   ["wipe", "🗺 Nebelkarte: Nebel mit dem Finger wegwischen", true, "a"],
   ["jar", "🫙 Gefühls-Haufen: Einmachglas", true, "a"],
@@ -16065,7 +16276,7 @@ function raumWink(ms = 6500 + Math.random() * 3500) {
 const roomLebt = (R, z, st, maske = st > 5 ? `" style="--wm:url('${R}wuchs-${st - 5}-${z}.webp')" data-wm="` : "") => ({   // Schichten des Raums: hinter und vor den Fundstücken
   hinten: `<i class="pfl" style="background-image:url('${R}pflanze-${z}.webp');background-position:${Math.min(5, st) * 20}% 0"></i><div class="fenw"><canvas width="360" height="280" id="fenC"></canvas></div>${z === "nacht" && roomWetter() === "klar" ? himmelSVG() : ""}<button class="scrb" data-scr="sky" style="left:58%;top:11%;width:33.5%;height:22%" aria-label="Fenster: etwas vorbeifliegen lassen"></button><button class="scrb pflb" data-pfl data-lang data-help="Pflanze" style="left:44%;top:${[52, 50, 46, 42, 38, 34][Math.min(5, st)]}%;width:16.5%;height:${67 - [52, 50, 46, 42, 38, 34][Math.min(5, st)]}%" aria-label="Pflanze gießen"></button>`,
   mitte: `<button class="hais" data-hai aria-label="Kuschelhai drücken"><i style="background-image:url('${R}liege-${z}.webp')"></i></button>${st > 5 ? `<img class="wuchs" style="--wh:${{ nacht: .55, abend: .22 }[z] || .06}" src="${R}wuchs-${st - 5}-${z}.webp" alt="" draggable="false">` : ""}<i class="trueb" style="opacity:${{ klar: 0, regen: .26, gewitter: .4, nebel: .12 }[roomWetter()] * (z === "nacht" ? .4 : 1)}"></i>`,
-  vorn: `${st > 9 ? `<button class="scrb" data-tukan style="left:10%;top:42%;width:13%;height:14%" aria-label="Tukan"></button>` : ""}<img class="lichts${maske}" src="${R}licht-steh.webp" alt="" draggable="false"><canvas class="lichtg${maske}"></canvas><i class="blitz"></i><svg class="lampe" viewBox="0 0 100 116" aria-hidden="true"><path d="M37.7 24.6h2v4.6h-2z" fill="#b9bcc4"/><path class="larm"/><circle class="lgel" r=".95"/><circle class="lgel" r=".95"/><circle class="lgel" r=".95"/></svg><button class="lkopf" style="background-image:url('${R}kopf.webp')" data-lampe="g" aria-label="Gelenklampe: antippen schaltet, ziehen bewegt"></button><button class="scrb lsteh" data-lampe="s" style="left:88.5%;top:37%;width:11.5%;height:17%" aria-label="Stehlampe schalten"></button><svg class="dampf" viewBox="0 0 100 116" aria-hidden="true"><path d="M58.6 81.5q-1.3-1.7 0-3.4t0-3.4"/><path d="M59.6 81.5q1.3-1.7 0-3.6t0-3.6"/><path d="M60.5 81.5q-1.2-1.6 0-3.2t0-3.2"/></svg><img class="fern" src="${R}fern.webp" alt="" draggable="false"><i class="giess">💧</i>`,
+  vorn: `${st > 9 ? `<button class="scrb" data-tukan style="left:10%;top:42%;width:13%;height:14%" aria-label="Tukan"></button>` : ""}<img class="lichts${maske}" src="${R}licht-steh-${Math.min(5, st)}.webp" alt="" draggable="false"><canvas class="lichtg${maske}"></canvas><i class="blitz"></i><svg class="lampe" viewBox="0 0 100 116" aria-hidden="true"><path d="M37.7 24.6h2v4.6h-2z" fill="#b9bcc4"/><path class="larm"/><circle class="lgel" r=".95"/><circle class="lgel" r=".95"/><circle class="lgel" r=".95"/></svg><button class="lkopf" style="background-image:url('${R}kopf.webp')" data-lampe="g" aria-label="Gelenklampe: antippen schaltet, ziehen bewegt"></button><button class="scrb lsteh" data-lampe="s" style="left:88.5%;top:37%;width:11.5%;height:17%" aria-label="Stehlampe schalten"></button><svg class="dampf" viewBox="0 0 100 116" aria-hidden="true"><path d="M58.6 81.5q-1.3-1.7 0-3.4t0-3.4"/><path d="M59.6 81.5q1.3-1.7 0-3.6t0-3.6"/><path d="M60.5 81.5q-1.2-1.6 0-3.2t0-3.2"/></svg><img class="fern" src="${R}fern.webp" alt="" draggable="false"><i class="giess">💧</i>`,
 });
 const roomWahl = () => `<div class="fxst"><b>Wetter vor dem Fenster</b><span class="note" data-ii>Ausgedacht, nicht das echte Wetter. Dafür bräuchte die App deinen Standort. „wechselnd“ ändert sich alle paar Stunden.</span><div class="segs">${Object.entries(ROOM_WET).map(([k, t]) => `<button class="small${(ROOM_WET[state.opts.roomWetter] ? state.opts.roomWetter : "auto") === k ? " on" : ""}" data-rwet="${k}">${t}</button>`).join("")}</div></div>
   <div class="fxst"><b>Würfelkatze</b><span class="note" data-ii>Läuft deinem Begleiter nach. Auf den Boden tippen lockt sie an.</span><div class="segs">${Object.entries(WZ_FELL).map(([k, v]) => `<button class="small${wzAn() && (WZ_FELL[state.opts.wzFell] ? state.opts.wzFell : "grau") === k ? " on" : ""}" data-wzf="${k}">${v[0]}</button>`).join("")}<button class="small${wzAn() ? "" : " on"}" data-wzf="aus">keine</button></div></div>
@@ -17093,6 +17304,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.67": ["🪢 Filmfäden: Beispiele wie Star Wars und Marvel, jede Filmreihe suchen, Bilder merken 📌",
+           "🪢 Austauschen zeigt alle deine Leute, mit Suche nach Name oder Titel. Auch Titel deiner Dienste können dazu",
+           "🕰 Zeitstrahl: zeigt alle Titel, 🔍 fährt zu einem Titel, 〰 verbindet Titel mit mehreren Zeiten",
+           "🧭 Stimmungs-Kompass: ruhiges Blatt mit Nadel, die Titel kommen als Welle",
+           "💡 Raum: Die Stehlampe zeigt keine zweite Pflanze mehr"],
   "4.66": ["🌴 Die Pflanze im Raum wächst weiter, bis zum Urwald bei 800 Punkten. Lange drücken: Stufe wählen",
            "🔍 Raum doppelt so scharf",
            "💬 Feedback-Formular: Die App-Version trägt sich selbst ein",
@@ -18162,7 +18378,7 @@ function allAtGlanceHTML() {
       R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec"),
       R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel"),
       R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen, dort auch nur Gemerkte (lange drücken: Listen) oder Gesehene", "strm"),
-      R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste", "zeit"),
+      R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste. 🔍 fährt zu einem Titel, 〰 verbindet Titel mit mehreren Zeiten", "zeit"),
       R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog"),
       R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 Aussehen → 🧸 Kindermodus", "mrch"))}
     ${G("☆ Merkliste &amp; Gesehen",
@@ -18202,7 +18418,7 @@ function allAtGlanceHTML() {
       R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen"),
       R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
       R("🕸 Personen-Netz", "Reiter 👤", "net"),
-      R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤", "faden"),
+      R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤. Gesicht antippen: austauschen (mit Suche) oder passende Leute dazu holen. 🎬 Beispiele wie Star Wars, eigene Bilder merken, auch Titel deiner Dienste", "faden"),
       R("👣 Wie viele Schritte", "🎲 oben oder Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt, auf Wunsch mit Gastauftritten", "hop"),
       R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧪 Extras → 🧫 Experimente", "exp"),
       R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen"),
