@@ -44,7 +44,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 |---|---|
 | 🔍 | Titel oder Person suchen (zeigt alle Anbieter) |
 | Dienst-Logo ✓ / ⊘ | 1× nur dieser Dienst · 2× diesen ausblenden · 3× normal |
-| Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne) |
+| Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne). Lange drücken: Reihenfolge ändern |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
 | 📅 | Zeitraum (zuletzt erschienen: 30 Tage bis 1 Jahr) |
 | ★ (🎚 Zahlen-Filter) | Bewertung, Erscheinungsjahr, Laufzeit – jeweils ≥ ab / ≤ bis / = genau |
@@ -165,7 +165,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🔔 | Neuigkeiten |
 | ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ An neue Staffel erinnern“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App und mit 🌙 (⚙ → 🔔 Benachrichtigungen) etwa einmal am Tag auch, wenn sie zu ist |
 | 👋 Fragen | ⚙ ganz oben: vier Fragen stellen die App passend ein |
-| 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Nochmal antippen: ausschalten, umbenennen, löschen |
+| 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |
 | ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Fortschritt |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad oder 🧭 Stimmungs-Kompass |

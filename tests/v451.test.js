@@ -10,7 +10,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   await ev(() => dTabAuf($('#dVorl'))); await p.click('[data-act="vorl"]'); check('alle Bände, erster markiert', await warte(() => $$('.vlb li').length >= 4 && $('.vlb li').matches('.here')), await ev(() => $$('.vlb li').map(x => x.textContent).join(' | ')));
   await w(400); await ev(() => (dTabAuf($('#dVorl')), $('#dVorl')).scrollIntoView({ block: 'center' })); await w(300); await shot('buchreihe');
   check('kein seitliches Scrollen', await ev(() => $('#detailBody').scrollWidth <= $('#detailBody').clientWidth + 1));
-  await ev(() => dTabAuf($('#dVorl'))); await p.click('[data-act="vorl"]'); check('nochmal antippen klappt zu', await ev(() => !$('.vlb')));
+  await ev(() => dTabAuf($('#dVorl'))); await p.click('[data-act="vorl"]'); check('nochmal antippen klappt zu', await warte(() => !$('details.vorl').open, null, 3000));
   await auf('movie', 438631); check('Dune: bestanden', await warte(() => $('#dRatings .bech.b1')));
   check('Bechdel ist sichtbar, nicht abgeschnitten', await warte(() => { const a = $('#dRatings .bech')?.getBoundingClientRect(), b = $('#dRatings').getBoundingClientRect(); return a && a.bottom <= b.bottom + 1 && a.right <= b.right + 1; }, null, 6000));
   check('Meinungen da, aber zu', await warte(() => $('#dRevD') && !$('#dRevD').open), await ev(() => $('#dRevD summary')?.textContent)); await ev(() => dTabAuf($('#dRevD'))); await p.click('#dRevD summary'); await w(700);
