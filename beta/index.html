@@ -984,7 +984,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .cols .bar.gs { position: relative; border-radius: 12px 12px 3px 3px; } .cols .bar.gs::after { content: ""; position: absolute; left: 50%; top: 9px; width: 17px; height: 6px; margin-left: -8.5px; background: radial-gradient(circle at 3px, #17130a 2.7px, #0000 3.2px), radial-gradient(circle at 14px, #17130a 2.7px, #0000 3.2px); } .cols .bar.gs::before { content: ""; position: absolute; left: 50%; top: 17px; width: 6px; height: 4px; margin-left: -5px; border: 2px solid #17130a; border-top: 0; border-radius: 0 0 8px 8px; }
   .toTop.rak { background: #26304a; } .toTop.rak svg { width: 34px; height: 40px; } .puff { position: fixed; z-index: 4; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #dfe3ea; pointer-events: none; }
   .handbtn { background: linear-gradient(120deg, #3a2a1c, #6d4a2b) !important; } .hsegs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 10px 0 4px; } .hsegs button { padding: 8px 2px; font-size: 13px; } .hsegs button.on { background: var(--accent); color: #06121c; font-weight: 700; }
-  .hand { display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); } .hand .hph { grid-row: span 2; position: relative; width: 58px; height: 80px; border-radius: 10px; overflow: hidden; background: #2a303d center/cover; border: 0; padding: 0; } .hand .hnm { text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .hand .hnm b { display: inline-block; font: italic 600 23px/1.15 "Segoe Script", "Snell Roundhand", "Dancing Script", Georgia, cursive; } .hand .hnm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .hand .hpo { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .hand .hpo button { flex: 0 0 44px; height: 66px; padding: 0; border: 0; border-radius: 6px; background: #2a303d center/cover; font-size: 11px; } .hand.neu .hnm b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; } @keyframes hschr { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+  .hand { display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); } .hand .hph { grid-row: span 2; position: relative; width: 58px; height: 80px; border-radius: 10px; overflow: hidden; background: #2a303d center/cover; border: 0; padding: 0; } .hand .hnm { text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .hand .hnm b { display: inline-block; font: italic 600 23px/1.15 "Segoe Script", "Snell Roundhand", "Dancing Script", cursive, Georgia; } .hand .hnm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .hand .hpo { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .hand .hpo button { flex: 0 0 44px; height: 66px; padding: 0; border: 0; border-radius: 6px; background: #2a303d center/cover; font-size: 11px; } .hand.neu .hnm b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; } @keyframes hschr { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
   /* v4.29 Startbild Übersicht */
   #hubDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(10, 13, 20, .95); overflow: hidden auto; transition: opacity .2s; } #hubDlg.bye { opacity: 0; } #hubDlg::backdrop { background: none; }
   .hub { box-sizing: border-box; min-height: 100%; max-width: 520px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px; } .hub h2 { margin: 0; font-size: 22px; } .hub h3 { margin: 4px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; } .hub .note { text-align: center; margin-top: 8px; }
@@ -1215,6 +1215,17 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .rndfrom.ruhig { border-color: var(--line); background: none; } .rndfrom.ruhig .hl { color: var(--text); }
   #qaDlg.ges :is(.qatabs, .qalist, .qast) { display: none; } #qaDlg.ges .qasn:not(.on) { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
   #setupRow { box-shadow: 0 20px 0 var(--card); } .stp:has(b) { padding: 5px 2px 3px; } .stp b { font-size: 10.5px; }
+  .badges { left: 62px; flex-wrap: wrap; justify-content: flex-end; } .badges .b-fav { order: 1; }
+  :is(.studio, .stp) img.voll { filter: none; opacity: 1; border-radius: 6px; background: #f4f5f8; padding: 3px 5px; box-sizing: border-box; }
+  @media (max-width: 385px) { .book { width: 36px; height: 45px; margin: -50px -8px 0 0; } }
+  #spaceDlg[data-mode=galaxy] .spn.planet:not(.vorn) .spl { font-size: calc(10px * var(--gs, 1)); line-height: 1.15; max-width: calc(92px * var(--gs, 1)); text-align: center; }
+  button.tile { border: 0; font: inherit; color: inherit; text-align: left; white-space: normal; display: block; }
+  .title, .hubg b { hyphens: auto; hyphenate-limit-chars: 12 4 4; }
+  .fxst .segs.gfxp button { white-space: nowrap; } [data-freeopen], .have { white-space: nowrap; flex-shrink: 0; } .csec .cdots + .note { margin-top: 6px; }
+  .space .wsort button { padding-left: 11px; padding-right: 11px; }
+  body:has(:is(#toast[popover]:popover-open, #toast:not([popover], [hidden])):not(.at)) .toTop { bottom: calc(92px + env(safe-area-inset-bottom)); }
+  #spaceDlg[data-mode=uni] .wsort { flex-wrap: wrap; }
+  @media (max-width: 385px) { .fxst .segs.gfxp button { font-size: 12px; } .space .wsort { gap: 5px; } .space .wsort button { padding-left: 8px; padding-right: 8px; font-size: 13px; } }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2562,7 +2573,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="hopDlg">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🔗 Wie viele Schritte?</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>👣 Wie viele Schritte?</h2>
     <div data-ex="graph" data-ii class="help">Zwei Personen oder Titel wählen, die App sucht die kürzeste Verbindung. Name entfallen? Film eingeben, Gesicht antippen.</div>
     <div class="hoppick"><input id="hopA" type="search" placeholder="Person, Film oder Serie" autocomplete="off"><div class="hopsug" id="hopSugA"></div></div><div class="hopsel" id="hopSelA"></div>
     <div class="hoppick"><input id="hopB" type="search" placeholder="… und noch eins" autocomplete="off"><div class="hopsug" id="hopSugB"></div></div><div class="hopsel" id="hopSelB"></div>
@@ -3199,7 +3210,7 @@ async function openHub() {
   const run = ++hubRun, d = $("#hubDlg"), { last, l } = hubTop(), sub = { watch: () => plural(Object.keys(watch).length, "Titel", "Titel"), seen: () => plural(Object.keys(seen).length, "Titel", "Titel"), news: () => { const n = news.filter(x => !x.read).length; return n ? `${n} neu` : ""; } };
   const ent = Object.entries(progress).filter(([, p]) => p.type === "tv" && !p.ruht).sort((a, b) => (b[1].updated || 0) - (a[1].updated || 0)).slice(0, 10);
   const leer = '<button disabled><i></i><b>&nbsp;</b><small>&nbsp;</small></button>';
-  $("#hubBox").innerHTML = `${ent.length ? `<div id="hubNext"><h3 style="margin-bottom:9px">▶ Weiterschauen</h3><div class="hubn">${leer.repeat(Math.min(3, ent.length))}</div></div>` : ""}<h3>Deine Bereiche</h3><div class="hubg">${l.map(k => { const t = [k === last ? "zuletzt" : "", sub[k]?.() || ""].filter(Boolean).join(" · "); return `<button data-hub="${k}"${k === last ? ' class="last"' : ""}><span>${HUB[k][0]}</span><b${t ? "" : ' style="grid-row:span 2"'}>${esc(HUB[k][1])}</b>${t ? `<small>${t}</small>` : ""}</button>`; }).join("")}</div><div class="note">Auf eine leere Stelle tippen, dann geht es zur App.</div>`;
+  $("#hubBox").innerHTML = `${ent.length ? `<div id="hubNext"><h3 style="margin-bottom:9px">▶ Weiterschauen</h3><div class="hubn">${leer.repeat(Math.min(3, ent.length))}</div></div>` : ""}<h3>Deine Bereiche</h3><div class="hubg">${l.map(k => { const t = [k === last ? "zuletzt" : "", sub[k]?.() || ""].filter(Boolean).join(" · "); return `<button data-hub="${k}"${k === last ? ' class="last"' : ""}><span>${k === "cal" ? clapHTML() : HUB[k][0]}</span><b${t ? "" : ' style="grid-row:span 2"'}>${esc(HUB[k][1].replace("Sammelk", "Sammel\u00ADk"))}</b>${t ? `<small>${t}</small>` : ""}</button>`; }).join("")}</div><div class="note">Auf eine leere Stelle tippen, dann geht es zur App.</div>`;
   d.classList.remove("bye"); raiseDlg(d); d.scrollTop = 0; if (!ent.length) return;
   const rows = (await Promise.all(ent.map(async ([k, p]) => { const x = await titleDetails("tv", p.id).catch(() => null), st = x && progressStats(k, x); return st?.next && st.watched < st.aired && !serFertig(k, x) ? { p, x, st } : null; }))).filter(Boolean).slice(0, 3);
   if (run !== hubRun || !d.open) return; const b = $("#hubNext"); if (!rows.length) { b.remove(); return; }
@@ -4344,6 +4355,17 @@ async function resolveStudios() {
   groups.push(["📺 Sender & Streaming", az(PRESET_NETWORKS.map(id => studioCache["net:" + id]).filter(notTop))]);
   return groups;
 }
+// Logos mit eigenem Hintergrund (z. B. CoMix Wave) würden durch das Weißfärben zum weißen Klotz. Ist das Bild überwiegend deckend und hat innen Hell und Dunkel, bleiben die Farben
+const logoVoll = new Map();
+function logoArt(src) {
+  if (!logoVoll.has(src)) logoVoll.set(src, new Promise(res => {
+    const im = new Image(); im.crossOrigin = "anonymous"; im.onerror = () => { logoVoll.delete(src); res(false); };
+    im.onload = () => { try { const c = document.createElement("canvas"); c.width = 40; c.height = 20; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(im, 0, 0, 40, 20); const d = x.getImageData(0, 0, 40, 20).data; let n = 0, h = 0, q = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 200) { const l = d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; n++; h += l; q += l * l; } const st = n ? Math.sqrt(q / n - (h / n) ** 2) : 0; res(n > 680 || n > 480 && st > 45); } catch { res(false); } };
+    im.src = src.replace(/\/w\d+\//, "/w154/");   // eigene Größe: das angezeigte Bild liegt ohne Leseerlaubnis im Zwischenspeicher
+  }));
+  return logoVoll.get(src);
+}
+document.addEventListener("load", e => { const i = e.target; if (i.matches?.(".studio img, .stp img") && !i.src.startsWith("data:")) logoArt(i.src).then(v => i.classList.toggle("voll", v)); }, true);
 function studioTile(s, extraCls = "") {
   return `<div class="studio ${s.kind === "network" ? "net" : ""} ${studios.some(x => x.kind === s.kind && x.id === s.id) ? "fest" : ""} ${extraCls}" data-kind="${s.kind}" data-sid="${s.id}" data-name="${esc(s.name)}" data-logo="${esc(s.logo || "")}">
     ${s.logo ? `<img src="${IMG}${imgSz("w300")}${esc(s.logo)}" alt="">` : ""}<span>${esc(s.name)}${s.kind === "network" ? " (Sender)" : ""}</span></div>`;
@@ -5102,7 +5124,7 @@ async function loadStats() {
   const best = [...rated].sort((a, b) => b.rating - a.rating || (b.seenAt || 0) - (a.seenAt || 0)).slice(0, 6);
   const hours = Math.round(minutes / 60);
   const sy = new Date().getMonth() === 0 ? new Date().getFullYear() - 1 : new Date().getFullYear();
-  const radar = radarHTML(items);
+  const radar = radarHTML(items), lang = movies.filter(s => s.minutes).sort((a, b) => b.minutes - a.minutes)[0], laender = new Set(items.flatMap(s => s.ctry || [])).size;   // vierte Kachel
   box.innerHTML = `
     <div class="sjump" id="sJump"></div>
     ${state.opts.yearBox !== false && storyCount(sy) ? `<button class="storybtn" data-story="${sy}"><span>✨</span><span><b>Dein Jahr ${sy}</b><small>als Story ansehen</small></span><span>›</span></button>` : ""}
@@ -5110,6 +5132,7 @@ async function loadStats() {
       <div class="tile"><div class="v">${items.length}</div><div class="l">gesehen · ${plural(movies.length, "Film", "Filme")}, ${plural(shows.length, "Serie", "Serien")}</div></div>
       <div class="tile"><div class="v">ca. ${hours.toLocaleString("de-DE")} Std.</div><div class="l">geschaute Zeit${shows.length ? " (Serien als komplett gerechnet)" : ""}</div></div>
       <div class="tile"><div class="v">${avg} ★</div><div class="l">Ø deine Sterne · ${rated.length} bewertet</div></div>
+      ${lang ? `<button class="tile" data-lb="movie:${lang.id}"><div class="v">${lang.minutes} Min.</div><div class="l">längster Film: ${esc(lang.title)}</div></button>` : laender ? `<div class="tile"><div class="v">${laender}</div><div class="l">${laender === 1 ? "Land, aus dem" : "Länder, aus denen"} deine Titel kommen</div></div>` : ""}
     </div>
     ${items.length >= 3 ? `<button class="storybtn uni" data-uni="1"><span>${wz(2)}</span><span><b>Dein Titel-Universum</b><small>gesehene Titel, verbunden über gemeinsame Leute</small></span><span>›</span></button><button class="storybtn uni" data-faden="1"><span>🪢</span><span><b>Filmfäden</b><small>sechs deiner Leute, und wo sie sich treffen</small></span><span>›</span></button>` : ""}
     ${lookbackHTML()}
@@ -8809,7 +8832,7 @@ async function loadPeople() {
   const q = state.pquery;
   const fp = Object.values(follows.persons), fs = Object.values(follows.studios);
   let html = "";
-  if (!q) html += `<div class="netbtns"><button class="small" data-pnet="net">🕸 Personen-Netz</button><button class="small" data-pnet="hop">🔗 Wie viele Schritte?</button><button class="small" data-pnet="faden">🪢 Filmfäden</button></div>`;
+  if (!q) html += `<div class="netbtns"><button class="small" data-pnet="net">🕸 Personen-Netz</button><button class="small" data-pnet="hop">👣 Wie viele Schritte?</button><button class="small" data-pnet="faden">🪢 Filmfäden</button></div>`;
   if (!q && (fp.length || fs.length)) html += `<div class="block"><h3>⭐ Du folgst</h3>
     ${fp.length ? `<div class="people">${fp.map(p => personTile({ ...p, role: "" })).join("")}</div>` : ""}
     ${fs.length ? `<div class="studios" style="margin-top:10px">${fs.map(s => studioTile(s)).join("")}</div>` : ""}</div>`;
@@ -9072,7 +9095,7 @@ $("#hopGo").addEventListener("click", async () => {
     const path = await hopFind(A, B, d => say(d < 2 ? "Suche Verbindung … 🎬" : d < 4 ? "Nichts direkt gemeinsam – suche über Kollegen …" : "Noch weiter weg – prüfe die Kollegen der Kollegen …")); if (run !== hopRun.go) return;
     if (!path) { out.innerHTML = "<div class='hopres'>Mehr als 3 Schritte 🌌</div><div class='help' style='text-align:center'>Die beiden bewegen sich in ganz anderen Welten.</div>"; return; }
     const steps = Math.floor((path.length - 1) / 2), last = path.length - 1;
-    out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `🔗 ${steps} Schritte`}</div><div class="hopchain" style="--hd:${(last * .25 + .4).toFixed(2)}s">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
+    out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `👣 ${steps} Schritte`}</div><div class="hopchain" style="--hd:${(last * .25 + .4).toFixed(2)}s">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
       if (x.type === "person") return `<div class="hp"${dl} data-hpid="${x.id}"><div class="ph" style="background-image:url('${x.img ? IMG + imgSz("w185") + esc(x.img) : ""}')">${x.img ? "" : noPic(x.id)}</div><b>${esc(x.name)}</b></div>`;
       if (end) return `${i ? `<div class="ha"${dl}><i class="pf">↓</i></div>` : ""}<div class="hp tt"${dl} data-htk="${esc(x.k)}">${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>${hopWhat(x)}</small></div>${i ? "" : `<div class="ha"${dl}><i class="pf">↓</i></div>`}`;
       return `<div class="ht"${dl} data-htk="${esc(x.k)}"><i class="pf">↓</i> ${x.poster ? hopPic(x) : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> <i class="pf">↓</i></div>`; }).join("")}</div>`;
@@ -9691,7 +9714,7 @@ function worldHTML(items) {
   const dots = Object.entries(by).map(([c, is]) => { const n = ex[c]?.length || 0; return `<g class="wl${lv(n)}"${n ? ` data-cc="${c}"` : ""}>${is.map(i => `<circle cx="${i % W + .5}" cy="${Math.floor(i / W) + .5}" r=".43"/>`).join("")}</g>`; }).join("");
   return `<div class="panel"><h3>🌍 Deine Filmwelt</h3><svg class="wmap" viewBox="0 0 ${W} ${WMAP.H}">${dots}</svg>
     <div class="wlc">${list.map(([c, n], i) => `<button class="small${i > 5 && list.length > 7 ? " mehr" : ""}" data-cc="${c}" aria-pressed="false">${flagOf(c)} ${esc(wLand(c))} <small>${n}</small></button>`).join("")}${list.length > 7 ? `<button class="small ftm" data-wmehr>+ ${list.length - 6} Länder</button>` : ""}</div>
-    <div id="wlBox"></div><div data-ex="graph" class="note">Land auf der Karte oder unten antippen zeigt deine Titel.</div></div>`;
+    <div id="wlBox"></div><div data-ex="graph" class="note">Land antippen zeigt deine Titel.</div></div>`;
 }
 const wLand = c => ({ US: "USA", GB: "Großbritannien" })[c] || regionName(c);
 // Punkt auf der Karte: genau das Land oder das nächste leuchtende in der Nähe, denn viele Länder sind nur ein Punkt groß
@@ -12676,7 +12699,7 @@ async function openDuel() {
   const size = () => o.duelSize || 16; let infos = null, dets = null, more = false;
   body.innerHTML = `<div data-ex="graph" class="help">Zwei Titel treten gegeneinander an – du tippst, was du lieber schauen willst. Bis einer übrig bleibt.</div>
     <div class="nopts"><div class="seg" id="duelType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small" data-dt="${k}">${l}</button>`).join("")}</div>
-    <label class="tog"><input type="checkbox" id="duelMine" ${o.duelMine !== false ? "checked" : ""}> nur auf meinen Diensten</label></div>
+    <label class="tog"><input type="checkbox" id="duelMine" ${o.duelMine !== false ? "checked" : ""}> nur meine Dienste</label></div>
     <div id="duelSrc"></div>
     <div class="nopts"><span class="duell" style="margin:0">Teilnehmer</span><div class="seg" id="duelSize">${[4, 8, 16, 32].map(n => `<button class="small" data-dn="${n}">${n}</button>`).join("")}</div></div>
     <div class="help" id="duelInfo"></div><button class="on" id="duelStart" disabled style="width:100%;margin-top:6px">⚔️ Los geht's</button>`;
@@ -12792,7 +12815,7 @@ function renderNight(results) {
     <div class="nopts"><input id="nName" value="${esc(night.name)}" style="flex:1;min-width:120px" placeholder="Name der Runde">
       <div class="seg">${[["movie", "Film"], ["tv", "Serie"]].map(([k, l]) => `<button class="small ${night.type === k ? "on" : ""}" data-nt="${k}">${l}</button>`).join("")}</div></div>
     <div class="nopts">${night.type === "movie" ? `<label class="tog"><input type="checkbox" id="nShort" ${night.short ? "checked" : ""}> ≤ 2 Std.</label>` : ""}
-      <label class="tog" data-help="Auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "checked" : ""}> 🌐 auch außerhalb meiner Dienste</label></div>
+      <label class="tog" data-help="Aus = auch Titel zeigen, die auf keinem deiner Dienste laufen (z. B. zum Leihen)"><input type="checkbox" id="nAll" ${night.all ? "" : "checked"}> nur meine Dienste</label></div>
     ${night.people.map((p, i) => {
       const n = p.like.length + p.actors.length;
       return `<div class="nperson" data-pi="${i}">
@@ -12839,7 +12862,7 @@ $("#nightBody").addEventListener("input", e => {
       box.innerHTML = r.results.filter(x => x.known_for_department === "Acting").slice(0, 5).map(x => `<button class="small" data-apick="${x.id}" data-an="${esc(x.name)}">${esc(x.name)}</button>`).join(""); }, 300);
   }
 });
-$("#nightBody").addEventListener("change", e => { nightSt = null; if (e.target.id === "nShort") night.short = e.target.checked; if (e.target.id === "nAll") night.all = e.target.checked; });
+$("#nightBody").addEventListener("change", e => { nightSt = null; if (e.target.id === "nShort") night.short = e.target.checked; if (e.target.id === "nAll") night.all = !e.target.checked; });
 // neue Kategorie aus dem Kategorie-Dialog sofort im Filmabend anzeigen
 $("#catDlg").addEventListener("close", () => { if ($("#nightDlg").open && night) renderNight(); });
 
@@ -12913,7 +12936,7 @@ async function findNight(more) {
     const noNew = more && keep.length <= (st.shown || 0); st.shown = keep.length;
     if (noNew) toast("Keine weiteren Treffer – das sind alle, die TMDB dafür kennt.");
     const card = o => cardHTML(o.it, o.info, `<div class="nwhy">${o.r.why.map(w => w.ok ? `${esc(w.p)}: <b>${esc(w.txt)} ✓</b>` : `${esc(w.p)}: –`).join(" · ")}</div>`);
-    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder 🌐 auch außerhalb deiner Dienste?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
+    renderNight(!keep.length ? `<div class="help">Keine Schnittmenge gefunden – vielleicht ein No-Go weniger, „eins davon reicht“ oder „nur meine Dienste“ ausschalten?</div><button class="small" data-nmore style="width:100%;margin-top:8px">⬇ Weiter suchen</button>`
       : `${A.length ? `<h3>✓ Passt für alle ${people.length} <span class="note">(${A.length})</span></h3><div class="grid mini">${A.map(card).join("")}</div>` : `<div class="help">Nichts passt für wirklich alle – aber fast:</div>`}
          ${M.length ? `<h3>Passt für ${people.length - 1} von ${people.length} <span class="note">(${M.length})</span></h3><div class="grid mini">${M.map(card).join("")}</div>` : ""}
          ${noNew ? `<div class="help" style="text-align:center;margin-top:10px">Das sind alle Treffer.</div>` : `<button class="small" data-nmore style="width:100%;margin-top:10px">⬇ Mehr suchen</button>`}`);
@@ -13108,7 +13131,7 @@ $("#spaceDlg").addEventListener("close", () => { if ($("#spaceDlg").open) return
 $("#spaceDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-spa]"); if (!b) return;
   if (b.dataset.spa === "popx") { $("#spPop").hidden = true; return; }
-  if (b.dataset.spa === "fit") { spFit(); return; }
+  if (b.dataset.spa === "fit") { galaxy ? galFit() : spFit(); return; }
   if (b.dataset.spa === "open") { const [t, id] = b.dataset.k.split(":"); openDetail(t, Number(id)); return; }
   if (b.dataset.spa === "person") { openPerson(Number(b.dataset.pid), true); return; }
   SP.o.onAct?.(b.dataset.spa, b, e);
@@ -13407,17 +13430,18 @@ async function openGalaxy() {
   if (galaxy.fname && !galaxy.leer) $("#spTitle").textContent = `🪐 Serien-Galaxie · ${galaxy.fname}`;
   galBuild();
 }
+const galX = () => Math.max(.62, Math.min(1, SP.W / SP.H * 1.12));   // im Hochformat werden die Bahnen zu stehenden Ellipsen
 const GAL_R = d => 90 + 230 * Math.min(1, Math.log1p(Math.max(0, d)) / Math.log1p(400));
 function galBuild() {
   [...SP.nodes].forEach(spDel); $("#spLinks").innerHTML = "";
   const g = galaxy, offen = g.list.filter(r => r.st.watched < r.st.aired), alle = g.done || !offen.length, list = alle ? [...g.list] : offen;   // nichts mehr offen → fertige zeigen statt Leere
   $("#spChips").innerHTML = `<button class="${alle ? "" : "on"}" data-spa="gdone" data-v="0">▶ am Schauen</button><button class="${alle ? "on" : ""}" data-spa="gdone" data-v="1">＋ auch fertige</button>`;
   $("#spTools").innerHTML = `<button class="icon" data-spa="gpause" title="Anhalten">${g.paused ? "▶" : "⏸"}</button><button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
-  // Bahnen: diese Woche, 1 Monat, 6 Monate, 1 Jahr
+  g.kx = galX();   // Bahnen: diese Woche, 1 Monat, 6 Monate, 1 Jahr
   const ns = "http://www.w3.org/2000/svg";
   [[7, "diese Woche"], [30, "1 Monat"], [180, "6 Monate"], [400, "1 Jahr +"]].forEach(([d, l]) => {
-    const r = GAL_R(d), c = document.createElementNS(ns, "circle"); c.setAttribute("r", r); c.setAttribute("class", "gorb"); $("#spLinks").appendChild(c);
-    const t = document.createElementNS(ns, "text"); t.setAttribute("y", -r - 4); t.setAttribute("class", "glab"); t.textContent = l; $("#spLinks").appendChild(t);
+    const r = GAL_R(d), c = document.createElementNS(ns, "ellipse"); c.setAttribute("rx", r * g.kx); c.setAttribute("ry", r * .92); c.setAttribute("class", "gorb"); $("#spLinks").appendChild(c);
+    const t = document.createElementNS(ns, "text"); t.setAttribute("y", -r * .92 - 4); t.setAttribute("class", "glab"); t.textContent = l; $("#spLinks").appendChild(t);
   });
   spNode({ id: "me", x: 0, y: 0, r: 34, fixed: true, cls: "sun me", html: `<div class="spf"><span class="spi">${list.length}</span></div><span class="spl">${alle ? "Serien" : "am Schauen"}</span>` });
   const maxA = Math.max(1, ...list.map(r => r.st.aired));
@@ -13425,20 +13449,27 @@ function galBuild() {
     const days = (Date.now() - r.last) / 86400000, R = GAL_R(days), pct = r.st.watched / r.st.aired, rad = 17 + 22 * Math.sqrt(r.st.aired / maxA);
     const C = 2 * Math.PI * (rad + 4);
     const n = spNode({ id: r.k, r: rad, cls: "planet" + (pct >= 1 ? " fin" : ""), html: `<svg class="gring" viewBox="${-rad - 6} ${-rad - 6} ${2 * rad + 12} ${2 * rad + 12}" style="width:${2 * rad + 12}px;height:${2 * rad + 12}px;left:${-rad - 6}px;top:${-rad - 6}px"><circle r="${rad + 4}" class="gbg"/><circle r="${rad + 4}" class="gfg" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90)"/></svg>
-      <div class="spf">${spImg(r.poster, "w92")}</div><span class="spl">${esc(r.title)} <small>${Math.round(pct * 100)}%</small></span>` });
-    n.g0 = r; n.R = R; n.ang = i * 2.39996; n.w = .22 / Math.pow(R / 100, 1.5) * (i % 5 === 3 ? -1 : 1) * .5;
-    n.x = Math.cos(n.ang) * R; n.y = Math.sin(n.ang) * R;
+      <div class="spf">${spImg(r.poster, "w92")}</div><span class="spl">${esc(r.title)}<br><small>${Math.round(pct * 100)}%</small></span>` });
+    n.g0 = r; n.R = Math.max(R, (34 + rad + 14) / g.kx);   // nie über der Mitte
+    n.ang = i * 2.39996; n.w = .22 / Math.pow(n.R / 100, 1.5) * (i % 5 === 3 ? -1 : 1) * .5;
+    n.x = Math.cos(n.ang) * n.R * g.kx; n.y = Math.sin(n.ang) * n.R * .92;
   });
   g.sel = null; SP.many = fx("front") && list.length > 8; SP.o.farS = 1.7;   // viele Serien: Namen erst beim Hineinzoomen oder Antippen
-  spRender(); spFit(10, 1.5);
+  spRender(); galFit();
   $("#spStatus").innerHTML = (g.leer ? `Bei „${esc(g.fname || "diesem Filter")}“ ist keine angefangene Serie, darum siehst du alle. ` : "") + (offen.length ? "" : "Alles fertig geschaut 🎉 ") + `Größe = Folgenzahl · Ring = dein Fortschritt · je weiter draußen, desto länger nicht mehr geschaut · antippen = weiter schauen`;
   spKick();
+}
+// Einpassen nach der ganzen Bahn samt Namen, nicht nach dem Augenblick: sonst wandern Planeten später aus dem Bild
+function galFit() {
+  const L = SP.nodes.filter(n => n.R), st = $("#spStage"); if (!L.length) { spFit(10, 1.5); return; } if (st.clientWidth) { SP.W = st.clientWidth; SP.H = st.clientHeight; }
+  const w = SP.W / 2 - 6, h = SP.H / 2 - 6, name = SP.many ? 0 : 46, s = Math.min(1.5, ...L.flatMap(n => [w / (n.R * galaxy.kx + n.r + 6), (w - name) / (n.R * galaxy.kx), (h - 30) / (n.R * .92 + n.r)]));
+  $("#spWorld").style.setProperty("--gs", (1 / s).toFixed(3)); SP.cam = { s, x: 0, y: 0 }; spCam(true);
 }
 function galStep(dt) {
   if (!galaxy) return; const g = galaxy, s = SP.cam.s; if (g.sel && $("#spPop").hidden) galFront(null); g.slow = (g.slow || 0) + ((g.sel ? 1 : 0) - (g.slow || 0)) * Math.min(1, dt * 6);
   const go = g.paused ? 0 : 1 - g.slow, X = -SP.cam.x / s, Y = (-SP.cam.y - SP.H * .16) / s;
   for (const n of SP.nodes) if (n.R && n !== SP.drag?.n) {
-    n.ang += n.w * dt * go; const ox = Math.cos(n.ang) * n.R, oy = Math.sin(n.ang) * n.R * .92, was = n.z || 0; n.z = isRM() ? (n === g.sel ? 1 : 0) : was + ((n === g.sel ? 1 : 0) - was) * Math.min(1, dt * 7); if (n.z < .002) n.z = 0;
+    n.ang += n.w * dt * go; const ox = Math.cos(n.ang) * n.R * g.kx, oy = Math.sin(n.ang) * n.R * .92, was = n.z || 0; n.z = isRM() ? (n === g.sel ? 1 : 0) : was + ((n === g.sel ? 1 : 0) - was) * Math.min(1, dt * 7); if (n.z < .002) n.z = 0;
     n.x = ox + (X - ox) * n.z; n.y = oy + (Y - oy) * n.z; if (n.z || was) { n.el.style.setProperty("--z", (1 + (Math.max(1, 72 / s / n.r) - 1) * n.z).toFixed(3)); n.el.style.setProperty("--s", s.toFixed(3)); }
   }
 }
@@ -14813,7 +14844,7 @@ function flyRun(k) {
 
 // ===== v4.25: Bewegungen aus dem Labor 3 =====
 // 🖼 Poster laden: nur beim ersten Laden, nur sichtbare. Aus dem Zwischenspeicher = sofort da
-const PL = { steig: "Farbe steigt", sofort: "Sofortbild", strahl: "Lichtstrahl", mosaik: "Mosaik", dunkel: "Dunkelkammer", mix: "Im Wechsel" };
+const PL = { steig: "Farbe steigt", sofort: "Sofortbild", strahl: "Lichtstrahl", mosaik: "Mosaik", dunkel: "Dunkel\u00ADkammer", mix: "Im Wechsel" };
 const plNow = () => { const v = PL[state.opts.pload] ? state.opts.pload : "steig", k = Object.keys(PL).slice(0, 5); return v === "mix" ? k[Math.random() * 5 | 0] : v; };
 const devOff = el => { clearTimeout(el._pl); el.classList.remove("dev", "da"); delete el.dataset.pl; el.querySelector(".pmo")?.remove(); };
 function devWait(el, v = plNow()) { devOff(el); if (v === "mosaik" && Math.abs(el.offsetHeight / (el.offsetWidth || 1) - 1.5) > .08) v = "steig"; el.dataset.pl = v; el.classList.add("dev"); }
@@ -16804,7 +16835,7 @@ function renderWheel() {
   $("#wheelBody").innerHTML = `
     <div class="nopts"><div class="seg" id="whType">${[["all", "Alles"], ["movie", "Filme"], ["tv", "Serien"]].map(([k, l]) => `<button class="small ${o.type === k ? "on" : ""}" data-wt="${k}">${l}</button>`).join("")}</div>
       <div class="seg">${[6, 8, 12].map(k => `<button class="small ${o.n === k ? "on" : ""}" data-wn="${k}">${k} Felder</button>`).join("")}</div></div>
-    <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur auf meinen Diensten</label>
+    <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur meine Dienste</label>
     ${lists.length ? `<label class="tog">📂 <select id="whList"><option value="">ganze Merkliste</option>${lists.map(l => `<option value="${esc(l.id)}"${o.list === l.id ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : ""}
     ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's! 🔀 mischt neu." : `Nur ${n} von 2 Titeln ${n ? "passt" : "passen"}. Filter lockern oder auffüllen.`}</p>${wheel.items.length === 1 && wheel.res ? "" : auffKn("wfuell")}<div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">🔀 Neu mischen</button></div>` : `
     <div class="wheelbox"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
@@ -17911,7 +17942,7 @@ function allAtGlanceHTML() {
       R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen"),
       R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd"),
       R("☑ Mehrere Titel bearbeiten", "Merkliste oder Gesehen: Titel lange drücken → Mehrere auswählen, unten Aktion wählen", "watch"),
-      R("📅 Gesehen-Datum ändern", "Titel-Fenster → Knopf „Datum“ neben den Sternen"),
+      R("📅 Gesehen-Datum ändern", "Titel-Fenster → „gesehen am … ✎“ bei den Sternen"),
       R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen"),
       R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel"),
       R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken"),
@@ -17983,8 +18014,8 @@ function allAtGlanceHTML() {
       R("🎓 Anleitung zum Ausprobieren", "die App mit Beispieldaten üben, deine Daten bleiben unberührt", "anl"),
       R("👀 Umschauen ohne Schlüssel", "Beim ersten Start „Erst mal umschauen“: erfundene Beispieltitel, nichts wird gespeichert"))}
     ${G("⚙ Einstellungen &amp; Daten",
-      R("👋 Was ist dir wichtig?", "vier Fragen stellen die App passend ein, jederzeit wiederholbar", "ein"),
-      R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben – Einfach, Normal oder Eigene", "setq"),
+      R("👋 Was ist dir wichtig?", "ein paar Fragen stellen die App passend ein, jederzeit wiederholbar", "ein"),
+      R("🔍 Einstellungen durchsuchen · 🎚 Umfang", "⚙ ganz oben: Einfach oder Alles", "setq"),
       R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq"),
       R("💾 Sichern &amp; Laden", "⚙ → 💾 Daten → Sichern &amp; Laden", "backup"),
       R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset"),
@@ -18249,7 +18280,7 @@ function renderProviderList() {
     const list = gs.filter(g => (q || !bundleOf(g) || bundleGroups(bundleOf(g)).length < 2) && (!q || g.name.toLowerCase().includes(q)));
     return list.length ? `<div class="provsec">${title}</div>` + list.map(row).join("") : "";
   });
-  $("#provList").innerHTML = (erst ? secs.slice(0, 3).join("") + freeHTML + secs.slice(3).join("") : freeHTML + secs.join("")) || `<div class="help">Kein Dienst gefunden.</div>`;
+  $("#provList").innerHTML = (erst ? secs.slice(0, 3).join("") + freeHTML + secs.slice(3).join("") : secs.slice(0, 2).join("") + freeHTML + secs.slice(2).join("")) || `<div class="help">Kein Dienst gefunden.</div>`;
   $("#provCount").textContent = chosen.size ? `(${state.groups.filter(g => g.ids.some(id => chosen.has(id))).length} gewählt)` : "";
 }
 const mask = k => (k ? "••••" + k.slice(-4) : "");
