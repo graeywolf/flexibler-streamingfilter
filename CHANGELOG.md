@@ -17,6 +17,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **⚙ Dienste:** eigene stehen oben. „nur meine Dienste“ heißt überall gleich. Studio-Logos behalten ihre Farben.
 - **🔋 Akku:** Sammelkarten und Universum rechnen deutlich weniger.
 - **Behoben:** viele kleine Fehler, zum Beispiel verdeckte Bewertungen, abgeschnittene Planeten und falsch getrennte Wörter.
+- **💬 Feedback:** kurzes Formular (Tally) in der Fußzeile und in ⓘ.
 - **README** neu, mit bewegten Bildern. Interaktive Anleitung kennt die Reiter.
 
 ## v4.62 – Aufgeräumt nach der Design-Prüfung
