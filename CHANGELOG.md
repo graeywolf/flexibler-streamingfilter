@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.61 – Angepinnte Studios, schönere Filmwelt
+- **📌 Angepinnte Studios:** Gehört ein Titel zu einem angepinnten Studio oder Sender, hängt es als Schild mit rotem Pin unter dem Poster (höchstens zwei). Antippen öffnet das Studio. Aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster.
+- **🌍 Filmwelt:** Länder als Knöpfe. Land antippen, auf der Karte oder als Knopf, zeigt die eigenen Titel als Poster.
+- **🪐 Serien-Galaxie:** Passt der Merkliste-Filter auf keine angefangene Serie oder ist alles fertig geschaut, sieht man trotzdem Serien. Ladezähler und „Nochmal“ bei Ladefehlern.
+- **🐶 Does the Dog Die:** Der alte Suchlink landete auf der Startseite. Jetzt direkt zum Titel (Nummer aus Wikidata), sonst Websuche nur auf dieser Seite mit englischem Titel. Dazu ein Hinweis, falls dort nichts steht.
+- **🖋 Unsichtbare Handschrift** auch unter 🎲.
+- **🐸 Frosch** in Staffeln & Folgen: langsamer und an der richtigen Stelle.
+- **⭐ Wortwahl:** „An neue Staffel erinnern“ statt „melden“.
+- **👀 Umschauen:** Der Reiter 🏢 Studios hängt nicht mehr und zeigt erfundene Studios.
+
 ## v4.60 – Passende Merkmale und gemerkte Nutzerlisten
 - **⚗️ Alchemie, Selbst wählen:** Nach dem ersten Merkmal werden alle Merkmale, die nicht dazu passen, sofort grau. Passende sind umrandet und tragen die Zahl der Titel. Die Zahlen vor der Auswahl bleiben als Übersicht.
 - **📋 Nutzerlisten merken:** In „Was kommt darin vor?“ eine Liste lange drücken. Gemerkte Listen stehen in der Merkliste unter „📋 Nutzerlisten“, öffnen sich in einem eigenen Fenster und sind in der Sicherung enthalten.

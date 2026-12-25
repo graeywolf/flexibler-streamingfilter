@@ -2616,7 +2616,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.60";
+const VERSION = "4.61";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = „noch nicht eingerichtet“) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -2728,6 +2728,7 @@ store.set("su_customcats", customCats);
 let lastSub = store.get("su_lastsub", {});
 let studios = store.get("su_studios", []);            // angepinnte Studios {kind, id, name, logo}
 if (!localStorage.getItem("su_pinmig")) { studios = []; store.set("su_studios", studios); localStorage.setItem("su_pinmig", "1"); }   // früher automatisch gemerkt → leeren
+if (window.PROBE_ST && !studios.length) studios.push({ ...PROBE_ST[0] });   // Umschauen: ein Studio ist schon angepinnt
 studios.forEach(x => { if (!x.kind) x.kind = "company"; });
 let studioCache = store.get("su_studiocache", {});    // Name/Netz-ID -> {id, name, logo}
 let progress = store.get("su_progress", {});          // "tv:id" -> { title, poster, eps: {Staffel: [Folgen]}, knownLast }
@@ -4173,6 +4174,7 @@ function loadKino(reset) {
     { noProv: true, extra: it => it.date ? `<div class="note">🎬 ${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : "seit " + fmtDate(it.date)}</div>` : "" });
 }
 async function resolveStudios() {
+  if (window.PROBE_ST) { const fest = x => studios.some(s => s.id === x.id); return [["📌 Angepinnt & gefolgt", PROBE_ST.filter(fest)], ["🎬 Erfundene Studios", PROBE_ST.filter(x => !fest(x))]]; }
   await Promise.all(PRESET_GROUPS.flatMap(([, ids]) => ids).map(async id => {
     const k = "co:" + id;
     if (!studioCache[k]) { try { const c = await tmdb(`/company/${id}`); studioCache[k] = { kind: "company", id, name: c.name, logo: c.logo_path }; } catch {} }
@@ -4182,7 +4184,7 @@ async function resolveStudios() {
     if (!studioCache[k]) { try { const n = await tmdb(`/network/${id}`); studioCache[k] = { kind: "network", id, name: n.name, logo: n.logo_path }; } catch {} }
   }));
   store.set("su_studiocache", studioCache);
-  const az = arr => arr.filter(Boolean).sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
+  const az = arr => arr.filter(x => x?.name).sort((a, b) => a.name.localeCompare(b.name, "de", { sensitivity: "base" }));
   const groups = [];
   const top = [...studios];
   Object.values(follows.studios).forEach(f => { if (!top.some(x => x.kind === f.kind && x.id === f.id)) top.push({ kind: f.kind, id: f.id, name: f.name, logo: f.logo }); });
@@ -16150,6 +16152,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.61": ["📌 Angepinnte Studios hängen als kleines Schild unter dem Poster. Antippen öffnet das Studio",
+           "🌍 Filmwelt in der Statistik: Land antippen zeigt deine Titel von dort als Poster",
+           "🪐 Serien-Galaxie bleibt nicht mehr leer, wenn ein Merkliste-Filter an ist oder alles fertig geschaut ist",
+           "🐶 Does the Dog Die öffnet gleich den richtigen Titel, sonst eine Websuche nur auf dieser Seite",
+           "🖋 Unsichtbare Handschrift jetzt auch unter 🎲 · 🐸 Der Frosch in Staffeln & Folgen hüpft langsamer und trifft"],
   "4.60": ["⚗️ Alchemie → Selbst wählen: ein Merkmal antippen, und alles, was nicht dazu passt, wird sofort grau",
            "📋 Nutzerlisten merken: im Titel unter „Was kommt darin vor?“ eine Liste lange drücken. Sie steht dann in der Merkliste"],
   "4.59": ["🎬 Kino und 🏢 Studios: keine leere Zeile mehr, alles rückt nach oben",
