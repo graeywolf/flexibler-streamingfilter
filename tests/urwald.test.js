@@ -11,6 +11,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
     check(`${m} Punkte: Stufe ${n + 5}`, await ev(n => $('.wuchs').src.includes(`wuchs-${n}-`) && pflanze().fehlt >= 0, n));
     await p.locator('.room').screenshot({ path: path.join(OUT, `urwald-${n}.png`) });
   }
+  for (const [m, n] of [[0, 0], [14, 3], [800, 5]]) { await auf(m, 'nacht'); check(`${m} Punkte: Stehlampe scheint auf die richtige Pflanze`, await p.waitForFunction(n => { const i = $('.lichts'); return i.src.endsWith(`licht-steh-${n}.webp`) && i.naturalWidth === 500; }, n, { timeout: 8000 }).then(() => true, () => false)); }
   check('alle Bilder da', await ev(async () => (await Promise.all(['tag', 'abend', 'morgen', 'nacht'].flatMap(z => [1, 2, 3, 4, 5].map(n => fetch(`${BILD}raum/wuchs-${n}-${z}.webp`).then(r => r.ok))))).every(Boolean)));
   check('Zimmer und Pflanze doppelt so fein', await ev(async () => { const g = n => new Promise(r => { const i = new Image(); i.onload = () => r(i.width); i.src = `${BILD}raum/${n}.webp`; }); return await g('zimmer-tag') === 2000 && await g('pflanze-tag') === 3240; }));
 
