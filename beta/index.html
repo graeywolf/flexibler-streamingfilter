@@ -982,7 +982,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .cols .bar.gs { position: relative; border-radius: 12px 12px 3px 3px; } .cols .bar.gs::after { content: ""; position: absolute; left: 50%; top: 9px; width: 17px; height: 6px; margin-left: -8.5px; background: radial-gradient(circle at 3px, #17130a 2.7px, #0000 3.2px), radial-gradient(circle at 14px, #17130a 2.7px, #0000 3.2px); } .cols .bar.gs::before { content: ""; position: absolute; left: 50%; top: 17px; width: 6px; height: 4px; margin-left: -5px; border: 2px solid #17130a; border-top: 0; border-radius: 0 0 8px 8px; }
   .toTop.rak { background: #26304a; } .toTop.rak svg { width: 34px; height: 40px; } .puff { position: fixed; z-index: 4; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #dfe3ea; pointer-events: none; }
   .handbtn { background: linear-gradient(120deg, #3a2a1c, #6d4a2b) !important; } .hsegs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 10px 0 4px; } .hsegs button { padding: 8px 2px; font-size: 13px; } .hsegs button.on { background: var(--accent); color: #06121c; font-weight: 700; }
-  .hand { display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); } .hand .hph { grid-row: span 2; position: relative; width: 58px; height: 80px; border-radius: 10px; overflow: hidden; background: #2a303d center/cover; border: 0; padding: 0; } .hand .hnm { text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .hand .hnm b { display: inline-block; font: italic 600 23px/1.15 "Segoe Script", "Snell Roundhand", "Dancing Script", cursive, Georgia; } .hand .hnm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .hand .hpo { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .hand .hpo button { flex: 0 0 44px; height: 66px; padding: 0; border: 0; border-radius: 6px; background: #2a303d center/cover; font-size: 11px; } .hand.neu .hnm b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; } @keyframes hschr { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
+  .hand { display: grid; grid-template-columns: 58px 1fr; gap: 4px 12px; padding: 13px 0; border-top: 1px solid var(--line); } .hand .hph { grid-row: span 2; position: relative; width: 58px; height: 80px; border-radius: 10px; overflow: hidden; background: #2a303d center/cover; border: 0; padding: 0; } .hand .hnm { text-align: left; background: none; border: 0; padding: 0; color: var(--text); } .hand .hnm b { display: inline-block; font: italic 600 23px/1.15 "Segoe Script", "Snell Roundhand", "Dancing Script", cursive, Georgia; } .hand .hnm small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; } .hand .hpo { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; } .hand .hpo button { flex: 0 0 44px; height: 66px; padding: 0; border: 0; border-radius: 6px; background: #2a303d center/cover; font-size: 11px; } @keyframes hschr { from { clip-path: inset(-10% 100% -20% 0); } to { clip-path: inset(-10% -5% -20% 0); } }
   /* v4.29 Startbild Übersicht */
   #hubDlg { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; border-radius: 0; background: rgba(10, 13, 20, .95); overflow: hidden auto; transition: opacity .2s; } #hubDlg.bye { opacity: 0; } #hubDlg::backdrop { background: none; }
   .hub { box-sizing: border-box; min-height: 100%; max-width: 520px; margin: 0 auto; padding: 32px 20px; display: flex; flex-direction: column; justify-content: center; gap: 12px; } .hub h2 { margin: 0; font-size: 22px; } .hub h3 { margin: 4px 0 0; font-size: 14px; color: var(--muted); font-weight: 600; } .hub .note { text-align: center; margin-top: 8px; }
@@ -1238,6 +1238,15 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .vspr { margin-top: 8px; padding: 8px 2px; min-height: 40px; border: 0; background: none; box-shadow: none; color: var(--accent); font-size: 14px; }
   .vlb .blks { gap: 6px; margin: 0 0 10px; } .vlb .blk { padding: 4px 11px; font-size: 13px; background: color-mix(in srgb, var(--text) 6%, transparent); } .vreihe { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; }
   .vlb ol.ohne li { grid-template-columns: 1fr auto; } .vlb li b.n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; align-self: center; font-size: 12.5px; background: color-mix(in srgb, var(--text) 9%, transparent); } .vlb li.here b.n { background: var(--accent); color: #0b1220; } .vlb li:first-child { border-top: 0; } .vlb ol { margin-bottom: 0; }
+  /* v4.65: 🎲 mit drei Kacheln unten, Schritte mit Folgen, Handschrift wartet auf die Karte */
+  .decide .dec3 { display: grid; grid-template-columns: 1fr .9fr 1.35fr; gap: 6px; } .decide .dec3 button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 4px; border: 0; text-align: center; } .decide .dec3 button span { font-size: 20px !important; line-height: 1.15; } .decide .dec3 button b { font-size: 13px !important; line-height: 1.2; white-space: nowrap; }
+  .dec3 [data-dec="faden"] { background: linear-gradient(120deg, #24506e, #7a4b8c); } .dec3 [data-dec="hop"] { background: linear-gradient(120deg, #4a3b20, #8a5a3a); } .dec3 [data-dec="kd"] { background: linear-gradient(120deg, #23573f, #3f7f8c); }
+  @media (max-height: 880px) { #decideDlg.fan .decide { gap: 5px; } #decideDlg.fan .decide > button { padding: 3px 12px 4px 8px; } #decideDlg.fan .decide > button b { line-height: 1.2; } #decideDlg.fan .decide > button small { line-height: 1.2; } #decideDlg.fan .decide > button span { line-height: 1; } #decideDlg.fan .dec3 button { padding: 2px 4px; } }
+  .hopchain .ha { display: flex; flex-direction: column; align-items: center; } .hopf { border: 1px solid var(--line); background: var(--card); border-radius: 99px; padding: 4px 11px; font-size: 12.5px; color: var(--text); margin: 2px 0; }
+  .hopchain .ha:has(.hopf) { height: auto !important; padding-bottom: 12px; } .hopchain .ha .hopf:only-child { margin-top: 12px; } .hopchain .ht + .ha { padding-bottom: 14px; } .hopchain .ht + .ha .hopf { margin-top: 0; }
+  #hopDlg .tog { margin-top: 10px; }
+  .hand.neu .hnm > b { clip-path: inset(-10% 100% -20% 0); } .hand.neu.da .hnm > b { animation: hschr .7s calc(var(--i) * .09s) ease-out both; }
+  .fdf.tausch button i { animation: fdw 1.1s ease-in-out infinite; } .fdf.tausch button { position: relative; } .fdf.tausch button::after { content: "⇄"; position: absolute; top: 28px; left: calc(50% + 8px); width: 20px; height: 20px; border-radius: 50%; background: var(--accent); color: #06121d; font: 700 13px/20px system-ui; } @keyframes fdw { 50% { transform: scale(.93); } } .rm .fdf.tausch button i { animation: none; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2424,6 +2433,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <button data-dec="feel"><span>🫙</span><b>Gefühls-Haufen</b><small>Titel mit demselben Gefühl sammeln</small></button>
       <button data-dec="alch"><span>⚗️</span><b>Titel-Alchemie</b><small>Zwei Titel mischen, Neues finden</small></button>
       <button data-dec="explore"><span>🧪</span><b>Stöbern (experimentell)</b><small>Arthouse, Themen, Vergessenes</small></button>
+      <div class="dec3"><button data-dec="faden"><span>🪢</span><b>Filmfäden</b></button><button data-dec="hop"><span>👣</span><b>Schritte</b></button><button data-dec="kd"><span>❓</span><b>Kennst du das?</b></button></div>
     </div>
   </div>
 </dialog>
@@ -2591,6 +2601,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     <div class="hoppick"><input id="hopA" type="search" placeholder="Person, Film oder Serie" autocomplete="off"><div class="hopsug" id="hopSugA"></div></div><div class="hopsel" id="hopSelA"></div>
     <div class="hoppick"><input id="hopB" type="search" placeholder="… und noch eins" autocomplete="off"><div class="hopsug" id="hopSugB"></div></div><div class="hopsel" id="hopSelB"></div>
     <div class="chips wrap" id="hopFav"></div>
+    <label class="tog" data-help="Zählt auch kleine Rollen und Auftritte in einer einzelnen Folge, aber nur bei deinen beiden Titeln oder Personen."><input type="checkbox" id="hopGast"> 🎭 Gastauftritte mitzählen</label>
     <div class="actions"><button id="hopGo" class="on">🔍 Verbindung suchen</button></div>
     <div id="hopOut"></div>
   </div>
@@ -2740,7 +2751,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.64";
+const VERSION = "4.65";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -5181,7 +5192,7 @@ async function loadStats() {
     ${heatmapHTML()}
     ${timelineHTML(items)}
     <button class="storybtn fogbtn" data-fogopen="1"><span>🗺</span><span><b>Nebelkarte</b><small>Lücken in deinem Filmwissen aufdecken</small></span><span>›</span></button>
-    <button class="storybtn handbtn" data-handopen="1"><span>🖋</span><span><b>Unsichtbare Handschrift</b><small>Kamera, Musik, Buch und Schnitt hinter deinen Titeln</small></span><span>›</span></button>
+    <button class="storybtn handbtn" data-handopen="1"><span>🖋</span><span><b>Unsichtbare Handschrift</b><small>Kamera, Musik, Drehbuch und Schnitt hinter deinen Titeln</small></span><span>›</span></button>
     <button class="storybtn swbtn" data-swopen="1"><span>⚖️</span><span><b>Geschmacks-Waage</b><small>zwei Titel vergleichen, daraus wächst deine Rangliste</small></span><span>›</span></button>
     ${radar}
     ${worldHTML(items)}
@@ -8952,14 +8963,16 @@ addEventListener("scroll", () => {
 // Nur echte Rollen in Filmen/Serien (+ Regie) – keine Talkshows, Nachrichten, Reality, Dokus, Preisverleihungen, Auftritte „als sich selbst“
 const NOSHOW = new Set([10767, 10763, 10764, 99]);
 const SELF = /\b(self|himself|herself|themselves|host|presenter|narrator|guest|archive footage|uncredited)\b/i;
+const SELBST = /\b(self|himself|herself|themselves|host|presenter|narrator|archive footage)\b/i;   // tritt als sie selbst auf, zählt auch als Gast nicht
 const credCache = new Map(), castCache = new Map();
 async function personWorks(pid) {
   if (credCache.has(pid)) return credCache.get(pid);
   const c = await tmdb(`/person/${pid}/combined_credits`, { language: LANG });
   const ok = x => (x.genre_ids || []).length && !(x.genre_ids || []).some(g => NOSHOW.has(g)) && (x.title || x.name);
-  const m = new Map();
-  for (const x of c.cast || []) if (ok(x) && x.character && !SELF.test(x.character) && !(x.media_type === "tv" && (x.episode_count || 0) < 2 && (x.order ?? 0) > 20))
-    m.set(x.media_type + ":" + x.id, { k: x.media_type + ":" + x.id, type: x.media_type, id: x.id, title: x.title || x.name, poster: x.poster_path, pop: x.popularity || 0, year: (x.release_date || x.first_air_date || "").slice(0, 4), char: cleanChar(x.character), eps: x.episode_count || 0, votes: x.vote_count || 0, ord: x.order ?? 99 });
+  const m = new Map(), gast = m.gast = [];   // gast: kurze Auftritte, nur für 👣 mit Schalter
+  for (const x of c.cast || []) if (ok(x) && x.character && (SELF.test(x.character) || x.media_type === "tv" && (x.episode_count || 0) < 2 && (x.order ?? 0) > 20)) { if (!SELBST.test(x.character)) gast.push({ ...hopNode(x), eps: x.episode_count || 0, cid: [x.credit_id] }); }
+    else if (ok(x) && x.character)
+    m.set(x.media_type + ":" + x.id, { cid: [...(m.get(x.media_type + ":" + x.id)?.cid || []), x.credit_id], k: x.media_type + ":" + x.id, type: x.media_type, id: x.id, title: x.title || x.name, poster: x.poster_path, pop: x.popularity || 0, year: (x.release_date || x.first_air_date || "").slice(0, 4), char: cleanChar(x.character), eps: x.episode_count || 0, votes: x.vote_count || 0, ord: x.order ?? 99 });
   for (const x of c.crew || []) if (ok(x) && x.job === "Director") {
     const kk = x.media_type + ":" + x.id;
     if (m.has(kk)) m.get(kk).dir = true;
@@ -8971,7 +8984,7 @@ async function titleCast(k, max = 15) {
   const ck = max === 15 ? k : k + "#" + max; if (castCache.has(ck)) return castCache.get(ck);
   const [t, id] = k.split(":");
   const r = await tmdb(`/${t}/${id}/${t === "tv" ? "aggregate_credits" : "credits"}`).catch(() => ({ cast: [], crew: [] }));
-  const list = [...(r.cast || []).slice(0, max).map(x => ({ id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0, self: SELF.test(x.character || x.roles?.[0]?.character || "") })),
+  const list = [...(r.cast || []).slice(0, max).map((x, i) => { const c = x.character || x.roles?.[0]?.character || "", self = SELF.test(c); return { id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0, self, gast: self ? !SELBST.test(c) : i >= 60, eps: x.total_episode_count || 0, cid: x.roles?.map(y => y.credit_id) }; }),
     ...(r.crew || []).filter(x => x.job === "Director" || (x.jobs || []).some(j => j.job === "Director")).map(x => ({ id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0 }))];
   castCache.set(ck, list); return list;
 }
@@ -9094,7 +9107,7 @@ function hopSet(X, n) {
   const f = box.querySelector(".hopfaces"); if (f) hopFaces(f, X, n.k);
 }
 function openHop() {
-  hopRun.go++; $("#hopOut").innerHTML = ""; raiseDlg($("#hopDlg"));
+  hopRun.go++; $("#hopOut").innerHTML = ""; $("#hopGast").checked = !!state.opts.hopGast; raiseDlg($("#hopDlg"));
   const favs = Object.values(follows.persons);
   $("#hopFav").innerHTML = favs.length ? `<span class="help">Schnell wählen:</span>` + favs.map(p => `<button class="small" data-hf="${p.id}">${esc(p.name)}</button>`).join("") : "";
 }
@@ -9111,28 +9124,32 @@ $("#hopDlg").addEventListener("click", e => {
   const c = e.target.closest("[data-hc]"); if (c) { hopSet(c.dataset.hc, hopNode({ id: Number(c.dataset.id), name: c.dataset.name, img: c.dataset.img })); buzz(6); return; }
   const s = e.target.closest("[data-hs]"); if (s) { const X = s.dataset.hs, n = $("#hopSug" + X)._l?.[Number(s.dataset.i)]; if (n) hopSet(X, n); return; }
   const f = e.target.closest("[data-hf]"); if (f) { hopSet(hopSel.A ? "B" : "A", hopNode({ ...follows.persons[f.dataset.hf], type: "person" })); return; }
+  const ff = e.target.closest("[data-hopf]"); if (ff) { const i = +ff.dataset.hopf, w = $("#hopOut")._w, [a, b] = w[i].type === "person" ? [w[i], w[i + 1]] : [w[i + 1], w[i]]; pepZeig(b.k, a.name, b.title, (w.rolle[i].cid || []).filter(Boolean)); return; }
   const hp = e.target.closest("[data-hpid]"); if (hp) { openPerson(Number(hp.dataset.hpid), true); return; }
   const ht = e.target.closest("[data-htk]"); if (ht) { const [t, id] = ht.dataset.htk.split(":"); openDetail(t, Number(id)); }
 });
+$("#hopGast").addEventListener("change", e => { state.opts.hopGast = e.target.checked; saveOpts(); if ($("#hopOut").innerHTML) $("#hopGo").click(); });
 async function hopResolve(X) {
   if (hopSel[X]) return hopSel[X];
   const q = $("#hop" + X).value.trim(); if (!q) return null;
   const l = await hopFound(q), n = l.find(x => (x.name || x.title || "").toLowerCase() === q.toLowerCase()) || l[0]; if (!n) return null; hopSet(X, hopNode(n)); return hopSel[X];
 }
 // Nachbarn: Person → ihre Filme & Serien, Film/Serie → Besetzung und Regie. Weiter gesucht wird nur über die bekanntesten
-async function hopNext(n, end) {
-  if (n.type === "person") return [...(await personWorks(n.id).catch(() => new Map())).values()];
-  const c = await titleCast(n.k, end ? 60 : 15).catch(() => []), act = c.filter(p => !p.self); return (act.length ? act : c).map(hopNode);
+// Start und Ziel bringen immer die ganze Liste mit (eine Abfrage). Gastauftritte (gast) zählen nur dort und werden nie weiterverfolgt, so bleibt die Zahl der Abfragen gleich
+async function hopNext(n, end, gast) {
+  if (n.type === "person") { const m = await personWorks(n.id).catch(() => new Map()); return [...m.values(), ...(end && gast && m.gast || [])]; }
+  const c = await titleCast(n.k, end ? Infinity : 15).catch(() => []), act = c.filter(p => !p.self && !p.gast), extra = end && gast ? c.filter(p => p.gast) : [], z = g => p => ({ ...hopNode(p), eps: p.eps, cid: p.cid, g });
+  return [...(act.length || extra.length ? act : c.slice(0, 60)).map(z(0)), ...extra.map(z(1))];
 }
 // Von beiden Seiten gleichzeitig suchen, bis sich die Kreise treffen (höchstens 6 Kanten = 3 Schritte)
-async function hopFind(A, B, say = () => {}) {
+async function hopFind(A, B, say = () => {}, gast = !!state.opts.hopGast) {
   const S = [A, B].map(n => ({ seen: new Map([[n.k, { n, d: 0, from: null }]]), edge: [n], d: 0 }));
   while (S[0].d + S[1].d < 6) {
     const i = S[0].d <= S[1].d ? 0 : 1, me = S[i], ot = S[1 - i], next = []; if (!me.edge.length) return null;
-    say(me.d + ot.d); const cut = me.edge[0].type === "person" ? 30 : 25, l = [...me.edge].sort((a, b) => b.pop - a.pop).slice(0, cut), res = []; await pool(l.map((n, j) => [n, j]), 10, async ([n, j]) => { res[j] = await hopNext(n, !me.d); });
-    l.forEach((n, j) => (res[j] || []).forEach(x => { if (!me.seen.has(x.k)) { me.seen.set(x.k, { n: x, d: me.d + 1, from: n.k }); next.push(x); } })); me.d++; me.edge = next;
-    let best = null; for (const [k, a] of me.seen) { const b = ot.seen.get(k); if (b && (!best || a.d + b.d < best.d || (a.d + b.d === best.d && a.n.pop > best.pop))) best = { k, d: a.d + b.d, pop: a.n.pop }; }
-    if (best) { const walk = s => { const o = []; for (let k = best.k; k; k = s.seen.get(k).from) o.push(s.seen.get(k).n); return o; }; return [...walk(S[0]).reverse(), ...walk(S[1]).slice(1)]; }
+    say(me.d + ot.d); const cut = me.edge[0].type === "person" ? 30 : 25, l = [...me.edge].sort((a, b) => b.pop - a.pop).slice(0, cut), res = []; await pool(l.map((n, j) => [n, j]), 10, async ([n, j]) => { res[j] = await hopNext(n, !me.d, gast); });
+    l.forEach((n, j) => (res[j] || []).forEach(x => { if (!me.seen.has(x.k)) { me.seen.set(x.k, { n: x, d: me.d + 1, from: n.k }); if (!x.g) next.push(x); } })); me.d++; me.edge = next;
+    let best = null; for (const [k, a] of me.seen) { const b = ot.seen.get(k); if (!b) continue; const d = a.d + b.d, g = (a.n.g || 0) + (b.n.g || 0); if (!best || d < best.d || d === best.d && (g < best.g || g === best.g && a.n.pop > best.pop)) best = { k, d, g, pop: a.n.pop }; }
+    if (best) { const walk = s => { const o = []; for (let k = best.k; k; k = s.seen.get(k).from) o.push(s.seen.get(k).n); return o; }; const a = walk(S[0]).reverse(), b = walk(S[1]), w = [...a, ...b.slice(1)]; w.rolle = [...a.slice(1), ...b.slice(0, -1)]; return w; }   // rolle[i]: Folgen und Rollen zwischen w[i] und w[i + 1]
   }
   return null;
 }
@@ -9143,12 +9160,14 @@ $("#hopGo").addEventListener("click", async () => {
     if (!A || !B) { say("Bitte oben zwei Personen, Filme oder Serien wählen."); return; }
     if (A.k === B.k) { out.innerHTML = `<div class='hopres'>0 Schritte – das ist ${A.type === "person" ? "dieselbe Person" : "derselbe Titel"} 😄</div>`; return; }
     const path = await hopFind(A, B, d => say(d < 2 ? "Suche Verbindung … 🎬" : d < 4 ? "Nichts direkt gemeinsam – suche über Kollegen …" : "Noch weiter weg – prüfe die Kollegen der Kollegen …")); if (run !== hopRun.go) return;
-    if (!path) { out.innerHTML = "<div class='hopres'>Mehr als 3 Schritte 🌌</div><div class='help' style='text-align:center'>Die beiden bewegen sich in ganz anderen Welten.</div>"; return; }
+    if (!path) { out.innerHTML = `<div class='hopres'>Mehr als 3 Schritte 🌌</div><div class='help' style='text-align:center'>Die beiden bewegen sich in ganz anderen Welten.${state.opts.hopGast ? "" : " Oder jemand hatte nur einen Gastauftritt."}</div>`; return; }
     const steps = Math.floor((path.length - 1) / 2), last = path.length - 1;
-    out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `👣 ${steps} Schritte`}</div><div class="hopchain" style="--hd:${(last * .25 + .4).toFixed(2)}s">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
+    const folgen = i => { const a = path[i], b = path[i + 1], [x, y] = a?.type === "person" ? [a, b] : [b, a], n = path.rolle?.[i]?.eps; return y?.type === "tv" && x?.type === "person" && n ? `<button class="hopf" data-hopf="${i}">in ${plural(n, "Folge", "Folgen")} ›</button>` : ""; };
+    out._w = path; out.innerHTML = `<div class="hopres">${!steps ? "🎯 Direkt dabei!" : steps === 1 ? "🎯 1 Schritt!" : `👣 ${steps} Schritte`}</div><div class="hopchain" style="--hd:${(last * .25 + .4).toFixed(2)}s">${path.map((x, i) => { const dl = ` style="animation-delay:${i * .25}s"`, end = !i || i === last;
       if (x.type === "person") return `<div class="hp"${dl} data-hpid="${x.id}"><div class="ph" style="background-image:url('${x.img ? IMG + imgSz("w185") + esc(x.img) : ""}')">${x.img ? "" : noPic(x.id)}</div><b>${esc(x.name)}</b></div>`;
-      if (end) return `${i ? `<div class="ha"${dl}><i class="pf">↓</i></div>` : ""}<div class="hp tt"${dl} data-htk="${esc(x.k)}">${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>${hopWhat(x)}</small></div>${i ? "" : `<div class="ha"${dl}><i class="pf">↓</i></div>`}`;
-      return `<div class="ht"${dl} data-htk="${esc(x.k)}"><i class="pf">↓</i> ${x.poster ? hopPic(x) : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> <i class="pf">↓</i></div>`; }).join("")}</div>`;
+      if (end) return `${i ? `<div class="ha"${dl}><i class="pf">↓</i>${folgen(i - 1)}</div>` : ""}<div class="hp tt"${dl} data-htk="${esc(x.k)}">${hopPic(x, "w185")}<b>${esc(x.title)}</b><small>${hopWhat(x)}</small></div>${i ? "" : `<div class="ha"${dl}><i class="pf">↓</i>${folgen(0)}</div>`}`;
+      const v = folgen(i - 1), h = folgen(i), z = t => t ? `<div class="ha"${dl}>${t}</div>` : "";
+      return z(v) + `<div class="ht"${dl} data-htk="${esc(x.k)}"><i class="pf">↓</i> ${x.poster ? hopPic(x) : ""}<span>${esc(x.title)} ${x.year ? `(${esc(x.year)})` : ""}</span> <i class="pf">↓</i></div>` + z(h); }).join("")}</div>`;
   } catch (e) { if (run === hopRun.go) out.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 });
 
@@ -10856,7 +10875,7 @@ async function fillGap(d, more) {
 $("#decideDlg").addEventListener("click", e => {
   const b = e.target.closest("[data-dec]"), d = $("#decideDlg"); if (!b) { if (d.classList.contains("fan") && !d.classList.contains("zu")) { if (isRM()) dlgBack(d); else { d.classList.add("zu"); setTimeout(() => { if (d.open && d.classList.contains("zu")) dlgBack(d); }, 380); } } return; }   // daneben tippen klappt wieder ein
   d.close();
-  ({ hand: () => openHand(), zeit: () => openZeit(), col: () => openColq(), fog: () => openFog(), strm: () => openStrm(), feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
+  ({ faden: () => openFaeden(), hop: () => openHop(), kd: () => openKd(), hand: () => openHand(), zeit: () => openZeit(), col: () => openColq(), fog: () => openFog(), strm: () => openStrm(), feel: () => openFeel(), alch: () => openAlch(), rnd: openRandom, duel: openDuel, night: openNight, comp: openCompass, wheel: openWheel, explore: openExplore })[b.dataset.dec]();
 });
 
 // 🌫 Szenen-Strom: bildschirmfüllende Szenenbilder ohne Titel. Hoch = nächstes, seitlich = umsehen, halten = Titel lüften
@@ -12313,11 +12332,14 @@ async function uhrLade(k, d) {
 const uhrC = new Map();
 // 👤 In welchen Folgen war die Person dabei? (TMDB kennt das bei Gastauftritten)
 async function pepAuf(k) {
-  const ps = personState, r = ps?.roles.get(k); if (!r?.cid?.length) return; const it = ps.items.find(x => keyOf(x.type, x.id) === k), D = $("#pepDlg"), B = $("#pepB"); $("#pepT").textContent = `${ps.p.name} in „${it?.title || ""}“`; B.innerHTML = `<div class="help">Lade …</div>`; D.dataset.k = k; D.showModal();
+  const ps = personState, r = ps?.roles.get(k); if (r?.cid?.length) return pepZeig(k, ps.p.name, ps.items.find(x => keyOf(x.type, x.id) === k)?.title, r.cid, r.spielt);
+}
+async function pepZeig(k, name, titel, cid, spielt) {
+  const D = $("#pepDlg"), B = $("#pepB"); $("#pepT").textContent = `${name} in „${titel || ""}“`; B.innerHTML = `<div class="help">Lade …</div>`; D.dataset.k = k; D.showModal();
   try {
-    const L = await Promise.all(r.cid.slice(0, 4).map(c => tmdb("/credit/" + c, { language: LANG }))); if (D.dataset.k !== k) return; const E = new Map(), S = new Set();
+    const L = await Promise.all(cid.slice(0, 4).map(c => tmdb("/credit/" + c, { language: LANG }))); if (D.dataset.k !== k) return; const E = new Map(), S = new Set();
     L.forEach(x => { (x.media?.episodes || []).forEach(e => E.set(e.season_number + "." + e.episode_number, e)); (x.media?.seasons || []).forEach(s => S.add(s.season_number)); }); const l = [...E.values()].sort((a, b) => a.season_number - b.season_number || a.episode_number - b.episode_number), P = progress[k]?.eps || {};
-    B.innerHTML = l.length ? `<div class="pepl">${l.map(e => `<div>${/^\/[\w.-]+$/.test(e.still_path || "") ? `<img src="${IMG}${imgSz("w300")}${e.still_path}" alt="" loading="lazy">` : "<u></u>"}<div><b>S${e.season_number} · F${e.episode_number}${(P[e.season_number] || []).includes(e.episode_number) ? " ✓" : ""}</b><span>${esc(e.name || "")}</span><small>${e.air_date ? fmtDate(e.air_date) : ""}</small></div></div>`).join("")}</div>` : S.size ? `<div class="help">${r.spielt ? "Hauptrolle" : "Dabei"} in ${S.size === 1 ? "Staffel" : "den Staffeln"} ${[...S].filter(Boolean).sort((a, b) => a - b).join(", ")}. Einzelne Folgen nennt TMDB hier nicht.</div>` : `<div class="help">TMDB nennt hier keine einzelnen Folgen.</div>`;
+    B.innerHTML = l.length ? `<div class="pepl">${l.map(e => `<div>${/^\/[\w.-]+$/.test(e.still_path || "") ? `<img src="${IMG}${imgSz("w300")}${e.still_path}" alt="" loading="lazy">` : "<u></u>"}<div><b>S${e.season_number} · F${e.episode_number}${(P[e.season_number] || []).includes(e.episode_number) ? " ✓" : ""}</b><span>${esc(e.name || "")}</span><small>${e.air_date ? fmtDate(e.air_date) : ""}</small></div></div>`).join("")}</div>` : S.size ? `<div class="help">${spielt ? "Hauptrolle" : "Dabei"} in ${S.size === 1 ? "Staffel" : "den Staffeln"} ${[...S].filter(Boolean).sort((a, b) => a - b).join(", ")}. Einzelne Folgen nennt TMDB hier nicht.</div>` : `<div class="help">TMDB nennt hier keine einzelnen Folgen.</div>`;
   } catch (e) { B.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 $("#credBody").addEventListener("click", e => { const b = e.target.closest("button[data-epn]"); if (!b) return; e.stopPropagation(); e.preventDefault(); pepAuf(b.dataset.epn); }, true);
@@ -13563,17 +13585,23 @@ function fdPeople() {   // Person → Titel. Nebenrollen (ab Platz 11) bleiben w
   for (const k in seen) add(k, seen[k]); for (const k in watch) if (!seen[k]) add(k, watch[k], true);
   return m;
 }
-function fdPick(m) {   // Fäden mit vielen Titeln, die sich mit anderen kreuzen. Fast gleiche (drei Hobbits, dieselben drei Filme) nur einmal
+function fdReihe(all) {   // Titel → Filmreihe, ohne Abfrage: gemerkte Reihe der Sammelkarten, sonst gleicher Titelanfang („Iron Man 2“, „Der Herr der Ringe: …“)
+  const st = k => cardNorm((seen[k] || watch[k])?.title).split(/\s*[:–]\s*|\s+-\s+/)[0].replace(/\s+(\d{1,2}|[ivx]+)$/, ""), ks = [...new Set(all.flatMap(p => [...p.ks]))], co = {};
+  ks.forEach(k => { const c = cardIdx[k]?.coll || detailCache.get(k)?.belongs_to_collection?.id; if (c) co[st(k)] ||= c; }); return new Map(ks.map(k => [k, cardIdx[k]?.coll || detailCache.get(k)?.belongs_to_collection?.id || co[st(k)] || st(k)]));
+}
+function fdPick(m, alt) {   // alt: diese Leute hängen gerade, beim Mischen sollen andere kommen   // Fäden mit vielen Titeln, die sich mit anderen kreuzen. Fast gleiche (drei Hobbits, dieselben drei Filme) nur einmal
   const all = [...m.values()].filter(p => p.n >= 2).sort((a, b) => b.ks.size - a.ks.size).slice(0, 120), out = [], gem = (a, b) => [...a.ks].filter(k => b.ks.has(k)).length;
   const nah = new Map(all.map(p => [p, all.filter(q => q !== p && gem(p, q) && gem(p, q) < Math.min(p.ks.size, q.ks.size)).length]));   // wie viele andere kreuzt der Faden, ohne dass beide gleich sind?
+  const R = fdReihe(all), heim = new Map(all.map(p => { const z = {}; p.ks.forEach(k => (z[R.get(k)] = (z[R.get(k)] || 0) + 1)); return [p, Object.keys(z).filter(r => z[r] > 1 && z[r] >= p.ks.size * .34)]; })), voll = {}, wurf = new Map(all.map(p => [p, alt ? (.35 + Math.random()) * (alt.includes(p) ? .25 : 1) : 1]));   // höchstens zwei aus derselben Filmreihe
   while (out.length < FD_N) {
     let best = null, bs = 0;
     for (const p of all) {
+      if (heim.get(p).some(r => voll[r] > 1)) continue;
       if (out.includes(p) || out.some(q => gem(p, q) >= Math.min(p.ks.size, q.ks.size) * .99)) continue;
-      const da = new Set(out.flatMap(q => [...q.ks])), alt = [...p.ks].filter(k => da.has(k)).length, s = (p.ks.size - alt) + alt * 3 + (follows.persons[p.id] ? .6 : 0) + p.n * .2 + (out.length ? 0 : nah.get(p) * .8);
+      const da = new Set(out.flatMap(q => [...q.ks])), da2 = [...p.ks].filter(k => da.has(k)).length, s = wurf.get(p) * ((p.ks.size - da2) + da2 * 3 + (follows.persons[p.id] ? .6 : 0) + p.n * .2 + (out.length ? 0 : nah.get(p) * .8));
       if (s > bs) { bs = s; best = p; }
     }
-    if (!best) break; out.push(best);
+    if (!best) break; out.push(best); heim.get(best).forEach(r => (voll[r] = (voll[r] || 0) + 1));
   }
   return fdOrder(out);
 }
@@ -13639,13 +13667,14 @@ function fdHin(k) {   // Auswahl ins Bild holen: nächste Station des Fadens ode
   const o = l.reduce((a, b) => Math.abs(b.y - m) < Math.abs(a.y - m) ? b : a); if (!k && o.y > S.scrollTop + 60 && o.y < S.scrollTop + S.clientHeight - 60) return;
   S.scrollTo({ top: Math.max(0, o.y - S.clientHeight / 2), behavior: isRM() ? "auto" : "smooth" });
 }
+function fdTausch(an) { FD.tausch = an; $("#fdF").classList.toggle("tausch", an); }
 function fdWahl() {   // zwölf zum Austauschen: erst wer die übrigen Fäden kreuzt, dann wer viele Titel hat
   const L = FD.list.filter((_, i) => i !== FD.sel.p), da = new Set(L.flatMap(p => [...p.ks])), w = q => q.ks.size + 2 * [...q.ks].filter(k => da.has(k)).length;
   return [...FD.ppl.values()].filter(q => q.n >= 2 && !FD.list.includes(q)).map(q => [w(q), q]).sort((a, b) => b[0] - a[0]).slice(0, 12).map(x => x[1]);
 }
 function fdFoot() {
   const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
-  if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p>`; return; }
+  if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow"><button class="small" data-fd="misch">🔀 Andere Leute</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button></div>`; return; }
   if (s.p != null) {
     const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.zu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.zu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
     B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><div class="fdwl">${fdWahl().map((q, _, l) => `<button data-fdn="${q.id}" aria-label="${esc(q.name)}, ${plural(q.ks.size, "Titel", "Titel")}"><i ${ph(q.img)}>${q.img ? "" : esc(q.name[0])}</i><small>${esc(l.some(z => z !== q && fdLast(z) === fdLast(q)) ? q.name.split(" ")[0] : fdLast(q))}</small></button>`).join("")}</div>`
@@ -13664,7 +13693,7 @@ function fdLeer(html) {   // Mitte statt Fußzeile, und nichts Altes bleibt steh
   cancelAnimationFrame(FD.raf); FD.list = []; FD.rows = []; FD.pts = null; FD.sel = null; $("#fdDlg").classList.add("leer"); $("#fdF").innerHTML = $("#fdSeg").innerHTML = $("#fdB").innerHTML = ""; $("#fdW").style.height = ""; $("#fdW").innerHTML = `<div class="fde">${html}</div>`;
 }
 async function openFaeden() {
-  const dlg = $("#fdDlg"), run = ++FD.run; raiseDlg(dlg); fdLeer("<p id=\"fdL\">Lade …</p>"); await fdLoad(); if (!dlg.open || run !== FD.run) return; FD.ppl = fdPeople(); 
+  const dlg = $("#fdDlg"), run = ++FD.run; raiseDlg(dlg); fdTausch(false); fdLeer("<p id=\"fdL\">Lade …</p>"); await fdLoad(); if (!dlg.open || run !== FD.run) return; FD.ppl = fdPeople(); 
   const fest = (state.opts.fdIds || []).map(i => FD.ppl.get(i)).filter(Boolean); FD.list = fest.length > 1 ? fest : fdPick(FD.ppl);
   FD.zu = true; if (FD.list.length < 2 || !fdRows(true).some(o => o.m.length > 1)) { const n = Object.keys(seen).length; fdLeer(leerHTML("garn", `Noch keine Treffpunkte. ${n ? `Du hast ${plural(n, "Titel", "Titel")} als gesehen markiert.` : "Du hast noch nichts als gesehen markiert."} Sobald in zweien dieselben Leute stecken, laufen hier ihre Fäden zusammen.`, ["add", "Gesehenes nachtragen"])); return; }
   await Promise.all(FD.list.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (!dlg.open || run !== FD.run) return;
@@ -13676,9 +13705,14 @@ $("#fdDlg").addEventListener("click", async e => {
   else if (a === "zu") { FD.zu = !FD.zu; if (FD.sel?.k && !seen[FD.sel.k]) FD.sel = null; fdRender(); }
   else if (a === "nur") { FD.nur = !FD.kn; if (FD.nur && FD.sel?.k && FD.rows.find(o => o.k === FD.sel.k)?.m.length < 2) FD.sel = null; buzz(6); fdRender(); $("#fdSc").scrollTop = 0; if (FD.sel) fdHin(FD.sel.k); }
   else if (a === "aus") { FD.sel = null; fdMark(); }
+  else if (a === "tausch") { fdTausch(!FD.tausch); fdFoot(); buzz(6); }
+  else if (a === "misch") {
+    const v0 = L; let l = null; for (let i = 0; i < 8 && !l; i++) { const n = FD.list = fdPick(FD.ppl, v0); if (n.length > 1 && n.some(p => !v0.includes(p)) && fdRows(true).some(o => o.m.length > 1)) l = n; } FD.list = l || v0; fdTausch(false); buzz(6); if (!l) { toast("Mehr passende Leute gibt es noch nicht. Mit jedem gesehenen Titel werden es mehr."); return; }
+    const run = ++FD.run; await Promise.all(l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (run !== FD.run) return; state.opts.fdIds = l.map(x => x.id); saveOpts(); FD.sel = null; fdRender(); $("#fdSc").scrollTop = 0; }
   else if (a === "popen") openPerson(L[FD.sel.p].id, true); else if (a === "topen") { const [t, id] = FD.sel.k.split(":"); openDetail(t, Number(id)); }
   else if (a === "wahl") { const s = FD.sel; s.wahl = true; fdFoot(); Promise.all(fdWahl().map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })).then(() => { if (FD.sel === s && s.wahl) fdFoot(); }); }
   else if ((v = q("fdn"))) { const p = FD.ppl.get(Number(v)); p.img ??= await fdFace(p.id).catch(() => ""); const l = [...L]; l[FD.sel.p] = p; FD.list = fdOrder(l); state.opts.fdIds = FD.list.map(x => x.id); saveOpts(); FD.sel = { p: FD.list.indexOf(p) }; fdRender(); }
+  else if ((v = q("fdp")) != null && FD.tausch) { fdTausch(false); FD.sel = { p: +v }; buzz(6); fdMark(); fdHin(); $('#fdB [data-fd="wahl"]').click(); }
   else if ((v = q("fdp")) != null) { FD.sel = FD.sel?.p === +v ? null : { p: +v }; buzz(6); fdMark(); if (FD.sel) fdHin(); }
   else if ((v = q("fdk"))) { FD.sel = FD.sel?.k === v ? null : { k: v }; buzz(6); fdMark(); }
 });
@@ -16120,7 +16154,7 @@ function fadenWeg(k) { const z = store.get("sb_faden", null); if (z && z.k === k
 setTimeout(fadenLos, 3200); document.addEventListener("visibilitychange", () => { if (!document.hidden) fadenLos(); });
 // ===== v4.29: 🖋 Unsichtbare Handschrift =====
 // Kamera, Musik, Drehbuch, Schnitt deiner gesehenen Titel. crewIdx: Titel → [Id, Name, Fach, Foto], höchstens 400 Titel, älter als 150 Tage wird neu geholt.
-const HAND = [["c", "🎥", "Kamera", ["Director of Photography", "Cinematography"]], ["m", "🎼", "Musik", ["Original Music Composer", "Music"]], ["w", "✍️", "Buch", ["Screenplay", "Writer", "Story", "Teleplay", "Series Composition"]], ["e", "✂️", "Schnitt", ["Editor"]]], HD = { run: 0, f: "c", rows: null };
+const HAND = [["c", "🎥", "Kamera", ["Director of Photography", "Cinematography"]], ["m", "🎼", "Musik", ["Original Music Composer", "Music"]], ["w", "✍️", "Drehbuch", ["Screenplay", "Writer", "Story", "Teleplay", "Series Composition"]], ["e", "✂️", "Schnitt", ["Editor"]]], HD = { run: 0, f: "c", rows: null };
 const crewIdx = store.get("sb_crewidx", {});
 async function titleCrew(k) {
   const c = crewIdx[k]; if (c && Date.now() - c.t < 150 * 864e5) return c.l; const [t, id] = k.split(":"), r = await tmdb(`/${t}/${id}/${t === "tv" ? "aggregate_credits" : "credits"}`), l = [];
@@ -16139,10 +16173,19 @@ async function openHand() {
 }
 const handSay = (n, all) => { const e = $("#handBody"); if (!HD.rows) e.innerHTML = `<div class="help">Lese die Abspänne … ${n}/${all}</div>`; };
 function handRender(neu) {
-  const all = HD.rows, cnt = f => all.filter(o => o.f === f && o.ts.length >= 3).length; $("#handSeg").innerHTML = HAND.map(([f, i, n]) => `<button class="small${HD.f === f ? " on" : ""}" data-hf="${f}">${i} ${n}</button>`).join(""); if (!all) { $("#handBody").innerHTML = `<div class="help">Lese die Abspänne …</div>`; return; }
+  const all = HD.rows, cnt = f => all.filter(o => o.f === f && o.ts.length >= 3).length; $("#handSeg").innerHTML = HAND.map(([f, i, n]) => `<button class="small${HD.f === f ? " on" : ""}" data-hf="${f}">${i}<br>${n}</button>`).join(""); if (!all) { $("#handBody").innerHTML = `<div class="help">Lese die Abspänne …</div>`; return; }
   const few = !cnt(HD.f), l = all.filter(o => o.f === HD.f && o.ts.length >= (few ? 2 : 3)).slice(0, 30), nm = HAND.find(x => x[0] === HD.f)[2];
-  $("#handBody").innerHTML = (l.length ? `${few ? `<div class="help">Noch niemand mit drei deiner Titel, hier alle mit zwei:</div>` : ""}${l.map((o, i) => `<div class="hand${neu && fxOn("draw") && i < 8 ? " neu" : ""}" style="--i:${i}"><button class="hph" data-hpid="${o.id}" aria-label="${esc(o.name)}"${o.img ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(o.img)}')"` : ""}>${o.img ? "" : noPic(o.id)}</button><button class="hnm" data-hpid="${o.id}"><b>${esc(o.name)}</b><small>${nm} bei <b style="font:inherit;color:var(--text)">${o.ts.length}</b> deiner Titel${o.r ? ` · Ø ${fmt1(o.sum / o.r)} ★` : ""}</small></button><div class="hpo">${o.ts.slice(0, 12).map(s => `<button data-htk="${esc(keyOf(s.type, s.id))}" title="${esc(s.title || "")}" aria-label="${esc(s.title || "Titel")}"${s.poster ? ` style="background-image:url('${IMG}${imgSz("w92")}${esc(s.poster)}')"` : ""}>${s.poster ? "" : "🎬"}</button>`).join("")}</div></div>`).join("")}` : `<div class="help">Bei ${nm} taucht noch niemand mehrfach auf.</div>`)
+  $("#handBody").innerHTML = (l.length ? `${few ? `<div class="help">Noch niemand mit drei deiner Titel, hier alle mit zwei:</div>` : ""}${l.map((o, i) => `<div class="hand${neu && fxOn("draw") ? " neu" : ""}"${o.img ? ` data-b="${IMG}${imgSz("w185")}${esc(o.img)}"` : ""}><button class="hph" data-hpid="${o.id}" aria-label="${esc(o.name)}"${o.img ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(o.img)}')"` : ""}>${o.img ? "" : noPic(o.id)}</button><button class="hnm" data-hpid="${o.id}"><b>${esc(o.name)}</b><small>${nm} bei <b style="font:inherit;color:var(--text)">${o.ts.length}</b> deiner Titel${o.r ? ` · Ø ${fmt1(o.sum / o.r)} ★` : ""}</small></button><div class="hpo">${o.ts.slice(0, 12).map(s => `<button data-htk="${esc(keyOf(s.type, s.id))}" title="${esc(s.title || "")}" aria-label="${esc(s.title || "Titel")}"${s.poster ? ` style="background-image:url('${IMG}${imgSz("w92")}${esc(s.poster)}')"` : ""}>${s.poster ? "" : "🎬"}</button>`).join("")}</div></div>`).join("")}` : `<div class="help">Bei ${nm} taucht noch niemand mehrfach auf.</div>`)
     + (HD.bad ? `<div class="help">${plural(HD.bad, "Titel ließ", "Titel ließen")} sich nicht laden. Beim nächsten Öffnen versuche ich es wieder.</div>` : "") + (Object.keys(seen).length > 400 ? `<div class="help">Gerechnet mit deinen 400 am besten bewerteten Titeln.</div>` : "");
+  handSchreib();
+}
+// Der Name wird erst geschrieben, wenn seine Karte zu sehen ist: Fenster fertig aufgegangen, Zeile im Bild, Foto geladen (höchstens 1,5 Sekunden warten)
+let handIO = null;
+async function handSchreib() {
+  handIO?.disconnect(); const l = document.querySelectorAll("#handBody .hand.neu"), d = $("#handDlg"), warte = t => new Promise(r => setTimeout(r, t)); if (!l.length) return; const io = handIO = new IntersectionObserver(a => {
+    a.filter(x => x.isIntersecting).forEach((x, i) => { const z = x.target; io.unobserve(z); const im = new Image(); im.src = z.dataset.b || ""; Promise.race([z.dataset.b ? im.decode().catch(() => {}) : 0, warte(1500)]).then(() => { z.style.setProperty("--i", i); z.classList.add("da"); }); });
+  }, { threshold: .5 });
+  await Promise.race([Promise.allSettled(d.getAnimations().map(a => a.finished)), warte(700)]); if (handIO === io) l.forEach(z => io.observe(z));
 }
 $("#handDlg").addEventListener("click", e => {
   const f = e.target.closest("[data-hf]"); if (f) { HD.f = f.dataset.hf; handRender(true); return; } const p = e.target.closest("[data-hpid]"); if (p) { openPerson(Number(p.dataset.hpid), true); return; }
@@ -16952,6 +16995,10 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.65": ["🎭 Wie viele Schritte: neuer Schalter „Gastauftritte mitzählen“. „in 1 Folge“ antippen zeigt, in welcher",
+           "🎲 Unter dem Würfel: Filmfäden, Schritte und „Kennst du das?“",
+           "🧵 Filmfäden: „🔀 Andere Leute“ mischt neu, „⇄ Person austauschen“ wählt gezielt",
+           "🖋 Unsichtbare Handschrift: Der Name wird erst geschrieben, wenn die Karte da ist"],
   "4.64": ["🔖 Gemerkte Filter: 1× grün, 2× rot (ohne das), 3× aus. Was du sonst gewählt hast, bleibt an",
            "↔ Kategorie lange drücken: nach links, nach rechts oder alle neu ordnen",
            "🎞 Titel-Fenster: „Ähnliche Titel“ klappt wieder zu, die Seite dahinter steht still",
@@ -18020,7 +18067,7 @@ function allAtGlanceHTML() {
       R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber"),
       R("⏸ Serie ruht · ⏱ Aufholplan", "in „Weiterschauen“ lange drücken. Wie viel bis zur nächsten Staffel offen ist, steht über dem Fortschritt", "disc"),
       R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen"),
-      R("❓ Kennst du das?", "Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd"),
+      R("❓ Kennst du das?", "🎲 oben oder Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd"),
       R("☑ Mehrere Titel bearbeiten", "Merkliste oder Gesehen: Titel lange drücken → Mehrere auswählen, unten Aktion wählen", "watch"),
       R("📅 Gesehen-Datum ändern", "Titel-Fenster → „gesehen am … ✎“ bei den Sternen"),
       R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen"),
@@ -18050,8 +18097,8 @@ function allAtGlanceHTML() {
       R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen"),
       R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
       R("🕸 Personen-Netz", "Reiter 👤", "net"),
-      R("🪢 Filmfäden", "Statistik → unter dem Titel-Universum · Reiter 👤", "faden"),
-      R("👣 Wie viele Schritte", "Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt", "hop"),
+      R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤", "faden"),
+      R("👣 Wie viele Schritte", "🎲 oben oder Reiter 👤 – zwei Personen, Filme oder Serien, auch gemischt, auf Wunsch mit Gastauftritten", "hop"),
       R("🔀 Türen im Entdeckungspfad", "🧵 Entdeckungspfad – unter der goldenen Spur · an/aus: ⚙ → 🧪 Extras → 🧫 Experimente", "exp"),
       R("🔗 Social Media", "unter IMDb und TMDB aufklappen; lange drücken kopiert den Namen"),
       R("📤 Decks weitergeben", "🃏 → 🗂 Decks → eigenes Deck → 📤 · einlesen: 📥 im Regal oder ⚙ → Daten · Kategorien: „+ Kategorie“", "dx"),
@@ -18063,7 +18110,7 @@ function allAtGlanceHTML() {
       R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Lampen antippen, Gelenklampe ziehen, Pflanze wächst mit deinen gesehenen Titeln, Hai, Wetter, Fernseher mit Merkliste (gedrückt halten öffnet), Begleiter unterwegs, 🧊 Würfelkatze (auf den Boden tippen lockt sie an)", "raum"))}
     ${G("📊 Auswertungen",
       R("🌌 Titel-Universum", "Statistik → Universum", "uni"),
-      R("🖋 Unsichtbare Handschrift", "🎲 oben oder Statistik – Kamera, Musik, Buch und Schnitt hinter deinen Titeln", "hand"),
+      R("🖋 Unsichtbare Handschrift", "🎲 oben oder Statistik – Kamera, Musik, Drehbuch und Schnitt hinter deinen Titeln", "hand"),
       R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale"),
       R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti"))}
     ${G("🔔 Hinweise &amp; Dienste",
