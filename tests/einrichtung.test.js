@@ -14,7 +14,7 @@ const { start, check, finish, OUT } = require('./lib');
   await p.click('[data-einw="serie"]'); await p.click('[data-einw="leute"]'); await w(300); await shot('1');
   check('nichts ragt heraus', await ev(() => $('#mdDlg').scrollWidth <= $('#mdDlg').clientWidth + 1));
   await ev(() => { state.opts.notify.ep = false; });
-  await p.click('[data-ein="weiter"]'); await p.click('[data-md="easy"]'); await w(200);
+  await p.click('[data-ein="weiter"]'); await p.click('[data-md="easy"]'); await w(200); await p.click('[data-einz="wort"]'); await w(200);
   check('noch nichts verstellt vor der letzten Frage', await ev(() => appMode() === 'normal'));
   await p.click('[data-eins="clean"]'); await w(900); await shot('4');
   const x = await ev(() => ({ who: state.opts.btns.who, solar: state.opts.btns.solar, fran: state.opts.btns.fran, feel: state.opts.expFeel, st: fxStyle(), ep: state.opts.notify.ep, los: [...document.querySelectorAll('[data-einl]')].length }));
@@ -25,7 +25,7 @@ const { start, check, finish, OUT } = require('./lib');
   await zu();
   const vor = await ev(() => JSON.stringify(suFlat()));
   await ev(() => einAuf()); await w(300);
-  for (let i = 0; i < 3; i++) { await p.click('[data-ein="skip"]'); await w(300); }
+  for (let i = 0; i < 4; i++) { await p.click('[data-ein="skip"]'); await w(300); }
   check('alles übersprungen: nichts geändert', await ev(v => JSON.stringify(suFlat()) === v, vor));
   await p.click('[data-ein="import"]'); await w(1200);
   check('Import wird angeboten', await ev(() => $('#settings').open && $('#secImport').open));

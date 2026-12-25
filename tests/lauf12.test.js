@@ -51,7 +51,7 @@ const { start, check, finish, fresh, OUT } = require('./lib');
     const L = await ev(async () => { state.opts.gladeArt = 'mix'; const o = []; for (let i = 0; i < 4; i++) { openGlade(); o.push(GL.gang ? 'v' : 'l'); $('#gladeDlg').close(); await new Promise(r => setTimeout(r, 150)); } return o.join(''); }); check('🎞 abwechselnd', L === 'vlvl' || L === 'lvlv', L);
     await ev(() => openGlade('tag')); await w(300); check('🌲 Lichtung geht weiter', await ev(() => !!GL.draw && !GL.gang && getComputedStyle($('#gladeCv')).display !== 'none')); await shut(); await w(200);
     await p.route('**/gang.*', r => r.abort()); await fresh(p); await ev(() => openGlade('gang')); await w(600); check('🎞 ohne Dateien kommt die Lichtung', await ev(() => !!GL.draw && !GL.gang)); await p.unroute('**/gang.*'); await shut(); await w(200);
-    await ev(() => { state.opts.gladeArt = 'gang'; saveOpts(); openSettings('#secLook'); }); await w(700); check('🎞 Auswahl steht richtig', await ev(() => $('#optGladeArt').value === 'gang' && $('#settings').scrollWidth <= $('#settings').clientWidth + 1)); await ev(() => $('#optGladeArt').scrollIntoView({ block: 'center' })); await shot('l12-einstellung');
+    await ev(() => { state.opts.gladeArt = 'gang'; saveOpts(); openSettings('#secStart'); }); await w(700); check('🎞 Auswahl steht richtig', await ev(() => $('#optGladeArt').value === 'gang' && $('#settings').scrollWidth <= $('#settings').clientWidth + 1)); await ev(() => $('#optGladeArt').scrollIntoView({ block: 'center' })); await shot('l12-einstellung');
   });
   await browser.close(); finish(errors);
 })();

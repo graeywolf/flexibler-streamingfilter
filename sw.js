@@ -33,7 +33,7 @@ let hgAktiv = null;
 const hgLauf = probe => hgAktiv ||= hgPruef(probe).finally(() => { hgAktiv = null; });
 async function hgPruef(probe) {
   const o = await hgKv("su_hg"); if (!o?.key) return { aus: true };
-  if (!probe && (await self.clients.matchAll({ type: "window" })).some(c => c.visibilityState === "visible" && !c.url.includes("/beta/"))) return {};   // die offene App prüft selbst
+  if (!probe && (await self.clients.matchAll({ type: "window", includeUncontrolled: true })).some(c => c.visibilityState === "visible" && !c.url.includes("/beta/"))) return {};   // die offene App prüft selbst
   const S = await hgKv("su_hgs") || {}, gem = S.gem || {}, v4 = o.key.startsWith("eyJ"); let gut = 0, neu = 0, stop = false;
   const hol = async (pfad, p = {}) => { const u = new URL("https://api.themoviedb.org/3" + pfad); for (const k in p) u.searchParams.set(k, p[k]); if (!v4) u.searchParams.set("api_key", o.key); const r = await fetch(u, { headers: v4 ? { Authorization: "Bearer " + o.key } : {}, signal: AbortSignal.timeout?.(20000) }); if (r.status === 401 || r.status === 429) stop = true; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
   const heute = new Date().toLocaleDateString("sv"), ab = o.l.length > 60 ? (S.ab || 0) % o.l.length : 0, l = [...o.l.slice(ab), ...o.l.slice(0, ab)].slice(0, 60);   // höchstens 60 Serien je Lauf, der Rest beim nächsten Mal

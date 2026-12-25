@@ -36,7 +36,7 @@ const { start, check, finish, OUT } = require('./lib'); const path = require('pa
   check('Sprechblasen links und rechts ganz im Bild', luft >= 4, luft + ' px Luft');
   await page.evaluate(() => openDetail('movie', 603)); await w(1500); await page.evaluate(() => petGeh('kratz')); await w(1500);
   check('auch über Fenstern sichtbar', await page.evaluate(() => { const r = $('.petgeh').getBoundingClientRect(); return !!document.elementFromPoint(Math.max(8, Math.min(innerWidth - 8, r.left + r.width / 2)), r.bottom - 20)?.closest('.petgeh'); }));
-  await page.evaluate(() => { $('.petgeh')?.remove(); $('#detail').close(); openSettings('#secLook'); }); await w(700);
+  await page.evaluate(() => { $('.petgeh')?.remove(); $('#detail').close(); openSettings('#secAnim'); }); await w(700);
   await page.evaluate(() => { const b = $('#fxSub [data-petw="5"]'); b.scrollIntoView({ block: 'center' }); b.click(); });
   check('⚙: Häufigkeit einstellbar', await page.evaluate(() => petwN() === 5 && $('#fxSub [data-petw="5"]').classList.contains('on'))); await shot('einstellung');
   const stil = await page.evaluate(() => { setFxStyle('clean'); ['gtitel', 'gleiste', 'petgeht'].forEach(n => delete state.opts['fx_' + n]); delete state.opts.lab7; saveOpts(); return fxStyle(); }); await page.reload(); await w(1500);

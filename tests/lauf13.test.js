@@ -8,7 +8,7 @@ const { start, check, finish, OUT } = require('./lib');
   const part = async (n, f) => { try { await f(); } catch (e) { check(n + ': Ablauf', false, e.message.split('\n')[0]); } await shut(); await w(400); };
   const kid = v => ev(v => { state.opts.kid = v; applyMotion(); }, v);
   await part('🎛', async () => {
-    await ev(() => openSettings('#secLook')); await w(700); const st = () => ev(() => [fxStyle(), document.querySelector('[data-fxst].on')?.dataset.fxst].join());
+    await ev(() => openSettings('#secAnim')); await w(700); const st = () => ev(() => [fxStyle(), document.querySelector('[data-fxst].on')?.dataset.fxst].join());
     check('🎛 Neu installiert = Verspielt', await st() === 'play,play'); check('🎛 „Eigene“ noch gesperrt', await ev(() => document.querySelector('[data-fxst="mine"]').disabled));
     await p.locator('#fxSub .fxst').first().scrollIntoViewIfNeeded(); await shot('l13-stil'); await p.click('[data-fxst="clean"]'); check('🎛 Clean', await st() === 'clean,clean' && await ev(() => !fx('confetti') && !fx('eyes') && fx('fenster') && fx('sw') && state.opts.kid === 'off'));
     await ev(() => { const c = document.querySelector('#fxSub [data-fx="confetti"]'); c.checked = true; c.dispatchEvent(new Event('change', { bubbles: true })); }); check('🎛 Schalter ändern = Eigene', await st() === 'mine,mine');

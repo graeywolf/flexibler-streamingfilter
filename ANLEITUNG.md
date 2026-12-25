@@ -57,7 +57,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 👁 im Schnell-Merken-Fenster | Schon geschaut: kommt zu Gesehen statt auf die Merkliste. In der Prüfliste je Zeile ☆ oder 👁 umschalten |
 | „Alles gesehen?“ | Beim Markieren einer Serie als gesehen: alle erschienenen Folgen abhaken (zählen nicht im Tagebuch als heute geschaut). Abschaltbar: ⚙ → 👁 Gesehen & Fortschritt |
 | 🔍 neben Alle/Filme/Serien | In Merkliste und Gesehen: sucht nur in dieser Liste |
-| 🔧 | Bearbeiten: Titel antippen = auswählen, auch mehrere. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. Das kleine 👁 bzw. ☆ am Titel wirkt sofort. Nochmal 🔧 = fertig |
+| ✕ | Neben der Suche: Suche löschen. Mehrere Titel bearbeiten: Titel lange drücken → ☑ Mehrere auswählen, weitere antippen. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. ✕ unten beendet die Auswahl |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
 | 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt Titel links und die Leiste rechts |
 | 🎵 Soundtrack | Im Titel-Fenster aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
