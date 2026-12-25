@@ -5,6 +5,20 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.63 – Titel-Fenster mit Reitern, Raum und Filmfäden
+- **🎞 Titel-Fenster:** vier Reiter unter den Diensten: 🧭 Entdecken, 📚 Reihe (bei Serien 📺 Staffeln), 🏷 Inhalt, ℹ️ Mehr. Der zuletzt gewählte Reiter bleibt gemerkt, laufende Serien öffnen bei Staffeln.
+- **🧵 Filmfäden** (Statistik): sechs deiner Leute als farbige Fäden durch deine Titel, nach Filmjahr oder deinem Weg.
+- **🌌 Titel-Universum, 🎯 Ensemble-Radar, 🪐 Serien-Galaxie:** neu gestaltet, Regie zählt mit, alles passt ins Bild.
+- **🛋 Raum:** Begleiter laufen und drehen sich, 🎲 Würfelkatze, 🎮 Spielkonsole, der Raum wächst mit (Schalter „Alles zeigen“).
+- **🏆 Erfolge** in fünf Stufen. Nur angesehene leere Fenster zählen nicht mehr.
+- **🗂 Decks weitergeben:** über das Teilen-Menü oder als Datei, einlesen mit Vorschau.
+- **⚔️ Duell und Rad:** „1 von 2 Titeln gemerkt“ und „Mit Vorschlägen auffüllen“.
+- **Leere Listen** überall mit Bild, Satz und Knopf. **👀 Umschauen** startet mit gefüllter Beispiel-Welt.
+- **⚙ Dienste:** eigene stehen oben. „nur meine Dienste“ heißt überall gleich. Studio-Logos behalten ihre Farben.
+- **🔋 Akku:** Sammelkarten und Universum rechnen deutlich weniger.
+- **Behoben:** viele kleine Fehler, zum Beispiel verdeckte Bewertungen, abgeschnittene Planeten und falsch getrennte Wörter.
+- **README** neu, mit bewegten Bildern. Interaktive Anleitung kennt die Reiter.
+
 ## v4.62 – Aufgeräumt nach der Design-Prüfung
 - **✕ Listen-Suche:** Neben der Suche in Merkliste und Gesehen steht ein ✕ statt 🔧. Mehrere Titel bearbeiten: Titel lange drücken → „☑ Mehrere auswählen“.
 - **👋 Fragen:** neuer Schritt „Emojis oder Wörter?“. „Schnell etwas finden“ und „Merken und bewerten“ wirken jetzt auch. Am Ende: Übersicht, ↶ Zurücknehmen und langes Drücken zum Üben.
