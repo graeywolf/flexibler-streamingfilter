@@ -1255,6 +1255,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #fdQ { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdWL { max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain; margin-top: 4px; } #fdWL h4 { margin: 10px 0 0; font-size: 13px; } #fdWL h4 small { color: var(--muted); font-weight: 400; } #fdWL > .small { margin: 9px auto 2px; display: block; } #fdWL .fdwl i { content-visibility: auto; }
   #fdR { width: 100%; margin-top: 9px; box-sizing: border-box; } #fdRL { max-height: 42dvh; overflow-y: auto; overscroll-behavior: contain; } #fdRL h4 { margin: 11px 0 6px; font-size: 13px; } .fdbs { display: flex; flex-wrap: wrap; gap: 7px; } #fdRL > .fdbs:first-child { margin-top: 10px; } .fde .fdbs { justify-content: center; margin-top: 6px; } .fdbs > button, .fdbs > span { border: 1px solid var(--line); background: #1f2532; border-radius: 99px; font-size: 14px; } .fdbs > button, .fdbs > span > button { padding: 8px 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .fdbs > span { display: flex; max-width: 100%; } .fdbs > span > button { border: 0; background: none; } .fdbs > span > button:last-child { flex: none; padding: 8px 13px 8px 4px; color: var(--muted); }
   @media (max-width: 400px) { .fdseg { gap: 5px; } .fdseg button { padding: 7px 10px; font-size: 13.5px; } }
+  .fda { position: absolute; z-index: 2; width: 23px; height: 23px; padding: 0; margin: -47px 0 0; border: 1px solid #0d0f14; border-radius: 50%; background: #2c3446; color: #97a2b8; display: grid; place-items: center; min-height: 0; } .fdr.kn .fda { margin-top: -51px; } .fda::before { content: ""; position: absolute; inset: -11px -4px -4px -11px; } .fda svg { position: static; width: 15px; height: 15px; } .fda path { stroke: currentColor; stroke-width: 2; } .fda circle { fill: currentColor; } .fda.on { background: #eef3fb; color: #12263a; } .fda.neu svg { animation: fdauf .45s ease-out; } @keyframes fdauf { 0% { transform: scaleY(.1); } 60% { transform: scaleY(1.25); } } .rm .fda.neu svg { animation: none; }
   .fdwas { display: grid; gap: 6px; margin-top: 9px; } .fdwas button { text-align: left; border: 1px solid var(--line); background: #1f2532; border-radius: 12px; padding: 8px 12px; } .fdwas button.on { color: var(--text); font-weight: inherit; border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .fdwas b { font-size: 14px; } .fdwas small { display: block; color: var(--muted); }
   /* v4.67 Zeitstrahl: alles zeigen, Lücken, Maßstab */
   #ztI { min-height: 36px; min-width: 40px; padding: 0 10px; } #ztI.on { background: var(--accent); color: #06121c; } #ztInf { position: absolute; left: 0; right: 0; z-index: 5; box-shadow: 0 14px 40px #000c; border: 1px solid #2c3446; max-height: 70%; overflow-y: auto; margin: 0 12px 10px; padding: 12px 14px 2px; border-radius: 14px; background: #171b25; font-size: 13.5px; line-height: 1.45; } #ztInf p { margin: 2px 0 10px; color: #b8c0d0; } #ztInf a { color: var(--accent); }
@@ -13813,6 +13814,14 @@ function fdRows(alle) {
 }
 const fdLast = p => (p.name.match(/(?<!\S)(?:(?:de|van|von|der|den|del|di|la|le|bin)\s+)*\S+(?:\s+(?:Jr\.|Sr\.|II|III))?$/i) || [p.name])[0];   // „De Niro“, „Downey Jr.“
 function fdStars(n) { return n ? "★".repeat(Math.round(n)) : ""; }
+const fdAuge = auf => `<svg viewBox="0 0 24 24" aria-hidden="true">${auf ? `<path d="M2 12C5 6.500 8.500 5 12 5s7 1.500 10 7c-3 5.500-6.500 7-10 7s-7-1.500-10-7z"/><circle cx="12" cy="12" r="3.600"/>` : `<path d="M2 9c3 5 6.500 6.500 10 6.500S19 14 22 9M5 13.500l-2 3M9.500 15.400l-1 3.600M14.500 15.400l1 3.600M19 13.500l2 3" stroke-linecap="round"/>`}</svg>`;
+function fdGesehen(k) {   // 👁 am Poster: gesehen an/aus. Der Titel bleibt im Bild, auch wenn er zur gewählten Auswahl nicht mehr passt
+  const o = FD.rows.find(x => x.k === k); if (!o) return; const [type, id] = k.split(":"), t = o.t, w0 = watch[k], neu = () => { FD.auge = k; fdRender(true); FD.auge = null; };
+  FD.ext ||= new Map(); if (!FD.ext.has(k)) FD.ext.set(k, { t: record(t), ids: new Set() }); o.m.forEach(i => { FD.list[i].ks.add(k); FD.ext.get(k).ids.add(FD.list[i].id); }); buzz(10);
+  if (seen[k]) { unsee(k, "Nicht mehr als gesehen markiert", neu); updateCounts(); neu(); return; }
+  markSeenQuick({ type, id: +id, title: t.title, year: t.year, poster: t.poster }, null, true); const put = () => { saveSeen(); saveWatch(); updateCounts(); neu(); }; put();
+  toastUndo(`👁 „${t.title}“ gesehen, ohne Datum`, () => { delete seen[k]; if (w0) watch[k] = w0; put(); });
+}
 function fdRender(ani) {
   const alt = new Map(FD.rows.map(o => [o.k, o])), altP = FD.pts, L = FD.list, rows = FD.rows = fdRows(), col = i => FD_COL[i];
   $("#fdSeg").innerHTML = `<button data-fd="jahr" class="${FD.ord === "jahr" ? "on" : ""}">🎬 Filmjahr</button><button data-fd="weg" class="${FD.ord === "weg" ? "on" : ""}">👁 Mein Weg</button><button data-fd="titel" class="r${FD.was === "seen" || FD.was === "reihe" ? "" : " on"}" data-help="Welche Titel an den Fäden hängen">${FD_WAS[FD.was][0]} ▾</button>`; $("#fdDlg h2").textContent = FD.bsp ? `${FD.bsp.e} ${FD.bsp.n}` : "🪢 Filmfäden";
@@ -13821,7 +13830,7 @@ function fdRender(ani) {
   FD.pts = L.map((_, i) => rows.map(o => [o.fx[i], o.y]));
   const W = $("#fdW"); W.style.height = FD.h + "px";
   W.innerHTML = `<svg aria-hidden="true">${L.map((_, i) => `<g style="--c:${col(i)}" data-g="${i}"></g>`).join("")}</svg>` + rows.map(o => `${o.sec ? `<div class="fdsec" style="top:${o.y - 66}px">${o.sec}</div>` : ""}<div class="fdr${o.zu ? " zu" : ""}${o.m.length > 1 ? " kn" : ""}${o.m.length > 2 ? " k" : ""}" data-k="${o.k}" style="transform:translateY(${o.y}px)">
-    <span class="fdl" style="left:${o.x + 34}px;width:${Math.max(0, 208 - o.x)}px"></span><button class="fdp" data-fdk="${o.k}" aria-label="${esc(o.t.title)}" style="left:${o.x}px;--b:linear-gradient(90deg,${o.m.map((i, j) => `${col(i)} ${j / o.m.length * 100}% ${(j + 1) / o.m.length * 100}%`).join(",")})"><i ${ph(o.t.poster, imgSz("w154"))}></i></button>
+    <span class="fdl" style="left:${o.x + 34}px;width:${Math.max(0, 208 - o.x)}px"></span><button class="fdp" data-fdk="${o.k}" aria-label="${esc(o.t.title)}" style="left:${o.x}px;--b:linear-gradient(90deg,${o.m.map((i, j) => `${col(i)} ${j / o.m.length * 100}% ${(j + 1) / o.m.length * 100}%`).join(",")})"><i ${ph(o.t.poster, imgSz("w154"))}></i></button><button class="fda${o.neu ? "" : " on"}${FD.auge === o.k ? " neu" : ""}" data-fda="${o.k}" aria-pressed="${!o.neu}" aria-label="${esc(o.t.title)}: ${o.neu ? "noch nicht gesehen" : "gesehen"}" data-help="Auge: offen heißt gesehen. Antippen wechselt" style="left:${Math.max(2, o.x - (o.m.length > 1 ? 40 : 37))}px">${fdAuge(!o.neu)}</button>
     <button class="fdt" data-fdk="${o.k}"><b>${esc(o.t.title)}</b><small>${esc(FD.ord === "weg" && o.wann ? "am " + o.wann : o.t.year || "")}${o.zu ? " · gemerkt" : o.neu ? (o.bei ? " · " + esc(o.bei) : "") : o.t.rating ? ` · <s>${fdStars(o.t.rating)}</s>` : ""}</small><small class="w">${o.m.slice(0, 2).map(i => `<em style="color:${col(i)}">${esc(fdLast(L[i]))}</em>`).join(" · ")}${o.m.length > 2 ? ` +${o.m.length - 2}` : ""}</small></button></div>`).join("") + (rows.length ? "" : `<div class="fde"><p>Ohne Gemerkte gibt es hier keinen Treffpunkt.</p></div>`);
   cancelAnimationFrame(FD.raf); fdMark();
   if (!ani || isRM() || !altP) { fdDraw(FD.pts); return; }
@@ -13877,7 +13886,7 @@ function fdUm(p) {   // Leute rund um eine Person: wer sie trifft, möglichst au
 function fdFoot() {
   const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
   if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow">${FD.bsp ? `<button class="small on" data-fd="heim">← Meine Fäden</button>` : ""}<button class="small" data-fd="misch">🔀 Andere Leute</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button><button class="small" data-fd="bsp">🎬 Beispiele</button><button class="small" data-fd="merk" aria-label="Bild merken" data-help="📌 Dieses Bild merken">📌${FD.bsp ? "" : " Bild merken"}</button></div>`; return; }
-  if (s.titel) { B.innerHTML = `<div class="fdh"><div><b>Welche Titel hängen an den Fäden?</b></div>${x}</div><div class="fdwas">${(FD.bsp ? ["reihe", "watch", "dienst", "alle"] : ["seen", "watch", "dienst", "alle"]).map(k => `<button data-fdwas="${k}" class="${FD.was === k ? "on" : ""}"><b>${FD_WAS[k][0]}</b><small>${FD_WAS[k][FD.bsp ? 2 : 1]}</small></button>`).join("")}</div>`; return; }
+  if (s.titel) { B.innerHTML = `<div class="fdh"><div><b>Welche Titel hängen an den Fäden?</b></div>${x}</div><div class="fdwas">${(FD.bsp ? ["reihe", "watch", "dienst", "kino", "alle"] : ["seen", "watch", "dienst", "kino", "alle"]).map(k => `<button data-fdwas="${k}" class="${FD.was === k ? "on" : ""}"><b>${FD_WAS[k][0]}</b><small>${FD_WAS[k][FD.bsp ? 2 : 1]}</small></button>`).join("")}</div>`; return; }
   if (s.bsp) { B.innerHTML = `<div class="fdh"><div><b>Beispiele und gemerkte Bilder</b></div>${x}</div><input type="search" id="fdR" placeholder="Filmreihe suchen, z. B. Toy Story" autocomplete="off" value="${esc(s.r || "")}"><div id="fdRL"></div>`; fdBspListe(); return; }
   if (s.p != null) {
     const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.neu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.neu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
@@ -13897,7 +13906,8 @@ function fdLeer(html) {   // Mitte statt Fußzeile, und nichts Altes bleibt steh
   cancelAnimationFrame(FD.raf); FD.list = []; FD.rows = []; FD.pts = null; FD.sel = null; $("#fdDlg").classList.add("leer"); $("#fdF").innerHTML = $("#fdSeg").innerHTML = $("#fdB").innerHTML = ""; $("#fdW").style.height = ""; $("#fdW").innerHTML = `<div class="fde">${html}</div>`;
 }
 // Welche Titel hängen an den Fäden? [Knopf, Erklärung bei eigenen Fäden, Erklärung in einem Beispiel]
-const FD_WAS = { seen: ["👁 Gesehene", "Nur was du gesehen hast"], reihe: ["🎬 Reihe", "", "Nur diese Reihe"], watch: ["☆ Gemerkte", "Gesehen und gemerkt", "Dazu alles, was du gesehen oder gemerkt hast"], dienst: ["📺 Dienste", "Dazu, was auf deinen Diensten läuft", "Dazu, was auf deinen Diensten läuft"], alle: ["🌍 Alle", "Dazu die bekanntesten Titel dieser Leute", "Dazu die bekanntesten Titel dieser Leute"] };
+const FD_WAS = { seen: ["👁 Gesehene", "Nur was du gesehen hast"], reihe: ["🎬 Reihe", "", "Nur diese Reihe"], watch: ["☆ Gemerkte", "Gesehen und gemerkt", "Dazu alles, was du gesehen oder gemerkt hast"], dienst: ["📺 Dienste", "Dazu, was auf deinen Diensten läuft", "Dazu, was auf deinen Diensten läuft"], kino: ["🍿 Kino", "Dazu, was gerade im Kino läuft oder bald kommt", "Dazu, was gerade im Kino läuft oder bald kommt"], alle: ["🌍 Alle", "Dazu die bekanntesten Titel dieser Leute", "Dazu die bekanntesten Titel dieser Leute"] };
+const FD_EXT = ["dienst", "kino", "alle"];   // hier kommen Titel dazu, die du noch nicht kennst
 const fdDrin = k => FD.bsp ? FD.bsp.ks.has(k) || FD.was !== "reihe" && !!(seen[k] || watch[k]) : !!seen[k] || FD.was !== "seen" && !!watch[k];
 // Beispiele: große Reihen und feste Truppen. c = TMDB-Filmreihen, k = einzelne Titel, dir = Regie, wer = feste Leute
 const FD_BSP = [
@@ -13927,16 +13937,24 @@ function fdBspPick(b, alt) {   // bekannte Gesichter mit möglichst verschiedene
   }
   return fdOrder(out.map(x => x[0]));
 }
+let fdKinoT = null;
+async function fdKino() {   // Kinofilme in Deutschland: "movie:id" → Startdatum. Einmal je Sitzung
+  if (fdKinoT) return fdKinoT; const m = new Map(), heute = today(), alt = new Date(Date.now() - 1e3 * 86400 * 150).toISOString().slice(0, 10), S = [["now_playing", 1], ["now_playing", 2], ["now_playing", 3], ["now_playing", 4], ["upcoming", 1], ["upcoming", 2], ["upcoming", 3], ["upcoming", 4]];
+  await pool(S, 4, async ([p, page]) => { const x = await tmdb(`/movie/${p}`, { language: LANG, region: REGION, page }); (x.results || []).forEach(f => { if (f.release_date && f.release_date >= alt && (p === "now_playing" || f.release_date > heute)) m.set("movie:" + f.id, f.release_date); }); });
+  return (fdKinoT = m);
+}
+const fdKinoN = d => d <= today() ? "im Kino" : "ab " + Number(d.slice(8)) + "." + Number(d.slice(5, 7)) + "." + (d.slice(0, 4) === today().slice(0, 4) ? "" : d.slice(0, 4));
 async function fdExt(L) {   // Titel dazu, die du noch nicht kennst: wo sich zwei der Leute treffen, und je Person die bekanntesten
-  if (FD.was !== "dienst" && FD.was !== "alle") return null;
+  if (!FD_EXT.includes(FD.was)) return null; const ki = FD.was === "kino" ? await fdKino().catch(() => new Map()) : null;
   const m = new Map(), W = await Promise.all(L.map(p => personWorks(p.id).catch(() => new Map())));
-  W.forEach((w, i) => w.forEach((x, k) => { if (!(x.dir || (x.type === "tv" ? x.eps > 2 : x.ord < 15)) || (x.votes || 0) < 60 && !x.dir || seen[k] || watch[k] || FD.bsp?.ks.has(k)) return; const o = m.get(k) || m.set(k, { t: record(x), v: x.votes || 0, ids: new Set() }).get(k); o.ids.add(L[i].id); }));
+  W.forEach((w, i) => w.forEach((x, k) => { if (!(x.dir || (x.type === "tv" ? x.eps > 2 : x.ord < 15)) || (ki ? !ki.has(k) : (x.votes || 0) < 60 && !x.dir) || seen[k] || watch[k] || FD.bsp?.ks.has(k)) return; const o = m.get(k) || m.set(k, { t: record(x), v: x.votes || 0, ids: new Set() }).get(k); o.ids.add(L[i].id); }));
   let l = [...m].sort((a, b) => b[1].ids.size - a[1].ids.size || b[1].v - a[1].v); const nimm = (l, a, b) => { const je = {}; return [...l.filter(x => x[1].ids.size > 1).slice(0, a), ...l.filter(x => x[1].ids.size === 1 && (je[[...x[1].ids][0]] = (je[[...x[1].ids][0]] || 0) + 1) <= b)]; };
   if (FD.was === "dienst") { l = nimm(l, 40, 12); await pool(l, 8, async x => { const id = mineOf(await titleProviders(...x[0].split(":")).catch(() => null))[0]; if (id != null) x[1].bei = provName(id); }); l = l.filter(x => x[1].bei); }
+  if (ki) l.forEach(x => (x[1].bei = fdKinoN(ki.get(x[0]))));
   return new Map(nimm(l, 20, 3));
 }
 async function fdSetz(l, o = {}) {   // neue Leute oder andere Titel: Gesichter und Titel holen, dann zeichnen
-  const run = ++FD.run; if (FD.was === "dienst" || FD.was === "alle") $("#fdB").innerHTML = `<p>Suche passende Titel …</p>`;
+  const run = ++FD.run; if (FD_EXT.includes(FD.was)) $("#fdB").innerHTML = `<p>Suche passende Titel …</p>`;
   const [ext] = await Promise.all([fdExt(l), ...l.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })]); if (run !== FD.run || !$("#fdDlg").open) return false;
   FD.list = l; FD.ext = ext; if (!FD.bsp) { state.opts.fdIds = l.map(x => x.id); saveOpts(); } $("#fdDlg").classList.remove("leer"); FD.sel = o.sel ? { p: l.indexOf(o.sel) } : null; if (!o.sel) FD.nur = null; fdRender(); if (!o.sel) $("#fdSc").scrollTop = 0; return true;
 }
@@ -13970,12 +13988,13 @@ async function openFaeden() {
 $("#fdDlg").addEventListener("input", e => { if (e.target.id === "fdR" && FD.sel) { FD.sel.r = e.target.value; fdBspListe(); return; } if (e.target.id === "fdQ" && FD.sel) { FD.sel.q = e.target.value; FD.sel.mehr = null; fdWahlListe(); $("#fdWL").scrollTop = 0; } });
 $("#fdDlg").addEventListener("click", async e => {
   const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], a = q("fd"), L = FD.list; let v;
-  if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
+  if ((v = q("fda"))) fdGesehen(v);
+  else if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
   else if (a === "titel") { fdTausch(false); FD.sel = FD.sel?.titel ? null : { titel: 1 }; buzz(6); fdMark(); }
   else if (a === "bsp") { fdTausch(false); FD.sel = { bsp: 1 }; buzz(6); fdMark(); }
   else if (a === "heim") openFaeden();
   else if (a === "merk") fdMerk();
-  else if ((v = q("fdwas"))) { if (v === "dienst" && !state.selected.length) { toast("Wähle erst deine Dienste in den Einstellungen."); return; } FD.was = v; buzz(6); await fdSetz(L); }
+  else if ((v = q("fdwas"))) { if (v === "dienst" && !state.selected.length) { toast("Wähle erst deine Dienste in den Einstellungen."); return; } FD.was = v; buzz(6); if (await fdSetz(L) && v === "kino" && !FD.ext?.size) toast("Von diesen Leuten läuft gerade nichts Neues im Kino."); }
   else if ((v = q("fdb"))) { buzz(6); await fdZeigBsp(v[0] === "s" ? FD.sel.funde[v.slice(1)] : FD_BSP[v]); }
   else if ((v = q("fdmx"))) { const [m] = fdm.splice(v, 1); store.set("su_fdm", fdm); fdFoot(); toastUndo(`„${m.n}“ entfernt`, () => { fdm.splice(v, 0, m); store.set("su_fdm", fdm); if (FD.sel?.bsp) fdFoot(); }); }
   else if ((v = q("fdm"))) { const m = fdm[v]; buzz(6); if (m.b) await fdZeigBsp(m.b, m.p, m.was); else { FD.bsp = null; FD.ppl = fdPeople(); FD.was = m.was; await fdSetz(fdLeute(m.p)); } }
@@ -13996,6 +14015,7 @@ $("#fdDlg").addEventListener("click", async e => {
   else if ((v = q("fdp")) != null) { FD.sel = FD.sel?.p === +v ? null : { p: +v }; buzz(6); fdMark(); if (FD.sel) fdHin(); }
   else if ((v = q("fdk"))) { FD.sel = FD.sel?.k === v ? null : { k: v }; buzz(6); fdMark(); }
 });
+$("#detail").addEventListener("close", () => { if ($("#fdDlg").open && FD.rows.length) fdRender(true); });   // im Titel-Fenster 👁 oder ☆ geändert: Bild zieht nach
 const UNI_ALL = 600;   // mehr wird am Handy zäh
 // Kräfte wie in Notiz-Graphen: alle stoßen sich ab (auch weit entfernte), Linien sind Federn, dazu ein leichter Zug zur Mitte. Alles kühlt ab und bleibt dann stehen.
 const UNI_F = { rep: 1, len: 1, k: 1, grav: 1 };
