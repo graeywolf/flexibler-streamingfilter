@@ -221,7 +221,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 168 | live 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
 | 190 | in Beta | 🎬 **Leere Listen einheitlich:** überall kleines Bild, ein Satz, ein Knopf statt nur Text; der Kinosaal bleibt bei der Merkliste | alle leeren Ansichten angesehen, Test |
 | 189 | in Beta | 🔧 **Fehlerrunde „Täglicher Nutzer“:** 16 Punkte (Tagebuch beim Kachelmenü, voller Speicher, Auswahl, Zurück-Taste, leere Filter …) | `tests/v463.test.js` |
-| 188 | in Arbeit | 📖 **README für neue Leute** mit kurzen bewegten Bildern aus der Beispiel-Welt | Besitzer sieht Plus/Minus vorher |
+| 188 | live | 📖 **README für neue Leute** mit kurzen bewegten Bildern aus der Beispiel-Welt | Besitzer sieht Plus/Minus vorher |
 | 187 | in Arbeit | 📔 **Abo-Tagebuch:** Verlauf der eigenen Dienste (auch Probewochen und Channels) mit Zeitraum, „Hat es sich gelohnt?“, Notiz und Titeln, die in der Zeit dort geschaut wurden | Eintrag entsteht beim Entfernen eines Dienstes oder von Hand, in der Sicherung |
 | 186 | in Arbeit | 🏁 **Abo-Endspurt:** Enddatum eintragen, zeigt gemerkte Titel, die es nur dort gibt, mit Stunden; Countdown im Kalender | Test |
 | 185 | in Beta | 🔗 **Verbinden:** ähnliche Bereiche zusammenführen oder zu etwas Neuem verbinden, auch neue Darstellungen | Konzept geprüft, bestes kleines Stück in der Beta |
@@ -229,7 +229,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 183 | in Beta | 🏆 **Erfolge mit Stufen:** dasselbe Fundstück wächst und glänzt mit jeder Stufe, statt vieler Einzelner | Stufe sichtbar, alte Erfolge bleiben |
 | 182 | in Beta | 🐾 **Begleiter und Raum:** bessere Bewegung, Umdrehen, Tagesrhythmus, eigener Charakter, kleine Würfel-Katze, Raum ausbaubar | Bilder, Test, alles abschaltbar |
 | 181 | in Beta | 🎁 **Eigene Decks als Datei weitergeben** (baut auf 112 auf): Datei mit frei gewähltem Namen, beim Einlesen „Deck von …“ | Hin und zurück im Test, eigene Karten unberührt |
-| 180 | bereit | ☀ **Helles Design** als Wahl in ⚙ → 🎨 Aussehen, Standard bleibt dunkel. Niedrige Priorität | jede Ansicht hell angesehen, nichts unlesbar |
+| 180 | später | ☀ **Helles Design** als Wahl in ⚙ → 🎨 Aussehen, Standard bleibt **dunkel**. Ganz hinten anstellen. Entwurf liegt vor (warmes Creme); Universum, Pfad, Szenen-Strom und Raum bleiben dunkel. Vor dem Einbau Lesbarkeits-Durchgang nach den Web-Regeln (WCAG AA: Text mindestens 4,5:1, große Schrift und Bedienelemente 3:1): graue Texte kräftiger, Knöpfe und Bereiche klar abgegrenzt | jede Ansicht hell angesehen, Kontrast gemessen, nichts unlesbar |
 | 179 | in Beta | 🧹 **Titel-Fenster aufräumen:** gewählt ist Fassung B mit vier Reitern | Bilder liegen vor |
 | 178 | bereit | 🔋 **Akku:** messen, was die App im Ruhezustand rechnet und ob im Hintergrund etwas weiterläuft | Messwerte vorher/nachher |
 | 177 | live 4.62 | 🎨 **Aussehen aufgeteilt:** Farbe & App-Symbol, Animationen, Startbild & Saison, Kindermodus, Personen ohne Foto, Sammelkarten | Test `v462` |
