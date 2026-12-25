@@ -19,5 +19,13 @@ const { start, check, finish, OUT } = require('./lib');
   await p.click('.wlc [data-cc="US"]'); await w(200); check('nochmal antippen schließt', await ev(() => !$('#wlBox').innerHTML && !document.querySelector('.wmap.wahl')));
   await ev(() => scrollTo(0, 0)); await w(500); await p.click('#btnRandom'); await w(900); await p.screenshot({ path: OUT + '/v461-wuerfel.png' }); await p.click('[data-dec="hand"]'); await warte(() => $('#handDlg').open); await w(6000); await p.screenshot({ path: OUT + '/v461-hand.png' });
   check('🎲 öffnet die unsichtbare Handschrift', await ev(() => $('#handDlg').open && $('#handDlg').innerText.length > 60));
+  await ev(() => openDialogs().forEach(d => d.close())); await w(700);
+  const hund = async (ty, id) => {
+    await ev(([ty, id]) => openDetail(ty, id), [ty, id]); await warte(k => detailKey === k && $('#dFeat'), ty + ':' + id); await ev(() => { $('#dFeat').open = true; });
+    await warte(k => dddC.get(k)?.id != null, ty + ':' + id, 30000); const h = await ev(() => $('#ftBody [data-ddd]')?.href); await ev(() => openDialogs().forEach(d => d.close())); await w(700); return h || '';
+  };
+  const h1 = await hund('movie', 238), h2 = await hund('tv', 66732), h3 = await hund('tv', 1429);
+  check('Does the Dog Die: direkt zum Titel', h1.endsWith('/media/11800') && h2.endsWith('/media/700663'), h1 + ' ' + h2);
+  check('sonst Websuche mit englischem Titel', h3.includes('google') && decodeURIComponent(h3).includes('site:doesthedogdie.com Attack on Titan 2013'), h3);
   finish(errors); await browser.close();
 })();

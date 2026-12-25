@@ -219,6 +219,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | auf dev, für 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
+| 171 | auf dev, für 4.61 | 🐶 **Does the Dog Die:** Link öffnet den Titel direkt (Wikidata P13888), sonst Websuche nur auf der Seite | die alte Suchadresse landet auf der Startseite |
 | 170 | auf dev, für 4.61 | 🖋 **Unsichtbare Handschrift auch unter 🎲**, bleibt in der Statistik | Test `v461` |
 | 169 | auf dev, für 4.61 | 🌍 **Filmwelt schöner:** Länder als Knöpfe, Land antippen zeigt Poster statt Textmeldung | Test `v461` |
 | 167 | auf dev, für 4.61 | 🐸 **Frosch** springt langsamer und landet auf den Folgen | misst laufend neu, Test `lauf18` |
