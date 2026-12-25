@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.57 – Läuft bald aus, Suche in Worten
+- **⏳ Läuft bald aus:** Die App warnt, bevor ein gemerkter oder angefangener Titel deinen Dienst verlässt: in der Merkliste (eigener Filter, was zuerst geht, steht oben), im Titel-Fenster und unter 🔔. Dafür braucht es einen kostenlosen Schlüssel für die Streaming Availability API by Movie of the Night. Anleitung in ⚙ → 🔑 Zugänge und unter ⓘ, Dauer etwa 2 Minuten.
+- **🪄 Suche in Worten:** Unter 🔍 versteht die App Sätze wie „Krimi nach 2015 unter 2 Stunden“, „lustige Filme aus den 90ern“ oder „koreanische Serien ohne Horror“ und stellt die Filter ein. Feste Wortregeln, alles bleibt auf dem Gerät. ↶ stellt die alten Filter wieder her.
+- **🙈 Nicht mein Ding:** Kategorien und Arten wie Superhelden, Musicals oder Zombies wählen, die nie mehr vorgeschlagen werden. Gezielte Suche, Personen und eigene Listen bleiben unberührt. ⚙ → 📺 Dienste & Inhalte.
+
 ## v4.56 – Merkmale mischen und merken
 - **⚗️ Alchemie mit Merkmalen:** „🏷 Merkmale mischen“ kreuzt die Themen beider Titel. „🎛 Selbst wählen“ zeigt Genres, Handlung, Stimmung, Machart und Hinweise unter beiden Titeln. Die Zahl an jedem Merkmal sagt vorher, wie viel passt, Grau passt zu nichts.
 - **★ Merkmale merken:** lange auf ein Merkmal drücken. Der Stern erscheint überall, wo es vorkommt, und alle stehen unter 🔍.

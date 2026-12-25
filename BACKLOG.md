@@ -105,11 +105,11 @@ Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schalt
 | 82 | live (4.39) | 🎭 **Genre-Animationen:** Entwürfe für 6 Genres (Horror, Sci-Fi, Krimi, Romantik, Fantasy, Western), nur im Bereich des Genres (Titel-Fenster, gefilterte Liste) | Testseite außerhalb der App und Video; Besitzer wählt aus |
 | 86 | live (4.34) | 🎃 **Saison-Schmuck nur auf Entdecken:** Lichterkette im Advent, Fledermäuse fliegen an Halloween selten vorbei, Luftschlangen an Fasching, evtl. Silvester und Ostern | Testseite und Video mit Datumsschalter; selten und kurz, Knöpfe bleiben frei; später abschaltbar |
 | 36 | live (4.34) | 🖋 **Unsichtbare Handschrift:** Kameraleute und Komponisten, die hinter deinen Lieblingen stecken | Ansicht in der Statistik: Person, Fach, deine Titel mit ihr; antippen öffnet die Person; nur Leute mit mindestens 3 gut bewerteten oder gesehenen Titeln |
-| 64 | nur gemeinsam mit dem Besitzer | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
+| 64 | ersetzt durch 158 | 🔍 Satz-Suche im vorhandenen Suchfeld (feste Wortregeln → vorhandene Filter) | Beispielsätze gemeinsam sammeln |
 | 87 | live (4.34) | 📶 **Schlechtes Netz und Ladetest:** Lädt alles in allen Netzen schnell (WLAN, 4G, schwaches 3G, offline)? Wenn nicht: Wo ist der Engpass? Hängende Ansichten finden und beheben | Messtabelle je Netz und Ansicht mit benanntem Engpass; jede Hauptansicht zeigt nach kurzer Zeit Inhalt oder eine verständliche Meldung |
 | 88 | live (4.34) | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
-| 89 | vorschlag | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
-| 90 | vorschlag | ✏️ **Texte-Durchgang:** Erklärtexte und Meldungen kürzer und einheitlich | Liste alt/neu zum Abnicken, nichts ohne Freigabe geändert |
+| 89 | abgelehnt (Besitzer) | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
+| 90 | live (4.54, siehe 146) | ✏️ **Texte-Durchgang:** Erklärtexte und Meldungen kürzer und einheitlich | Liste alt/neu zum Abnicken, nichts ohne Freigabe geändert |
 | 91 | vorschlag | ⚡ **Schnellerer Start:** messen, was beim Öffnen bremst | Messwerte vorher/nachher, keine sichtbare Änderung |
 | 92 | erledigt | 💡 **Neue Ideenrunde:** ein Agent schlägt vor, ein zweiter bewertet unabhängig | Höchstens 8 Ideen mit Bewertung, nichts gebaut |
 
@@ -163,7 +163,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 110 | live (4.34) | 👤 **Personen ohne Foto nach Genre** (ersetzt die Figuren aus 85) | Baukasten Figur + Szene + Farben je Genre, Mischungen bei mehreren Genres; 16 Genres, Familie = kleiner Teddy statt Bär; 11 Stile als Musterblätter geschickt (`entwuerfe/bilder/`), Auswahl offen; gilt auch für Sammelkarten · Rückmeldung 23.12.: alle Stile außer Klötzchen gefallen (Neon sehr, Knete vor allem für Kindertitel). Zweite Runde mit neuen Figuren geschickt (4× Horror, 2× Drama, 2× Mystery, Doku mit Savanne); Dritte Runde: Raumschiff = Jäger, Geist kleiner. **In Beta (4.33, mehr Abwechslung 4.34)**, Standard Scherenschnitt und Tusche im Wechsel, Kindermodus Knete und Papiertheater |
 | 111 | live (4.34) | 🖼 **Poster-Ladeanimation wählbar:** neben „Entwickeln“ 2 bis 3 weitere (z. B. Farbe steigt von unten nach oben) | Auswahl oder Abwechseln in ⚙; erst Muster zeigen, Besitzer schaut noch in Bewegungslabor 6 · vier Muster als Video geschickt (Farbe steigt, Sofortbild, Lichtstrahl, Mosaik), alle eingebaut, Standard „Farbe steigt“, Sofortbild beginnt dunkel |
 | 112 | Idee | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |
-| 113 | gewünscht (Besitzer, 23.12.2026) | 👀 **Probemodus ohne Schlüssel:** App mit festen Beispieldaten ansehen, danach Hilfe beim eigenen Schlüssel | Beispieldaten höchstens 6 Monate alt; kein mitgelieferter Schlüssel |
+| 113 | live (4.54, siehe 144) | 👀 **Probemodus ohne Schlüssel:** App mit festen Beispieldaten ansehen, danach Hilfe beim eigenen Schlüssel | Beispieldaten höchstens 6 Monate alt; kein mitgelieferter Schlüssel |
 | 114 | live (4.34) | 🙂 **„An 24 Tagen dabei“** | kleiner Zähler, einmal am Tag beim ersten Öffnen; fällt nie zurück, abschaltbar |
 | 115 | live (4.34) | 🃏📈ℹ️🌍 **Wünsche vom 23.12.:** Karten-Knopf bei Personen, Ladebalken in der Karriere-Kurve, Hinweis bei 250/750 IMDb-Abfragen, kugelnde Schalter | |
 | 116 | geprüft, nicht gebaut | 📷 **Personenfotos über TVmaze** | Stichprobe aus 80 beliebten Serien: von 125 Personen ohne TMDB-Foto hat TVmaze nur 5 |
@@ -207,3 +207,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 153 | live (4.56) | 📚 **Bücher anklickbar**, 🔎 Suchmaschine wählbar | Websuche, Wikipedia, Open Library |
 | 154 | vorerst verworfen | 🎵 **Soundtrack-Modus:** beim Öffnen eines Titels spielt automatisch das bekannteste Stück | nur 30-Sekunden-Proben, könnte ablenken; wenn, dann nur für Gesehenes und Gemerktes |
 | 155 | live (4.56) | 📺 **Dienste im Titel-Fenster enger**, Namen kurz, aus oder ganz | `state.opts.pName` |
+| 156 | live 4.57 | ⏳ **Läuft bald aus:** Warnung vor dem Ende bei einem Dienst, eigener kostenloser Schlüssel | Abfrage nur je gemerktem Titel, weil ganze Dienste rund 440 KB je Seite brauchen |
+| 157 | live 4.57 | 🙈 **Nicht mein Ding:** Arten nie mehr vorschlagen, gezielte Suche bleibt | Liste in ⚙, nichts wird automatisch gesetzt |
+| 158 | live 4.57 | 🪄 **Suche in Worten** ohne KI, feste Wortregeln (ersetzt 64) | Filmtitel dürfen nicht als Satz erkannt werden |
+| 159 | verworfen | ✨ **Reihe „Passt zu dir“** | Alchemie, Universum und Gefühls-Haufen decken das ab |
+| 160 | geprüft, geht nicht | 🔁 **Letterboxd-Abgleich über den öffentlichen Feed** | Browser dürfen den Feed nicht lesen (keine CORS-Freigabe), Import bleibt |
