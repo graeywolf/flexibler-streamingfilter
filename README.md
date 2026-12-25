@@ -1,37 +1,97 @@
+<img src="icons/icon-192.png" width="72" alt="App-Symbol">
+
 # Flexibler Streamingfilter
 
-Eine persönliche Streaming-Übersicht für Deutschland: Sie zeigt, **was auf deinen eigenen Streamingdiensten läuft**, mit Filtern, die man wirklich braucht.
+**Zeigt dir, welche Filme und Serien auf deinen Streamingdiensten in Deutschland laufen.**
+Du filterst, merkst dir Titel und hakst Folgen ab. Kostenlos, ohne Anmeldung bei der App, fürs Handy gemacht.
 
-**👉 App öffnen: [graeywolf.github.io/flexibler-streamingfilter](https://graeywolf.github.io/flexibler-streamingfilter/)**
+### [▶ App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/) · [👀 Erst mal umschauen](https://graeywolf.github.io/flexibler-streamingfilter/?demo=1)
 
-Die ganze App ist **eine einzige HTML-Datei**. Sie läuft im Browser, lässt sich mit eigenem Symbol auf den Startbildschirm legen (Android, iPhone, PC) und bekommt Updates automatisch.
-Merkliste, Gesehen, Bewertungen und Schlüssel bleiben nur im eigenen Browser.
+„Umschauen“ geht sofort und ohne Schlüssel, mit einer kleinen erfundenen Beispiel-Welt.
 
-## Funktionen
-- 🎬 Filme und Serien nach eigenen Diensten, Kategorien (auch eigenen per Stichwort), Zeitraum und Bewertung filtern
-- 📺 Folgen abhaken mit „weiter mit S2E5“, auch wenn eine Serie den Dienst wechselt
-- 👤 Schauspieler und Studios suchen und ihnen folgen, 🔔 Hinweise auf Neues
-- 🃏 Sammelkarten: jede Hauptrolle aus gesehenen Titeln als Karte – vorne die Figur, hinten die Person, Bronze bis Gold und ✨ Holo
-- 🔥 Trends, 🎬 Kino, 🏢 Studios & Sender
-- 💡 Abo-Check: Lohnt sich ein Monat bei einem Dienst, den ich nicht habe?
-- 🎲 „Wie viel Zeit hast du?“ liefert 3 Vorschläge
-- 📂 Merkliste mit eigenen Listen, Sortierung und kompakter Listenansicht
-- 🔞 FSK-Filter für Filme, 🎨 Akzentfarbe und App-Symbol wählbar
-- 📊 Statistik, Sichern & Laden (mit Erinnerung), CSV-Export
+<p>
+  <img src="bilder/readme/filtern.webp" width="300" alt="Ablauf: erst einen Dienst antippen, dann eine Kategorie, dann einen Titel öffnen">
+  <img src="bilder/readme/folgen.webp" width="300" alt="Ablauf: Serie öffnen, mit dem Stern merken, drei Folgen abhaken, in der Merkliste steht die nächste Folge">
+</p>
 
-## Loslegen
-1. **[Die App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/)** und optional über das Browser-Menü „App installieren“ bzw. „Zum Home-Bildschirm“ wählen. Alternativ `index.html` herunterladen und lokal öffnen.
-2. Einen kostenlosen [TMDB-API-Schlüssel](https://www.themoviedb.org/settings/api) eintragen und die eigenen Dienste anhaken.
+*Alle Titel und Personen in den Bildern sind erfunden.*
 
-Details stehen in der **[Anleitung](ANLEITUNG.md)**, alle Änderungen im **[Changelog](CHANGELOG.md)**.
+## Was die App kann
 
-## Daten
-- Titel und Bilder: [TMDB](https://www.themoviedb.org)
+- **Filtern:** nach deinen Diensten, Kategorie, Zeitraum, Bewertung und Altersfreigabe
+- **Merken und abhaken:** Merkliste, eigene Listen, Sterne, und bei Serien die nächste Folge
+- **Entscheiden:** Vorschläge passend zu deiner Zeit, Film-Duell, Filmabend für mehrere Leute
+- **Entdecken:** Trends, Kino, Studios und Personen, denen du folgen kannst
+- **Abo-Check:** was ein Dienst hätte, den du nicht hast
+- **Sammeln und auswerten:** Sammelkarten aus gesehenen Titeln, Statistik, Zeitstrahl
+- **Mitnehmen:** Import aus Letterboxd, IMDb, Trakt und Netflix, Sicherung als Datei
+
+<p>
+  <img src="bilder/readme/was-schauen.webp" width="31%" alt="Drei Vorschläge für höchstens 90 Minuten">
+  <img src="bilder/readme/sammelkarten.webp" width="31%" alt="Sammelkarten mit goldenem und schillerndem Rand">
+  <img src="bilder/readme/statistik.webp" width="31%" alt="Statistik mit Geschmacks-Radar">
+</p>
+
+## So fängst du an
+
+**1. [App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/)** und „Erst mal umschauen“ antippen. Gefällt sie dir, geht es oben mit „Selbst einrichten“ weiter.
+
+<p><img src="bilder/readme/start.webp" width="300" alt="Die beiden Knöpfe beim ersten Start: „Erst mal umschauen“ und „Los geht’s“"></p>
+
+**2. Kostenlosen Schlüssel holen** (einmalig, etwa 5 Minuten). Alle Filmdaten kommen von der Film-Datenbank TMDB. Dafür braucht jeder einen eigenen Schlüssel:
+
+   1. [Konto bei TMDB anlegen](https://www.themoviedb.org/signup) und die E-Mail bestätigen.
+   2. [Schlüssel beantragen](https://www.themoviedb.org/settings/api), Zweck „persönlich“. Klemmt die Seite am Handy: im Browser-Menü „Desktopwebsite“ einschalten.
+   3. Schlüssel kopieren, in der App unter ⚙ → 🔑 einfügen, „Prüfen & übernehmen“.
+
+**3. Deine Dienste anhaken** (⚙ → 📺 Meine Dienste). Fertig.
+
+**4. Auf den Startbildschirm legen:**
+
+   - **Android (Chrome):** Menü ⋮ → „App installieren“ oder „Zum Startbildschirm hinzufügen“
+   - **iPhone (Safari):** Teilen-Symbol → „Zum Home-Bildschirm“
+   - **Computer (Chrome, Edge):** Installieren-Symbol in der Adressleiste
+
+Mehr dazu in der **[Anleitung](ANLEITUNG.md)**. In der App erklärt ⓘ die Symbole und Funktionen. Langes Drücken auf einen Knopf zeigt, was er tut.
+
+## Deine Daten
+
+Merkliste, Sterne, Einstellungen und Schlüssel liegen **nur in deinem Browser auf deinem Gerät**. Die App hat keinen eigenen Server. Titel und Bilder holt sie direkt bei den [Quellen unten](#quellen).
+
+- Wer die Browser-Daten löscht, löscht auch die Listen. Deshalb ab und zu sichern: ⚙ → Sichern & Laden.
+- Auf dem iPhone am besten installieren: Safari löscht Daten von Seiten, die 7 Tage nicht geöffnet wurden.
+- Nur wenn du es einschaltest, gleicht die App Merkliste und Sterne mit deinem TMDB-Konto ab.
+
+## Gut zu wissen
+
+- TMDB weiß nicht, **seit wann** ein Titel bei einem Dienst läuft. „Neu“ meint das Erscheinungsdatum.
+- Angaben zur Verfügbarkeit können fehlen oder veraltet sein.
+
+## Technik
+
+Die App steckt in einer Datei, [`index.html`](index.html): reines JavaScript, kein Build-Schritt. Bilder und Beispieldaten liegen in `bilder/` und `daten/`.
+
+```bash
+python3 -m http.server 8000
+tools/check.sh
+tests/run.sh
+```
+
+Die erste Zeile startet die App unter `http://localhost:8000`, die zweite prüft den Code, die dritte testet im Browser. Die Tests brauchen Playwright und Zugang zu TMDB.
+
+Zum Ausprobieren neuer Funktionen gibt es eine [Beta](https://graeywolf.github.io/flexibler-streamingfilter/beta/) mit eigenem Speicher. Was sich geändert hat, steht im [Changelog](CHANGELOG.md), Ideen in [TODO.md](TODO.md). Rückmeldungen gehen über 💬 ganz unten in der App.
+
+Entstanden zusammen mit Claude, Version für Version. Ältere Fassungen liegen in [`archiv/`](archiv).
+
+## Quellen
+
+- Titel, Bilder, Bewertungen: [TMDB](https://www.themoviedb.org)
 - Streaming-Verfügbarkeit: [JustWatch](https://www.justwatch.com/de) (über TMDB)
-- Direktlinks und Sammelkarten-Infos: [Wikidata](https://www.wikidata.org)
-- Optional IMDb, Rotten Tomatoes und Metacritic: [OMDb](https://www.omdbapi.com)
+- Direktlinks, Handlungszeit, Karten-Infos: [Wikidata](https://www.wikidata.org)
+- Serienfiguren und Uhrzeiten: [TVmaze](https://www.tvmaze.com) (CC BY-SA)
+- Hörproben: iTunes · Buchcover: [Open Library](https://openlibrary.org) · Manga: [AniList](https://anilist.co)
+- Optional, mit eigenem Schlüssel: [OMDb](https://www.omdbapi.com) (IMDb, Rotten Tomatoes, Metacritic) und [Streaming Availability API by Movie of the Night](https://www.movieofthenight.com/about/api) (Ablaufdaten)
 
-Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.
-
-## Entstehung
-Gebaut in wenigen Tagen zusammen mit Claude, Version für Version nach eigenem Feedback beim Testen. Die Geschichte bis zurück zur ersten `index.html` ist in diesem Repository erhalten.
+> This product uses the TMDB API but is not endorsed or certified by TMDB.
+>
+> Dieses Produkt nutzt die TMDB-API, wird aber nicht von TMDB unterstützt oder zertifiziert.
