@@ -17,12 +17,12 @@ module.exports = {
         state.view = 'stats'; renderNav(); loadView(true);
       });
       await da(() => document.querySelectorAll('.wlc [data-cc]').length > 5); await w(1500); await ev(() => { document.querySelector('.wmap').scrollIntoView({ block: 'start' }); scrollBy(0, -150); }); await w(800);
-      await cap('🌍 Filmwelt: Land antippen'); cut(); await w(1500); await tap('.wlc [data-cc="US"]'); await cap('Deine Titel von dort als Poster'); await w(2600);
+      await cap('🌍 Filmwelt: Land antippen'); cut(); await w(1500); await tap('.wlc [data-cc="US"]'); await cap('Deine Titel von dort als Poster'); await w(2600); await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); state.view = 'discover'; renderNav(); loadView(true); }); await w(900);
     });
     await step('galaxie', async cut => {
       await ev(() => { [1396, 1399, 66732, 1668, 60574].forEach((id, i) => { progress['tv:' + id] = { type: 'tv', id, title: 'x', eps: { 1: [1, 2, 3, 4, 5, 6, 7] }, started: Date.now() - (i * i * 12 + 1) * 864e5 }; }); state.view = 'watch'; state.opts.watchFilter = 'aus'; openGalaxy(); });
       await da(() => /Größe =/.test(document.querySelector('#spStatus').innerText)); await w(900); await cap('🪐 Serien-Galaxie bleibt nicht mehr leer'); cut(); await w(3000);
-      await ev(() => { state.opts.watchFilter = 'all'; }); await zu();
+      await ev(() => { state.opts.watchFilter = 'all'; }); await zu(); await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); state.view = 'discover'; renderNav(); loadView(true); }); await w(900);
     });
     await step('hand', async cut => {
       await ev(() => { state.view = 'discover'; renderNav(); loadView(true); scrollTo(0, 0); }); await w(1500); await cap('🎲 → 🖋 Unsichtbare Handschrift'); cut(); await tap('#btnRandom'); await w(1300);
