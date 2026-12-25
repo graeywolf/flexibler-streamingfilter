@@ -105,7 +105,7 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
-| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ⇄ tauscht eine Person aus. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
+| 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ⇄ tauscht eine Person aus (alle aus deinen Titeln, Suche nach Name oder Titel). Gesicht antippen → „🧵 Passende Leute dazu“ baut das Bild um diese Person neu auf. Filmjahr oder „Mein Weg“, ☆ nimmt Gemerkte dazu |
 | ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
