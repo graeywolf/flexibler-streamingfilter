@@ -11,7 +11,7 @@ const path = require('path');
   check('erster Abgleich ist still und erkennt Vorhandenes', a.a.d.ticket && a.a.d.fernb && a.a.d.popcorn && !a.a.d.medaille && !a.a.n.length && !/Erfolg/.test(a.toast), Object.keys(a.a.d).join(','));
   for (let i = 0; i < 3; i++) { await page.click('#tabPeople'); await w(300); } await page.waitForSelector('#grid .achg'); await w(500);
   const bd = await page.evaluate(() => { const g = $('.achg'), d = document.documentElement; return { n: g.children.length, cols: getComputedStyle(g).gridTemplateColumns.split(' ').length, geh: $$('.achg .geh').length, breit: d.scrollWidth <= d.clientWidth + 1, txt: $('.achh b').textContent }; });
-  check('Tafel: 24 Felder in 4 Spalten, Geheimes mit Fragezeichen, kein seitliches Scrollen', bd.n === 24 && bd.cols === 4 && bd.geh >= 1 && bd.breit, JSON.stringify(bd));
+  check('Tafel: 25 Felder in 4 Spalten, Geheimes mit Fragezeichen, kein seitliches Scrollen', bd.n === 25 && bd.cols === 4 && bd.geh >= 1 && bd.breit, JSON.stringify(bd));
   await shot('erfolge');
   await page.click('[data-ach="popcorn"]'); await w(450); check('Antippen macht groß', await page.evaluate(() => !$('#achBig').hidden && /Erste Vorstellung/.test($('#achBig').textContent))); await shot('gross');
   await page.click('[data-achzu]'); await page.click('[data-ach="wuerfel"]'); await page.click('[data-achgo]'); await w(700);
