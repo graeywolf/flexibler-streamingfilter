@@ -1310,6 +1310,12 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .abop { display: flex; gap: 5px; margin: 9px 0 2px; } .abop button { padding: 0; border: 0; background: var(--line); border-radius: 5px; width: 34px; height: 51px; overflow: hidden; flex: none; font-size: 10px; } .abop img { width: 100%; height: 100%; object-fit: cover; display: block; } .abop em { align-self: center; font-style: normal; color: var(--muted); font-size: 13px; }
   .abow { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; } .abow > span { color: var(--muted); flex: 1; min-width: 0; } .abow button { padding-inline: 11px; } .abow:has(.on) button:not(.on) { opacity: .45; } .aboz p { margin: 8px 0 0; font-style: italic; overflow-wrap: anywhere; } .abof { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; } .abof label { font-size: 12px; color: var(--muted); min-width: 0; } .abof input:not([type=checkbox]) { display: block; width: 100%; box-sizing: border-box; margin-top: 3px; } .abof .voll { grid-column: 1 / -1; }
   .lzr { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); width: 100%; background: none; border-width: 0 0 1px; border-radius: 0; text-align: left; color: var(--text); height: auto; white-space: normal; } .lzr > img, .lzr > i { width: 40px; height: 60px; border-radius: 6px; object-fit: cover; flex: none; background: var(--line); } .lzr > span { min-width: 0; } .lzr small { display: block; line-height: 1.45; } .lzr small u { text-decoration: none; color: #ffb81c; } .lzz { font-size: 11px; opacity: .7; margin: 10px 0 0; }
+  /* v4.73 Seh-Kalender, Sieger */
+  .calgrid .day em { font-style: normal; position: relative; z-index: 1; } .calgrid .day .dots { position: relative; z-index: 1; }
+  .calgrid:has(.seh) .day { min-height: 66px; } .calgrid .day s { position: absolute; inset: 0; border-radius: 6px; background: #3a4152 center/cover; text-decoration: none; } .calgrid .day.seh em { display: inline-block; min-width: 18px; padding: 0 4px; border-radius: 5px; background: #000b; color: #fff; text-align: center; line-height: 16px; }
+  .calgrid .day.viele s { inset: 3px 0 0 3px; box-shadow: -3px -3px 0 -1px #6b7488; } .calgrid .day u { position: absolute; right: 2px; bottom: 2px; z-index: 1; min-width: 17px; padding: 0 4px; border-radius: 9px; background: var(--accent); color: #06121f; font-weight: 700; text-align: center; text-decoration: none; line-height: 17px; }
+  .calg summary { padding: 12px 0; cursor: pointer; font-weight: 600; } .calg summary .n { color: var(--muted); font-weight: 400; }
+  .sieg:empty { display: none; } .duelwin .sieg { justify-content: center; margin: 10px 0; } .wres .sieg { margin: 8px 0; justify-content: flex-start; } .ausch { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: #5a3a08; color: #ffd48a; font-size: 12px; }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2186,6 +2192,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optShare"> 📤 Teilen-Knopf anzeigen <span class="note">(Standard: aus)</span></label>
       <div class="help" data-ex="set">Teilt Name, Jahr und TMDB-Link über das Teilen-Menü deines Handys.</div>
       <label class="tog"><input type="checkbox" id="optNextPart"> 📚 Nach einem Film aus einer Reihe den nächsten Teil anbieten</label>
+      <label class="tog"><input type="checkbox" id="optLos"> 👁 „Geschaut?“ fragen, wenn du vom Streamingdienst zurückkommst</label>
       <div class="help" data-ex="set">Nur ein Angebot: Gemerkt wird erst, wenn du auf „☆ Merken“ tippst.</div>
       <label class="tog"><input type="checkbox" id="optLst"> 📑 ‹ › im Titel-Fenster: durch die Liste blättern</label>
       <label class="tog"><input type="checkbox" id="optDeStart"> 🇩🇪 Deutscher Kinostart bei älteren Filmen <span class="note">(Standard: aus)</span></label>
@@ -2683,6 +2690,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   <div class="dlg">
     <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="calH"><span></span>Kalender</h2>
     <label class="tog"><input type="checkbox" id="calAuto"> Automatisch: neue Folgen &amp; Starts aus Merkliste und angefangenen Serien</label>
+    <label class="tog"><input type="checkbox" id="calSeh"> 👁 Geschautes zeigen</label>
     <div class="calhead"><button class="small" id="calPrev">‹</button><b id="calMonth"></b><button class="small" id="calNext">›</button><button class="small" id="calToday" hidden>Heute</button></div>
     <div class="calgrid" id="calGrid"></div>
     <div class="callist" id="calList"></div>
@@ -2984,7 +2992,7 @@ const datDe = t => new Date(t).toLocaleDateString("de-DE", { day: "numeric", mon
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); }
+function isoDaysAgo(n) { const d = new Date(); d.setDate(d.getDate() - n); return isoD(d); }   // 4.73: Datum am Handy, nicht UTC
 const today = () => isoDaysAgo(0);
 const isoD = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function daysUntil(iso) { const a = new Date(iso + "T00:00:00"), b = new Date(today() + "T00:00:00"); return Math.round((a - b) / 86400000); }
@@ -3121,6 +3129,33 @@ function toastAct(text, label, fn, ms = 8000) {
   t.append(" ", b); toastRun(ms);
 }
 // Hintergrund-Meldungen warten, bis die laufende weg ist – sonst wäre ein „↶ rückgängig“ zu früh verschwunden
+// 👁 „Geschaut?“ nach dem Zurückkommen vom Anbieter. Gemerkt wird nur der letzte geöffnete Titel, gefragt höchstens einmal.
+async function losMerk(k) {
+  if (state.opts.losAsk === false || window.PROBE_IMG) return; const [type, id] = k.split(":"), x = { k, t: Date.now(), min: 0 }, d = detailCache.get(k) || await titleDetails(type, Number(id)).catch(() => null); if (!d) return;
+  if (type === "movie") { if (seen[k]) return; x.min = d.runtime || 90; } else { const n = progressStats(k, d).next; if (!n) return; Object.assign(x, n); x.min = (d.episode_run_time || [])[0] || epRt[d.id] || 40; }
+  x.n = d.title || d.name || ""; store.set("sb_los", x);
+  if (type === "tv") { const m = await runtimeOf("tv", d).catch(() => 0), y = store.get("sb_los", null); if (m && y?.k === k && y.t === x.t) { y.min = m; store.set("sb_los", y); } }   // typische Folgenlänge, nicht die überlange letzte
+}
+const losDa = x => x.s ? (progress[x.k]?.eps?.[x.s] || []).includes(x.e) || !!seen[x.k] : !!seen[x.k];
+function losFrag() {
+  const x = store.get("sb_los", null); if (!x?.k || document.hidden) return; const m = (Date.now() - x.t) / 6e4; if (m < 0 || m > 720 || state.opts.losAsk === false || losDa(x)) { localStorage.removeItem("sb_los"); return; }
+  if (m < x.min * .7) return;
+  toastLater(() => { if (store.get("sb_los", null)?.t !== x.t) return; localStorage.removeItem("sb_los"); if (!losDa(x)) toastAct(x.s ? `📺 „${x.n}“ S${x.s}E${x.e} geschaut?` : `👁 „${x.n}“ geschaut?`, x.s ? "✓ Abhaken" : "Ja, gesehen", () => losJa(x), 15000); });
+}
+async function losJa(x) {
+  const k = x.k, [type, id] = k.split(":"), d = await titleDetails(type, Number(id)).catch(() => null), neu = () => { if (detailKey === k && $("#detail").open) refreshActs(k); updateCounts(); if (["watch", "seen"].includes(state.view)) loadView(false); else renderHomeNext(); };
+  if (!d) { toast("Gerade nicht erreichbar. Bitte im Titel eintragen."); return; } if (losDa(x)) return;
+  if (!x.s) {
+    const w0 = watch[k]; markSeenQuick({ ...norm(d, type), type }, d); seen[k].seenAt = x.t; logDiary(k, { t: x.t }); saveSeen(); saveWatch(); neu();
+    toastUndo(`👁 „${x.n}“ ist gesehen`, () => { delete seen[k]; if (w0) watch[k] = w0; const i = diary.findIndex(y => y.k === k && y.t === x.t); if (i >= 0) { diary.splice(i, 1); store.set("sb_diary", diary); } saveSeen(); saveWatch(); neu(); }); return;
+  }
+  const alt = !!progress[k], ruh = progress[k]?.ruht, upd = progress[k]?.updated; if (!alt) progress[k] = { ...record(Object.assign(norm(d, "tv"), { type: "tv" })), eps: {}, started: Date.now(), knownLast: lastKey(d) };
+  setSeasonEps(k, x.s, [...(progress[k].eps[x.s] || []), x.e]); { const y = diary.findLast(y => y.k === k && y.s === x.s && y.e === x.e); if (y) { y.t = x.t; store.set("sb_diary", diary); } } saveProgress(); if (detailKey === k && $("#detail").open) refreshProg(); neu();
+  toastUndo(`✓ S${x.s}E${x.e} abgehakt`, () => { const p = progress[k]; if (p) { const l = (p.eps[x.s] || []).filter(y => y !== x.e); if (l.length) p.eps[x.s] = l; else delete p.eps[x.s]; if (ruh) p.ruht = ruh; if (upd) p.updated = upd; if (!alt && !Object.keys(p.eps).length) delete progress[k]; saveProgress(); }
+    for (let i = diary.length - 1; i >= 0; i--) if (diary[i].k === k && diary[i].s === x.s && diary[i].e === x.e) { diary.splice(i, 1); store.set("sb_diary", diary); break; } if (detailKey === k && $("#detail").open) refreshProg(); neu(); });
+}
+document.addEventListener("click", e => { const a = e.target.closest(".ptile a"); if (!a) return; const k = a.closest(".sieg")?.dataset.sl || (a.closest("#dProvLinks") && detailKey); if (k) losMerk(k); }, true);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) setTimeout(losFrag, 600); }); setTimeout(losFrag, 4500);
 async function toastLater(fn) { for (let n = 0; n < 60 && toastOpen(); n++) await new Promise(r => setTimeout(r, 250)); fn(); }
 const undoOpen = () => toastOpen() && !!$("#toast")._undo;
 const toastOpen = () => { const t = $("#toast"); return toastTop ? t.matches(":popover-open") : !t.hidden; };
@@ -6356,15 +6391,16 @@ function applyLs(inner) {
   if (!inner && GMORE) {   // 4.50: von den noch nicht gebauten Kacheln nur die Treffer dazuholen (höchstens 300)
     const m = GMORE; g.querySelectorAll(":scope > .lsx").forEach(c => c.remove());
     if (q) {
-      const hit = m.parts.slice(m.i).filter(x => { const it = x.k && (seen[x.k] || watch[x.k] || progress[x.k]), t = qaNormT((it?.title || "") + " " + (it?.year || "")); return !x.k || qw.every(w => t.includes(w)); }), da = hit.slice(0, LS_MAX);
+      const hit = m.parts.slice(m.i).filter(x => { const it = x.k && (seen[x.k] || watch[x.k] || progress[x.k]), t = qaNormT((it?.title || "") + " " + (it?.year || "") + " " + (x.k ? noteOf(x.k) : "")); return !x.k || qw.every(w => t.includes(w)); }), da = hit.slice(0, LS_MAX);
       m.sen.insertAdjacentHTML("beforebegin", gridTxt(da)); let c = m.sen.previousElementSibling; for (let i = 0; i < da.length && c; i++, c = c.previousElementSibling) c.classList.add("lsx"); m.lsn = [hit.length - da.length, m.parts.length - m.i - da.length];
     } else { m.obs.unobserve(m.sen); m.obs.observe(m.sen); }
   }
   if (q && GMORE?.lsn) { n += GMORE.lsn[0]; tot += GMORE.lsn[1]; }
   g.querySelectorAll(":scope > .card").forEach(c => {
     const k = keyOf(c.dataset.type, c.dataset.id), it = itemCache.get(k) || seen[k] || watch[k];
-    const t = qaNormT((it?.title || c.querySelector(".title")?.textContent || "") + " " + (it?.year || ""));
-    const ok = !q || qw.every(w => t.includes(w));
+    const t0 = qaNormT((it?.title || c.querySelector(".title")?.textContent || "") + " " + (it?.year || "")), zt = q ? noteOf(k) : "", t = zt ? t0 + " " + qaNormT(zt) : t0;
+    const ok = !q || qw.every(w => t.includes(w)); c.querySelector(".lsz")?.remove();
+    if (ok && zt && !qw.every(w => t0.includes(w)) && !c.querySelector(".notec")) { const z = document.createElement("div"); z.className = "notec lsz"; z.textContent = "✎ " + zt; (c.querySelector(".title")?.parentElement || c).append(z); }   // Treffer nur über den Zettel: zeigen, warum
     c.hidden = !ok; tot++; if (ok) n++;
   });
   const nb = g.querySelector(":scope > .nextbar"); if (nb) nb.hidden = !!q;
@@ -9332,25 +9368,33 @@ async function calAutoEntries() {
 }
 async function openCalendar() {
   { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }   // 4.15: startet immer beim aktuellen Monat
-  $("#calAuto").checked = state.opts.calAuto !== false;
+  $("#calAuto").checked = state.opts.calAuto !== false; $("#calSeh").checked = state.opts.calSeh !== false;
   $("#calH span").innerHTML = clapHTML(); $("#calDlg").showModal();
   $("#calList").innerHTML = "<div class='help'>Lade Termine …</div>";
   renderCalendar(await calAutoEntries());
 }
 const calNaechster = () => { const h = today(), m = isoD(calMonth).slice(0, 7); return ($("#calDlg")._all || []).find(e => e.date >= h && e.date.slice(0, 7) !== m); };
+// 👁 Seh-Kalender: was an einem Tag geschaut wurde, je Titel und Tag einmal (Tagebuch, dazu das Gesehen-Datum)
+function calSehen() {
+  if (state.opts.calSeh === false) return new Map(); const M = new Map(), setz = (t, k, x) => { const r = seen[k] || progress[k] || watch[k]; if (!r || !t) return; const ds = isoD(new Date(t)); if (!M.has(ds)) M.set(ds, new Map()); const D = M.get(ds), e = D.get(k) || { k, title: r.title || "", poster: r.poster, eps: [] }; if (x?.s != null) e.eps.push([x.s, x.e]); D.set(k, e); };
+  const mitTag = new Set(); for (const x of diary) { if (x.k) { setz(x.t, x.k, x); mitTag.add(x.k); } }
+  for (const [k, x] of Object.entries(seen)) if (x.seenAt && !x.late && !(k.startsWith("tv:") && mitTag.has(k))) setz(x.seenAt, k);
+  return M;
+}
+const calEps = l => { if (!l.length) return ""; const a = [...new Set(l.map(x => x.join("|")))].map(x => x.split("|").map(Number)).sort((x, y) => x[0] - y[0] || x[1] - y[1]), f = x => `S${x[0]}E${x[1]}`; return a.length === 1 ? f(a[0]) : `${a.length} Folgen, ${f(a[0])} bis ${f(a.at(-1))}`; };
 function renderCalendar(auto) {
   const all = [...auto, ...calEntries].sort((a, b) => a.date.localeCompare(b.date));
   $("#calDlg")._all = all;
   const y = calMonth.getFullYear(), m = calMonth.getMonth();
   $("#calMonth").textContent = calMonth.toLocaleDateString("de-DE", { month: "long", year: "numeric" });
   { const n = new Date(); $("#calToday").hidden = y === n.getFullYear() && m === n.getMonth(); }
-  const first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7)), today = isoD(new Date());
+  const first = new Date(y, m, 1), start = new Date(y, m, 1 - ((first.getDay() + 6) % 7)), today = isoD(new Date()), SEH = calSehen();
   let html = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"].map(w => `<div class="wd">${w}</div>`).join("");
   for (let i = 0; i < 42; i++) {
     const d = new Date(start); d.setDate(start.getDate() + i); const ds = isoD(d);
     if (i >= 35 && d.getMonth() !== m) break;
-    const ev = all.filter(e => e.date === ds);
-    html += `<div class="day${d.getMonth() !== m ? " out" : ""}${ds === today ? " today" : ""}${ev.length ? " has" : ""}" data-ds="${ds}">${d.getDate()}<div class="dots">${ev.slice(0, 4).map(e => e.auto && e.poster ? `<i style="background-image:url('${IMG}${imgSz("w92")}${esc(e.poster)}')"></i>` : `<i class="man"></i>`).join("")}</div></div>`;
+    const ev = all.filter(e => e.date === ds), sh = [...(SEH.get(ds)?.values() || [])], sp = sh.find(x => x.poster);
+    html += `<div class="day${d.getMonth() !== m ? " out" : ""}${ds === today ? " today" : ""}${ev.length || sh.length ? " has" : ""}${sh.length ? " seh" : ""}${sh.length > 1 ? " viele" : ""}" data-ds="${ds}"${sh.length ? ` aria-label="${d.getDate()}., geschaut: ${esc(sh.map(x => x.title).join(", "))}"` : ""}>${sh.length ? `<s${sp ? ` style="background-image:url('${IMG}${imgSz("w92")}${esc(sp.poster)}')"` : ""}></s>${sh.length > 1 ? `<u>${sh.length}</u>` : ""}` : ""}<em>${d.getDate()}</em><div class="dots">${ev.slice(0, 4).map(e => e.auto && e.poster ? `<i style="background-image:url('${IMG}${imgSz("w92")}${esc(e.poster)}')"></i>` : `<i class="man"></i>`).join("")}</div></div>`;
   }
   $("#calGrid").innerHTML = html;
   const inMonth = all.filter(e => e.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`));
@@ -9360,14 +9404,20 @@ function renderCalendar(auto) {
       <span><b>${esc(e.title || "")}</b><br><span class="note">${esc(e.note || "")}${e.auto ? "" : " · eigener Termin"}</span></span>
       ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`).join("")
     : leerHTML("klappe", "Keine Termine in diesem Monat. Eigene legst du im Titel mit der Filmklappe an.", calNaechster() ? ["cal", "Zum nächsten Termin"] : ["disc", "Titel entdecken"]);
+  const mon = `${y}-${String(m + 1).padStart(2, "0")}`, G = [...SEH].filter(([ds]) => ds.startsWith(mon)).sort((a, b) => a[0].localeCompare(b[0])), gz = G.reduce((n, [, D]) => n + D.size, 0);
+  if (gz) { if (!inMonth.length) $("#calList").innerHTML = ""; $("#calList").insertAdjacentHTML("beforeend", `<details class="calg"${inMonth.length ? "" : " open"}><summary>👁 Geschaut in diesem Monat <span class="n">${gz}</span></summary>${G.map(([ds, D]) => [...D.values()].map(e => `<div class="ce" data-k="${esc(e.k)}" data-d="${ds}">
+      <span class="cd">${new Date(ds).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}</span>
+      ${e.poster ? `<img src="${IMG}${imgSz("w92")}${esc(e.poster)}" alt="" loading="lazy">` : `<span class="ph"></span>`}
+      <span><b>${esc(e.title)}</b><br><span class="note">${[calEps(e.eps), seen[e.k]?.rating ? "★ " + fmt1(seen[e.k].rating).replace(",0", "") : ""].filter(Boolean).join(" · ")}</span></span></div>`).join("")).join("")}</details>`); }
 }
+$("#calSeh").addEventListener("change", e => { state.opts.calSeh = e.target.checked; saveOpts(); renderCalendar(($("#calDlg")._all || []).filter(x => x.auto)); });
 $("#calToday").addEventListener("click", () => { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); });
 // Tag mit Terminen antippen → Einträge in der Liste darunter hervorheben (anderer Monat: dorthin blättern)
 $("#calGrid").addEventListener("click", e => {
   const d = e.target.closest(".day.has"); if (!d) return;
   const ds = d.dataset.ds, [yy, mm] = ds.split("-").map(Number);
   if (yy !== calMonth.getFullYear() || mm - 1 !== calMonth.getMonth()) { calMonth = new Date(yy, mm - 1, 1); renderCalendar(($("#calDlg")._all || []).filter(x => x.auto)); }
-  const hit = [...$$("#calList .ce")].filter(c => c.dataset.d === ds);
+  const hit = [...$$("#calList .ce")].filter(c => c.dataset.d === ds); hit.forEach(c => { const g = c.closest("details"); if (g) g.open = true; });
   $$("#calList .ce.sel").forEach(c => c.classList.remove("sel")); hit.forEach(c => c.classList.add("sel"));
   hit[0]?.scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
@@ -9593,17 +9643,20 @@ function stafNag() {
   const x = staf[k]; $("#stNagT").innerHTML = !x.neu.wo.length ? `🎬 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist gestartet, hier aber noch bei keinem Dienst. Ich melde mich, sobald sie online ist.` : `🎉 <b>${esc(x.title)}</b>: Staffel ${x.neu.s} ist online bei ${esc(x.neu.wo.join(", "))}.${x.neu.mine ? "" : " Den Dienst hast du gerade nicht."}`;
 }
 $("#stNag").addEventListener("click", e => { const a = e.target.closest("[data-stn]")?.dataset.stn, k = stafJetzt; if (!a || !staf[k]) return; if (a === "spaeter") { staf[k].neu.ruhe = Date.now() + 3 * 864e5; stafSave(); } else stafOk(k); stafNag(); if (a === "go") openStaffeln(staf[k].id); });
-// ===== v4.73: 📔 Abo-Tagebuch. sb_abo: [{ i, k: Dienst, n, l: Logo, von, bis, ab: Tag der Erfassung, a: 1 = folgt ⚙ Meine Dienste, p: 1 = Probezeit, w: 1 ja 2 geht so 3 nein, o: Notiz, t: Titel }] =====
+// ===== v4.73: 📔 Abo-Tagebuch. sb_abo: [{ i, k: Dienst, n, l: Logo, von, bis, ab: Tag der Erfassung, a: 1 = folgt ⚙ Meine Dienste, p: 1 = Probezeit, w: 1 ja 2 geht so 3 nein, o: Notiz, t: Titel, hb: Ende von Hand gesetzt, 2 = Dienst seitdem abgewählt }] =====
 var aboL = null, aboUi = { v: "t", e: "", f: "alle" }, aboT = 0;
 var aboLade = () => aboL ||= store.get("sb_abo", null) || [], aboSave = () => store.set("sb_abo", aboLade()), aboOffen = x => !x.bis || x.bis >= today(), aboZahlt = g => !isFreeGroup(g) && !SHOP.test(g.name);
 function aboTagPlus(t, n) { const d = new Date(t + "T12:00:00"); d.setDate(d.getDate() + n); return isoD(d); }
 // Gewählte Dienste mit dem Tagebuch abgleichen. Versehentliches An und Aus am selben Tag hinterlässt nichts
 function aboSync(still) {
-  if (window.PROBE_IMG || !state.groups.length) return []; const erst = !store.get("sb_abo", null), L = aboLade(), da = selectedGroups().filter(aboZahlt), h = today(), weg = []; let neu = erst;
-  for (const x of [...L]) if (x.a && aboOffen(x) && !da.some(g => g.key === x.k)) { neu = true; if (x.von === h && !x.o && !x.w) L.splice(L.indexOf(x), 1); else { x.bis = h; weg.push(x); } }
+  if (window.PROBE_IMG || !state.groups.length || !localStorage.getItem("sb_setupdone")) return []; const erst = !store.get("sb_abo", null), L = aboLade(), da = selectedGroups().filter(aboZahlt), h = today(), weg = []; let neu = erst;
+  for (const x of [...L]) if (x.a && !da.some(g => g.key === x.k)) {
+    if (x.hb) { if (x.hb === 1) { x.hb = 2; neu = true; } continue; } if (!aboOffen(x) || x.bis === h) continue;   // eigenes Ende gilt, Beendetes nicht nochmal melden
+    neu = true; if (x.von === h && !x.o && !x.w && !x.p) L.splice(L.indexOf(x), 1); else { x.bis = h; weg.push(x); } }
   for (const g of da) {
-    const alle = L.filter(x => x.k === g.key), auf = alle.find(x => aboOffen(x) && !(x.a && x.bis === h)); if (auf) { if (!auf.a) { auf.a = 1; neu = true; } continue; }
-    const letzt = alle.filter(x => x.a && x.bis >= aboTagPlus(h, -3) && !x.p).pop(); neu = true; if (letzt) { letzt.bis = ""; continue; }
+    const alle = L.filter(x => x.k === g.key), auf = alle.find(x => aboOffen(x) && !(x.a && x.bis === h && !x.hb)); if (auf) { if (!auf.a || auf.hb === 2) { auf.a = 1; if (auf.hb) auf.hb = 1; neu = true; } continue; }
+    if (alle.some(x => x.a && x.hb === 1 && !x.p && x.bis < h)) continue;   // von Hand beendet, in ⚙ nur noch nicht abgewählt
+    const letzt = alle.filter(x => x.a && x.bis >= aboTagPlus(h, -3) && !x.hb).pop(); neu = true; if (letzt) { letzt.bis = ""; continue; }
     L.push({ i: Date.now().toString(36) + L.length, k: g.key, n: g.name, l: g.logo || "", von: erst ? "" : h, bis: "", ab: h, a: 1 });
   }
   if (neu) aboSave(); if (weg.length && !still) toastAct(`📔 ${weg.map(x => x.n).join(", ")}: im Abo-Tagebuch beendet`, "Hat es sich gelohnt?", () => aboAuf()); return weg;
@@ -9626,7 +9679,7 @@ function aboSchau() {
   for (const s of Object.values(seen)) if (s.seenAt && !s.late) { const k = keyOf(s.type, s.id); (m.get(k) || m.set(k, []).get(k)).push(isoD(new Date(s.seenAt))); } return m;
 }
 async function aboTitel(run) {
-  const S = aboSchau(), L = aboLade(), bei = (x, t) => t >= (x.von || x.ab) && (!x.bis || t <= x.bis), ks = [...S].filter(([, l]) => l.some(t => L.some(x => bei(x, t)))).map(([k]) => k).slice(-400); let neu = false;
+  const S = aboSchau(), L = aboLade(), bei = (x, t) => t >= (x.von || x.ab) && (!x.bis || t <= x.bis), ks = [...S].filter(([, l]) => l.some(t => L.some(x => bei(x, t)))).map(([k, l]) => [k, L.some(x => x.t?.includes(k)) ? 1 : 0, l.reduce((a, b) => a > b ? a : b)]).sort((a, b) => a[1] - b[1] || b[2].localeCompare(a[2])).slice(0, 400).map(x => x[0]); let neu = false;
   await pool(ks, 6, async k => { if (aboUi.run !== run) return; const [t, id] = k.split(":"), inf = providerCache.get(k) || await titleProviders(t, Number(id)).catch(() => null); if (!inf) return;
     const da = new Set(gkeys(inf.ids)); for (const x of L) if (da.has(x.k) && !(x.t || []).includes(k) && S.get(k).some(d => bei(x, d))) { (x.t ||= []).push(k); neu = true; } });
   for (const x of L) if (x.t) { const n = x.t.filter(k => S.get(k)?.some(d => bei(x, d))); if (n.length !== x.t.length) { x.t = n; neu = true; } } if (neu) aboSave(); return S;
@@ -9651,12 +9704,12 @@ $("#aboDlg").addEventListener("click", async e => {
   const x = aboLade().find(x => x.i === q("[data-abi]")?.dataset.abi); if (!x) return; const w = q("[data-abw]"), a = q("[data-aba]")?.dataset.aba;
   if (w) { x.w = x.w === +w.dataset.abw ? 0 : +w.dataset.abw; buzz(8); aboSave(); aboMal(); }
   if (a === "edit") { const zu = aboUi.e === x.i; aboUi.e = zu ? "" : x.i; zu ? aboAuf() : aboMal(); }
-  if (a === "weg" && await askDel({ title: `Eintrag „${x.n}“ löschen?`, what: `Der Eintrag „${x.n}“`, n: 1, has: plUnd([aboZeit(x), x.o && "eine Notiz", x.w && "deine Bewertung"]), stays: "Gesehenes und deine Dienste bleiben, wie sie sind.", ok: "Eintrag löschen" })) { const L = aboLade(); L.splice(L.indexOf(x), 1); if (x.a && aboOffen(x)) { x.von = ""; x.bis = ""; x.ab = today(); delete x.o; delete x.w; delete x.t; delete x.p; L.push(x); } aboSave(); aboUi.e = ""; aboMal(); }
+  if (a === "weg" && await askDel({ title: `Eintrag „${x.n}“ löschen?`, what: `Der Eintrag „${x.n}“`, n: 1, has: plUnd([aboZeit(x), x.o && "eine Notiz", x.w && "deine Bewertung"]), stays: "Gesehenes und deine Dienste bleiben, wie sie sind.", ok: "Eintrag löschen" })) { const L = aboLade(); L.splice(L.indexOf(x), 1); if (x.a && aboOffen(x)) { x.von = ""; x.bis = ""; x.ab = today(); delete x.o; delete x.w; delete x.t; delete x.p; delete x.hb; L.push(x); } aboSave(); aboUi.e = ""; aboMal(); }
 });
 $("#aboDlg").addEventListener("change", e => {
   if (e.target.id === "aboNeu") { const g = groupByKey(e.target.value); if (!g) return; const x = { i: Date.now().toString(36), k: g.key, n: g.name, l: g.logo || "", von: "", bis: aboTagPlus(today(), -1), ab: today() }; aboLade().push(x); aboSave(); aboUi.e = x.i; aboMal(); $(`[data-abi="${x.i}"]`)?.scrollIntoView({ block: "center" }); return; }
   const f = e.target.dataset.abf, x = aboLade().find(x => x.i === e.target.closest("[data-abi]")?.dataset.abi); if (!f || !x) return; const v = e.target.type === "checkbox" ? e.target.checked ? 1 : 0 : e.target.value.trim();
-  if ((f === "von" && v && x.bis && v > x.bis) || (f === "bis" && v && x.von && v < x.von)) { toast("Das Ende liegt vor dem Anfang"); e.target.value = x[f] || ""; return; } x[f] = v; if (f === "bis" || f === "p") delete x.hin; aboSave(); $(`[data-abi="${x.i}"] .aboh small`).innerHTML = aboZeit(x);
+  if ((f === "von" && v && x.bis && v > x.bis) || (f === "bis" && v && x.von && v < x.von)) { toast("Das Ende liegt vor dem Anfang"); e.target.value = x[f] || ""; return; } x[f] = v; if (f === "bis") { if (v) x.hb = selectedGroups().some(g => g.key === x.k) ? 1 : 2; else delete x.hb; } if (f === "bis" || f === "p") delete x.hin; aboSave(); $(`[data-abi="${x.i}"] .aboh small`).innerHTML = aboZeit(x);
 });
 // 📼 Wann lief was? – aus der Mitschrift sb_lz, keine Abfrage
 var lzG = ([id, art, zus]) => { if (art === "addon") return { name: zus }; const g = SA_G[id] && state.groups.find(g => SA_G[id].test(g.name) && !/channel$/i.test(g.name)); return g || { name: id ? id[0].toUpperCase() + id.slice(1) : "?" }; };
@@ -10290,6 +10343,7 @@ $("#optLst").addEventListener("change", e => { state.opts.lstNav = e.target.chec
 $("#optDeStart").addEventListener("change", e => { state.opts.deStart = e.target.checked; saveOpts(); });
 $("#optYearBox").addEventListener("change", e => { state.opts.yearBox = e.target.checked; saveOpts(); if (state.view === "stats") loadView(true); });
 $("#optDayCnt").addEventListener("change", e => { state.opts.dayCnt = e.target.checked; saveOpts(); });
+$("#optLos").addEventListener("change", e => { state.opts.losAsk = e.target.checked; saveOpts(); });
 $("#optNextPart").addEventListener("change", e => { state.opts.nextPart = e.target.checked; saveOpts(); });
 $("#optAutoSeen").addEventListener("change", e => { state.opts.autoSeen = e.target.checked; saveOpts(); });
 $("#optDevWd").addEventListener("change", e => { state.opts.devWd = e.target.checked; saveOpts(); });
@@ -13215,8 +13269,19 @@ async function openDuel() {
   upd(); infos = await pool(all, 8, w => titleProviders(w.type, w.id).catch(() => null)); upd();
   dets = await pool(all, 8, w => body._run === run ? titleDetails(w.type, w.id).catch(() => null) : null); if (!duel) upd();
 }
+// ⏳ Was in den nächsten 14 Tagen verschwindet, ist sicher dabei (höchstens zwei Plätze), der Rest bleibt Zufall
+function ausVor(l, k = x => x) {
+  const w = l.filter(x => { const t = k(x), a = !t.vor && ausInfo(keyOf(t.type, t.id)); return a && a.l[0].n <= 14; }).slice(0, 2); return w.length ? [...w, ...l.filter(x => !w.includes(x))] : l;
+}
+const ausChip = w => { const k = keyOf(w.type, w.id), a = ausInfo(k); return a && a.l[0].n <= 14 ? `<span class="ausch">${esc(ausText(k, true))}</span>` : ""; };
+// ▶ Vom Sieger direkt los: höchstens drei eigene Dienste, der genaue Link kommt nach
+async function siegLos(sel, w, info) {
+  const k = keyOf(w.type, w.id), box = () => { const b = $(sel); return b?.dataset.sl === k ? b : null; }; info ||= await titleProviders(w.type, w.id).catch(() => null); if (!info || !box()) return;
+  const i3 = { ...info, ids: uniqGroups(mineOf(info)).slice(0, 3) }; if (!i3.ids.length) return; const mal = () => { const b = box(); if (b) b.innerHTML = provLinksHTML({ title: w.title }, i3, deepCache.get(k)); };
+  mal(); if (!deepCache.has(k)) { await deepLinks(w.type, w.id).catch(() => {}); mal(); }
+}
 function startDuel(list, size = 16) {
-  $("#duelBody")._run = null; useTick("duel"); const pool_ = shuffle([...list]).slice(0, size);
+  $("#duelBody")._run = null; useTick("duel"); const pool_ = shuffle(ausVor(shuffle([...list]), x => x.w).slice(0, size));
   duel = { round: pool_, next: [], i: 0, path: [], total: pool_.length - 1, done: 0 };
   renderDuel();
 }
@@ -13234,7 +13299,7 @@ async function renderDuel() {
     const gen = (dd?.genres || []).slice(0, 2).map(g => g.name).join(", ");
     const provs = uniqGroups(mineOf(x.info)).slice(0, 3);
     return `<div class="dc" data-side="${side}"><div class="dp" style="background-image:url('${IMG}${imgSz("w342")}${esc(x.w.poster || dd?.poster_path || "")}')"></div>
-      <div class="dt">${esc(x.w.title)}</div><div class="dm">${esc([x.w.year || (dd?.release_date || dd?.first_air_date || "").slice(0, 4), run].filter(Boolean).join(" · "))}${dd?.vote_average ? ` · ★ ${fmt1(dd.vote_average)}` : ""}<br>${esc(gen)}${x.w.vor ? `<br><span class="vorb">✨ Vorschlag</span>` : ""}</div>
+      <div class="dt">${esc(x.w.title)}</div><div class="dm">${esc([x.w.year || (dd?.release_date || dd?.first_air_date || "").slice(0, 4), run].filter(Boolean).join(" · "))}${dd?.vote_average ? ` · ★ ${fmt1(dd.vote_average)}` : ""}<br>${esc(gen)}${x.w.vor ? `<br><span class="vorb">✨ Vorschlag</span>` : ""}${(c => c && "<br>" + c)(ausChip(x.w))}</div>
       <div class="dprov">${provs.map(g => g.logo ? `<img src="${IMG}${imgSz("w92")}${esc(g.logo)}" alt="" title="${esc(g.name)}">` : "").join("")}</div></div>`;
   };
   body.innerHTML = `<div class="duelhead"><b>${rn}</b>Duell ${Math.floor(d.i / 2) + 1} von ${Math.floor(n / 2)}</div>
@@ -13258,9 +13323,10 @@ function duelWinner(x) {
   const conf = Array.from({ length: 26 }, (_, i) => `<i style="left:${Math.random() * 100}%;animation-delay:${(Math.random() * .8).toFixed(2)}s">${["🎉", "⭐", "🍿", "✨", "🎬"][i % 5]}</i>`).join("");
   $("#duelBody").innerHTML = `<div class="duelwin"><div class="confetti">${conf}</div><div class="trophy">🏆</div><div class="sk" style="color:var(--muted);letter-spacing:.1em;font-size:12px">HEUTE SCHAUST DU</div>
     <div class="dp" style="background-image:url('${IMG}${imgSz("w342")}${esc(x.w.poster || "")}')"></div><h3>${esc(x.w.title)}</h3>
-    <div class="duelpath">${beat.length ? `hat ${beat.map(esc).join(", ")} geschlagen` : ""}</div>
-    <div class="actions" style="justify-content:center"><button class="small" data-dw="again">🔁 Nochmal</button>${x.w.vor && !watch[k] ? `<button class="small" data-dw="merk">☆ Merken</button>` : ""}<button class="on" data-dw="open">▶ Ansehen</button></div></div>`;
-  $("#duelBody").style.position = "relative";
+    <div class="duelpath">${beat.length ? `hat ${beat.map(esc).join(", ")} geschlagen` : ""}</div>${ausChip(x.w)}
+    <div class="sieg provlinks" data-sl="${k}"></div>
+    <div class="actions" style="justify-content:center"><button class="small" data-dw="again">🔁 Nochmal</button>${x.w.vor && !watch[k] ? `<button class="small" data-dw="merk">☆ Merken</button>` : ""}<button class="on" data-dw="open">🎬 Titel öffnen</button></div></div>`;
+  $("#duelBody").style.position = "relative"; siegLos("#duelBody .sieg", x.w, x.info);
   $("#duelBody").onclick = e => {
     const b = e.target.closest("[data-dw]"); if (!b) return;
     if (b.dataset.dw === "again") { duel = null; openDuel(); }
@@ -17638,7 +17704,7 @@ function wheelPool() {
 function wheelShuffle() {
   const p = wheelPool(), o = wheelOpts();
   for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
-  wheel.items = p.slice(0, o.n); wheel.res = null;
+  wheel.items = shuffle(ausVor(p).slice(0, o.n)); wheel.res = null;
   renderWheel();
 }
 function wheelSVG(items) {
@@ -17720,8 +17786,8 @@ function wheelSpin(dir = 1, um = 6) {
 function wheelShowRes() {
   const w = wheel.res; if (!w) return;
   $("#whRes").innerHTML = `<div class="wres">${cardHTML({ ...w, genres: w.genreIds || [] })}<div class="wtxt"><b>🍿 Heute: ${esc(w.title)}</b>
-    <span data-ex="graph" class="note">Antippen für Details & wo es läuft.</span>
-    <div class="row" style="margin-top:8px">${w.vor && !watch[keyOf(w.type, w.id)] ? `<button class="small" data-wa="merk">☆ Merken</button>` : ""}<button class="small" data-wa="out">❌ Raus damit & nochmal</button></div></div></div>`;
+    <span data-ex="graph" class="note">Antippen für Details.</span>${ausChip(w)}<div class="sieg provlinks" data-sl="${keyOf(w.type, w.id)}"></div>
+    <div class="row" style="margin-top:8px">${w.vor && !watch[keyOf(w.type, w.id)] ? `<button class="small" data-wa="merk">☆ Merken</button>` : ""}<button class="small" data-wa="out">❌ Raus damit & nochmal</button></div></div></div>`; siegLos("#whRes .sieg", w, wheel.all.find(x => x.w === w)?.info);
 }
 $("#wheelBody").addEventListener("click", e => {
   const t = e.target;
@@ -17743,6 +17809,10 @@ $("#wheelBody").addEventListener("change", e => {
 const WHATSNEW = {
   "4.73": ["👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
+           "🎬 Kalender: vergangene Tage zeigen das Poster von dem, was du geschaut hast",
+           "👁 „Geschaut?“ Kommst du vom Streamingdienst zurück, fragt die App einmal. Abschaltbar in ⚙ → Titel-Fenster",
+           "🏆 Film-Duell und Rad: beim Sieger steht gleich dein Dienst. Was bald verschwindet, ist sicher dabei",
+           "✎ Die Suche in Merkliste und Gesehen findet auch deine Zettel",
            "📼 Wann lief was? Für Gemerktes und Angefangenes, im Abo-Tagebuch",
            "🪢 Filmfäden: „Andere Leute“ mischt jetzt wirklich, „Ganz neu“ tauscht alle sechs",
            "🧵 Entdeckungspfad: Lange drücken öffnet auch Merkmale, Reihen und Studios. Die Namen verdecken sich nicht mehr",
@@ -18845,7 +18915,7 @@ function allAtGlanceHTML() {
     ${G("☆ Merkliste &amp; Gesehen",
       R("📋 Nutzerlisten", "Listen von anderen merken: im Titel unter „Was kommt darin vor?“ lange drücken, danach in der Merkliste", "ul"),
       R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus"),
-      R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein", "cal"),
+      R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein. Vergangene Tage zeigen, was du geschaut hast", "cal"),
       R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber"),
       R("⏸ Serie ruht · ⏱ Aufholplan", "in „Weiterschauen“ lange drücken. Wie viel bis zur nächsten Staffel offen ist, steht über dem Fortschritt", "disc"),
       R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen"),
@@ -18873,6 +18943,7 @@ function allAtGlanceHTML() {
       R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter 🏷 Inhalt – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "Reiter 🏷 Inhalt und ℹ️ Mehr – Kosten, Einnahmen, Titel woanders, Webseite, Kinofolgen", "titleset"),
       R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("👁 „Geschaut?“", "fragt nach dem Zurückkommen vom Streamingdienst · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("📚 Nächster Teil · 📤 Teilen-Knopf", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"))}
     ${G("👤 Personen &amp; Karten",
@@ -19216,7 +19287,7 @@ function renderLook() {
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
   $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
-  $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
+  $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLos").checked = state.opts.losAsk !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
   $("#optReduceMotion").checked = isRM();
   $("#optSaver").value = state.opts.imgSaver || "auto";
@@ -19330,7 +19401,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart lstNav deStart feat stPin bech vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles".split(" "));
+const SU_KEYS = new Set("langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["sb_providers", "sb_hiddencats", "sb_catorder", "sb_catemoji"];
 const SU = { l: store.get("sb_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -19496,7 +19567,7 @@ function setupRow() {
 }
 $("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
 $("#settings").addEventListener("close", () => {
-  const first = !localStorage.getItem("sb_setupdone") && !!getKey() && !!state.selected?.length; if (first) stPut("sb_setupdone", "1");
+  const first = !localStorage.getItem("sb_setupdone") && !!getKey() && !!state.selected?.length; if (first) { stPut("sb_setupdone", "1"); aboSync(true); }
   if (provDirty || first) { provDirty = false; renderNav(); loadView(true); }
   if (first) setTimeout(() => einAuf(true), 450);
 });
