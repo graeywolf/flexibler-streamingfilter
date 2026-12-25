@@ -177,7 +177,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 123 | **live (4.46)** | 🛡 **Inhalts-Ampel:** Doppelprüfung für Eltern mit grün/gelb/rot, einstellbar | nur kostenlose TMDB-Angaben; „Does the Dog Die“ als mögliche Erweiterung, siehe `TODO.md` |
 | 124 | live (4.47) | 🔑 **Einrichtung für Neue:** roter Hinweis ohne TMDB-Schlüssel, Anleitung in vier Schritten | keine Anfragen |
 | 125 | live (4.48) | 🔍 **Suche bleibt stehen** bei Kategorie und Sortierung; 🏷-Bereich abschaltbar | keine zusätzlichen Kosten |
-| 126 | später | 🐶 **Does the Dog Die anschließen:** optionales Schlüssel-Feld, zugeklappt unter ⚙ → 🔑 Zugänge; Stimmen und selbst gewählte Themen (Hund stirbt, Spinnen, Jumpscares …) in der Inhalts-Ampel | erst wenn der Besitzer einen Schlüssel hat; zuerst testen, ob Anfragen aus dem Browser erlaubt sind; Einzelheiten in `TODO.md` |
+| 126 | geht nicht | 🐶 **Does the Dog Die direkt in der App:** Die Seite erlaubt keine Anfragen aus dem Browser (am 25.12.2026 geprüft: keine CORS-Freigabe, auch nicht bei der Vorab-Anfrage). Ein Schlüssel ändert daran nichts | nur mit eigenem Server möglich; der direkte Link seit 4.61 bleibt |
 | 127 | Merkliste live (4.50), Rest offen | ⏱ **Tempo-Durchgang durch die ganze App:** Merkliste und Gesehen mit 200/500/1000/2000 Titeln, dazu Start, Suche, Statistik und Extra-Fenster | Einzelheiten in `TODO.md`; erst messen, dann nur das Langsamste ändern |
 | 128 | live (4.49) | ↩ **Einstellungen:** Rückgängig, Verlauf, Standard | keine Anfragen |
 | 129 | live (4.51) | 👭📖💬 **Mehr zum Titel:** Bechdel-Test, Vorlage mit Buchreihe, Meinungen, Kosten, Titel woanders, Webseite, Kinofolgen, Trailer je Staffel, Social Media | Wikidata und TMDB, kostenlos |
@@ -219,6 +219,9 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 165 | live 4.60 | ⚗️ **Alchemie:** nach dem ersten Merkmal graut sofort aus, was nicht passt | Test `v460` |
 | 166 | live 4.60 | 📋 **Nutzerlisten merken** (`su_ulist`), Übersicht in der Merkliste | Test `v460` |
 | 168 | live 4.61 | ⭐ **Wortwahl:** „An neue Staffel erinnern“ statt „melden“ (klang nach Verstoß melden) | Test `staffeln` |
+| 180 | bereit | ☀ **Helles Design** als Wahl in ⚙ → 🎨 Aussehen, Standard bleibt dunkel. Niedrige Priorität | jede Ansicht hell angesehen, nichts unlesbar |
+| 179 | bereit | 🧹 **Titel-Fenster aufräumen:** erst Bilder A/B zeigen, der Besitzer wählt | Bilder liegen vor |
+| 178 | bereit | 🔋 **Akku:** messen, was die App im Ruhezustand rechnet und ob im Hintergrund etwas weiterläuft | Messwerte vorher/nachher |
 | 177 | live 4.62 | 🎨 **Aussehen aufgeteilt:** Farbe & App-Symbol, Animationen, Startbild & Saison, Kindermodus, Personen ohne Foto, Sammelkarten | Test `v462` |
 | 176 | live 4.62 | ✕ **Listen-Suche:** ✕ statt 🔧, mehrere Titel auswählen über langes Drücken | Test `v462`, `v454b` |
 | 175 | live 4.62 | 👋 **Fragen:** neuer Schritt „Emojis oder Wörter?“, jede Antwort wirkt, Übersicht und ↶ am Ende | Test `v462`, `einrichtung` |
