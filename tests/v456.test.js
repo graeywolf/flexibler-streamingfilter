@@ -10,10 +10,10 @@ const { start, check, finish, OUT } = require('./lib');
 
   // Titel-Fenster
   await ev(() => openDetail('movie', 120)); await warte(() => detailKey === 'movie:120' && $('#dEntd'));
-  check('🧭 Weiter entdecken ist aufgeklappt', await ev(() => $('#dEntd').open));
-  await ev(() => $('#dEntd').querySelector('summary').click()); await w(400);
-  check('Zuklappen bleibt gemerkt', await ev(() => state.opts.entdZu === true));
-  await ev(() => { state.opts.entdZu = false; saveOpts(); });
+  check('🧭 Entdecken ist offen', await ev(() => !$('#dP-e').hidden));
+  await ev(() => $('#dTabs [data-dtab="m"]').click()); await w(400);
+  check('Reiter bleibt gemerkt', await ev(() => state.opts.dtab.movie === 'm'));
+  await ev(() => { delete state.opts.dtab; saveOpts(); });
   await ev(() => { $('#dMx').open = true; }); await warte(() => Array.isArray(MX.get(detailKey)?.ti)); await w(300);
   const ti = await ev(() => ({ n: document.querySelectorAll('#dMx .ttl span').length, t: $('#dMx .ttl').textContent, b: $('[data-mxti]')?.textContent }));
   check('Titel woanders: nur Deutsch und Englisch', ti.n === 2 && /Herr der Ringe/.test(ti.t) && /Lord of the Rings/.test(ti.t) && /weitere/.test(ti.b || ''), JSON.stringify(ti));
@@ -27,7 +27,7 @@ const { start, check, finish, OUT } = require('./lib');
   check('kurze Namen', await ev(() => ['Sony Pictures Core Amazon Channel', 'ProSieben Fun Amazon Channel', 'Joyn Plus', 'Amazon Prime Video', 'HBO Max'].map(provKurz).join() === 'Sony,ProSieben,Joyn Plus,Prime,HBO Max'));
   await p.screenshot({ path: OUT + '/v456-dienste.png' });
   // Merkmal merken
-  await ev(() => { $('#dFeat').open = true; }); await warte(() => document.querySelectorAll('#ftBody [data-ftc^="t"]').length > 4 && !/lädt …/.test($('#ftBody').textContent)); await w(500);
+  await ev(() => { dTabAuf($('#dFeat')); $('#dFeat').open = true; }); await warte(() => document.querySelectorAll('#ftBody [data-ftc^="t"]').length > 4 && !/lädt …/.test($('#ftBody').textContent)); await w(500);
   const key = await ev(() => document.querySelector('#ftBody [data-ftc^="t"]').dataset.mk);
   await lang(`#ftBody [data-mk="${key}"]`);
   check('lange drücken merkt mit ★, ohne zu suchen', await ev(k => mst.length === 1 && mst[0].key === k && document.querySelector(`#ftBody [data-mk="${k}"]`).hasAttribute('data-st') && !FT.sel.length, key), await ev(() => mst[0]?.n));
@@ -87,6 +87,6 @@ const { start, check, finish, OUT } = require('./lib');
   await p.click('#buchBox .on[data-vgo]');
   check('von dort zum Film', await warte(() => $('#detail').open && detailKey === 'movie:438631'));
   await zu(); await ev(() => openSettings('#secTitle')); await w(900);
-  check('Einstellungen zeigen Suchmaschine und Aufklappen', await ev(() => $('#optSuche').value === 'ddg' && $('#optEntd').checked));
+  check('Einstellungen zeigen die Suchmaschine', await ev(() => $('#optSuche').value === 'ddg'));
   await browser.close(); finish(errors);
 })();

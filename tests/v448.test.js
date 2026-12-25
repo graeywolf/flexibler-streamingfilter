@@ -15,6 +15,6 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   await p.click('#btnSearch'); await p.fill('#search', 'Matrix'); await cat('scifi'); const h = await st(); check('mitten im Tippen: Text bleibt', h.q === 'Matrix' && h.feld === 'Matrix'); await fertig(); check('und zeigt Treffer', (await st()).n > 0);
   await p.fill('#search', ''); await cat('scifi'); await fertig(); check('leeres Suchfeld: normale Liste', await ev(() => !state.query && !state.searchOpen && $$('#grid .card').length > 5)); await ev(() => { state.gsel = {}; store.set('su_gsel', {}); });
   await ev(() => openSettings('#secTitle')); await w(700); check('🏷 Schalter da und an', await ev(() => $('#optFeat').checked)); await p.click('#optFeat'); await ev(() => $('#settings').close()); await w(300); await ev(() => { openDetail('movie', 496243); }); await p.waitForFunction(() => $('#dAmp') && $('#recBox')); check('🏷 aus: Bereich fehlt', await ev(() => !$('#dFeat')));
-  await ev(() => { $('#detail').close(); state.opts.feat = true; }); await w(300); await ev(() => { openDetail('movie', 496243); }); await p.waitForSelector('#dFeat'); check('🏷 an: Bereich da', true);
+  await ev(() => { $('#detail').close(); state.opts.feat = true; }); await w(300); await ev(() => { openDetail('movie', 496243); }); await p.waitForSelector('#dFeat', { state: 'attached' }); check('🏷 an: Bereich da', true);
   await browser.close(); finish(errors);
 })();

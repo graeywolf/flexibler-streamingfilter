@@ -23,7 +23,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   await ev(() => sdOpen('movie:27205')); await w(300); await ev(() => $('[data-sd="x"]').click()); await w(500); check('📅 ohne Datum', await ev(() => seen['movie:27205'].seenAt === 0 && /ohne Datum/.test($('#dMyRate').textContent))); await zu();
   // Folgen: nichts rutscht
   const F = '#dProgBody .ep[data-s="2"][data-e="4"]', y = () => ev(F => $(F).getBoundingClientRect().top, F);
-  await auf('tv', 66732); await ev(() => { $('#dProg').open = true; }); await w(900); await ev(F => $(F).scrollIntoView({ block: 'center' }), F); await w(200);
+  await auf('tv', 66732); await ev(() => { dTabAuf($('#dProg')); $('#dProg').open = true; }); await w(900); await ev(F => $(F).scrollIntoView({ block: 'center' }), F); await w(200);
   const y0 = await y(); await ev(F => $(F).click(), F); await w(700); const y1 = await y(); check('Folge bleibt unter dem Finger', Math.abs(y1 - y0) < 3, `${y0} → ${y1}`); await shot('folge');
   check('Knopf „Alle davor auch“', await ev(() => /Alle davor auch/.test($('#toast').textContent))); await ev(() => $('#toast .tbtn')?.click()); await w(300); check('… hakt ab', await ev(() => progress['tv:66732'].eps[1]?.length === 8 && progress['tv:66732'].eps[2].length === 4)); await zu();
   // Suche mit „Filme“
