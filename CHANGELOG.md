@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.64 – Kategorie-Leiste und Feinschliff
+- **🔖 Gemerkte Filter:** 1× grün, 2× rot (schließt seine Kategorien und Dienste aus), 3× aus. Frei gewählte Kategorien bleiben daneben an. Langes Drücken: umbenennen oder löschen.
+- **↔ Reihenfolge der Kategorien:** lange drücken → links, rechts oder alle ordnen. In ⚙ zusätzlich ⤒ für ganz nach vorn. Aktive stehen immer links.
+- **🎞 Titel-Fenster:** „Ähnliche Titel“ klappt wieder zu. Die Seite hinter einem Fenster scrollt nicht mehr mit.
+- **📖 Vorlage:** Buch, Manga und Comic im selben Rahmen wie die anderen Bereiche, mit Sprung aus dem Reiter „Reihe“.
+- **🛋 Raum:** Bildschirme schimmern und die Konsole wackelt, bis man sie angetippt hat. Der Begleiter klopft den Fernseher um.
+- **Ruhiger:** kein Zwischenbild mehr unter 🎲. Fotoblende nur beim Öffnen des großen Titelbilds.
+- **🛡 „ohne rote Ampel“** heißt der Suchfilter jetzt. Langes Drücken erklärt alle Knöpfe dieser Reihe.
+- **Behoben:** Kategorie-Knopf schrumpfte beim Wechsel auf Rot, Text im Szenen-Strom ließ sich markieren.
+
 ## v4.63 – Titel-Fenster mit Reitern, Raum und Filmfäden
 - **🎞 Titel-Fenster:** vier Reiter unter den Diensten: 🧭 Entdecken, 📚 Reihe (bei Serien 📺 Staffeln), 🏷 Inhalt, ℹ️ Mehr. Der zuletzt gewählte Reiter bleibt gemerkt, laufende Serien öffnen bei Staffeln.
 - **🧵 Filmfäden** (Statistik): sechs deiner Leute als farbige Fäden durch deine Titel, nach Filmjahr oder deinem Weg.
