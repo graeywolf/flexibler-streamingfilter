@@ -2070,7 +2070,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   <h1><span>Flexibler</span> <span>Streamingfilter</span></h1>
   <div class="hbtns">
     <button id="btnHelp" data-help="Hilfe: Was die App kann und was die Symbole bedeuten."><i class="hi">ⓘ</i></button>
-    <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst."><i class="bell"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10 20.500h4"/></svg></i><span class="badge" id="newsBadge" hidden></span></button>
+    <button id="btnNews" aria-label="Neuigkeiten" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst."><i class="bell"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10 20.500h4"/></svg></i><span class="badge" id="newsBadge" hidden></span></button>
     <button id="btnRandom" data-help="Was schauen wir heute? Zufall, Film-Duell oder Filmabend mit mehreren Leuten."><i class="hi">🎲</i></button>
     <button id="btnSettings" data-help="Schlüssel, Dienste, Sichern & Laden"><i class="hi">⚙</i></button>
   </div>
@@ -2098,7 +2098,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <input id="search" type="search" placeholder="Titel, Person, 🏷 …" enterkeyhint="search" autocomplete="off">
       <button class="icon" id="searchClose" title="Suche löschen" data-help="Suche löschen und zurück zur Ausgangsansicht">✕</button>
     </div>
-    <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter)."><i data-zi="suche"></i></button>
+    <button class="icon" id="btnSearch" aria-label="Suchen" data-help="Titel oder Person suchen (zeigt alle Anbieter)."><i data-zi="suche"></i></button>
     <div class="lsbox" id="lsBox" hidden><input id="lsQ" type="search" placeholder="In der Liste suchen …" enterkeyhint="search" autocomplete="off"><span class="lsn" id="lsN"></span></div>
     <button class="icon" id="lsX" hidden title="Suche löschen" data-help="Suche löschen und wieder alle Titel zeigen">✕</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
@@ -2162,11 +2162,11 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <option value="0">Zeit</option><option value="30">≤ 30 Min.</option><option value="60">≤ 60 Min.</option><option value="90">≤ 90 Min.</option><option value="120">≤ 2 Std.</option><option value="150">≤ 2½ Std.</option></select>
       <select id="wMood" class="wsel" title="Worauf hast du Lust?" data-help="🎭 Stimmung: zeigt nur Titel mit passenden Genres.">
         <option value="">🎭 Stimmung</option><option value="light">😄 Leicht</option><option value="tense">😱 Spannend</option><option value="scary">👻 Gruselig</option><option value="fantasy">🚀 Fantastisch</option><option value="deep">🤔 Nachdenklich</option><option value="love">❤️ Romantisch</option></select>
-      <button class="icon push" id="btnCats" hidden aria-expanded="false" data-help="🏷 Kategorien auf- und zuklappen. Eine gewählte Kategorie bleibt immer sichtbar."><i data-zi="i"></i></button>
-      <button class="icon" id="btnGap" hidden aria-expanded="false" data-help="☑ Serien, die als gesehen markiert sind, bei denen aber noch Folgen ohne Haken sind."><i data-zi="feat"></i></button>
-      <button class="icon" id="btnKd" hidden data-help="❓ Kennst du das? Titel per Wischen als gesehen nachtragen – die App schlägt vor, was du wahrscheinlich schon kennst."><i data-zi="frage"></i></button>
-      <button class="icon push" id="btnGalaxy" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut."><i data-zi="fran"></i></button>
-      <button class="icon" id="btnWall" data-help="Poster-Wand an/aus: alle Poster als große Wand direkt hier – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen. Bleibt eingeschaltet, bis du wieder tippst."><i data-zi="bild"></i></button>
+      <button class="icon push" id="btnCats" aria-label="Kategorien" hidden aria-expanded="false" data-help="Kategorien auf- und zuklappen. Eine gewählte Kategorie bleibt immer sichtbar."><i data-zi="i"></i></button>
+      <button class="icon" id="btnGap" aria-label="Offene Folgen" hidden aria-expanded="false" data-help="Serien, die als gesehen markiert sind, bei denen aber noch Folgen ohne Haken sind."><i data-zi="feat"></i></button>
+      <button class="icon" id="btnKd" aria-label="Kennst du das?" hidden data-help="Kennst du das? Titel per Wischen als gesehen nachtragen – die App schlägt vor, was du wahrscheinlich schon kennst."><i data-zi="frage"></i></button>
+      <button class="icon push" id="btnGalaxy" aria-label="Serien-Galaxie" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut."><i data-zi="fran"></i></button>
+      <button class="icon" id="btnWall" aria-label="Poster-Wand" data-help="Poster-Wand an/aus: alle Poster als große Wand direkt hier – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen. Bleibt eingeschaltet, bis du wieder tippst."><i data-zi="bild"></i></button>
       <button class="icon" id="btnLayout2" data-help="Ansicht umschalten: Kacheln oder kompakte Liste (kleines Bild, Titel, Infos) – gut zum Durchscrollen.">☰</button>
     </div>
     <div class="chips" id="seenCats" hidden></div>
@@ -6456,7 +6456,7 @@ $("#qaRes").addEventListener("click", e => {
   if (sn) {
     const k = sn.dataset.qs, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
     if (seen[k]) { if (seen[k].wasWatch && !watch[k]) { watch[k] = seen[k].wasWatch; saveWatch(); } gonePut(k, seen[k]); delete seen[k]; diaryOut(k); QA.dirty = true; saveSeen(); toast("Nicht mehr als gesehen markiert", sn); qaMarkStars(); return; }
-    const lag = !!watch[k]; markSeenQuick(it, null, QA.ges); saveSeen(); saveWatch(); qaMarkStars(); buzz(10);
+    const lag = !!watch[k]; markSeenQuick(it, null, QA.ges); saveSeen(); saveWatch(); qaMarkStars(); vib("gesehen");
     toast(lag ? "👁 Gesehen, nicht mehr auf der Merkliste" : "👁 Als gesehen eingetragen", sn);
     if (fx("bounce") && !isRM()) sn.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], { duration: 350 });
     if (it.type === "tv" && state.opts.askEps !== false) titleDetails("tv", it.id, true).then(d => askAllEps(k, d)).catch(() => {});
@@ -6467,7 +6467,7 @@ $("#qaRes").addEventListener("click", e => {
     const k = st.dataset.qk, it = QA.res.find(x => keyOf(x.type, x.id) === k); if (!it) return;
     const lname = lists.find(l => l.id === qaTarget())?.name;
     let w0; if (qaIn(k)) { if (qaTarget()) watch[k].lists = (watch[k].lists || []).filter(x => x !== qaTarget()); else { w0 = watch[k]; delete watch[k]; } QA.dirty = true; if (w0?.memo) memoUndo(k, w0, qaMarkStars); else toast(qaTarget() ? `Aus „${lname}“ genommen` : rausTxt(k), st); }
-    else { qaMerk(it); flyMark(st.closest(".qai")?.querySelector("img, .qaim"), st); toast(`★ Gemerkt${lname ? ` · in „${lname}“` : ""}`, st); buzz(10); }
+    else { qaMerk(it); flyMark(st.closest(".qai")?.querySelector("img, .qaim"), st); toast(`★ Gemerkt${lname ? ` · in „${lname}“` : ""}`, st); vib("merk"); }
     saveWatch(); qaMarkStars();
     if (qaIn(k) && fx("bounce") && !isRM()) { st.classList.remove("pop"); void st.offsetWidth; st.animate([{ transform: "scale(.6) rotate(-90deg)" }, { transform: "scale(1.25) rotate(10deg)" }, { transform: "none" }], { duration: 450, easing: "ease-out" }); }
     return;
@@ -6732,7 +6732,7 @@ function tqClick(b) {
       seen[k] = { ...record({ ...it, type: c.dataset.type, id: Number(c.dataset.id) }), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(c.dataset.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
       delete watch[k];
       if (!d) titleDetails(c.dataset.type, Number(c.dataset.id)).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(c.dataset.type, dd)); saveSeen(); } }).catch(() => {});
-      toast("👁 → Gesehen", b); buzz(10);
+      toast("👁 → Gesehen", b); vib("gesehen");
       if (fx("bounce") && !isRM()) b.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], { duration: 350 });
     }
   } else {
@@ -6744,7 +6744,7 @@ function tqClick(b) {
       const s0 = seen[k]; tqBack.set(k, { s: s0 });
       watch[k] = s0.wasWatch || { ...record(s0), added: Date.now(), lastMine: [] };
       gonePut(k, s0); delete seen[k];
-      toast("☆ Zurück auf die Merkliste", b); buzz(10);
+      toast("☆ Zurück auf die Merkliste", b); vib("merk");
     }
   }
   saveWatch(); saveSeen(); updateCounts(); applyLs();
@@ -7691,12 +7691,12 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         if (now && type === "movie") logDiary(k);
         delete watch[k]; saveWatch(); saveSeen();
         if (!d) titleDetails(type, id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(type, dd)); saveSeen(); } }).catch(() => {});
-        toast(now ? `👁 ${title}: gesehen (heute)` : `👁 ${title}: früher gesehen – ohne Datum`, c); buzz(10);
+        toast(now ? `👁 ${title}: gesehen (heute)` : `👁 ${title}: früher gesehen – ohne Datum`, c); vib("gesehen"); zdNeu();
         if (type === "tv") titleDetails("tv", id).then(dd => askAllEps(k, dd, true)).catch(() => {});
         else seenMilestone?.();
       }
-      if (a === "unseen") unsee(k, `${title}: nicht mehr gesehen`, () => $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))));
-      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); if (watch[k]) hgFrag(k); }
+      if (a === "unseen") { unsee(k, `${title}: nicht mehr gesehen`, () => { $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))); zdNeu(); }); zdNeu(); }
+      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) vib("merk"); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); if (watch[k]) hgFrag(k); }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); if (favs[k]) hgFrag(k); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
       QA.dirty = true; updateCounts();
@@ -7801,7 +7801,7 @@ function refreshActs(k) {
   const w = watch[k], sn = seen[k];
   const on = (act, v) => box.querySelector(`[data-act="${act}"]`)?.classList.toggle("on", !!v);
   on("seen", sn); eyeTo(box.querySelector('[data-act="seen"] .eyz'), sn ? 1 : 0, true); on("watch", w); on("caladd", calEntries.some(c => c.k === k));
-  const wi = box.querySelector('[data-act="watch"] .ic'); if (wi) wi.textContent = w ? "★" : "☆";
+  const wi = box.querySelector('[data-act="watch"] .ic'); if (wi) wi.textContent = w ? "★" : "☆"; zdReiheNeu();
   const lb = $("#dListBtn");
   if (w && !lb) box.querySelector('[data-act="credits"]')?.insertAdjacentHTML("afterend", `<button data-act="lists" id="dListBtn" title="Listen" data-help="Diesen Titel eigenen Listen zuordnen"></button>`);
   if (!w && lb) { lb.remove(); $("#listBox").innerHTML = ""; }
@@ -9339,7 +9339,7 @@ function afterProg(k) {
     if (st.aired >= 3 && st.watched >= st.aired && progress[k].cele !== st.aired) {
       progress[k].cele = st.aired;
       const roll = ["Ended", "Canceled"].includes(d.status) && epAdd.k === k && epAdd.n <= 12 && fxOn("credits");   // nicht beim Nachtragen ganzer Serien
-      setTimeout(() => { vib("fertig"); if (roll) endRoll(k, d, st.aired); else confetti(["🎉", "📺", "✨", "🍿", "⭐"]); toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!${movedTxt}` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
+      setTimeout(() => { if (roll) endRoll(k, d, st.aired); else confetti(["🎉", "📺", "✨", "🍿", "⭐"]); vib("fertig"); toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!${movedTxt}` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
     } else if (auto) toast(`👁 Alle Folgen gesehen – liegt jetzt unter Gesehen. Mit 👁 oben holst du sie zurück.`);
   }
   saveProgress(); dirty = true; refreshProg();
@@ -9475,10 +9475,11 @@ async function personWorks(pid) {
   }
   credCache.set(pid, m); return m;
 }
+const crHolt = new Map(), titelCred = k => { if (!crHolt.has(k)) { if (crHolt.size > 60) crHolt.delete(crHolt.keys().next().value); const [t, id] = k.split(":"), p = tmdb(`/${t}/${id}/${t === "tv" ? "aggregate_credits" : "credits"}`); crHolt.set(k, p); p.catch(() => crHolt.delete(k)); } return crHolt.get(k); };
 async function titleCast(k, max = 15) {
   const ck = max === 15 ? k : k + "#" + max; if (castCache.has(ck)) return castCache.get(ck);
   const [t, id] = k.split(":");
-  const r = await tmdb(`/${t}/${id}/${t === "tv" ? "aggregate_credits" : "credits"}`).catch(() => ({ cast: [], crew: [] }));
+  const r = await titelCred(k).catch(() => ({ cast: [], crew: [] }));
   const list = [...(r.cast || []).slice(0, max).map((x, i) => { const c = x.character || x.roles?.[0]?.character || "", self = SELF.test(c); return { id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0, self, gast: self ? !SELBST.test(c) : i >= 60, eps: x.total_episode_count || 0, cid: x.roles?.map(y => y.credit_id) }; }),
     ...(r.crew || []).filter(x => x.job === "Director" || (x.jobs || []).some(j => j.job === "Director")).map(x => ({ id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0 }))];
   castCache.set(ck, list); return list;
@@ -10605,7 +10606,7 @@ function zdStadt(p, art) {
       const fx = x + 2.5 + (j % sp) * z + z * .1, fy = bo - 2.5 - (Math.floor(j / sp) + 1) * z + z * .1, f = farbe(grp(q)), an = !!seen[q.k], g = (z * .8).toFixed(1); zdPkt.push({ ...q, i, px: fx + z * .4, py: fy + z * .4 });
       s += `<rect data-i="${i++}" x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="${g}" height="${g}" rx="${(z * .16).toFixed(1)}" ${q.neu ? `fill="none" stroke="${f}" stroke-dasharray="2 1.5"` : `fill="${f}"${an ? ' class="an"' : ' fill-opacity=".27"'}`}${zdSel === q.k ? ' class="sel"' : ""}/>`;
     });
-    const jede = platz >= 25 ? 1 : 2; if (n % jede === 0) s += `<text x="${(x + w / 2).toFixed(1)}" y="${bo + 14}" text-anchor="middle">${jahr}</text>`;
+    const jede = platz >= 31 ? 1 : 2; if (n % jede === 0) s += `<text x="${(x + w / 2).toFixed(1)}" y="${bo + 14}" text-anchor="middle">${jahr}</text>`;
   });
   s = `<line x1="0" x2="${W}" y1="${bo + .5}" y2="${bo + .5}" stroke="#3a4256"/>` + s;
   const leg = ord.map(g => { const a = l.filter(x => grp(x) === g && !x.neu); return a.length ? `<span><i style="background:${farbe(g)}"></i>${name(g)} <b>${a.length}</b></span>` : ""; }).join("");
@@ -10652,9 +10653,10 @@ function zdEtappe(l, hier) {   // l: [{ k, t, y, v, c, min, bud, rev, kino, da }
 }
 function zdReiheHTML(l, hier) {
   const svg = zdEtappe(l, hier); if (!svg) return ""; const da = l.filter(x => x.da), min = da.reduce((s, x) => s + (x.min || 0), 0), ges = da.filter(x => seen[x.k]), offen = da.filter(x => !seen[x.k]).reduce((s, x) => s + (x.min || 0), 0), q = l.find(x => x.k === zdCSel), geld = l.some(x => x.rev && x.bud), zu = zdZu("zdReihe"), g = q && zdGeld(q);
-  return `<div class="zdk${zu ? " zu" : ""}"><button class="zdh" data-zdauf aria-expanded="${!zu}" data-help="Die Reihe als Bergtour: hoher Berg = gut bewertet, breiter Berg = langer Film, Fahne = gesehen. Die Münze zeigt die Einnahmen, das Graue darin die Kosten.">${zi("zdberg")}<span>Alle am Stück: ${da.some(x => !x.min) ? "über " : ""}${zdStd(min)}<small>${!ges.length ? "Noch keinen Gipfel erreicht" : ges.length < da.length ? `${ges.length} von ${da.length} geschafft${offen ? `, noch ${zdStd(offen)}` : ""}` : "Alle Gipfel geschafft"}</small></span>${ZI_PF}</button>${zu ? "" : `${svg}<div class="zdl"><span><i style="background:var(--accent)"></i>gesehen</span>${geld ? `<span><i style="background:var(--good);border-radius:50%"></i>eingespielt</span><span><i style="background:#5d687e;border-radius:50%"></i>gekostet</span>` : ""}</div>${q ? `<div class="zdi"><div><b>${esc(q.t)}</b>${q.y ? ` (${q.y})` : ""}<small>${[q.da && q.v ? "★ " + dez(q.v) : "", q.min ? q.min + " Min." : "", q.da ? "" : "kommt noch"].filter(Boolean).join(" · ") || "Noch keine Angaben"}</small>${q.rev || q.bud ? `<small>${[q.bud && usd(q.bud) + " gekostet", q.rev && usd(q.rev) + " eingespielt", g[1]].filter(Boolean).join(" · ")}</small>` : ""}</div>${q.k === hier ? "" : `<button class="small" data-zdo="${q.k}">Öffnen ›</button>`}</div>` : ""}`}</div>`;
+  return `<div class="zdk${zu ? " zu" : ""}"><button class="zdh" data-zdauf aria-expanded="${!zu}" data-help="Die Reihe als Bergtour: hoher Berg = gut bewertet, breiter Berg = langer Film, Fahne = gesehen. Die Münze zeigt die Einnahmen, das Graue darin die Kosten.">${zi("zdberg")}<span>Alle am Stück: ${da.some(x => !x.min) ? "über " : ""}${zdStd(min)}<small>${!ges.length ? "Noch keinen Gipfel erreicht" : ges.length < da.length ? `${ges.length} von ${da.length} geschafft${offen ? `, noch ${da.some(x => !x.min && !ges.includes(x)) ? "über " : ""}${zdStd(offen)}` : ""}` : "Alle Gipfel geschafft"}</small></span>${ZI_PF}</button>${zu ? "" : `${svg}<div class="zdl"><span><i style="background:var(--accent)"></i>gesehen</span>${geld ? `<span><i style="background:var(--good);border-radius:50%"></i>eingespielt</span><span><i style="background:#5d687e;border-radius:50%"></i>gekostet</span>` : ""}</div>${q ? `<div class="zdi"><div><b>${esc(q.t)}</b>${q.y ? ` (${q.y})` : ""}<small>${[q.da && q.v ? "★ " + dez(q.v) : "", q.min ? q.min + " Min." : "", q.da ? "" : "kommt noch"].filter(Boolean).join(" · ") || "Noch keine Angaben"}</small>${q.rev || q.bud ? `<small>${[q.bud && usd(q.bud) + " gekostet", q.rev && usd(q.rev) + " eingespielt", g[1]].filter(Boolean).join(" · ")}</small>` : ""}</div>${q.k === hier ? "" : `<button class="small" data-zdo="${q.k}">Öffnen ›</button>`}</div>` : ""}`}</div>`;
 }
 const zdNehm = (it, d) => ({ k: keyOf("movie", it.id), t: it.title, y: Number((it.date || "").slice(0, 4)) || 0, da: !!it.date && it.date <= today(), v: it.votes ? it.vote : 0, min: d?.runtime || 0, bud: d?.budget > 1e4 ? d.budget : 0, rev: d?.revenue > 1e4 ? d.revenue : 0, kino: !!d && imKino(d) });
+const zdNeu = () => { zdPersonNeu(); zdReiheNeu(); };   // nach „gesehen“ oder ↶
 const zdReiheNeu = () => { const b = $("#zdReihe"); if (b && zdTeile.length) b.innerHTML = zdReiheHTML(zdTeile, detailKey); };
 async function zdReiheLad(k, cid, parts) {   // Länge und Kasse stehen nur beim einzelnen Film; einmal geholt, bleiben sie gemerkt
   zdTeile = []; zdCSel = null; if (parts.filter(x => x.date && x.date <= today()).length < 2) return;
@@ -13308,7 +13310,7 @@ $("#detailBody").addEventListener("toggle", e => { if (e.target.matches?.("detai
 $("#detail").addEventListener("click", e => { const b = e.target.closest("[data-vgo]"); if (b) { const [t, id] = b.dataset.vgo.split(":"); openDetail(t, Number(id)); return; } const p = e.target.closest(".rvw p"); if (p && !String(getSelection())) p.classList.toggle("zu"); });
 // ♀ Frauen am Werk (angelehnt an das F-Rating): drei Punkte für Regie, Drehbuch, Hauptrolle. true = ja, false = nein, null = steht nicht fest
 function fawDaten(d) {
-  const c = d?.credits; if (!c) return null; const eine = l => [...new Map(l.map(x => [x.id, x])).values()], prf = (n, l) => { const f = l.filter(x => x.gender === 1); return { n, ja: f.length ? true : l.length && l.every(x => x.gender) ? false : null, wer: f.map(x => x.name).slice(0, 2) }; };
+  const c = d?.credits; if (!c) return null; const eine = l => [...new Map(l.map(x => [x.id, x])).values()], prf = (n, l) => { const f = l.filter(x => x.gender === 1); return { n, ja: f.length ? true : l.length && l.every(x => x.gender === 2) ? false : null, wer: f.map(x => x.name).slice(0, 2) }; };
   const r = [prf("Regie", eine((c.crew || []).filter(x => x.job === "Director"))), prf("Drehbuch", eine((c.crew || []).filter(x => ["Writer", "Screenplay", "Teleplay", "Co-Writer"].includes(x.job)))), prf("Hauptrolle", [...(c.cast || [])].sort((a, b) => a.order - b.order).slice(0, 2))];
   return r.every(x => x.ja === null) ? null : r;
 }
@@ -13414,7 +13416,7 @@ function mxLoad(type, d) {
   if (!m.wd && (type === "movie" && mxOn("bech") || mxOn("vorl"))) mxWiki(type, d).then(e => { m.wd = e; mxPaint(k); }).catch(() => {});
   setTimeout(() => {   // erst, wenn das Wichtige steht
     if (!ich()) return;
-    if (type === "movie" && m.faw === undefined && mxOn("faw")) tmdb(`/movie/${d.id}/credits`, { language: LANG }).then(c => { m.faw = fawDaten({ credits: c }); if (ich()) bechPaint(k); }).catch(() => {});
+    if (type === "movie" && m.faw === undefined && mxOn("faw")) titelCred(k).then(c => { m.faw = fawDaten({ credits: c }); if (ich()) bechPaint(k); }).catch(() => {});
     if (!m.rev && mxOn("rev")) Promise.all(["en-US", LANG].map(language => tmdb(`/${type}/${d.id}/reviews`, { language }))).then(([a, b]) => {
       const da = new Set(); m.rev = [...(b.results || []).map(x => ({ ...x, de: 1 })), ...(a.results || [])].filter(x => x.id && !da.has(x.id) && da.add(x.id)).map(x => ({ a: x.author || "Anonym", s: x.author_details?.rating || 0, t: revTxt(x.content), y: String(x.created_at || "").slice(0, 4), de: x.de })).filter(x => x.t.length > 15); mxPaint(k); }).catch(() => {});
     if (type === "tv" && !m.kino && mxOn("mx")) tmdb(`/tv/${d.id}/screened_theatrically`, {}).then(r => { m.kino = (r.results || []).sort((a, b) => (a.season_number || 99) - (b.season_number || 99) || a.episode_number - b.episode_number); mxPaint(k); }).catch(() => {});
@@ -14388,7 +14390,7 @@ const spLeerWeg = () => $("#spaceDlg .spleer")?.remove();
 function spLeer(...a) { spLeerWeg(); $("#spStatus").textContent = ""; $("#spaceDlg .space").insertAdjacentHTML("beforeend", `<div class="spleer">${leerHTML(...a)}</div>`); }   // leerer Raum: Bild, Satz und Knopf in der Mitte
 function spOpen(title, o = {}) {
   spLeerWeg(); spStop(); const prev = SP.o; SP.o = {}; prev.onClose?.();
-  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.many = false; SP.calm = 0; SP.follow = null; SP.fp = ["solar", "galaxy", "uni"].includes(o.mode) && fxOn("planet"); SP.ff = ["solar", "path"].includes(o.mode) && fxOn("faden");
+  SP.nodes = []; SP.links = []; SP.byId = new Map(); SP.o = o; SP.many = false; SP.calm = 0; SP.wach = performance.now(); SP.eng = 0; SP.follow = null; SP.fp = ["solar", "galaxy", "uni"].includes(o.mode) && fxOn("planet"); SP.ff = ["solar", "path"].includes(o.mode) && fxOn("faden");
   $("#spNodes").innerHTML = ""; $("#spLinks").innerHTML = ""; $("#spPop").hidden = true; $("#spFoot").innerHTML = ""; $("#spChips").innerHTML = ""; $("#spTools").innerHTML = "";
   $("#spTitle").textContent = title; $("#spStatus").textContent = ""; $("#spStatus").hidden = false;
   $("#spaceDlg").dataset.mode = o.mode || "";
@@ -14433,7 +14435,7 @@ function spLink(a, b, l = {}) {
 }
 function spUnlink(L) { SP.links = SP.links.filter(x => x !== L); L.el.remove(); L.hit?.remove(); L.w2?.remove(); L.kn?.remove(); }
 function spClearLinks(pred = () => true) { SP.links.filter(pred).forEach(spUnlink); }
-function spKick() { SP.calm = 0; if (SP.o.phys) SP.alpha = Math.max(SP.alpha || 0, .22); if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); }
+function spKick() { SP.calm = 0; SP.wach = performance.now(); if (SP.o.phys) SP.alpha = Math.max(SP.alpha || 0, .22); if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); }
 function spStop() { if (SP.raf) cancelAnimationFrame(SP.raf); SP.raf = 0; }
 function spPhys(dt) {
   if (SP.o.phys) return SP.o.phys();
@@ -14464,16 +14466,16 @@ function spPhys(dt) {
         for (let j = i + 1; j < K.length; j++) { const b = K[j], dx = a.x - b.x, dy = a.y - b.y, ox = Math.max(a.r, a.lw / 2) + Math.max(b.r, b.lw / 2) + 5 - Math.abs(dx), oy = a.r + b.r + 24 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
           if (ox < oy * .7 && !eng(a, b, ox)) { const f = ox * 2.6 * (dx < 0 ? -1 : 1); a.fx += f; b.fx -= f; } else { const f = oy * 2.6 * (dy < 0 ? -1 : 1); a.fy += f; b.fy -= f; } } }
     }
-    const damp = SP.o.damp ?? .84;
+    const damp = SP.o.damp ?? .84, still = SP.o.kasten && performance.now() - SP.wach > 8000;   // danach ruhen die Kräfte, nur Überdeckungen werden noch getrennt
     for (const n of N) {
-      if (n.fixed || n === SP.drag?.n) { n.vx = n.vy = 0; continue; }
+      if (still || n.fixed || n === SP.drag?.n) { n.vx = n.vy = 0; continue; }
       n.vx = (n.vx + n.fx / n.m * dt * 6) * damp; n.vy = (n.vy + n.fy / n.m * dt * 6) * damp;
       const sp = Math.hypot(n.vx, n.vy); if (sp > 40) { n.vx *= 40 / sp; n.vy *= 40 / sp; }
       n.x += n.vx; n.y += n.vy;
     }
     // Was die weichen Kräfte übrig lassen, wird direkt getrennt: Namen dürfen sich nie überdecken, egal wie die Knoten gestartet sind
-    if (SP.o.kasten) { const K = N.filter(n => n.lw || n === SP.follow), fest = n => n.fixed || n === SP.follow || n === SP.drag?.n;
-      for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const a = K[i], b = K[j], dx = a.x - b.x, dy = a.y - b.y, ox = Math.max(a.r, a.lw / 2) + Math.max(b.r, b.lw / 2) + 3 - Math.abs(dx), oy = a.r + b.r + 21 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
+    if (SP.o.kasten) { const K = N.filter(n => n.lw || n === SP.follow), fest = n => n.fixed || n === SP.follow || n === SP.drag?.n; SP.eng = 0;
+      for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const a = K[i], b = K[j], dx = a.x - b.x, dy = a.y - b.y, ox = Math.max(a.r, a.lw / 2) + Math.max(b.r, b.lw / 2) + 3 - Math.abs(dx), oy = a.r + b.r + 21 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue; if (ox > 2 && oy > 2) SP.eng++;
         const wa = fest(a) ? 0 : 1, wb = fest(b) ? 0 : 1; if (!(wa + wb)) continue; const q = ox < oy * .7 && !eng(a, b, ox), d = q ? dx : dy, z = d < 0 ? -1 : 1, m = (q ? ox : oy) * .35 / (wa + wb), k = q ? "x" : "y", v = "v" + k;
         a[k] += z * m * wa; b[k] -= z * m * wb; if (wa && a[v] * z < 0) a[v] = 0; if (wb && b[v] * z > 0) b[v] = 0; } }
     for (const n of N) energy += n.vx * n.vx + n.vy * n.vy;
@@ -14489,6 +14491,7 @@ function spTick(t) {
   if ((SP.fp || SP.ff) && spFeel(dt, t)) energy += 1e6;
   spRender();
   if (SP.follow) { const f = SP.follow; SP.cam.x += (-f.x * SP.cam.s - SP.cam.x) * .08; SP.cam.y += (-f.y * SP.cam.s - SP.cam.y) * .08; spCam(); if (Math.abs(-f.x * SP.cam.s - SP.cam.x) + Math.abs(-f.y * SP.cam.s - SP.cam.y) > 1) energy += 1; }
+  if (SP.o.kasten && !SP.drag && t - SP.wach > 8000) energy = SP.eng && t - SP.wach < 10000 ? 1e6 : 0;   // reicht: nicht endlos nachrechnen, das kostet Akku
   SP.calm = energy < .02 * Math.max(1, SP.nodes.length) && !SP.drag ? SP.calm + 1 : 0;
   if (SP.fitWhenCalm && SP.o.phys) { if (!SP.drag && t - (SP.fitAt || 0) > 350 && !SP.o.step) { SP.fitAt = t; spFit(36, 1.3); } if (SP.calm > 2) { SP.fitWhenCalm = 0; spFit(36, 1.3); } }   // Ansicht läuft mit, bis alles ruht
   else if (SP.fitWhenCalm && (SP.calm > 25 || t - SP.fitWhenCalm > 4000)) { SP.fitWhenCalm = 0; spFit(); }
@@ -18272,7 +18275,7 @@ function spFace(n, hap, bx, by, t, ms) {
   if (n.r < 17 || n.el.matches(".ppl, .moon, .per") || !n.el.classList.contains("sun") && !kidT(n.t?.genres || n.g0?.d.genres || seen[n.t?.k]?.genreIds)) return; n.ft = t + ms;
   if (!n.fe) { n.el.insertAdjacentHTML("beforeend", SPG); n.fe = n.el.lastElementChild; void n.fe.getBoundingClientRect(); } n.fe.classList.add("on"); n.fe.classList.toggle("hap", !!hap); n.fe.style.setProperty("--bx", bx.toFixed(2)); n.fe.style.setProperty("--by", by.toFixed(2));
 }
-const spWake = () => { SP.calm = 0; if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); };
+const spWake = () => { SP.calm = 0; SP.wach = performance.now(); if (!SP.raf && $("#spaceDlg").open) SP.raf = requestAnimationFrame(spTick); };
 function spPoke(n) { const sun = n.el.classList.contains("sun"); n.sv = (n.sv || 0) + (sun ? 9 : 5); if (sun) spFace(n, true, 0, 0, performance.now(), 900); spWake(); }
 function spBump() { if (!SP.fp) return; for (const n of SP.nodes) n.sv = (n.sv || 0) + (n.id === "sun" ? 7 : Math.random() * 3); spWake(); }
 function spFeel(dt, t) {
@@ -20193,7 +20196,7 @@ function allAtGlanceHTML() {
       R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people"),
       R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards"),
       R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, die in fünf Stufen wachsen. Antippen zeigt alle Stufen", "room"),
-      R("☆ Merkliste", "eigene Listen, Als Nächstes, ▦ Posterwand mit 🔎 Lupe, 🪐 Serien-Galaxie", "watch"),
+      R("☆ Merkliste", "eigene Listen, Als Nächstes, Posterwand mit Lupe, Serien-Galaxie", "watch"),
       R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen"),
       R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth"),
       R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats"))}
@@ -20273,11 +20276,11 @@ function allAtGlanceHTML() {
       R("🎴 Kartenpackungen", "über den Sammelkarten, sobald neue da sind · ausprobieren: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten", "cards"),
       R("🖼 Anderes Kartenbild", "Karte groß öffnen → 🖼 · Liste: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten"),
       R("🪄 Karten selbst erzeugen", "⚙ → 🧪 Extras → 🛠 Entwickler einschalten, dann Person öffnen", "devset"),
-      R("🖥 Computer im Raum", "🏆 Erfolge → Raum – mal umschalten, mal reparieren, mal nur staunen. Achte auf die Tastatur und deinen Begleiter", "raum"),
-      R("🎮 Spielkonsole", "🏆 Erfolge → Raum – Filmrolle, Regalbau, Spoilerfeld, Sternwacht, Drei gewinnt. Läuft auch ohne Netz", "spiele"),
-      R("🧸 Spielzeugkiste &amp; Inventar", "🏆 Erfolge → Raum – die Kiste antippen: Jedes Spielzeug führt in seinen Bereich, Lieblinge lassen sich auf Fensterbank, Rechner und Schreibtisch stellen. Das Einmachglas führt zu den Gefühls-Haufen, die Polaroids zur Erinnerungswand, der Knopf unten rechts näher heran. Unter dem Raum: großer Fernseher, Wandregal", "raum"),
-      R("✨ Raum wächst mit", "🏆 Erfolge → Raum – deine Erfolgsstufen bringen Lichterkette, Lavalampe, Teppichfarben, Bild deines Lieblings und Sternenlichter. „Alles zeigen“ gibt sofort alles frei", "raum"),
-      R("🛋 Raum &amp; Begleiter", "🏆 Erfolge → Raum – Lampen antippen, Gelenklampe ziehen, Pflanze wächst mit deinen gesehenen Titeln bis zum Urwald (lange drücken: Stufe wählen), Hai, Wetter, Fernseher mit Merkliste (gedrückt halten öffnet), Begleiter unterwegs, 🧊 Würfelkatze (auf den Boden tippen lockt sie an)", "raum"))}
+      R("🖥 Computer im Raum", "Erfolge → Raum – mal umschalten, mal reparieren, mal nur staunen. Achte auf die Tastatur und deinen Begleiter", "raum"),
+      R("🎮 Spielkonsole", "Erfolge → Raum – Filmrolle, Regalbau, Spoilerfeld, Sternwacht, Drei gewinnt. Läuft auch ohne Netz", "spiele"),
+      R("🧸 Spielzeugkiste &amp; Inventar", "Erfolge → Raum – die Kiste antippen: Jedes Spielzeug führt in seinen Bereich, Lieblinge lassen sich auf Fensterbank, Rechner und Schreibtisch stellen. Das Einmachglas führt zu den Gefühls-Haufen, die Polaroids zur Erinnerungswand, der Knopf unten rechts näher heran. Unter dem Raum: großer Fernseher, Wandregal", "raum"),
+      R("✨ Raum wächst mit", "Erfolge → Raum – deine Erfolgsstufen bringen Lichterkette, Lavalampe, Teppichfarben, Bild deines Lieblings und Sternenlichter. „Alles zeigen“ gibt sofort alles frei", "raum"),
+      R("🛋 Raum &amp; Begleiter", "Erfolge → Raum – Lampen antippen, Gelenklampe ziehen, Pflanze wächst mit deinen gesehenen Titeln bis zum Urwald (lange drücken: Stufe wählen), Hai, Wetter, Fernseher mit Merkliste (gedrückt halten öffnet), Begleiter unterwegs, 🧊 Würfelkatze (auf den Boden tippen lockt sie an)", "raum"))}
     ${G("balken", "Auswertungen",
       R("🌌 Titel-Universum", "Statistik → Universum", "uni"),
       R("🖋 Unsichtbare Handschrift", "🎲 oben oder Statistik – Kamera, Musik, Drehbuch und Schnitt hinter deinen Titeln", "hand"),
@@ -20299,6 +20302,7 @@ function allAtGlanceHTML() {
       R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub"),
       R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen → ✨ Animationen: Ruhig, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "anim"),
       R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Aussehen → ✨ Animationen – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus, teils in mehreren Fassungen", "anim"),
+      R("📳 Vibration mit Bedeutung", "⚙ → Vibration → Muster fühlen: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an", "store"),
       R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Aussehen → ✨ Animationen – wie oft, zum Ansehen, an/aus", "anim"),
       R("🖼 Poster laden", "⚙ → 🎨 Aussehen → ✨ Animationen – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "anim"),
       R("👤 Personen ohne Foto", "⚙ → 🎨 Aussehen – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "fotoset"),
@@ -20944,7 +20948,7 @@ async function keyTest(kind, k) {
 }
 async function keyApply(kind) {
   const T = kind === "tmdb", A = kind === "aus", inp = $(T ? "#keyInput" : A ? "#saInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : A ? "#saMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : A ? "#saSave" : "#omdbSave"), k = T ? eaKey(inp.value) : inp.value.trim(), old = T ? getKey() : A ? getSa() : getOmdb();
-  const say = (t, bad) => { msg.textContent = t; msg.classList.remove("good"); msg.classList.toggle("bad", !!bad); };
+  const say = (t, bad) => { msg.textContent = t; msg.classList.remove("good"); msg.classList.toggle("bad", !!bad); if (bad) msg.scrollIntoView({ block: "nearest" }); };
   if (btn.disabled) return;
   if (!k && !old) return say("Erst einen Schlüssel einfügen", true);
   if (k === old) { renderKeyState(); return; }
@@ -20967,7 +20971,7 @@ async function keyApply(kind) {
 for (const [kind, i, b] of [["tmdb", "#keyInput", "#keySave"], ["omdb", "#omdbInput", "#omdbSave"], ["aus", "#saInput", "#saSave"]]) { $(b).addEventListener("click", () => keyApply(kind)); $(i).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keyApply(kind); } }); }
 
 // Mitkopiertes („Bearer“, Leerzeichen, Zeilenumbruch, Beschriftung) weglassen
-const eaKey = t => { const x = String(t || "").trim(), z = x.replace(/\s+/g, ""); return (z.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+/) || x.match(/(?<![\da-z])[\da-f]{32}(?![\da-z])/i) || [x.replace(/^bearer\s+/i, "").replace(/\s+/g, "")])[0]; };
+const eaKey = t => { const x = String(t || "").trim(), z = x.replace(/\s+/g, ""); return (z.match(/eyJ[\w-]+\.[\w-]+\.[\w-]{43}/) || z.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+/) || x.match(/(?<![\da-z])[\da-f]{32}(?![\da-z])/i) || [x.replace(/^bearer\s+/i, "").replace(/\s+/g, "")])[0]; };
 // Beim Einfügen sagen, was erkannt wurde – geprüft wird erst mit dem Knopf
 $("#keyInput").addEventListener("input", () => {
   const k = eaKey($("#keyInput").value), art = /^eyJ[\w.-]{90,}$/.test(k) ? "Lesezugriffs-Token" : /^[0-9a-f]{32}$/i.test(k) ? "API-Schlüssel" : "", m = $("#keyMsg");
