@@ -59,6 +59,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 303 | bereit, Beta-Lauf 4 | 🎬 **14 Regie und Drehbuch je Folge:** kleine Zeile, wenn man eine Folge öffnet | – |
 | 304 | bereit, Beta-Lauf 4 | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
 | 305 | mit 4.74 | 🐞 Programmtext auf „Abo-Tagebuch“ und abbrechendes langes Drücken: auf `dev` behoben, geht mit 4.74 live, nicht eilig | – |
+| 307 | bereit, Beta-Lauf 4, nach 306 | 💶 **Steckbrief je Dienst:** Preis im Monat je Tarif, in Klammern frühere Aktionen (z. B. Weihnachten), Bildqualität (SD/HD/4K), Geräte gleichzeitig, Teilen, Werbung. Tarif mit Download blau. Ort: Abo-Check, eigener Knopf ⓘ neben dem gewählten Dienst; dazu lange drücken auf den Dienst in den Leisten | Es gibt keine freie Schnittstelle dafür: eigene Datei `daten/`, von Hand recherchiert, mit Quelle und „Stand“ je Dienst, nach etwa 3 Monaten „kann veraltet sein“. Zuerst die rund 12 großen Dienste. Nichts raten, Lücken weglassen |
 | 300 | gemerkt | 19 Plakat ohne Schrift für Sammelkarten und Raum | – |
 | 270 | live 4.73 | 🧵 **Staffel-Fäden feiner:** dünner, gedämpft, weichen Gesichtern aus, Bedeutung der Dicke steht unten | `v487` |
 | 267 | nur notiert | 🔎 Auflisten, was TMDB für „Mehr“ im Titel-Fenster noch hergibt | Liste im Chat |
