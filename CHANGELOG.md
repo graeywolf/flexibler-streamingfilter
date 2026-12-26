@@ -10,6 +10,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🏁 Abo-Endspurt:** Im Abo-Tagebuch zeigt jeder laufende Dienst, was von Gemerktem und Angefangenem nur dort läuft. Mit Enddatum steht dabei, was du bis dahin schaffst, ohne Enddatum, wie viele Tage es dauert. Stunden am Tag wählbar.
 - **🕙 „Bis wann?“ bei Zufall:** Neben den Dauern gibt es „bis …“ mit Uhrzeit. Es kommen nur Titel, die bis dahin zu Ende sind, mit „fertig um …“.
 - **🌍 Plakate aus anderen Ländern:** Poster oder Banner antippen → „Andere Länder“. Je Sprache das beliebteste Plakat, zuerst Deutsch und das Original. Der Knopf kommt ab fünf Sprachen.
+- **🖋 Unsichtbare Handschrift:** Wer kein Foto hat, bekommt ein neutrales Bild mit dem Werkzeug des Fachs (Kamera, Noten, Drehbuch, Schere). Es bleibt immer gleich.
 - **🎲 Zufall:** Zwei schnelle Würfe hintereinander kommen sich nicht mehr in die Quere.
 - **📔 Abo-Tagebuch:** Schreibt von selbst mit, welchen Bezahldienst du wann hattest, sobald du ihn in ⚙ an- oder abwählst. Dazu, was du in der Zeit dort geschaut hast, eine Notiz und „gelohnt? 👍 😐 👎“. Früheres lässt sich nachtragen, bei Probezeiten erinnert die App zwei Tage vor dem Ende. Zu finden in ⚙ → Meine Dienste und in der Statistik.
 - **📼 Wann lief was?** Zweite Seite im Abo-Tagebuch: gemerkte und angefangene Titel, seit wann und bis wann sie bei welchem Dienst liefen, mit „Nicht mehr da“, „Bald weg“ und „Nur kurz da“. Unscheinbar steht dasselbe im Titel-Fenster ganz unten unter „Mehr“. Kostet keine Abfragen.
