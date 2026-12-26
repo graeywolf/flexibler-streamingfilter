@@ -25,7 +25,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await fresh(p); await p.evaluate(() => { state.opts.strmFly = false; openStrm(); }); await p.waitForSelector('#strmBox img.in', { timeout: 40000 }); await p.waitForTimeout(800); await shot('l7-strom');
     const im = () => p.evaluate(() => { const r = document.querySelector('#strmBox section img').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); });
     const W = await p.evaluate(() => [innerWidth, innerHeight]);
-    check('🌫 Reihenfolge: gesehen über lüften', (await p.evaluate(() => [...document.querySelectorAll('.stbtn button')].map(b => b.dataset.st).join())) === 'seen,tell,mark,open');
+    check('🌫 Leiste: merken, Titel, gesehen', (await p.evaluate(() => [...document.querySelectorAll('.stbtn button')].map(b => b.dataset.st).join())) === 'mark,tell,seen');
     await p.click('#strmFull'); await p.waitForTimeout(400); let r = await im(); await shot('l7-strom-ganz'); check('🌫 ganzes Bild sichtbar, mittig', Math.abs(r[2] - W[0]) <= 1 && r[0] === 0 && r[1] > 100 && Math.abs(r[1] * 2 + r[3] - W[1]) <= 3, r.join());
     await p.click('#strmFull'); await p.waitForTimeout(400); r = await im(); await shot('l7-strom-quer'); check('🌫 quer über den ganzen Schirm', r[3] >= W[1] - 2 && r[0] >= -1 && r[2] <= W[0] + 1, r.join());
     await p.click('#strmFull'); await p.waitForTimeout(400); r = await im(); check('🌫 wieder groß', r[3] >= W[1] - 1 && r[2] > W[0], r.join());

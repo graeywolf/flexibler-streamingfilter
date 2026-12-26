@@ -8,13 +8,13 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 |---|---|---|---|
 | 249 | auf dev (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
 | 250 | auf dev (Beta-Lauf 2, 26.12.2026) | 📊 **Statistikseite komplett durchgehen:** weniger Emojis, Stil des Würfel-Menüs, Akzentfarbe. Diagramme weiter unten prüfen: Sinn, Platzbedarf, schönere Formen statt nur blauer Balken | Fassungen mit Bild |
-| 238 | bereit (Beta-Lauf 2, 26.12.2026) | 🎡 **Filmabend-Rad schlichter:** weniger bunt, an die Akzentfarbe angelehnt | Fassungen mit Bild |
+| 238 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎡 **Filmabend-Rad schlichter:** weniger bunt, an die Akzentfarbe angelehnt | Fassungen mit Bild |
 | 239 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎲 **Zufall:** „Gewürfelt wird aus“ hinter ⓘ, damit es aufgeräumter ist | klein |
 | 240 | auf dev (Beta-Lauf 2, 26.12.2026) | 🧭 **Stimmungs-Kompass:** Drückt oder zieht man erneut auf der Scheibe, verschwinden die Titel, damit die Beschriftungen wieder lesbar sind | klein |
 | 241 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎨 **Farbsuche:** Emojis bei „heller“ und „dunkler“ weg, höchstens kleine gezeichnete Zeichen | klein |
-| 242 | Fehler behoben auf dev, schlichte Fassung in Arbeit | 🌫 **Nebelkarte:** Fehler, der Nebel liegt nur stückweise und ist teils abgeschnitten (auch live). Dazu eine schlichtere Fassung, in der die Reihen trotzdem erkennbar bleiben | Fehler zuerst, dann Fassungen |
+| 242 | auf dev, Fehler behoben und schlichte Fassung | 🌫 **Nebelkarte:** Fehler, der Nebel liegt nur stückweise und ist teils abgeschnitten (auch live). Dazu eine schlichtere Fassung, in der die Reihen trotzdem erkennbar bleiben | Fehler zuerst, dann Fassungen |
 | 243 | auf dev (Beta-Lauf 2, 26.12.2026) | 🖋 **Unsichtbare Handschrift:** Menüpunkte oben ohne Emojis, eckiger, passend zum Würfel-Menü | klein |
-| 244 | bereit (Beta-Lauf 2, 26.12.2026) | 🎞 **Szenen-Strom:** Knöpfe unten rechts bei „Einzeln“ verständlicher und ohne Emojis. Lange drücken zeigt den Titel, nochmal lange drücken öffnet ihn (in beiden Ansichten) | Fassungen mit Bild |
+| 244 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎞 **Szenen-Strom:** Knöpfe unten rechts bei „Einzeln“ verständlicher und ohne Emojis. Lange drücken zeigt den Titel, nochmal lange drücken öffnet ihn (in beiden Ansichten) | Fassungen mit Bild |
 | 245 | auf dev (Beta-Lauf 2, 26.12.2026) | 🫙 **Gefühls-Haufen neu gestalten:** Startseite größer und stimmungsvoll wie die Titel-Alchemie: Lichterkette mit hängenden Einmachgläsern als Weg in die Haufen (kleine Titelbilder darin), Pflanzen am Rand, Erinnerungswand mit Polaroids aus eigenen Titeln und Büchern, frei verschiebbar, hinzufügen per langem Drücken auf Bilder. Innen kein großes Glas mehr, gleiche Stimmung | groß, erst Entwurf |
 | 246 | auf dev (Beta-Lauf 2, 26.12.2026) | ⚗ **Titel-Alchemie:** Emoji vor der Überschrift weg oder gezeichneter Kessel | klein |
 | 247 | auf dev (Beta-Lauf 2, 26.12.2026) | 👋 **Kennst du das? Universen:** weniger auf einmal bei Wikidata fragen, damit es schneller losgeht | klein |

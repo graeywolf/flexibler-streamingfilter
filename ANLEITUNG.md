@@ -129,7 +129,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | ⚔️ Duell oder Rad fast leer | „Mit Vorschlägen auffüllen“; gemerkt wird ein Vorschlag nur mit ☆ |
 | 🪄 Karten erzeugen | ⚙ → 🛠 Entwickler einschalten (Standard aus) → Person öffnen → 🪄 Karte erzeugen: Titel, Grad, Holo, Bild und Name wählen. Liegen unter 🗂 Decks → „Erzeugte Karten“, ✎ ändert oder löscht |
 | ✎ Zettel | gemerkter Titel → „Warum gemerkt?“ unter den Knöpfen |
-| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig, auf Wunsch nur ☆ Gemerkte (lange drücken: Listen wählen) oder 👁 Gesehene. Hoch = weiter, seitlich = umsehen, halten = Titel, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
+| 🌫 Szenen-Strom | 🎲 → 🌫: Szenenbilder ohne Titel. „〰 vorbeiziehen“ zeigt viele gleichzeitig, auf Wunsch nur ☆ Gemerkte (lange drücken: Listen wählen) oder 👁 Gesehene. Hoch = weiter, seitlich = umsehen, halten = Titel, noch einmal halten = Titel-Fenster, zwei Finger oder Doppeltipp = ganzes Bild, Rahmen unten links = ganz / quer / groß, 👁 = schon gesehen |
 | 🧵 Spur-Leiste | In jedem Fenster lange auf ← drücken und zu einer früheren Station springen |
 | 🪝 Teilen-Fänger | In einer anderen App „Teilen → Streamingfilter“ (Android, installierte App; nach dem Update kann es etwas dauern oder eine Neuinstallation brauchen – vorher Sicherung machen) |
 | 🙈 Knöpfe ausblenden | ⚙ → 🎬 Titel-Fenster: einzelne Knöpfe im Titel- und Personen-Fenster, „fertig um“ einschalten |

@@ -1433,6 +1433,26 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #stats .cols { height: 92px; } #stats .cols .c .bar { max-width: 24px; } #stats .collabels { font-size: 12px; }
   .sxa { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; } .sxa:has(> :only-child) { grid-template-columns: 1fr; } .sxa > div { min-width: 0; } .sxa .drow { gap: 6px; padding: 5px 0; } .sxa .drow:last-child { border-bottom: 0; } .sxa small { display: block; font-size: 11.5px; color: var(--muted); white-space: nowrap; } .sxa small .you { color: var(--star); } .sxa .drow .dd { min-width: 0; } .sxa .dhead { margin: 6px 0 0; color: #b3b9c5; font-weight: 500; }
   #stats .wlc button { font-size: 13px; padding: 4px 10px; min-height: 32px; }
+  /* Filmabend-Rad: ruhige Felder in der Akzentfarbe, Poster stehen aufrecht unter dem Zeiger */
+  #wheelBody button .zi, #wheelBody .tog .zi, #fogDlg button .zi { width: 17px; height: 17px; margin-right: 6px; vertical-align: -.24em; }
+  .wheelbox { border-radius: 50%; box-shadow: 0 10px 30px #0007; } .wheelbox svg.wh { filter: none; }
+  .wfeld path { fill: color-mix(in srgb, var(--accent) 5%, #1b1f28); stroke: #ffffff1f; stroke-width: .6; } .wfeld.w1 path { fill: color-mix(in srgb, var(--accent) 17%, #1b1f28); } .wfeld.w2 path { fill: color-mix(in srgb, var(--accent) 11%, #1b1f28); }
+  .wfeld text { fill: #dfe3ea; font-weight: 600; } .wfeld rect { fill: #2b313e; stroke: #ffffff30; stroke-width: .6; } .wfeld.an path { fill: color-mix(in srgb, var(--accent) 46%, #14171e); } .wfeld.an text { fill: #fff; }
+  .wheelbox.fertig .wfeld:not(.an) { opacity: .3; } .wheelbox.fertig .wfeld.an rect { stroke: #fff; stroke-width: 1.4; } .wheelbox.fertig .wfeld { transition: opacity .35s; }
+  .wheelbox .whub { inset: 41.5%; border-width: 2px; background: #171a22; color: color-mix(in srgb, var(--accent) 74%, #fff); box-shadow: none; } .whub .zi { width: 26px; height: 26px; }
+  .wheelbox .wpin { border-width: 11px; border-top-width: 20px; top: -5px; filter: drop-shadow(0 1px 2px #000c); }
+  #fogPct, #fogTip, #fogInfo [data-fnext] { white-space: nowrap; } #fogInfo [data-fnext] { flex: none; }
+  /* Nebelkarte schlicht: jede Reihe eine durchgehende Bahn, nur die Akzentfarbe, je heller, desto mehr gesehen */
+  .fgr { display: contents; } .fgrid { gap: 4px 0; padding: 6px; background: #12161e; border: 1px solid var(--line); } .fgh { color: #b3b9c5; } .fgl { font-size: 12.5px; padding-left: 9px; border-radius: 8px 0 0 8px; background: #232833; color: #dfe3ea; text-shadow: none; }
+  .fgc { border-radius: 0; box-shadow: none; color: #fff; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--accent) calc(6% + 50% * var(--c)), #1d222c); } .fgr > .fgc:last-child { border-radius: 0 8px 8px 0; }
+  #fogMap .fgc.on { outline: 2px solid #fff; outline-offset: -2px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 60%, #14171e); } .fgr:has(.on) .fgl { background: color-mix(in srgb, var(--accent) 24%, #1d222c); color: #fff; font-weight: 650; }
+  /* Szenen-Strom: eine feste Leiste am Daumen, immer dieselbe Reihenfolge, Zustand an Farbe, Zeichen und Wort */
+  .stbtn { left: 58px; right: 58px; bottom: max(10px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 0; height: 58px; border-radius: 17px; overflow: hidden; background: #12151ddb; border: 1px solid #ffffff26; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); z-index: 3; }
+  #strmDlg.fly .stbtn { left: 12px; } .stbtn button { width: auto; height: auto; min-width: 0; border: 0; box-shadow: none; border-radius: 0; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: #e8ebf1; } .stbtn button + button { border-left: 1px solid #ffffff1f; } .stbtn button:active { background: #ffffff1c; }
+  .stbtn small { font-size: 12px; line-height: 1.15; margin: 0; white-space: nowrap; } .stbtn .ic { height: 23px; } .stbtn .zi { width: 23px; height: 23px; display: block; } .stbtn button.on { box-shadow: none; background: color-mix(in srgb, var(--accent) 26%, transparent); color: #fff; font-weight: 650; } .stbtn button.on .zi { color: color-mix(in srgb, var(--accent) 74%, #fff); } .stbtn [data-st="mark"].on .zi { fill: currentColor; }
+  #strmBare { right: 7px; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 7px); opacity: .7; z-index: 3; } #strmFull { left: 7px; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 7px); opacity: .85; }
+  #strmDlg .stt { right: 0; padding: 70px 20px 84px; } #strmDlg .stt.on { background: linear-gradient(transparent, #000b 55%); } #strmDlg .dback { z-index: 3; } #strmDlg .sthint { left: 54px; right: 54px; bottom: 80px; font-size: 13px; } #strmDlg #toast:not(.at) { bottom: 84px; } #strmDlg:is(.da, :not(.fly)) #toast:not(.at) { bottom: 192px; } #strmWay .zi, #strmSrc .zi { width: 16px; height: 16px; margin-right: 5px; vertical-align: -.22em; }
+  @media (max-width: 400px) { #strmSrc > button { padding: 9px 8px; font-size: 12px; } #strmSrc .zi { width: 14px; height: 14px; margin-right: 3px; } }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2610,13 +2630,13 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="ghPolDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="polBody"></div></div></dialog>
 <dialog id="strmDlg"><button class="dback" data-dclose title="Zurück">←</button><h2 hidden>🌫 Szenen-Strom</h2><div id="strmBox"></div><div id="strmFly"><div id="strmBig" hidden><img alt="Szenenbild"><div class="stt"></div></div></div>
-  <button class="small" id="strmWay" data-help="Zwei Ansichten: ein Bild nach dem anderen durchwischen, oder viele Bilder ziehen gleichzeitig vorbei.">〰 vorbeiziehen</button>
+  <button class="small" id="strmWay" data-help="Zwei Ansichten: ein Bild nach dem anderen durchwischen, oder viele Bilder ziehen gleichzeitig vorbei."></button>
   <label class="tog sttop"><input type="checkbox" id="strmMine"> nur meine Dienste</label>
-  <div id="strmSrc"><div id="strmLst" hidden></div><button data-sq="" data-help="Ungesehenes zum Entdecken">✨ Neues</button><button data-sq="watch" data-lang="strm" data-help="Nur Szenen aus deiner Merkliste. Lange drücken: Listen wählen."></button><button data-sq="seen" data-help="Nur Szenen aus Titeln, die du schon gesehen hast">👁 Gesehene</button></div>
-  <div class="stbtn"><button data-st="seen" title="Gesehen"><i class="ic">👁</i><small>gesehen</small></button><button data-st="tell" title="Titel lüften">🏷<small>lüften</small></button><button data-st="mark" title="Merken">☆<small>merken</small></button><button data-st="open" title="Titel öffnen">🎬<small>öffnen</small></button></div>
+  <div id="strmSrc"><div id="strmLst" hidden></div><button data-sq="" data-help="Ungesehenes zum Entdecken"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c.7 5 2.800 7.300 8 8.500-5.200 1.200-7.300 3.500-8 8.500-.7-5-2.800-7.300-8-8.500 5.200-1.200 7.300-3.500 8-8.500z"/></svg>Neues</button><button data-sq="watch" data-lang="strm" data-help="Nur Szenen aus deiner Merkliste. Lange drücken: Listen wählen."></button><button data-sq="seen" data-help="Nur Szenen aus Titeln, die du schon gesehen hast"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.800 12C5 8 8.200 6 12 6s7 2 9.200 6c-2.200 4-5.400 6-9.200 6s-7-2-9.200-6z"/><circle cx="12" cy="12" r="2.700"/></svg>Gesehene</button></div>
+  <div class="stbtn"><button data-st="mark"></button><button data-st="tell" id="strmTit"></button><button data-st="seen"></button></div>
   <button id="strmBare" aria-label="Knöpfe aus- und einblenden"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg></button>
   <button id="strmFull" aria-label="Ganzes Bild, quer oder groß"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h5M20 9V5h-5M4 15v4h5M20 15v4h-5"/></svg></button>
-  <div class="sthint" data-ex="graph">hoch = weiter · seitlich = umsehen · halten = Titel · zwei Finger = ganzes Bild</div></dialog>
+  <div class="sthint" data-ex="graph">hoch = weiter · halten = Titel, nochmal = öffnen · zwei Finger = ganzes Bild</div></dialog>
 <dialog id="recDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🌿 Rezeptbuch</h2><div id="recBody"></div></div></dialog>
 <dialog id="bisDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📖 Was bisher geschah</h2><b id="bisT"></b><div id="bisBody"></div></div></dialog>
 <dialog id="mdDlg"><div class="dlg"><h2 id="mdH"></h2><div id="mdB"></div></div></dialog>
@@ -2625,8 +2645,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="pepDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📺 Welche Folgen?</h2><b id="pepT"></b><div id="pepB"></div></div></dialog>
 <dialog id="sdDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📅 Wann gesehen?</h2><b id="sdT"></b><div class="btnrow" style="margin-top:12px"><button data-sd="0">Heute</button><button data-sd="1">Gestern</button><button data-sd="x">Ohne Datum</button></div><div class="btnrow"><input type="date" id="sdIn"><button class="on" data-sd="ok">Übernehmen</button></div></div></dialog>
 <dialog id="handDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🖋 Unsichtbare Handschrift</h2><p class="help" data-ex="hand" data-ii>Wer steckt hinter den Bildern und Tönen, die du magst? Menschen, die bei mehreren deiner gesehenen Titel dabei waren.</p><div class="hsegs" id="handSeg"></div><div id="handBody"></div></div></dialog>
-<dialog id="fogDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🗺 Nebelkarte</h2>
-  <div class="fogtop"><span id="fogPct"></span><button class="small" id="fogTip" data-help="Springt zu einer Lücke direkt neben gut bekanntem Gebiet. Nochmal antippen = die nächste.">🔦 Zeig mir eine Lücke</button></div>
+<dialog id="fogDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Nebelkarte</h2>
+  <div class="fogtop"><span id="fogPct"></span><button class="small" id="fogTip" data-help="Springt zu einer Lücke direkt neben gut bekanntem Gebiet. Nochmal antippen = die nächste."><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.400 15.400l5.100 5.100"/></svg>Zeig mir eine Lücke</button></div>
   <div data-ii="h2" class="help" data-ex="graph">Deine Filme nach Genre und Jahrzehnt. Im Nebel kennst du wenig: antippen zeigt die bekanntesten Filme dort.</div><div id="fogMap"></div><div id="fogInfo"></div></div></dialog>
 <dialog id="scaleDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⚖️ Geschmacks-Waage</h2><div id="scaleBody"></div></div></dialog>
 <dialog id="deckDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="deckT">🗂 Deck</h2><div id="deckBody"></div></div></dialog>
@@ -2657,7 +2677,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 </dialog>
 <dialog id="wheelDlg">
   <div class="dlg">
-    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>🎡 Filmabend-Rad</h2>
+    <div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>Filmabend-Rad</h2>
     <div id="wheelBody"></div>
   </div>
 </dialog>
@@ -3700,6 +3720,15 @@ const ZI = {
   suche: `<circle cx="10.500" cy="10.500" r="6.800"/><path d="M15.400 15.400l5.100 5.100"/>`,
   korb: `<path d="M3 4.500h2.500l2.300 10.500h9.700l2-7.500H6.200"/><circle cx="9" cy="19" r="1.400"/><circle cx="16.300" cy="19" r="1.400"/>`,
   stoeb: `<path d="M9 3.500h6M10 3.500v6L4.800 18q-1 2.500 1.700 2.500h11q2.700 0 1.700-2.500L14 9.500v-6M7.300 14.500h9.400"/>`,
+  // Rad, Nebelkarte, Szenen-Strom
+  rad: `<path d="M12 3.500v17M3.500 12h17M6 6l12 12M18 6L6 18"/><circle cx="12" cy="12" r="8.500"/>`,
+  dreh: `<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.800 3.500v4.300h-4.300"/>`,
+  misch: `<path d="M3.500 7h3c4.500 0 6 10 10.500 10h3.500M3.500 17h3c1.700 0 2.900-1.400 4-3.100M13.500 9.900C14.500 8.300 15.500 7 17 7h3.500M18 4.500L20.500 7 18 9.500M18 14.500l2.500 2.500-2.500 2.500"/>`,
+  weg: `<path d="M6.500 6.500l11 11M17.500 6.500l-11 11"/>`,
+  ordner: `<path d="M3.500 7a2 2 0 0 1 2-2h4l2 2.500h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>`,
+  wellen: `<path d="M3.500 8q2.100-2.500 4.250 0t4.250 0 4.250 0 4.250 0M3.500 15.500q2.100-2.500 4.250 0t4.250 0 4.250 0 4.250 0"/>`,
+  bild: `<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="M4 16.500l4.700-5 3.800 4 2.700-2.700 5 5"/><circle cx="15.800" cy="9" r="1.300"/>`,
+  funkel: `<path d="M12 3.500c.7 5 2.800 7.300 8 8.500-5.200 1.200-7.300 3.500-8 8.500-.7-5-2.800-7.300-8-8.500 5.200-1.200 7.300-3.500 8-8.500z"/>`,
   pause: `<path d="M8.500 5.500v13M15.500 5.500v13" stroke-width="2.200"/>`,
   play: `<path d="M8 5.500v13l10.500-6.500z"/>`,
   kam: `<rect x="3.500" y="8" width="12" height="10.500" rx="2"/><path d="M15.500 11.500l5-2.700v9l-5-2.700"/><circle cx="7" cy="5" r="1.700"/><circle cx="12" cy="5" r="1.700"/>`,
@@ -11406,19 +11435,19 @@ $("#decideDlg").addEventListener("click", e => {
 const ST = { l: [], used: new Set(), pages: {}, busy: false, run: 0, obs: null, fail: 0 };
 function openStrm() {
   ST.run++; Object.assign(ST, { l: [], used: new Set(), pages: {}, busy: false, fail: 0, i: 0 }); $("#strmBox").innerHTML = `<div class="stload">🌫 Szenen ziehen auf …</div>`;
-  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmWay(state.opts.strmFly !== false && !isRM()); strmMore();
+  $("#strmMine").checked = !state.opts.strmAll; $("#strmDlg").classList.toggle("bare", !!state.opts.strmBare); $("#strmDlg").showModal(); strmStar(); strmZoom(state.opts.strmZ ?? 1, !!state.opts.strmRot); strmWay(state.opts.strmFly !== false && !isRM()); strmMore();
 }
 // Quelle beim Vorbeiziehen: Neues, nur Gemerkte (auf Wunsch nur bestimmte Listen) oder nur Gesehene. „Einzeln“ zeigt immer Neues
 const strmQ = () => ST.fly ? state.opts.strmSrc || "" : "", strmL = () => (state.opts.strmLists || []).filter(i => lists.some(l => l.id === i));
 const strmEigen = () => { const L = strmL(); return Object.values(strmQ() === "seen" ? seen : watch).filter(w => /^(movie|tv)$/.test(w.type) && (strmQ() === "seen" || !L.length || (w.lists || []).some(i => L.includes(i)))); };
 function strmNeu() { ST.run++; Object.assign(ST, { l: [], used: new Set(), busy: false, fail: 0, i: 0, q: strmQ() }); $("#strmBox").innerHTML = `<div class="stload">🌫 …</div>`; strmSrcMal(); strmMore(); }
 function strmSrcMal() {
-  const L = strmL(), q = state.opts.strmSrc || "", n = L.length === 1 ? lists.find(l => l.id === L[0]).name : L.length + " Listen"; $('#strmSrc [data-sq="watch"]').textContent = L.length ? "📂 " + n : "☆ Gemerkte"; $("#strmDlg").classList.toggle("eigen", !!strmQ());
+  const L = strmL(), q = state.opts.strmSrc || "", n = L.length === 1 ? lists.find(l => l.id === L[0]).name : L.length + " Listen"; $('#strmSrc [data-sq="watch"]').innerHTML = L.length ? zi("ordner") + esc(n) : zi("stern") + "Gemerkte"; $("#strmDlg").classList.toggle("eigen", !!strmQ());
   $$("#strmSrc [data-sq]").forEach(b => { b.classList.toggle("on", b.dataset.sq === q); b.setAttribute("aria-pressed", b.dataset.sq === q); });
 }
 function strmListen(auf) {
   const m = $("#strmLst"), L = strmL(); m.hidden = !auf; if (!auf) return; const z = i => Object.values(watch).filter(w => (w.lists || []).includes(i)).length;
-  m.innerHTML = `<button data-sl="" class="${L.length ? "" : "on"}">☆ Alle Gemerkten</button>` + (lists.length ? lists.map(l => `<button data-sl="${esc(l.id)}" class="${L.includes(l.id) ? "on" : ""}">📂 ${esc(l.name)} <small>${z(l.id)}</small></button>`).join("") : `<small>Eigene Listen legst du im Titel-Fenster über 📂 an.</small>`);
+  m.innerHTML = `<button data-sl="" class="${L.length ? "" : "on"}">Alle Gemerkten</button>` + (lists.length ? lists.map(l => `<button data-sl="${esc(l.id)}" class="${L.includes(l.id) ? "on" : ""}">${esc(l.name)} <small>${z(l.id)}</small></button>`).join("") : `<small>Eigene Listen legst du im Titel-Fenster über 📂 an.</small>`);
 }
 $("#strmSrc").addEventListener("click", e => {
   const l = e.target.closest("[data-sl]"), b = e.target.closest("[data-sq]"), o = state.opts;
@@ -11446,8 +11475,8 @@ async function strmMore() {
 const FLY = [[2, .5, 27], [13, .82, 17], [27, .6, 23], [40, 1, 14], [56, .55, 25], [67, .9, 16], [83, .62, 21]];   // Höhe %, Tiefe, Sekunden
 const flyAnims = () => [...$$("#strmFly > img")].flatMap(e => e.getAnimations().filter(a => a.id === "zug"));
 function strmWay(on) {
-  const was = ST.fly; ST.fly = on; $("#strmWay").hidden = isRM(); $("#strmWay").textContent = on ? "🖼 einzeln" : "〰 vorbeiziehen"; $("#strmDlg").classList.toggle("fly", on); flyDrop(); $$("#strmFly > img").forEach(e => e.remove()); ST.lane = []; ST.fi = on ? ST.i || 0 : 0; strmListen(false); strmSrcMal(); if (ST.l.length || ST.busy) if ((ST.q || "") !== strmQ() || ST.ql !== strmL().join()) { ST.ql = strmL().join(); ST.fi = 0; strmNeu(); return; } ST.q = strmQ(); ST.ql = strmL().join();
-  if (on) { flyFill(); return; } if (!was) return; $$("#strmBox section").forEach(s => { const x = ST.l[Number(s.dataset.i)]; if (x) x.open = s.querySelector(".stt").classList.contains("on"); }); $(`#strmBox section[data-i="${ST.i || 0}"]`)?.scrollIntoView();
+  const was = ST.fly; ST.fly = on; $("#strmWay").hidden = isRM(); $("#strmWay").innerHTML = on ? zi("bild") + "einzeln" : zi("wellen") + "vorbeiziehen"; $("#strmDlg").classList.toggle("fly", on); flyDrop(); $$("#strmFly > img").forEach(e => e.remove()); ST.lane = []; ST.fi = on ? ST.i || 0 : 0; strmListen(false); strmSrcMal(); if (ST.l.length || ST.busy) if ((ST.q || "") !== strmQ() || ST.ql !== strmL().join()) { ST.ql = strmL().join(); ST.fi = 0; strmNeu(); return; } ST.q = strmQ(); ST.ql = strmL().join();
+  if (on) { flyFill(); return; } if (!was) return; $$("#strmBox section").forEach(s => { const x = ST.l[Number(s.dataset.i)]; if (x) x.open = s.querySelector(".stt").classList.contains("on"); }); strmStar(); $(`#strmBox section[data-i="${ST.i || 0}"]`)?.scrollIntoView();
 }
 function flyFill() {
   if (!ST.fly || !$("#strmDlg").open) return;
@@ -11467,7 +11496,7 @@ function flyPick(el) {
 }
 function flyDrop() { ST.pick = null; $("#strmBig").hidden = true; $("#strmDlg").classList.remove("da"); flyAnims().forEach(a => a.play()); }
 $("#strmWay").addEventListener("click", () => { state.opts.strmFly = !ST.fly; saveOpts(); buzz(8); strmWay(!ST.fly); });
-$("#strmFly").addEventListener("click", e => { if (e.target.closest(".stt.on")) return; if (ST.pick != null) { if (e.target.matches("#strmBig img")) strmReveal(ST.pick); else flyDrop(); return; } const el = e.target.closest("[data-f]"); if (el) flyPick(el); });
+$("#strmFly").addEventListener("click", e => { if (stHeld || e.target.closest(".stt.on")) return; if (ST.pick != null) { if (e.target.matches("#strmBig img")) strmReveal(ST.pick); else flyDrop(); return; } const el = e.target.closest("[data-f]"); if (el) flyPick(el); });
 async function strmImg(x) { if (x.img) return x.img; try { const r = await titleImages(x.it.type, x.it.id), l = r.scenes.filter(p => p !== x.it.backdrop).slice(0, 14); return shuffle(l)[0] || x.it.backdrop; } catch { return x.it.backdrop; } }
 const strmObs = () => ST.obs = ST.obs || new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; const i = Number(e.target.dataset.i); ST.i = i; strmStar();
@@ -11496,25 +11525,31 @@ function strmReveal(i) {
   el.classList.add("on"); $("#strmDlg .sthint").hidden = true; el.innerHTML = `<b>${esc(it.title)}</b><span>${[it.year, it.type === "tv" ? "Serie" : "Film", (it.genres || []).slice(0, 2).map(g => (genreCache[it.type] || []).find(y => y.id === g)?.name).filter(Boolean).join(", "), it.vote ? "★ " + fmt1(it.vote) : ""].filter(Boolean).map(esc).join(" · ")}</span>`;
   if (!isRM()) el.animate([{ filter: "blur(14px)", opacity: 0, letterSpacing: ".25em" }, { filter: "blur(0)", opacity: 1, letterSpacing: "0" }], { duration: 480, easing: "ease-out" });
   titleProviders(it.type, it.id).then(p => { const m = uniqGroups(mineOf(p)); if (m.length && el.isConnected) el.insertAdjacentHTML("beforeend", `<span>▶ ${esc(namesOf(m))}</span>`); }).catch(() => {});
+  strmStar();
 }
-const strmStar = () => { const x = strmCur(), sb = $('#strmDlg [data-st="seen"]'); sb.classList.toggle("on", !!(x && seen[x.k])); const b = $('#strmDlg [data-st="mark"]'); b.firstChild.textContent = x && watch[x.k] ? "★" : "☆"; b.querySelector("small").textContent = x && watch[x.k] ? "gemerkt" : "merken"; };
+const strmStar = () => {   // Zustand der Leiste: Farbe, Zeichen und Wort sagen dasselbe
+  const x = strmCur(), m = !!(x && watch[x.k]), g = !!(x && seen[x.k]), t = $("#strmTit"), setz = (b, an, i, w) => { b.classList.toggle("on", an); if (b.dataset.z === i + w) return; b.dataset.z = i + w; b.innerHTML = `<i class="ic">${zi(i)}</i><small>${w}</small>`; };
+  const M = $('#strmDlg [data-st="mark"]'), S = $('#strmDlg [data-st="seen"]'); setz(M, m, "stern", m ? "Gemerkt" : "Merken"); setz(S, g, g ? "prog" : "known", g ? "Gesehen" : "Gesehen?"); M.setAttribute("aria-pressed", m); S.setAttribute("aria-pressed", g);
+  t.dataset.st = x?.open ? "open" : "tell"; setz(t, false, x?.open ? "ext" : "titel", x?.open ? "Öffnen" : "Titel zeigen");
+};
 let stHeld = false;
+const strmHalt = i => { if (ST.l[i]?.open) { buzz(15); strmOpen(i); } else strmReveal(i); };   // lange drücken: erst der Titel, beim nächsten Mal das Titel-Fenster
 const strmOpen = i => { const x = ST.l[i]; if (x) openDetail(x.it.type, x.it.id); };
 $("#strmDlg").addEventListener("click", e => {
   if (e.target.closest("#strmFull")) { if (ST.rot) strmZoom(1); else if (ST.z < .5) strmZoom(0, true); else strmZoom(0); strmKeep(); buzz(8); if (ST.rot) toast("↻ Quer – Handy drehen"); return; }
   if (e.target.closest("#strmBare")) { state.opts.strmBare = $("#strmDlg").classList.toggle("bare"); saveOpts(); buzz(8); return; }
   const tt = e.target.closest(".stt.on"); if (tt) { if (!stHeld) strmOpen(Number(tt.parentElement.dataset.i)); return; }
-  const b = e.target.closest("[data-st]"); if (!b) return; const x = strmCur(); if (!x) return;
-  if (b.dataset.st === "tell") strmReveal(ST.i || 0);
-  if (b.dataset.st === "seen") {
-    strmReveal(ST.i || 0); const ic = b.querySelector(".ic"); if (!isRM()) { ic.classList.remove("blink"); void ic.offsetWidth; ic.classList.add("blink"); }
+  const b = e.target.closest("[data-st]"); if (!b) return; const x = strmCur(); if (!x) return; const st = b.dataset.st;   // vorher merken: der mittlere Knopf wechselt beim Zeigen von „tell“ zu „open“
+  if (st === "tell") strmReveal(ST.i || 0);
+  if (st === "seen") {
+    strmReveal(ST.i || 0);
     const put = () => { saveSeen(); saveWatch(); updateCounts(); if (["watch", "seen"].includes(state.view)) dirty = true; strmStar(); };
     if (seen[x.k]) { if (!undoOpen()) toast(`👁 „${x.it.title}“ ist schon als gesehen markiert`); return; }
-    const w0 = watch[x.k]; markSeenQuick(x.it, null, true); put();
+    const w0 = watch[x.k]; markSeenQuick(x.it, null, true); put(); if (!isRM()) b.querySelector(".ic").classList.add("blink");
     toastUndo(`👁 „${x.it.title}“ als gesehen nachgetragen`, () => { delete seen[x.k]; if (w0) watch[x.k] = w0; put(); });
   }
-  if (b.dataset.st === "open") openDetail(x.it.type, x.it.id);
-  if (b.dataset.st === "mark") {
+  if (st === "open") openDetail(x.it.type, x.it.id);
+  if (st === "mark") {
     strmReveal(ST.i || 0); if (watch[x.k]) { if (!undoOpen()) toast(`★ „${x.it.title}“ steht schon auf deiner Merkliste`); return; }
     const put = () => { saveWatch(); updateCounts(); if (state.view === "watch") dirty = true; strmStar(); }; watch[x.k] = { ...record(x.it), added: Date.now() }; put();
     toastUndo(`★ „${x.it.title}“ gemerkt`, () => { delete watch[x.k]; put(); });
@@ -11531,9 +11566,12 @@ $("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.
     if (two || stHeld || e.target.closest(".stt.on") || Math.hypot(e.clientX - x0, e.clientY - y0) > 10) { tap = 0; return; }
     if (Date.now() - tap < 300) { tap = 0; strmZoom(ST.z > .5 && !ST.rot ? 0 : 1); strmKeep(); buzz(8); } else tap = Date.now();
   });
-  box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); stHeld = false; if (s) tm = setTimeout(() => { stHeld = true; const i = Number(s.dataset.i); if (e.target.closest(".stt.on")) { buzz(15); strmOpen(i); } else strmReveal(i); }, 380); });
+  box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); stHeld = false; if (s) tm = setTimeout(() => { stHeld = true; const i = Number(s.dataset.i); strmHalt(i); }, 380); });
   box.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
   ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", stop, true); box.addEventListener("contextmenu", e => e.preventDefault());
+  // dasselbe beim Vorbeiziehen: ein ziehendes Bild festhalten holt es samt Titel nach vorn, am großen Bild gilt die Regel von oben
+  const F = $("#strmFly"); F.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); stHeld = false; const el = e.target.closest("[data-f]"), g = e.target.closest("#strmBig img, #strmBig .stt.on"); if (g ? ST.pick == null : !el || ST.pick != null) return; tm = setTimeout(() => { if (g) strmHalt(ST.pick); else if (el.isConnected) { flyPick(el); strmReveal(Number(el.dataset.f)); } stHeld = true; }, 380); });
+  F.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); }); ["pointerup", "pointercancel"].forEach(ev => F.addEventListener(ev, stop)); F.addEventListener("contextmenu", e => e.preventDefault());
 })();
 $("#detail").addEventListener("close", () => { if ($("#strmDlg").open) strmStar(); });
 $("#strmDlg").addEventListener("close", () => setTimeout(() => { if (!$("#strmDlg").open && !trail.some(t => t.d === "strmDlg")) { ST.run++; ST.l = []; ST.fly = false; ST.lane = []; $$("#strmFly > img").forEach(e => e.remove()); flyDrop(); $("#strmBox").innerHTML = ""; } }, 50));
@@ -12425,7 +12463,7 @@ function noteEdit(k) {
 }
 
 // 🗺 Nebelkarte: Jahrzehnt × Genre. Wo du viel gesehen hast, ist die Karte frei; über Lücken liegt Nebel.
-const FOG_G = [[28, "💥 Action", 12], [12, "🧭 Abenteuer", 32], [878, "🚀 Sci-Fi", 195], [14, "🐉 Fantasy", 265], [16, "✏️ Animation", 48], [10751, "👪 Familie", 85], [35, "😄 Komödie", 55], [10749, "💗 Liebe", 340], [18, "🎭 Drama", 220], [80, "🕵️ Krimi", 28], [53, "🔪 Thriller", 0], [9648, "🔍 Mystery", 285], [27, "👻 Horror", 355], [36, "🏛 Historie", 38], [10752, "🎖 Krieg", 100], [37, "🤠 Western", 24], [10402, "🎵 Musik", 310], [99, "🎥 Doku", 165]];
+const FOG_G = [[28, "Action", 12], [12, "Abenteuer", 32], [878, "Sci-Fi", 195], [14, "Fantasy", 265], [16, "Animation", 48], [10751, "Familie", 85], [35, "Komödie", 55], [10749, "Liebe", 340], [18, "Drama", 220], [80, "Krimi", 28], [53, "Thriller", 0], [9648, "Mystery", 285], [27, "Horror", 355], [36, "Historie", 38], [10752, "Krieg", 100], [37, "Western", 24], [10402, "Musik", 310], [99, "Doku", 165]];
 const fogDecs = () => { const now = Math.floor(new Date().getFullYear() / 10) * 10, l = [1900]; for (let d = 1960; d <= now; d += 10) l.push(d); return l; };
 const fogDn = d => d === 1900 ? "bis 50er" : d >= 2000 ? `${d}er` : `${d % 100}er`;
 let fogC = store.get("su_fog", {}); const FG = { cells: new Map(), sel: null, raf: 0, run: 0, tips: [] };
@@ -12448,7 +12486,7 @@ async function openFog() {
 function fogRender() {
   fogCount(); FG.tips = fogTips(); const D = fogDecs(), v = [...FG.cells.values()], pct = Math.round(v.reduce((a, x) => a + x.clear, 0) / v.length * 100);
   $("#fogPct").innerHTML = `<b>${pct} %</b> aufgedeckt`;
-  $("#fogMap").innerHTML = `<div class="fgrid" style="--n:${D.length}"><span></span>${D.map(d => `<span class="fgh">${d === 1900 ? "≤ 50" : "’" + String(d).slice(2)}</span>`).join("")}${FOG_G.map(([g, n, h]) => `<span class="fgl">${n}</span>${D.map(d => { const x = FG.cells.get(g + "|" + d); return `<button class="fgc${FG.sel === x.id ? " on" : ""}" data-fg="${x.id}" style="--h:${h};--c:${x.clear.toFixed(2)}" aria-label="${esc(n)} ${fogDn(d)}: ${x.n} gesehen">${x.n || ""}</button>`; }).join("")}`).join("")}</div><canvas id="fogCv" aria-hidden="true"></canvas>`;
+  $("#fogMap").innerHTML = `<div class="fgrid" style="--n:${D.length}"><span></span>${D.map(d => `<span class="fgh">${d === 1900 ? "≤ 50" : "’" + String(d).slice(2)}</span>`).join("")}${FOG_G.map(([g, n, h]) => `<div class="fgr" style="--h:${h}"><span class="fgl">${n}</span>${D.map(d => { const x = FG.cells.get(g + "|" + d); return `<button class="fgc${FG.sel === x.id ? " on" : ""}" data-fg="${x.id}" style="--c:${x.clear.toFixed(2)}" aria-label="${esc(n)} ${fogDn(d)}: ${x.n} gesehen">${x.n || ""}</button>`; }).join("")}</div>`).join("")}</div><canvas id="fogCv" aria-hidden="true"></canvas>`;
   fogStart();
 }
 let fogSpr = null;
@@ -12492,7 +12530,7 @@ async function fogOpen(id) {
 function fogList(id) {
   const x = FG.cells.get(id), box = $("#fogInfo"), got = FG.list.filter(r => seen["movie:" + r.z.id]).length, mine = !!state.opts.fogMine, l = FG.list.filter(r => !mine || mineOf(r.info).length || seen["movie:" + r.z.id]);
   x.got = got; x.of = FG.list.length; x.clear = Math.min(1, Math.max(Math.sqrt(x.n / 10), x.of ? got / x.of : 0));
-  box.innerHTML = `<div class="fogtop"><h3>${esc(FOG_G.find(g => g[0] === x.g)[1])} · ${fogDn(x.d)}</h3><button class="small" data-fnext>🔦 nächste Lücke</button></div><div class="help"><b>${got} von ${x.of}</b> der bekanntesten Filme hier hast du gesehen${x.n ? ` · insgesamt ${x.n} aus dieser Ecke` : ""}.</div>
+  box.innerHTML = `<div class="fogtop"><h3>${esc(FOG_G.find(g => g[0] === x.g)[1])} · ${fogDn(x.d)}</h3><button class="small" data-fnext>${zi("suche")}nächste Lücke</button></div><div class="help"><b>${got} von ${x.of}</b> der bekanntesten Filme hier hast du gesehen${x.n ? ` · insgesamt ${x.n} aus dieser Ecke` : ""}.</div>
     <label class="tog"><input type="checkbox" id="fogMine" ${mine ? "checked" : ""}> nur meine Dienste</label><div class="grid mini">${l.map(r => cardHTML(r.z, r.info)).join("") || `<div class="help">Auf deinen Diensten gerade nichts davon.</div>`}</div>`;
 }
 $("#fogDlg").addEventListener("click", e => {
@@ -18243,26 +18281,27 @@ function wheelShuffle() {
   wheel.items = shuffle(ausVor(p).slice(0, o.n)); wheel.res = null;
   renderWheel();
 }
+const wheelZeilen = (t, max) => {   // Titel auf höchstens zwei Zeilen, damit man ihn im Feld lesen kann
+  const l = [""]; for (const w of t.split(" ")) { const n = (l.at(-1) + " " + w).trim(); if (n.length <= max || !l.at(-1)) l[l.length - 1] = n; else l.push(w); }
+  const r = l.slice(0, 2).map(z => z.length > max ? z.slice(0, max - 1) + "…" : z); if (l.length > 2 && !r[1].endsWith("…")) r[1] = r[1].slice(0, max - 1).replace(/[\s,:–-]+$/, "") + "…"; return r;
+};
 function wheelSVG(items) {
   const n = items.length, R = 98, seg = 360 / n, P = a => [Math.sin(a * Math.PI / 180), -Math.cos(a * Math.PI / 180)];
-  const ps = Math.min(30, 2 * Math.PI * 76 / n * 0.55), PR = 76;
+  const pb = n > 10 ? 20 : 22, ph = pb * 1.5, po = 89;   // Poster steht aufrecht am Rand
   let defs = "", body = "";
   items.forEach((w, i) => {
-    const a0 = i * seg, a1 = a0 + seg, [x0, y0] = P(a0), [x1, y1] = P(a1), mid = a0 + seg / 2, [mx, my] = P(mid);
-    const col = genreCol((w.genreIds || [])[0]) || `hsl(${Math.round(i * 360 / n + 20)} 55% 40%)`;
-    body += `<path d="M0 0L${(x0 * R).toFixed(2)} ${(y0 * R).toFixed(2)}A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${(x1 * R).toFixed(2)} ${(y1 * R).toFixed(2)}Z" fill="${col}" fill-opacity="${i % 2 ? .78 : .95}" stroke="#0007" stroke-width=".6"/>`;
-    const cx = mx * PR, cy = my * PR;
-    if (w.poster) {
-      defs += `<clipPath id="wc${i}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(ps / 2).toFixed(1)}"/></clipPath>`;
-      body += `<image href="${IMG}${imgSz("w92")}${esc(w.poster)}" x="${(cx - ps / 2).toFixed(1)}" y="${(cy - ps * 0.75).toFixed(1)}" width="${ps.toFixed(1)}" height="${(ps * 1.5).toFixed(1)}" clip-path="url(#wc${i})" preserveAspectRatio="xMidYMid slice"/>
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(ps / 2).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1"/>`;
-    }
-    const max = n > 10 ? 11 : 13, t = (w.vor ? "✨" : "") + (w.title.length > max ? w.title.slice(0, max - 1) + "…" : w.title), fs = n > 10 ? 4.6 : 5.2;
-    const flip = mid > 180, rx = PR - ps / 2 - 2;   // linke Hälfte: Schrift drehen, damit sie nicht auf dem Kopf steht
-    body += `<text transform="rotate(${flip ? mid + 90 : mid - 90}) translate(${flip ? -rx : rx} 0)" text-anchor="${flip ? "start" : "end"}" dominant-baseline="middle" font-size="${fs}" font-weight="700" fill="#fff" style="paint-order:stroke" stroke="#0009" stroke-width="1.4">${esc(t)}</text>`;
+    const a0 = i * seg, a1 = a0 + seg, [x0, y0] = P(a0), [x1, y1] = P(a1), mid = a0 + seg / 2;
+    body += `<g class="wfeld ${n % 2 && i === n - 1 ? "w2" : "w" + i % 2}" data-i="${i}"><path d="M0 0L${(x0 * R).toFixed(2)} ${(y0 * R).toFixed(2)}A${R} ${R} 0 ${seg > 180 ? 1 : 0} 1 ${(x1 * R).toFixed(2)} ${(y1 * R).toFixed(2)}Z"/>`;
+    const M = `x="${-pb / 2}" y="${-po}" width="${pb}" height="${ph}" rx="2"`;
+    if (w.poster) { if (!defs) defs = `<clipPath id="wcP"><rect ${M}/></clipPath>`; body += `<g transform="rotate(${mid.toFixed(2)})"><image href="${IMG}${imgSz("w154")}${esc(w.poster)}" x="${-pb / 2}" y="${-po}" width="${pb}" height="${ph}" clip-path="url(#wcP)" preserveAspectRatio="xMidYMid slice"/><rect ${M} style="fill:none"/></g>`; }
+    const flip = mid > 180, rx = w.poster ? po - ph - 3 : 90, L = wheelZeilen((w.vor ? "• " : "") + w.title, w.poster ? 12 : 22), fs = Math.min(6, (rx - 19.5) / .57 / Math.max(...L.map(z => z.length)));   // linke Hälfte: Schrift drehen, damit sie nicht auf dem Kopf steht
+    body += `<text transform="rotate(${flip ? mid + 90 : mid - 90}) translate(${flip ? -rx : rx} 0)" text-anchor="${flip ? "start" : "end"}" dominant-baseline="middle" style="font-size:${fs.toFixed(2)}px">${L.map((z, k) => `<tspan x="0" y="${(k - (L.length - 1) / 2) * fs * 1.1}">${esc(z)}</tspan>`).join("")}</text></g>`;
   });
-  return `<svg class="wh" id="whSvg" viewBox="-100 -100 200 200" style="transform:rotate(${wheel.rot}deg)"><defs>${defs}</defs><circle r="99.5" fill="#0006"/>${body}<circle r="99" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>`;
+  return `<svg class="wh" id="whSvg" viewBox="-100 -100 200 200" style="transform:rotate(${wheel.rot}deg)"><defs>${defs}</defs>${body}<circle r="98.7" fill="none" stroke="var(--accent)" stroke-width="1.3"/></svg>`;
 }
+const wheelHub = () => `<div class="whub" id="whSpin" title="Drehen">${zi("dreh")}</div>`;
+// Feld unter dem Zeiger leuchtet; am Ende tritt der Rest zurück
+function wheelAn(i, fertig = false) { $("#wheelBody .wheelbox")?.classList.toggle("fertig", fertig); $$("#whSvg .wfeld").forEach(f => f.classList.toggle("an", Number(f.dataset.i) === i)); }
 function renderWheel() {
   const o = wheelOpts(), n = wheelPool().length;
   $("#wheelBody").innerHTML = `
@@ -18270,12 +18309,12 @@ function renderWheel() {
       <div class="seg">${[6, 8, 12].map(k => `<button class="small ${o.n === k ? "on" : ""}" data-wn="${k}">${k} Felder</button>`).join("")}</div></div>
     <label class="tog"><input type="checkbox" id="whMine" ${o.mine ? "checked" : ""}> nur meine Dienste</label>
     <label class="tog"><input type="checkbox" id="whHand" ${o.hand ? "checked" : ""}> selbst drehen</label>
-    ${lists.length ? `<label class="tog">📂 <select id="whList"><option value="">ganze Merkliste</option>${lists.map(l => `<option value="${esc(l.id)}"${o.list === l.id ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : ""}
-    ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's! 🔀 mischt neu." : `Nur ${n} von 2 Titeln ${n ? "passt" : "passen"}. Filter lockern oder auffüllen.`}</p>${wheel.items.length === 1 && wheel.res ? "" : auffKn("wfuell")}<div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">🔀 Neu mischen</button></div>` : `
-    <div class="wheelbox${o.hand ? " finger" : ""}"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}<div class="whub" id="whSpin" title="Drehen">🎬</div></div>
-    <div class="help" style="text-align:center">${n > wheel.items.length ? `${wheel.items.length} von ${n} Titeln ausgelost · ` : ""}${o.hand ? "Mit Schwung drehen oder Mitte antippen" : "Mitte antippen zum Drehen"}${wheel.items.some(w => w.vor) ? `<br><span class="vorb">✨ = Vorschlag von deinen Diensten</span>` : ""}</div>${n < 4 ? `<div style="text-align:center">${auffKn("wfuell")}</div>` : ""}
+    ${lists.length ? `<label class="tog">${zi("ordner")}<select id="whList"><option value="">ganze Merkliste</option>${lists.map(l => `<option value="${esc(l.id)}"${o.list === l.id ? " selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>` : ""}
+    ${wheel.items.length < 2 ? `<p class="help">${wheel.items.length === 1 && wheel.res ? "Nur noch einer übrig – das wird's!" : `Nur ${n} von 2 Titeln ${n ? "passt" : "passen"}. Filter lockern oder auffüllen.`}</p>${wheel.items.length === 1 && wheel.res ? "" : auffKn("wfuell")}<div id="whRes"></div><div class="actions"><button class="small" data-wa="mix">${zi("misch")}Neu mischen</button></div>` : `
+    <div class="wheelbox${o.hand ? " finger" : ""}"><div class="wpin" id="whPin"></div>${wheelSVG(wheel.items)}${wheelHub()}</div>
+    <div class="help" style="text-align:center">${n > wheel.items.length ? `${wheel.items.length} von ${n} Titeln ausgelost · ` : ""}${o.hand ? "Mit Schwung drehen oder Mitte antippen" : "Mitte antippen zum Drehen"}${wheel.items.some(w => w.vor) ? `<br><span class="vorb">• = Vorschlag von deinen Diensten</span>` : ""}</div>${n < 4 ? `<div style="text-align:center">${auffKn("wfuell")}</div>` : ""}
     <div id="whRes"></div>
-    <div class="actions" style="justify-content:space-between"><button class="small" data-wa="mix">🔀 Neu mischen</button><button class="on" data-wa="spin">🎡 Drehen</button></div>`}`;
+    <div class="actions" style="justify-content:space-between"><button class="small" data-wa="mix">${zi("misch")}Neu mischen</button><button class="on" data-wa="spin">${zi("dreh")}Drehen</button></div>`}`;
   if (wheel.res) wheelShowRes();
 }
 // 👆 Selbst drehen: Das Rad folgt dem Finger, los geht es erst ab deutlichem Schwung. Sonst federt es zurück, Wischen zur Mitte hin scrollt weiter
@@ -18304,26 +18343,27 @@ function wheelSpin(dir = 1, um = 6) {
   const target = (360 - (i + 0.5) * seg + (Math.random() - 0.5) * seg * 0.7 + 3600) % 360;
   const cur = ((wheel.rot % 360) + 360) % 360;
   wheel.rot += dir * ((isRM() ? 360 : 360 * um) + ((dir * (target - cur) + 720) % 360));
-  wheel.spinning = true; wheel.res = null; $("#whRes").innerHTML = "";
+  wheel.spinning = true; wheel.res = null; $("#whRes").innerHTML = ""; wheelAn(-1);
   const svg = $("#whSvg"), pin = $("#whPin"); svg.style.transition = "";
   svg.style.transform = `rotate(${wheel.rot}deg)`;
-  let last = -1;
+  let last = -1, lt = performance.now();   // solange es schnell dreht, leuchtet kein Feld: kein Flackern, kein Ruckeln
   const tick = () => {
     if (!wheel.spinning) return;
     const m = getComputedStyle(svg).transform; let ang = 0;
     if (m && m !== "none") { const v = m.match(/matrix\(([^)]+)\)/)[1].split(",").map(Number); ang = Math.atan2(v[1], v[0]) * 180 / Math.PI; }
     const idx = Math.floor((((-ang) % 360 + 360) % 360) / seg);
-    if (idx !== last) { last = idx; buzz(5); pin.classList.remove("tick"); void pin.offsetWidth; pin.classList.add("tick"); }
+    if (idx !== last) { last = idx; buzz(5); pin.classList.remove("tick"); void pin.offsetWidth; pin.classList.add("tick"); const t = performance.now(); if (t - lt > 90) wheelAn(idx); lt = t; }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
-  svg.addEventListener("transitionend", () => { wheel.spinning = false; wheel.res = wheel.items[i]; buzz([30, 40, 60]); wheelShowRes(); if (fx("confetti") && !isRM()) confetti(["🍿", "🎬", "⭐", "🎉"], 24); }, { once: true });
+  const ende = e => { if (e.target !== svg) return; svg.removeEventListener("transitionend", ende); wheel.spinning = false; wheel.res = wheel.items[i]; buzz([30, 40, 60]); wheelShowRes(); if (fx("confetti") && !isRM()) confetti(["🍿", "🎬", "⭐", "🎉"], 24); };   // nur das Rad selbst zählt, nicht das Abblenden der Felder
+  svg.addEventListener("transitionend", ende);
 }
 function wheelShowRes() {
-  const w = wheel.res; if (!w) return;
-  $("#whRes").innerHTML = `<div class="wres">${cardHTML({ ...w, genres: w.genreIds || [] })}<div class="wtxt"><b>🍿 Heute: ${esc(w.title)}</b>
+  const w = wheel.res; if (!w) return; wheelAn(wheel.items.indexOf(w), true);
+  $("#whRes").innerHTML = `<div class="wres">${cardHTML({ ...w, genres: w.genreIds || [] })}<div class="wtxt"><b>Heute: ${esc(w.title)}</b>
     <span data-ex="graph" class="note">Antippen für Details.</span>${ausChip(w)}<div class="sieg provlinks" data-sl="${keyOf(w.type, w.id)}"></div>
-    <div class="row" style="margin-top:8px">${w.vor && !watch[keyOf(w.type, w.id)] ? `<button class="small" data-wa="merk">☆ Merken</button>` : ""}<button class="small" data-wa="out">❌ Raus damit & nochmal</button></div></div></div>`; siegLos("#whRes .sieg", w, wheel.all.find(x => x.w === w)?.info);
+    <div class="row" style="margin-top:8px">${w.vor && !watch[keyOf(w.type, w.id)] ? `<button class="small" data-wa="merk">☆ Merken</button>` : ""}<button class="small" data-wa="out">${zi("weg")}Raus damit & nochmal</button></div></div></div>`; siegLos("#whRes .sieg", w, wheel.all.find(x => x.w === w)?.info);
 }
 $("#wheelBody").addEventListener("click", e => {
   const t = e.target;
@@ -18343,7 +18383,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.73": ["📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser an der Lichterkette, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
+  "4.73": ["🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser an der Lichterkette, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
            "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
            "🎬 Kalender: vergangene Tage zeigen das Poster von dem, was du geschaut hast",
@@ -19455,7 +19495,7 @@ function allAtGlanceHTML() {
       R("🌿 Rezeptbuch", "⚗️ Titel-Alchemie, oben rechts", "rec"),
       R("🫙 Gefühls-Haufen", "🎲 oben – Titel mit demselben Gefühl sammeln, mehr davon finden; auch lange auf eine Kachel drücken", "feel"),
       R("🖼 Erinnerungswand", "🎲 → Gefühls-Haufen – Polaroids mit Titeln, die dir etwas bedeuten, frei verschieben; aufhängen: lange auf ein Titelbild drücken", "wand"),
-      R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen, dort auch nur Gemerkte (lange drücken: Listen) oder Gesehene", "strm"),
+      R("🌫 Szenen-Strom", "🎲 oben – Szenenbilder ohne Titel durchwischen oder 〰 vorbeiziehen lassen, dort auch nur Gemerkte (lange drücken: Listen) oder Gesehene. Bild halten = Titel, noch einmal halten = Titel-Fenster", "strm"),
       R("🕰 Zeitstrahl", "🎲 → Zeitstrahl: wann Filme und Serien spielen, quer oder als Liste. 🔍 fährt zu einem Titel oder einer Reihe, 〰 verbindet Titel mit mehreren Zeiten, 📳 gibt je Zeitraum ein Tak, „Reihen“ vergleicht Dune, Star Trek und andere als Balken", "zeit"),
       R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog"),
       R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 Aussehen → 🧸 Kindermodus", "mrch"))}
