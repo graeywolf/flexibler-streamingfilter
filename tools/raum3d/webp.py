@@ -12,6 +12,6 @@ for z in ('tag','abend','morgen','nacht'):
     ab(f'tv-{z}',f'tv-gross-{z}',82,alpha=True); ab(f'tvwand-{z}',f'tv-wand-{z}',82,alpha=True); ab(f'brett-{z}',f'brett-{z}',80,.7,True); ab(f'kiste-{z}',f'kiste-{z}',82,alpha=True); [ab(f'nah-{w}{z}',f'nah-{w}{z}',80) for w in ('','regal-','tv-')]
 for z in ('tag','abend','morgen','nacht'): ab(f'lese-{z}',f'lese-{z}',82); [ab(f'ecke-{t}-{z}',f'ecke-{t}-{z}',80,.7,True) for t in ('klein','gross')]
 ab('mate','mate',84,alpha=True)
-for z in ('tag','abend','morgen','nacht'): ab('kasten-'+z,'kasten-'+z,84,alpha=True); ab('leer-mate-'+z,'leer-mate-'+z,84,alpha=True)
+for z in ('tag','abend','morgen','nacht'): ab('kasten-'+z,'kasten-'+z,84,alpha=True); ab('leer-mate-'+z,'leer-mate-'+z,84,alpha=True); ab('karten-'+z,'karten-'+z,84,alpha=True)
 ab('sachen','sachen',82,alpha=True)
 print('\nzusammen',g//1024,'KB')

@@ -190,7 +190,9 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
 | ⚪ ● ● ● | Bilder im Titel-Fenster: der helle, breite Punkt zeigt, wo du bist; im Kindermodus hüpft eine gelbe Figur mit (ab elf Bildern steht stattdessen eine Zahl) |
-| 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
+| 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf. Ab drei neuen Karten hat ein Titel seine eigene Packung im Stil seines Genres, der Rest kommt gemischt. Schimmert sie, ist sicher eine Holo-Karte drin |
+| 🧸 | Maskottchen-Packung: selten, drei Karten. Kommt, wenn du dich im Raum mit den Begleitern beschäftigst |
+| 🃏 | Kartenstapel auf dem Teppich im Raum: führt zu den Sammelkarten |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
 | 🌞 | Sonnensystem eines Studios oder einer Person |
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |

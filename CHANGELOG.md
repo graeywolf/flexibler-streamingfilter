@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## In Arbeit (4.75)
+- Kartenpackungen als Editionen: Bild ohne Schrift, Schriftzug und Genre-Druck (Krimi, Western, Horror, Fantasy, Komödie, Thriller, Drama, Romantik, Science-Fiction, Action, Familie, Doku, Geschichte), gemischte Packungen als Plakatwand. Holo-Folie nur, wenn eine Holo-Karte drin ist, und dann bei etwa jeder vierten.
+- Maskottchen-Packung mit neun Platzhalterkarten, verdient durch Zeit im Raum. Kartenstapel auf dem Teppich führt zur Sammlung.
 - Kartenpäckchen: gezeichnete Metallfolie in vier Farben mit Schweißnähten, Knittern und wanderndem Glanz. Der Streifen biegt sich beim Aufreißen, die Karten steigen oben heraus. Neue Kartenrückseite und Lichtstreif beim Umdrehen.
 - Leseecke: Mangas und Comics stehen kleiner im untersten Fach (automatisch erkannt, im Buchfenster änderbar). Zwei Kisten mit Zettel als Ordner im Bücher-Reiter: umbenennen, füllen, im Buchfenster zuordnen. Das Buch auf dem Tisch liegt schräg.
 - **📖 Bücher:** neuer Reiter. Titel oder Autor suchen (Open Library), merken, „Lese ich“, „Gelesen“, Sterne, Lieblingsbuch. Balken zeigt den Stand, Antippen filtert. Das Buch-Fenster zeigt Verfilmungen (Wikidata, Poster von TMDB), die ganze Reihe und Links. Merken geht auch bei der Buchvorlage im Titel-Fenster und in der Bücherwand, von dort führen Knöpfe zu allen Büchern des Autors und zu den eigenen. Liegt in der Sicherung.
