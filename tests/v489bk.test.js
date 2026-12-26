@@ -1,0 +1,34 @@
+// 4.75: Bücher suchen, merken, bewerten; Verfilmungen und Reihe; Merken aus dem Titel-Fenster; Emojis in den Neuigkeiten
+const { start, fresh, check, finish, OUT } = require('./lib');
+(async () => {
+  const { browser, page: p, errors } = await start({}), ev = (f, a) => p.evaluate(f, a), w = n => p.waitForTimeout(n), da = (f, a) => p.waitForFunction(f, a, { timeout: 40000 }).then(() => true, () => false), shot = n => p.screenshot({ path: `${OUT}/v489bk-${n}.png` });
+  await p.setViewportSize({ width: 360, height: 800 }); let aus = false; const frage = [];
+  const D = [['OL27482W', 'The Hobbit', 1937, 483, 'Der Kleine Hobbit'], ['OL27448W', 'The Lord of the Rings', 1954, 253, 'Der Herr der Ringe'], ['OL27495W', 'The Silmarillion', 1977, 157, 'Das Silmarrion'], ['OL27495X', 'The Silmarillion', 1977, 3, '']];
+  await p.route('https://covers.openlibrary.org/**', r => r.abort());
+  await p.route('https://openlibrary.org/**', r => { const q = new URL(r.request().url()).searchParams.get('q'); frage.push(q); if (aus) return r.abort(); r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { docs: /tolkien/i.test(q) ? [...D.map(([k, t, y, n, de]) => ({ key: '/works/' + k, title: t, author_name: ['J.R.R. Tolkien'], first_publish_year: y, edition_count: n, cover_i: 100, editions: { docs: de ? [{ title: de, cover_i: 101, language: ['ger'] }] : [] } })), { key: '/works/OL1W', title: '<img src=x onerror=window.boese=1>', author_name: ['Bö"se'], edition_count: 9 }] : [] } }); });
+  await p.click('#tabs [data-view="books"]'); await w(500);
+  check('Leer: Hinweis mit Beispielen, keine Filme/Serien-Zeile', await ev(() => !!$('.bkl') && $('#nav .row2').hidden)); await shot('leer');
+  await p.click('[data-bkq="Tolkien"]'); check('Suche zeigt Treffer', await da(() => document.querySelectorAll('.bkz').length === 4));
+  check('Titel und Autor werden als Text gezeigt', await ev(() => !window.boese && /<img/.test($('#bkA').textContent)));
+  check('Wikidata: verfilmt und richtiger deutscher Titel', await da(() => document.querySelectorAll('.bkv').length >= 2 && /Das Silmarillion/.test($('#bkA').textContent))); await shot('suche');
+  await p.click('[data-bkp="0"]'); await w(300); check('＋ merkt sofort', await ev(() => buecher.OL27482W?.s === 'w' && $('[data-bkp="0"]').getAttribute('aria-pressed') === 'true' && /1/.test($('#cntBooks').textContent)));
+  await p.click('.bka[data-bi="0"]'); check('Fenster: Verfilmungen, bekannteste zuerst', await da(() => document.querySelectorAll('.bkf button').length >= 3), await ev(() => [...document.querySelectorAll('.bkf b')].slice(0, 3).map(x => x.textContent).join(' | ')));
+  await p.click('[data-bkr="4"]'); await w(200); check('Sterne setzen auf Gelesen', await ev(() => buecher.OL27482W.r === 4 && buecher.OL27482W.s === 'r' && document.querySelectorAll('.bkn .an').length === 4)); await p.click('[data-bkh]'); await w(200); check('Lieblingsbuch', await ev(() => buecher.OL27482W.h === 1)); await w(700); await shot('fenster');
+  check('Filmtitel auf Deutsch, Zurück-Pfeil liegt nicht auf dem Cover', await ev(() => {  $('#bkDlg .dlg').scrollTop = 0; const a = $('#bkDlg .dback').getBoundingClientRect(), c = $('.bko .bcv').getBoundingClientRect(); return /Unerwartete Reise/i.test($('.bkf').textContent) && a.bottom <= c.top; }));
+  check('Fenster passt in die Breite', await ev(() => { const d = $('#bkDlg .dlg'); return d.scrollWidth <= d.clientWidth; }));
+  await p.click('.bkf button'); check('Verfilmung öffnet den Titel', await da(() => $('#detail').open && !!$('#dHero'))); await fresh(p); await p.setViewportSize({ width: 360, height: 800 });
+  await p.click('#tabs [data-view="books"]'); await w(500); check('Nach dem Neuladen noch da', await ev(() => document.querySelectorAll('.bkk').length === 1 && $('.bst').textContent === '★★★★'));
+  await ev(() => { bkRein({ k: 'OL2W', n: 'Dune', a: 'Frank Herbert', y: '1965' }, 'l'); bkRein({ k: 'OL3W', n: 'Per Anhalter durch die Galaxis', a: 'Douglas Adams', y: '1979' }, 'w'); bkSave(); bkMal(); }); await shot('liste');
+  check('Balken und Zahlen', await ev(() => document.querySelectorAll('.bkb i').length === 3 && [...document.querySelectorAll('.bkg button')].map(x => x.textContent).join() === '1 gelesen,1 lese ich,1 gemerkt'), await ev(() => $('.bkg').textContent));
+  await p.click('[data-bkf="l"]'); check('Antippen filtert', await ev(() => document.querySelectorAll('.bkk').length === 1 && /Dune/.test($('.bkw').textContent)));
+  await p.click('.bkk'); await w(500); await p.click('[data-bkweg]'); await w(200); check('Entfernen', await ev(() => !buecher.OL2W)); await ev(() => $('#toast').click()); await w(200); check('und mit ↶ zurück', await ev(() => buecher.OL2W?.s === 'l')); await ev(() => $('#bkDlg').close()); await w(300);
+  check('Kein seitliches Scrollen', await ev(() => document.documentElement.scrollWidth <= innerWidth)); check('In der Sicherung', await ev(() => BACKUP_KEYS.includes('su_buecher')));
+  aus = true; await p.fill('#bkQ', 'dune'); check('Open Library weg: Meldung mit Wiederholen', await da(() => !!$('[data-bkn]'))); aus = false; await p.fill('#bkQ', ''); await w(200); check('Leeres Feld zeigt wieder die eigenen', await ev(() => document.querySelectorAll('.bkk').length > 0));
+  await ev(() => openDetail('movie', 438631)); check('Dune hat eine Vorlage', await da(() => !!$('#dVorl [data-act="vorl"]'))); await ev(() => { const x = $('#dVorl details'); dTabAuf(x); x.open = true; }); check('Knopf „Buch merken“', await da(() => !!$('#dVorl [data-bkm]'))); await ev(() => $('#dVorl [data-bkm]').click()); await w(300); check('merkt aus dem Titel-Fenster', await ev(() => Object.keys(buecher).some(k => /^Q/.test(k)) && $('#dVorl [data-bkm]').classList.contains('on'))); await ev(() => $('#dVorl [data-bkm]').scrollIntoView({ block: 'center' })); await w(400); await shot('titel');
+  check('Knöpfe zum Autor und zu den eigenen Büchern', await ev(() => document.querySelectorAll('#dVorl [data-bkzu]').length === 2 && /Herbert/.test($('#dVorl [data-bkzu]').textContent)));
+  await p.click('#dVorl [data-bkzu]:not([data-bkzu=""])'); await w(900); check('führt in den Bücher-Reiter und sucht den Autor', await ev(() => state.view === 'books' && !$('#detail').open && /Herbert/.test($('#bkQ').value)) && frage.some(q => /Herbert/.test(q)));
+  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }); await fresh(p);
+  await p.click('#btnHelp'); await w(400); check('Neuigkeiten: jede Zeile mit Zeichen vorn, auch alte', await ev(() => { const l = [...document.querySelectorAll('#helpDlg ul.emo li')]; return l.length > 500 && l.every(x => /\P{L}/u.test(x.firstChild.textContent) && !/[\p{L}\p{N}]/u.test(x.firstChild.textContent)); }));
+  check('Alles auf einen Blick: wieder mit Emojis', await ev(() => /📊 Statistik/.test($('#goGrps').textContent)));
+  await browser.close(); finish(errors);
+})();

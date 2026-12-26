@@ -49,6 +49,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 👣 „Wie viele Schritte?“ (zwei Personen, Titel oder 🌍 Filmwelten), 🌞 Sonnensystem, 🧵 Entdeckungspfad |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 🎬 Kalender (Filmklappe, auch im Titel-Fenster zum Eintragen), Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
+| **Bücher** | Titel oder Autor suchen, ＋ merkt. Buch antippen: Gemerkt, Lese ich, Gelesen, Sterne, Lieblingsbuch, Verfilmungen und die ganze Reihe |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste. „Tarife“ zeigt Preis, Bild, Geräte, Werbung und Download des Dienstes (auch: Dienst in der Leiste lange drücken) |
 | **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, Dein Geschmack (auch als Netz), 🌍 Filmwelt, Bewertungen |
 
@@ -118,6 +119,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🏆 Erfolge & Raum | Dritte Seite im Reiter 👤/🃏/🏆 (nochmal antippen schaltet weiter): 25 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt, er ist auch selbst unterwegs). Beide Lampen antippen schaltet sie, die Gelenklampe lässt sich ziehen. Die Pflanze wächst mit neu gesehenen Titeln. Wetter wählbar. Zeigt der Fernseher deine Merkliste, öffnet Gedrückthalten den Titel. Fernseher und Bildschirm antippen schaltet um (je rund 50 Programme), darunter gibt es beide in groß, das Fenster zeigt die Tageszeit, nachts mit funkelnden Sternen und Sternschnuppen (antippen schickt sofort eine) |
 | 🧸 Spielzeugkiste im Raum | Kiste antippen: 24 Spielsachen, jedes führt in seinen Bereich. Lieblinge auf Fensterbank, Rechner oder Schreibtisch stellen: freien Platz antippen, dann das Spielzeug. Nochmal antippen legt es zurück. Einmachglas = Gefühls-Haufen, Polaroids = Erinnerungswand |
 | 🪑 Inventar unter dem Raum | Kleiner oder großer Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen. Der Knopf unten rechts im Raum geht näher heran: Schreibtisch und Fenster, Regal oder Fernseher |
+| 📚 Leseecke im Raum | Links auf das Bücherregal tippen (oder der Knopf unten rechts → Leseecke): Der Blick dreht sich. Bücher mit Herz und gelesene stehen im Regal, umschaltbar zwischen Cover und Buchrücken. Im untersten Fach stehen Mangas und Comics. Was du gerade liest, liegt auf dem Tisch. Die zwei Kisten mit Zettel öffnen eigene Ordner im Bücher-Reiter (umbenennen, füllen). Mateflaschen je nach Jahreszeit, unter dem Raum umstellbar, lange drücken zeigt die Zeiten, 🔔 meldet die Saison. Mate-Kasten antippen zählt getrunkene Flaschen je Monat, mit Kosten und Vorrat |
 | 🖥 Computer im Raum | Antippen schaltet um. Irgendwann streikt er, dann hilft nur die Tastatur daneben. Steht dein Begleiter staunend davor: antippen holt den Bildschirm groß heran. Alles nur Spielerei, deine Daten bleiben unberührt |
 | 🌴 Pflanze im Raum | Wächst mit jedem Titel, den du nach dem Einpflanzen als gesehen einträgst (Datum egal, fünf Folgen zählen wie einer), in elf Stufen bis zum Urwald. Lange drücken: Stufe wählen, normal weiterwachsen lassen, neu einpflanzen |
 | 🐾 Begleiter läuft | Kommt ab und zu durchs Bild, von Haus aus einmal am Tag. Wie oft oder nie: ⚙ → 🎨 oder unter dem Raum |
@@ -188,7 +190,9 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⬆️ | Pfeil unten rechts in langen Listen: zurück nach oben |
 | 👁 | Als gesehen markieren: geschlossenes Auge = noch nicht gesehen, offenes = gesehen. Im Filter: zu = Gesehene aus, halb offen = mit, offen = nur Gesehene |
 | ⚪ ● ● ● | Bilder im Titel-Fenster: der helle, breite Punkt zeigt, wo du bist; im Kindermodus hüpft eine gelbe Figur mit (ab elf Bildern steht stattdessen eine Zahl) |
-| 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf |
+| 🎴 | Packung mit neuen Sammelkarten: oben entlangziehen reißt sie auf. Ab drei neuen Karten hat ein Titel seine eigene Packung im Stil seines Genres, der Rest kommt gemischt. Schimmert sie, ist sicher eine Holo-Karte drin |
+| 🧸 | Maskottchen-Packung: selten, drei Karten. Kommt, wenn du dich im Raum mit den Begleitern beschäftigst |
+| 🃏 | Kartenstapel auf dem Teppich im Raum: führt zu den Sammelkarten |
 | 🪐 | Serien-Galaxie (Merkliste): angefangene Serien als Planeten |
 | 🌞 | Sonnensystem eines Studios oder einer Person |
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |

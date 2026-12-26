@@ -51,7 +51,14 @@ async function hgPruef(probe) {
   if (gut || !l.length) await hgKv("su_hgs", { gem, last: Date.now(), n: gut, neu: neu ? Date.now() : S.neu || 0, ab: ab + l.length });
   return { gut, neu, fehler: l.length > 0 && !gut };
 }
-self.addEventListener("periodicsync", e => { if (e.tag === "staffeln") e.waitUntil(hgLauf()); });
+// Mate-Saison (v4.75): Tage und Texte legt die App in su_matehg ab. Kommt ohne Netz und ohne Schlüssel aus
+async function mateLauf() {
+  const o = await hgKv("su_matehg"); if (!o?.ev?.length) return; if ((await self.clients.matchAll({ type: "window", includeUncontrolled: true })).some(c => c.visibilityState === "visible" && !c.url.includes("/beta/"))) return;
+  const heute = new Date().toLocaleDateString("sv"), gem = o.gem || []; let neu = 0;
+  for (const [t, titel, text] of o.ev) { const d = heute.slice(0, 4) + "-" + t, n = (Date.parse(heute) - Date.parse(d)) / 864e5; if (!(n >= 0 && n <= 10) || gem.includes(d)) continue; await self.registration.showNotification(titel, { body: text, icon: "./icons/icon-192.png", tag: "mate:" + d, data: {} }); gem.push(d); neu++; }
+  if (neu) await hgKv("su_matehg", { ...o, gem: gem.slice(-12) });
+}
+self.addEventListener("periodicsync", e => { if (e.tag === "staffeln") e.waitUntil(hgLauf()); else if (e.tag === "mate") e.waitUntil(mateLauf()); });
 self.addEventListener("message", e => {
   if (e.data?.hg !== "probe") return;
   e.waitUntil(hgLauf(true).catch(() => ({ fehler: true })).then(async r => {
