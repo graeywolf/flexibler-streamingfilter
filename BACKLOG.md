@@ -59,13 +59,16 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 303 | live 4.74 | 🎬 **14 Regie und Drehbuch je Folge:** kleine Zeile, wenn man eine Folge öffnet | – |
 | 304 | live 4.74 | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
 | 309 | live 4.74 | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
-| 310 | bereit | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
+| 310 | bereit, Nachtlauf (zuerst) | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
-| 322 | vorschlag | 🔋 **Dauertest:** wird die App nach 30 Minuten langsamer, läuft im Hintergrund etwas weiter? | Messwerte |
-| 321 | vorschlag | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
-| 320 | vorschlag | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
+| 325 | bereit, Nachtlauf | 👀 **Prüfrunde mit frischem Blick:** neuer Nutzer, täglicher Nutzer, Gestalter | nur Liste, nichts bauen |
+| 323 | gebaut (dev, 4.75) | 🎴 **Kartenpäckchen als echte Folie** zum Aufreißen, neue Kartenrückseite | `tests/lauf9.test.js` |
+| 324 | Auswahl läuft | 🎴 **Packungen als Editionen:** gehört zum auslösenden Film oder zur Serie (Bild, Schriftzug), Genre bestimmt Aussehen und Aufschrift | Bogen |
+| 322 | bereit, Nachtlauf | 🔋 **Dauertest:** wird die App nach 30 Minuten langsamer, läuft im Hintergrund etwas weiter? | Messwerte |
+| 321 | bereit, Nachtlauf | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
+| 320 | bereit, Nachtlauf | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
 | 319 | offen | 🍾 **Ende der Mate-Saison** ist geschätzt (Ende Februar, Ende September). Besitzer lässt woanders suchen, danach `MATE_ZEIT`, `MATE_HILF`, `mateTage` anpassen | belegtes Datum |
 | 318 | gebaut, geht mit 4.75 live | 📦 **Kisten als Ordner** für Bücher, unterstes Fach für Mangas und Comics, 🔔 Mate-Saison, Kosten und Vorrat | `tests/v490le.test.js` |
 | 317 | gebaut, geht mit 4.75 live | 🍾 **Mate-Zähler** am Kasten im Raum (Monat und Jahr) und 👣 **Verbindungsleute streichen** bei „Wie viele Schritte“ | `tests/v490le.test.js`, `tests/v476.test.js` |
@@ -203,7 +206,7 @@ Reihenfolge wie in der Tabelle. Für alle gilt: „Bewegung reduzieren“ schalt
 | 88 | live (4.34) | 🗄 **Große Sammlung:** App mit 3.000 gesehenen Titeln testen und Bremsen lösen | Messwerte vorher/nachher; Merkliste, Gesehen und Statistik bleiben flüssig |
 | 89 | abgelehnt (Besitzer) | 👓 **Lesbarkeit:** zu kleine Schrift, zu kleine Tippflächen, schwache Kontraste finden | Vorher/Nachher-Bilder; Aussehen sonst gleich |
 | 90 | live (4.54, siehe 146) | ✏️ **Texte-Durchgang:** Erklärtexte und Meldungen kürzer und einheitlich | Liste alt/neu zum Abnicken, nichts ohne Freigabe geändert |
-| 91 | vorschlag | ⚡ **Schnellerer Start:** messen, was beim Öffnen bremst | Messwerte vorher/nachher, keine sichtbare Änderung |
+| 91 | verschoben (Besitzer) | ⚡ **Schnellerer Start:** messen, was beim Öffnen bremst | Messwerte vorher/nachher, keine sichtbare Änderung |
 | 92 | erledigt | 💡 **Neue Ideenrunde:** ein Agent schlägt vor, ein zweiter bewertet unabhängig | Höchstens 8 Ideen mit Bewertung, nichts gebaut |
 
 ## Kreativrunde Lauf 3 (vier Ideen-Agenten, ein Bewerter; noch nicht freigegeben)
@@ -237,8 +240,8 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 | 96 | live (4.54) | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
 | 97 | live (4.54) | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
 | 98 | live (4.54) | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
-| 99 | vorschlag | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
-| 100 | vorschlag | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
+| 99 | bereit, Nachtlauf | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
+| 100 | verschoben (Besitzer) | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
 
 Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu prüfen), Film-Leiter, Bingo, Merklisten-Treffen.
 
@@ -252,7 +255,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
 | 106 | erste Fassung live (4.39), im Umbau | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; abschaltbar. Favoriten: Axolotl, Kinokatze, Waschbär, Drache, Projektor, Klappe; in 7 Macharten geschickt (`entwuerfe/bilder/`), Auswahl offen. Läuft selten durchs Bild, schläft/gähnt/isst im Regal (107) · Rückmeldung 23.12.: am liebsten Faltpapier und Aufkleber, Pixel nur wenn sehr klein in der Ecke; Filmklappe als Aufkleber besonders gern |
 | 107 | erste Fassung live (4.39), im Umbau | 🏠 **Regal mit Erfolgen:** Wer eine Funktion erstmals nutzt, bekommt ihr Fundstück (z. B. Gefühlsglas, Alchemie-Trank) aufs Regal | klein halten, kein ganzes Haus. Tippen = Erfolg ansehen, lange drücken oder „Hingehen“ = zur Funktion; mehrere zusammen schalten Regalbretter frei; Schlafplatz für 106 |
-| 108 | Idee | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
+| 108 | bereit, Nachtlauf (ausdrücklich gewünscht) | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
 | 110 | live (4.34) | 👤 **Personen ohne Foto nach Genre** (ersetzt die Figuren aus 85) | Baukasten Figur + Szene + Farben je Genre, Mischungen bei mehreren Genres; 16 Genres, Familie = kleiner Teddy statt Bär; 11 Stile als Musterblätter geschickt (`entwuerfe/bilder/`), Auswahl offen; gilt auch für Sammelkarten · Rückmeldung 23.12.: alle Stile außer Klötzchen gefallen (Neon sehr, Knete vor allem für Kindertitel). Zweite Runde mit neuen Figuren geschickt (4× Horror, 2× Drama, 2× Mystery, Doku mit Savanne); Dritte Runde: Raumschiff = Jäger, Geist kleiner. **In Beta (4.33, mehr Abwechslung 4.34)**, Standard Scherenschnitt und Tusche im Wechsel, Kindermodus Knete und Papiertheater |
 | 111 | live (4.34) | 🖼 **Poster-Ladeanimation wählbar:** neben „Entwickeln“ 2 bis 3 weitere (z. B. Farbe steigt von unten nach oben) | Auswahl oder Abwechseln in ⚙; erst Muster zeigen, Besitzer schaut noch in Bewegungslabor 6 · vier Muster als Video geschickt (Farbe steigt, Sofortbild, Lichtstrahl, Mosaik), alle eingebaut, Standard „Farbe steigt“, Sofortbild beginnt dunkel |
 | 112 | live | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |

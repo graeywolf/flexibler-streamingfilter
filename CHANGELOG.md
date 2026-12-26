@@ -6,6 +6,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## In Arbeit (4.75)
+- Kartenpäckchen: gezeichnete Metallfolie in vier Farben mit Schweißnähten, Knittern und wanderndem Glanz. Der Streifen biegt sich beim Aufreißen, die Karten steigen oben heraus. Neue Kartenrückseite und Lichtstreif beim Umdrehen.
 - Leseecke: Mangas und Comics stehen kleiner im untersten Fach (automatisch erkannt, im Buchfenster änderbar). Zwei Kisten mit Zettel als Ordner im Bücher-Reiter: umbenennen, füllen, im Buchfenster zuordnen. Das Buch auf dem Tisch liegt schräg.
 - **📖 Bücher:** neuer Reiter. Titel oder Autor suchen (Open Library), merken, „Lese ich“, „Gelesen“, Sterne, Lieblingsbuch. Balken zeigt den Stand, Antippen filtert. Das Buch-Fenster zeigt Verfilmungen (Wikidata, Poster von TMDB), die ganze Reihe und Links. Merken geht auch bei der Buchvorlage im Titel-Fenster und in der Bücherwand, von dort führen Knöpfe zu allen Büchern des Autors und zu den eigenen. Liegt in der Sicherung.
 - **🎬 Genre-Animationen:** Western mit Duell und Steckbrief (statt Saloontür, Lasso bleibt), Horror mit „Die letzte Aufnahme“ und „Augen im Dunkeln“ (statt „Dreimal Licht“). Bei Kindertiteln kommt nur das Lasso.
