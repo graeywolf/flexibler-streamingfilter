@@ -1529,6 +1529,10 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .zdta { width: 100%; margin-top: 7px; } .zdl button { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 4px 9px; font-size: 12.5px; background: none; color: var(--accent); border: 0; } .zdl button .zi { width: 15px; height: 15px; }
   .rbild { position: relative; height: 118px; border-radius: 12px; overflow: hidden; margin: 4px 0 8px; } .rbild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; } .rbild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, #000c); } .rbild b { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 8px; color: #fff; font-size: 15px; text-shadow: 0 1px 4px #000; }
 
+  /* 4.74 Schriftzug, Werbespruch, FSK-Gründe */
+  #dTitel.lg .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #dTitel.lg img { display: inline-block; max-width: 100%; height: auto; max-height: 62px; object-fit: contain; object-position: left center; vertical-align: bottom; margin-right: 6px; filter: drop-shadow(0 1px 3px #0009); } #dTitel.lg img.dunkel { filter: brightness(0) invert(1) drop-shadow(0 1px 3px #0009); }
+  .tagl { margin: 8px 0 -2px; font-style: italic; color: #c3c9d6; font-size: 14px; } .fskw { text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; } .rtxt { margin: 2px 0 8px; font-size: 14px; line-height: 1.45; cursor: pointer; } .rtxt.zu { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2365,6 +2369,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optStPin"> 📌 Angepinnte Studios unter dem Poster zeigen</label>
       <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
       <label class="tog"><input type="checkbox" id="optFaw"> ♀ Frauen am Werk bei Filmen</label>
+      <label class="tog"><input type="checkbox" id="optTLogo"> ✒ Echter Schriftzug statt Titel</label>
       <label class="tog"><input type="checkbox" id="optZei"> 🎞 Szene nach dem Abspann und wahre Geschichte</label>
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
@@ -3775,7 +3780,7 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
 // Zeichen für den unteren Bereich im Titel-Fenster. 24er-Raster, Strich 1.6, runde Enden, Farbe = currentColor.
-const ZI = { zdtaf: '<path d="M4 6h4M4 12h4M4 18h4M11.500 6H20M11.500 12h6M11.500 18h8"/>', abspann: '<rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M8 8.500h8M8 12h8M11 15.500h2"/>', echt: '<path d="M5 4.500h10l4 4v11H5zM8.500 13.500l2.500 2.500 4.500-5"/>', venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
+const ZI = { fskz: '<path d="M12 3l8 3v6c0 4.500-3.300 7.500-8 9-4.700-1.500-8-4.500-8-9V6zM12 8v5M12 16v.2"/>', sprich: '<path d="M4 5h16v11H11l-4.500 4v-4H4zM8 9h8M8 12h5"/>', zdtaf: '<path d="M4 6h4M4 12h4M4 18h4M11.500 6H20M11.500 12h6M11.500 18h8"/>', abspann: '<rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M8 8.500h8M8 12h8M11 15.500h2"/>', echt: '<path d="M5 4.500h10l4 4v11H5zM8.500 13.500l2.500 2.500 4.500-5"/>', venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
   muell: `<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 10.500v5.500M13.700 10.500v5.500"/>`, teilen: `<path d="M12 14.500V3.500M8 7l4-3.800L16 7M5 12v8h14v-8"/>`, laden: `<path d="M12 3.500v11M8 11l4 3.800 4-3.800M5 14v6h14v-6"/>`, kopf: `<path d="M4 17v-4a8 8 0 0 1 16 0v4"/><rect x="3.500" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/>`, mikro: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>`, nadel: `<path d="M8.500 3.500h7M9.500 3.500l.4 6-3 3.500h10.200l-3-3.500.4-6M12 13v7.500"/>`, mond: `<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>`,
   // Reiter
   e: `<circle cx="12" cy="12" r="8.5"/><path d="M15.800 8.200l-2.300 5.300-5.300 2.300 2.300-5.300z"/>`,
@@ -5074,7 +5079,7 @@ async function titleImages(type, id) {
   // ohne Schrift = meist echte Szenenbilder; mit Schrift = oft dasselbe Motiv pro Sprache → davon nur eins (deutsch bevorzugt)
   const plain = all.filter(i => !i.iso_639_1), txt = all.filter(i => i.iso_639_1).sort((a, b) => (b.iso_639_1 === "de") - (a.iso_639_1 === "de"));
   const scenes = [...plain, ...txt.slice(0, 1)];
-  const res = { backdrops: all.slice(0, 80).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 80).map(i => i.file_path), posters: (r.posters || []).slice(0, 40).map(i => i.file_path) };
+  const res = { backdrops: all.slice(0, 80).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 80).map(i => i.file_path), posters: (r.posters || []).slice(0, 40).map(i => i.file_path), logos: (r.logos || []).filter(i => /\.png$/.test(i.file_path) && i.aspect_ratio > .8).map(i => [i.file_path, i.iso_639_1 || ""]) };
   imagesCache.set(k, res);
   return res;
 }
@@ -5971,6 +5976,21 @@ function renderHero(paths) {
   st.addEventListener("scroll", () => { if (x0 == null) return; const m = Math.abs(st.scrollLeft - x0) > 30; if (m) loadRest(); hero.classList.toggle("moved", m); }, { passive: true });
 }
 
+// Warum diese FSK? TMDB liefert die Gründe auf Englisch (vor allem bei Filmen ab 2024). Unbekannte Begriffe bleiben weg
+const FSK_W = { violence: "Gewalt", threat: "Bedrohung", injury: "Verletzung", "stressful scenes": "belastende Szenen", language: "Sprache", "self-harm": "Selbstschädigung", sexuality: "Sexualität", "sexualized violence": "sexualisierte Gewalt", "sexualised violence": "sexualisierte Gewalt", "drug consumption": "Drogenkonsum", discrimination: "Diskriminierung" };
+const fskGrund = (type, d) => { const l = (type === "movie" ? d.release_dates : d.content_ratings)?.results?.find(r => r.iso_3166_1 === REGION); return [...new Set([l, ...(l?.release_dates || [])].flatMap(x => x?.descriptors || []).map(x => FSK_W[String(x).trim().toLowerCase()]).filter(Boolean))]; };
+// ✒ Echter Schriftzug: deutsch, sonst englisch bei gleichem Titel, sonst sprachfrei. Dunkle werden weiß gemacht. Der Titel bleibt als Text für Vorlesen und Kopieren
+const logoOn = () => state.opts.titelLogo !== false, LOGO_D = new Map();
+function logoWahl(imgs, d) { const l = imgs?.logos || [], f = c => l.find(x => x[1] === c)?.[0], t = d.title || d.name, o = d.original_title || d.original_name; return f("de") || (t === o ? f("en") : "") || f("") || ""; }
+const logoImg2 = p => { const x = LOGO_D.get(p); return `<img src="${IMG}${imgSz("w300")}${esc(p)}" crossorigin="anonymous" width="${x.w}" height="${x.h}" alt=""${x.d ? ` class="dunkel"` : ""}>`; };
+function logoMal(k) {
+  const d = detailCache.get(k), H = $("#dTitel"); if (!H || detailKey !== k || !logoOn() || H.classList.contains("lg")) return; const p = logoWahl(imagesCache.get(k), d); if (!p) return;
+  const i = new Image(); i.crossOrigin = "anonymous"; i.alt = ""; i.onload = () => {
+    if (detailKey !== k || H !== $("#dTitel") || !i.naturalWidth) return;
+    if (!LOGO_D.has(p)) { let hell = 1; try { const c = document.createElement("canvas"), w = c.width = 60, h = c.height = Math.max(1, Math.round(60 * i.naturalHeight / i.naturalWidth)), g = c.getContext("2d"); g.drawImage(i, 0, 0, w, h); const a = g.getImageData(0, 0, w, h).data; let n = 0, m = 0; for (let j = 0; j < a.length; j += 4) if (a[j + 3] > 90) { n++; if (Math.max(a[j] * .9, a[j + 1], a[j + 2] * .75) > 105) m++; } hell = n ? m / n : 0; } catch {} const q = Math.min(1, 210 / i.naturalWidth, 62 / i.naturalHeight); LOGO_D.set(p, { d: hell < .3, w: Math.round(i.naturalWidth * q), h: Math.round(i.naturalHeight * q) }); }
+    H.classList.add("lg"); H.insertAdjacentHTML("afterbegin", logoImg2(p));
+  }; i.src = IMG + imgSz("w300") + p;
+}
 let legN = store.get("su_legn", 0), legK = ""; const legZeig = () => { if (legK !== detailKey && legN < 9) { legK = detailKey; store.set("su_legn", ++legN); } return legN < 9; };   // Erklärzeile nur die ersten Male
 function renderDetail(type, d, prov) {
   const k = keyOf(type, d.id);
@@ -5991,9 +6011,10 @@ function renderDetail(type, d, prov) {
   const canEmbed = location.protocol === "http:" || location.protocol === "https:";
   const isAnime = d.original_language === "ja" && (d.genres || []).some(g => g.id === 16);
   const fsk = fskOf(type, d).replace(" ", "\u00a0");   // „FSK 16“ nicht mitten im Wert umbrechen
+  const fskG = fskGrund(type, d);
   const s = seen[k];
   const title = d.title || d.name || "";
-  const imgs = imagesCache.get(k);
+  const imgs = imagesCache.get(k), lgp = logoOn() && LOGO_D.has(logoWahl(imgs, d)) ? logoWahl(imgs, d) : ""; setTimeout(() => logoMal(k), 0);   // schon vermessen: gleich mitzeichnen, sonst springt die Seite
   const heroPaths = heroList(imgs, d);
 
   let availability;
@@ -6012,8 +6033,8 @@ function renderDetail(type, d, prov) {
       <div class="detail">
         <div class="pcol">${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}<div id="dPin">${stPinHTML(type, d)}</div></div>
         <div class="info">
-          <h2 data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${esc(title)} <span class="year">${esc(it.year)}</span></h2>
-          <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, esc(fsk), deStart(type, d)].filter(Boolean).join(" · ")}</div>
+          <h2 id="dTitel"${lgp ? ` class="lg"` : ""} data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${lgp ? logoImg2(lgp) : ""}<span class="tx">${esc(title)}</span> <span class="year">${esc(it.year)}</span></h2>
+          <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, fsk && fskG.length ? `<span class="fskw" data-act="fskw" data-help="${esc(fsk)} wegen: ${fskG.join(", ")}">${esc(fsk)}</span>` : esc(fsk), deStart(type, d)].filter(Boolean).join(" · ")}</div>
           <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
             <span data-help="TMDB ★ ${d.vote_average ? dez(d.vote_average) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? dez(d.vote_average) : "–"}</span>${(() => {
               const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
@@ -6042,6 +6063,7 @@ function renderDetail(type, d, prov) {
       <div id="dNote">${noteHTML(k)}</div>
       ${type === "tv" ? `<div id="dStaf">${stafKnopf(k)}</div>` : ""}
       <div class="sub" id="dMyRate"${s ? "" : " hidden"}>${s ? myRate(k) : ""}</div>
+      ${d.tagline && cardNorm(d.tagline) !== cardNorm(title) ? `<p class="tagl">„${esc(d.tagline.trim().replace(/^["„“”]+|["„“”]+$/g, ""))}“</p>` : ""}
       <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
       <button class="ovmore" data-act="ovmore" id="dOvMore" hidden>mehr ▾</button>
       ${availability ? `<div class="sub">${availability}</div>` : ""}<div class="sub note warn" id="dAus" hidden></div>${(queueMicrotask(() => ausDetail(k)), "")}
@@ -6120,7 +6142,7 @@ async function showCollection() {
     if (detailKey !== k || box._nr !== nr) return;
     box._parts = parts;
     const nSeen = parts.filter(it => seen[keyOf("movie", it.id)]).length;
-    box.innerHTML = `${col.backdrop_path ? `<div class="rbild"><img src="${IMG}${imgSz("w780")}${esc(col.backdrop_path)}" alt="" onerror="this.parentNode.remove()"><b>${esc(col.name || "")}</b></div>` : ""}<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
+    box.innerHTML = `${col.backdrop_path ? `<div class="rbild"><img src="${IMG}${imgSz("w780")}${esc(col.backdrop_path)}" alt="" onerror="this.parentNode.remove()"><b>${esc(col.name || "")}</b></div>` : ""}${col.overview ? `<p class="rtxt zu" data-rtxt>${esc(col.overview)}</p>` : ""}<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
       <div class="collrow">${parts.map((it, i) => `<div class="collitem${String(it.id) === id ? " here" : ""}"><span class="cnum">${i + 1}</span>${cardHTML(it, infos[i])}</div>`).join("")}</div><div id="zdReihe"></div>`;
     zdReiheLad(k, c.id, parts);
   } catch (e) { if (box._nr === nr) box.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
@@ -6153,7 +6175,7 @@ function loadDetailExtras(type, d, prov) {
   const k = keyOf(type, d.id);
   const still = () => detailKey === k && $("#dProvLinks");
   loadKnown(k).catch(() => {}); mxLoad(type, d); if (OST.k !== k) ostStop(); uhrLade(k, d); urlMal(k);
-  if (!imagesCache.has(k) && heroMax() > 1) titleImages(type, d.id).then(imgs => { const p = heroList(imgs, d); if (still() && p.length > 1) renderHero(p); }).catch(() => {});
+  if (!imagesCache.has(k) && (heroMax() > 1 || logoOn())) titleImages(type, d.id).then(imgs => { logoMal(k); const p = heroList(imgs, d); if (still() && p.length > 1) renderHero(p); }).catch(() => {});
   if (prov.ids.length && !deepCache.has(k)) deepLinks(type, d.id).then(deep => { if (still()) $("#dProvLinks").innerHTML = provLinksHTML(d, prov, deep); });
   const imdb = d.external_ids?.imdb_id || d.imdb_id;
   const omdbP = (getOmdb() && imdb) ? omdbData(imdb, "🎬 " + (d.title || d.name || imdb)) : Promise.resolve(null);
@@ -6268,7 +6290,7 @@ $("#detail").addEventListener("click", e => {
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": ovToggle(); break;
     case "vsprung": vorlHin(b.dataset.i); break;
-    case "bech": case "faw": case "zei": toast(b.dataset.help, b); break;
+    case "bech": case "faw": case "zei": case "fskw": toast(b.dataset.help, b); break;
     case "trs": trSeason(Number(b.dataset.s)); break;
     case "trv": trPlay(b.dataset.yt); break;
     case "trmore": TR.all = true; trPaint(); break;
@@ -10690,7 +10712,8 @@ async function zdReiheLad(k, cid, parts) {   // Länge und Kasse stehen nur beim
 }
 $("#detail").addEventListener("click", e => {
   const t = e.target, o = t.closest("[data-zdo]"), v = t.closest('[data-zdv="c"]');
-  if (t.closest("[data-zdauf]")) { state.opts.zdReihe = zdZu("zdReihe"); saveOpts(); zdReiheNeu(); }
+  if (t.closest("[data-rtxt]")) { if (!String(getSelection())) t.closest("[data-rtxt]").classList.toggle("zu"); }
+  else if (t.closest("[data-zdauf]")) { state.opts.zdReihe = zdZu("zdReihe"); saveOpts(); zdReiheNeu(); }
   else if (t.closest("[data-zdalle]")) { zdAlle = !zdAlle; zdReiheNeu(); }
   else if (t.closest("[data-zdstil]")) { state.opts.zdStil = zdBerg() ? "tafel" : "berg"; saveOpts(); buzz(8); zdReiheNeu(); }
   else if (o) { if (o.dataset.zdo === detailKey) return; trailKeep(); openDetail("movie", Number(o.dataset.zdo.split(":")[1])); }
@@ -10841,7 +10864,7 @@ $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] ==
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
 $("#nmdBox").addEventListener("click", e => { const b = e.target.closest("[data-nmd]"); if (!b) return; buzz(6); const l = state.opts.nmd || [], i = b.dataset.nmd; state.opts.nmd = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; saveOpts(); provDirty = true; nmdSet(); });
 $("#optTStil").addEventListener("change", e => { state.opts.tstil = e.target.value; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
-for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
+for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optTLogo", "titelLogo"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
@@ -13411,6 +13434,7 @@ async function mxZusatz(k) {   // erst beim Aufklappen laden
 const mxHost = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.hostname.replace(/^www\./, "") : ""; } catch { return ""; } };
 const mxAuf = new Set(), mxZu = new Set(), mxFlag = c => /^[A-Z]{2}$/.test(c || "") ? String.fromCodePoint(...[...c].map(x => 127397 + x.charCodeAt(0))) : "🌍";
 function mxHTML(type, d) { return mxOn("mx") ? `<details class="seasons" id="dMx"${mxAuf.has(keyOf(type, d.id)) ? " open" : ""}><summary><span class="st">Mehr zum Titel<span id="dMxS"></span></span>${ZI_PF}</summary><div id="dMxB"></div></details>` : ""; }
+const sprL = d => { let n; try { n = new Intl.DisplayNames(["de"], { type: "language" }); } catch {} return [...new Set((d.spoken_languages || []).filter(x => x.iso_639_1 && x.iso_639_1 !== "xx").map(x => x.iso_639_1 === "cn" ? "Kantonesisch" : n?.of(x.iso_639_1) || x.name).filter(Boolean))]; };
 function mxInner(k) {
   const m = MX.get(k) || {}, d = detailCache.get(k); if (!d) return ""; const t = d.title || d.name, o = d.original_title || d.original_name, g = k.startsWith("movie:") ? geldTxt(d) : "", h = mxHost(d.homepage || ""), z = [];
   if (g) z.push(geldBild(d)); const kw = kinoWeg(d); if (kw) z.push(kw);
@@ -13418,6 +13442,8 @@ function mxInner(k) {
   if (m.team) z.push(teamBild(m.team)); if (m.len) z.push(langBild(m.len));
   const gl = (a, b) => a === b || !!cardNorm(a || "") && cardNorm(a) === cardNorm(b || ""), en = m.en || "", rest = Array.isArray(m.ti) ? m.ti.filter(x => !gl(x[1], en) && !gl(x[1], o)) : [];
   if (o && !gl(o, t) && !(en && gl(o, en))) z.push(`<div class="mk h"><b>${zi("titel")}Originaltitel</b>${esc(o)}</div>`);
+  { const f = k.startsWith("movie:") ? "movie" : "tv", g = fskGrund(f, d); if (g.length) z.push(`<div class="mk h"><b>${zi("fskz")}Warum ${esc(fskOf(f, d) || "diese Freigabe")}?</b>${g.join(", ")}</div>`); }
+  { const sp = sprL(d); if (sp.length > 1) z.push(`<div class="mk h"><b>${zi("sprich")}Im Original gesprochen</b>${esc(sp.join(", "))}</div>`); }
   if (h) z.push(`<div class="mk h"><b>${zi("link")}Webseite</b><a href="${esc(d.homepage)}" target="_blank" rel="noopener">${esc(h)}</a></div>`);
   z.push(`<div class="mk"><b>${zi("welt")}So heißt ${k.startsWith("tv:") ? "die Serie" : "der Film"} woanders</b>${m.ti === "err" ? "Gerade nicht erreichbar." : !m.ti ? "Lade …" : `<div class="ttl"><span>${cc("DE")}${en && gl(en, t) ? cc("EN") : ""}${esc(t)}</span>${en && !gl(en, t) ? `<span>${cc("EN")}${esc(en)}${gl(en, o) ? ` <small class="note">Original</small>` : ""}</span>` : ""}${m.tiAll ? rest.map(([c, n]) => `<span>${c.map(x => cc(x || "?")).join("")}${esc(n)}</span>`).join("") : ""}</div>${rest.length && !m.tiAll ? `<button class="small" data-mxti style="margin-top:6px">${plural(rest.length, "weiterer", "weitere")} ›</button>` : ""}`}</div>`);
   return `<div class="mxl">${z.join("")}</div>`;
@@ -19201,7 +19227,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["🎬 Neue Genre-Animationen: Lasso (Western), Dia-Abend (Doku) und Puzzle (Mystery)",
+  "4.74": ["✒ Titel-Fenster: echter Schriftzug, Werbespruch und die Gründe für die FSK (antippen)",
+           "🎬 Neue Genre-Animationen: Lasso (Western), Dia-Abend (Doku) und Puzzle (Mystery)",
            "🎞 Oben beim Film: Zeichen für eine Szene nach dem Abspann und für wahre Geschichten",
            "📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei. Im Optimierer holt + jeden Dienst dazu",
            "🔔 Die Glocke wird beim Klingeln gelb, das Lieblingsbild im Raum verschwindet nicht mehr hinter der Pflanze",
@@ -20364,6 +20391,8 @@ function allAtGlanceHTML() {
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
       R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
+      R("✒ Echter Schriftzug", "statt des Titels, wenn TMDB einen hat. Abschaltbar unter ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("Warum diese FSK?", "gepunktet unterstrichene FSK antippen, zum Beispiel „Gewalt, Bedrohung“. Meist nur bei neueren Filmen eingetragen"),
       R("🎞 Nach dem Abspann, wahre Geschichte", "kleine Zeichen neben den Bewertungen. Grüner Haken = es kommt noch eine Szene, grau = keine eingetragen. Antippen erklärt es"),
       R("♀ Frauen am Werk", "bei Filmen neben den Bewertungen: drei Punkte für Regie, Drehbuch und Hauptrolle. Voll = eine Frau dabei, Ring = nein, gestrichelt = nicht eingetragen", "titleset"),
       R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter Inhalt – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
@@ -20724,7 +20753,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optTLogo", "titelLogo"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLos").checked = state.opts.losAsk !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
@@ -20840,7 +20869,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("zdStil tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
+const SU_KEYS = new Set("zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {

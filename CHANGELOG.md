@@ -6,6 +6,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **✒ Titel-Fenster:** echter Schriftzug statt Titel (abschaltbar), Werbespruch, Gründe für die FSK, gesprochene Sprachen unter „Mehr“, Text zur Filmreihe.
 - **🎬 Genre-Animationen:** Lasso (Western, im Wechsel mit der Saloontür), Dia-Abend (Doku) und Puzzle (Mystery), je mit Linie unter der Filterleiste.
 - **🎞 Zeichen beim Film:** Szene nach dem Abspann (grau, wenn keine eingetragen ist) und wahre Geschichte. Abschaltbar in ⚙.
 - **📺 Abo-Check:** Dienstauswahl mit Suche und Logos. HBO Max und andere bekannte Dienste stehen oben, vorher schnitt die Liste nach 45 Diensten ab. Im Optimierer holt + jeden Dienst dazu.
