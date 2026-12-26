@@ -6,8 +6,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 
 | # | Status | Punkt | Abnahme-Kriterium |
 |---|---|---|---|
-| 249 | in Arbeit (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
-| 250 | in Arbeit (Beta-Lauf 2, 26.12.2026) | 📊 **Statistikseite komplett durchgehen:** weniger Emojis, Stil des Würfel-Menüs, Akzentfarbe. Diagramme weiter unten prüfen: Sinn, Platzbedarf, schönere Formen statt nur blauer Balken | Fassungen mit Bild |
+| 249 | auf dev (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
+| 250 | auf dev (Beta-Lauf 2, 26.12.2026) | 📊 **Statistikseite komplett durchgehen:** weniger Emojis, Stil des Würfel-Menüs, Akzentfarbe. Diagramme weiter unten prüfen: Sinn, Platzbedarf, schönere Formen statt nur blauer Balken | Fassungen mit Bild |
 | 238 | bereit (Beta-Lauf 2, 26.12.2026) | 🎡 **Filmabend-Rad schlichter:** weniger bunt, an die Akzentfarbe angelehnt | Fassungen mit Bild |
 | 239 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎲 **Zufall:** „Gewürfelt wird aus“ hinter ⓘ, damit es aufgeräumter ist | klein |
 | 240 | auf dev (Beta-Lauf 2, 26.12.2026) | 🧭 **Stimmungs-Kompass:** Drückt oder zieht man erneut auf der Scheibe, verschwinden die Titel, damit die Beschriftungen wieder lesbar sind | klein |

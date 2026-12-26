@@ -9,6 +9,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🎲 Würfel-Menü neu gestaltet:** ruhige Liste mit gezeichneten Zeichen und kleinen Bildern der jeweiligen Funktion statt bunter Knöpfe. Bunt bleibt nur die Farbsuche. Die Akzentfarbe färbt mit.
 - **🫙 Gefühls-Haufen neu gestaltet:** Deine Haufen hängen als Einmachgläser an einer Lichterkette, mit den Titelbildern als Murmeln. Antippen öffnet sie. Im Haufen ist das große Glas weg, zwei Nachbargläser wechseln direkt.
 - **📌 Erinnerungswand:** Polaroids von Titeln, die dir etwas bedeuten, mit Poster, Szenenbild oder Buchcover und eigenen Worten. Frei verschiebbar. Aufhängen: lange auf ein Titelbild drücken → „Zu meinen Erinnerungen“.
+- **📊 Statistik neu geordnet:** fast halb so lang, gezeichnete Zeichen, alles in deiner Akzentfarbe. Das ganze Seh-Jahr ist auf einmal zu sehen, mit den Titeln je Monat. „Dein Geschmack“ zeigt Genres als Balken mit Anzahl und Schnitt, das Netz kommt auf Knopfdruck.
+- **ⓘ So funktioniert's:** ruhige Liste mit kurzer Erklärung je Bereich. Die offene Überschrift bleibt oben stehen und klappt wieder zu.
 - **🎬 Titel-Fenster aufgeräumt:** Gezeichnete Zeichen statt Emojis in den Reitern, auf allen Knöpfen und in den aufklappbaren Zeilen. Die Reiter sind vier gleich große Flächen, der offene geht in den Bereich darunter über.
 - **📊 Reiter Mehr:** Kosten und Kinokasse als Balken (grün gelohnt, gelb knapp, rot Verlust, grau ohne Urteil bei wenigen Kinos oder solange der Film läuft). Neu „Vom Kino nach Hause“: nach wie vielen Tagen es ihn digital und auf Blu-ray gab.
 - **🗺 Nebelkarte:** Der Nebel liegt wieder als geschlossene Decke auf den Lücken. Vorher bestand er aus Klecksen und war am Rand abgeschnitten.

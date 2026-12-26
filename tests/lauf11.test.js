@@ -44,7 +44,7 @@ const { start, check, finish, OUT } = require('./lib');
   });
   await part('📊', async () => {
     await ev(() => { state.view = 'stats'; renderNav(); loadView(true); }); await p.waitForSelector('.cols .bar', { state: 'attached', timeout: 30000 }); check('📊 warten auf den Blick', await ev(() => document.querySelector('.cols .bar').style.scale === '1 0')); await ev(() => document.querySelector('.cols').scrollIntoView({ block: 'center' })); await w(300); await shot('l11-saeulen'); await w(1200); check('📊 gewachsen', await ev(() => [...document.querySelector('.cols').querySelectorAll('.bar')].every(b => !b.style.scale && !b.getAnimations().length)));
-    await ev(() => loadView(true)); await w(900); check('📊 nur beim ersten Mal', await ev(() => !document.querySelector('.cols .bar').style.scale)); check('🌌 Titel-Universum-Zeichen', await ev(() => !!document.querySelector('[data-uni] .lbz')));
+    await ev(() => loadView(true)); await w(900); check('📊 nur beim ersten Mal', await ev(() => !document.querySelector('.cols .bar').style.scale)); check('🌌 Titel-Universum-Zeichen', await ev(() => !!document.querySelector('[data-uni] .zi')));
   });
   await part('👀 je Reiter', async () => {
     await ev(() => scrollTo(0, 0)); await w(300);
