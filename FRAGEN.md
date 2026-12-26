@@ -40,3 +40,4 @@ Format:
 ## Lauf 5 (26.12.2026, Beta 4.76)
 - **#310 Titel auf den Hüllen im Regal:** nur beim Näherkommen oder immer? → gebaut: nur beim Näherkommen.
 - **#310 Eigene Figurenplakate auf Karten:** auch gegen Bilder ohne Schrift tauschen? → gebaut: bleiben, weil sie die Figur zeigen.
+- **#108 Vibration:** Stärke am Anfang? → gebaut: „normal“, Tippen ist damit etwas deutlicher als vorher. Am Handy fühlen.

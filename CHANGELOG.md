@@ -17,9 +17,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Lange drücken auf einen Titel: „Merken“ steht immer ganz oben, auch bei schon Gesehenem (der Titel bleibt gesehen). Gilt auch für mehrere auf einmal.
 - Verstorbene: Bild im Personen-Fenster schwarz-weiß mit kleinem †, wie auf der Kartenrückseite.
 - Aus der Code-Prüfung: Wird ein gesehener Titel wieder gemerkt, bleiben Zettel und Listen erhalten. „Doch nicht gesehen“ überschreibt keinen neueren Merkeintrag. Netzfehler merkt sich die Suche nach anderen Fassungen nicht mehr.
+- Weniger Akku: Eine geschlossene Packung und der von einem Fenster verdeckte Raum zeichnen nicht mehr weiter.
 - Personen-Fenster: Beim Zurückkommen aus einem Titel bleiben „alle Titel“, Sortierung und Karriere-Kurve erhalten.
 - Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
 - Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.
+- **📳 Vibrationssprache:** Eine Tabelle mit festen Mustern für alles in der App (Tippen, Umschalten, Einrasten, langes Drücken, Gemerkt, Gesehen, Sterne mit einem Schlag je Stern, Serie geschafft, Erfolg, Seltenes, Rückgängig, Gelöscht, Warnung, Nichts gefunden, Fehler). Beim Halten zum Löschen werden die Stöße länger. Je Aktion kommt genau ein Muster, eine Bremse verhindert Dauerfeuer beim Ziehen. ⚙ → 🎨 → Animationen: Stärke aus, leicht, normal, kräftig und jedes Muster als Bild zum Antippen.
 
 ## v4.75 – Kartenpackungen als Editionen, Leseecke, Bücher und Mate
 - Kartenpackungen als Editionen: Bild ohne Schrift, Schriftzug und Genre-Druck (Krimi, Western, Horror, Fantasy, Komödie, Thriller, Drama, Romantik, Science-Fiction, Action, Familie, Doku, Geschichte), gemischte Packungen als Plakatwand. Holo-Folie nur, wenn eine Holo-Karte drin ist, und dann bei etwa jeder vierten.

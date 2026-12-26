@@ -34,5 +34,10 @@ const { start, check, finish } = require('./lib.js');   // Funde des Code-Prüfe
   // 8 Netzfehler wird nicht als „keine andere Fassung“ gemerkt
   await ev(() => { window.wdSparql0 = wdSparql; wdSparql = async () => [['Q1', 332562, 2018], ['Q2', 22692, 1937]].map(([q, tm, y]) => ({ me: { value: 'e/Q1' }, s: { value: 'e/Q2' }, sLabel: { value: 'A Star Is Born' }, ty: { value: 'e/Q11424' }, x: { value: 'e/' + q }, xLabel: { value: 'A Star Is Born' }, tm: { value: String(tm) }, n: { value: '40' }, date: { value: y + '-01-01' } })); window.tmdb0 = tmdb; tmdb = async (u, ...r) => { if (/movie\/22692/.test(u)) throw new Error('NETZ'); return tmdb0(u, ...r); }; });
   const nv = await ev(async () => { nvMem.clear(); await mxReady(); delete mxWd['nv:movie:332562']; const e = await nvHol('movie:332562').catch(x => String(x)); tmdb = tmdb0; wdSparql = wdSparql0; return [Array.isArray(e?.l), nvMem.has('movie:332562'), !!mxWd['nv:movie:332562']].join(); }); check('Netzfehler bleibt nicht 30 Tage gemerkt', nv === 'true,false,false', nv);
+  // Akku: verdeckter Raum und geschlossene Packung fordern keine Bilder mehr an
+  const raf = () => ev(async () => { let n = 0; const o = requestAnimationFrame; window.requestAnimationFrame = f => { n++; return o(f); }; await new Promise(r => setTimeout(r, 1500)); window.requestAnimationFrame = o; return n; });
+  await ev(() => { openRoom("r"); }); await p.waitForFunction(() => $('#roomDlg').open && $('#scrTv'), null, { timeout: 15000 }); await w(1500); const auf = await raf();
+  await ev(() => raiseDlg($('#moodDlg') || $('#aboutDlg') || [...document.querySelectorAll('dialog')].find(d => d.id !== 'roomDlg'))); await w(1500); const verdeckt = await raf(); check('Verdeckter Raum steht still', auf > 20 && verdeckt < 8 && await ev(() => !!$('.room.ruht')), auf + ' → ' + verdeckt);
+  await ev(() => topDialog().close()); await w(1500); check('… und läuft danach weiter', await raf() > 20 && await ev(() => !$('.room.ruht')));
   await browser.close(); finish(errors);
 })().catch(e => { console.error(e); process.exit(1); });
