@@ -22,7 +22,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
     await ev(() => openFog()); await wart(() => $('.fgc')); await w(500);
     check(`${b}: Karte ohne Emojis und ohne Überlauf`, await ev(e => !new RegExp(e, 'u').test($('#fogDlg').textContent) && $('#fogDlg .dlg').scrollWidth <= $('#fogDlg .dlg').clientWidth && [...$$('.fgl')].every(x => x.scrollWidth <= x.clientWidth + 1), EMO));
     check(`${b}: 18 Reihen, Name und Felder auf einer Höhe`, await ev(() => { const r = $$('.fgr'); return r.length === 18 && r.every(x => { const t = [...x.children].map(c => Math.round(c.getBoundingClientRect().top)); return x.children.length === fogDecs().length + 1 && Math.max(...t) - Math.min(...t) <= 1; }); }));
-    await p.click('[data-fg="35|2000"]'); await w(300); check(`${b}: gewähltes Feld hebt seinen Reihennamen hervor`, await ev(() => { const k = $('.fgr:has(.on) .fgl'), a = $('.fgr:not(:has(.on)) .fgl'); return k.textContent === 'Komödie' && getComputedStyle(k).backgroundColor !== getComputedStyle(a).backgroundColor; })); await shot('nebel-' + b); await zu();
+    await p.click('[data-fg="35|2000"]'); await w(300); check(`${b}: gewähltes Feld hebt seinen Reihennamen hervor`, await ev(() => { const k = $('.fgr:has(.on) .fgl'), a = $('.fgr:not(:has(.on)) .fgl'); return k.textContent === 'Komödie' && getComputedStyle(k).color !== getComputedStyle(a).color; })); await shot('nebel-' + b); await zu();
   }
   // Szenen-Strom, einzeln
   const halt = async (x, y, ms = 520) => { await p.mouse.move(x, y); await p.mouse.down(); await w(ms); await p.mouse.up(); await w(250); };

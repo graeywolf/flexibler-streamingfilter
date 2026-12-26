@@ -102,6 +102,7 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Zeitpunkt nachsehen:** `get_session` ohne Nummer → `external_metadata.rate_limit_info.resetsAt` (Unix-Zeit). Den Verbrauch in Prozent sieht Claude nicht, nur der Besitzer (Einstellungen → Nutzung).
 - **Wecker stellen:** `send_later` auf 5 Minuten nach `resetsAt`, mit der Liste der laufenden Agenten und Aufträge. Beim Aufwachen nur Abgebrochenes fortsetzen. Dauert der Lauf länger, danach den nächsten Wecker stellen.
 - **Bei wenig Rest** nur ein bis zwei Agenten starten, die übrigen erst nach dem Neustart. Auch sonst höchstens drei bis vier gleichzeitig: einer baut, einer prüft, ein bis zwei entwerfen.
+- **Menge der Entwürfe nicht kürzen** (Wunsch vom 26.12.2026): Viele Entscheidungen am Morgen sind in Ordnung, solange jede eine Vorauswahl hat. Solange Tokens da sind, so viele Entwürfe wie hineinpassen.
 - Kleine Pakete (drei bis fünf Punkte), jedes sofort testen und in die Beta bringen.
 - **Nach dem Ziel fragen, nicht nach der Dauer:** „Welche drei Sachen sollen am Ende fertig in der Beta sein?“ Nennt er nur eine Mindestzeit, trotzdem kurz nach den drei Sachen fragen. Sie kommen zuerst, neue Ideen erst danach.
 - **Erst Fertiges einbauen, dann Neues entwerfen.** Entwürfe entstehen in eigenen Ordnern, an `index.html` baut immer nur einer.
@@ -111,7 +112,7 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Mehrere Entwürfe gleichzeitig:** Jeder Agent bekommt einen eigenen Klon, eigene CSS-Kürzel und eine eigene Testdatei. Zurück kommt ein Patch, eingespielt wird mit `git apply --3way`. Danach auf doppelte Zeilen und doppelte Zeichen prüfen. Reparaturen zuerst einbauen, dann die Klone ziehen.
 - **Klassen wie `.leer` nie an ein `<dialog>` hängen**, wenn sie `display` setzen. Eine Regel fängt es inzwischen ab.
 - **Nachts testen:** Tests mit leerem Anfang dürfen nicht an der Uhrzeit hängen (Erfolg „Nachteule“).
-- Höchstens fünf bis acht Fragen am Morgen, jede mit Vorauswahl.
+- Jede Frage am Morgen mit Bild und Vorauswahl. Mehr als acht sind in Ordnung, wenn sie im Artefakt schnell zu beantworten sind.
 - **Beta erst, wenn alle betroffenen Tests fertig und grün sind.** Jeder Testlauf schreibt in einen eigenen Ordner.
 - Nach jedem Lauf kurz sagen, was gut und was schlecht lief, und neue Erkenntnisse hier ergänzen.
 - Gegen das Wochenlimit hilft der Wecker nicht.

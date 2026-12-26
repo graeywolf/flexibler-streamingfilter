@@ -10,7 +10,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   // 2 Auswahl: abwählen mit ↶, Worte bleiben
   await ev(async () => { for (const id of [120, 121, 122, 862]) { const d = await tmdb('/movie/' + id, { language: LANG }), k = 'movie:' + id; seen[k] = { type: 'movie', id, title: d.title, poster: d.poster_path, rating: 5, seenAt: 1e12 + id }; erinAdd({ type: 'movie', id, title: d.title, poster: d.poster_path }); } erin['movie:862'].n = 'Mein Lieblingsfilm'; erinSave(); openWand(); openFeelPick(true); });
   await ev(() => document.querySelector('[data-fp="tab"][data-id="seen"]').click()); await w(300);
-  const i = await ev(() => FP.l.findIndex(x => x.id === 862)); await p.click(`#feelHits [data-i="${i}"]`); await w(250); check('Abgewählt, Meldung bietet Rückgängig', await ev(() => !erin['movie:862'] && /abgenommen/.test($('#toast').textContent)));
+  const i = await ev(() => FP.l.findIndex(x => x.id === 862)); await p.click(`#feelHits [data-i="${i}"]`); await w(250); check('Abgewählt, Meldung bietet Rückgängig', await ev(() => !erin['movie:862'] && /auf dem Stapel/.test($('#toast').textContent)));
   await p.click('#toast'); await w(250); check('↶ bringt Polaroid samt Worten zurück, Auswahl markiert', await ev(i => erin['movie:862']?.n === 'Mein Lieblingsfilm' && document.querySelector(`#feelHits [data-i="${i}"]`).classList.contains('got'), i));
   await ev(() => $('#feelPickDlg').close()); await w(300);
   // 5 Beschriftung

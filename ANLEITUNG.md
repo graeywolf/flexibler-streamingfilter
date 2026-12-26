@@ -102,7 +102,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 🏷 Was kommt darin vor? | Im Titel-Fenster unter Inhalt aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden. Lange drücken = mit ★ merken, alle gemerkten stehen unter 🔍 |
 | 📋 Nutzerlisten merken | In „Was kommt darin vor?“ bei „Listen von Nutzern“ eine Liste lange drücken = ★. Übersicht: Merkliste → 📋 Nutzerlisten. Antippen öffnet die Liste, ★ nimmt sie wieder weg |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
-| 📌 Erinnerungswand | 🎲 → Gefühls-Haufen → Erinnerungswand. Lange auf ein Titelbild drücken → „Zu meinen Erinnerungen“. Antippen: eigene Worte, anderes Bild. Ist die Wand lang: kurz halten, dann ziehen |
+| 📌 Erinnerungswand | 🎲 → Gefühls-Haufen → Erinnerungswand. Lange auf ein Titelbild drücken → „Zu meinen Erinnerungen“. Antippen: eigene Worte, anderes Bild. Ist die Wand lang: kurz halten, dann ziehen. Abgenommenes liegt auf dem Stapel unten links und lässt sich wieder aufhängen |
 | 📊 Kosten und Kinokasse · Vom Kino nach Hause | Im Titel-Fenster unter „Mehr“. Der Strich im Balken markiert das 2,5-Fache der Kosten, ab dort hat sich ein Film im Kino meist gelohnt |
 | 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |
 | 🌍 Andere Länder | Poster oder Banner im Titel-Fenster antippen, dann „Andere Länder“: das Plakat in anderen Sprachen (ab fünf Sprachen) |
@@ -118,8 +118,8 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 💡 Roter Faden | Leuchtpunkt an etwas, das du noch nie benutzt hast, höchstens einmal am Tag. Aus: ⚙ → 🎨 |
 | ▦ Wand / 📊 | In den Sammelkarten: ▦ zeigt alle Karten als Bilderwand, 📊 zeigt Zahlen zu deiner Sammlung und 🏅 Sammelziele |
 | 🃏 N Karten | Im Titel-Fenster: springt zu deinen Karten aus diesem Titel |
-| 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln (auch aus deinen Listen), Merkmale und Themen mit ★/⊘ gewichten, unter dem Poster 🔥 stark/schwach, Vorschläge mit ＋/− sortieren. Lange auf einen Titel oder eine Person drücken zeigt mehr |
-| 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Wischen pustet ihn kurz weg, antippen zeigt die bekanntesten Filme dort |
+| 🫙 Gefühls-Haufen | 🎲 → 🫙 oder lange auf eine Kachel drücken: Titel mit demselben Gefühl sammeln (auch aus deinen Listen), Merkmale und Themen mit ★/⊘ gewichten, unter dem Poster 🔥 stark/schwach, Vorschläge mit ＋/− sortieren. Lange auf einen Titel oder eine Person drücken zeigt mehr. Unten zwischen Lichterkette und Regal umschalten |
+| 🗺 Nebelkarte | 🎲 oder 📊: Genre × Jahrzehnt, Nebel = kaum gesehen. Wischen pustet ihn kurz weg, antippen zeigt die bekanntesten Filme dort. Manchmal fliegt dabei eine Figur vorbei (⚙ → Genre-Animationen, 0 = nie) |
 | ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
 | 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |

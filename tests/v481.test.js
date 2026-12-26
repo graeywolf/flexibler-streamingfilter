@@ -18,7 +18,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     const maß = [];
     for (const [br, ho] of [[360, 740], [412, 860]]) for (const n of [0, 1, 5, 12]) {
       await p.setViewportSize({ width: br, height: ho }); await ev(n => { feels = structuredClone(__h.slice(0, n)); feelSave(); if (!document.querySelector('#feelDlg').open) openFeel(); else { FE.id = null; renderFeel(); } }, n); await w(120);
-      maß.push(await ev(n => { const d = document.querySelector('#feelDlg .dlg'), g = [...d.querySelectorAll('.ghj:not(.deko)')], r = g.map(x => x.querySelector('.ghs').getBoundingClientRect()), t = g.map(x => x.querySelector('.ght').getBoundingClientRect()), neu = d.querySelector('[data-fe="new"]').getBoundingClientRect();
+      maß.push(await ev(n => { const d = document.querySelector('#feelDlg .dlg'), g = [...d.querySelectorAll('.ghj:not(.deko)')], v = g.filter(x => !x.classList.contains('hin')), r = v.map(x => x.querySelector('.ghs').getBoundingClientRect()), t = v.map(x => x.querySelector('.ght').getBoundingClientRect()), neu = d.querySelector('[data-fe="new"]').getBoundingClientRect();
         const frei = r.every((a, i) => r.every((b, j) => i >= j || a.right < b.left + 4 || b.right < a.left + 4 || a.bottom < b.top || b.bottom < a.top)) && t.every((a, i) => a.left > -9 && a.right < innerWidth + 9 && r.every((b, j) => i === j || a.right < b.left || b.right < a.left || a.bottom < b.top + 6 || b.bottom < a.top));
         return [n, d.scrollWidth <= innerWidth, g.length === n + 1, frei, neu.top > 0 && neu.bottom < innerHeight]; }, n));
     }
@@ -30,7 +30,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await p.screenshot({ path: OUT + '/v481-start.png' });
     // Im Haufen: kleine Gläser, Wechsel, Rütteln
     await p.click('[data-fe="open"][data-id="f2"]'); await p.waitForFunction(() => !FE.busy && FE.res, null, { timeout: 60000 }); await w(300);
-    check('Im Haufen: großes Glas weg, drei kleine, keine Emojis', !(await p.evaluate(EMO)) && await ev(() => !document.querySelector('#feelJar, #feelBody canvas') && document.querySelectorAll('.ghkopf .ghj').length === 3 && document.querySelector('.ghj.mitte').offsetHeight < 140 && document.querySelector('#feelDlg .dlg').scrollWidth <= innerWidth), String(await p.evaluate(EMO)));
+    check('Im Haufen: großes Glas weg, drei kleine, keine Emojis', !(await p.evaluate(EMO)) && await ev(() => !document.querySelector('#feelJar, #feelBody canvas:not(.ghbg)') && document.querySelectorAll('.ghkopf .ghj').length === 3 && document.querySelector('.ghj.mitte').offsetHeight < 140 && document.querySelector('#feelDlg .dlg').scrollWidth <= innerWidth), String(await p.evaluate(EMO)));
     await p.screenshot({ path: OUT + '/v481-innen.png' });
     await p.click('.ghj.mitte'); check('Eigenes Glas antippen rüttelt', await ev(() => document.querySelector('.ghj.mitte .ghk').getAnimations().length > 0));
     const vor = await ev(() => FE.id); await p.locator('.ghj.nb').last().click(); await w(200); check('Nachbarglas wechselt den Haufen', await ev(v => FE.id !== v && document.querySelector('#feelName').value === feelCur().name, vor));
