@@ -7,6 +7,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ## v4.73 – Nachtlauf (in der Beta)
 - **🎲 Würfel-Menü neu gestaltet:** ruhige Liste mit gezeichneten Zeichen und kleinen Bildern der jeweiligen Funktion statt bunter Knöpfe. Bunt bleibt nur die Farbsuche. Die Akzentfarbe färbt mit.
+- **🎬 Titel-Fenster aufgeräumt:** Gezeichnete Zeichen statt Emojis in den Reitern, auf allen Knöpfen und in den aufklappbaren Zeilen. Die Reiter sind vier gleich große Flächen, der offene geht in den Bereich darunter über.
+- **📊 Reiter Mehr:** Kosten und Kinokasse als Balken (grün gelohnt, gelb knapp, rot Verlust, grau ohne Urteil bei wenigen Kinos oder solange der Film läuft). Neu „Vom Kino nach Hause“: nach wie vielen Tagen es ihn digital und auf Blu-ray gab.
 - **🏁 Abo-Endspurt:** Im Abo-Tagebuch zeigt jeder laufende Dienst, was von Gemerktem und Angefangenem nur dort läuft. Mit Enddatum steht dabei, was du bis dahin schaffst, ohne Enddatum, wie viele Tage es dauert. Stunden am Tag wählbar.
 - **🕙 „Bis wann?“ bei Zufall:** Neben den Dauern gibt es „bis …“ mit Uhrzeit. Es kommen nur Titel, die bis dahin zu Ende sind, mit „fertig um …“.
 - **🌍 Plakate aus anderen Ländern:** Poster oder Banner antippen → „Andere Länder“. Je Sprache das beliebteste Plakat, zuerst Deutsch und das Original. Der Knopf kommt ab fünf Sprachen.

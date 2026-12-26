@@ -6,8 +6,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 
 | # | Status | Punkt | Abnahme-Kriterium |
 |---|---|---|---|
-| 236 | in Arbeit (Beta-Lauf 2, 26.12.2026) | 🎨 **Titel-Fenster, unterer Bereich im Stil des neuen Würfel-Menüs:** gezeichnete, schlichte Zeichen statt Emojis in den vier Reitern und auf allen Knöpfen. Größe und Zweierreihen (4 nach unten) bleiben die bevorzugte Fassung. Zwei Ideen zur Auswahl, dazu eine oder zwei mit anderer Anordnung (untereinander, dünner). Auch Staffeln und Inhalt durchsehen | Bilder A/B/C für die Entscheidung, Test |
-| 237 | in Arbeit (Beta-Lauf 2, 26.12.2026) | 📊 **Reiter „Mehr“ anschaulicher:** Kosten und Einnahmen als kleine Grafik (Gewinn oder Verlust auf einen Blick), Vorhandenes schöner zeigen, prüfen, was TMDB sonst noch Passendes hergibt | kein Muss, Vorschläge mit Bild |
+| 236 | auf dev (Beta-Lauf 2, 26.12.2026), Fassungen zur Wahl | 🎨 **Titel-Fenster, unterer Bereich im Stil des neuen Würfel-Menüs:** gezeichnete, schlichte Zeichen statt Emojis in den vier Reitern und auf allen Knöpfen. Größe und Zweierreihen (4 nach unten) bleiben die bevorzugte Fassung. Zwei Ideen zur Auswahl, dazu eine oder zwei mit anderer Anordnung (untereinander, dünner). Auch Staffeln und Inhalt durchsehen | Bilder A/B/C für die Entscheidung, Test |
+| 237 | auf dev (Beta-Lauf 2, 26.12.2026), Fassungen zur Wahl | 📊 **Reiter „Mehr“ anschaulicher:** Kosten und Einnahmen als kleine Grafik (Gewinn oder Verlust auf einen Blick), Vorhandenes schöner zeigen, prüfen, was TMDB sonst noch Passendes hergibt | kein Muss, Vorschläge mit Bild |
 | 235 | auf `dev` (Beta-Lauf 2, 26.12.2026) | 🌍 **Plakate aus aller Welt** in der Bildergalerie | Haken: viele Titel haben kaum Auswahl |
 | 234 | auf `dev` (Beta-Lauf 2, 26.12.2026) | 🕙 **„Bis wann?“ bei Zufall:** Uhrzeit statt Dauer wählen | Haken: die Dauer-Knöpfe können fast dasselbe |
 | 233 | auf `dev` (Beta-Lauf 2, 26.12.2026) | 🏁 **Abo-Endspurt:** Reicht die Zeit bis zum Aboende für das Gemerkte dort? Passt jetzt ins Abo-Tagebuch | Haken: braucht ein Enddatum, Serienstunden sind nur geschätzt |

@@ -21,7 +21,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await fresh(p);
     await p.evaluate(() => { progress['tv:1396'] = { eps: { 1: [1, 2, 3] } }; saveProgress(); openDetail('tv', 1396); });
     await p.waitForFunction(() => /gesehen · noch \d+/.test(document.querySelector('#detail').innerText), null, { timeout: 30000 });
-    const ps = await p.evaluate(() => (document.querySelector('#detail').innerText.match(/📺 3\/\d+ gesehen[^\n]*/) || [''])[0]);
+    const ps = await p.evaluate(() => (document.querySelector('#detail').innerText.match(/3\/\d+ gesehen[^\n]*/) || [''])[0]);
     check('Serie: Restzeit „≈ N Std.“', /noch \d+ ≈ [\d,]+ Std\./.test(ps), ps);
   } catch (e) { check('Test lief durch', false, e.message.split('\n')[0]); }
   finish(errors);
