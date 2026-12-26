@@ -1520,6 +1520,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .wpg { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; } .wpg button { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 7px 9px; text-align: left; border-radius: 12px; } .wpg img, .wpg button > b { flex: none; width: 32px; height: 32px; border-radius: 8px; } .wpg button > b, #wpBtn > b { display: grid; place-items: center; background: var(--line); } .wpg span { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; font-size: 13px; line-height: 1.2; } .wpg .on { box-shadow: inset 0 0 0 2px var(--accent); } #wpL h3 { margin: 14px 0 7px; font-size: 14px; }
   .optpick .optplus { background: none; border: 2px dashed var(--line); color: var(--accent); font-size: 24px; filter: none; }
 
+  .detail .ratings .zei { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; } .zei .zi { width: 16px; height: 16px; } .zei i { font-style: normal; font-weight: 700; } .zei.ja i { color: #5bd28a; } .zei.offen { opacity: .5; }
+
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2356,6 +2358,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optStPin"> 📌 Angepinnte Studios unter dem Poster zeigen</label>
       <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
       <label class="tog"><input type="checkbox" id="optFaw"> ♀ Frauen am Werk bei Filmen</label>
+      <label class="tog"><input type="checkbox" id="optZei"> 🎞 Szene nach dem Abspann und wahre Geschichte</label>
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
       <label class="tog"><input type="checkbox" id="optBuch"> 📚 Bücher in der Poster-Wand</label>
@@ -3765,7 +3768,7 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
 // Zeichen für den unteren Bereich im Titel-Fenster. 24er-Raster, Strich 1.6, runde Enden, Farbe = currentColor.
-const ZI = { venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
+const ZI = { abspann: '<rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M8 8.500h8M8 12h8M11 15.500h2"/>', echt: '<path d="M5 4.500h10l4 4v11H5zM8.500 13.500l2.500 2.500 4.500-5"/>', venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
   muell: `<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 10.500v5.500M13.700 10.500v5.500"/>`, teilen: `<path d="M12 14.500V3.500M8 7l4-3.800L16 7M5 12v8h14v-8"/>`, laden: `<path d="M12 3.500v11M8 11l4 3.800 4-3.800M5 14v6h14v-6"/>`, kopf: `<path d="M4 17v-4a8 8 0 0 1 16 0v4"/><rect x="3.500" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/>`, mikro: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>`, nadel: `<path d="M8.500 3.500h7M9.500 3.500l.4 6-3 3.500h10.200l-3-3.500.4-6M12 13v7.500"/>`, mond: `<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>`,
   // Reiter
   e: `<circle cx="12" cy="12" r="8.5"/><path d="M15.800 8.200l-2.300 5.300-5.300 2.300 2.300-5.300z"/>`,
@@ -6251,7 +6254,7 @@ $("#detail").addEventListener("click", e => {
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": ovToggle(); break;
     case "vsprung": vorlHin(b.dataset.i); break;
-    case "bech": case "faw": toast(b.dataset.help, b); break;
+    case "bech": case "faw": case "zei": toast(b.dataset.help, b); break;
     case "trs": trSeason(Number(b.dataset.s)); break;
     case "trv": trPlay(b.dataset.yt); break;
     case "trmore": TR.all = true; trPaint(); break;
@@ -10814,7 +10817,7 @@ $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] ==
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
 $("#nmdBox").addEventListener("click", e => { const b = e.target.closest("[data-nmd]"); if (!b) return; buzz(6); const l = state.opts.nmd || [], i = b.dataset.nmd; state.opts.nmd = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; saveOpts(); provDirty = true; nmdSet(); });
 $("#optTStil").addEventListener("change", e => { state.opts.tstil = e.target.value; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
-for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
+for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
@@ -13318,6 +13321,14 @@ function fawPaint(k) {
   const h = `<span class="faw" data-act="faw" data-help="${esc(t)}" aria-label="${esc(t)}">${zi("venus")}${r.map(x => `<i class="${x.ja ? "ja" : x.ja === false ? "nein" : "offen"}"></i>`).join("")}</span>`, b = box.querySelector(".bech"), aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
   b ? b.insertAdjacentHTML("afterend", h) : aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
 }
+// Zeichen aus den TMDB-Stichwörtern: Szene nach dem Abspann (nur Filme, ohne Eintrag grau) und wahre Geschichte (nur, wenn eingetragen)
+function zeiPaint(k) {
+  const box = $("#dRatings"), d = detailCache.get(k); box.querySelectorAll(".zei").forEach(x => x.remove()); if (!d || !mxOn("zei")) return;
+  const w = kwList(d).map(x => x.name.toLowerCase()), nach = w.includes("aftercreditsstinger"), im = w.includes("duringcreditsstinger"), wahr = w.some(x => /^based on (a )?true (story|crime|events)/.test(x)), aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
+  const z = (c, i, m, t) => `<span class="zei ${c}" data-act="zei" data-help="${esc(t)}" aria-label="${esc(t)}">${zi(i)}<i>${m}</i></span>`;
+  const h = (k.startsWith("movie:") ? nach || im ? z("ja", "abspann", "✓", nach && im ? "Sitzen bleiben: Es gibt eine Szene im Abspann und eine ganz am Ende." : nach ? "Sitzen bleiben: Nach dem Abspann kommt noch eine Szene." : "Sitzen bleiben: Während des Abspanns kommt noch eine Szene. Ganz am Ende ist keine eingetragen.") : z("offen", "abspann", "–", "Szene nach dem Abspann: Bei TMDB ist keine eingetragen. Ganz sicher ist das nicht.") : "") + (wahr ? z("ja", "echt", "wahr", "Beruht auf einer wahren Geschichte.") : "");
+  if (h) aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
+}
 // 👭 Bechdel-Test
 const BECH = { 1: ["✓", "bestanden"], 0: ["✗", "nicht bestanden"], 2: ["~", "umstritten"] };
 function bechPaint(k) {
@@ -13326,7 +13337,7 @@ function bechPaint(k) {
     const h = `<span class="bech b${b}" data-act="bech" data-help="👭 Bechdel-Test ${BECH[b][1]}: Reden zwei Frauen mit Namen im Film über etwas anderes als einen Mann? ✓ ja · ✗ nein · ~ umstritten. Sagt nichts darüber, wie gut der Film ist." aria-label="Bechdel-Test ${BECH[b][1]}">👭<i>${BECH[b][0]}</i></span>`, aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
     aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
   }
-  fawPaint(k);
+  fawPaint(k); zeiPaint(k);
   box.classList.remove("voll"); if (!box.querySelector(".rsk") && box.scrollHeight > box.clientHeight + 4) box.classList.add("voll");
 }
 // 💰 Kosten und Einnahmen (TMDB, in US-Dollar)
@@ -19108,7 +19119,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei. Im Optimierer holt + jeden Dienst dazu",
+  "4.74": ["🎞 Oben beim Film: Zeichen für eine Szene nach dem Abspann und für wahre Geschichten",
+           "📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei. Im Optimierer holt + jeden Dienst dazu",
            "🔔 Die Glocke wird beim Klingeln gelb, das Lieblingsbild im Raum verschwindet nicht mehr hinter der Pflanze",
            "🧸 Raum: Spielzeugkiste mit 24 Dingen, jedes führt in seinen Bereich. Lieblinge kommen auf Fensterbank, Rechner oder Schreibtisch",
            "📺 Großer Fernseher und Wandregal zum Tauschen, Glas mit deinen Titelbildern, Polaroids über dem Fenster. Der Knopf unten rechts fährt näher heran",
@@ -20268,6 +20280,7 @@ function allAtGlanceHTML() {
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
       R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
+      R("🎞 Nach dem Abspann, wahre Geschichte", "kleine Zeichen neben den Bewertungen. Grüner Haken = es kommt noch eine Szene, grau = keine eingetragen. Antippen erklärt es"),
       R("♀ Frauen am Werk", "bei Filmen neben den Bewertungen: drei Punkte für Regie, Drehbuch und Hauptrolle. Voll = eine Frau dabei, Ring = nein, gestrichelt = nicht eingetragen", "titleset"),
       R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter Inhalt – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "Reiter Inhalt und Mehr – Kosten und Kinokasse als Balken, vom Kino nach Hause, Titel woanders, Webseite, Kinofolgen", "titleset"),
@@ -20627,7 +20640,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLos").checked = state.opts.losAsk !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();

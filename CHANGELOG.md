@@ -6,6 +6,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **🎞 Zeichen beim Film:** Szene nach dem Abspann (grau, wenn keine eingetragen ist) und wahre Geschichte. Abschaltbar in ⚙.
 - **📺 Abo-Check:** Dienstauswahl mit Suche und Logos. HBO Max und andere bekannte Dienste stehen oben, vorher schnitt die Liste nach 45 Diensten ab. Im Optimierer holt + jeden Dienst dazu.
 - **🔔 Glocke** wird beim Klingeln kurz gelb. **🖼 Lieblingsbild** im Raum hängt höher und vor der Pflanze.
 - **⚡ Tempo:** Die Posterwand sortiert und zoomt auch mit vielen Titeln fast sofort. Filmfäden öffnen ab dem zweiten Mal ohne Wartezeit.
