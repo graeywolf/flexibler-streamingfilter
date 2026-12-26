@@ -65,7 +65,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
 | 325 | bereit, Nachtlauf | 👀 **Prüfrunde mit frischem Blick:** neuer Nutzer, täglicher Nutzer, Gestalter | nur Liste, nichts bauen |
 | 323 | gebaut (dev, 4.75) | 🎴 **Kartenpäckchen als echte Folie** zum Aufreißen, neue Kartenrückseite | `tests/lauf9.test.js` |
-| 324 | Auswahl läuft | 🎴 **Packungen als Editionen:** gehört zum auslösenden Film oder zur Serie (Bild, Schriftzug), Genre bestimmt Aussehen und Aufschrift | Bogen |
+| 324 | Auswahl läuft | 🎴 **Packungen als Editionen:** gehört zum auslösenden Film oder zur Serie (Bild, Schriftzug), Genre bestimmt Aussehen und Aufschrift. Rückmeldung: Krimi (Absperrband) sehr gut; Familie, Action, Holo, Science-Fiction gut (Regenbogen weniger übers Bild); Plakatwand gut; Schwarzgold raus; Horror-Krallen, Fantasy-Goldrahmen und Komödie werden neu entworfen. Bei mehreren Genres das markanteste nehmen, nicht blind das erste | zweiter Bogen, Besitzer wählt aus |
+| 326 | Idee, Auswahl läuft | 🧸 **Maskottchen-Päckchen:** sehr seltene Sammelkarten der Begleiter, nur 3 Karten; kommen durch Beschäftigung mit Begleitern und Raum | Motive der Karten offen |
 | 322 | bereit, Nachtlauf | 🔋 **Dauertest:** wird die App nach 30 Minuten langsamer, läuft im Hintergrund etwas weiter? | Messwerte |
 | 321 | bereit, Nachtlauf | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
 | 320 | bereit, Nachtlauf | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
