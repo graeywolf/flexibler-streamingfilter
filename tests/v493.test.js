@@ -1,34 +1,20 @@
 const { start, check, finish, OUT } = require('./lib.js');   // 4.76: Plakate ohne Schrift (310), Original und Neuverfilmung (99)
 (async () => {
   const { browser, page: p, errors } = await start({ omdb: false }), ev = (f, a) => p.evaluate(f, a), w = n => p.waitForTimeout(n), da = (f, a, t = 30000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false);
-  let anfr = 0, sperre = false; p.on('request', r => { if (/\/images\?/.test(r.url())) anfr++; });
-  await p.route(/api\.themoviedb\.org.*\/images/, async r => sperre ? r.abort() : r.fallback()); await p.setViewportSize({ width: 412, height: 850 });
+  let anfr = 0; p.on('request', r => { if (/\/images\?/.test(r.url())) anfr++; });
+  await p.setViewportSize({ width: 412, height: 850 });
   // ---- Raum ----
   await ev(async () => {
     const L = 'movie:120 movie:603 tv:1396 movie:155 movie:680 movie:8587 movie:769 movie:13'.split(' '); let n = 0;
     for (const k of L) { const [t, id] = k.split(':'); seen[k] = { ...record(norm(await tmdb('/' + t + '/' + id, { language: LANG }), t)), rating: 5, seenAt: Date.now() - n++ * 1e6 }; if (n < 4) { erinAdd(seen[k]); watch[k] = seen[k]; } }
     saveSeen(); Object.assign(state.opts, { raumFilme: true, raumAlles: true, fx_roomgeh: false, roomZeit: 'tag' }); saveOpts();
-    window.__q = {}; new MutationObserver(l => l.forEach(m => { const i = m.target; if (i.matches?.('.rmfh img') && i.src) (__q[i.parentNode.dataset.rfh] ||= new Set()).add(i.src); })).observe(document, { subtree: true, attributes: true, attributeFilter: ['src'] });
   });
   const raum = () => ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); hideToast(); ROOM.nah = false; GO.raum(); renderNav(); loadView(true); scrollTo({ top: 0, behavior: 'instant' }); });
-  await raum(); check('Hüllen warten ohne Bild, statt erst das alte zu zeigen', await ev(() => { const l = $$('.rmfh img'); return l.length === 8 && [...l].every(i => !i.src.endsWith(seen[i.parentNode.dataset.rfh].poster)); }));
-  check('alle Bilder kommen', await da(() => !$('.room [data-pf]') && [...$$('.rmfh img')].every(i => i.complete && i.naturalWidth)));
-  const st = await ev(() => ({
-    frei: [...$$('.rmfh')].filter(b => { const [, ...l] = pfMem[b.dataset.rfh], s = b.querySelector('img').src; return l.length && s.endsWith(l[0]) && !s.endsWith(seen[b.dataset.rfh].poster); }).length,
-    einmal: Object.values(__q).every(s => s.size === 1), rahm: $('.rahm i').style.backgroundImage, pola: [...$$('.rmpola .ghp i')].filter(i => Object.keys(erin).some(k => pfMem[k]?.slice(1).some(x => i.style.backgroundImage.includes(x)))).length }));
-  check('Regal, Rahmen und Polaroids ohne Schrift', st.frei === 8 && st.rahm.includes('/w185/') && st.pola === 3, JSON.stringify(st)); check('jede Hülle bekommt genau ein Bild', st.einmal);
-  check('höchstens eine Anfrage je Titel', anfr === 8, String(anfr)); const a0 = anfr;
-  await ev(() => roomStay()); check('Neuzeichnen zeigt sofort alles', await ev(() => !$('.room [data-pf]') && [...$$('.rmfh img')].every(i => i.src))); await w(500);
-  check('Fernseher nimmt es auch', await ev(() => merkBild(watch['movie:603']) === pfMem['movie:603'][1]) && anfr === a0);
-  await p.click('.rmnahk'); await p.click('[data-rnahw="nah-regal"]');
-  check('nah am Regal steht der Titel auf der Hülle', await da(() => getComputedStyle($('.rmfh small')).opacity === '1') && await ev(() => [...$$('.rmfh small')].every(s => { const a = s.getBoundingClientRect(), b = s.parentNode.getBoundingClientRect(); return a.width <= b.width + 1 && a.top > b.top + b.height * .3; })));
-  await w(900); await p.locator('.rmrahmen').screenshot({ path: OUT + '/v493-regal.png' });
-  await p.locator('.rmfh').first().click(); check('Hülle öffnet den Titel', await da(() => $('#detail').open && detailKey === 'movie:120'));
+  // Im Raum bleiben die Plakate mit Schrift (Entscheidung vom 27.12.2026): man soll jeden Titel erkennen
+  await raum(); check('Regal, Rahmen, Polaroids und Fernseher mit Schrift, ohne Anfragen', await da(() => $$('.rmfh img').length === 8) && await ev(() => [...$$('.rmfh img')].every(i => i.src.endsWith(seen[i.parentNode.dataset.rfh].poster)) && !$('.room [data-pf], .rmfh small') && [...$$('.rmpola .ghp i')].filter(i => Object.keys(erin).some(k => i.style.backgroundImage.includes(erin[k].img))).length === 3) && anfr === 0, String(anfr));
   // ---- ohne Netz, ohne Plakat ----
-  const o = await ev(async () => { const r = {}; pfMem['movie:603'] = [pfMem['movie:603'][0] - 90, '/alt.jpg']; r.alt = pfDa('movie:603') === null; imagesCache.set('movie:999001', { pleer: [], logos: [], scenes: [] }); r.leer = (await pfHol('movie:999001')).length === 0 && pfAttr('movie:999001', '/x.jpg', 'w185').includes('/w185/x.jpg'); return r; });
+  const o = await ev(async () => { const r = {}; await pfHol('movie:603'); pfMem['movie:603'] = [pfMem['movie:603'][0] - 90, '/alt.jpg']; r.alt = pfDa('movie:603') === null; imagesCache.set('movie:999001', { pleer: [], logos: [], scenes: [] }); r.leer = (await pfHol('movie:999001')).length === 0 && pfAttr('movie:999001', '/x.jpg', 'w185').includes('/w185/x.jpg'); return r; });
   check('nach 60 Tagen wird neu gefragt', o.alt); check('kein Plakat ohne Schrift: das bisherige', o.leer);
-  sperre = true; await ev(() => { pfMem = {}; imagesCache.clear(); }); await raum();
-  check('ohne Verbindung kommen die normalen Plakate', await da(() => $$('.rmfh img').length === 8 && [...$$('.rmfh img')].every(i => i.src.endsWith(seen[i.parentNode.dataset.rfh].poster))) && await ev(() => !Object.keys(pfMem).length)); sperre = false;
   // ---- Sammelkarten ----
   await ev(async () => {
     document.querySelectorAll('dialog[open]').forEach(d => d.close());
@@ -43,7 +29,7 @@ const { start, check, finish, OUT } = require('./lib.js');   // 4.76: Plakate oh
   check('große Karte einer Nebenfigur: Bild ohne eigenen Titel', await da(() => { const c = cardShown[cardCur], b = cardWd['b' + c.k], q = cardPic(c); return b && q.p && !b.tx.includes(q.p) && $('#cFront .cscene i, #cFront .cscene')?.outerHTML.includes(q.p); }));
   // ---- Schalter ----
   await ev(() => { $('#cardDlg').close(); openSettings('#secCards'); }); check('Schalter ist da und an', await da(() => $('#optPfrei').checked && $('#optPfrei').getBoundingClientRect().height > 0)); await p.click('#optPfrei');
-  check('Ausschalten bringt die alten Bilder zurück', await ev(() => state.opts.plakatFrei === false && !$('.pfk') && ghPol(erin['movie:120']).includes(seen['movie:120'].poster) && merkBild(watch['movie:603']) === watch['movie:603'].poster));
+  check('Ausschalten bringt die alten Bilder zurück', await ev(() => state.opts.plakatFrei === false && !$('.pfk')));
   // ---- Original und Neuverfilmung: Wikidata nachgestellt (Zeilen wie in echt), TMDB echt ----
   await ev(() => {
     document.querySelectorAll('dialog[open]').forEach(d => d.close()); const u = q => ({ value: 'http://www.wikidata.org/entity/' + q }), v = x => ({ value: String(x) });

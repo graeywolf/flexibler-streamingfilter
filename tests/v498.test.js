@@ -39,5 +39,9 @@ const { start, check, finish } = require('./lib.js');   // Funde des Code-Prüfe
   await ev(() => { openRoom("r"); }); await p.waitForFunction(() => $('#roomDlg').open && $('#scrTv'), null, { timeout: 15000 }); await w(1500); const auf = await raf();
   await ev(() => raiseDlg($('#moodDlg') || $('#aboutDlg') || [...document.querySelectorAll('dialog')].find(d => d.id !== 'roomDlg'))); await w(1500); const verdeckt = await raf(); check('Verdeckter Raum steht still', auf > 20 && verdeckt < 8 && await ev(() => !!$('.room.ruht')), auf + ' → ' + verdeckt);
   await ev(() => topDialog().close()); await w(1500); check('… und läuft danach weiter', await raf() > 20 && await ev(() => !$('.room.ruht')));
+  // Miniserie: schwarzes Stück rechts im Genre-Streifen, mit nur einer Anfrage je Serie
+  await zu(); const mini = await ev(async () => { const u = [], t0 = tmdb; tmdb = (x, ...r) => { u.push(x); return t0(x, ...r); }; for (const i of [87739, 1396]) { providerCache.delete('tv:' + i); detailCache.delete('tv:' + i); await titleProviders('tv', i); } tmdb = t0;
+    const h = i => cardHTML({ type: 'tv', id: i, title: 'x', genres: [18] }, providerCache.get('tv:' + i)); return [u.length, /class="mn"/.test(h(87739)), /class="mn"/.test(h(1396)), providerCache.get('tv:87739').ids.length > 0].join(); });
+  check('Miniserie: schwarzes Stück im Streifen, eine Anfrage je Serie', mini === '2,true,false,true', mini);
   await browser.close(); finish(errors);
 })().catch(e => { console.error(e); process.exit(1); });

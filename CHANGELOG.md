@@ -7,7 +7,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ## In Arbeit (4.76)
 - **Original und Neuverfilmung:** Bild „Andere Fassungen“ im Universum-Fenster (Plakate nach Jahr und Wertung, ✓ gesehen, darunter die Liste), kurzer Hinweis auf dem Knopf „Universum“. Beleg ist „basiert auf“ bei Wikidata plus ein zweites Zeichen (Titel, Stichwort „remake“ bei TMDB, andere Sprache). Ableger, Fortsetzungen und Parodien bleiben draußen.
-- **Plakate ohne Schrift** (abschaltbar): Filmhüllen im Regal, Wandbild, Polaroids und Merkliste im Fernseher, Karten ohne Foto, gemischte Kartenpackungen, große Karten von Nebenfiguren (Szene mit Schriftzug statt fremdsprachigem Titelbild). Bevorzugt dasselbe Motiv wie das bekannte Plakat, fast leere Plakate werden gemieden. Nah am Regal steht der Titel klein auf der Hülle. Je Titel eine Anfrage in 60 Tagen.
+- **Plakate ohne Schrift** (abschaltbar): Karten ohne Foto, gemischte Kartenpackungen, große Karten von Nebenfiguren (Szene mit Schriftzug statt fremdsprachigem Titelbild). Bevorzugt dasselbe Motiv wie das bekannte Plakat, fast leere Plakate werden gemieden. Im Raum bleiben die Plakate mit Schrift. Je Titel eine Anfrage in 60 Tagen.
 - Lebenswerk: Pfeile neben „Rollen“ gehen Titel für Titel durch die Häuser (im Haus von unten nach oben). Ein gesehener, angetippter Titel ist jetzt auch umrandet.
 - Staffeln im Vergleich: Balken beginnen fest bei 5 (bei schwächeren Staffeln tiefer) statt knapp unter der schlechtesten, dazu eine Erklärung hinter ⓘ.
 - Fenster, die hinter einem anderen noch offen lagen (z. B. Universum → Titel daraus → wieder Universum), öffneten sich unsichtbar. Behoben für alle Fenster.
@@ -18,6 +18,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Verstorbene: Bild im Personen-Fenster schwarz-weiß mit kleinem †, wie auf der Kartenrückseite.
 - Aus der Code-Prüfung: Wird ein gesehener Titel wieder gemerkt, bleiben Zettel und Listen erhalten. „Doch nicht gesehen“ überschreibt keinen neueren Merkeintrag. Netzfehler merkt sich die Suche nach anderen Fassungen nicht mehr.
 - Weniger Akku: Eine geschlossene Packung und der von einem Fenster verdeckte Raum zeichnen nicht mehr weiter.
+- Miniserien haben auf der Kachel im Genre-Streifen ganz rechts ein schwarzes Stück. Die Angabe kommt mit der Dienste-Abfrage mit, ohne zusätzliche Anfrage.
 - Personen-Fenster: Beim Zurückkommen aus einem Titel bleiben „alle Titel“, Sortierung und Karriere-Kurve erhalten.
 - Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
 - Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.
