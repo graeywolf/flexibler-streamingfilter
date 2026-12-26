@@ -103,6 +103,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 📋 Nutzerlisten merken | In „Was kommt darin vor?“ bei „Listen von Nutzern“ eine Liste lange drücken = ★. Übersicht: Merkliste → 📋 Nutzerlisten. Antippen öffnet die Liste, ★ nimmt sie wieder weg |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
 | 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |
+| 🌍 Andere Länder | Poster oder Banner im Titel-Fenster antippen, dann „Andere Länder“: das Plakat in anderen Sprachen (ab fünf Sprachen) |
 | 🔍 Zoom | In der Bildergalerie: zwei Finger auseinander oder doppelt tippen. Zurück, Doppeltipp oder zusammenziehen = wieder normal. Banner im Titel-Fenster antippen öffnet die Galerie |
 | 💬 Erklärtexte | ⚙ → kleine Anleitungstexte je Bereich ausblenden |
 | 👤 → 🃏 | Im Reiter Personen nochmal auf 👤 tippen: deine Sammelkarten. Jede Hauptrolle aus gesehenen Titeln wird eine Karte; antippen = groß, nochmal = umdrehen. Bronze/Silber/Gold nach gemeinsam gesehenen Titeln, ✨ Holo bei kompletter Serie oder Filmreihe. Filmreihen ergeben eine Karte pro Figur für die ganze Reihe. 🔍 sucht nach Figur, Person oder Titel; Namen antippen klappt eine Gruppe zu |
@@ -189,6 +190,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Staffeln |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 📔 Abo-Tagebuch | ⚙ → Meine Dienste, ganz unten, oder in der Statistik. Welchen Dienst du wann hattest, was du dort geschaut hast, ob es sich gelohnt hat. Zweite Seite: 📼 Wann lief was? |
+| 🏁 Abo-Endspurt | Im Abo-Tagebuch beim Dienst auf „Was will ich hier noch schauen?“ tippen. Mit eingetragenem Ende: „Reicht die Zeit?“ |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass (ins runde Feld tippen: leicht oder schwer, ruhig oder spannend. Eine Welle bringt passende Titel, antippen öffnet sie) |
 | ⓘ | Hilfe in der App |
 | ⚙ | Schlüssel, Dienste, Kategorien, Farbe & Symbol, Daten, Sichern |

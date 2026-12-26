@@ -1306,6 +1306,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .calgrid .day.viele s { inset: 3px 0 0 3px; box-shadow: -3px -3px 0 -1px #6b7488; } .calgrid .day u { position: absolute; right: 2px; bottom: 2px; z-index: 1; min-width: 17px; padding: 0 4px; border-radius: 9px; background: var(--accent); color: #06121f; font-weight: 700; text-align: center; text-decoration: none; line-height: 17px; }
   .calg summary { padding: 12px 0; cursor: pointer; font-weight: 600; } .calg summary .n { color: var(--muted); font-weight: 400; }
   .sieg:empty { display: none; } .duelwin .sieg { justify-content: center; margin: 10px 0; } .wres .sieg { margin: 8px 0; justify-content: flex-start; } .ausch { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 99px; background: #5a3a08; color: #ffd48a; font-size: 12px; }
+  /* v4.73 Bis wann? */
+  .rbis { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; } .rbis[hidden] { display: none; } .rbis input { font-size: 17px; padding: 6px 10px; color-scheme: dark; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; font-family: inherit; } .rfert { font-size: 12px; color: var(--accent); }
+  /* v4.73 Plakate aus anderen Ländern */
+  #gallery .gbtns button, #gCount { white-space: nowrap; } @media (max-width: 480px) { #gallery:has(#gWelt:not([hidden])) #gClose span, #gallery:has(.welt:not([hidden])) #gClose span { display: none; } }
+  #gallery .ggrid.welt { grid-template-columns: repeat(2, 1fr); gap: 12px 8px; padding-inline: 10px; } #gallery .ggrid.welt.c2 { grid-template-columns: 1fr; } .ggrid.welt figure { margin: 0; cursor: pointer; } .ggrid.welt figcaption { color: #e8e9ed; font-size: 13px; text-align: center; margin-top: 4px; }
+  /* v4.73 Abo-Endspurt */
+  .abes { width: 100%; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; text-align: left; } .abes i { font-style: normal; color: var(--muted); } .aboz .abeb p { font-style: normal; margin: 10px 0 0; } .abet { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0; font-size: 13px; color: var(--muted); } .abet span { margin-right: auto; } .abet button { min-width: 38px; padding-inline: 6px; }
+  .abel { display: flex; align-items: center; gap: 10px; width: 100%; background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 7px 0; text-align: left; color: var(--text); } .abel img, .abel > i { width: 32px; height: 48px; border-radius: 5px; object-fit: cover; background: var(--line); flex: none; } .abel span { flex: 1; min-width: 0; } .abel b { display: block; font-size: 14px; overflow-wrap: anywhere; } .abel small { color: var(--muted); } .abel em { font-style: normal; font-size: 12px; color: var(--accent); } .abel.nein img { opacity: .5; } .abel.nein b, .abel.nein em { color: var(--muted); }
   /* v4.54 Prüfer-Runde */
   .ostk { display: flex; gap: 10px; margin: 10px 0; } .ostk img { width: 72px; height: 72px; border-radius: 10px; flex: none; } .ostk div { display: grid; gap: 2px; align-content: center; min-width: 0; } .ostk a { color: var(--accent); font-size: 13px; }
   .ostl { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; margin-bottom: 8px; border-top: 1px solid var(--line); } .ostl button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 40px; padding: 6px 8px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 24%, transparent) var(--p, 0%), transparent 0); color: inherit; text-align: left; box-shadow: none; } .ostl i { font-style: normal; width: 18px; flex: none; color: var(--accent); } .ostl span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ostl button.on span { font-weight: 700; }
@@ -2432,7 +2440,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <button data-t="90" class="small">≤ 90 Min.</button>
       <button data-t="120" class="small">≤ 2 Std.</button>
       <button data-t="0" class="small">egal</button>
+      <button data-t="-1" class="small" data-help="Bis wann hast du Zeit? Es kommen nur Titel, die bis dahin zu Ende sind">bis …</button>
     </div>
+    <label id="rndBis" class="rbis" hidden>Fertig sein bis <input type="time" id="rndBisT"> <span class="note" id="rndBisN"></span></label>
     <div id="rndStatus" class="help"></div>
     <div id="rndResult" class="grid mini"></div>
     <div class="actions">
@@ -2795,7 +2805,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   <div class="gzoom" id="gZoom" hidden><img alt=""></div>
   <div class="gbar">
     <span class="gcount" id="gCount"></span>
-    <span class="gbtns"><button id="gGridBtn" hidden title="Alle Bilder als Raster (oder mit zwei Fingern zusammenziehen)">⊞ Alle</button><button id="gClose">✕ Schließen</button></span>
+    <span class="gbtns"><button id="gWelt" hidden title="Wie das Plakat in anderen Ländern aussieht">Andere Länder</button><button id="gGridBtn" hidden title="Alle Bilder als Raster (oder mit zwei Fingern zusammenziehen)">⊞ Alle</button><button id="gClose" aria-label="Schließen">✕<span> Schließen</span></button></span>
   </div>
   <button class="gnav gprev" id="gPrev">‹</button>
   <button class="gnav gnext" id="gNext">›</button>
@@ -3356,7 +3366,8 @@ addEventListener("popstate", e => {
   const d = topDialog(); if (!d) return;
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
   if (d.id === "gallery" && Z.on) { zoomClose(); ensureDlgEntry(); return; }
-  if (d.id === "gallery" && !$("#gGrid").hidden) { galGrid(false); ensureDlgEntry(); return; }   // Raster → erst zurück zum Einzelbild
+  if (d.id === "gallery" && gal.txt && $("#gGrid").hidden) { galGrid(true); ensureDlgEntry(); return; }
+  if (d.id === "gallery" && !gal.txt && !$("#gGrid").hidden) { galGrid(false); ensureDlgEntry(); return; }   // Raster → erst zurück zum Einzelbild
   if (d.id === "kdDlg" && KD.mode !== "setup") { KD.feed = null; kdSetup(); ensureDlgEntry(); return; }   // erst zurück ins ❓-Menü, dann raus
   d.dataset.bk = "1"; d.close();
   trailBack(d.id);
@@ -5435,6 +5446,7 @@ function setupLoop(strip, countEl, n, start = 0, suffix = " · wischen") {
   if (dots) countEl.innerHTML = "<i></i>".repeat(n) + (hero ? "<b></b>" : "");
   const show = () => {
     const s = strip.scrollLeft / (w() || 1) - 1, i = ((Math.round(s) % n) + n) % n;
+    if (gal.txt && countEl.id === "gCount") { if ($("#gGrid").hidden) countEl.textContent = gal.txt[i]; return; }
     if (!dots) { countEl.textContent = `${i + 1} / ${n}${suffix}`; return; }
     countEl.setAttribute("aria-label", `Bild ${i + 1} von ${n}`); const rm = isRM(), v = rm ? i : s, bird = hero && (fx("bird") || $("#detail").classList.contains("kid"));   // 🟡 Figur nur im Kindermodus oder eingeschaltet
     if (hero) { countEl.lastChild.style.display = bird ? "" : "none"; countEl.classList.toggle("klein", !bird); }
@@ -6464,25 +6476,37 @@ $("#lsX").addEventListener("click", () => { state.lsq = ""; $("#lsQ").value = ""
 // ⊞ Galerie als Raster
 var gal = { urls: [] };
 function galThumb(u) { return u.replace(/\/t\/p\/[^/]+\//, "/t/p/w185/"); }
-function galSet(urls) { gal.urls = urls; $("#gGridBtn").hidden = urls.length < 4; galGrid(false); }
+function galSet(urls, txt = null) { gal.urls = urls; gal.txt = txt; $("#gWelt").hidden = true; $("#gGrid").classList.toggle("welt", !!txt); $("#gGridBtn").hidden = urls.length < 4; galGrid(false); }
 function galCur() { const st = $("#gStrip"), n = gal.urls.length; if (n < 2) return 0; const j = Math.round(st.scrollLeft / st.clientWidth); return (j - 1 + n) % n; }
 function galGrid(on) {
   const g = $("#gGrid");
   if (on && gal.urls.length) {
     const cur = galCur();
-    g.innerHTML = gal.urls.map((u, i) => `<img src="${esc(galThumb(u))}" data-gi="${i}" alt="" loading="lazy"${i === cur ? ' class="cur"' : ""}>`).join("");
+    g.innerHTML = gal.txt ? gal.urls.map((u, i) => `<figure data-gi="${i}"><img src="${esc(u.replace(/\/t\/p\/[^/]+\//, "/t/p/w342/"))}" alt="Plakat, ${esc(gal.txt[i])}" loading="lazy"><figcaption>${esc(gal.txt[i])}</figcaption></figure>`).join("") : gal.urls.map((u, i) => `<img src="${esc(galThumb(u))}" data-gi="${i}" alt="" loading="lazy"${i === cur ? ' class="cur"' : ""}>`).join("");
     g.hidden = false; $("#gallery").classList.add("gridon"); $("#gGridBtn").textContent = "▢ Einzeln";
-    $("#gCount").textContent = `${gal.urls.length} Bilder`;
+    $("#gCount").textContent = gal.txt ? `Plakate in ${gal.urls.length} Sprachen` : `${gal.urls.length} Bilder`; if (gal.txt) { g.scrollTop = gal.sy || 0; return; }
     requestAnimationFrame(() => g.querySelector("img.cur")?.scrollIntoView({ block: "center" }));
   } else {
     g.hidden = true; $("#gallery").classList.remove("gridon"); $("#gGridBtn").textContent = "⊞ Alle";
   }
 }
 function galGo(i) {
+  gal.sy = $("#gGrid").scrollTop;
   galGrid(false);
   const st = $("#gStrip"), n = gal.urls.length;
   requestAnimationFrame(() => { st.scrollLeft = (n < 2 ? 0 : i + 1) * st.clientWidth; st.onscroll && st.onscroll(); });
 }
+// 🌍 Plakate aus anderen Ländern: je Sprache das beliebteste. Erst beim Öffnen eines Posters geholt, der Knopf kommt nur bei genug Auswahl
+const PLAK = new Map();
+async function plakWelt(k) {
+  if (PLAK.has(k)) return PLAK.get(k); const [t, id] = k.split(":"), r = await tmdb(`/${t}/${id}/images`, {}), L = {}, d = detailCache.get(k), o = d?.original_language === "cn" ? "zh" : d?.original_language;
+  for (const p of r.posters || []) { const c = p.iso_639_1 === "cn" ? "zh" : p.iso_639_1; if (!c || c === "xx") continue; const w = p.vote_count ? p.vote_average + Math.min(3, p.vote_count / 5) : 0; if (!L[c] || w > L[c].w) L[c] = { w, p: p.file_path, n: p.vote_count || 0 }; }
+  const l = Object.entries(L).map(([c, x]) => ({ c, ...x, t: langName(c) + (c === o ? " · Original" : "") })).sort((a, b) => (b.c === "de") - (a.c === "de") || (b.c === o) - (a.c === o) || b.n - a.n); PLAK.set(k, l); return l;
+}
+function plakKnopf(k) { const run = galRun; plakWelt(k).then(l => { if (run === galRun && $("#gallery").open && detailKey === k && !gal.txt) $("#gWelt").hidden = l.length < 5; }).catch(() => {}); }
+$("#gWelt").addEventListener("click", async () => {
+  const k = detailKey, l = PLAK.get(k); if (!l) return; buzz(6); zoomClose(true); ++galRun; const u = l.map(x => IMG + imgSz("w780") + x.p); gal.sy = 0; galSet(u, l.map(x => x.t)); $("#gStrip").innerHTML = loopStripHTML(u, "", true).replaceAll("data-src=", 'loading="lazy" src='); setupLoop($("#gStrip"), $("#gCount"), u.length, 0); galGrid(true); $("#gCount").textContent = `Plakate in ${l.length} Sprachen`;
+});
 $("#gGridBtn").addEventListener("click", () => galGrid($("#gGrid").hidden));
 $("#gGrid").addEventListener("click", e => { const im = e.target.closest("[data-gi]"); if (im) galGo(Number(im.dataset.gi)); });
 (() => {
@@ -7751,8 +7775,8 @@ function openPosterBig() {
   const d = detailCache.get(detailKey), p = d?.poster_path || itemCache.get(detailKey)?.poster; if (!p) return;
   const strip = $("#gStrip"); strip.onscroll = null; galSet([]);
   strip.innerHTML = `<img src="${IMG}${imgSz("w780")}${esc(p)}" data-i="0" alt="">`;
-  $("#gCount").textContent = "";
-  $("#gallery").showModal(); iris($("#gallery"));
+  $("#gCount").textContent = ""; ++galRun;
+  $("#gallery").showModal(); iris($("#gallery")); plakKnopf(detailKey);
 }
 async function openGallery(start = 0, postersFirst = false, startPath = "") {
   const run = ++galRun; galSet([]);
@@ -7768,7 +7792,7 @@ async function openGallery(start = 0, postersFirst = false, startPath = "") {
     if (startPath) { const j = all.findIndex(u => u.endsWith(startPath)); if (j >= 0) start = j; }
     galSet(all);
     strip.innerHTML = loopStripHTML(all);
-    setupLoop(strip, $("#gCount"), all.length, Math.min(start, all.length - 1));
+    setupLoop(strip, $("#gCount"), all.length, Math.min(start, all.length - 1), ""); plakKnopf(detailKey);
   } catch (e) { $("#gCount").textContent = errorText(e); }
 }
 $("#gClose").addEventListener("click", () => { zoomClose(true); $("#gallery").close(); });
@@ -7904,11 +7928,13 @@ document.addEventListener("keydown", e => {
 });
 
 // ================= Zufall: nur „Wie viel Zeit?“ und 3 Vorschläge =================
+let rndRun = 0;
 async function rollDice(_again) {
-  const status = $("#rndStatus"), out = $("#rndResult");
+  const status = $("#rndStatus"), out = $("#rndResult"), run = ++rndRun;   // nur der letzte Wurf darf anzeigen
   out.classList.add("busy"); status.textContent = "Würfle …";
-  const t = state.opts.rndTime;
-  const RT = { 20: { tv: [12, 30] }, 45: { tv: [31, 65] }, 90: { movie: [60, 90] }, 120: { movie: [60, 120] } };
+  const t = state.opts.rndTime, bis = t === -1 ? rndMin() : 0;
+  if (t === -1 && bis < 15) { out.classList.remove("busy"); out.innerHTML = ""; status.textContent = bis ? "Das ist zu knapp, da passt nichts mehr hinein." : "Diese Uhrzeit ist schon vorbei."; return; }
+  const RT = { "-1": bis < 60 ? { tv: [8, bis] } : state.type === "tv" ? { tv: [20, Math.min(bis, 90)] } : { movie: [Math.max(60, Math.min(120, bis - 60)), bis] }, 20: { tv: [12, 30] }, 45: { tv: [31, 65] }, 90: { movie: [60, 90] }, 120: { movie: [60, 120] } };
   try {
     let specs = discoverSpecs({ "vote_average.gte": 6.5, "vote_count.gte": 50 })
       .map(s => ({ ...s, params: { ...s.params, sort_by: "popularity.desc" } }));
@@ -7934,18 +7960,20 @@ async function rollDice(_again) {
       for (const it of cands.slice(0, 8)) {
         if (picks.length >= 3) break;
         const info = await titleProviders(it.type, it.id).catch(() => null);
-        if (state.opts.showAll || activeOf(info).length) { picks.push({ it, info }); used.add(keyOf(it.type, it.id)); }
+        if (state.opts.showAll || activeOf(info).length) { const min = bis ? await titleDetails(it.type, it.id).then(d => runtimeOf(it.type, d)).catch(() => 0) : 0; if (bis && (!min || min > bis)) continue;   // die Suche kennt manchmal eine kürzere Fassung
+          picks.push({ it, info, min }); used.add(keyOf(it.type, it.id)); }
       }
     }
+    if (run !== rndRun) return;
     if (!picks.length && RND_SHOWN.size && _again !== true) { RND_SHOWN.clear(); return await rollDice(true); }   // Auswahl erschöpft → von vorn
     picks.forEach(p => RND_SHOWN.add(keyOf(p.it.type, p.it.id)));
     out.classList.remove("busy"); const old = fxOn("melt") ? [...out.querySelectorAll(".card .poster")].map(e => (/url\("(.+?)"\)/.exec(getComputedStyle(e).backgroundImage) || [])[1]) : [];
-    out.innerHTML = picks.map(p => cardHTML(p.it, p.info)).join("");
+    out.innerHTML = picks.map(p => cardHTML(p.it, p.info, p.min ? `<div class="rfert">${endAt(p.min).replace(" · ", "")}</div>` : "")).join("");
     if (old.some(Boolean)) [...out.querySelectorAll(".card .poster")].forEach((e, i) => meltIn(e, old[i], i * 130));
     else [...out.children].forEach((c, i) => hopWave([c], 0, 340 + i * 90, [{ transform: `translateY(-26px) rotate(${[-5, 4, -3][i % 3]}deg)`, opacity: 0 }, { transform: `translateY(4px) rotate(${[2, -2, 1][i % 3]}deg)`, opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }]));
     status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
-  } catch (e) { status.textContent = errorText(e); }
-  finally { out.classList.remove("busy"); }
+  } catch (e) { if (run === rndRun) status.textContent = errorText(e); }
+  finally { if (run === rndRun) out.classList.remove("busy"); }
 }
 function renderRndFrom() {
   const inc = [], exc = [];
@@ -7957,20 +7985,31 @@ function renderRndFrom() {
     Dienste: <b>${esc(prov)}</b> · Kategorien: <b>${esc(cats)}</b> · ${esc(typeName(state.type))}${state.opts.fsk != null ? " · " + esc(fskLabel()) : ""}${numActive() ? " · " + esc(numText()) : ""}
     <button class="small" id="rndChange">ändern</button>`;
 }
-function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); }
+function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); rndBisZeig(); }
+// 🕙 Bis wann? Uhrzeit statt Dauer. rndTime = -1, die Uhrzeit steht in opts.rndBis
+let rndBisJetzt = "";
+const bisMin = z => { const m = /^(\d\d):(\d\d)$/.exec(z || ""); if (!m) return 0; const n = new Date(), d = (+m[1] * 60 + +m[2] - n.getHours() * 60 - n.getMinutes() + 1440) % 1440; return d > 720 ? 0 : d; };
+function rndMin() { const t = Number(state.opts.rndTime) || 0; return t === -1 ? bisMin(rndBisJetzt) : t; }
+function rndBisNeu() { const d = new Date(Date.now() + 135 * 60000), z = n => String(n).padStart(2, "0"); d.setMinutes(Math.floor(d.getMinutes() / 15) * 15); return z(d.getHours()) + ":" + z(d.getMinutes()); }
+function rndBisZeig(neu) {
+  const an = state.opts.rndTime === -1; $("#rndBis").hidden = !an; if (!an) return;
+  if (neu) rndBisJetzt = bisMin(state.opts.rndBis) >= 45 ? state.opts.rndBis : rndBisNeu();
+  if ($("#rndBisT").value !== rndBisJetzt) $("#rndBisT").value = rndBisJetzt; const m = rndMin(); $("#rndBisN").textContent = m ? `noch ${uhrTxt(m)}` : "";
+}
+$("#rndBisT").addEventListener("change", e => { if (!e.target.value) return; rndBisJetzt = state.opts.rndBis = e.target.value; saveOpts(); rndBisZeig(); uhr(); rollDice(); });
 function openDecide() { $('#decideDlg [data-dec="col"]').hidden = state.opts.expColq === false; $('#decideDlg [data-dec="feel"]').hidden = state.opts.expFeel === false; $('#decideDlg [data-dec="strm"]').hidden = state.opts.expStrm === false; $('#decideDlg [data-dec="alch"]').hidden = state.opts.expAlch === false;
   const d = $("#decideDlg"), b = $("#btnRandom").getBoundingClientRect(), l = [...d.querySelectorAll("[data-dec]:not([hidden])")]; d.classList.remove("zu"); d.classList.toggle("fan", fx("fan")); d.style.setProperty("--top", (b.height && b.bottom > 0 && b.bottom < 200 ? b.bottom + 4 : 56) + "px"); l.forEach((x, i) => { x.style.setProperty("--n", i); x.style.setProperty("--m", l.length); }); d.querySelectorAll(".dg").forEach(g => { const v = g.querySelectorAll("[data-dec]:not([hidden])"); g.style.setProperty("--k", v.length); if (v[0]) g.style.setProperty("--n", l.indexOf(v[0])); }); d.showModal(); d.querySelector(".dlg").scrollTop = 0; }
 $("#btnRandom").addEventListener("click", openDecide);
 const RND_SHOWN = new Set();   // 4.15: schon gezeigte Würfel-Titel (bis das Fenster neu geöffnet wird) – keine Wiederholung
 function openRandom() {
-  RND_SHOWN.clear();
+  RND_SHOWN.clear(); rndBisZeig(true);
   renderRndTime(); uhr(true); renderRndFrom(); $("#rndResult").innerHTML = ""; $("#rndStatus").textContent = "";
   $("#rndDlg").showModal();
   if (getKey()) rollDice();
 }
 $("#rndTime").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  state.opts.rndTime = Number(b.dataset.t); saveOpts(); renderRndTime(); uhr(); rollDice();
+  state.opts.rndTime = Number(b.dataset.t); saveOpts(); rndBisZeig(true); renderRndTime(); uhr(); rollDice();
 });
 $("#rndGo").addEventListener("click", () => rollDice());
 $("#rndFrom").addEventListener("click", e => {
@@ -9669,7 +9708,33 @@ function aboKarte(x) {
   return `<div class="aboz${zu ? " zu" : ""}" data-abi="${x.i}"><div class="aboh">${x.l ? `<img src="${IMG}${imgSz("w92")}${esc(x.l)}" alt="">` : "<i></i>"}<span><b>${esc(x.n)}${x.p ? ` <span class="note">· Probezeit</span>` : ""}</b><small>${aboZeit(x)}</small></span><button class="small" data-aba="edit" aria-label="${auf ? "Fertig" : "Bearbeiten"}">${auf ? "Fertig" : "✎"}</button></div>
     ${auf ? `<div class="abof"><label>Von<input type="date" data-abf="von" value="${x.von || ""}"></label><label>Bis (leer = läuft)<input type="date" data-abf="bis" value="${x.bis || ""}"></label><label class="voll">Notiz<input type="text" maxlength="200" data-abf="o" placeholder="z. B. Preis, Angebot, warum gekündigt" value="${esc(x.o || "")}"></label><label class="tog voll"><input type="checkbox" data-abf="p"${x.p ? " checked" : ""}> Probezeit <span class="note">(erinnert zwei Tage vor dem Ende)</span></label><button class="small" data-aba="weg">🗑 Eintrag löschen</button></div>` : `
     ${n ? `<div class="abop">${T.slice(0, n > 7 ? 6 : 7).map(t => `<button data-abk="${keyOf(t.type, t.id)}" title="${esc(t.title)}">${t.poster ? `<img src="${IMG}${imgSz("w92")}${esc(t.poster)}" alt="${esc(t.title)}" loading="lazy">` : esc(t.title.slice(0, 8))}</button>`).join("")}${n > 7 ? `<em>+${n - 6}</em>` : ""}</div>` : ""}${x.o ? `<p>„${esc(x.o)}“</p>` : ""}
-    <div class="abow"><span>${n ? `${n} dort geschaut · gelohnt?` : "Gelohnt?"}</span>${[[1, "👍", "Ja"], [2, "😐", "Geht so"], [3, "👎", "Nein"]].map(([v, ic, t]) => `<button class="small${x.w === v ? " on" : ""}" aria-pressed="${x.w === v}" aria-label="Gelohnt? ${t}" title="${t}" data-abw="${v}">${ic}</button>`).join("")}</div>`}</div>`;
+    <div class="abow"><span>${n ? `${n} dort geschaut · gelohnt?` : "Gelohnt?"}</span>${[[1, "👍", "Ja"], [2, "😐", "Geht so"], [3, "👎", "Nein"]].map(([v, ic, t]) => `<button class="small${x.w === v ? " on" : ""}" aria-pressed="${x.w === v}" aria-label="Gelohnt? ${t}" title="${t}" data-abw="${v}">${ic}</button>`).join("")}</div>${zu || x.von > today() ? "" : `<button class="small abes" data-abe aria-expanded="${aboUi.s === x.i}">${x.bis ? `Reicht die Zeit? Noch ${plural(tageZw(today(), x.bis), "Tag", "Tage")}` : "Was will ich hier noch schauen?"}<i>${aboUi.s === x.i ? "▴" : "▾"}</i></button>${aboUi.s === x.i ? `<div class="abeb">${aboUi.sh || '<p class="note">Schaut nach …</p>'}</div>` : ""}`}`}</div>`;
+}
+// 🏁 Abo-Endspurt: Gemerktes und Angefangenes, das bei den eigenen Diensten nur hier läuft, gegen die Zeit bis zum Aboende gerechnet
+async function aboEndDaten(x) {
+  const offen = new Map(); for (const [k, w] of Object.entries(watch)) if (!seen[k]) offen.set(k, w); for (const [k, q] of Object.entries(progress)) if (q.type === "tv" && !q.ruht && !seen[k]) offen.set(k, q); for (const [k] of offen) if (progress[k]?.ruht) offen.delete(k);
+  const meine = new Set(selectedGroups().map(g => g.key).filter(k => k !== x.k)), nur = [], fehlt = []; let auch = 0;
+  await pool([...offen], 6, async ([k, w]) => {
+    const [t, id] = k.split(":"), inf = providerCache.get(k) || await titleProviders(t, Number(id)).catch(() => null); if (!inf) { fehlt.push(k); return; } const da = gkeys(inf.ids); if (!da.includes(x.k)) return; if (da.some(g => meine.has(g))) { auch++; return; }
+    const d = await titleDetails(t, Number(id)).catch(() => null); if (!d) { fehlt.push(k); return; } const m = await runtimeOf(t, d).catch(() => 0);
+    if (t === "movie") { if (!d.release_date || d.release_date > today()) return; nur.push({ k, w, a: 1, min: m || 110, ca: !m, txt: "" }); return; }
+    const st = progressStats(k, d), n = st.aired - st.watched; if (!st.next || n < 1) return; nur.push({ k, w, a: st.watched ? 0 : 2, min: n * (m || 40), ca: !m, txt: `${st.watched ? "noch " : ""}${plural(n, "Folge", "Folgen")} · ` });
+  });
+  return { nur: nur.sort((a, b) => a.a - b.a || a.min - b.min), auch, fehlt: fehlt.length };
+}
+function aboEndHTML(x, D) {
+  const h = state.opts.aboTempo || 2, sum = D.nur.reduce((a, t) => a + t.min, 0), tg = x.bis ? tageZw(today(), x.bis) : 0, hat = tg * h * 60; let frei = hat;
+  const auch = [D.auch && `${plural(D.auch, "weiterer Titel läuft", "weitere Titel laufen")} auch bei deinen anderen Diensten.`, D.fehlt && `${plural(D.fehlt, "Titel ließ", "Titel ließen")} sich gerade nicht prüfen.`].filter(Boolean).join(" ");
+  if (!D.nur.length) return `<p>Hier ist nichts offen, was du nur bei ${esc(x.n)} bekommst.${D.auch || D.fehlt ? "" : " Gemerktes und Angefangenes zählt."}</p>${auch ? `<p class="note">${auch}</p>` : ""}`;
+  for (const t of D.nur) { t.ok = !tg || t.min <= frei; if (tg && t.ok) frei -= t.min; } const ok = D.nur.filter(t => t.ok), n = D.nur.length, dauer = Math.ceil(sum / h / 60);
+  const satz = !tg ? `Bei ${h} Std. am Tag bist du in etwa <b>${plural(dauer, "Tag", "Tagen")}</b> durch.` : ok.length === n ? `<b>Das schaffst du:</b> etwa ${durTxt(sum)}, Zeit hast du für ${durTxt(hat)}.` : ok.length ? `<b>${ok.length} von ${n}</b> schaffst du noch bis ${x.bis === today() ? "heute Abend" : fmtDate(x.bis)}.` : `Dafür reicht die Zeit bis ${x.bis === today() ? "heute Abend" : fmtDate(x.bis)} nicht mehr.`;
+  return `<p>${satz}</p><div class="abet"><span>Std. am Tag</span>${[1, 2, 3, 5].map(v => `<button class="small${v === h ? " on" : ""}" aria-pressed="${v === h}" data-abh="${v}" aria-label="${v} Stunden am Tag">${v}</button>`).join("")}</div>
+    ${D.nur.slice(0, 30).map(t => { const it = t.w; return `<button class="abel${t.ok ? "" : " nein"}" data-abk="${esc(t.k)}">${it.poster ? `<img src="${IMG}${imgSz("w92")}${esc(it.poster)}" alt="" loading="lazy">` : "<i></i>"}<span><b>${esc(it.title || "?")}</b><small>${t.txt}≈\u00a0${durTxt(t.min)}${t.ca ? " (geschätzt)" : ""}</small></span>${tg ? `<em>${t.ok ? "passt" : "zu lang"}</em>` : ""}</button>`; }).join("")}${n > 30 ? `<p class="note">und ${n - 30} weitere</p>` : ""}
+    <p class="note">Gemerktes und Angefangenes, das von deinen Diensten nur ${esc(x.n)} hat. ${auch}</p>${tg ? "" : `<button class="small" data-aba="edit">Ende eintragen</button>`}`;
+}
+async function aboEndAuf(x) {
+  if (aboUi.s === x.i) { aboUi.s = ""; aboMal(); return; } const run = aboUi.sr = Date.now(); aboUi.s = x.i; aboUi.sh = ""; aboMal(); const D = await aboEndDaten(x); if (aboUi.sr !== run || aboUi.s !== x.i) return;
+  aboUi.sd = D; aboUi.sh = aboEndHTML(x, D); const b = $(`[data-abi="${x.i}"] .abeb`); if (b) b.innerHTML = aboUi.sh;
 }
 function aboMal() {
   $$("#aboDlg [data-abv]").forEach(b => b.classList.toggle("on", b.dataset.abv === aboUi.v)); if (aboUi.v === "w") return lzMal(); const L = aboLade(), H = today(), sort = (a, b) => (b.von || b.ab).localeCompare(a.von || a.ab), auf = L.filter(aboOffen).sort(sort), zu = L.filter(x => !aboOffen(x)).sort((a, b) => b.bis.localeCompare(a.bis)), da = new Set(auf.map(x => x.k));
@@ -9677,11 +9742,12 @@ function aboMal() {
     ${auf.map(aboKarte).join("")}${zu.length ? `<h3>Früher</h3>${zu.map(aboKarte).join("")}` : ""}${!L.length ? leerHTML("fernb", "Noch kein Bezahldienst ausgewählt.", ["dienste", "Dienste wählen"]) : ""}
     <div class="btnrow"><select id="aboNeu" aria-label="Dienst nachtragen"><option value="">+ früheren Dienst nachtragen</option>${state.groups.filter(aboZahlt).map(g => `<option value="${esc(g.key)}">${esc(g.name)}</option>`).join("")}</select><button class="small" data-kuend>✂ Dienst kündigen</button></div>`;
 }
-function aboAuf(v = "t") { aboSync(true); aboUi.v = v; aboUi.e = ""; raiseDlg($("#aboDlg")); aboMal(); $("#aboDlg").scrollTop = 0; const run = aboUi.run = Date.now(); if (v === "t") aboTitel(run).then(() => { if (aboUi.run === run && $("#aboDlg").open && aboUi.v === "t" && !aboUi.e) aboMal(); }); }
+function aboAuf(v = "t") { aboSync(true); aboUi.v = v; aboUi.e = ""; aboUi.s = ""; raiseDlg($("#aboDlg")); aboMal(); $("#aboDlg").scrollTop = 0; const run = aboUi.run = Date.now(); if (v === "t") aboTitel(run).then(() => { if (aboUi.run === run && $("#aboDlg").open && aboUi.v === "t" && !aboUi.e) aboMal(); }); }
 $("#aboDlg").addEventListener("click", async e => {
   const q = s => e.target.closest(s), v = q("[data-abv]"), t = q("[data-abk]"), f = q("[data-lzf]"); if (v) { buzz(6); if (v.dataset.abv === "t") aboAuf(); else { aboUi.v = "w"; aboMal(); } return; } if (f) { aboUi.f = f.dataset.lzf; buzz(6); lzMal(); return; }
   if (t) { const [a, id] = t.dataset.abk.split(":"); openDetail(a, Number(id)); return; }
-  const x = aboLade().find(x => x.i === q("[data-abi]")?.dataset.abi); if (!x) return; const w = q("[data-abw]"), a = q("[data-aba]")?.dataset.aba;
+  const x = aboLade().find(x => x.i === q("[data-abi]")?.dataset.abi); if (!x) return; const w = q("[data-abw]"), a = q("[data-aba]")?.dataset.aba, hh = q("[data-abh]");
+  if (q("[data-abe]")) { buzz(6); aboEndAuf(x); return; } if (hh) { state.opts.aboTempo = +hh.dataset.abh; saveOpts(); buzz(6); aboUi.sh = aboEndHTML(x, aboUi.sd); $(`[data-abi="${x.i}"] .abeb`).innerHTML = aboUi.sh; return; }
   if (w) { x.w = x.w === +w.dataset.abw ? 0 : +w.dataset.abw; buzz(8); aboSave(); aboMal(); }
   if (a === "edit") { const zu = aboUi.e === x.i; aboUi.e = zu ? "" : x.i; zu ? aboAuf() : aboMal(); }
   if (a === "weg" && await askDel({ title: `Eintrag „${x.n}“ löschen?`, what: `Der Eintrag „${x.n}“`, n: 1, has: plUnd([aboZeit(x), x.o && "eine Notiz", x.w && "deine Bewertung"]), stays: "Gesehenes und deine Dienste bleiben, wie sie sind.", ok: "Eintrag löschen" })) { const L = aboLade(); L.splice(L.indexOf(x), 1); if (x.a && aboOffen(x)) { x.von = ""; x.bis = ""; x.ab = today(); delete x.o; delete x.w; delete x.t; delete x.p; delete x.hb; L.push(x); } aboSave(); aboUi.e = ""; aboMal(); }
@@ -17060,7 +17126,7 @@ function uhrHTML(m, kid, t) {
 }
 const uhrTxt = m => { m = Math.round(m); return m < .5 ? "egal" : m < 60 ? `${m} Min.` : `${Math.floor(m / 60)} Std.${m % 60 ? " " + m % 60 + " Min." : ""}`; };
 function uhr(ruhig) {
-  const b = $("#rndUhr"); if (!b) return; b.hidden = !fx("uhr"); if (b.hidden) return; const z = Number(state.opts.rndTime) || 0, kid = LAB.uhr.k && (kidHere() || labSel("uhr") === "suess");
+  const b = $("#rndUhr"); if (!b) return; b.hidden = !fx("uhr"); if (b.hidden) return; const z = rndMin(), kid = LAB.uhr.k && (kidHere() || labSel("uhr") === "suess");
   const mal = () => { b.innerHTML = `${uhrHTML(Math.max(0, UHR.m), kid)}<small>${uhrTxt(Math.max(0, UHR.m))}</small>`; }; b.setAttribute("aria-label", z ? uhrTxt(z) : "Zeit egal");
   cancelAnimationFrame(UHR.raf); if (ruhig || isRM()) { UHR.m = z; UHR.v = 0; mal(); return; } let l = 0;
   UHR.raf = requestAnimationFrame(function f(t) { const dt = Math.min(.03, (t - (l || t - 16)) / 1000); l = t; UHR.v += ((z - UHR.m) * 90 - UHR.v * 15) * dt; UHR.m += UHR.v * dt; const go = Math.abs(z - UHR.m) > .2 || Math.abs(UHR.v) > 1; if (!go) { UHR.m = z; UHR.v = 0; } mal(); if (go && $("#rndDlg").open) UHR.raf = requestAnimationFrame(f); });
@@ -17787,7 +17853,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.73": ["👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
+  "4.73": ["🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder",
+           "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
            "🎬 Kalender: vergangene Tage zeigen das Poster von dem, was du geschaut hast",
            "👁 „Geschaut?“ Kommst du vom Streamingdienst zurück, fragt die App einmal. Abschaltbar in ⚙ → Titel-Fenster",
@@ -18879,7 +18946,7 @@ function allAtGlanceHTML() {
       R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore"),
       R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col"))}
     ${G("🎲 Zufall &amp; Ausprobieren",
-      R("🎲 Zufall", "🎲 oben", "rnd"),
+      R("🎲 Zufall", "🎲 oben. Nach Dauer oder „bis …“ mit Uhrzeit", "rnd"),
       R("⚔️ Film-Duell", "🎲 oben. Zu wenig gemerkt? ✨ füllt mit Vorschlägen auf", "duel"),
       R("🍿 Filmabend", "🎲 oben", "night"),
       R("🎡 Filmabend-Rad", "🎲 oben. Auch hier füllt ✨ auf. Haken „selbst drehen“: mit dem Finger Schwung geben", "wheel"),
@@ -18954,6 +19021,8 @@ function allAtGlanceHTML() {
       R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Hinweise"),
       R("✂ Dienst kündigen", "Links zu den Kündigungsseiten deiner Dienste", "kuend"),
       R("📔 Abo-Tagebuch", "⚙ → Meine Dienste oder Statistik. Schreibt mit, welchen Dienst du wann hattest, was du in der Zeit dort geschaut hast und ob es sich gelohnt hat. Auch Probewochen", "abo"),
+      R("🏁 Abo-Endspurt", "im Abo-Tagebuch beim Dienst: was du nur dort bekommst und ob die Zeit bis zum Aboende reicht", "abo"),
+      R("🌍 Plakate aus anderen Ländern", "im Titel-Fenster Poster oder Banner antippen → Andere Länder"),
       R("📼 Wann lief was?", "im Abo-Tagebuch: gemerkte und angefangene Titel, seit wann und bis wann sie wo liefen. Mit eigenem Schlüssel für „Läuft bald aus“", "lz"),
       R("🏖 Urlaubsmodus", "⚙ → 📺 Dienste &amp; Inhalte → Reiseland wählen", "url"))}
     ${G("🎨 Aussehen",
