@@ -102,6 +102,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 🏷 Was kommt darin vor? | Im Titel-Fenster unter Inhalt aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden. Lange drücken = mit ★ merken, alle gemerkten stehen unter 🔍 |
 | 📋 Nutzerlisten merken | In „Was kommt darin vor?“ bei „Listen von Nutzern“ eine Liste lange drücken = ★. Übersicht: Merkliste → 📋 Nutzerlisten. Antippen öffnet die Liste, ★ nimmt sie wieder weg |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
+| 📌 Erinnerungswand | 🎲 → Gefühls-Haufen → Erinnerungswand. Lange auf ein Titelbild drücken → „Zu meinen Erinnerungen“. Antippen: eigene Worte, anderes Bild. Ist die Wand lang: kurz halten, dann ziehen |
 | 📊 Kosten und Kinokasse · Vom Kino nach Hause | Im Titel-Fenster unter „Mehr“. Der Strich im Balken markiert das 2,5-Fache der Kosten, ab dort hat sich ein Film im Kino meist gelohnt |
 | 📺 Wer ist wann dabei? | Im Titel-Fenster einer Serie: Raster Person × Staffel mit Folgenzahl. Oben „Immer dabei“, darunter wer kommt und geht. Name = Person, Feld = Zahlen |
 | 🌍 Andere Länder | Poster oder Banner im Titel-Fenster antippen, dann „Andere Länder“: das Plakat in anderen Sprachen (ab fünf Sprachen) |
