@@ -9,8 +9,8 @@
     ["Omas geheimes Labor", "🧪", "#5a2d82", "#5ad28c", 2025, [35, 10751, 878], 91, 6, 7.2, [337], "Zwei Geschwister finden im Keller ihrer Großmutter eine Maschine, die Gemüse sprechen lässt.", ["grandmother", "scientist"]],
     ["Die Sternenbäckerin", "🥐", "#f0b35a", "#c8506e", 2021, [14, 10751], 95, 6, 7.9, [337, 350], "In ihrer Backstube gehen Wünsche auf, wenn man sie lange genug ruhen lässt.", ["bakery", "magic"]],
     ["Kaffee um Mitternacht", "☕", "#3c2415", "#d28c46", 2023, [10749, 35], 103, 6, 7.0, [9, 8], "Er arbeitet nachts, sie frühmorgens. Sie teilen sich eine Tasse und schreiben sich Zettel.", ["cafe", "letter"]],
-    ["Protokoll Null", "🛰", "#04101c", "#28b4c8", 2025, [878, 28, 53], 128, 12, 7.8, [350, 9], "Ein Satellit sendet Befehle, die erst in zehn Jahren geschrieben werden.", ["space", "artificial intelligence"]],
-    ["Der Garten der Uhren", "🕰", "#1e4632", "#dcbe64", 2019, [14, 12], 117, 12, 8.3, [8], "Hinter dem Tor wachsen Uhren an Bäumen. Wer eine pflückt, gewinnt einen Tag und verliert einen anderen.", ["time travel", "garden"]],
+    ["Protokoll Null", "🛰️", "#04101c", "#28b4c8", 2025, [878, 28, 53], 128, 12, 7.8, [350, 9], "Ein Satellit sendet Befehle, die erst in zehn Jahren geschrieben werden.", ["space", "artificial intelligence"]],
+    ["Der Garten der Uhren", "🕰️", "#1e4632", "#dcbe64", 2019, [14, 12], 117, 12, 8.3, [8], "Hinter dem Tor wachsen Uhren an Bäumen. Wer eine pflückt, gewinnt einen Tag und verliert einen anderen.", ["time travel", "garden"]],
     ["Räuber mit Höhenangst", "🎈", "#e65a46", "#fac85a", 2020, [35, 80], 89, 6, 6.9, [9], "Der perfekte Coup hat nur einen Haken: Der Tresor steht im 40. Stock.", ["heist"]],
     ["Stille Wasser", "🌊", "#0a2832", "#3c9696", 2018, [27, 9648], 101, 16, 7.1, [8, 30], "Der See gibt jeden Sommer etwas zurück. In diesem Jahr ist es eine Tür.", ["lake", "ghost"]],
     ["Drei Schritte bis zum Mond", "🌙", "#14143c", "#b4b4e6", 2017, [18, 36], 124, 6, 8.0, [350], "Die Geschichte einer Näherin, die 1967 einen Raumanzug rettet und dafür nie einen Dank bekam.", ["moon", "sewing"]],
@@ -18,7 +18,7 @@
     ["Der Klang von Rost", "🎸", "#50281e", "#dc6432", 2016, [10402, 18], 106, 12, 7.5, [30], "Eine Band aus der Autowerkstatt baut ihre Instrumente aus Schrott und spielt sich ins Freie.", ["band", "music"]],
     ["Mission Marmelade", "🍓", "#c82d46", "#ffb4a0", 2024, [16, 35, 10751], 79, 0, 7.3, [337, 8], "Drei Ameisen, ein Frühstückstisch und ein Glas, das jemand offen gelassen hat.", ["ant", "food"]],
     ["Kodewort Kolibri", "🐦", "#0f3c32", "#3cdc8c", 2021, [28, 53], 119, 16, 7.0, [9], "Eine Vogelkundlerin wird mit einer Agentin verwechselt. Dummerweise ist sie die bessere von beiden.", ["spy", "bird"]],
-    ["Papierflieger", "🛩", "#64a0dc", "#f0f0dc", 2015, [18, 10751], 97, 0, 7.8, [9, 350], "Ein Junge schickt Briefe aus dem Fenster. Eines Tages kommt einer zurück.", ["friendship", "letter"]],
+    ["Papierflieger", "🛩️", "#64a0dc", "#f0f0dc", 2015, [18, 10751], 97, 0, 7.8, [9, 350], "Ein Junge schickt Briefe aus dem Fenster. Eines Tages kommt einer zurück.", ["friendship", "letter"]],
     ["Das Hotel am Ende der Karte", "🏨", "#5a1e3c", "#e6a050", 2020, [35, 9648], 100, 6, 7.6, [8], "Jeder Gast reist einen Tag früher ab, als er gekommen ist.", ["hotel"]],
     ["Neon über Nippon", "🏮", "#28053c", "#ff468c", 2023, [28, 80], 113, 16, 7.2, [283], "Ein Nudelkoch, ein gestohlenes Motorrad und eine Nacht, die nicht enden will.", ["tokyo", "motorcycle"]],
     ["Die Schildkröte und der Blitz", "🐢", "#2d6e3c", "#fae15a", 2018, [16, 12, 10751], 88, 0, 7.5, [337], "Die langsamste Schildkröte der Insel wird vom Blitz getroffen und kann nicht mehr bremsen.", ["turtle", "race"]],
@@ -28,8 +28,8 @@
   ];
   // Serien: statt Minuten stehen hier die Folgen je Staffel, dazu Tage bis zur nächsten Folge (0 = beendet)
   const S = [
-    ["Morgen in Marisol", "🏝", "#0f6e82", "#ffc878", 2021, [18, 9648], [8, 8, 6], 12, 8.4, [8], "Auf der Insel Marisol wissen alle schon heute, was morgen geschieht. Bis jemand Neues ankommt.", ["island", "time loop"], 3],
-    ["Die Wetterwarte", "⛈", "#1e2d46", "#82a0c8", 2022, [35, 18], [10, 10], 6, 8.0, [9], "Drei Meteorologen, ein Berg und kein Handyempfang.", ["mountain"], 0],
+    ["Morgen in Marisol", "🏝️", "#0f6e82", "#ffc878", 2021, [18, 9648], [8, 8, 6], 12, 8.4, [8], "Auf der Insel Marisol wissen alle schon heute, was morgen geschieht. Bis jemand Neues ankommt.", ["island", "time loop"], 3],
+    ["Die Wetterwarte", "⛈️", "#1e2d46", "#82a0c8", 2022, [35, 18], [10, 10], 6, 8.0, [9], "Drei Meteorologen, ein Berg und kein Handyempfang.", ["mountain"], 0],
     ["Kommissarin Krähe", "🐦‍⬛", "#191923", "#c8a03c", 2019, [80, 9648], [6, 6, 6, 6], 12, 7.9, [30, 9], "Sie löst Fälle mit Hilfe einer Krähe. Ihr Kollege glaubt ihr kein Wort.", ["detective", "murder"], 10],
     ["Station Aurora", "🚀", "#0a0a28", "#64dcb4", 2023, [10765, 18], [9, 9], 12, 8.6, [350], "Die Raumstation hat sechs Besatzungsmitglieder und sieben Betten, die jeden Morgen warm sind.", ["space station"], 17],
     ["Pfotenpost", "🐾", "#e68c32", "#ffe6aa", 2020, [16, 10762, 10751], [20, 20], 0, 7.4, [337], "Hund, Katze und Hamster tragen die Post aus. Meistens kommt sie sogar an.", ["dog", "cat"], 0],
@@ -108,7 +108,7 @@
   }
   // Nichts verlässt das Gerät: TMDB beantwortet die Beispiel-Welt, alle anderen fremden Adressen bekommen eine leere Antwort
   const echt = window.fetch.bind(window), J = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json" } });
-  // 🕰 Zeitstrahl der Beispiel-Welt: in welchem Jahr die erfundenen Titel spielen
+  // 🕰️ Zeitstrahl der Beispiel-Welt: in welchem Jahr die erfundenen Titel spielen
   const ZEIT = [1924, 2023, 1934, 1986, 1890, 2008, 2140, 1780, 1975, 1954, 1967, 1912, 1978, 2024, 1962, 1949, 1926, 2090, 1860, 1871, 1994, 2021, 1931, 1998, 1888, 2210, 1983, 1957, 1650, 2019, 2017, 1903], Z10 = [...new Set(ZEIT.map(y => Math.floor(y / 10) * 10))];
   const zeit = () => ({ q: "erfunden", p: Z10.map(z => [z, z + 9, z + "er"]), t: T.map((t, i) => [t.type === "tv" ? 1 : 0, t.id, Z10.indexOf(Math.floor(ZEIT[i] / 10) * 10), t.x[0], 50 - i]) });
   window.fetch = async (u, o) => { const a = new URL(u?.url || u, location.href); if (a.origin === location.origin && a.pathname.endsWith("/daten/zeitstrahl.json")) return J(zeit()); if (a.origin === location.origin) return echt(u, o); if (a.hostname === "api.themoviedb.org") { const r = antwort(a.pathname.replace(/^\/3/, ""), a.searchParams); return r ? J(r) : J({ status_message: "Beispiel-Welt: unbekannt" }, 404); } return J({ results: a.hostname.includes("wikidata") ? { bindings: [] } : [], docs: [], data: null }); };

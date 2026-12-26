@@ -6,7 +6,7 @@ const { start, check, finish, OUT } = require('./lib');
     await p.evaluate(() => { state.opts.careerSrc = 'imdb'; saveOpts(); openDetail('movie', 550); });
     await p.waitForFunction(() => /🍅/.test(document.querySelector('#dRatings')?.textContent || ''), null, { timeout: 30000 });
     check('Titel-Fenster: keine umrandete Quelle', await p.evaluate(() => !document.querySelector('#dRatings .rpref, #dRatings [data-rsrc]')));
-    check('Reihenfolge TMDB, IMDb, 🍅', await p.evaluate(() => /TMDB.*IMDb.*🍅/s.test(document.querySelector('#dRatings').textContent)));
+    check('Reihenfolge 🍅, TMDB, IMDb', await p.evaluate(() => /🍅.*TMDB.*IMDb/s.test(document.querySelector('#dRatings').textContent)));
     await p.evaluate(() => document.querySelector('#dRatings span').click());
     check('Antippen ändert die Karriere-Quelle nicht', await p.evaluate(() => state.opts.careerSrc === 'imdb' && crSrc() === 'imdb'));
     await p.screenshot({ path: OUT + '/rsrc.png' });

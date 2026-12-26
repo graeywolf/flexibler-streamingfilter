@@ -29,7 +29,7 @@ Du filterst, merkst dir Titel und hakst Folgen ab. Kostenlos, ohne Anmeldung bei
 <p>
   <img src="bilder/readme/was-schauen.webp" width="31%" alt="Drei Vorschläge für höchstens 90 Minuten">
   <img src="bilder/readme/sammelkarten.webp" width="31%" alt="Sammelkarten mit goldenem und schillerndem Rand">
-  <img src="bilder/readme/statistik.webp" width="31%" alt="Statistik mit Geschmacks-Radar">
+  <img src="bilder/readme/statistik.webp" width="31%" alt="Eigene Statistik: Titel, Stunden, Sterne und die letzten 30 Tage">
 </p>
 
 ## So fängst du an
@@ -54,11 +54,11 @@ Du filterst, merkst dir Titel und hakst Folgen ab. Kostenlos, ohne Anmeldung bei
 
 Mehr dazu in der **[Anleitung](ANLEITUNG.md)**. In der App erklärt ⓘ die Symbole und Funktionen. Langes Drücken auf einen Knopf zeigt, was er tut.
 
-## 💬 Feedback geben
+## Feedback geben
 
-Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
+Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
 
-<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „💬 Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
+<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
 
 ## Deine Daten
 

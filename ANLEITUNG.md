@@ -34,9 +34,9 @@ Kurz: Er ist wie ein **Bibliotheksausweis** für die Film-Datenbank TMDB.
 
 ### Feedback geben
 
-Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
+Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
 
-<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „💬 Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
+<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
 
 ---
 
@@ -49,7 +49,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 👣 „Wie viele Schritte?“ (zwei Personen, Titel oder 🌍 Filmwelten), 🌞 Sonnensystem, 🧵 Entdeckungspfad |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 🎬 Kalender (Filmklappe, auch im Titel-Fenster zum Eintragen), Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
-| **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste |
+| **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste. „Tarife“ zeigt Preis, Bild, Geräte, Werbung und Download des Dienstes (auch: Dienst in der Leiste lange drücken) |
 | **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, Dein Geschmack (auch als Netz), 🌍 Filmwelt, Bewertungen |
 
 ---
@@ -96,6 +96,11 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | ⏳ Läuft bald aus | Braucht einen kostenlosen Schlüssel (⚙ → 🔑 Zugänge, etwa 2 Minuten). Danach zeigt die Merkliste, was deine Dienste bald verlässt, und 🔔 meldet es |
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
+| ♀ Frauen am Werk | Neben den Bewertungen eines Films: Haben Frauen Regie geführt, das Drehbuch geschrieben oder eine der beiden Hauptrollen? Antippen zeigt, wer. Abschaltbar in ⚙ |
+| Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Titel und Rolle |
+| Tafel | Bei Filmreihen im Reiter „Reihe“: je Teil Bewertung, Länge, Einnahmen und Kosten, blauer Rand = gesehen. Oben steht, wie lange alles am Stück dauert. Unten umschaltbar auf die Bergtour |
+| Bilder zur Reihe | Plakate der ganzen Filmreihe stehen beim Polaroid und bei den Sammelkarten (🖼) mit zur Auswahl |
+| Muster fühlen | ⚙ → Vibration: Gemerkt, Gesehen, Gelöscht und mehr vibrieren verschieden. Dort kannst du jedes Muster ausprobieren |
 | 📖 Nach dem Buch … | Im Titel-Fenster unter Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
 | 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter Inhalt und Mehr |
@@ -111,6 +116,8 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 👤 → 🃏 | Im Reiter Personen nochmal auf 👤 tippen: deine Sammelkarten. Jede Hauptrolle aus gesehenen Titeln wird eine Karte; antippen = groß, nochmal = umdrehen. Bronze/Silber/Gold nach gemeinsam gesehenen Titeln, ✨ Holo bei kompletter Serie oder Filmreihe. Filmreihen ergeben eine Karte pro Figur für die ganze Reihe. 🔍 sucht nach Figur, Person oder Titel; Namen antippen klappt eine Gruppe zu |
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
 | 🏆 Erfolge & Raum | Dritte Seite im Reiter 👤/🃏/🏆 (nochmal antippen schaltet weiter): 25 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt, er ist auch selbst unterwegs). Beide Lampen antippen schaltet sie, die Gelenklampe lässt sich ziehen. Die Pflanze wächst mit neu gesehenen Titeln. Wetter wählbar. Zeigt der Fernseher deine Merkliste, öffnet Gedrückthalten den Titel. Fernseher und Bildschirm antippen schaltet um (je rund 50 Programme), darunter gibt es beide in groß, das Fenster zeigt die Tageszeit, nachts mit funkelnden Sternen und Sternschnuppen (antippen schickt sofort eine) |
+| 🧸 Spielzeugkiste im Raum | Kiste antippen: 24 Spielsachen, jedes führt in seinen Bereich. Lieblinge auf Fensterbank, Rechner oder Schreibtisch stellen: freien Platz antippen, dann das Spielzeug. Nochmal antippen legt es zurück. Einmachglas = Gefühls-Haufen, Polaroids = Erinnerungswand |
+| 🪑 Inventar unter dem Raum | Kleiner oder großer Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen. Der Knopf unten rechts im Raum geht näher heran: Schreibtisch und Fenster, Regal oder Fernseher |
 | 🖥 Computer im Raum | Antippen schaltet um. Irgendwann streikt er, dann hilft nur die Tastatur daneben. Steht dein Begleiter staunend davor: antippen holt den Bildschirm groß heran. Alles nur Spielerei, deine Daten bleiben unberührt |
 | 🌴 Pflanze im Raum | Wächst mit jedem Titel, den du nach dem Einpflanzen als gesehen einträgst (Datum egal, fünf Folgen zählen wie einer), in elf Stufen bis zum Urwald. Lange drücken: Stufe wählen, normal weiterwachsen lassen, neu einpflanzen |
 | 🐾 Begleiter läuft | Kommt ab und zu durchs Bild, von Haus aus einmal am Tag. Wie oft oder nie: ⚙ → 🎨 oder unter dem Raum |

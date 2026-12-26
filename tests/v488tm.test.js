@@ -1,0 +1,15 @@
+// TMDB-Zusätze im Titel-Fenster: Schriftzug, Werbespruch, FSK-Gründe, Sprachen, Text zur Reihe
+const { start, check, finish, OUT } = require('./lib');
+(async () => {
+  const { browser, page: p, errors } = await start({}), ev = (f, a) => p.evaluate(f, a); p.setDefaultTimeout(30000); await p.setViewportSize({ width: 360, height: 800 });
+  await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close()));
+  const auf = async (t, id) => { await ev(([t, id]) => openDetail(t, id), [t, id]); await p.waitForFunction(k => detailKey === k && detailCache.get(k) && document.querySelector('#dTitel'), t + ':' + id); await p.waitForTimeout(2200); };
+  await auf('movie', 603); const a = await ev(() => ({ lg: document.querySelector('#dTitel').classList.contains('lg'), w: document.querySelector('#dTitel img')?.getBoundingClientRect().width, t: document.querySelector('#dTitel').textContent, tag: document.querySelector('.tagl')?.textContent, breit: document.querySelector('#detailBody').scrollWidth <= document.querySelector('#detailBody').clientWidth + 1 }));
+  check('Matrix: Schriftzug, Titel bleibt als Text', a.lg && a.w > 40 && a.w <= 211 && /Matrix/.test(a.t), JSON.stringify(a)); check('Werbespruch in Anführungszeichen', /^„[^„“]+“$/.test(a.tag || ''), a.tag); check('nichts ragt heraus', a.breit); await p.screenshot({ path: OUT + '/tm-1.png' });
+  await auf('movie', 1003596); const b = await ev(() => [document.querySelector('.fskw')?.dataset.help, mxInner(detailKey)]); check('FSK mit Gründen auf Deutsch', /^FSK.\d+ wegen: /.test(b[0] || '') && /Gewalt|Bedrohung/.test(b[0]) && /Warum FSK/.test(b[1]), b[0]); await p.screenshot({ path: OUT + '/tm-2.png' }); await p.click('.fskw'); check('Antippen nennt die Gründe', await p.waitForFunction(() => [...document.querySelectorAll('*')].some(x => !x.children.length && /wegen: /.test(x.textContent)), null, { timeout: 4000 }).then(() => true, () => false));
+  const c = await ev(() => [sprL({ spoken_languages: [{ iso_639_1: 'en' }, { iso_639_1: 'ko' }, { iso_639_1: 'xx' }, { iso_639_1: 'cn' }] }), fskGrund('movie', { release_dates: { results: [{ iso_3166_1: 'DE', release_dates: [{ descriptors: ['Violence', 'Quark'] }] }] } }), logoWahl({ logos: [['/e.png', 'en']] }, { title: 'A', original_title: 'B' }), logoWahl({ logos: [['/e.png', 'en'], ['/d.png', 'de']] }, { title: 'A', original_title: 'B' })]);
+  check('Sprachen auf Deutsch, ohne Leeres', c[0].join() === 'Englisch,Koreanisch,Kantonesisch', c[0].join()); check('Unbekannte Gründe bleiben weg', c[1].join() === 'Gewalt'); check('Englischer Schriftzug nur bei gleichem Titel', c[2] === '' && c[3] === '/d.png');
+  await auf('movie', 120); await p.screenshot({ path: OUT + '/tm-3.png' }); await auf('tv', 1396); await p.screenshot({ path: OUT + '/tm-4.png' });
+  await ev(() => { state.opts.titelLogo = false; }); await auf('movie', 603); check('Schriftzug abschaltbar', await ev(() => !document.querySelector('#dTitel img') && document.querySelector('#dTitel .tx').getBoundingClientRect().width > 20));
+  await browser.close(); finish(errors);
+})().catch(e => { console.error(e.message); process.exit(1); });

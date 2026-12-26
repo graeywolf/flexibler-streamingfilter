@@ -5,6 +5,44 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.74 – Buchreihen, Tarife und ein Raum zum Einrichten
+- **📋 Listen von Nutzern:** eigener Bereich mit Pfeil zum Auf- und Zuklappen, jede Liste ist als Knopf erkennbar.
+- **🛋 Raum aus der Nähe:** Das Regal zeigt auf Wunsch Filmhüllen der eigenen Lieblinge (4 und 5 Sterne) mit echten Postern, Antippen öffnet den Titel. Der Fernseher spielt Trailer aus der Merkliste.
+- Tarife: Netflix, WOW und Apple TV direkt beim Anbieter geprüft, laufende Angebote ergänzt. Der Steckbrief sagt, woher die Angaben stammen.
+- Titel-Fenster: Bewertungen in zwei Zeilen (oben 🍅, TMDB, IMDb und Metacritic, darunter Frauen am Werk, Bechdel, Abspann und Preise), Erklärzeile unter dem Trailer entfernt.
+- **📚 Buchreihen und Mangas:** Alle Bände mit Cover zum Durchwischen (Open Library, deutsch, wenn vorhanden), antippen macht sie groß. Fehlt ein Cover, steht der Band als gezeichnetes Buch da.
+- **💶 Tarife je Dienst:** Preis je Tarif als Balken, Bildqualität, Geräte gleichzeitig, Werbung, Download blau, Teilen, frühere Aktion. Im Abo-Check „Tarife“ oder Dienst in der Leiste lange drücken. Daten von Hand in `daten/tarife.json` mit Quelle und Stand. Unsichere Angaben fehlen, nach 90 Tagen steht „Kann veraltet sein“ dabei.
+- **🔎 Stöbern:** Herkunftsland und „nur fertig erzählte Serien“ unter ★, im Kino-Reiter neu zum Leihen und Kaufen.
+- **🛋 Raum:** Heranfahren jetzt auch an Regal und Fernseher.
+- **📡 Ohne Netz:** Gemerkte und gesehene Titel zeigen, was auf dem Handy liegt. Kommt das Netz zurück, lädt das Fenster nach.
+- **Behoben (fremde Prüfung):** gemerkte Filter und Suche in Worten kennen Land und „fertig erzählt“, beides gilt auch bei „nur gesehene“ und Merkmalen, Würfel mit Land, Titel-Universum bei sehr vielen Titeln, Zurück aus der Spielzeugkiste, Verlustfilme in der Tafel, unlesbare dunkle Schriftzüge.
+- **📺 Staffeln im Vergleich:** Säule je Staffel, beste gelb. Staffel antippen zeigt den Text. Regie und Drehbuch je Folge in Heatmap, Kurve und „Was bisher geschah“.
+- **👤 Personen:** Alter, Todestag und andere Namen.
+- **✒ Titel-Fenster:** echter Schriftzug statt Titel (abschaltbar), Werbespruch, Gründe für die FSK, gesprochene Sprachen unter „Mehr“, Text zur Filmreihe.
+- **🎬 Genre-Animationen:** Lasso (Western, im Wechsel mit der Saloontür), Dia-Abend (Doku) und Puzzle (Mystery), je mit Linie unter der Filterleiste.
+- **🎞 Zeichen beim Film:** Szene nach dem Abspann (grau, wenn keine eingetragen ist) und wahre Geschichte. Abschaltbar in ⚙.
+- **📺 Abo-Check:** Dienstauswahl mit Suche und Logos. HBO Max und andere bekannte Dienste stehen oben, vorher schnitt die Liste nach 45 Diensten ab. Im Optimierer holt + jeden Dienst dazu.
+- **🔔 Glocke** wird beim Klingeln kurz gelb. **🖼 Lieblingsbild** im Raum hängt höher und vor der Pflanze.
+- **⚡ Tempo:** Die Posterwand sortiert und zoomt auch mit vielen Titeln fast sofort. Filmfäden öffnen ab dem zweiten Mal ohne Wartezeit.
+- **📡 Ohne Netz:** Die App sagt klarer, was trotzdem geht. Das Titel-Universum verliert dabei keine Verbindungen mehr.
+- **🧸 Spielzeugkiste im Raum:** 24 Spielsachen, jedes führt in seinen Bereich. Lieblinge kommen auf Fensterbank, Rechner oder Schreibtisch.
+- **🛋 Inventar unter dem Raum:** großer oder kleiner Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen.
+- **🫙 Einmachglas** mit deinen Titelbildern (Gefühls-Haufen) und **Polaroids** über dem Fenster (Erinnerungswand).
+- **🔍 Näher heran:** Der Knopf unten rechts fährt an Schreibtisch und Fenster.
+- **🎭 Drei neue Genre-Animationen:** Drama (jemand malt eine Sonne auf die beschlagene Scheibe), Familie (das Titelbild wird zum Papierflieger) und Animation (erst Bleistift, dann Farbe).
+- **👋 Leichterer Einstieg für Neue:** Willkommen ohne Scrollen, mit Weg zur Anleitung. Auf dem iPhone steht, was zuerst kommt.
+- **🔑 Schlüssel eintragen verzeiht mehr:** Mitkopiertes fällt weg, der große Knopf unten prüft direkt, und bei einem Fehler steht da, was hilft.
+- ⓘ Symbole erklärt Reiter und Farbstreifen.
+- **Behoben:** Auf dem Knopf „Abo-Tagebuch“ stand Programmtext, und langes Drücken brach auf Knöpfen mit gezeichneten Zeichen ab.
+- **♀ Frauen am Werk:** Neben den Bewertungen zeigen drei Punkte, ob Regie, Drehbuch und Hauptrolle von einer Frau kommen. Voll heißt ja, Ring heißt nein, gestrichelt heißt nicht eingetragen. Antippen nennt die Namen. Abschaltbar in ⚙ beim Titel-Fenster.
+- **🏙 Lebenswerk:** Im Personen-Fenster stehen alle Titel als Häuserzeile nach Jahren, in Farben für Genres oder Rollen. Was du gesehen hast, leuchtet.
+- **🖼 Bilder zur Filmreihe:** im Reiter „Reihe“ und zur Auswahl für Sammelkarten und Polaroids.
+- **📚 Filmreihe als Tafel** (umschaltbar auf Bergtour): Bewertung, Länge, Kosten und Einnahmen aller Teile, dazu, wie viele Stunden dir noch fehlen.
+- **🗺 Entdeckungspfad:** Namen überdecken sich nicht mehr.
+- **✏ Zeichen statt Emojis:** auch in Hauptleiste, Listen, Personen, Sammelkarten und Studios.
+- **📳 Vibration mit Bedeutung:** Gemerkt, Gesehen, Serie geschafft, neuer Erfolg, Rückgängig, Gelöscht und „Nichts gefunden“ haben je ein eigenes Muster. In ⚙ unter „Muster fühlen“ lassen sie sich einzeln ausprobieren.
+- **🧵 Staffel-Fäden ohne Verraten:** Bei einer angefangenen Serie enden die Fäden bei der Staffel, in der du gerade bist. „Rest zeigen“ holt die übrigen dazu.
+
 ## v4.73 – Nachtlauf: Staffel-Fäden, Gefühls-Haufen im Wald, Schatzkarte
 - **🧵 Staffel-Fäden:** Lange Serien Staffel für Staffel, z. B. Navy CIS oder Doctor Who. Jede Person ist ein Faden, je dicker, desto mehr Folgen. Man sieht sofort, wer wann kommt und geht. Unter „Wann dabei?“ und Filmfäden → Beispiele.
 - **🫙 Gefühls-Haufen im Wald:** Gläser, Deckel und Schnur wirken echt, Efeu und Farne sind matt und natürlich gezeichnet. Vier Gläser hängen vorn, weitere kleiner und dunkler dahinter, alle antippbar. Unten lässt sich auf ein altes Holzregal umschalten.

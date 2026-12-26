@@ -1,0 +1,17 @@
+// Filmreihe als Tafel, Bilder zur ganzen Reihe (Banner, Polaroid, Sammelkarte)
+const { start, check, finish, OUT } = require('./lib');
+(async () => {
+  const { browser, page: p, errors } = await start({}), ev = (f, a) => p.evaluate(f, a); p.setDefaultTimeout(30000); await p.setViewportSize({ width: 360, height: 800 });
+  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); for (const [i, t] of [[671, 'HP1'], [672, 'HP2'], [673, 'HP3']]) seen['movie:' + i] = { type: 'movie', id: i, title: t, seenAt: 1 }; });
+  const auf = async id => { await ev(m => { openDetail('movie', m); dTabAn = { k: 'movie:' + m, t: 'r' }; }, id); await p.waitForSelector('#zdReihe .zdt', { timeout: 40000 }); await p.waitForTimeout(500); };
+  await auf(671); let r = await ev(() => ({ n: document.querySelectorAll('.zdt button').length, ges: document.querySelectorAll('.zdt .ges').length, top: document.querySelectorAll('.zdt b.top').length, breit: document.querySelector('#zdReihe').scrollWidth <= document.querySelector('#zdReihe').clientWidth + 1, t: document.querySelector('.zdt').textContent, bild: !!document.querySelector('.rbild img') }));
+  check('Tafel ist Standard: 8 Teile, 3 gesehen, bester gelb', r.n >= 8 && r.ges === 3 && r.top >= 1 && r.breit && /Min\./.test(r.t) && /Mrd|Mio/.test(r.t) && !/NaN|undefined/.test(r.t), JSON.stringify(r).slice(0, 200)); check('Bild zur Reihe oben', r.bild);
+  await p.locator('#collBox').screenshot({ path: OUT + '/rh-tafel.png' });
+  await p.click('.zdt [data-zdo="movie:675"]'); await p.waitForFunction(() => detailKey === 'movie:675'); check('Zeile öffnet den Teil', true); await auf(671);
+  await p.click('[data-zdstil]'); check('Umschalten auf Bergtour', await ev(() => !!document.querySelector('#zdReihe svg.zdv') && !document.querySelector('.zdt') && state.opts.zdStil === 'berg')); await p.click('[data-zdstil]'); check('und zurück', await ev(() => !!document.querySelector('.zdt')));
+  await auf(646); check('Lange Reihe: erst 8 Teile', await ev(() => document.querySelectorAll('.zdt button').length === 8)); await p.locator('#collBox').screenshot({ path: OUT + '/rh-bond.png' }); await p.click('[data-zdalle]'); check('Alle Teile zeigen', await ev(() => document.querySelectorAll('.zdt button').length === zdTeile.length && zdTeile.length > 20));
+  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); erin['movie:671'] = { type: 'movie', id: 671, title: 'HP1', img: '', x: .2, y: .2 }; polAuf('movie:671'); }); await p.waitForFunction(() => !document.querySelector('#polR').hidden); const vor = await ev(() => document.querySelectorAll('#polR .polt').length); await p.locator('#polR .polt').first().click();
+  check('Polaroid: eigener Abschnitt, Bild wird übernommen', vor > 4 && await ev(() => REIHB.get(1241).p.concat(REIHB.get(1241).b).includes(erin['movie:671'].img) && !!document.querySelector('#polR .on')), String(vor)); await p.waitForTimeout(700); await p.screenshot({ path: OUT + '/rh-polaroid.png' });
+  const c = await ev(() => { cardIdx['movie:671'] = { ...(cardIdx['movie:671'] || {}), coll: 1241 }; const l = cardCands({ k: 'movie:671', id: 'x', pid: 1, e: { t: 'HP1' }, img: '/a.jpg' }); return [l.length, l.filter(x => x.r).length, l.findIndex(x => x.r) >= l.filter(x => !x.r).length]; }); check('Sammelkarte: Bilder der Reihe am Ende der Auswahl', c[1] > 4 && c[2], c.join());
+  await browser.close(); finish(errors);
+})().catch(e => { console.error(e.message); process.exit(1); });
