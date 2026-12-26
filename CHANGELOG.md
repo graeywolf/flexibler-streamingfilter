@@ -6,6 +6,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.73 – Nachtlauf (in der Beta)
+- **🧵 Staffel-Fäden:** Lange Serien Staffel für Staffel, z. B. Navy CIS oder Doctor Who. Jede Person ist ein Faden, je dicker, desto mehr Folgen. Man sieht sofort, wer wann kommt und geht. Unter „Wann dabei?“ und Filmfäden → Beispiele.
 - **🫙 Gefühls-Haufen im Wald:** Gläser, Deckel und Schnur wirken echt, Efeu und Farne sind matt und natürlich gezeichnet. Vier Gläser hängen vorn, weitere kleiner und dunkler dahinter, alle antippbar. Unten lässt sich auf ein altes Holzregal umschalten.
 - **📌 Erinnerungswand:** Bilder rasten beim Schieben leicht aneinander ein. Abgenommenes landet mit deinen Worten auf einem Stapel unten links (auch hinziehen geht) und lässt sich wieder aufhängen. Gelöscht wird nur dort, mit Nachfrage.
 - **🎲 Was schau ich heute?** Die Uhr lässt sich drehen und antippen, in Schritten von 5 Minuten mit leichtem Vibrieren. Unter jedem Titel steht die Laufzeit, bei „bis …“ das Ende. Zu lange Titel kommen jetzt auch bei den festen Zeiten nicht mehr.

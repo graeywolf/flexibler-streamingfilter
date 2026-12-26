@@ -51,6 +51,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Übersichtlich-Modus (Standard aus): Was neu in eine Umschaltleiste kommt, braucht einen zweiten erreichbaren Ort.
 - **Jede neue Funktion** kommt in ⓘ → „Alles auf einen Blick“ (`allAtGlanceHTML`, bei Bedarf `GO_FN`).
 - **Löschen von Eigenem** immer über `askDel()` (Warnung mit Inhalt, dann gedrückt halten), nie `confirm()`. Einzelne Titel stattdessen mit ↶ in der Meldung.
+- **Zahlen sichtbar machen** (Lieblingsstil des Besitzers, 26.12.2026): Vorbilder sind „Hinter der Kamera“ (`teamBild`: ein geteilter Balken, wenige ruhige Farben, darunter die Legende mit Zahlen) und die Kosten an der Kinokasse (`geldBild`: Grün und Rot sagen das Ergebnis ohne Text). Man soll alles auf einen Blick sehen. Diese Vorgabe jedem Gestalter-Agenten mitgeben.
 - Zahlen-Filter folgen dem Muster ≥ ab / ≤ bis / = genau.
 
 ## Branches & Kanäle
@@ -114,6 +115,10 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Nachts testen:** Tests mit leerem Anfang dürfen nicht an der Uhrzeit hängen (Erfolg „Nachteule“).
 - Jede Frage am Morgen mit Bild und Vorauswahl. Mehr als acht sind in Ordnung, wenn sie im Artefakt schnell zu beantworten sind.
 - **Beta erst, wenn alle betroffenen Tests fertig und grün sind.** Jeder Testlauf schreibt in einen eigenen Ordner.
+- **Vor dem Gesamttest ist Schluss mit Änderungen** (Lauf 2, 26.12.2026: eine späte Korrektur kostete einen zweiten ganzen Durchgang). Späte Funde sammeln, dann einmal testen. Gesichert wird erst, wenn die betroffenen Prüfungen grün sind.
+- **Kritiker brauchen Bewegung:** Bei Animationen ein Video oder eine Bildfolge geben, nicht ein Standbild.
+- **Reparaturen vor den Entwürfen in alle Klone holen,** sonst zeigen Entwurfsbilder alte Fehler.
+- **Ändert sich ein Aussehen,** gleich in `tests/` nach den alten Klassen und Zahlen suchen. Neue Tippflächen mit `elementFromPoint` prüfen: Am 26.12.2026 lagen vier sichtbare Gläser unter einem unsichtbaren Rahmen.
 - Nach jedem Lauf kurz sagen, was gut und was schlecht lief, und neue Erkenntnisse hier ergänzen.
 - Gegen das Wochenlimit hilft der Wecker nicht.
 

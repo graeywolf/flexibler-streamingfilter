@@ -19,7 +19,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 261 | in Beta (26.12.2026) | 🫙 **Gefühls-Haufen:** Gläser verschieden groß und in die Tiefe gestaffelt, etwa vier vorne. Echtere Gläser, Deckel, Bretter und Pflanzen, Stämme mit Efeu. Regal als zweite Fassung wählbar | Test grün, in der Beta sichtbar |
 | 262 | in Beta (26.12.2026) | 📌 **Erinnerungswand:** leichtes Einrasten, Abgenommenes kommt auf einen Stapel statt weg | Test grün, in der Beta sichtbar |
 | 263 | in Beta (26.12.2026) | 🎲 **Was schau ich heute?** Bei Schnellwahl und Uhr steht die Laufzeit in Minuten am Titel, bei „bis …“ weiter das Ende | Test grün, in der Beta sichtbar |
-| 264 | bereit, als Nächstes nach 251–263 | 🧵 **Filmfäden je Staffel** (Freigabe 26.12.2026) | Entwurf zeigen, Test grün |
+| 264 | in Beta (26.12.2026) | 🧵 **Staffel-Fäden:** lange Serie von oben nach unten, jede Person eine Bahn, Gesicht = kommt dazu, Spitze = geht. Einstieg: „Wann dabei?“ und Filmfäden → Beispiele/Suche | `tests/v487.test.js` |
 | 265 | verworfen (26.12.2026) | Lieblinge und Rückblick in der Statistik einzeln ausblenden: bleibt, wie es ist | – |
 | 266 | nur notiert | 🎨 **Gestaltung, die ihm sehr gefällt:** Kosten an der Kinokasse und der geteilte Balken „Hinter der Kamera“: ein Balken, wenige Farben, sofort lesbar. Vorbild für neue Zahlen-Ansichten | – |
 | 267 | nur notiert | 🔎 Auflisten, was TMDB für „Mehr“ im Titel-Fenster noch hergibt | Liste im Chat |
