@@ -1,0 +1,16 @@
+const { start, check, finish } = require('./lib.js');   // Kartenrückseite antippbar, Karten nach „doch nicht gesehen“
+(async () => {
+  const { browser, page: p, errors } = await start({ omdb: false }), ev = (f, a) => p.evaluate(f, a), w = t => p.waitForTimeout(t);
+  // Kartenrückseite: „Bekannt für“ antippen. Nicht gesehen → Karten sind wieder weg, auch aus der Packung
+  await ev(async () => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); for (const k of Object.keys(seen)) delete seen[k]; cardKnown = []; packQ = []; seen['movie:27205'] = { ...record(norm(await titleDetails('movie', 27205), 'movie')), rating: 5, seenAt: Date.now() }; saveSeen(); });
+  await p.waitForFunction(() => cardList().some(c => c.k === 'movie:27205') && packQ.length, null, { timeout: 20000 }).catch(async () => console.log(await ev(() => JSON.stringify([Object.keys(seen), cardList().length, packQ.length, cardKnown?.length, cardBusy, cardSources().length])))); const da = await ev(() => [cardList().length, packCards().length]);
+  await ev(() => { const c = cardList(); c.forEach(x => { if (cardVar[x.pid]) cardVar[x.pid].kf = [['Alt', 1999]]; }); cardShown = c; openCard(0); $('#cFlip').classList.add('back'); }); await p.waitForSelector('#cardDlg .ckf[data-ck]', { timeout: 30000 }); await w(900);
+  const vor = await ev(() => [...document.querySelectorAll('#cardDlg .ckf[data-ck]')].map(x => x.textContent)), ziel = await ev(() => { const b = [...document.querySelectorAll('#cardDlg .ckf[data-ck]')].find(x => !/^[✓★]/.test(x.textContent)); b.scrollIntoView({ block: 'center', behavior: 'instant' }); return b.dataset.ck; }); await w(500);
+  await p.locator('#cardDlg').screenshot({ path: __dirname + '/out/v492karte.png' }); await p.locator(`#cardDlg .ckf[data-ck="${ziel}"]`).click(); await p.waitForFunction(k => detailKey === k && $('#detail').open, ziel);
+  await ev(async k => { const [t, id] = k.split(':'); watch[k] = { ...record(norm(await titleDetails(t, +id), t)), added: Date.now() }; saveWatch(); }, ziel); await ev(() => $('#detail .dback').click()); await w(900);
+  check('„Bekannt für“ führt zum Titel, zurück liegt die Karte mit ★ da', vor.length === 3 && await ev(k => topDialog()?.id === 'cardDlg' && $('#cFlip').classList.contains('back') && /^★/.test($(`#cardDlg .ckf[data-ck="${k}"]`).textContent), ziel), vor.join(' | '));
+  check('Aktiv seit zählt nur echte Rollen', await ev(() => { const y = cardVar[6193]?.y0; return y >= 1975 && y < 1995; }), String(await ev(() => cardVar[6193]?.y0)));
+  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); delete seen['movie:27205']; saveSeen(); }); await p.waitForFunction(() => !cardKnown.length, null, { timeout: 20000 }).catch(() => {});
+  check('Doch nicht gesehen: Karten verschwinden wieder', da[0] > 1 && da[1] > 1 && await ev(() => cardList().length === 0 && packCards().length === 0 && cardKnown.length === 0), da.join());
+  await browser.close(); finish(errors);
+})().catch(e => { console.error(e); process.exit(1); });

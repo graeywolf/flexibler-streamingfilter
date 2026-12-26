@@ -5,6 +5,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## In Arbeit (4.76)
+- Lebenswerk: Pfeile neben „Rollen“ gehen Titel für Titel durch die Häuser (im Haus von unten nach oben). Ein gesehener, angetippter Titel ist jetzt auch umrandet.
+- Staffeln im Vergleich: Balken beginnen fest bei 5 (bei schwächeren Staffeln tiefer) statt knapp unter der schlechtesten, dazu eine Erklärung hinter ⓘ.
+- Fenster, die hinter einem anderen noch offen lagen (z. B. Universum → Titel daraus → wieder Universum), öffneten sich unsichtbar. Behoben für alle Fenster.
+- Frauen am Werk: Die Erklärung zeigt die drei Punkte untereinander mit Beschriftung und Namen statt eines Fließtexts.
+- Kartenrückseite: „Bekannt für“ führt mit einem Tipp zum Titel, davor ✓ (gesehen) oder ★ (gemerkt). „Aktiv seit“ nimmt das Jahr des ersten eigenen Auftritts, nicht den Start der Serie.
+- Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
+- Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.
+
 ## v4.75 – Kartenpackungen als Editionen, Leseecke, Bücher und Mate
 - Kartenpackungen als Editionen: Bild ohne Schrift, Schriftzug und Genre-Druck (Krimi, Western, Horror, Fantasy, Komödie, Thriller, Drama, Romantik, Science-Fiction, Action, Familie, Doku, Geschichte), gemischte Packungen als Plakatwand. Holo-Folie nur, wenn eine Holo-Karte drin ist, und dann bei etwa jeder vierten.
 - Maskottchen-Packung mit neun Platzhalterkarten, verdient durch Zeit im Raum. Kartenstapel auf dem Teppich führt zur Sammlung.
