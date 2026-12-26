@@ -1498,7 +1498,6 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .eaact { margin: 14px 0 6px; } .eaact button { flex: 1 1 auto; } .eanote { margin: 0 0 14px; line-height: 1.5; } .eanote a, #eaAnl { color: var(--accent); }
   @media (max-width: 400px) { .eaact { flex-wrap: nowrap; gap: 6px; } .eaact button { padding-inline: 8px; font-size: 14px; white-space: nowrap; } }
   .eaios { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 14px; line-height: 1.45; }
-  .eahin { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
   .nokey .keyfehlt { display: inline-block; white-space: nowrap; } #keyMsg.bad { display: block; margin: 8px 0 0; }
   /* Raum einrichten (rm): Tauschmöbel, Spielzeugkiste, Lieblingssachen, Glas, Polaroids, Näherkommen */
   .rmrahmen { position: relative; max-width: 620px; margin: 0 auto; border-radius: 16px; overflow: hidden; } .rmrahmen .room { transform-origin: 0 0; transition: transform .95s cubic-bezier(.55, .05, .25, 1); } .rmrahmen.nah .room { transform: var(--nah); } .rmnahw { position: absolute; right: 2%; bottom: calc(2% + 48px); z-index: 5; display: grid; gap: 6px; } .rmnahw[hidden] { display: none; } .rmnahw button { min-height: 40px; padding: 6px 13px; border-radius: 20px; border: 1px solid #ffffff40; background: #14111fe0; color: #fff; font-size: 14px; }
@@ -1545,6 +1544,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .brw { --bw: 116px; margin: 6px 0 12px; } .brw.gross { --bw: 212px; } .brs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px calc(50% - var(--bw) / 2) 12px; scrollbar-width: none; } .brs::-webkit-scrollbar { display: none; }
   .brb { flex: 0 0 var(--bw); width: var(--bw); aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 6px; position: relative; overflow: hidden; scroll-snap-align: center; background: linear-gradient(90deg, #0004 0 5%, #fff2 5% 7%, transparent 7%), color-mix(in srgb, var(--accent) 30%, #232833); box-shadow: 0 6px 16px #0007; opacity: .5; transform: scale(.88); transition: transform .25s, opacity .25s; display: grid; place-content: center; justify-items: center; gap: 4px; color: #fff; } .brb.an { opacity: 1; transform: none; } .brb b { font-size: 30px; line-height: 1; } .brb small { font-size: 12px; line-height: 1.25; padding: 0 10px 0 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .brb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .rm .brb { transition: none; }
   .brt { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; text-align: center; } .brt button { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 26px; color: var(--accent); } .brt button:disabled { opacity: .25; } .brt span { display: block; font-size: 14px; } .brt small { display: block; color: var(--muted); }
+  .detail .ratings { row-gap: 0; } .detail .ratings .rbr { flex: 0 0 100%; height: 5px; } .ratings u { text-decoration: none; } .detail .ratings.eng { column-gap: 4px; } .detail .ratings.eng > span { padding-inline: 5px; } .ratings.eng u { display: none; } .ratings.eng .zei:has(u) i { display: none; }
+  .detail .ratings.eng2 { column-gap: 3px; } .detail .ratings.eng2 > span { padding-inline: 3px; font-size: 12.5px; } .detail .ratings.eng2 .rb { font-size: 10px; padding: 0 3px; margin-right: 2px; } .detail .ratings.eng2 .faw { gap: 3px; } .detail .ratings.eng3 .zei.offen { display: none; } .detail .ratings > span { height: 26px; box-sizing: border-box; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -6098,8 +6099,8 @@ function renderDetail(type, d, prov) {
         <div class="info">
           <h2 id="dTitel"${lgp ? ` class="lg"` : ""} data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${lgp ? logoImg2(lgp) : ""}<span class="tx">${esc(title)}</span> <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, fsk && fskG.length ? `<span class="fskw" data-act="fskw" data-help="${esc(fsk)} wegen: ${fskG.join(", ")}">${esc(fsk)}</span>` : esc(fsk), deStart(type, d)].filter(Boolean).join(" · ")}</div>
-          <div class="ratings${getOmdb() ? " two" : ""}" id="dRatings">
-            <span data-help="TMDB ★ ${d.vote_average ? dez(d.vote_average) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? dez(d.vote_average) : "–"}</span>${(() => {
+          <div class="ratings${getOmdb() || type === "movie" && mxOn("zei") ? " two" : ""}" id="dRatings">
+            <span data-help="TMDB ★ ${d.vote_average ? dez(d.vote_average) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? dez(d.vote_average) : "–"}</span>${(() => {   // Reihenfolge und Zeilen: ratOrd
               const im = d.external_ids?.imdb_id || d.imdb_id; if (!getOmdb() || !im) return "";
               if (omdbCache.has(im)) return omdbParts(omdbCache.get(im));
               return localStorage.getItem("sb_omdblimit") === utcDay() ? "" : `<span class="rsk omdbp"></span><span class="rsk omdbp"></span><span class="rsk omdbp"></span>`;
@@ -6116,7 +6117,6 @@ function renderDetail(type, d, prov) {
         ${state.opts.shareBtn ? `<button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>` : ""}
         ${trailerBtn}
       </div>
-      ${eaHin(type)}
       ${up ? `<div class="upcoming">${esc(up)}<span id="dUhr"></span></div>` : ""}
       ${geldOben(type, d)}
       ${ampBox(k)}
@@ -6216,9 +6216,9 @@ const shortNum = n => { n = Number(String(n || 0).replace(/[^\d]/g, "")); return
 function omdbParts(o) {
   const r = name => o.Ratings?.find(x => x.Source === name)?.Value, parts = [];
   if (o.imdbRating && o.imdbRating !== "N/A") parts.push(`<span class="omdbp" data-help="IMDb ★ ${dez(o.imdbRating)} von ${esc(String(o.imdbVotes || "").replace(/,/g, "."))} Stimmen"><b class="rb imdb">IMDb</b>${dez(o.imdbRating)}</span>`);
-  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
+  if (r("Rotten Tomatoes")) parts.push(`<span class="omdbp" data-r="rt" data-help="Rotten Tomatoes: ${esc(r("Rotten Tomatoes"))} der Kritiken sind positiv">🍅 ${esc(r("Rotten Tomatoes"))}</span>`);
   if (r("Metacritic")) { const m = parseInt(r("Metacritic"), 10); parts.push(`<span class="omdbp mcp" data-help="Metacritic: ${m} von 100 Punkten im Schnitt der Kritiken">${`<b class="rb mc ${m >= 61 ? "g" : m >= 40 ? "y" : "r"}">${m}</b>`}</span>`); }
-  if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(`<span class="omdbp" title="${esc(o.Awards)}" data-help="${esc(awardsDE(o.Awards))}">🏆 ${esc(awardsDE(o.Awards).split(" · ")[0])}</span>`);
+  if (o.Awards && o.Awards !== "N/A" && /win|won|nomin/i.test(o.Awards)) parts.push(((a, i) => `<span class="omdbp rpreis" data-help="${esc(a)}" aria-label="${esc(a)}">🏆 ${i[1] ? esc(i[1]) : ""}<u>${esc(i[2])}</u></span>`)(awardsDE(o.Awards), awardsDE(o.Awards).split(" · ")[0].match(/^(\d*)(.*)$/)));
   return parts.join("");
 }
 function awardsDE(a) {
@@ -7898,7 +7898,6 @@ function animIc(act, cls) {
   i.addEventListener("animationend", () => i.classList.remove(cls), { once: true });
 }
 // 👋 Solange noch kaum etwas eingetragen ist: eine Zeile sagt, was Auge und Stern tun
-const eaHin = type => Object.keys(watch).length + Object.keys(seen).length < 3 ? `<div class="eahin"><span>${eyeHTML(0)} gesehen</span><span>☆ merken</span>${type === "tv" ? "<span>Folgen abhaken: „Staffeln“</span>" : ""}</div>` : "";
 // Nur Knöpfe & eigene Bewertung neu zeichnen – Trailer, Listen, Reihe & Beschreibung bleiben, wie sie sind
 function refreshActs(k) {
   const box = $("#detailBody .dacts"); if (!box || detailKey !== k) return;
@@ -13466,26 +13465,34 @@ function fawDaten(d) {
 function fawPaint(k) {
   const box = $("#dRatings"); box.querySelector(".faw")?.remove(); if (!k.startsWith("movie:") || !mxOn("faw")) return; const r = MX.get(k)?.faw; if (!r) return;
   const n = r.filter(x => x.ja).length, t = `Frauen am Werk: ${n} von 3. ${r.map(x => `${x.n} ${x.ja ? "✓ " + x.wer.join(", ") : x.ja === false ? "✗" : "~ nicht eingetragen"}`).join(" · ")}. Hauptrolle = eine der beiden zuerst Genannten.`;
-  const h = `<span class="faw" data-act="faw" data-help="${esc(t)}" aria-label="${esc(t)}">${zi("venus")}${r.map(x => `<i class="${x.ja ? "ja" : x.ja === false ? "nein" : "offen"}"></i>`).join("")}</span>`, b = box.querySelector(".bech"), aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
-  b ? b.insertAdjacentHTML("afterend", h) : aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
+  const h = `<span class="faw" data-act="faw" data-help="${esc(t)}" aria-label="${esc(t)}">${zi("venus")}${r.map(x => `<i class="${x.ja ? "ja" : x.ja === false ? "nein" : "offen"}"></i>`).join("")}</span>`;
+  box.insertAdjacentHTML("beforeend", h);
 }
 // Zeichen aus den TMDB-Stichwörtern: Szene nach dem Abspann (nur Filme, ohne Eintrag grau) und wahre Geschichte (nur, wenn eingetragen)
 function zeiPaint(k) {
   const box = $("#dRatings"), d = detailCache.get(k); box.querySelectorAll(".zei").forEach(x => x.remove()); if (!d || !mxOn("zei")) return;
-  const w = kwList(d).map(x => x.name.toLowerCase()), nach = w.includes("aftercreditsstinger"), im = w.includes("duringcreditsstinger"), wahr = w.some(x => /^based on (a )?true (story|crime|events)/.test(x)), aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
-  const z = (c, i, m, t) => `<span class="zei ${c}" data-act="zei" data-help="${esc(t)}" aria-label="${esc(t)}">${zi(i)}<i>${m}</i></span>`;
+  const w = kwList(d).map(x => x.name.toLowerCase()), nach = w.includes("aftercreditsstinger"), im = w.includes("duringcreditsstinger"), wahr = w.some(x => /^based on (a )?true (story|crime|events)/.test(x));
+  const z = (c, i, m, t) => `<span class="zei ${c}" data-act="zei" data-help="${esc(t)}" aria-label="${esc(t)}">${zi(i)}<i>${m === "wahr" ? "<u>wahr</u>" : m}</i></span>`;
   const h = (k.startsWith("movie:") ? nach || im ? z("ja", "abspann", "✓", nach && im ? "Sitzen bleiben: Es gibt eine Szene im Abspann und eine ganz am Ende." : nach ? "Sitzen bleiben: Nach dem Abspann kommt noch eine Szene." : "Sitzen bleiben: Während des Abspanns kommt noch eine Szene. Ganz am Ende ist keine eingetragen.") : z("offen", "abspann", "–", "Szene nach dem Abspann: Bei TMDB ist keine eingetragen. Ganz sicher ist das nicht.") : "") + (wahr ? z("ja", "echt", "wahr", "Beruht auf einer wahren Geschichte.") : "");
-  if (h) aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
+  if (h) box.insertAdjacentHTML("beforeend", h);
+}
+// Zwei Zeilen: oben alle Bewertungsdienste (🍅, TMDB, IMDb, Metacritic), darunter der Rest. Wird es eng, fallen erst Wörter weg, dann Ränder
+const RAT_O = [".rsk", "[data-r=rt]", ":has(> .tmdb)", ":has(> .imdb)", ".mcp"], RAT_U = [".faw", ".bech", ".zei", ".rpreis", ".note"];
+function ratOrd(box) {
+  box.querySelector(".rbr")?.remove(); box.classList.remove("eng", "eng2", "eng3"); const l = [...box.children], nr = (x, L) => L.findIndex(q => x.matches(q)), sort = L => l.filter(x => nr(x, L) >= 0).sort((a, b) => nr(a, L) - nr(b, L));
+  if (box.querySelector(".rsk")) return; const o = sort(RAT_O), u = sort(RAT_U); box.append(...o); if (u.length) { const br = document.createElement("i"); br.className = "rbr"; box.append(br, ...u); }
+  const zuBreit = () => box.clientWidth && [o, u].some(z => z.length && z.at(-1).getBoundingClientRect().top > z[0].getBoundingClientRect().top + 8); for (const c of ["eng", "eng2"]) if (zuBreit()) box.classList.add(c);
+  const m = box.querySelector(".mcp"), br = box.querySelector(".rbr"); if (m && br && zuBreit()) { br.after(m); o.pop(); u.unshift(m); box.classList.remove("eng2"); if (zuBreit()) box.classList.add("eng2"); if (zuBreit()) box.classList.add("eng3"); }   // schmales Handy: Metacritic beginnt die zweite Zeile
 }
 // 👭 Bechdel-Test
 const BECH = { 1: ["✓", "bestanden"], 0: ["✗", "nicht bestanden"], 2: ["~", "umstritten"] };
 function bechPaint(k) {
   const box = $("#dRatings"), b = MX.get(k)?.wd?.b; if (!box || detailKey !== k) return; box.querySelector(".bech")?.remove();
   if (k.startsWith("movie:") && b != null && mxOn("bech")) {
-    const h = `<span class="bech b${b}" data-act="bech" data-help="👭 Bechdel-Test ${BECH[b][1]}: Reden zwei Frauen mit Namen im Film über etwas anderes als einen Mann? ✓ ja · ✗ nein · ~ umstritten. Sagt nichts darüber, wie gut der Film ist." aria-label="Bechdel-Test ${BECH[b][1]}">👭<i>${BECH[b][0]}</i></span>`, aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
-    aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
+    const h = `<span class="bech b${b}" data-act="bech" data-help="👭 Bechdel-Test ${BECH[b][1]}: Reden zwei Frauen mit Namen im Film über etwas anderes als einen Mann? ✓ ja · ✗ nein · ~ umstritten. Sagt nichts darüber, wie gut der Film ist." aria-label="Bechdel-Test ${BECH[b][1]}">👭<i>${BECH[b][0]}</i></span>`;
+    box.insertAdjacentHTML("beforeend", h);
   }
-  fawPaint(k); zeiPaint(k);
+  fawPaint(k); zeiPaint(k); ratOrd(box);
   box.classList.remove("voll"); if (!box.querySelector(".rsk") && box.scrollHeight > box.clientHeight + 4) box.classList.add("voll");
 }
 // 💰 Kosten und Einnahmen (TMDB, in US-Dollar)
@@ -19345,7 +19352,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["📚 Buchreihen und Mangas: Cover aller Bände zum Durchwischen, antippen macht sie groß",
+  "4.74": [
+    "Titel-Fenster aufgeräumt: 🍅, TMDB und IMDb stehen in einer Zeile, alles andere darunter. Mehr als zwei Zeilen werden es nicht","📚 Buchreihen und Mangas: Cover aller Bände zum Durchwischen, antippen macht sie groß",
            "💶 Tarife je Streamingdienst: im Abo-Check oder Dienst in der Leiste lange drücken",
            "🛋 Raum: auch an Regal und Fernseher heranfahren",
            "🔎 Entdecken: nach Herkunftsland filtern, nur fertig erzählte Serien (beides unter ★). Kino: neu zum Leihen und Kaufen",
