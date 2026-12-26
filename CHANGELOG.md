@@ -23,6 +23,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
 - Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.
 - **📳 Vibrationssprache:** Eine Tabelle mit festen Mustern für alles in der App (Tippen, Umschalten, Einrasten, langes Drücken, Gemerkt, Gesehen, Sterne mit einem Schlag je Stern, Serie geschafft, Erfolg, Seltenes, Rückgängig, Gelöscht, Warnung, Nichts gefunden, Fehler). Beim Halten zum Löschen werden die Stöße länger. Je Aktion kommt genau ein Muster, eine Bremse verhindert Dauerfeuer beim Ziehen. ⚙ → 🎨 → Animationen: Stärke aus, leicht, normal, kräftig und jedes Muster als Bild zum Antippen.
+- Bücherkisten füllen sich auf Wunsch selbst nach Genre (`state.opts.kisteA`). Genres stehen als `gn` am Buch, einmal aus den Schlagworten von Open Library, bis zu 20 Bücher je Anfrage. Von Hand Hineingelegtes bleibt, von Hand Herausgenommenes (`xn`) kommt für dieses Genre nicht wieder.
+- Lese-Rückblick: gelesene Bücher je Monat als Stapel, Säulen oder Regal, darunter das Jahr, Farben nach Genre oder Sternen, dazu Schnitt, Autoren und wer am meisten gelesen wurde. Lesemonat am Buch (`d`, auch nur ein Jahr), änderbar im Buch-Fenster. Bücher ohne Datum stehen getrennt und zählen nicht mit.
 
 ## v4.75 – Kartenpackungen als Editionen, Leseecke, Bücher und Mate
 - Kartenpackungen als Editionen: Bild ohne Schrift, Schriftzug und Genre-Druck (Krimi, Western, Horror, Fantasy, Komödie, Thriller, Drama, Romantik, Science-Fiction, Action, Familie, Doku, Geschichte), gemischte Packungen als Plakatwand. Holo-Folie nur, wenn eine Holo-Karte drin ist, und dann bei etwa jeder vierten.

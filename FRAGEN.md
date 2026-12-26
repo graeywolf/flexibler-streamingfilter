@@ -42,3 +42,4 @@ Format:
 - **#310 Eigene Figurenplakate auf Karten:** auch gegen Bilder ohne Schrift tauschen? → gebaut: bleiben, weil sie die Figur zeigen.
 - **#108 Vibration:** Stärke am Anfang? → gebaut: „normal“, Tippen ist damit etwas deutlicher als vorher. Am Handy fühlen.
 - **#343 Miniserie im Genre-Streifen:** nur schwarz, mit hellem Rand oder höher? → **beantwortet:** schwarz mit hellem Rand (B).
+- **#321 Lese-Rückblick:** Bücherstapel, Säulen oder Regal als Standard? → gebaut: Bücherstapel, der Knopf unter dem Jahr wechselt.
