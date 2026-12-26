@@ -63,6 +63,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
+| 341 | in Beta | 🔍 **Zwölf Funde des Code-Prüfers** zu 4.76 (Zettel beim Wiedermerken, altes Datum, Auswahl in Fenstern, Tempo) | tests/v498 |
+| 340 | in Beta | 👤 **Verstorbene** im Personen-Fenster schwarz-weiß mit † (Wunsch vom 26.12.2026) | tests/v496 |
 | 339 | in Beta | ☆ **Gesehenes auch merken** im Menü beim langen Drücken, „Merken“ immer ganz oben (Wunsch vom 26.12.2026) | tests/v497 |
 | 338 | in Beta | 👤 **Personen: „Alle“ bleibt** beim Zurückkommen (Wunsch vom 26.12.2026) | tests/v496 |
 | 337 | in Beta | ☑ **Mehrere auswählen überall**, zweites langes Drücken öffnet das Menü für alle (Wunsch vom 26.12.2026) | tests/v497 |

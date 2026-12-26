@@ -17,5 +17,9 @@ const { start, check, finish } = require('./lib.js');   // Kartenrückseite anti
   await ev(() => { personState.all = true; personState.sort = 'new'; renderPerson(); }); const alle = await karten(); await ev(() => $('#personGrid .card').click()); await p.waitForFunction(() => $('#detail').open && !$('#credDlg').open); await w(600); await ev(() => $('#detail .dback').click());
   await bereit(); check('Personen: „Alle“ und Sortierung bleiben beim Zurückkommen', await ev(() => personState.all === true && personState.sort === 'new') && await karten() === alle && alle > wenig, wenig + ' → ' + alle);
   await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(500); await ev(() => { personState = null; openPerson(6193); }); await bereit(); check('Neu geöffnet: wieder deine Dienste', await ev(() => !personState.all));
+  // Verstorbene: schwarz-weiß mit †, im Fenster und auf der Kartenrückseite; Lebende nicht
+  const grau = s => ev(s => { const e = document.querySelector(s); return e && /grayscale/.test(getComputedStyle(e).filter) && /†/.test(getComputedStyle(e, '::after').content); }, s);
+  check('Lebende: Bild bleibt farbig', await grau('#credBody .phead .ph') === false);
+  await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(400); await ev(() => { personState = null; openPerson(11477); }); await bereit(); check('Verstorbene: grau mit †', await grau('#credBody .phead .ph') === true); await w(800); await p.screenshot({ path: __dirname + '/out/v496-tod.png' });
   await browser.close(); finish(errors);
 })().catch(e => { console.error(e); process.exit(1); });

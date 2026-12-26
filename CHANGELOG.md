@@ -15,6 +15,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Kartenrückseite: „Bekannt für“ führt mit einem Tipp zum Titel, davor ✓ (gesehen) oder ★ (gemerkt). „Aktiv seit“ nimmt das Jahr des ersten eigenen Auftritts, nicht den Start der Serie.
 - Mehrere auswählen überall (Entdecken, Trends, Personen, Fenster): lange drücken → „Mehrere auswählen“, weitere antippen. Unten oder mit erneutem langem Drücken alle merken, als gesehen eintragen, bewerten oder in eine Liste legen, mit ↶. Das Bewerten und das zweite lange Drücken gibt es auch in Merkliste und Gesehen.
 - Lange drücken auf einen Titel: „Merken“ steht immer ganz oben, auch bei schon Gesehenem (der Titel bleibt gesehen). Gilt auch für mehrere auf einmal.
+- Verstorbene: Bild im Personen-Fenster schwarz-weiß mit kleinem †, wie auf der Kartenrückseite.
+- Aus der Code-Prüfung: Wird ein gesehener Titel wieder gemerkt, bleiben Zettel und Listen erhalten. „Doch nicht gesehen“ überschreibt keinen neueren Merkeintrag. Netzfehler merkt sich die Suche nach anderen Fassungen nicht mehr.
 - Personen-Fenster: Beim Zurückkommen aus einem Titel bleiben „alle Titel“, Sortierung und Karriere-Kurve erhalten.
 - Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
 - Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.

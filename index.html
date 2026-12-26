@@ -1678,7 +1678,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .cl.dev span:last-child::before { content: "† "; color: #b9b9c8; }
   .cl.dev.gold { background: rgba(230,190,80,.14); }
   .cl.dev.gold span:last-child::before { content: "★ "; color: #e6be50; }
-  .cpr .ph.dead { filter: grayscale(1) contrast(1.05); position: relative; }
+  .cpr .ph.dead, .phead .ph.dead { filter: grayscale(1) contrast(1.05); position: relative; }
+  .phead .ph.dead::after { content: "†"; position: absolute; right: 7px; bottom: 3px; font-size: 26px; line-height: 1.1; color: #fff; text-shadow: 0 1px 4px #000, 0 0 2px #000; pointer-events: none; }
   .cpr .ph.dead::after { content: "†"; position: absolute; right: 4px; bottom: 2px; font-size: 18px; color: #fff; text-shadow: 0 1px 3px #000; }
   .cbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
   .cgh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
@@ -3163,7 +3164,7 @@ const BACKUP_KEYS = ["su_pc", "su_providers", "su_opts", "su_watch", "su_seen", 
   "su_petk", "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_erin", "su_erinab", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm", "su_lz", "su_abo", "su_buecher", "su_mate"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
-const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_unireihe", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
+const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_unireihe", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo", "su_pfrei"];   // lädt sich alles neu
 const stPut = (k, t) => { try { localStorage.setItem(k, t); return true; } catch { return false; } };
 // Hat ein anderes Fenster inzwischen gespeichert? Dann nur dessen Änderungen übernehmen, die eigenen bleiben
 function stMerge(k, live) {
@@ -3270,6 +3271,8 @@ document.addEventListener("click", e => { if (e.target.closest("[data-stsich]"))
 const stZahl = () => { let n = 0; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); n += k.length + (localStorage.getItem(k) || "").length; } return n; };   // Grenze der Browser: rund 5,2 Mio. Zeichen
 setTimeout(() => { if (stZahl() < 42e5 || Date.now() - (+localStorage.getItem("su_vollhint") || 0) < 7 * 864e5) return; stPut("su_vollhint", String(Date.now())); toastLater(() => toastAct("💾 Der Speicher im Browser ist fast voll", "Jetzt sichern", () => $("#bkDownload").click(), 12000)); }, 9000);
 // 👁 aus und wieder an: Sterne und Datum kommen zurück (60 Tage lang)
+// Wird ein gesehener Titel wieder gemerkt, kommen sein alter Zettel und seine Listen mit
+function wAlt(k) { const w = seen[k]?.wasWatch; return { ...(w?.memo ? { memo: w.memo } : {}), ...(w?.lists?.length ? { lists: [...w.lists] } : {}) }; }
 const goneL = () => store.get("su_weg", {});
 function gonePut(k, x) { if (!x || !x.rating && !x.seenAt) return; const g = goneL(); g[k] = { s: { rating: x.rating || 0, seenAt: x.seenAt || 0, addedAt: x.addedAt, ...(x.late ? { late: 1 } : {}) }, t: Date.now() }; store.set("su_weg", Object.fromEntries(Object.entries(g).filter(([, y]) => Date.now() - y.t < 60 * 864e5).sort((a, b) => b[1].t - a[1].t).slice(0, 60))); }
 function goneTake(k) { const g = goneL(), x = g[k]; if (!x) return null; delete g[k]; store.set("su_weg", g); return Date.now() - x.t < 60 * 864e5 ? x.s : null; }
@@ -3588,7 +3591,7 @@ function trailJump(i) {
   }, true);
 })();
 // ← in einem Fenster wirkt wie die Zurück-Taste
-document.addEventListener("cancel", e => { const d = e.target; if ((d.id === "detail" || d.id === "credDlg") && e.cancelable && dlgDa() && topDialog() === d) { e.preventDefault(); history.back(); } }, true);
+document.addEventListener("cancel", e => { const d = e.target; if ((d.id === "detail" || d.id === "credDlg") && !(MA.an && MA.wo === d) && e.cancelable && dlgDa() && topDialog() === d) { e.preventDefault(); history.back(); } }, true);
 addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && topDialog()?.id === "gladeDlg") { e.preventDefault(); $("#gladeDlg").click(); } });
 function dlgBack(d) { if (dlgDa() && topDialog() === d) history.back(); else d.close(); }
 const origDlgClose = HTMLDialogElement.prototype.close;
@@ -3607,7 +3610,7 @@ document.addEventListener("close", e => {
   else if (t.tagName === "DIALOG" && !t.open) { const l = trail[trail.length - 1]; if (l && l.d === t.id) trail.pop(); }
   setTimeout(() => { if (!openDialogs().length) { trail.length = 0; trailCred = null; } }, 0);
   // per Knopf geschlossen: den eigenen Verlaufseintrag wieder entfernen, sobald kein Fenster mehr offen ist
-  setTimeout(() => { if (dlgEntry && !openDialogs().length) { const da = dlgDa(); dlgEntry = false; if (da) popWeg(); } }, 0);
+  setTimeout(() => { if (dlgEntry && !openDialogs().length) { const da = dlgDa(); dlgEntry = false; if (da) popWeg(); } if (!openDialogs().length) selWeg(); }, 0);   // eine im Fenster zu Ende gegangene Auswahl räumt ihren Eintrag jetzt weg
 }, true);
 // Reiter-Weg: jeder Wechsel (Reiter, Trends/Kino/Studios, Studio) bekommt einen Verlaufseintrag
 let navCur = null, navRestoring = false;
@@ -6487,7 +6490,7 @@ $("#detail").addEventListener("click", e => {
     case "watch": {
       const w0 = watch[k]; if (w0) vanish($("#detailBody .pthumb"), w0.poster || it.poster, true);
       if (watch[k]) delete watch[k];
-      else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
+      else { watch[k] = { ...record(it), ...wAlt(k), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [...new Set([...(watch[k].lists || []), qaTarget()])]; }
       saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : rausTxt(k)); refreshActs(k); if (watch[k]) { vib("merk"); animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
       if (!watch[k] && w0) memoUndo(k, w0); if (watch[k]) hgFrag(k); break; }
     case "seen":
@@ -6986,17 +6989,17 @@ function mselNur() {   // nach Filtern oder Suchen: ausgewählt bleibt nur, was 
   msel.forEach(k => { if (!da.has(k)) msel.delete(k); }); if (!msel.size) mselAus();
 }
 async function mselDo(a, lid, ein) {   // ein = nur dieser Titel (Kachelmenü)
-  if (!ein) mselNur(); const w = state.view === "watch", ks = (ein ? [ein] : [...msel]).filter(k => w ? watch[k] || progress[k] : seen[k]), n = ks.length; if (!n) return; const T = x => plural(x, "Titel", "Titel"), W = {}, S = {}, F = {}, d0 = [...diary]; ks.forEach(k => { W[k] = watch[k] && { ...watch[k] }; S[k] = seen[k]; F[k] = favs[k]; });
+  if (!ein) mselNur(); const w = state.view === "watch", ks = (ein ? [ein] : [...msel]).filter(k => w ? watch[k] || progress[k] : seen[k]), n = ks.length; if (!n) return; const T = x => plural(x, "Titel", "Titel"), W = {}, S = {}, F = {}, d0 = [...diary], g0 = goneL(), nach = []; ks.forEach(k => { W[k] = watch[k] && { ...watch[k] }; S[k] = seen[k]; F[k] = favs[k]; });
   if (a === "weg") { const m = ks.map(k => (watch[k] || seen[k] || progress[k]).title), nf = ks.filter(k => k.startsWith("movie:")).length; if (!await askDel({ title: w ? "Von der Merkliste nehmen?" : "Aus Gesehen entfernen?", what: "Deine Auswahl", n, has: [nf ? plural(nf, "Film", "Filme") : "", n - nf ? plural(n - nf, "Serie", "Serien") : ""].filter(Boolean).join(" und "), names: m, stays: w ? "Abgehakte Folgen bleiben" + (ks.some(k => progress[k]) ? ", angefangene Serien stehen deshalb weiter hier." : ".") : "Sterne und Datum kommen zurück, wenn du sie innerhalb von 60 Tagen wieder als gesehen markierst.", ok: "Entfernen" })) return; }
   ks.forEach(k => {
     if (a === "weg") { if (w) delete watch[k]; else { diaryOut(k); gonePut(k, seen[k]); delete seen[k]; } }
     if (a === "fav") favs[k] ||= Date.now();
     if (a === "list" && watch[k]) watch[k].lists = [...new Set([...(watch[k].lists || []), lid])];
-    if (a === "move" && w) { const it = watch[k] || progress[k], [t, id] = k.split(":"); if (seen[k]) { seen[k] = { ...seen[k] }; if (t === "movie") { seen[k].seenAt = Date.now(); delete seen[k].late; } } else seen[k] = { ...record({ ...it, type: t, id: +id }), seenAt: Date.now(), rating: 0, ...(detailCache.get(k) ? statsInfo(t, detailCache.get(k)) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(goneTake(k) || {}) }; if (t === "movie" && istHeute(seen[k].seenAt) && !diary.some(x => x.k === k && x.s == null && istHeute(x.t))) logDiary(k); delete watch[k]; if (!detailCache.get(k)) titleDetails(t, +id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(t, dd)); saveSeen(); } }).catch(() => {}); }
-    if (a === "move" && !w) { const x = seen[k]; watch[k] = x.wasWatch || { ...record(x), added: Date.now(), lastMine: [] }; diaryOut(k); gonePut(k, x); delete seen[k]; }
+    if (a === "move" && w) { const it = watch[k] || progress[k], [t, id] = k.split(":"); if (seen[k]) { seen[k] = { ...seen[k], ...(watch[k] ? { wasWatch: watch[k] } : {}) }; if (t === "movie") { seen[k].seenAt = Date.now(); delete seen[k].late; } } else seen[k] = { ...record({ ...it, type: t, id: +id }), seenAt: Date.now(), rating: 0, ...(detailCache.get(k) ? statsInfo(t, detailCache.get(k)) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(goneTake(k) || {}) }; if (t === "movie" && istHeute(seen[k].seenAt) && !diary.some(x => x.k === k && x.s == null && istHeute(x.t))) logDiary(k); delete watch[k]; if (!detailCache.get(k)) nach.push([k, t, +id]); }
+    if (a === "move" && !w) { const x = seen[k]; watch[k] ||= x.wasWatch || { ...record(x), added: Date.now(), lastMine: [] }; diaryOut(k); gonePut(k, x); delete seen[k]; }
   });
   const nm = lists.find(l => l.id === lid)?.name, zu = () => { saveWatch(); saveSeen(); saveFavs(); store.set("su_diary", diary); updateCounts(); loadView(false); };
-  const tn = ein ? `„${(watch[ein] || seen[ein])?.title || "Titel"}“` : T(n); if (!ein) mselAus(); zu(); toastUndo({ weg: `${T(n)} entfernt`, fav: `❤ ${T(n)} als Liebling`, list: `📂 ${T(n)} in „${nm}“`, move: w ? `👁 ${tn} → Gesehen` : `☆ ${tn} → Merkliste${ein && progress[ein] ? ", Haken bleiben" : ""}` }[a], () => { ks.forEach(k => { [[watch, W], [seen, S], [favs, F]].forEach(([o, z]) => { if (z[k]) o[k] = z[k]; else delete o[k]; }); }); diary = d0; zu(); });
+  const tn = ein ? `„${(watch[ein] || seen[ein])?.title || "Titel"}“` : T(n); if (!ein) mselAus(); zu(); statNach(nach); toastUndo({ weg: `${T(n)} entfernt`, fav: `❤ ${T(n)} als Liebling`, list: `📂 ${T(n)} in „${nm}“`, move: w ? `👁 ${tn} → Gesehen` : `☆ ${tn} → Merkliste${ein && progress[ein] ? ", Haken bleiben" : ""}` }[a], () => { ks.forEach(k => { [[watch, W], [seen, S], [favs, F]].forEach(([o, z]) => { if (z[k]) o[k] = z[k]; else delete o[k]; }); }); diary = d0; store.set("su_weg", g0); zu(); });
 }
 document.addEventListener("click", e => {
   const b = e.target.closest("#selBar [data-ms]"), l = e.target.closest("#selBar [data-msl]"); if (!b && !l) return; buzz(8);
@@ -7018,30 +7021,36 @@ function maLeiste() {
   MA.wo.append(b); document.body.style.setProperty("--selH", b.offsetHeight + "px");
 }
 function maAn(c) {
-  mselAus(); MA.an = true; MA.wo = c.closest("dialog") || document.body; MA.s = new Map([maKarte(c)]);
+  mselAus(); maAus(); MA.an = true; MA.wo = c.closest("dialog") || document.body; MA.mo?.disconnect(); (MA.mo = new MutationObserver(() => { if (MA.an) maMal(); })).observe(MA.wo === document.body ? $("#grid") : MA.wo, { childList: true, subtree: true });   // neu gezeichnete oder nachgeladene Kacheln
+  MA.s = new Map([maKarte(c)]);
   if (MA.wo === document.body && !history.state?.sfSel) try { history.pushState({ sfNav: navCur, sfSel: 1 }, ""); } catch {}
   maLeiste(); toast("Weitere Titel antippen. Fertig? Unten wählen oder lange drücken.");
 }
-function maAus() { if (!MA.an) return; const s = MA.wo === document.body; MA.an = false; MA.s.clear(); maLeiste(); if (s) selWeg(); }
+function maAus() { if (!MA.an) return; const s = MA.wo === document.body; MA.an = false; MA.mo?.disconnect(); MA.s.clear(); maLeiste(); if (s) selWeg(); }
+// Laufzeit, Genres … für viele frisch Eingetragene: der Reihe nach holen, einmal speichern
+function statNach(l) { if (l.length) pool(l, 4, async ([k, t, id]) => { try { const x = await titleDetails(t, id); if (seen[k]) Object.assign(seen[k], statsInfo(t, x)); } catch {} }).then(saveSeen); }
 function maDo(a, arg, ks = [...MA.s.keys()]) {   // seenold, seennow, stern (arg = 1 bis 5), merk, list (arg = Liste). Schon Eingetragenes bleibt, wie es ist
-  const vor = ks.map(k => [k, watch[k] && { ...watch[k] }, seen[k] && { ...seen[k] }]), d0 = [...diary], T = x => plural(x, "Titel", "Titel"), jetzt = Date.now(), wo = MA.s; let n = 0, da = 0;
+  const vor = ks.map(k => [k, watch[k] && { ...watch[k] }, seen[k] && { ...seen[k] }]), d0 = [...diary], g0 = goneL(), nach = [], T = x => plural(x, "Titel", "Titel"), jetzt = Date.now(), wo = MA.s; let n = 0, da = 0;
   for (const k of ks) {
     const [type, id0] = k.split(":"), id = Number(id0), it = { ...(wo.get(k) || watch[k] || seen[k] || progress[k]), type, id }, d = detailCache.get(k);
     if (a === "merk" || a === "list") {
       if (a === "merk" && watch[k]) { da++; continue; }
-      watch[k] ||= { ...record(it), added: jetzt, lastMine: mineOf(providerCache.get(k)) }; if (a === "list") watch[k].lists = [...new Set([...(watch[k].lists || []), arg])]; n++; continue;
+      watch[k] ||= { ...record(it), ...wAlt(k), added: jetzt, lastMine: mineOf(providerCache.get(k)) }; if (a === "list") watch[k].lists = [...new Set([...(watch[k].lists || []), arg])]; n++; continue;
     }
-    if (seen[k] && a !== "stern") { da++; continue; }
+    if (seen[k] && a !== "stern") {
+      if (!state.tools || !watch[k]) { da++; continue; }   // aus der Merkliste heraus: gemerkt und gesehen zugleich → nur noch gesehen
+      seen[k] = { ...seen[k], wasWatch: watch[k] }; if (a === "seennow" && type === "movie") { seen[k].seenAt = jetzt; delete seen[k].late; if (!diary.some(x => x.k === k && x.s == null && istHeute(x.t))) logDiary(k); } delete watch[k]; n++; continue;
+    }
     if (!seen[k]) {
-      const heute = a === "seennow"; seen[k] = { ...record(it), seenAt: heute ? jetzt : 0, ...(heute ? {} : { late: 1 }), rating: 0, ...(d ? statsInfo(type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(goneTake(k) || {}) }; delete watch[k];
-      if (heute && type === "movie") logDiary(k); if (!d) titleDetails(type, id).then(x => { if (seen[k]) { Object.assign(seen[k], statsInfo(type, x)); saveSeen(); } }).catch(() => {});
+      const heute = a === "seennow", alt = goneTake(k); seen[k] = { ...record(it), seenAt: heute ? jetzt : 0, ...(heute ? {} : { late: 1 }), rating: 0, ...(d ? statsInfo(type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(heute ? { rating: alt?.rating || 0 } : alt || {}) }; if (alt?.seenAt && !heute && !alt.late) delete seen[k].late; delete watch[k];
+      if (heute && type === "movie") logDiary(k); if (!d) nach.push([k, type, id]);
     }
     if (a === "stern") seen[k].rating = arg; n++;
   }
   const zu = () => { saveWatch(); saveSeen(); store.set("su_diary", diary); updateCounts(); zdNeu(); QA.dirty = true; ks.forEach(k => { const [t, id] = k.split(":"); $$(`.card[data-type="${t}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))); }); if (["watch", "seen"].includes(state.view)) loadView(false); };
   const rest = da ? `, ${da} ${da === 1 ? "war" : "waren"} schon da` : "", txt = { merk: `★ ${T(n)} gemerkt${rest}`, list: `📂 ${T(n)} in „${lists.find(l => l.id === arg)?.name}“`, seenold: `👁 ${T(n)}: früher gesehen${rest}`, seennow: `👁 ${T(n)}: heute gesehen${rest}`, stern: `${"★".repeat(arg)} für ${T(n)}` }[a];
-  maAus(); if (state.tools) mselAus(); if (!n) { toast("Alle gewählten Titel sind schon eingetragen."); return; } vib(a === "merk" || a === "list" ? "merk" : "gesehen"); zu();
-  toastUndo(txt, () => { vor.forEach(([k, w, s]) => { if (w) watch[k] = w; else delete watch[k]; if (s) seen[k] = s; else delete seen[k]; }); diary = d0; zu(); });
+  maAus(); if (state.tools) mselAus(); if (!n) { toast("Alle gewählten Titel sind schon eingetragen."); return; } vib(a === "merk" || a === "list" ? "merk" : "gesehen"); zu(); statNach(nach);
+  toastUndo(txt, () => { vor.forEach(([k, w, s]) => { if (w) watch[k] = w; else delete watch[k]; if (s) seen[k] = s; else delete seen[k]; }); diary = d0; store.set("su_weg", g0); zu(); });
 }
 function maMenu(x, y) {   // Menü für alle Gewählten, auch in Merkliste und Gesehen
   const inL = state.tools && msel.size, ks = inL ? [...msel] : [...MA.s.keys()], n = ks.length, wo = inL ? document.body : MA.wo; if (!n) return; let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; } wo.append(m); const offen = !inL || state.view === "watch";
@@ -7060,7 +7069,6 @@ document.addEventListener("click", e => {   // Kachel antippen = dazu oder weg, 
 }, true);
 document.addEventListener("cancel", e => { if (MA.an && e.target === MA.wo && e.cancelable) { e.preventDefault(); e.stopImmediatePropagation(); maAus(); } }, true);
 document.addEventListener("close", e => { if (MA.an && e.target === MA.wo) maAus(); }, true);
-new MutationObserver(() => { if (MA.an) maMal(); }).observe($("#grid"), { childList: true });   // beim Weiterscrollen geladene Kacheln
 $("#lsX").addEventListener("click", () => { state.lsq = ""; $("#lsQ").value = ""; $("#lsX").hidden = true; applyLs(); buzz(6); });
 // ⊞ Galerie als Raster
 var gal = { urls: [] };
@@ -7941,7 +7949,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     x0 = e.clientX; y0 = e.clientY; stop();
     t = setTimeout(() => {
       t = null; clearTimeout(pressTimer); pressFired = true; buzz(15);
-      if (MA.an || inList && state.tools && msel.size) { const k = keyOf(c.dataset.type, Number(c.dataset.id)); if (MA.an && !MA.s.has(k) && MA.wo.contains(c)) { MA.s.set(...maKarte(c)); maLeiste(); } if (!MA.an && !msel.has(k)) { msel.add(k); mselBar(); } maMenu(x0, y0); return; }   // alle Gewählten auf einmal
+      if (MA.an && MA.wo === (c.closest("dialog") || document.body) || inList && state.tools && msel.size) { const k = keyOf(c.dataset.type, Number(c.dataset.id)); if (MA.an && !MA.s.has(k)) { MA.s.set(...maKarte(c)); maLeiste(); } if (!MA.an && !msel.has(k)) { msel.add(k); mselBar(); } maMenu(x0, y0); return; }   // alle Gewählten auf einmal
       if (inList) tileMenu(c, x0, y0); else tileMenuAny(c, x0, y0);
     }, 550);
   }, true);
@@ -7984,7 +7992,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         else seenMilestone?.();
       }
       if (a === "unseen") { unsee(k, `${title}: nicht mehr gesehen`, () => { $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))); zdNeu(); }); zdNeu(); }
-      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) vib("merk"); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); if (watch[k]) hgFrag(k); }
+      if (a === "watch") { const w0 = watch[k]; if (w0) vanish(c?.querySelector?.(".poster"), w0.poster || it.poster, true); if (watch[k]) delete watch[k]; else watch[k] = { ...record({ ...it, type, id }), ...wAlt(k), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); if (w0?.memo) memoUndo(k, w0); else toast(watch[k] ? "★ Gemerkt" : rausTxt(k), c); if (watch[k]) vib("merk"); if (watch[k]) flyMark(c?.querySelector?.(".poster"), topDialog() ? c : $('#tabs [data-view="watch"]')); if (watch[k]) hgFrag(k); }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); if (favs[k]) hgFrag(k); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
       QA.dirty = true; updateCounts();
@@ -7994,9 +8002,9 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     const k = keyOf(c.dataset.type, Number(c.dataset.id)), title = c.querySelector(".title")?.firstChild?.textContent?.trim() || "Titel", v = state.view;
     let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; document.body.appendChild(m); }
     if (m.parentNode !== document.body) document.body.appendChild(m);
-    m.innerHTML = `<b>${esc(title)}</b><button data-tm="fav">${favs[k] ? zi("herz") + "Kein Liebling mehr" : zi("herz") + "Liebling (steht oben)"}</button>
-      ${v === "watch" ? `<button data-tm="move">${zi("known")}Schon gesehen</button>${watch[k] ? `<button data-tm="raus">☆ Von der Merkliste nehmen</button>` : ""}`
-        : `${watch[k] ? "" : `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>`}${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">${zi("dreh")}Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">${zi("dreh")}Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}${erinKnopf(k)}<button data-tm="mehr">☑ Mehrere auswählen</button><button data-tm="x">✕ Abbrechen</button>`;
+    m.innerHTML = `<b>${esc(title)}</b>${watch[k] ? `<button data-tm="raus">☆ Von der Merkliste nehmen</button>` : v === "seen" ? `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>` : ""}<button data-tm="fav">${favs[k] ? zi("herz") + "Kein Liebling mehr" : zi("herz") + "Liebling (steht oben)"}</button>
+      ${v === "watch" ? `<button data-tm="move">${zi("known")}Schon gesehen</button>`
+        : `${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">${zi("dreh")}Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">${zi("dreh")}Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}${erinKnopf(k)}<button data-tm="mehr">☑ Mehrere auswählen</button><button data-tm="x">✕ Abbrechen</button>`;
     m.hidden = false; c.classList.add("tmsel");
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
@@ -8011,7 +8019,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`); loadView(false); }
       if (a === "move") mselDo("move", null, k);
       if (a === "raus") { const w0 = watch[k]; delete watch[k]; saveWatch(); loadView(false); toastUndo(rausTxt(k, title), () => { if (!watch[k]) watch[k] = w0; saveWatch(); loadView(false); }); }
-      if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
+      if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), ...wAlt(k), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
       if (a === "wieder") wiederGesehen(k, () => loadView(false));
       if (a === "again") (async () => {
         const n = Object.values(progress[k]?.eps || {}).reduce((x, l) => x + l.length, 0);
@@ -8272,7 +8280,7 @@ function renderPerson() {
   if (unseen) rows = rows.filter(r => !seen[keyOf(r.it.type, r.it.id)]);
   if (sort === "new") rows.sort((a, b) => (b.it.date || "").localeCompare(a.it.date || ""));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody">
-    <div class="phead"><div class="ph" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}>${p.profile_path ? "" : noPic(p.id)}${hutOf(p)}</div>
+    <div class="phead"><div class="ph${p.deathday ? " dead" : ""}" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}>${p.profile_path ? "" : noPic(p.id)}${hutOf(p)}</div>
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>${auch.length ? `<div class="sub pauch">Auch: ${esc(auch.join(", "))}</div>` : ""}
         ${p.imdb_id || (state.opts.devWd && p.external_ids?.wikidata_id) ? `<div class="links">${p.imdb_id ? `<a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>${state.opts.devWd && p.external_ids?.wikidata_id ? `<a href="https://www.wikidata.org/wiki/${esc(p.external_ids.wikidata_id)}" target="_blank" rel="noopener" title="Bei Wikidata öffnen">Wikidata</a>` : ""}</div>` : ""}
         ${socHTML(p)}
@@ -13718,9 +13726,9 @@ async function nvHol(k) {   // { q: Name der Vorlage, l: [{ t, id, n Titel, y, d
       const s = S.get(b.s.value) || { q: b.s.value, n: wdName(b.sLabel), ty: Q(b.ty?.value), x: new Set() }; if (q !== s.q) s.x.add(q); S.set(s.q, s);
     }
     const ich = X.get(me); let l = [...X.values()].filter(x => x !== ich).sort((a, b) => S.has(b.q) - S.has(a.q) || b.n - a.n); if (l.length > 16) { const eq = l.filter(x => ich && (S.has(x.q) || nvEq(x, ich))); l = (eq.length > 3 ? eq : l).slice(0, 16); }
-    const e = { t: Date.now(), q: "", l: [] };
+    const e = { t: Date.now(), q: "", l: [] }; let luecke = false;   // Netzfehler: Ergebnis zeigen, aber nicht merken
     if (ich && l.length) {
-      const da = (await pool([ich, ...l], 5, async x => { const d = await tmdb(`/${x.type}/${x.id}`, { language: LANG, append_to_response: "keywords,credits" }).catch(() => null); if (!d || d.adult) return null;
+      const da = (await pool([ich, ...l], 5, async x => { const d = await tmdb(`/${x.type}/${x.id}`, { language: LANG, append_to_response: "keywords,credits" }).catch(er => { if (er.message !== "HTTP 404") luecke = true; return null; }); if (!d || d.adult) return null;
         const jahr = (d.release_date || d.first_air_date || "").slice(0, 4); return Object.assign(x, { title: d.title || d.name, date: d.release_date || d.first_air_date || "", y: +jahr || x.y, lang: d.original_language, coll: d.belongs_to_collection?.id || 0, v: d.vote_average || 0, s: d.vote_count || 0, p: d.poster_path || "", doku: (d.genres || []).some(g => g.id === 99), tl: [...x.tl, d.title || d.name, d.original_title || d.original_name].filter(Boolean), kw: (d.keywords?.keywords || d.keywords?.results || []).map(w => String(w.name).toLowerCase()), cast: (d.credits?.cast || []).slice(0, 8).map(c => c.id) }); })).filter(Boolean);
       if (!da.includes(ich)) throw new Error("NETZ"); const D = new Map(da.map(x => [x.q, x])), gut = new Map([[me, "ich"]]), kanten = [...S.values()].filter(s => D.has(s.q)).flatMap(s => [...s.x].filter(q => D.has(q)).map(q => [D.get(q), D.get(s.q)])).filter(([a, b]) => nvDirekt(a, b));
       for (let neu = true; neu;) { neu = false; for (const [kind, von] of kanten) { if (gut.has(kind.q) && !gut.has(von.q)) { gut.set(von.q, ["ich", "o"].includes(gut.get(kind.q)) ? "o" : "n"); neu = true; } else if (gut.has(von.q) && !gut.has(kind.q)) { gut.set(kind.q, "n"); neu = true; } } }
@@ -13729,7 +13737,7 @@ async function nvHol(k) {   // { q: Name der Vorlage, l: [{ t, id, n Titel, y, d
       r.filter(x => gut.get(x.q) === "o").slice(1).forEach(x => gut.set(x.q, "n"));   // Original ist nur die älteste
       e.l = r.map(x => ({ t: x.type, id: x.id, n: /[a-z]/i.test(x.title) ? x.title : x.tl.find(y => /[a-z]/i.test(y)) || x.title, y: x.y, d: x.date, v: Math.round(x.v * 10) / 10, s: x.s, p: x.p, a: gut.get(x.q) }));
     }
-    mxWd["nv:" + k] = e; mxSave(); nvMem.set(k, e); return e;
+    if (luecke) return e; mxWd["nv:" + k] = e; mxSave(); nvMem.set(k, e); return e;
   });
 }
 const nvArt = (x, ich) => x.a === "o" ? "Original" : x.a === "v" ? "nach derselben Vorlage" : x.t === "tv" ? (ich === "tv" ? "Neuauflage" : "Neuauflage als Serie") : ich === "tv" ? "Neuauflage als Film" : "Neuverfilmung";
@@ -20072,6 +20080,7 @@ const WHATSNEW = {
            "🃏 Kartenrückseite: Titel bei „Bekannt für“ lassen sich antippen, ✓ gesehen und ★ gemerkt stehen davor",
            "☑ Mehrere auswählen geht jetzt überall, auch in Entdecken und in Fenstern: Titel lange drücken, weitere antippen, dann alle auf einmal merken, als gesehen eintragen, bewerten oder in eine Liste legen",
            "☆ Titel lange drücken: „Merken“ steht immer ganz oben, auch bei schon Gesehenem. Es bleibt dann gesehen",
+           "👤 Verstorbene: Im Personen-Fenster ist das Bild jetzt auch schwarz-weiß mit einem kleinen †, wie auf der Kartenrückseite",
            "👤 Personen: „Alle Titel“, Sortierung und Karriere-Kurve bleiben, wenn du aus einem Titel zurückkommst",
            "🔍 Der Knopf ← holt keinen alten Finger-Zoom mehr hervor",
            "🎴 Kartenpackungen: kein Bildrauschen mehr auf manchen Handys"],
