@@ -1203,6 +1203,11 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .fdb .btnrow { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; } .fdb .small { border: 1px solid var(--line); background: #1f2532; border-radius: 99px; padding: 7px 12px; font-size: 13.5px; } .fdb .small.on { background: var(--accent); color: #06121d; font-weight: 700; border: 0; }
   .fdb .x { flex: 0 0 34px; height: 34px; border-radius: 50%; border: 0; background: #252c3b; align-self: flex-start; } .fdwl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px 4px; margin-top: 8px; } .fdwl button { border: 0; background: none; padding: 0; min-width: 0; } .fdwl i { display: block; width: 46px; height: 46px; margin: 0 auto 2px; border-radius: 50%; background: #2a3040 center 20% / cover; font: 700 17px/46px system-ui; } .fdwl small { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #fdNur button { border: 1px solid var(--line); background: #1a1f2a; border-radius: 99px; padding: 7px 13px; font-size: 14px; white-space: nowrap; } #fdNur button.on { background: var(--accent); color: #06121d; font-weight: 700; border-color: transparent; }
+  #fsDlg { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; color: var(--text); background: radial-gradient(circle at 40% 45%, #1a2130, #0d0f14 78%); overflow: hidden; } #fsDlg[open] { display: flex; flex-direction: column; } #fsDlg h2 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #fsF { position: relative; flex: none; height: 38px; transition: margin .25s, opacity .25s; border-bottom: 1px solid #ffffff14; background: #0f1219d9; } #fsF i, .fsg i { position: absolute; border-radius: 50%; box-sizing: border-box; border: 2.500px solid var(--c); background: #2a3040 center 20% / cover; font: 700 12px/1 system-ui; display: grid; place-items: center; } #fsF i { width: 25px; height: 25px; margin-left: -12.500px; top: 6px; transition: opacity .25s; } #fsF i.weg, #fsW .weg { opacity: .1; }
+  #fsF.zu { margin-top: -39px; opacity: 0; } #fsW .fsb { fill: var(--c); stroke: none; transition: opacity .25s; } #fsW .fsb.weg { opacity: .1; } #fsW .fst { stroke: #0000; stroke-width: 21; } .fsg { position: absolute; width: 36px; height: 36px; margin: -18px 0 0 -18px; padding: 0; border: 0; background: none; border-radius: 50%; transition: opacity .25s; } .fsg i { inset: 3px; }
+  .fsr { position: absolute; right: 8px; height: 88px; margin-top: -44px; padding: 0; border: 0; border-radius: 10px; background: none; display: flex; align-items: center; gap: 9px; text-align: left; transition: opacity .25s; } .fsr > i { flex: 0 0 48px; height: 72px; border-radius: 7px; background: #232938 center / cover; } .fsr > span { min-width: 0; } .fsr b { font-size: 14.500px; white-space: nowrap; } .fsr small { display: block; font-size: 12px; line-height: 1.25; color: var(--muted); } .fsr em { font-style: normal; font-weight: 600; } .fsr.on { background: #ffffff12; }
+  .fsl { position: absolute; left: 0; height: 1px; background: #ffffff14; }
   .fde { position: absolute; inset: 0; min-height: 200px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 34px 60px; gap: 6px; } .fde span { font-size: 46px; opacity: .8; } .fde b { font-size: 18px; } .fde p { margin: 0; color: var(--muted); max-width: 300px; } #fdDlg.leer #fdSeg, #fdDlg.leer #fdF, #fdDlg.leer #fdB, #fdDlg.leer #fdNur { display: none; } #fdDlg.leer #fdW { height: 100%; }
   .vorb { display: inline-block; font-size: 11px; color: var(--star); white-space: nowrap; } .auff { margin: 8px 0 2px; }
   .spleer { position: absolute; z-index: 4; inset: 30% 0 auto; display: grid; justify-items: center; pointer-events: none; } .spleer button { pointer-events: auto; }
@@ -2743,6 +2748,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="packDlg"><div id="pkBox"></div></dialog>
 <dialog id="fdDlg"><div class="fdtop"><button class="dback" data-dclose title="Zurück">←</button><h2>🪢 Filmfäden</h2><span id="fdNur"></span></div>
   <div class="fdseg" id="fdSeg"></div><div class="fdf" id="fdF"></div><div class="fdsc" id="fdSc"><div class="fdw" id="fdW"></div></div><div class="fdb" id="fdB"></div></dialog>
+<dialog id="fsDlg"><div class="fdtop"><button class="dback" data-dclose title="Zurück">←</button><h2></h2></div>
+  <div id="fsF" aria-hidden="true"></div><div class="fdsc" id="fsSc"><div class="fdw" id="fsW"></div></div><div class="fdb" id="fsB"></div></dialog>
 <dialog id="spaceDlg">
   <div class="space">
     <div class="wtop"><button class="dback" data-dclose title="Zurück">←</button><h2 id="spTitle"></h2><span class="wz" id="spTools"></span></div>
@@ -11097,6 +11104,20 @@ new IntersectionObserver(ents => { if (ents[0].isIntersecting && !$("#exMore").h
 
 // 📺 Wer ist wann dabei? – pro Staffel eine Anfrage (aggregate_credits), bleibt im Zwischenspeicher
 var WHO = { k: null, data: null, all: false };
+const WHO_TV = new Map();
+async function whoTv(id, d, sag) {   // je Staffel: wer in wie vielen Folgen. Auch für die Staffel-Fäden
+  if (WHO_TV.has(+id)) return WHO_TV.get(+id);
+  const heute = today(), ss = (d?.seasons || []).filter(x => x.season_number > 0 && x.episode_count && (!x.air_date || x.air_date <= heute)); if (!ss.length) return null; let done = 0, fehlt = 0; sag?.(0, ss.length);
+  const res = await pool(ss, 4, async x => { const r = await tmdb(`/tv/${id}/season/${x.season_number}/aggregate_credits`, {}, true).catch(() => (fehlt++, null)); sag?.(++done, ss.length); return { n: x.season_number, tot: x.episode_count, cast: r?.cast || [], jahr: (x.air_date || "").slice(0, 4), poster: x.poster_path || d.poster_path || null }; });
+  const seasons = res.filter(Boolean).sort((a, b) => a.n - b.n), people = new Map();
+  seasons.forEach((se, si) => se.cast.forEach(m => {
+    const n = m.total_episode_count || (m.roles || []).reduce((a, q) => a + (q.episode_count || 0), 0); if (!n) return;
+    let p = people.get(m.id); if (!p) people.set(m.id, p = { id: m.id, name: m.name, img: m.profile_path, chars: {}, eps: [], total: 0 });
+    (m.roles || []).forEach(r => { if (r.character) p.chars[r.character] = (p.chars[r.character] || 0) + (r.episode_count || 0); });
+    p.total += Math.min(n, se.tot) - (p.eps[si] || 0); p.eps[si] = Math.min(n, se.tot);
+  }));
+  const o = { seasons, people: [...people.values()] }; if (!fehlt) { WHO_TV.set(+id, o); if (WHO_TV.size > 6) WHO_TV.delete(WHO_TV.keys().next().value); } return o;
+}
 async function openWho(k, d) {
   $("#whoDlg").showModal();
   const body = $("#whoBody"), [type, id] = k.split(":"), today = new Date().toISOString().slice(0, 10);
@@ -11129,25 +11150,9 @@ async function openWho(k, d) {
     WHO.data = { seasons, people: [...people.values()], movie: true, name: c?.name || coll.name, failed: seasons.filter(x => x.failed).length };
   }
   if (!WHO.data) {
-    const ss = (d?.seasons || []).filter(x => x.season_number > 0 && x.episode_count && (!x.air_date || x.air_date <= today));
-    if (!ss.length) { body.innerHTML = `<p class="help">Keine Staffel-Daten bei TMDB.</p>`; return; }
-    let done = 0;
-    body.innerHTML = `<p class="help" id="whoProg">Lade ${ss.length} Staffel${ss.length === 1 ? "" : "n"} …</p>`;
-    const res = await pool(ss, 4, async x => {
-      const r = await tmdb(`/tv/${id}/season/${x.season_number}/aggregate_credits`, {}, true).catch(() => null);
-      done++; const pe = $("#whoProg"); if (pe) pe.textContent = `Lade Staffeln … ${done} / ${ss.length}`;
-      return { n: x.season_number, tot: x.episode_count, cast: r?.cast || [] };
-    });
-    if (WHO.k !== k) return;
-    const seasons = res.filter(Boolean).sort((a, b) => a.n - b.n), people = new Map();
-    seasons.forEach((se, si) => se.cast.forEach(m => {
-      const n = m.total_episode_count || (m.roles || []).reduce((a, q) => a + (q.episode_count || 0), 0); if (!n) return;
-      let p = people.get(m.id);
-      if (!p) people.set(m.id, p = { id: m.id, name: m.name, img: m.profile_path, chars: {}, eps: [], total: 0 });
-      (m.roles || []).forEach(r => { if (r.character) p.chars[r.character] = (p.chars[r.character] || 0) + (r.episode_count || 0); });
-      p.eps[si] = Math.min(n, se.tot); p.total += Math.min(n, se.tot);
-    }));
-    WHO.data = { seasons, people: [...people.values()] };
+    const w = await whoTv(id, d, (n, m) => { const pe = $("#whoProg"); if (pe) pe.textContent = `Lade Staffeln … ${n} / ${m}`; else body.innerHTML = `<p class="help" id="whoProg">Lade ${m} Staffel${m === 1 ? "" : "n"} …</p>`; }); if (WHO.k !== k) return;
+    if (!w) { body.innerHTML = `<p class="help">Keine Staffel-Daten bei TMDB.</p>`; return; }
+    WHO.data = w;
   }
   whoRender();
 }
@@ -11178,7 +11183,7 @@ function whoRender() {
   const set = [...always, ...shown];
   const newIn = seasons.map((_, i) => i === 0 ? 0 : set.filter(p => p.first === i).length);
   const goneIn = seasons.map((_, i) => i === 0 ? 0 : set.filter(p => p.last === i - 1).length);
-  let h = mv ? `<p class="note">📚 ${esc(WHO.data.name)} · ${S} Teile · ${people.length} Personen</p>${WHO.data.failed ? `<p class="help">⚠ ${WHO.data.failed} Teil(e) konnten nicht geladen werden – Fenster schließen und neu öffnen.</p>` : ""}` : `<p class="note">${S} Staffel${S === 1 ? "" : "n"} · ${allEps} Folgen · ${people.length} Personen</p>`;
+  let h = mv ? `<p class="note">📚 ${esc(WHO.data.name)} · ${S} Teile · ${people.length} Personen</p>${WHO.data.failed ? `<p class="help">⚠ ${WHO.data.failed} Teil(e) konnten nicht geladen werden – Fenster schließen und neu öffnen.</p>` : ""}` : `<p class="note">${S} Staffel${S === 1 ? "" : "n"} · ${allEps} Folgen · ${people.length} Personen</p>${S >= 3 ? `<button class="small on" data-wfs>${zi("faden")} Als Fäden ansehen</button>` : ""}`;
   if (always.length) h += `<h4>Immer dabei (${always.length})</h4><div class="wfaces">${always.map(p => `<div class="wface" data-wp="${p.id}">${face(p, "big")}${esc(short(p.name))}<small>${esc(p.char)}</small></div>`).join("")}</div>`;
   if (shown.length) {
     h += `<h4>${always.length ? "Kommen &amp; gehen" : "Besetzung"} (${shown.length})</h4><div class="wscroll"><div class="wgrid" style="${cols}">`;
@@ -11198,6 +11203,7 @@ function whoRender() {
   body.innerHTML = h;
 }
 $("#whoBody").addEventListener("click", e => {
+  if (e.target.closest("[data-wfs]")) { const id = +WHO.k.split(":")[1]; $("#whoDlg").close(); openStafFaden(id); return; }
   if (e.target.closest("[data-wall]")) { WHO.all = !WHO.all; whoRender(); return; }
   const c = e.target.closest("[data-wc]");
   if (c) {
@@ -14921,7 +14927,7 @@ function fdFoot() {
   const s = FD.sel, B = $("#fdB"), R = FD.rows, L = FD.list, x = `<button class="x" data-fd="aus" aria-label="Auswahl schließen">✕</button>`;
   if (!s) { B.innerHTML = `<p>Wo sich zwei Farben treffen, ${L.some(p => p.regie) ? "sind beide dabei" : "spielen beide mit"}.<br>${FD.kn && FD.k < FD.n ? `${FD.k} von ${plural(FD.n, "Titel", "Titeln")}` : `${plural(FD.n, "Titel", "Titel")}, ${plural(FD.k, "Treffpunkt", "Treffpunkte")}`}</p><div class="btnrow">${FD.bsp ? `<button class="small on" data-fd="heim">← Meine Fäden</button>` : ""}<button class="small" data-fd="misch" data-help="🔀 Andere Leute: mischt neu. Wer schon oft dran war, kommt seltener">🔀 Andere Leute</button><button class="small" data-fd="neu" data-help="✨ Ganz neu: alle sechs raus, sechs ganz andere rein">✨ Ganz neu</button><button class="small" data-fd="merk" aria-label="Bild merken" data-help="📌 Dieses Bild merken">📌</button><button class="small${FD.tausch ? " on" : ""}" data-fd="tausch">${FD.tausch ? "Wen? Gesicht antippen" : "⇄ Person austauschen"}</button><button class="small" data-fd="bsp">🎬 Beispiele</button></div>`; return; }
   if (s.titel) { B.innerHTML = `<div class="fdh"><div><b>Welche Titel hängen an den Fäden?</b></div>${x}</div><div class="fdwas">${(FD.bsp ? ["reihe", "watch", "dienst", "alle"] : ["seen", "watch", "dienst", "alle"]).map(k => `<button data-fdwas="${k}" class="${FD.was === k ? "on" : ""}"><b>${FD_WAS[k][0]}</b><small>${FD_WAS[k][FD.bsp ? 2 : 1]}</small></button>`).join("")}</div>`; return; }
-  if (s.bsp) { B.innerHTML = `<div class="fdh"><div><b>Beispiele und gemerkte Bilder</b></div>${x}</div><input type="search" id="fdR" placeholder="Filmreihe suchen, z. B. Toy Story" autocomplete="off" value="${esc(s.r || "")}"><div id="fdRL"></div>`; fdBspListe(); return; }
+  if (s.bsp) { B.innerHTML = `<div class="fdh"><div><b>Beispiele und gemerkte Bilder</b></div>${x}</div><input type="search" id="fdR" placeholder="Filmreihe oder Serie, z. B. Toy Story" autocomplete="off" value="${esc(s.r || "")}"><div id="fdRL"></div>`; fdBspListe(); return; }
   if (s.p != null) {
     const A = fdRows(true), p = L[s.p], g = A.filter(o => o.m.includes(s.p) && !o.neu), st = g.map(o => o.t.rating).filter(Boolean), zu = A.filter(o => o.m.includes(s.p) && o.neu), mit = L.map((q, i) => [q, i, A.filter(o => o.m.includes(s.p) && o.m.includes(i)).length]).filter(a => a[1] !== s.p && a[2]).sort((a, b) => b[2] - a[2]);
     B.innerHTML = s.wahl ? `<div class="fdh"><div><b>Wer soll statt ${esc(p.name)} hier hängen?</b></div>${x}</div><input type="search" id="fdQ" placeholder="Name oder Titel, z. B. Breaking Bad" autocomplete="off" value="${esc(s.q || "")}"><div id="fdWL"></div>`
@@ -14944,6 +14950,7 @@ const FD_WAS = { seen: ["👁 Gesehene", "Nur was du gesehen hast"], reihe: ["�
 const FD_EXT = ["dienst", "alle"];   // hier kommen Titel dazu, die du noch nicht kennst
 const fdDrin = k => FD.bsp ? FD.bsp.ks.has(k) || FD.was !== "reihe" && !!(seen[k] || watch[k]) : !!seen[k] || FD.was !== "seen" && !!watch[k];
 // Beispiele: große Reihen und feste Truppen. c = TMDB-Filmreihen, k = einzelne Titel, dir = Regie, wer = feste Leute
+const FS_BSP = [[57243, "Doctor Who"], [4614, "Navy CIS"], [1416, "Grey’s Anatomy"], [1402, "The Walking Dead"], [456, "Die Simpsons"]], fsKn = ([id, n]) => `<button data-fse="${id}">${esc(n)}</button>`;
 const FD_BSP = [
   { n: "Star Wars", e: "⚔️", c: [10], k: ["movie:330459", "movie:348350", "tv:82856", "tv:83867", "tv:92830", "tv:114461", "tv:115036"] }, { n: "Harry Potter", e: "⚡", c: [1241] }, { n: "Mittelerde", e: "💍", c: [119, 121938] },
   { n: "Marvel", e: "🦸", k: [1726, 10138, 68721, 1771, 100402, 271110, 10195, 76338, 284053, 24428, 99861, 299536, 299534, 102899, 363088, 640146, 822119, 617126, 1003596].map(i => "movie:" + i), wer: [3223, 16828, 74568, 53650, 22226, 1253360] },
@@ -15001,9 +15008,9 @@ const fdKn = (a, b) => `<button data-fdb="${a}">${b.e} ${esc(b.n)}</button>`;
 let fdRT = 0;
 async function fdBspListe() {
   const el = $("#fdRL"), s = FD.sel; if (!el || !s) return; const q = (s.r || "").trim();
-  if (q.length < 2) { el.innerHTML = `${fdm.length ? `<h4>📌 Deine Bilder</h4><div class="fdbs">${fdm.map((m, i) => `<span><button data-fdm="${i}">${m.e} ${esc(m.n)}</button><button data-fdmx="${i}" aria-label="${esc(m.n)} entfernen">✕</button></span>`).join("")}</div>` : ""}<h4>Beispiele</h4><div class="fdbs">${FD_BSP.map((b, i) => fdKn(i, b)).join("")}</div>`; return; }
-  clearTimeout(fdRT); fdRT = setTimeout(async () => { const R = await tmdb("/search/collection", { query: q, language: LANG }).catch(() => null); if (FD.sel !== s || (s.r || "").trim() !== q || !$("#fdRL")) return;
-    s.funde = (R?.results || []).slice(0, 12).map(x => ({ n: x.name.replace(/[\s-]*(Filmreihe|Collection|Kollektion|Reihe)$/i, ""), e: "🎬", c: [x.id] })); $("#fdRL").innerHTML = s.funde.length ? `<div class="fdbs">${s.funde.map((b, i) => fdKn("s" + i, b)).join("")}</div>` : `<p>${R ? "Keine Filmreihe gefunden." : "Das ließ sich gerade nicht laden."}</p>`; }, 300);
+  if (q.length < 2) { el.innerHTML = `${fdm.length ? `<h4>📌 Deine Bilder</h4><div class="fdbs">${fdm.map((m, i) => `<span><button data-fdm="${i}">${m.e} ${esc(m.n)}</button><button data-fdmx="${i}" aria-label="${esc(m.n)} entfernen">✕</button></span>`).join("")}</div>` : ""}<h4>Beispiele</h4><div class="fdbs">${FD_BSP.map((b, i) => fdKn(i, b)).join("")}</div><h4>Lange Serien, Staffel für Staffel</h4><div class="fdbs">${FS_BSP.map(fsKn).join("")}</div>`; return; }
+  clearTimeout(fdRT); fdRT = setTimeout(async () => { const [R, V] = await Promise.all([tmdb("/search/collection", { query: q, language: LANG }).catch(() => null), tmdb("/search/tv", { query: q, language: LANG }).catch(() => null)]), vs = (V?.results || []).filter(x => x.poster_path).slice(0, 5).map((x, _, l) => [x.id, l.some(y => y !== x && y.name === x.name) ? `${x.name} (${(x.first_air_date || "").slice(0, 4)})` : x.name]); if (FD.sel !== s || (s.r || "").trim() !== q || !$("#fdRL")) return;
+    s.funde = (R?.results || []).filter(x => /[a-zäöü]/i.test(x.name)).slice(0, 12).map(x => ({ n: x.name.replace(/[\s-]*(Filmreihe|Collection|Kollektion|Reihe)$/i, ""), e: "🎬", c: [x.id] })); $("#fdRL").innerHTML = s.funde.length || vs.length ? `<div class="fdbs">${s.funde.map((b, i) => fdKn("s" + i, b)).join("")}</div>${vs.length ? `<h4>Serien, Staffel für Staffel</h4><div class="fdbs">${vs.map(fsKn).join("")}</div>` : ""}` : `<p>${R ? "Nichts gefunden." : "Das ließ sich gerade nicht laden."}</p>`; }, 300);
 }
 function fdMerk() {
   const L = FD.list, id = JSON.stringify([L.map(p => p.id).sort(), FD.bsp?.n]); if (fdm.some(m => JSON.stringify([m.p.map(x => x[0]).sort(), m.b?.n]) === id)) { toast("Dieses Bild hast du schon gemerkt."); return; }
@@ -15022,7 +15029,8 @@ async function openFaeden() {
 $("#fdDlg").addEventListener("input", e => { if (e.target.id === "fdR" && FD.sel) { FD.sel.r = e.target.value; fdBspListe(); return; } if (e.target.id === "fdQ" && FD.sel) { FD.sel.q = e.target.value; FD.sel.mehr = null; fdWahlListe(); $("#fdWL").scrollTop = 0; } });
 $("#fdDlg").addEventListener("click", async e => {
   const q = a => e.target.closest(`[data-${a}]`)?.dataset[a], a = q("fd"), L = FD.list; let v;
-  if ((v = q("fda"))) fdGesehen(v);
+  if ((v = q("fse"))) { buzz(6); openStafFaden(+v); }
+  else if ((v = q("fda"))) fdGesehen(v);
   else if (a === "jahr" || a === "weg") { if (FD.ord !== a) { FD.ord = a; buzz(6); fdRender(true); if (FD.sel) fdHin(FD.sel.k); else $("#fdSc").scrollTo({ top: 0, behavior: isRM() ? "auto" : "smooth" }); } }
   else if (a === "titel") { fdTausch(false); FD.sel = FD.sel?.titel ? null : { titel: 1 }; buzz(6); fdMark(); }
   else if (a === "bsp") { fdTausch(false); FD.sel = { bsp: 1 }; buzz(6); fdMark(); }
@@ -15051,6 +15059,65 @@ $("#fdDlg").addEventListener("click", async e => {
   else if ((v = q("fdk"))) { FD.sel = FD.sel?.k === v ? null : { k: v }; buzz(6); fdMark(); }
 });
 $("#detail").addEventListener("close", () => { if ($("#fdDlg").open && FD.rows.length) fdRender(true); });   // im Titel-Fenster 👁 oder ☆ geändert: Bild zieht nach
+// ----- Staffel-Fäden: eine lange Serie von oben nach unten. Jede Person hat eine Bahn, so lange sie dabei ist. Geht sie, übernimmt die nächste
+const FS_COL = [...FD_COL, "#ffd45e", "#ff8fc7", "#a3d95b", "#8fb0ff", "#dfe5f0", "#c08f6a"], FS_H = 108, FS = { run: 0, L: [], sel: null };
+function fsBahnen(D, max) {
+  const S = D.seasons, anteil = (p, i) => (p.eps[i] || 0) / (S[i].tot || 1), F = [];   // F: Fadenstücke { p, a, b, x }
+  const voll = S.map(() => 0), frei = (x, a, b) => F.every(f => f.x == null || f.x !== x || f.b < a || f.a > b);
+  for (const p of D.people.filter(p => S.some((_, i) => anteil(p, i) >= .4)).sort((a, b) => b.total - a.total)) {   // die Wichtigsten zuerst, solange in ihren Staffeln noch Platz ist
+    const st = []; S.map((_, i) => i).filter(i => anteil(p, i) >= .2).forEach(i => { const l = st[st.length - 1]; if (l && i - l[1] <= 2) l[1] = i; else st.push([i, i]); });   // eine Staffel Pause bleibt ein Faden
+    if (st.some(([a, b]) => voll.slice(a, b + 1).some(n => n >= max))) continue; st.forEach(([a, b]) => { for (let i = a; i <= b; i++) voll[i]++; F.push({ p, a, b, x: null }); });
+  }
+  const alt = new Map(); for (const f of [...F].sort((a, b) => a.a - b.a || b.p.total - a.p.total)) { f.x = [alt.get(f.p.id), ...Array(max).keys()].find(x => x != null && frei(x, f.a, f.b)); alt.set(f.p.id, f.x); }
+  const cs = new Map(); for (const f of [...F].sort((a, b) => a.a - b.a || a.x - b.x)) { if (!cs.has(f.p.id)) { const nah = FS_COL.map(() => 0); for (const h of F) if (h.p === f.p) for (const g of F) { const c = cs.get(g.p.id); if (c != null && g.a <= h.b + 1 && g.b >= h.a - 1) nah[c] += g.a <= h.b && g.b >= h.a ? 9 : 1; } const n = [...cs.values()].reduce((m, c) => (m[c]++, m), FS_COL.map(() => 0)); cs.set(f.p.id, FS_COL.map((_, i) => i).sort((a, b) => nah[a] - nah[b] || n[a] - n[b] || a - b)[0]); } f.c = FS_COL[cs.get(f.p.id)]; }
+  return F;
+}
+const fsHoch = f => FS.F.some(g => g.a === f.a && Math.abs(g.x - f.x) === 1) && f.x % 2 ? 22 : 0;   // kommen Nachbarn zugleich, stehen die Gesichter versetzt
+const fsX = x => 20 + x * FS.dx, fsY = i => 84 + i * FS_H, fsRolle = p => { const r = Object.entries(p.chars).sort((a, b) => b[1] - a[1])[0]?.[0] || ""; return r ? roleDe(r.split(" / ")[0]) : ""; };
+function fsBand(f) {   // Band statt Linie: breiter in Staffeln mit vielen Folgen, spitz am Ende
+  const S = FS.D.seasons, x = fsX(f.x), w = i => 1.600 + 4.400 * (f.p.eps[i] || 0) / (S[i].tot || 1), P = [[fsY(f.a) - 34 - fsHoch(f), 1.600]]; for (let i = f.a; i <= f.b; i++) P.push([fsY(i), w(i)]); P.push([fsY(f.b) + (f.b === S.length - 1 ? 60 : 38), f.b === S.length - 1 ? w(f.b) : .3]);
+  const seite = (l, v) => l.slice(1).map(([y, q], i) => { const [y0, q0] = l[i], m = (y0 + y) / 2; return `C${x + v * q0} ${m} ${x + v * q} ${m} ${x + v * q} ${y}`; }).join("");
+  return `M${x - P[0][1]} ${P[0][0]}${seite(P, -1)}L${x + P[P.length - 1][1]} ${P[P.length - 1][0]}${seite([...P].reverse(), 1)}Z`;
+}
+const fsNamen = (l, f = fdLast) => l.map(x => `<em style="color:${x.c}">${esc(f(x.p))}</em>`).join(", ");
+async function openStafFaden(id) {
+  const dlg = $("#fsDlg"), run = ++FS.run, leer = t => { FS.F = []; FS.D = null; $("#fsF").innerHTML = $("#fsB").innerHTML = ""; $("#fsW").style.height = "100%"; $("#fsW").innerHTML = `<div class="fde"><p>${t}</p></div>`; }; raiseDlg(dlg); FS.sel = null; $("#fsDlg h2").textContent = "Staffel-Fäden"; leer("Lade …");
+  const d = await titleDetails("tv", id).catch(() => null), da = () => dlg.open && run === FS.run; if (!da()) return; if (d) $("#fsDlg h2").textContent = d.name;
+  const D = d && await whoTv(id, d, (n, m) => { if (da() && $("#fsW p")) $("#fsW p").textContent = `Lade Staffeln … ${n} von ${m}`; }).catch(() => null); if (!da()) return;
+  if (!D) { leer(d ? "Zu dieser Serie fehlen die Staffeln." : "Das ließ sich gerade nicht laden."); return; } if (D.seasons.length < 3) { leer("Dafür braucht es mindestens drei Staffeln."); return; }
+  Object.assign(FS, { D, id, d }); fsMal(); $("#fsSc").scrollTop = 0; if (!isRM()) $("#fsW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
+}
+function fsMal() {
+  const W = Math.min(innerWidth, 640), max = W < 390 ? 8 : 9, S = FS.D.seasons; FS.dx = W < 390 ? 22 : 24; const F = FS.F = fsBahnen(FS.D, max), n = Math.max(3, ...F.map(f => f.x + 1)), xr = fsX(n - 1) + 20; $("#fsW").style.height = fsY(S.length - 1) + 70 + "px";
+  if (!F.length) { $("#fsW").style.height = "100%"; $("#fsW").innerHTML = `<div class="fde"><p>Zu dieser Serie ist kaum Besetzung eingetragen.</p></div>`; return; }
+  const zeile = (s, i) => { const nur = i > 0 && i < S.length - 1 ? F.filter(f => f.a === i && f.b === i && !F.some(o => o.p === f.p && o.b < i)) : [], k = i ? F.filter(f => f.a === i && !nur.includes(f)) : [], g = i < S.length - 1 ? F.filter(f => f.b === i && f.a !== i || f.b === i && !i) : [], z = k.filter(f => F.some(o => o.p === f.p && o.b < i)), neu = k.filter(f => !z.includes(f)), t = (w, l) => l.length ? `<small>${w} ${fsNamen(l.slice(0, 2))}${l.length > 2 ? ` +${l.length - 2}` : ""}</small>` : ""; return t("neu:", neu) + t("zurück:", z) + t("nur hier:", nur) + t("geht:", g); };
+  $("#fsW").innerHTML = S.map((_, i) => `<span class="fsl" style="top:${fsY(i)}px;width:${xr}px"></span>`).join("") + `<svg>${F.map((f, j) => `<g style="--c:${f.c}"><path class="fsb" data-fsb="${f.p.id}" d="${fsBand(f)}"/><path class="fst" data-fsp="${f.p.id}" d="M${fsX(f.x)} ${fsY(f.a) - 30}V${fsY(f.b) + 26}"/></g>`).join("")}</svg>`
+    + F.map(f => `<button class="fsg" data-fsp="${f.p.id}" aria-label="${esc(f.p.name)}, ab Staffel ${S[f.a].n}" style="left:${fsX(f.x)}px;top:${fsY(f.a) - 36 - fsHoch(f)}px;--c:${f.c}"><i ${ph(f.p.img)}>${f.p.img ? "" : esc(f.p.name[0])}</i></button>`).join("")
+    + S.map((s, i) => `<button class="fsr" data-fss="${i}" style="top:${fsY(i)}px;left:${xr}px"><i ${ph(s.poster, imgSz("w154"))}></i><span><b>Staffel ${s.n}</b><small>${s.jahr}</small>${zeile(s, i)}</span></button>`).join("");
+  FS.kopf = ""; fsKopf(); fsMark();
+}
+function fsKopf() {   // oben mitlaufend: wer gehört gerade zu welcher Bahn
+  if (!FS.F?.length) return; const y = $("#fsSc").scrollTop + 30; $("#fsF").classList.toggle("zu", y < 80); const l = FS.F.filter(f => fsY(f.a) - 30 < y && fsY(f.b) + 20 > y), k = l.map(f => f.p.id + ":" + f.x).join(); if (k === FS.kopf) return; FS.kopf = k;
+  $("#fsF").innerHTML = l.length ? l.map(f => `<i class="${FS.sel?.p && FS.sel.p !== f.p.id ? "weg" : ""}" ${ph(f.p.img).replace(/style="/, `style="left:${fsX(f.x)}px;--c:${f.c};`) || `style="left:${fsX(f.x)}px;--c:${f.c}"`}>${f.p.img ? "" : esc(f.p.name[0])}</i>`).join("") : "";
+}
+function fsMark() {
+  const s = FS.sel, S = FS.D.seasons, F = FS.F, B = $("#fsB"), x = `<button class="x" data-fsx aria-label="Auswahl schließen">✕</button>`, an = f => !s || (s.p ? f.p.id === s.p : f.a <= s.i && f.b >= s.i);
+  document.querySelectorAll("#fsW .fsb, #fsW .fsg").forEach(e => e.classList.toggle("weg", !!s && !F.some(f => String(f.p.id) === (e.dataset.fsb || e.dataset.fsp) && an(f)))); document.querySelectorAll("#fsW .fsr").forEach((e, i) => { e.classList.toggle("on", s?.i === i); e.style.opacity = s?.p && !F.some(f => f.p.id === s.p && f.a <= i && f.b >= i) ? .3 : ""; }); FS.kopf = ""; fsKopf();
+  if (!s) { const n = new Set(F.map(f => f.p.id)).size; B.innerHTML = `<p>${n} Leute in ${S.length} Staffeln. Das Gesicht zeigt, wo jemand dazukommt. Je dicker der Faden, desto mehr Folgen.</p><div class="btnrow"><button class="small" data-fsw>Alle im Raster ›</button></div>`; return; }
+  if (s.p) { const p = F.find(f => f.p.id === s.p).p, l = F.filter(f => f.p === p).sort((a, b) => a.a - b.a), r = fsRolle(p);
+    B.innerHTML = `<div class="fdh"><i style="--c:${l[0].c};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${r ? esc(r) + " · " : ""}${plural(p.total, "Folge", "Folgen")}</div><div class="note">Staffel ${l.map(f => f.a === f.b ? S[f.a].n : `${S[f.a].n}–${S[f.b].n}`).join(", ")}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fso="${p.id}">Person öffnen ›</button></div>`; return; }
+  const q = S[s.i], da = F.filter(an); B.innerHTML = `<div class="fdh"><i class="po" ${ph(q.poster)}></i><div><b>Staffel ${q.n}</b> <span class="note">${q.jahr} · ${plural(q.tot, "Folge", "Folgen")}</span><div class="note">${fsNamen(da, p => p.name)}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fst>Serie öffnen ›</button></div>`;
+}
+$("#fsSc").addEventListener("scroll", fsKopf, { passive: true });
+$("#fsDlg").addEventListener("click", e => {
+  const q = a => e.target.closest(`[data-${a}]`)?.dataset[a]; let v;
+  if ((v = q("fsp"))) { FS.sel = FS.sel?.p === +v ? null : { p: +v }; buzz(6); fsMark(); }
+  else if ((v = q("fss"))) { FS.sel = FS.sel?.i === +v ? null : { i: +v }; buzz(6); fsMark(); }
+  else if (q("fsx") != null) { FS.sel = null; fsMark(); }
+  else if ((v = q("fso"))) openPerson(+v, true);
+  else if (q("fst") != null) openDetail("tv", FS.id);
+  else if (q("fsw") != null) { $("#fsDlg").close(); openWho("tv:" + FS.id, FS.d); }
+});
 const UNI_ALL = 600;   // mehr wird am Handy zäh
 // Kräfte wie in Notiz-Graphen: alle stoßen sich ab (auch weit entfernte), Linien sind Federn, dazu ein leichter Zug zur Mitte. Alles kühlt ab und bleibt dann stehen.
 const UNI_F = { rep: 1, len: 1, k: 1, grav: 1 };
@@ -16663,7 +16730,7 @@ function saiView(neu) {   // Schmuck am Kopf der Seite; Ostern sitzt auf der ers
     g.classList.add("saio"); const y = k[0].offsetTop, reihe = k.filter(c => c.offsetTop === y), p = g.offsetParent || document.body; if (reihe.length < 2) return; const q = p.getBoundingClientRect().left; los(p, { x: reihe.slice(0, 3).map(c => c.getBoundingClientRect().left - q), sp: reihe[0].offsetWidth }, k[0].getBoundingClientRect().top - p.getBoundingClientRect().top - j.o.h);
   }; warte();
 }
-const SAI_NO = new Set(["gladeDlg", "fdDlg", "hubDlg", "spaceDlg", "storyDlg", "gallery", "endDlg", "crawlDlg", "packDlg", "strmDlg"]);
+const SAI_NO = new Set(["gladeDlg", "fdDlg", "fsDlg", "hubDlg", "spaceDlg", "storyDlg", "gallery", "endDlg", "crawlDlg", "packDlg", "strmDlg"]);
 function saiDlg(d) {   // nur beim Vorspielen: auch oben in jedem Fenster
   if (!SAI || SAI_NO.has(d.id)) return; d.querySelector(":scope > canvas.sai")?.remove(); const id = SAI.test(), o = id && SAI.SAISON.find(x => x.id === id); if (!o || o.oster) return;
   setTimeout(() => { if (!d.open || d.querySelector(":scope > canvas.sai")) return; const c = document.createElement("canvas"); c.className = "sai f"; c.setAttribute("aria-hidden", "true"); d.append(c); if (getComputedStyle(d).position === "static") d.style.position = "relative"; SAI.lauf(c, o, { advent: 4 }, true); }, 320);
@@ -17315,7 +17382,7 @@ let snT = 0; function schnuppenLos(ms = 2500 + Math.random() * 3500) { clearTime
 // 🐾 Der Begleiter läuft ab und zu durchs Bild. Wie oft am Tag: state.opts.petW (0 = nie, Standard 1). sb_petw: { d: Tag, n: schon gelaufen }
 const PETW = [1, 2, 5, 10], petwN = () => fx("petgeht") ? state.opts.petW ?? 1 : 0;
 const petwHTML = () => `<div class="fxst"><b>🐾 Begleiter-Besuche am Tag</b><span class="note" data-ii>Ab und zu kommt dein Begleiter unten vorbei, schaut um die Ecke oder kratzt am Rand. Antippen streichelt ihn. Nie beim Tippen oder in Vollbild-Ansichten.</span><div class="segs gfxp">${PETW.map(n => `<button class="small${petwN() === n ? " on" : ""}" data-petw="${n}">${n}×</button>`).join("")}<button class="small${petwN() ? "" : " on"}" data-petw="0">nie</button><button class="small" data-petw="zeig">▶</button></div></div>`;
-const PET_NICHT = new Set(["roomDlg", "fdDlg", "ksDlg", "pcDlg", "gallery", "gladeDlg", "hubDlg", "strmDlg", "spaceDlg", "storyDlg", "crawlDlg", "endDlg", "packDlg", "dangerDlg"]);
+const PET_NICHT = new Set(["roomDlg", "fdDlg", "fsDlg", "ksDlg", "pcDlg", "gallery", "gladeDlg", "hubDlg", "strmDlg", "spaceDlg", "storyDlg", "crawlDlg", "endDlg", "packDlg", "dangerDlg"]);
 let petwAb = Date.now() + 9e4;
 function petwTick() {
   const n = petwN(); if (!n || isRM() || document.hidden || !getKey() || Date.now() < petwAb) return; const h = today(), z = store.get("sb_petw", null), a = z?.d === h ? z.n : 0; if (a >= n) return;
@@ -17884,7 +17951,7 @@ $("#handDlg").addEventListener("click", e => {
 });
 // ===== v4.28: Bewegungs-Labor 5, Rest =====
 // 🪟 Fenster kennt seinen Knopf: kommt aus dem angetippten Knopf, geht beim Schließen dorthin zurück. Das Schließen selbst passiert sofort (Verlauf, Zurück-Taste), nur das Bild läuft per CSS noch 240 ms nach.
-const FW_SKIP = new Set(["detail", "fdDlg", "credDlg", "decideDlg", "spaceDlg", "storyDlg", "gladeDlg", "hubDlg", "packDlg", "strmDlg", "gallery", "endDlg", "crawlDlg", "cardDlg", "tcardDlg"]); let fwBtn = null;
+const FW_SKIP = new Set(["detail", "fdDlg", "fsDlg", "credDlg", "decideDlg", "spaceDlg", "storyDlg", "gladeDlg", "hubDlg", "packDlg", "strmDlg", "gallery", "endDlg", "crawlDlg", "cardDlg", "tcardDlg"]); let fwBtn = null;
 document.addEventListener("click", e => { const el = e.target.closest?.("button, a, summary, label, .card, [data-help]"); fwBtn = el && !el.closest(".dback") ? { el, r: el.getBoundingClientRect(), t: Date.now() } : null; }, true);
 const fwTo = (a, b) => `translate(${(a.left + a.width / 2 - b.left - b.width / 2).toFixed(1)}px,${(a.top + a.height / 2 - b.top - b.height / 2).toFixed(1)}px) scale(${Math.max(.05, a.width / b.width).toFixed(3)},${Math.max(.03, a.height / b.height).toFixed(3)})`;
 function dlgFrom(d) {
@@ -18728,7 +18795,7 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.73": ["🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
+  "4.73": ["🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🧵 Staffel-Fäden: Wer kommt und geht in langen Serien? Unter „Wann dabei?“ und Filmfäden → Beispiele", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
            "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
            "🎬 Kalender: vergangene Tage zeigen das Poster von dem, was du geschaut hast",
@@ -19866,6 +19933,7 @@ function allAtGlanceHTML() {
       R("🗂 Vier Reiter", "unter den Diensten: Entdecken, Reihe oder 📺 Staffeln, Inhalt, Mehr. Dein Reiter wird gemerkt, angefangene Serien starten bei Staffeln"),
       R("🎯 Ensemble-Radar · 🧵 Pfad · 🌠 Universum · 🃏 Karten", "Reiter Entdecken"),
       R("👁 Kennst du aus … · 🎞 Ähnliche Titel", "Reiter Entdecken"),
+      R("🧵 Staffel-Fäden", "Serie → Entdecken → „Wann dabei?“ → Als Fäden, oder 🎲 → Filmfäden → Beispiele"),
       R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien im Reiter Entdecken, 📺 auch bei Filmreihen im Reiter Reihe"),
       R("📚 Filmreihe", "Reiter Reihe: alle Teile der Reihe nach"),
       R("🏷 Was kommt darin vor?", "Reiter Inhalt, aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
