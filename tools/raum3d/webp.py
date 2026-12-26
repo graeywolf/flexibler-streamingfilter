@@ -9,6 +9,6 @@ def ab(a,b,q,k=1,alpha=False):
 for z in ('tag','abend','morgen','nacht'):
     ab(f'gross-{z}',f'zimmer-{z}',84); ab(f'pfl-{z}',f'pflanze-{z}',84)
     for n in range(1,6): ab(f'ebene-{z}-{n}',f'wuchs-{n}-{z}',80,alpha=True)
-    ab(f'tv-{z}',f'tv-gross-{z}',82,alpha=True); ab(f'tvwand-{z}',f'tv-wand-{z}',82,alpha=True); ab(f'brett-{z}',f'brett-{z}',80,.7,True); ab(f'kiste-{z}',f'kiste-{z}',82,alpha=True); ab(f'nah-{z}',f'nah-{z}',80)
+    ab(f'tv-{z}',f'tv-gross-{z}',82,alpha=True); ab(f'tvwand-{z}',f'tv-wand-{z}',82,alpha=True); ab(f'brett-{z}',f'brett-{z}',80,.7,True); ab(f'kiste-{z}',f'kiste-{z}',82,alpha=True); [ab(f'nah-{w}{z}',f'nah-{w}{z}',80) for w in ('','regal-','tv-')]
 ab('sachen','sachen',82,alpha=True)
 print('\nzusammen',g//1024,'KB')

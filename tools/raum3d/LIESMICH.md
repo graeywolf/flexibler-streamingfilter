@@ -17,6 +17,7 @@ Das Modell bleibt in der Werkstatt, in die App kommen nur fertige Bilder. Jedes 
 nice -n 15 node run.js raum.js hi/ teile-tag-1    # leer-, teil-<möbel>- und zusammen- (alles wieder aufeinandergelegt)
 nice -n 15 node run.js raum.js hi/ tausch-tag-2   # Tauschmöbel: tv-, tvwand-, brett-, kiste- (danach webp.py)
 nice -n 15 node run.js raum.js hi/ nah-tag-1.4    # Schreibtisch und Fenster aus der Nähe, neu berechnet statt vergrößert
+nice -n 15 node run.js raum.js hi/ nah-tag-1.4-regal   # ebenso -tv (Fernseherecke)
 nice -n 15 node run.js raum.js hi/ neu-tag-1      # Vorschau: Zimmer mit allen Tauschmöbeln
 nice -n 15 node run.js raum.js hi/ sachen         # die 24 Spielsachen auf einem Blatt
 ```

@@ -1533,6 +1533,11 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #dTitel.lg .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #dTitel.lg img { display: inline-block; max-width: 100%; height: auto; max-height: 62px; object-fit: contain; object-position: left center; vertical-align: bottom; margin-right: 6px; filter: drop-shadow(0 1px 3px #0009); } #dTitel.lg img.dunkel { filter: brightness(0) invert(1) drop-shadow(0 1px 3px #0009); }
   .tagl { margin: 8px 0 -2px; font-style: italic; color: #c3c9d6; font-size: 14px; } .fskw { text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; } .rtxt { margin: 2px 0 8px; font-size: 14px; line-height: 1.45; cursor: pointer; } .rtxt.zu { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
+  /* 4.74 Staffeln im Vergleich, Regie je Folge */
+  .epcr { display: block; margin-top: 3px; font-size: 12.5px; color: #aab2c2; } .pauch { font-size: 13px; opacity: .85; }
+  .stv { display: flex; gap: 6px; align-items: flex-end; margin: 8px 2px 4px; } .stv.eng { gap: 2px; } .stv > div { flex: 1 1 0; min-width: 0; max-width: 54px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-variant-numeric: tabular-nums; } .stv b { min-height: 15px; } .stv i { width: 100%; border-radius: 5px 5px 2px 2px; background: #56627a; } .stv span { color: #b3b9c5; } .stv.eng span { font-size: 9.500px; } .stv .top i { background: var(--star); } .stv .top b { color: var(--star); } .stv .leer i { height: 3px; opacity: .5; }
+  .sov { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .sov .zi { width: 14px; height: 14px; margin-left: 4px; vertical-align: -.15em; color: var(--accent); transition: rotate .2s; } .sov[aria-expanded=true] .zi { rotate: 180deg; } .sovt td { padding: 2px 0 10px; font-size: 14px; line-height: 1.45; color: #c3c9d6; }
+
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -5100,6 +5105,12 @@ async function ensureSeenInfo(items, say) {
 
 // Staffel-Tabelle (+ alternative Einteilungen / Episodengruppen)
 const GROUP_TYPES = { 1: "nach Ausstrahlung", 2: "absolut", 3: "DVD", 4: "digital", 5: "Story-Bögen", 6: "Produktion", 7: "TV" };
+// Säule je Staffel: höher = besser bewertet, gelb = beste. Der Fuß ist die schwächste Staffel, damit Unterschiede sichtbar werden
+function stafSaeulen(l) {
+  const z = l.filter(x => x.vote_average > 0); if (z.length < 2) return ""; const v = z.map(x => x.vote_average), a = Math.min(...v), b = Math.max(...v), sp = Math.max(b - a, .8), eng = l.length > 12;
+  return `<div class="stv${eng ? " eng" : ""}" role="img" aria-label="Staffeln im Vergleich: ${z.map(x => `Staffel ${x.season_number} ${dez(x.vote_average)}`).join(", ")}">${l.map(x => x.vote_average > 0 ? `<div class="${x.vote_average === b && b > a ? "top" : ""}"><b>${eng && x.vote_average !== b && x.vote_average !== a ? "" : dez(x.vote_average)}</b><i style="height:${Math.round(12 + (x.vote_average - a) / sp * 44)}px"></i><span>${x.season_number}</span></div>` : `<div class="leer"><b></b><i></i><span>${x.season_number}</span></div>`).join("")}</div>`;
+}
+$("#detail").addEventListener("click", e => { const b = e.target.closest("[data-sov]"); if (!b) return; const z = b.closest("tr").nextElementSibling, auf = z.hidden; z.hidden = !auf; b.setAttribute("aria-expanded", auf); buzz(6); });
 async function seasonTable(id, d, prov) {
   const seasons = (d.seasons || []).filter(s => s.season_number > 0).slice(0, 40);
   if (!seasons.length) return null;
@@ -5115,7 +5126,7 @@ async function seasonTable(id, d, prov) {
       : ids.length ? uniqGroups(ids.filter(x => mine.includes(x))).map(x => logoImg(x)).join("") + uniqGroups(ids.filter(x => !mine.includes(x)), ids).map(x => logoImg(x, "o")).join("")
       : `<span class="note">nicht im Abo</span>`;
     const yr = (s.air_date || "").slice(0, 4);
-    return `<tr><td>${esc(s.name || "Staffel " + s.season_number)}</td><td class="note">${s.episode_count || "?"} Folgen${yr ? " · " + yr : ""}</td><td>${cell}</td></tr>`;
+    return `<tr><td>${s.overview ? `<button class="sov" data-sov aria-expanded="false" aria-label="${esc(s.name || "Staffel " + s.season_number)}: Worum geht es?">${esc(s.name || "Staffel " + s.season_number)}${ZI_PF}</button>` : esc(s.name || "Staffel " + s.season_number)}</td><td class="note">${s.episode_count || "?"} Folgen${yr ? " · " + yr : ""}</td><td>${cell}</td></tr>${s.overview ? `<tr class="sovt" hidden><td colspan="3">${esc(s.overview)}</td></tr>` : ""}`;
   }).join("");
   const known = seasons.filter((s, i) => per[i] !== null);
   const parts = [];
@@ -5123,7 +5134,7 @@ async function seasonTable(id, d, prov) {
     const have = seasons.filter((s, i) => per[i] && per[i].some(x => g.ids.includes(x))).map(s => s.season_number);
     if (have.length && have.length < seasons.length) parts.push(`${g.name}: nur Staffel ${ranges(have)}`);
   }
-  return { html: `<table>${rows}</table>`, summary: parts.join(" · "), count: seasons.length };
+  return { html: `${stafSaeulen(seasons)}<table>${rows}</table>`, summary: parts.join(" · "), count: seasons.length };
 }
 async function episodeGroupTable(gid) {
   const g = await tmdb(`/tv/episode_group/${gid}`, { language: LANG });
@@ -8014,10 +8025,12 @@ async function openPerson(pid, fresh = false) {
     if (weg()) return; renderPerson(); fillEpTotals(p.id);
   } catch (e) { if (weg()) return; $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody"><p>${esc(errorText(e))}</p></div>`; }
 }
+const pAlter = p => { const m = /^(\d{4})-(\d\d)-(\d\d)$/, a = m.exec(p.birthday || ""), b = m.exec(p.deathday || today()); if (!a || !b) return null; const n = b[1] - a[1] - (b[2] + b[3] < a[2] + a[3] ? 1 : 0); return n >= 0 && n < 125 ? n : null; };
+const pNamen = p => { const N = x => cardNorm(x).replace(/[^\p{L}]/gu, ""), da = [N(p.name)]; return (p.also_known_as || []).filter(n => { const x = N(n); return /^[\p{Script=Latin}\s.'’"“”()-]+$/u.test(n) && x && !da.some(y => y.includes(x) || x.includes(y)) && da.push(x); }).slice(0, 3); };   // ohne Tippfehler und „Jr.“
 function renderPerson() {
   const { p, items, infos, all, sort } = personState;
   const meta = [deptName(p.known_for_department),
-    p.birthday && `geb. ${fmtDate(p.birthday)}`, p.place_of_birth].filter(Boolean).join(" · ");
+    p.birthday && `geb. ${fmtDate(p.birthday)}${!p.deathday && pAlter(p) != null ? ` (${pAlter(p)})` : ""}`, p.deathday && `gest. ${fmtDate(p.deathday)}${pAlter(p) != null ? ` (mit ${pAlter(p)})` : ""}`, p.place_of_birth].filter(Boolean).join(" · "), auch = pNamen(p);
   let rows = items.map((it, i) => ({ it, info: infos ? infos[i] : null }));
   if (infos && !all) rows = rows.filter(r => activeOf(r.info).length);
   const unseen = !!state.opts.pUnseen, nSeen = rows.filter(r => seen[keyOf(r.it.type, r.it.id)]).length;   // 4.15: 🙈 nur Ungesehene (gilt für alle Personen)
@@ -8025,7 +8038,7 @@ function renderPerson() {
   if (sort === "new") rows.sort((a, b) => (b.it.date || "").localeCompare(a.it.date || ""));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class="dbody">
     <div class="phead"><div class="ph" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}>${p.profile_path ? "" : noPic(p.id)}${hutOf(p)}</div>
-      <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>
+      <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>${auch.length ? `<div class="sub pauch">Auch: ${esc(auch.join(", "))}</div>` : ""}
         ${p.imdb_id || (state.opts.devWd && p.external_ids?.wikidata_id) ? `<div class="links">${p.imdb_id ? `<a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>${state.opts.devWd && p.external_ids?.wikidata_id ? `<a href="https://www.wikidata.org/wiki/${esc(p.external_ids.wikidata_id)}" target="_blank" rel="noopener" title="Bei Wikidata öffnen">Wikidata</a>` : ""}</div>` : ""}
         ${socHTML(p)}
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
@@ -9305,7 +9318,7 @@ async function openBis(k, n = 3) {
     const S = {}, ss = [...new Set(show.map(x => x.s))]; await Promise.all(ss.map(async s => { S[s] = (await tmdb(`/tv/${id}/season/${s}`, { language: LANG })).episodes || []; }));
     const leer = ss.filter(s => show.some(x => x.s === s && !S[s][x.e - 1]?.overview)), En = {}; await Promise.all(leer.map(async s => { En[s] = (await tmdb(`/tv/${id}/season/${s}`, { language: "en-US" }).catch(() => ({}))).episodes || []; }));
     if (run !== BIS.run || !$("#bisDlg").open) return;
-    B.innerHTML = `${T >= 2 ? `<div class="note">Zuletzt weitergeschaut vor ${T >= 60 ? Math.round(T / 30) + " Monaten" : T >= 14 ? Math.round(T / 7) + " Wochen" : T + " Tagen"}</div>` : ""}<div class="bisl">${l.length > show.length ? `<button class="small" data-bism>↑ frühere Folgen</button>` : ""}${show.map(x => { const e = S[x.s][x.e - 1] || {}, en = En[x.s]?.[x.e - 1]?.overview, t = e.overview || (en ? en + " (englisch)" : "Zu dieser Folge gibt es keinen Text."); return `<div class="bise"><div class="st"${e.still_path ? ` style="background-image:url('${IMG}${imgSz("w300")}${esc(e.still_path)}')"` : ""}></div><div><span class="note">S${x.s} · F${x.e}</span><b>${esc(e.name || "Folge " + x.e)}</b><p>${esc(t)}</p></div></div>`; }).join("")}</div><div class="bisw">▶ Weiter geht es mit <b>Staffel ${nx.s}, Folge ${nx.e}</b></div>`;
+    B.innerHTML = `${T >= 2 ? `<div class="note">Zuletzt weitergeschaut vor ${T >= 60 ? Math.round(T / 30) + " Monaten" : T >= 14 ? Math.round(T / 7) + " Wochen" : T + " Tagen"}</div>` : ""}<div class="bisl">${l.length > show.length ? `<button class="small" data-bism>↑ frühere Folgen</button>` : ""}${show.map(x => { const e = S[x.s][x.e - 1] || {}, en = En[x.s]?.[x.e - 1]?.overview, t = e.overview || (en ? en + " (englisch)" : "Zu dieser Folge gibt es keinen Text."); return `<div class="bise"><div class="st"${e.still_path ? ` style="background-image:url('${IMG}${imgSz("w300")}${esc(e.still_path)}')"` : ""}></div><div><span class="note">S${x.s} · F${x.e}</span><b>${esc(e.name || "Folge " + x.e)}</b><p>${esc(t)}</p>${crewZ(epCrew(e))}</div></div>`; }).join("")}</div><div class="bisw">▶ Weiter geht es mit <b>Staffel ${nx.s}, Folge ${nx.e}</b></div>`;
   } catch (e) { if (run === BIS.run) B.innerHTML = `<p>${esc(errorText(e))}</p><button class="small" data-bisr>↻ Nochmal</button>`; }
 }
 $("#detail").addEventListener("click", e => { const b = e.target.closest("[data-bis]"); if (b) { e.stopPropagation(); openBis(b.dataset.bis); } }, true);
@@ -10267,6 +10280,8 @@ const regionName = c => { try { regionNames = regionNames || new Intl.DisplayNam
 const flagOf = c => /^[A-Z]{2}$/.test(c) ? String.fromCodePoint(...[...c].map(ch => 127397 + ch.charCodeAt(0))) : "🏳";
 
 // 🟩 Folgen-Heatmap: Staffeln × Folgen, gefärbt nach Bewertung
+const epCrew = e => { const f = (...j) => [...new Set((e.crew || []).filter(x => j.includes(x.job)).map(x => x.name))].slice(0, 2).join(", "), r = f("Director"), b = f("Writer", "Screenplay", "Teleplay"); return [r && "Regie: " + r, b && "Buch: " + b].filter(Boolean).join(" · "); };
+const crewZ = t => t ? `<span class="epcr">${esc(t)}</span>` : "";
 const epHeatCache = new Map();
 const epHeatWait = new Map();
 async function loadEpSeasons(id, d) {
@@ -10278,7 +10293,7 @@ async function loadEpSeasons(id, d) {
     const res = await Promise.all(chunks.map(c => tmdb(`/tv/${id}`, { language: LANG, append_to_response: c.map(n => "season/" + n).join(",") })));
     const seasons = nums.map(n => {
       const sd = res.map(r => r["season/" + n]).find(Boolean);
-      return sd ? { n, eps: (sd.episodes || []).map(e => ({ e: e.episode_number, name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date })) } : null;
+      return sd ? { n, eps: (sd.episodes || []).map(e => ({ e: e.episode_number, name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date, cr: epCrew(e) })) } : null;
     }).filter(x => x && x.eps.length);
     epHeatCache.set(id, seasons);
     return seasons;
@@ -10343,7 +10358,7 @@ function renderEpCurve(id, seasons) {
     let bi = -1, bd = 1e9; pts.forEach((p, i) => { const d = (sx(p.x) - q.x) ** 2 + ((sy(p.v) - q.y) / 3) ** 2; if (d < bd) { bd = d; bi = i; } });
     if (bi < 0) return; const p = pts[bi];
     svg.querySelectorAll("circle.sel").forEach(c => c.classList.remove("sel")); svg.querySelector(`circle[data-i="${bi}"]`)?.classList.add("sel");
-    $("#epInfo").innerHTML = `<b>S${p.s}E${p.e}</b> · ${esc(p.name || "")}<br>★ ${fmt1(p.v)} <span class="note">(${p.c.toLocaleString("de-DE")} Stimmen)</span>${p.date ? " · " + fmtDate(p.date) : ""}${p.seen ? " · 👁 gesehen" : ""}`;
+    $("#epInfo").innerHTML = `<b>S${p.s}E${p.e}</b> · ${esc(p.name || "")}<br>★ ${fmt1(p.v)} <span class="note">(${p.c.toLocaleString("de-DE")} Stimmen)</span>${p.date ? " · " + fmtDate(p.date) : ""}${p.seen ? " · 👁 gesehen" : ""}${crewZ(p.cr)}`;
   };
 }
 const epLv = (v, c) => !c || !v ? "x" : v >= 9 ? "a" : v >= 8.3 ? "b" : v >= 7.6 ? "c" : v >= 6.8 ? "d" : v >= 6 ? "e" : "f";
@@ -10366,7 +10381,7 @@ function renderEpHeat(id, seasons) {
     const c = ev.target.closest("[data-ep]"); if (!c) return;
     const [sn, en] = c.dataset.ep.split("|").map(Number), e = seasons.find(x => x.n === sn)?.eps.find(x => x.e === en); if (!e) return;
     $("#epBody").querySelectorAll(".epc.sel").forEach(x => x.classList.remove("sel")); c.classList.add("sel"); heatWave($("#epBody"), c);
-    $("#epInfo").innerHTML = `<b>S${sn}E${en}</b> · ${esc(e.name || "")}<br>★ ${e.v ? fmt1(e.v) : "–"} <span class="note">(${e.c.toLocaleString("de-DE")} Stimmen)</span>${e.date ? " · " + fmtDate(e.date) : ""}`;
+    $("#epInfo").innerHTML = `<b>S${sn}E${en}</b> · ${esc(e.name || "")}<br>★ ${e.v ? fmt1(e.v) : "–"} <span class="note">(${e.c.toLocaleString("de-DE")} Stimmen)</span>${e.date ? " · " + fmtDate(e.date) : ""}${crewZ(e.cr)}`;
   };
 }
 
@@ -19227,7 +19242,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["✒ Titel-Fenster: echter Schriftzug, Werbespruch und die Gründe für die FSK (antippen)",
+  "4.74": ["📺 Staffeln im Vergleich mit Text zum Aufklappen, Regie und Drehbuch je Folge, bei Personen Alter und andere Namen",
+           "✒ Titel-Fenster: echter Schriftzug, Werbespruch und die Gründe für die FSK (antippen)",
            "🎬 Neue Genre-Animationen: Lasso (Western), Dia-Abend (Doku) und Puzzle (Mystery)",
            "🎞 Oben beim Film: Zeichen für eine Szene nach dem Abspann und für wahre Geschichten",
            "📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei. Im Optimierer holt + jeden Dienst dazu",
@@ -20391,6 +20407,7 @@ function allAtGlanceHTML() {
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
       R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
+      R("📊 Staffeln im Vergleich", "Reiter Staffeln, aufklappen: höhere Säule = besser bewertet, gelb = beste. Staffel antippen zeigt, worum es geht (kann etwas verraten)"),
       R("✒ Echter Schriftzug", "statt des Titels, wenn TMDB einen hat. Abschaltbar unter ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("Warum diese FSK?", "gepunktet unterstrichene FSK antippen, zum Beispiel „Gewalt, Bedrohung“. Meist nur bei neueren Filmen eingetragen"),
       R("🎞 Nach dem Abspann, wahre Geschichte", "kleine Zeichen neben den Bewertungen. Grüner Haken = es kommt noch eine Szene, grau = keine eingetragen. Antippen erklärt es"),
