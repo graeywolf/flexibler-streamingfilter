@@ -25,7 +25,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 268 | live 4.73 | 🗺 **Schatzkarte:** roter Weg folgt dem Pfad, durch eine Höhle statt über den Berg | `v486`, Bild |
 | 269 | live 4.73 | ✏ **Zeichen statt Emojis** in Überschriften, Knöpfen und Menüs (ohne ⚙, 🎲 bleibt). Rest in Listen, Karten, Statistik offen | Bild |
 | 271 | in Beta | 👋 **A Einstieg für Freunde:** App als Neuling durchgehen, Stolperstellen beheben | Liste vorher/nachher, Test |
-| 272 | bereit, Beta-Lauf 3 | ⏱ **B Tempo und kein Netz:** große Listen, Statistik, langes Benutzen; erst messen (127) | Messwerte vorher/nachher |
+| 272 | in Beta | ⏱ **B Tempo und kein Netz:** große Listen, Statistik, langes Benutzen; erst messen (127) | Messwerte vorher/nachher |
 | 273 | in Beta | ✏ **C Restliche Emojis** in Listen, Personen, Karten, Statistik (ohne ⚙, 🎲 bleibt) | Bild; danach Code nach Textabfragen durchsuchen |
 | 274 | in Beta | 📊 **D Zahlenbilder** im Sinn von „Hinter der Kamera“, z. B. Personen, Filmreihen | je 2 bis 3 Fassungen |
 | 275 | in Beta; Lasso, Dia, Puzzle warten auf Auswahl (`tools/entwuerfe`) | 🎭 **E Neue Genre-Animationen**, Entwürfe zur Auswahl | Bildfolgen |
@@ -41,6 +41,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 285 | nur gemerkt | 🏡 **Zweiter Ort neben dem Raum**, z. B. Garten oder Keller, kein ähnliches Zimmer. Noch ohne Idee, wozu | – |
 | 286 | „Frauen am Werk“ in Beta, Rest wartet auf Auswahl | ✓✗~ **Weitere Zeichen wie der Bechdel-Test:** Frauen am Werk (F-Rating: Regie, Drehbuch, Hauptrolle, aus TMDB ableitbar), Szene nach dem Abspann, wahre Geschichte, Neuverfilmung, Serie fertig erzählt | fehlt eine Angabe: „~“, nie „nein“ raten |
 | 287 | nur gemerkt, später | 🌐 **Sprachen als Zusatzpaket:** Texte aus index.html herauslösen, je Sprache eine eigene Datei, die erst bei Auswahl geladen und offline gemerkt wird; TMDB-Sprache mitschalten. Rund 2.800 Textstücke, 18.000 Wörter | gehört zu 229 (Aufteilen), Mehrzahl und Datumsformate beachten |
+| 288 | bereit | 📡 **Gemerkter Titel ohne Netz:** Titel-Fenster zeigt offline nur einen Hinweis, obwohl Poster, Jahr und Genres auf dem Handy liegen | – |
 | 270 | live 4.73 | 🧵 **Staffel-Fäden feiner:** dünner, gedämpft, weichen Gesichtern aus, Bedeutung der Dicke steht unten | `v487` |
 | 267 | nur notiert | 🔎 Auflisten, was TMDB für „Mehr“ im Titel-Fenster noch hergibt | Liste im Chat |
 | 249 | live 4.73 | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |

@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **⚡ Tempo:** Die Posterwand sortiert und zoomt auch mit vielen Titeln fast sofort. Filmfäden öffnen ab dem zweiten Mal ohne Wartezeit.
+- **📡 Ohne Netz:** Die App sagt klarer, was trotzdem geht. Das Titel-Universum verliert dabei keine Verbindungen mehr.
 - **🧸 Spielzeugkiste im Raum:** 24 Spielsachen, jedes führt in seinen Bereich. Lieblinge kommen auf Fensterbank, Rechner oder Schreibtisch.
 - **🛋 Inventar unter dem Raum:** großer oder kleiner Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen.
 - **🫙 Einmachglas** mit deinen Titelbildern (Gefühls-Haufen) und **Polaroids** über dem Fenster (Erinnerungswand).
