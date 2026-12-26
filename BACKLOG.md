@@ -69,7 +69,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 327 | Idee, später | 📚 **Karten für Bücher:** gelesene Bücher geben auch Sammelkarten | nur gemerkt |
 | 329 | Idee, später | 🗑 **Mülleimer im Raum**, in dem die leeren Packungen liegen | nur gemerkt |
 | 328 | gebaut (4.75) | 🎴 **Kartenstapel im Raum**, führt zu den Sammelkarten; zwei, drei lose Karten daneben. Später vielleicht in einem weiteren Bereich mit Kameraschwenk | erste Fassung für 4.75 |
-| 326 | Platzhalter gebaut (4.75), **richtige Motive offen** | 🧸 **Maskottchen-Päckchen:** sehr seltene Sammelkarten der Begleiter, nur 3 Karten; kommen durch Beschäftigung mit Begleitern und Raum | Aussehen der Packung „perfekt“, Motive der Karten offen |
+| 326 | Platzhalter gebaut (4.75), **richtige Motive offen, später:** Begleiter in Filmszenen, z. B. Hai als Pirat, Katze als Detektivin (Besitzer: klingt gut) | 🧸 **Maskottchen-Päckchen:** sehr seltene Sammelkarten der Begleiter, nur 3 Karten; kommen durch Beschäftigung mit Begleitern und Raum | Aussehen der Packung „perfekt“, Motive der Karten offen |
 | 322 | bereit, Nachtlauf | 🔋 **Dauertest:** wird die App nach 30 Minuten langsamer, läuft im Hintergrund etwas weiter? | Messwerte |
 | 321 | bereit, Nachtlauf | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
 | 320 | bereit, Nachtlauf | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
