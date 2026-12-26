@@ -6,9 +6,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## In Arbeit (4.75)
+- Leseecke: Mangas und Comics stehen kleiner im untersten Fach (automatisch erkannt, im Buchfenster änderbar). Zwei Kisten mit Zettel als Ordner im Bücher-Reiter: umbenennen, füllen, im Buchfenster zuordnen. Das Buch auf dem Tisch liegt schräg.
 - **📖 Bücher:** neuer Reiter. Titel oder Autor suchen (Open Library), merken, „Lese ich“, „Gelesen“, Sterne, Lieblingsbuch. Balken zeigt den Stand, Antippen filtert. Das Buch-Fenster zeigt Verfilmungen (Wikidata, Poster von TMDB), die ganze Reihe und Links. Merken geht auch bei der Buchvorlage im Titel-Fenster und in der Bücherwand, von dort führen Knöpfe zu allen Büchern des Autors und zu den eigenen. Liegt in der Sicherung.
 - **🎬 Genre-Animationen:** Western mit Duell und Steckbrief (statt Saloontür, Lasso bleibt), Horror mit „Die letzte Aufnahme“ und „Augen im Dunkeln“ (statt „Dreimal Licht“). Bei Kindertiteln kommt nur das Lasso.
-- **✒ Logo im Titel-Fenster:** deutsch, sonst englisch, erst dann ohne Sprachangabe. Heißt der Titel hier anders (Navy CIS), steht er klein darunter. Antippen schaltet das Logo aus, der Schalter steht in ⚙ → Titel-Fenster ganz oben.
+- **👉 Dreier-Reiter** (Trends/Kino/Studios und Personen/Karten/Erfolge): Nur das aktuelle Zeichen trägt die volle Akzentfarbe, der Knopf ist zart getönt.
+- **📚 Leseecke im Raum:** Bücherregal am linken Rand antippen, dann dreht sich der Blick in den bisher unsichtbaren Teil des Zimmers. Gelesene und Lieblingsbücher mit Cover oder Buchrücken, das aktuelle Buch auf dem Tisch.
+- **👣 Wie viele Schritte:** Verbindungsleute mit ✕ streichen und ohne sie neu verbinden, mit ↶ wieder zulassen.
+- **🍾 Mate-Zähler:** Kasten im Raum antippen, Flasche wählen, sie rutscht nach rechts. Monat für Monat, dazu Jahresübersicht und Kosten (1,08 € je Flasche, änderbar). Dazu Verbrauch je Tag und Vorrat zu Hause mit „reicht noch … Tage“. In der Sicherung enthalten.
+- **🍾 Mateflaschen im Raum:** nach Jahreszeit (normal, Granat, Winter ab 15. Oktober, Beere ab Frühjahr) oder fest gewählt, lange drücken zeigt die Zeiten, 🔔 meldet Beginn und Ende der Saison, erfundene Etiketten. Dazu ein kleiner, gemischter Kasten. Der Begleiter schimpft über den Hai.
+- **🛋 Regal mit Filmhüllen** führt zu „Gesehen“ nach eigenen Sternen, nicht mehr zu den Fundstücken.
+- **✒ Logo im Titel-Fenster:** deutsch, sonst englisch, erst dann ohne Sprachangabe. Heißt der Titel hier anders (Navy CIS), steht er klein darunter. Antippen schaltet das Logo aus und wieder an, der Schalter steht in ⚙ → Titel-Fenster ganz oben.
 - **ℹ️ Neuigkeiten und „Alles auf einen Blick“:** Emojis wieder vorn, statt der Punkte, bei allen Versionen.
 
 ## v4.74 – Buchreihen, Tarife und ein Raum zum Einrichten
