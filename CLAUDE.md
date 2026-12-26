@@ -126,6 +126,7 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
   2. Alles, was über den Einzelfall hinaus gilt, hier eintragen, mit dem **Warum**, nicht nur dem Was.
   3. Gegenlesen: Steht jeder Punkt in `BACKLOG.md`, `FRAGEN.md` oder hier? Fehlt etwas, nachtragen.
   4. Prüfen, ob ein Fehler schon einmal vorkam. **Ab dem zweiten Mal reicht keine Regel mehr:** Ursache suchen und eine technische Sperre bauen.
+- **Code darf nicht am sichtbaren Text hängen** (26.12.2026: Das Feuerwerk beim Folgen prüfte auf „⭐“ im Knopf und fiel beim Zeichentausch still aus). Zustand über Klasse, `aria-pressed` oder Daten abfragen. Vor jedem Umbau von Beschriftungen in `index.html` und `tests/` nach `textContent`/`innerText` mit `includes`, `startsWith`, `match`, `test` und nach dem alten Zeichen suchen.
 - **Zu früh gesichert (zweimal passiert).** Ursache: Tests liefen im Hintergrund, während schon gesichert und veröffentlicht wurde, und nichts hielt das auf. Danach kam noch eine kleine Änderung, für die der grüne Stand nicht mehr galt. Sperre: `tools/gruen.sh test1 test2 …` lässt die betroffenen Tests laufen und merkt sich bei Grün genau diesen Stand von `index.html`. `tools/publish_beta.sh` weigert sich ohne diesen Vermerk, `tools/gruen.sh --ist` prüft ihn vor dem Sichern.
 - Gegen das Wochenlimit hilft der Wecker nicht.
 

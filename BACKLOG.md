@@ -24,6 +24,21 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 266 | nur notiert | 🎨 **Gestaltung, die ihm sehr gefällt:** Kosten an der Kinokasse und der geteilte Balken „Hinter der Kamera“: ein Balken, wenige Farben, sofort lesbar. Vorbild für neue Zahlen-Ansichten | – |
 | 268 | auf dev (26.12.2026) | 🗺 **Schatzkarte:** roter Weg folgt dem Pfad, durch eine Höhle statt über den Berg | `v486`, Bild |
 | 269 | auf dev (26.12.2026) | ✏ **Zeichen statt Emojis** in Überschriften, Knöpfen und Menüs (ohne ⚙, 🎲 bleibt). Rest in Listen, Karten, Statistik offen | Bild |
+| 271 | bereit, Beta-Lauf 3 | 👋 **A Einstieg für Freunde:** App als Neuling durchgehen, Stolperstellen beheben | Liste vorher/nachher, Test |
+| 272 | bereit, Beta-Lauf 3 | ⏱ **B Tempo und kein Netz:** große Listen, Statistik, langes Benutzen; erst messen (127) | Messwerte vorher/nachher |
+| 273 | bereit, Beta-Lauf 3 | ✏ **C Restliche Emojis** in Listen, Personen, Karten, Statistik (ohne ⚙, 🎲 bleibt) | Bild; danach Code nach Textabfragen durchsuchen |
+| 274 | bereit, Beta-Lauf 3 | 📊 **D Zahlenbilder** im Sinn von „Hinter der Kamera“, z. B. Personen, Filmreihen | je 2 bis 3 Fassungen |
+| 275 | bereit, Beta-Lauf 3 | 🎭 **E Neue Genre-Animationen**, Entwürfe zur Auswahl | Bildfolgen |
+| 276 | bereit, Beta-Lauf 3 | 📤 **F Decks und Kategorien als Datei weitergeben** (112) | Herkunft „von …“, nie überschreiben |
+| 277 | bereit, Beta-Lauf 3 | 🔎 **Was TMDB hergibt** (267): 1. für „Mehr“, 2. insgesamt: schon genutzt, noch frei. Je Punkt Idee in Klammern, vorgeschlagener Ort in der App oder neue Rubrik. Hübsch gestaltet für ihn, kein Artefakt nötig | Bildblatt, Quelle: Dokumentation |
+| 278 | bereit, Beta-Lauf 3, nach A bis F, wichtig | 🛋 **Raum einrichten (Housing), Schwerpunkt Dinge als Abkürzung:** Gegenstände führen in ihren Bereich, z. B. Würfel → 🎲, Einmachglas auf der Fensterbank → Gefühls-Haufen, Polaroids an der Wand → Erinnerungswand. Nicht alles einzeln: gesammelt in Spielzeugkiste oder auf dem Schreibtisch (kleines Glücksrad usw.). Unten im Raum ein **Inventar** zum Auswählen. Wenige Umbauten für den Anfang, z. B. Schrank gegen Wandregal | Erst Liste: Menüpunkt → Gegenstand → sinnvoll? |
+| 279 | bereit, Beta-Lauf 3, Vorrang im Raum | 📺 **Größerer Flachbildfernseher** zum Austauschen, damit die Merkliste besser zu sehen ist | Bild |
+| 280 | bereit, Beta-Lauf 3 (Entwurf) | 👀 **Im Raum umsehen:** heutige Ansicht bleibt der Überblick (Gläser, Polaroids klein). Antippen führt mit Schwenk näher heran, z. B. nach rechts zu Schreibtisch, Fenster und Fensterbank. Dort groß und scharf mit echten Bildern: Murmeln in den Gläsern, eigene Polaroids. Kein freies Zoomen überall nötig, leichter für das Handy | Bild vorher prüfen |
+| 281 | bereit, Beta-Lauf 3 | 🛋 **Raum:** Lavalampe, Teppichfarbe, Poster und Polaroids an der Wand | – |
+| 282 | bereit, Beta-Lauf 3 | 📳 **Vibrationsmuster je Bedeutung** (108): Anwendungsfälle vorschlagen, zum Fühlen im Artefakt, falls das Handy es dort zulässt, sicher aber in der Beta. Letzter Ausweg: Video mit Brummton | Testseite |
+| 283 | bereit, Beta-Lauf 3 | 🖼 **README-Bilder erneuern** | – |
+| 284 | bereit, Beta-Lauf 3 | 🧵 **Staffel-Fäden nur bis zu deiner Staffel**, „Rest zeigen“ gegen Spoiler | Test |
+| 285 | nur gemerkt | 🏡 **Zweiter Ort neben dem Raum**, z. B. Garten oder Keller, kein ähnliches Zimmer. Noch ohne Idee, wozu | – |
 | 270 | auf dev (26.12.2026) | 🧵 **Staffel-Fäden feiner:** dünner, gedämpft, weichen Gesichtern aus, Bedeutung der Dicke steht unten | `v487` |
 | 267 | nur notiert | 🔎 Auflisten, was TMDB für „Mehr“ im Titel-Fenster noch hergibt | Liste im Chat |
 | 249 | in Beta (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
