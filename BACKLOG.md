@@ -62,6 +62,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 310 | bereit | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
 | 311 | Idee | 👻 **Horror: zweite Animation** neben „Dreimal Licht“ | Wunsch aus Lauf 4. Erst Entwürfe zeigen. Übrige Animationen: Rückfrage gestellt, ob angekreuzt „gut“ oder „überarbeiten“ heißt |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
+| 313 | Notiz | 📖 **Eigener Bücher-Bereich:** Bücher suchen und merken | nur notiert, nicht bauen. Quelle wäre Open Library (kennt Titel, Autor, Cover) |
+| 314 | Notiz | 📚 **Bücherecke im Raum:** Lieblingsbücher hinstellen, wahlweise mit Rücken oder Vorderseite (Cover) | nur notiert. Gleiche Technik wie die Filmhüllen (309) |
 | 305 | mit 4.74 | 🐞 Programmtext auf „Abo-Tagebuch“ und abbrechendes langes Drücken: auf `dev` behoben, geht mit 4.74 live, nicht eilig | – |
 | 307 | live 4.74 | 💶 **Steckbrief je Dienst:** Preis im Monat je Tarif, in Klammern frühere Aktionen (z. B. Weihnachten), Bildqualität (SD/HD/4K), Geräte gleichzeitig, Teilen, Werbung. Tarif mit Download blau. Ort: Abo-Check, eigener Knopf ⓘ neben dem gewählten Dienst; dazu lange drücken auf den Dienst in den Leisten | Es gibt keine freie Schnittstelle dafür: eigene Datei `daten/`, von Hand recherchiert, mit Quelle und „Stand“ je Dienst, nach etwa 3 Monaten „kann veraltet sein“. Zuerst die rund 12 großen Dienste. Nichts raten, Lücken weglassen |
 | 308 | live 4.74 | 📚 **Buchreihe zum Wischen:** je Band ein Cover, auch bei Mangas und Comics (Open Library) | Startet beim Band der Vorlage. Cover kommen erst, wenn der Band in die Nähe rückt |
