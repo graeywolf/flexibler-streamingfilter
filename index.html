@@ -1342,6 +1342,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .mfr { margin: 8px 0 4px; display: grid; gap: 7px; } .mfr .chips { gap: 6px; } .mfr button { min-height: 34px; } .mfr button.exc { text-decoration: none; } .mfr small { color: var(--muted); font-size: 12px; margin-left: 4px; font-weight: 400; } .mfr .note { font-size: 12.5px; min-height: 34px; display: flex; align-items: center; }
   /* v4.51 Mehr zum Titel */
   .detail .ratings.voll { height: auto; }
+  .detail .ratings .faw { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; } .faw .zi { width: 16px; height: 16px; margin-right: 1px; } .faw i { width: 9px; height: 9px; border-radius: 50%; box-sizing: border-box; border: 1.500px solid #7d8597; } .faw i.ja { background: #5bd28a; border-color: #5bd28a; } .faw i.offen { border-style: dashed; opacity: .75; }
   .detail .ratings .bech { font-weight: 700; cursor: pointer; } .bech i { font-style: normal; margin-left: 3px; } .bech.b1 i { color: #5bd28a; } .bech.b0 i { color: #ff9d6b; } .bech.b2 i { color: #ffc94d; }
   .vlb { margin: 2px 0 10px; font-size: 13.5px; } .vlb ol { list-style: none; margin: 6px 0; padding: 0; } .vlb li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; padding: 7px 8px; border-top: 1px solid var(--line); align-items: baseline; }
   .vlb li b.n { color: var(--muted); font-weight: 600; text-align: right; } .vlb li small { color: var(--muted); } .vlb li.here { background: color-mix(in srgb, var(--accent) 14%, transparent); border-radius: 8px; } .vlb li a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; } .vlb li.bald { opacity: .7; }
@@ -1485,7 +1486,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #fogMap .fgc.on { background: color-mix(in srgb, var(--gc) 82%, #14171e); } .fgr:has(.on) .fgl { background: none; color: #fff; }
   .btnrow button > .zi, #tileMenu button > .zi, #solarPop button > .zi, .fde button > .zi, #fdSeg button > .zi, button.small > .zi, .epsw button > .zi, .notel > .zi, button.on > .zi { width: 17px; height: 17px; margin-right: 5px; vertical-align: -.24em; } button[aria-label]:has(> .zi:only-child) > .zi, .icon > .zi { margin-right: 0; } #fdB button:not([aria-label]) > .zi { width: 14px; height: 14px; margin-right: 3px; vertical-align: -.18em; } .zi.voll { fill: currentColor; } h2 > .zi { color: var(--accent); } h3 > .zi, h4 > .zi, .hopw > summary > .zi { width: 18px; height: 18px; margin-right: 4px; color: color-mix(in srgb, var(--accent) 74%, #fff); }
   #tabMore .zi, #tabPeople .zi { width: 18px; height: 18px; vertical-align: -.24em; } .bell > .zi { width: 20px; height: 20px; vertical-align: -.2em; } button.icon > .zi { width: 19px; height: 19px; vertical-align: -.25em; }
-  .zi { pointer-events: none; } small > .zi { width: 15px; height: 15px; vertical-align: -.22em; } .kidv.fx-kopf .hbtns .bell > .zi { display: none; }
+  .symtab span > .zi { width: 16px; height: 16px; vertical-align: -.2em; } .zi { pointer-events: none; } small > .zi { width: 15px; height: 15px; vertical-align: -.22em; } .kidv.fx-kopf .hbtns .bell > .zi { display: none; }
   .vibd { margin: 2px 0 8px; } .vibd summary { color: var(--muted); font-size: 13px; cursor: pointer; } #vibL button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; margin-top: 6px; text-align: left; border-radius: 10px; } #vibL span { flex: 1 1 0; min-width: 0; } #vibL b, #vibL small { display: block; } #vibL small { color: var(--muted); } #vibL svg { flex: 0 0 42%; height: 16px; } #vibL rect { fill: var(--accent); }
   /* zd: Lebenswerk und Etappen */
   .zdk { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 11px; margin: 8px 0; } .zdk svg.zdv { display: block; overflow: visible; width: 100%; touch-action: manipulation; cursor: pointer; } .zdk text { fill: #b3b9c5; font: 500 10px system-ui, sans-serif; font-variant-numeric: tabular-nums; } .zdk text.h { fill: var(--text); font-weight: 650; }
@@ -1493,6 +1494,12 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .zdl { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 8px; font-size: 12.5px; color: #b3b9c5; } .zdl span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; } .zdl i { width: 10px; height: 10px; border-radius: 2.5px; flex: none; } .zdl b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
   .zds { display: flex; gap: 6px; margin-top: 9px; } .zds button { min-height: 34px; padding: 4px 13px; border-radius: 999px; font-size: 12.5px; }
   .zdi { display: flex; align-items: center; gap: 10px; margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 13px; line-height: 1.4; } .zdi > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .zdi button { flex: none; min-height: 36px; } .zdi small { display: block; font-size: 12.5px; color: #b3b9c5; } .zdv .sel { stroke: #fff; stroke-width: 1.4; }
+  /* Einstieg für Neue */
+  .eaact { margin: 14px 0 6px; } .eaact button { flex: 1 1 auto; } .eanote { margin: 0 0 14px; line-height: 1.5; } .eanote a, #eaAnl { color: var(--accent); }
+  @media (max-width: 400px) { .eaact { flex-wrap: nowrap; gap: 6px; } .eaact button { padding-inline: 8px; font-size: 14px; white-space: nowrap; } }
+  .eaios { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 14px; line-height: 1.45; }
+  .eahin { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+  .nokey .keyfehlt { display: inline-block; white-space: nowrap; } #keyMsg.bad { display: block; margin: 8px 0 0; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2235,7 +2242,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <input id="provFilter" type="search" placeholder="Dienst suchen …">
       </div>
       <div id="provList" class="provlist"></div>
-      <div class="row" style="margin-top:8px"><button class="small" data-abo-auf>${zi("buch")}Abo-Tagebuch</button><button class="small" data-kuend>✂ Dienst kündigen</button></div>
+      <div class="row" style="margin-top:8px"><button class="small" data-abo-auf>Abo-Tagebuch</button><button class="small" data-kuend>✂ Dienst kündigen</button></div>
     </details>
     <details class="sset" id="secCats"><summary>🏷 Kategorien &amp; Emoji</summary>
       <label class="tog"><input type="checkbox" id="catEmoji"> Kategorien als Emoji anzeigen</label>
@@ -2328,6 +2335,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optFeat"> 🏷 „Was kommt darin vor?“ zeigen</label>
       <label class="tog"><input type="checkbox" id="optStPin"> 📌 Angepinnte Studios unter dem Poster zeigen</label>
       <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
+      <label class="tog"><input type="checkbox" id="optFaw"> ♀ Frauen am Werk bei Filmen</label>
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
       <label class="tog"><input type="checkbox" id="optBuch"> 📚 Bücher in der Poster-Wand</label>
@@ -3734,7 +3742,7 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
 // Zeichen für den unteren Bereich im Titel-Fenster. 24er-Raster, Strich 1.6, runde Enden, Farbe = currentColor.
-const ZI = {
+const ZI = { venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
   muell: `<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 10.500v5.500M13.700 10.500v5.500"/>`, teilen: `<path d="M12 14.500V3.500M8 7l4-3.800L16 7M5 12v8h14v-8"/>`, laden: `<path d="M12 3.500v11M8 11l4 3.800 4-3.800M5 14v6h14v-6"/>`, kopf: `<path d="M4 17v-4a8 8 0 0 1 16 0v4"/><rect x="3.500" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/>`, mikro: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>`, nadel: `<path d="M8.500 3.500h7M9.500 3.500l.4 6-3 3.500h10.200l-3-3.500.4-6M12 13v7.500"/>`, mond: `<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>`,
   // Reiter
   e: `<circle cx="12" cy="12" r="8.5"/><path d="M15.800 8.200l-2.300 5.300-5.300 2.300 2.300-5.300z"/>`,
@@ -4714,7 +4722,7 @@ function loadSearch(reset) {
     () => {
       if (on && !state.shown && state.qSkip) { state.qAll = state.query; state.qNone = true; loadSearch(true); return; }   // nichts passt: lieber alles zeigen als eine leere Seite
       const andere = () => { if (state.qOther) $("#status").insertAdjacentHTML("beforeend", ` <button class="small" data-qtyp>+ ${state.qOther} ${state.type === "movie" ? (state.qOther === 1 ? "Serie" : "Serien") : (state.qOther === 1 ? "Film" : "Filme")} zeigen</button>`); };
-      if (!state.shown) { setStatus(`Nichts gefunden für „${state.query}“${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.`, false, state.qOther ? "" : satzT ? "Als Beschreibung verstanden: oben auf 🪄 tippen." : "Schreibweise prüfen oder den Originaltitel versuchen."); andere(); return; }
+      if (!state.shown) { setStatus(`Nichts gefunden für „${state.query}“${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.`, false, state.qOther ? "" : satzT ? "Als Beschreibung verstanden: oben auf 🪄 tippen." : state.query.trim().split(/\s+/).length > 2 ? "Schreibweise prüfen oder kürzer beschreiben, z. B. „Komödie unter 90 Minuten“." : "Schreibweise prüfen oder den Originaltitel versuchen."); andere(); return; }
       const q = `Suche „${state.query}“`;
       if (cf && state.qNone) { setStatus(`${q} · Nichts davon passt (${cf.txt}), hier sind alle Treffer`); andere(); return; }
       setStatus(cf ? `${q} · ${on ? cf.txt : "alle Treffer"}` : `${q} · deine Dienste hervorgehoben, andere abgedunkelt`);
@@ -5417,7 +5425,7 @@ async function loadSeen() {
   const run = ++state.run;
   $("#more").hidden = true;
   let items = Object.values(seen).filter(s => typesNow().includes(s.type));
-  if (!items.length) { mselAus(); $("#grid").innerHTML = ""; if (Object.keys(seen).length) { leer("lupe", `Noch keine ${state.type === "movie" ? "Filme" : "Serien"} als gesehen markiert.`, ["typ", "Filme und Serien zeigen"]); return; } leer("popcorn", "Noch nichts als gesehen markiert. In einem Titel auf das Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
+  if (!items.length) { mselAus(); $("#grid").innerHTML = ""; if (Object.keys(seen).length) { leer("lupe", `Noch keine ${state.type === "movie" ? "Filme" : "Serien"} als gesehen markiert.`, ["typ", "Filme und Serien zeigen"]); return; } leer("popcorn", "Noch nichts als gesehen markiert. In einem Titel auf das geschlossene Auge tippen.", ["add", "Gesehenes nachtragen"], ["imp", "Aus anderer App holen"]); return; }
   const total = items.length;
   if (["vote", "release"].includes(state.opts.listSort) || state.opts.seenFilter === "anime") {
     if (items.some(s => s.genreIds === undefined || s.minutes === undefined)) setStatus("Lade Infos …");
@@ -5996,6 +6004,7 @@ function renderDetail(type, d, prov) {
         ${state.opts.shareBtn ? `<button data-act="share" title="Teilen" data-help="Titel teilen: Name, Jahr und TMDB-Link (oder in die Zwischenablage)"><i class="ic">📤</i></button>` : ""}
         ${trailerBtn}
       </div>
+      ${eaHin(type)}
       ${up ? `<div class="upcoming">${esc(up)}<span id="dUhr"></span></div>` : ""}
       ${geldOben(type, d)}
       ${ampBox(k)}
@@ -6224,7 +6233,7 @@ $("#detail").addEventListener("click", e => {
     case "known": { const box = $("#dKnown"), eye = box.querySelector(".eye"); box.classList.toggle("open"); eye.classList.remove("blink"); void eye.offsetWidth; eye.classList.add("blink"); buzz(8); break; }
     case "ovmore": ovToggle(); break;
     case "vsprung": vorlHin(b.dataset.i); break;
-    case "bech": toast(b.dataset.help, b); break;
+    case "bech": case "faw": toast(b.dataset.help, b); break;
     case "trs": trSeason(Number(b.dataset.s)); break;
     case "trv": trPlay(b.dataset.yt); break;
     case "trmore": TR.all = true; trPaint(); break;
@@ -7767,6 +7776,8 @@ function animIc(act, cls) {
   i.classList.remove(cls); void i.offsetWidth; i.classList.add(cls);
   i.addEventListener("animationend", () => i.classList.remove(cls), { once: true });
 }
+// 👋 Solange noch kaum etwas eingetragen ist: eine Zeile sagt, was Auge und Stern tun
+const eaHin = type => Object.keys(watch).length + Object.keys(seen).length < 3 ? `<div class="eahin"><span>${eyeHTML(0)} gesehen</span><span>☆ merken</span>${type === "tv" ? "<span>Folgen abhaken: „Staffeln“</span>" : ""}</div>` : "";
 // Nur Knöpfe & eigene Bewertung neu zeichnen – Trailer, Listen, Reihe & Beschreibung bleiben, wie sie sind
 function refreshActs(k) {
   const box = $("#detailBody .dacts"); if (!box || detailKey !== k) return;
@@ -10785,7 +10796,7 @@ $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] ==
 $("#optFeat").addEventListener("change", e => { state.opts.feat = e.target.checked; saveOpts(); });
 $("#nmdBox").addEventListener("click", e => { const b = e.target.closest("[data-nmd]"); if (!b) return; buzz(6); const l = state.opts.nmd || [], i = b.dataset.nmd; state.opts.nmd = l.includes(i) ? l.filter(x => x !== i) : [...l, i]; saveOpts(); provDirty = true; nmdSet(); });
 $("#optTStil").addEventListener("change", e => { state.opts.tstil = e.target.value; saveOpts(); }); $("#optPName").addEventListener("change", e => { state.opts.pName = e.target.value; saveOpts(); }); $("#optSuche").addEventListener("change", e => { state.opts.suche = e.target.value; saveOpts(); });
-for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
+for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).addEventListener("change", e => { state.opts[o] = e.target.checked; saveOpts(); });
 $("#optEndAt").addEventListener("change", e => { state.opts.endAt = e.target.checked; saveOpts(); });
 $("#optTvm").addEventListener("change", e => { state.opts.tvmaze = e.target.checked; saveOpts(); });
 $("#optCardImg").addEventListener("change", e => { state.opts.cardImg = e.target.checked; saveOpts(); });
@@ -13158,7 +13169,7 @@ let mfMehr = false;
 function mfRender() {
   const box = $("#mfRow"); if (!box) return; const an = state.view === "discover" && state.searchOpen, sel = state.mf, s = an ? mfSug : null, frei = (s?.l || []).filter(x => !sel.some(y => y.key === x.key)); const eig = an && !s && !$("#search").value.trim() ? mst.filter(x => !sel.some(y => y.key === x.key)) : []; const feld = an ? $("#search").value.trim() : "", bsp = an && !feld && !sel.length; satzT = feld ? satzLies(feld) : null; box.hidden = !an || !sel.length && !s && !eig.length && !satzT && !bsp; if (box.hidden) { box.innerHTML = ""; return; }
   const z = x => x.z ? `<small>${x.z.toLocaleString("de-DE")}</small>` : "", h = "1× = mit (grün), 2× = ohne (rot), 3× = weg";
-  const neu = `${satzT ? `<button class="satzb" data-satz>🪄 <span>${satzT.txt.map(esc).join(" · ")}${satzT.rest.length ? `<small>„${esc(satzT.rest.join(" "))}“ verstehe ich nicht</small>` : ""}</span><b>zeigen ›</b></button>` : ""}${bsp ? `<button class="szb note" data-szb>🪄 Ganze Sätze gehen auch: „${esc(SZ_BSP[szB])}“</button>` : ""}${sel.length ? `<div class="chips wrap">${sel.map(x => `<button class="${x.m === 1 ? "inc" : "exc"}" data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.m === 1 ? TICK : "✕ ohne "}${x.ic} ${esc(x.n)}</button>`).join("")}</div>` : ""}${s ? frei.length ? `<div class="chips wrap">${frei.map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.ic} ${esc(x.n)}${z(x)}</button>`).join("")}</div>` : `<div class="note">${s.warte ? "🏷 Suche Merkmale …" : s.ort ? "Ort dazuschreiben, z. B. „spielt in Island“" : sel.length || satzT ? "" : "🏷 Kein Merkmal mit diesem Namen"}</div>` : ""}${eig.length ? `<div class="note mstk">★ Deine Merkmale</div><div class="chips wrap">${eig.slice(0, mfMehr ? 200 : 12).map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)}>${esc(x.n)}</button>`).join("")}${eig.length > 12 && !mfMehr ? `<button data-mfmehr>+ ${eig.length - 12}</button>` : ""}</div>` : ""}`;
+  const neu = `${satzT ? `<button class="satzb" data-satz>🪄 <span>${satzT.txt.map(esc).join(" · ")}${satzT.rest.length ? `<small>„${esc(satzT.rest.join(" "))}“ verstehe ich nicht</small>` : ""}</span><b>zeigen ›</b></button>` : ""}${bsp ? `<button class="szb note" data-szb>🪄 Ganze Sätze gehen auch: „${esc(SZ_BSP[szB])}“</button>` : ""}${sel.length ? `<div class="chips wrap">${sel.map(x => `<button class="${x.m === 1 ? "inc" : "exc"}" data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.m === 1 ? TICK : "✕ ohne "}${x.ic} ${esc(x.n)}</button>`).join("")}</div>` : ""}${s ? frei.length ? `<div class="chips wrap">${frei.map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)} title="${h}">${x.ic} ${esc(x.n)}${z(x)}</button>`).join("")}</div>` : `<div class="note">${s.warte ? "🏷 Suche Merkmale …" : s.ort ? "Ort dazuschreiben, z. B. „spielt in Island“" : sel.length || satzT ? "" : "🏷 Kein passendes Thema · Titel stehen darunter"}</div>` : ""}${eig.length ? `<div class="note mstk">★ Deine Merkmale</div><div class="chips wrap">${eig.slice(0, mfMehr ? 200 : 12).map(x => `<button data-mf="${esc(x.key)}" ${mkA(x.key, x.n)}>${esc(x.n)}</button>`).join("")}${eig.length > 12 && !mfMehr ? `<button data-mfmehr>+ ${eig.length - 12}</button>` : ""}</div>` : ""}`;
   if (box._h !== neu || !box.innerHTML) { box._h = neu; box.innerHTML = neu; }
 }
 $("#mfRow").addEventListener("click", e => {
@@ -13278,6 +13289,18 @@ async function vorlToggle(D) {
 }
 $("#detailBody").addEventListener("toggle", e => { if (e.target.matches?.("details.vorl")) vorlToggle(e.target); }, true);
 $("#detail").addEventListener("click", e => { const b = e.target.closest("[data-vgo]"); if (b) { const [t, id] = b.dataset.vgo.split(":"); openDetail(t, Number(id)); return; } const p = e.target.closest(".rvw p"); if (p && !String(getSelection())) p.classList.toggle("zu"); });
+// ♀ Frauen am Werk (angelehnt an das F-Rating): drei Punkte für Regie, Drehbuch, Hauptrolle. true = ja, false = nein, null = steht nicht fest
+function fawDaten(d) {
+  const c = d?.credits; if (!c) return null; const eine = l => [...new Map(l.map(x => [x.id, x])).values()], prf = (n, l) => { const f = l.filter(x => x.gender === 1); return { n, ja: f.length ? true : l.length && l.every(x => x.gender) ? false : null, wer: f.map(x => x.name).slice(0, 2) }; };
+  const r = [prf("Regie", eine((c.crew || []).filter(x => x.job === "Director"))), prf("Drehbuch", eine((c.crew || []).filter(x => ["Writer", "Screenplay", "Teleplay", "Co-Writer"].includes(x.job)))), prf("Hauptrolle", [...(c.cast || [])].sort((a, b) => a.order - b.order).slice(0, 2))];
+  return r.every(x => x.ja === null) ? null : r;
+}
+function fawPaint(k) {
+  const box = $("#dRatings"); box.querySelector(".faw")?.remove(); if (!k.startsWith("movie:") || !mxOn("faw")) return; const r = MX.get(k)?.faw; if (!r) return;
+  const n = r.filter(x => x.ja).length, t = `Frauen am Werk: ${n} von 3. ${r.map(x => `${x.n} ${x.ja ? "✓ " + x.wer.join(", ") : x.ja === false ? "✗" : "~ nicht eingetragen"}`).join(" · ")}. Hauptrolle = eine der beiden zuerst Genannten.`;
+  const h = `<span class="faw" data-act="faw" data-help="${esc(t)}" aria-label="${esc(t)}">${zi("venus")}${r.map(x => `<i class="${x.ja ? "ja" : x.ja === false ? "nein" : "offen"}"></i>`).join("")}</span>`, b = box.querySelector(".bech"), aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
+  b ? b.insertAdjacentHTML("afterend", h) : aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
+}
 // 👭 Bechdel-Test
 const BECH = { 1: ["✓", "bestanden"], 0: ["✗", "nicht bestanden"], 2: ["~", "umstritten"] };
 function bechPaint(k) {
@@ -13286,6 +13309,7 @@ function bechPaint(k) {
     const h = `<span class="bech b${b}" data-act="bech" data-help="👭 Bechdel-Test ${BECH[b][1]}: Reden zwei Frauen mit Namen im Film über etwas anderes als einen Mann? ✓ ja · ✗ nein · ~ umstritten. Sagt nichts darüber, wie gut der Film ist." aria-label="Bechdel-Test ${BECH[b][1]}">👭<i>${BECH[b][0]}</i></span>`, aw = [...box.children].find(x => x.textContent.startsWith("🏆"));
     aw ? aw.insertAdjacentHTML("beforebegin", h) : box.insertAdjacentHTML("beforeend", h);
   }
+  fawPaint(k);
   box.classList.remove("voll"); if (!box.querySelector(".rsk") && box.scrollHeight > box.clientHeight + 4) box.classList.add("voll");
 }
 // 💰 Kosten und Einnahmen (TMDB, in US-Dollar)
@@ -13369,10 +13393,11 @@ function mxPaint(k) {
 }
 function mxLoad(type, d) {
   const k = keyOf(type, d.id), m = MX.get(k) || MX.set(k, {}).get(k), ich = () => detailKey === k; if (MX.size > 80) MX.delete(MX.keys().next().value);
-  if ($("#dMx")?.open) mxTitel(k); if (m.wd && m.rev && (type === "movie" || m.kino)) return mxPaint(k);
+  if ($("#dMx")?.open) mxTitel(k); if (m.wd && m.rev && (type === "movie" ? m.faw !== undefined || !mxOn("faw") : m.kino)) return mxPaint(k);
   if (!m.wd && (type === "movie" && mxOn("bech") || mxOn("vorl"))) mxWiki(type, d).then(e => { m.wd = e; mxPaint(k); }).catch(() => {});
   setTimeout(() => {   // erst, wenn das Wichtige steht
     if (!ich()) return;
+    if (type === "movie" && m.faw === undefined && mxOn("faw")) tmdb(`/movie/${d.id}/credits`, { language: LANG }).then(c => { m.faw = fawDaten({ credits: c }); if (ich()) bechPaint(k); }).catch(() => {});
     if (!m.rev && mxOn("rev")) Promise.all(["en-US", LANG].map(language => tmdb(`/${type}/${d.id}/reviews`, { language }))).then(([a, b]) => {
       const da = new Set(); m.rev = [...(b.results || []).map(x => ({ ...x, de: 1 })), ...(a.results || [])].filter(x => x.id && !da.has(x.id) && da.add(x.id)).map(x => ({ a: x.author || "Anonym", s: x.author_details?.rating || 0, t: revTxt(x.content), y: String(x.created_at || "").slice(0, 4), de: x.de })).filter(x => x.t.length > 15); mxPaint(k); }).catch(() => {});
     if (type === "tv" && !m.kino && mxOn("mx")) tmdb(`/tv/${d.id}/screened_theatrically`, {}).then(r => { m.kino = (r.results || []).sort((a, b) => (a.season_number || 99) - (b.season_number || 99) || a.episode_number - b.episode_number); mxPaint(k); }).catch(() => {});
@@ -17139,8 +17164,82 @@ GENRE.push(
       g.save(); g.beginPath(); g.roundRect ? g.roundRect(x, y, breit + (ab < .01 ? .5 : 0), h, rund) : g.rect(x, y, breit, h); g.clip(); g.drawImage(B, i * sw, 0, sw, B.height, i * b, 0, b + .5, H); if (ab > .01) { g.fillStyle = lg(g, 0, y, 0, y + h, [0, `rgba(${c},${.85 * ab})`], [.3, `rgba(${c},${.16 * ab})`], [.7, `rgba(${c},${.16 * ab})`], [1, `rgba(${c},${.7 * ab})`]); g.fillRect(x, y, breit, h); g.fillStyle = lg(g, x, 0, x + breit, 0, [0, `rgba(255,255,255,${.3 * ab})`], [.3, "rgba(255,255,255,0)"], [1, `rgba(10,4,20,${.4 * ab})`]); g.fillRect(x, y, breit, h); } g.restore(); } },
   linie(g, t, W) { const n = Math.round(W / 7), e = glatt(seg(t, 0, .15)) * (1 - glatt(seg(t, 1.35, 1.7))); for (let i = 0; i < n; i++) { const u = (i + .5) / n, m = abs(u - .5) * 2; let h = .06; [.12, .5, .7, 1.08].forEach((s, j) => { const d = t - s - m * .16; if (d > 0) h += exp(-d * 6) * (.35 + .65 * abs(sin(i * 1.7 + j * 2.2))) * (1 - m * .45); }); const l = 1.4 + 20 * cl(h) * e, c = u < .5 ? [255, mix(178, 92, u * 2), mix(84, 118, u * 2)] : [mix(255, 150, u * 2 - 1), mix(92, 108, u * 2 - 1), mix(118, 255, u * 2 - 1)]; g.fillStyle = `rgba(${c.map(Math.round)},${.95 * e})`; g.beginPath(); g.roundRect ? g.roundRect(u * W - 1.4, 13 - l / 2, 2.8, l, 1.4) : g.rect(u * W - 1.4, 13 - l / 2, 2.8, l); g.fill(); } } }
 );
-const IDS = { 27: ["horror"], 878: ["scifi"], 10765: ["scifi", "fantasy"], 80: ["krimi"], 10749: ["romantik"], 14: ["fantasy"], 37: ["western"], 10402: ["musik"], 36: ["historie"], 10752: ["historie"], 10768: ["historie"], 12: ["abenteuer"], 35: ["komoedie"] }, RANG = ["musik", "historie", "abenteuer", "komoedie"];
-const fuer = genres => { const a = [...new Set((genres || []).flatMap(g => IDS[g.id ?? g] || []))], alt = a.filter(x => !RANG.includes(x)); return alt.length ? alt : RANG.filter(x => a.includes(x)).slice(0, 1); }, dran = {}, von = ids => ids.flatMap(i => { const l = GENRE.filter(o => o.id === i); if (l.length < 2) return l; dran[i] = (dran[i] ?? (Math.random() * 2 | 0)) + 1; return [l[dran[i] % l.length]]; });   // zwei Fassungen: abwechselnd
+// Beta-Lauf 3: Drama, Familie und Animation. Das Lasso (Western), Das Dia steht kopf (Doku) und Das fehlende Teil (Mystery) sind nicht eingebaut
+const vieleck = (g, P) => { g.beginPath(); P.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); };
+// Zug: Strecke aus Punkten, davon der Anfang bis Anteil u; gibt die Spitze zurück
+const zug = (g, P, u) => { let l = 0; const d = P.map((p, i) => i ? l += hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), z = l * cl(u); g.moveTo(...P[0]); for (let i = 1; i < P.length; i++) { if (d[i] <= z) { g.lineTo(...P[i]); continue; } const f = (z - d[i - 1]) / (d[i] - d[i - 1] || 1), e = [mix(P[i - 1][0], P[i][0], f), mix(P[i - 1][1], P[i][1], f)]; g.lineTo(...e); return e; } return P[P.length - 1]; };
+GENRE.push(
+{ id: "drama", genre: "Drama", name: "Die beschlagene Scheibe", dur: 3.4, still: 1.75,
+  // Jemand haucht die Scheibe an und malt eine Sonne. Die scheint dann wirklich und macht das Bild frei.
+  dunst(q, W, H, k) { q.imageSmoothingQuality = "high"; q.drawImage(weich(k, 44), 0, 0, W, H); q.fillStyle = lg(q, 0, 0, 0, H, [0, "rgba(196,210,222,.46)"], [.6, "rgba(206,218,228,.5)"], [1, "rgba(222,230,236,.6)"]); q.fillRect(0, 0, W, H); const r = rnd(8);
+    for (let i = 0; i < 620; i++) { const x = r() * W, y = r() * H, R = .35 + r() * r() * 1.15; q.fillStyle = `rgba(40,54,70,${.10 + r() * .14})`; kreis(q, x + .3, y + .4, R); q.fillStyle = `rgba(255,255,255,${.12 + r() * .24})`; kreis(q, x - R * .25, y - R * .3, R * .62); } },
+  sonne(W, H) { const x = W * .5, y = H * .5, R = H * .19, B = (r, a, b, n = 26) => Array.from({ length: n + 1 }, (_, i) => { const w = mix(a, b, i / n); return [x + cos(w) * r * (1 + .03 * sin(w * 3)), y + sin(w) * r]; }), L = [B(R, -1.7, -1.7 + TAU * 1.03, 40)];
+    for (const v of [-.36, .36]) L.push([[x + v * R, y - R * .3], [x + v * R + .4, y - R * .1]]); L.push(B(R * .56, PI * .86, PI * .14, 14)); for (let i = 0; i < 9; i++) { const w = -PI / 2 + i * TAU / 9 + .1, a = R * 1.36, b = R * (i % 2 ? 1.78 : 1.95); L.push([[x + cos(w) * a, y + sin(w) * a], [x + cos(w) * b, y + sin(w) * b]]); }
+    const len = L.map(P => P.reduce((n, p, i) => i ? n + hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0, 0) + R * .32), ges = len.reduce((a, b) => a + b); let s = 0; return { x, y, R, L: L.map((P, i) => { const a = s / ges; s += len[i]; return [P, a, a + (len[i] - R * .32) / ges, s / ges]; }) }; },
+  draw(g, t, W, H, k) { g.drawImage(bild[k], 0, 0, W, H); if (t >= this.dur) return; const S = H / 156, Z = teil(g, "dunst", W, H, (q, w, h) => this.dunst(q, w, h, k), 1.5), D = Z.width / W, F = teil(g, "schicht", W, H, () => {}, 1.5), f = F.getContext("2d"), so = this.sonne(W, H), u = seg(t, .72, 1.72);
+    const spur = q => { q.beginPath(); for (const [P, a, b] of so.L) { if (u <= a) break; zug(q, P, seg(u, a, b)); } };
+    // Fingerspur: erst ein heller Wulst aus Wasser, dann frei gewischt. Ist die Sonne fertig, bleibt der Belag als Ganzes liegen
+    const belag = q => { q.drawImage(Z, 0, 0, W, H); if (!u) return; q.lineCap = q.lineJoin = "round"; spur(q); for (const [c, w] of [["rgba(70,90,112,.16)", 11.6], ["rgba(244,249,252,.55)", 9.6], ["#000", 7.4]]) { if (w === 7.4) q.globalCompositeOperation = "destination-out"; q.strokeStyle = c; q.lineWidth = w * S; q.stroke(); } };
+    f.setTransform(D, 0, 0, D, 0, 0); f.globalCompositeOperation = "copy"; if (u === 1) f.drawImage(teil(g, "fertig", W, H, belag, 1.5), 0, 0, W, H); else { f.clearRect(0, 0, W, H); f.globalCompositeOperation = "source-over"; belag(f); } f.lineCap = f.lineJoin = "round";
+    // Tropfen laufen aus der Spur nach unten
+    const Tr = [[.5, .69, 1.3, .32, 2.7], [.41, .665, 1.52, .3, 2.2], [.575, .67, 1.66, .34, 2.5], [.545, .84, 1.95, .2, 1.9]], tropf = []; f.globalCompositeOperation = "destination-out"; for (const [x, y, b, l, R] of Tr) { const n = seg(t, b, b + .95); if (!n) continue; const z = n * .55 + .45 * glatt(cl(n * 2 - .9)), x0 = x * W, y0 = y * H, wx = q => x0 + 1.6 * S * sin(q * 9 + b * 5) * q, yy = q => y0 + q * l * H * 1.25; f.beginPath(); for (let i = 0; i <= 14; i++) f.lineTo(wx(z * i / 14), yy(z * i / 14)); f.lineWidth = R * 1.25 * S; f.stroke(); if (n < 1) tropf.push([wx(z), yy(z), R * S]); }
+    // Hauch kommt in zwei Stößen von unten, die Sonne nimmt ihn wieder weg
+    const hauch = W * (.5 * aus(seg(t, 0, .26)) + .75 * aus(seg(t, .3, .66))); if (t < .68) { f.globalCompositeOperation = "destination-in"; f.fillStyle = rg(f, W * .5, H * 1.06, hauch, [0, "#000"], [.62, "rgba(0,0,0,.94)"], [1, "rgba(0,0,0,0)"]); f.fillRect(0, 0, W, H); }
+    const frei = glatt(seg(t, 2, 2.95)); if (frei > 0) { f.globalCompositeOperation = "destination-out"; f.fillStyle = rg(f, so.x, so.y, W * 1.15 * frei, [0, "#000"], [.52, "#000"], [1, "rgba(0,0,0,0)"]); f.fillRect(0, 0, W, H); }
+    if (frei < .92) g.drawImage(F, 0, 0, W, H);
+    for (const [x, y, R] of tropf) { g.save(); g.globalAlpha = 1 - frei; g.fillStyle = "rgba(20,30,42,.35)"; g.beginPath(); g.ellipse(x + .5, y + .9, R, R * 1.3, 0, 0, TAU); g.fill(); g.beginPath(); g.ellipse(x, y, R, R * 1.3, 0, 0, TAU); g.clip(); g.translate(x, y); g.scale(-.1, -.1); g.drawImage(bild[k], -W / 2, -H / 2, W, H); g.restore(); g.fillStyle = `rgba(255,255,255,${.9 * (1 - frei)})`; kreis(g, x - R * .3, y - R * .5, R * .28); }
+    // Die gemalte Sonne geht an
+    const an = glatt(seg(t, 1.78, 2.2)) * (1 - glatt(seg(t, 2.5, 3.35))); if (an > .01) { const q = so.R * 2.4, Gl = teil(g, "glut", q * 2, q * 2, z => { z.translate(q - so.x, q - so.y); z.lineCap = "round"; spur(z); for (const [c, w] of [["rgba(255,186,60,.16)", 15], ["rgba(255,190,64,.3)", 10], ["#ffc23c", 6.8], ["#fff0b0", 2.6]]) { z.strokeStyle = c; z.lineWidth = w * S; z.stroke(); } }); g.save(); g.globalAlpha = an * (1 - glatt(seg(t, 2.24, 2.62))); g.drawImage(Gl, so.x - q, so.y - q, q * 2, q * 2); g.globalAlpha = 1; g.globalCompositeOperation = "screen"; const wr = W * (.3 + .42 * frei); g.globalAlpha = .56 * an; g.drawImage(teil(g, "warm", 96, 96, z => schein(z, 48, 48, 48, "255,178,72", 1), 1), so.x - wr, so.y - wr, wr * 2, wr * 2); const l = W * (.2 + .5 * frei), St = teil(g, "strahlen", 200, 200, q => { q.translate(100, 100); q.fillStyle = rg(q, 0, 0, 100, [0, "rgba(255,206,112,0)"], [.2, "rgba(255,206,112,1)"], [1, "rgba(255,206,112,0)"]); for (let i = 0; i < 9; i++) { q.rotate(TAU / 9); linien(q, [6, -1], [100, -8], [100, 8], [6, 1]); q.fill(); } }, 1); g.globalAlpha = .2 * an; g.translate(so.x, so.y); g.rotate(t * .22); g.drawImage(St, -l, -l, l * 2, l * 2); g.restore(); } },
+  linie(g, t, W) { // Tropfen sammeln sich auf der Linie, einer läuft los und nimmt alle mit
+    const e = 1 - glatt(seg(t, 1.45, 1.75)), r = rnd(5), u = pow(seg(t, .4, 1.4), 1.5), x = mix(10, W + 14, u); g.globalAlpha = e; let R = 2.6; for (let i = 0; i < 24; i++) { const p = 24 + (i + r() * .7) * (W - 30) / 24, z = (1 + r() * 1.5) * aus(seg(t, r() * .25, .4)); if (p < x) { R += .07; continue; } g.fillStyle = "rgba(168,206,236,.75)"; kreis(g, p, 13.4, z); g.fillStyle = "rgba(255,255,255,.85)"; kreis(g, p - z * .3, 13 - z * .35, z * .3); }
+    const w = aus(seg(t, 0, .3)); g.fillStyle = lg(g, x - 90, 0, x, 0, [0, "rgba(190,222,246,0)"], [1, "rgba(190,222,246,.7)"]); g.fillRect(x - 90 * u, 12.6, 90 * u, 1.3); g.fillStyle = rg(g, x - 1, 11.6, 6, [0, "#eef8ff"], [1, "#7fb4dc"]); g.beginPath(); g.ellipse(x, 13, R * w * (1 + u * .7), R * w, 0, 0, TAU); g.fill(); g.fillStyle = "#fff"; kreis(g, x + R * .2, 12, .9 * w); g.globalAlpha = 1; } },
+{ id: "familie", genre: "Familie", name: "Der Papierflieger", dur: 3.4, still: 1.62,
+  // Das Titelbild faltet sich zum Flieger, dreht einen Looping und legt sich wieder hin.
+  wolke(q, w, h, s) { const r = rnd(s * 7); for (let i = 0; i < 15; i++) { const u = (i + .5) / 15, R = h * (.13 + .24 * sin(u * PI) * (.65 + r() * .5)), x = w * (.13 + .74 * u), y = h * .76 - R * .8 * (.4 + r() * .6); q.fillStyle = rg(q, x, y, R, [0, "#fff"], [.72, "rgba(255,255,255,.96)"], [1, "rgba(255,255,255,0)"]); q.fillRect(x - R, y - R, 2 * R, 2 * R); } q.fillStyle = "#fff"; q.beginPath(); q.ellipse(w / 2, h * .73, w * .36, h * .07, 0, 0, TAU); q.fill(); q.globalCompositeOperation = "source-atop"; q.fillStyle = lg(q, 0, h * .3, 0, h * .82, [0, "rgba(150,190,222,0)"], [.5, "rgba(150,190,222,.12)"], [1, "rgba(126,172,210,.62)"]); q.fillRect(0, 0, w, h); },
+  // Faltbogen: Blatt (p längs, v quer), Ecken nach hinten, Mitte als Kiel nach unten, die Flügel bleiben oben. l = Lage im Raum
+  bogen(g, k, W, H, x, y, m, kopf, roll, ecke, kiel, gier) { const a = W / 2, b = H / 2, c = b * .5, kurz = 1 - .4 * kiel, e = W * .93, ka = kiel * 1.45, fa = .12 * kiel, F = [], [ch, sh, cr, sr, cg, sg] = [cos(kopf), sin(kopf), cos(roll), sin(roll), cos(gier), sin(gier)];
+    const raum = (p0, q, z0) => { const p = p0 * kurz, z = z0 - c * .4 * kiel, p1 = p * cg - q * sg, q1 = p * sg + q * cg, y1 = q1 * cr - z * sr; return [x + m * (p1 * ch - y1 * sh), y + m * (p1 * sh + y1 * ch), q1 * sr + z * cr]; }, n = hypot(e, b);
+    for (const s of [-1, 1]) { const kn = p => c * (a - p) / W, innen = (p, v) => raum(p, s * v * cos(ka), v * sin(ka)), fluegel = (p, v) => { const q = kn(p), w = v - q; return raum(p, s * (q * cos(ka) + w * cos(fa)), q * sin(ka) + w * sin(fa)); };
+      F.push([[[a, 0], [-a, c], [-a, 0]], innen, s, 1], [[[a, 0], [a - e, b], [-a, b], [-a, c]], fluegel, s, 0]);
+      if (ecke < 1) { const mx = a - e / n * b * b / n, my = b / n * b * b / n, w = ecke * PI, C = [mx + (a - mx) * cos(w), my + (b - my) * cos(w), -hypot(a - mx, b - my) * sin(w)]; F.push([[[a, 0], [a - e, b], [a, b]], (p, v) => { const i = (a - p) / e, j = v / b - i; return raum(a - i * e + j * (C[0] - a), s * (i * b + j * C[1]), j * C[2]); }, s, 2]); } }
+    const M = g.createPattern(bild[k], "no-repeat"); M.setTransform(new DOMMatrix([W / SW, 0, 0, H / SH, -a, -b])); const L = F.map(([P, f, s, art]) => { const Q = P.map(o => f(...o)); return [P, f, s, art, Q, Q.reduce((n, o) => n + o[2], 0) / Q.length - (art === 2 && ecke > .5 ? 999 : 0)]; }).sort((p, q) => p[5] - q[5]);
+    for (const [P, f, s, art, Q] of L) { const O = f(0, 0), U = f(100, 0), V = f(0, 100), ux = (U[0] - O[0]) / 100, uy = (U[1] - O[1]) / 100, vx = (V[0] - O[0]) / 100, vy = (V[1] - O[1]) / 100, det = (ux * vy - uy * vx) * s, nz = min(1, abs(det) / (m * m)); if (abs(det) < 1e-4) continue;
+      const mx = P.reduce((n, o) => n + o[0], 0) / P.length, my = P.reduce((n, o) => n + o[1], 0) / P.length; g.save(); g.transform(ux, uy, vx * s, vy * s, O[0], O[1]); vieleck(g, P.map(([px, py]) => { const l = hypot(px - mx, py - my) || 1; return [px + (px - mx) / l * .8, s * (py + (py - my) / l * .8)]; }));
+      if (det > 0) { g.fillStyle = M; g.fill(); const d = kiel * (art === 1 ? .5 : s < 0 ? 0 : .12); if (d > .01) { g.fillStyle = `rgba(8,16,36,${d})`; g.fill(); } if (kiel > 0 && s < 0 && !art) { g.fillStyle = `rgba(255,255,255,${.14 * kiel})`; g.fill(); } }
+      else { const h = art === 2 ? mix(206, 244, nz) : s < 0 ? 250 : mix(196, 226, nz); g.fillStyle = `rgb(${h | 0},${h - 2 | 0},${h - 8 | 0})`; g.fill(); }
+      g.restore(); const r = min(1, kiel + ecke); if (r > .02) { g.strokeStyle = `rgba(255,255,255,${.34 * r})`; g.lineWidth = .7; g.lineJoin = "round"; vieleck(g, Q); g.stroke(); } } },
+  draw(g, t, W, H, k) { if (t >= 3.3) { g.drawImage(bild[k], 0, 0, W, H); return; } const S = H / 156, zur = glatt(seg(t, 2.42, 3.28));
+    g.fillStyle = lg(g, 0, 0, 0, H, [0, "#3f8fd0"], [.6, "#86c3ea"], [1, "#d8eef8"]); g.fillRect(0, 0, W, H); const zieh = t * 34 + 90 * glatt(seg(t, .9, 2.6)); [[.12, .52, 120, .6, 1], [.62, .1, 150, .85, 2], [.95, .5, 190, 1.25, 3], [1.4, .16, 130, .7, 4]].forEach(([x, y, b, v, s]) => { const wx = x * W - zieh * v * S; if (wx < W && wx + b * S > 0) g.drawImage(teil(g, "wolke" + s, 160, 80, (q, w, h) => this.wolke(q, w, h, s), 1.6), wx, y * H, b * S, b * S / 2); });
+    const zu = (a, b, c, d) => glatt(seg(t, a, b)) * (1 - glatt(seg(t, c, d))), ecke = zu(.28, .74, 2.78, 3.14), kiel = zu(.66, 1.06, 2.56, 2.96), roll = (1.02 - .2 * sin(TAU * seg(t, .98, 2.5))) * zu(.72, 1.16, 2.44, 2.92), klein = zu(.5, 1.12, 2.44, 3.22), lift = zu(0, .32, 2.9, 3.28), th = TAU * (seg(t, .98, 2.5) * .5 + .5 * glatt(seg(t, .98, 2.5)));
+    const ort = th => [W * .5 + W * .33 * sin(th), H * .5 + H * .19 * klein * klein - H * .23 * (1 - cos(th))], [x, y] = ort(th), kopf = Math.atan2(-H * .23 * sin(th), W * .33 * cos(th)), m = mix(mix(1, .93, lift), .7 - .18 * (1 - cos(th)) / 2, klein);
+    // gestrichelte Flugspur
+    if (th > .15 && t < 3) { g.lineCap = "round"; g.setLineDash([5 * S, 6 * S]); g.lineWidth = 1.9 * S; const a = max(0, th - 4.6); for (let i = 0; i < 24; i++) { const p = mix(a, th - .42, i / 24), q = mix(a, th - .42, (i + 1) / 24); if (q <= 0) continue; g.lineDashOffset = -W * .3 * p; g.strokeStyle = `rgba(255,255,255,${.9 * (i / 24) * (1 - seg(t, 2.6, 3))})`; linien(g, ort(p), ort(q)); g.stroke(); } g.setLineDash([]); }
+    if (klein < .5) { const a = W * m / 2, b = H * m / 2, ox = x + 3 * S * lift, oy = y + 7 * S * lift, w = ecke * W * .93 * m, v = b * (1 - ecke); for (let i = 0; i < 3; i++) { const z = (1.5 - i) * 2.6 * S; g.fillStyle = `rgba(16,48,92,${.12 * lift * (1 - klein * 2)})`; vieleck(g, [[ox - a - z, oy - b - z], [ox + a - w + z, oy - b - z], [ox + a + z, oy - v - z], [ox + a + z, oy + v + z], [ox + a - w + z, oy + b + z], [ox - a - z, oy + b + z]]); g.fill(); } }
+    this.bogen(g, k, W, H, x, y, m, (th >= TAU ? 0 : kopf) + .24 * kiel, roll, ecke, kiel, -.6 * kiel); },
+  linie(g, t, W) { // kleiner Flieger mit Looping und gestrichelter Spur
+    const u = seg(t, 0, 1.55), L = W * .44, P = q => { const a = cl((q - .42) / .2), w = a * TAU, x = mix(-16, W + 20, q < .42 ? q / .42 * .47 : q > .62 ? .47 + (q - .62) / .38 * .53 : .47); return [x + (a > 0 && a < 1 ? 10 * sin(w) : 0), 14 + (a > 0 && a < 1 ? -5.500 * (1 - cos(w)) : 0) + 1.2 * sin(q * 14) * (a > 0 && a < 1 ? 0 : 1)]; }; g.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const a = i / 46; if (a > u - .02) break; if (i % 2) continue; g.strokeStyle = `rgba(190,224,250,${.9 * (1 - seg(u - a, .3, .8))})`; linien(g, P(a), P(a + .013)); g.stroke(); }
+    if (u < 1) { const p = P(u), q = P(u + .006); g.save(); g.translate(...p); g.rotate(Math.atan2(q[1] - p[1], q[0] - p[0])); g.fillStyle = "#fff"; linien(g, [9, 0], [-7, -5.500], [-4, 0]); g.fill(); g.fillStyle = "#b9d4ea"; linien(g, [9, 0], [-4, 0], [-6, 4]); g.fill(); g.restore(); } } },
+{ id: "zeichen", genre: "Animation", name: "Erst Strich, dann Farbe", dur: 3.4, still: 1.72,
+  // Ein Bleistift schraffiert das Titelbild aufs leere Papier, ein Pinsel malt es in drei Zügen aus.
+  blatt(q, W, H) { q.fillStyle = "#f7f4ec"; q.fillRect(0, 0, W, H); const r = rnd(9); for (let i = 0; i < W * H / 24; i++) { q.fillStyle = r() < .5 ? "rgba(120,104,80,.07)" : "rgba(255,255,255,.5)"; q.fillRect(r() * W, r() * H, .6 + r() * 1.8, .6); } q.fillStyle = rg(q, W / 2, H / 2, W * .62, [0, "rgba(120,100,70,0)"], [.7, "rgba(120,100,70,.03)"], [1, "rgba(120,100,70,.2)"]); q.fillRect(0, 0, W, H); },
+  skizze(q, W, H, k) { const D = q.canvas.width / W, a = el(q.canvas.width, q.canvas.height), z = a.getContext("2d"); z.drawImage(bild[k], 0, 0, a.width, a.height); z.globalCompositeOperation = "difference"; z.drawImage(bild[k], .9 * D, .8 * D, a.width, a.height); z.globalCompositeOperation = "color"; z.fillStyle = "#808080"; z.fillRect(0, 0, a.width, a.height); z.globalCompositeOperation = "color-dodge"; z.fillStyle = "#9c9c9c"; z.fillRect(0, 0, a.width, a.height); z.globalCompositeOperation = "difference"; z.fillStyle = "#fff"; z.fillRect(0, 0, a.width, a.height);
+    this.blatt(q, W, H); q.globalCompositeOperation = "multiply"; const b = el(a.width, a.height), y = b.getContext("2d"); y.drawImage(bild[k], 0, 0, a.width, a.height); y.globalCompositeOperation = "color"; y.fillStyle = "#808080"; y.fillRect(0, 0, a.width, a.height); y.globalCompositeOperation = "screen"; y.fillStyle = "#8c8c8c"; y.fillRect(0, 0, a.width, a.height); y.globalCompositeOperation = "source-over"; y.lineWidth = 1.1 * D; y.strokeStyle = "rgba(255,255,255,.62)"; const r = rnd(4); for (let i = -a.height; i < a.width; i += 2.3 * D) { y.beginPath(); y.moveTo(i + (r() - .5) * D, a.height); y.lineTo(i + a.height * .8, 0); y.stroke(); } q.drawImage(b, 0, 0, W, H); q.globalAlpha = .82; q.drawImage(a, 0, 0, W, H); q.globalAlpha = 1; q.globalCompositeOperation = "screen"; q.fillStyle = "#2c2b33"; q.fillRect(0, 0, W, H); },
+  stift(q) { q.translate(4, 4); q.rotate(PI / 4); q.fillStyle = "#e8c79a"; linien(q, [0, 0], [15, -5.500], [15, 5.500]); q.fill(); q.fillStyle = "#2b2b30"; linien(q, [0, 0], [5, -1.9], [5, 1.9]); q.fill(); for (const [y, h, c] of [[-5.500, 3.6, "#ffcf4a"], [-1.900, 3.8, "#f2b01e"], [1.900, 3.6, "#c98a10"]]) { q.fillStyle = c; q.fillRect(15, y, 62, h); } q.fillStyle = "#c9ccd2"; q.fillRect(77, -5.500, 8, 11); q.fillStyle = "#e88a92"; q.fillRect(85, -5.500, 9, 11); },
+  pinsel(q) { q.translate(4, 4); q.rotate(PI / 4); q.fillStyle = lg(q, 0, -9, 0, 9, [0, "#7a4a2a"], [.5, "#b57a48"], [1, "#4c2b18"]); q.beginPath(); q.moveTo(0, -2); q.bezierCurveTo(8, -11, 20, -10, 27, -7); q.lineTo(27, 7); q.bezierCurveTo(20, 10, 8, 11, 0, 2); q.fill(); q.fillStyle = "#ff7d5c"; q.beginPath(); q.moveTo(0, -2); q.bezierCurveTo(5, -7, 9, -9, 13, -9.500); q.quadraticCurveTo(10, 0, 13, 9.500); q.bezierCurveTo(9, 9, 5, 7, 0, 2); q.fill(); q.fillStyle = lg(q, 0, -7, 0, 7, [0, "#f0f2f6"], [.6, "#a9afba"], [1, "#6d737e"]); q.fillRect(27, -7, 17, 14); q.fillStyle = lg(q, 0, -6, 0, 6, [0, "#4c93cf"], [1, "#245a8c"]); q.beginPath(); q.moveTo(44, -6); q.quadraticCurveTo(70, -7, 100, -3); q.lineTo(100, 3); q.quadraticCurveTo(70, 7, 44, 6); q.fill(); },
+  draw(g, t, W, H, k) { g.drawImage(bild[k], 0, 0, W, H); if (t >= 3.3) return; const S = H / 156, D = 2;
+    const B = teil(g, "blatt", W, H, (q, w, h) => this.blatt(q, w, h), 1), Z = teil(g, "skizze", W, H, (q, w, h) => this.skizze(q, w, h, k)), M = teil(g, "maske", W, H, () => {}), m = M.getContext("2d"), da = aus(seg(t, 0, .3));
+    g.save(); g.translate(0, -H * (1 - da)); g.drawImage(B, 0, 0, W, H); if (da < 1) { g.fillStyle = lg(g, 0, H, 0, H + 14 * S, [0, "rgba(0,0,0,.45)"], [1, "rgba(0,0,0,0)"]); g.fillRect(0, H, W, 14 * S); } g.restore();
+    const wisch = (P, u, b, Q, rau) => { m.setTransform(D, 0, 0, D, 0, 0); m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, W, H); m.lineCap = m.lineJoin = "round"; m.strokeStyle = "#000"; m.lineWidth = b; m.beginPath(); const e = zug(m, P, u); m.stroke(); if (!rau) { m.fillStyle = lg(m, e[0] - 74 * S, 0, e[0] - 26 * S, 0, [0, "#000"], [1, "rgba(0,0,0,0)"]); m.fillRect(0, 0, W, H); } if (rau) for (let i = 0; i < 7; i++) { m.lineWidth = b * .1; m.save(); m.translate(0, (i - 3) * b * .165); m.beginPath(); zug(m, P, min(1, u + .008 + .012 * ((i * 5) % 7) / 7)); m.stroke(); m.restore(); } m.globalCompositeOperation = "source-in"; m.drawImage(Q, 0, 0, W, H); g.drawImage(M, 0, 0, W, H); return e; };
+    // Bleistift: Zickzack von links nach rechts
+    const u = seg(t, .32, 1.5), n = 15, P1 = Array.from({ length: n * 2 + 1 }, (_, i) => [W * (-.05 + 1.12 * i / (n * 2)) + (i % 2 ? 16 : -8) * S, i % 2 ? -6 * S : H + 6 * S]); let e1; if (u > 0) { if (u < 1) e1 = wisch(P1, u, 11 * S, Z); else g.drawImage(Z, 0, 0, W, H); }
+    const v = seg(t, 1.68, 2.95), y = [.16, .5, .85], P2 = []; y.forEach((q, i) => { for (let j = 0; j <= 12; j++) { const a = i % 2 ? 1 - j / 12 : j / 12; P2.push([W * mix(-.08, 1.08, a), H * (q + .03 * sin(j * .8 + i))]); } }); const v2 = v + .035 * sin(v * PI * 6) * sin(v * PI); let e2; if (v > 0) e2 = v < 1 ? wisch(P2, v2, H * .42, bild[k], 1) : (g.drawImage(bild[k], 0, 0, W, H), 0);
+    const ger = (n, e, a) => { if (!e || a <= 0) return; g.save(); g.globalAlpha = a; g.translate(e[0], e[1]); const c = teil(g, n, 90, 90, q => this[n](q)); g.drawImage(c, -4 * S, -4 * S, 90 * S, 90 * S); g.restore(); };
+    ger("stift", e1, 1); if (e2) ger("pinsel", [e2[0], e2[1]], 1); },
+  linie(g, t, W) { // Bleistiftstrich, dahinter wird er bunt
+    const e = 1 - glatt(seg(t, 1.45, 1.74)), u = glatt(seg(t, 0, .8)), v = glatt(seg(t, .55, 1.35)), y = x => 13 + 3.4 * sin(x / 9) * sin(x / 61); g.globalAlpha = e; const L = (a, b, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); for (let x = a; x < b; x += 3) g.lineTo(x, y(x)); g.stroke(); }; L(0, W * u, "#c9ccd6", 1.1); if (v > 0) L(0, W * v, lg(g, 0, 0, W, 0, [0, "#ff6f61"], [.3, "#ffc14d"], [.55, "#5fd18a"], [.78, "#4fb3ff"], [1, "#b98cff"]), 3.4); const st = (x, c, d) => { g.save(); g.translate(x, y(x)); g.rotate(-.9); g.fillStyle = "#e8c79a"; linien(g, [0, 0], [5, -2], [5, 2]); g.fill(); g.fillStyle = c; g.fillRect(5, -2, 14, 4); g.fillStyle = d; g.fillRect(16, -2, 3, 4); g.restore(); }; if (u < 1) st(W * u, "#ffcf4a", "#e88a92"); if (v > 0 && v < 1) st(W * v, "#4c93cf", "#cfd6e2"); g.globalAlpha = 1; } }
+);
+const IDS = { 27: ["horror"], 878: ["scifi"], 10765: ["scifi", "fantasy"], 80: ["krimi"], 10749: ["romantik"], 14: ["fantasy"], 37: ["western"], 10402: ["musik"], 36: ["historie"], 10752: ["historie"], 10768: ["historie"], 12: ["abenteuer"], 35: ["komoedie"], 16: ["zeichen"], 10751: ["familie"], 10762: ["familie"], 18: ["drama"] }, RANG = ["musik", "historie", "abenteuer", "komoedie", "zeichen", "familie", "drama"];
+const fuer = genres => { const a = [...new Set((genres || []).flatMap(g => IDS[g.id ?? g] || []))], alt = a.filter(x => !RANG.includes(x)); if (alt.length) return alt; const da = RANG.filter(x => a.includes(x)), w = da.filter((x, i) => !i || x === "zeichen" || x === "familie"); return w.length ? [w[Math.random() * w.length | 0]] : []; }, dran = {}, von = ids => ids.flatMap(i => { const l = GENRE.filter(o => o.id === i); if (l.length < 2) return l; dran[i] = (dran[i] ?? (Math.random() * 2 | 0)) + 1; return [l[dran[i] % l.length]]; });   // zwei Fassungen: abwechselnd
 const lauf = (c, dur, mal, stand) => { c.dataset.t = "0"; let v = 0, t = 0; const f = n => { if (!c.isConnected) return; if (v) t += min(.05, (n - v) / 1000); v = n; if (t >= dur) { c.remove(); return; } mal(t); c.dataset.t = t.toFixed(2); requestAnimationFrame(f); }; if (stand != null) mal(stand); else requestAnimationFrame(f); };
 const lein = (c, w, h) => { const d = min(2, devicePixelRatio || 1); c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.width = w + "px"; c.style.height = h + "px"; const g = c.getContext("2d"); return [g, d]; };
 // quelle: Bild oder Leinwand, deckungsgleich mit der Fläche w × h zugeschnitten (wie object-fit: cover)
@@ -17153,7 +17252,7 @@ function titel(c, quelle, w, h, ids, stand) {
 function leiste(c, w, ids, stand) { const os = von(ids), [g, d] = lein(c, w, 26); lauf(c, 1.75, t => { g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, 26); os.forEach(o => { g.save(); o.linie(g, t, w); g.restore(); }); }, stand); }
 return { GENRE, fuer, titel, leiste };
 })();
-const GFX_NAMES = { horror: "Horror", scifi: "Sci-Fi", krimi: "Krimi", romantik: "Romantik", fantasy: "Fantasy", western: "Western", komoedie: "Komödie", abenteuer: "Abenteuer", historie: "Historie", musik: "Musik" }, GFX_P = [5, 10, 25, 50, 100];
+const GFX_NAMES = { horror: "Horror", scifi: "Sci-Fi", krimi: "Krimi", romantik: "Romantik", fantasy: "Fantasy", western: "Western", komoedie: "Komödie", abenteuer: "Abenteuer", historie: "Historie", musik: "Musik", drama: "Drama", familie: "Familie", zeichen: "Animation" }, GFX_P = [5, 10, 25, 50, 100];
 const gfxP = n => n === "n" ? state.opts.gfxN ?? 25 : n === "t" ? state.opts.gfxT ?? 5 : state.opts.gfxL ?? 10;
 const gfxWurf = (ids, p) => ids.filter(() => Math.random() * 100 < p);
 const gfxC = cls => { const c = document.createElement("canvas"); c.className = cls; c.setAttribute("aria-hidden", "true"); return c; };
@@ -17170,13 +17269,13 @@ function gfxHero(k, genres) {   // einmal je geöffnetem Titel, erst wenn das Bi
   }; setTimeout(los, 650);
 }
 function gfxLine() {   // Linie unter der Filterleiste, wenn nach einem dieser Genres gefiltert ist
-  if (!fxOn("gleiste")) return; const M = { horror: "horror", scifi: "scifi", crime: "krimi", romance: "romantik", fantasy: "fantasy", western: "western", music: "musik", history: "historie", war: "historie", adventure: "abenteuer", comedy: "komoedie" };
+  if (!fxOn("gleiste")) return; const M = { horror: "horror", scifi: "scifi", crime: "krimi", romance: "romantik", fantasy: "fantasy", western: "western", music: "musik", history: "historie", war: "historie", adventure: "abenteuer", comedy: "komoedie", drama: "drama", family: "familie", kids: "familie", animation: "zeichen", anime: "zeichen" };
   const ids = gfxWurf(Object.entries(state.gsel || {}).filter(([k, v]) => v === 1 && M[k]).map(([k]) => M[k]).filter((x, i, a) => a.indexOf(x) === i), gfxP("l")); if (!ids.length) return;
   setTimeout(() => { if (state.view !== "discover" || topDialog()) return; const n = $("#nav"); n.querySelector("canvas.gfxl")?.remove(); const c = gfxC("gfxl"); c.dataset.g = ids.join(" "); n.append(c); GFX.leiste(c, n.clientWidth, ids); }, 350);
 }
 function gfxSetHTML() {
   const z = (n, on) => `<div class="segs gfxp">${GFX_P.map(p => `<button class="small${on && gfxP(n) === p ? " on" : ""}" data-gfxp="${n}|${p}">${p} %</button>`).join("")}<button class="small${on ? "" : " on"}" data-gfxp="${n}|0">aus</button></div>`;
-  return `<div class="fxst"><b>🎭 Genre-Animationen</b><span class="note" data-ii>Zehn Genres haben eine eigene Animation. Wie oft sie kommt, stellst du hier ein. Hat ein Titel mehrere von Horror, Sci-Fi, Krimi, Romantik, Fantasy und Western, würfelt jedes für sich. Dann laufen auch mal zwei zugleich. Komödie, Abenteuer, Historie und Musik kommen nur, wenn keines davon dabei ist.</span>
+  return `<div class="fxst"><b>🎭 Genre-Animationen</b><span class="note" data-ii>Dreizehn Genres haben eine eigene Animation, Abenteuer und Musik sogar zwei. Wie oft sie kommt, stellst du hier ein. Hat ein Titel mehrere von Horror, Sci-Fi, Krimi, Romantik, Fantasy und Western, würfelt jedes für sich. Dann laufen auch mal zwei zugleich. Komödie, Abenteuer, Historie, Musik, Animation, Familie und Drama kommen nur, wenn keines davon dabei ist, und immer nur eines.</span>
     <span class="note">Über dem Bild im Titel-Fenster</span>${z("t", fx("gtitel"))}<span class="note">Unter der Filterleiste</span>${z("l", fx("gleiste"))}<span class="note">Nebelkarte: beim Antippen kommt etwas zum Genre Passendes vorbei</span>${z("n", gfxP("n") > 0)}<span class="note">Ansehen</span><div class="gfxpv" id="gfxPv"></div><div class="segs">${Object.entries(GFX_NAMES).map(([k, t]) => `<button class="small" data-gfxpv="${k}">${t}</button>`).join("")}</div></div>`;
 }
 function gfxProbe(id) {   // Vorschau in ⚙: gemalte Abendlandschaft statt Titelbild
@@ -18867,11 +18966,11 @@ function renderWheel() {
     if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y, l = Math.hypot(dx, dy);
     if (!g.art) { if (l < 9) return; const rx = g.x - g.cx, ry = g.y - g.cy, R = Math.hypot(rx, ry) || 1; g.art = Math.abs(dx * rx + dy * ry) / R / l > .72 ? "scroll" : "rad"; g.top = $("#wheelDlg .dlg").scrollTop; try { g.b.setPointerCapture(e.pointerId); } catch {} g.w = win(e); }
     if (g.art === "scroll") { $("#wheelDlg .dlg").scrollTop = g.top - dy; return; }
-    const w = win(e); g.d += ((w - g.w + 540) % 360) - 180; g.w = w; g.h.push([performance.now(), g.d]); while (g.h.length > 2 && g.h[0][0] < performance.now() - 110) g.h.shift(); dreh($("#whSvg"), wheel.rot + g.d);
+    const w = win(e); g.d += ((w - g.w + 540) % 360) - 180; g.w = w; g.h.push([e.timeStamp, g.d]); while (g.h.length > 2 && g.h[0][0] < e.timeStamp - 110) g.h.shift(); dreh($("#whSvg"), wheel.rot + g.d);
   });
   const auf = e => {
     if (!g || e.pointerId !== g.id) return; const q = g, s = $("#whSvg"); g = null; if (q.art !== "rad" || !s) return;
-    const a = q.h[0], b = q.h.at(-1), v = e.type === "pointerup" && q.h.length > 1 && performance.now() - b[0] < 80 ? (b[1] - a[1]) / Math.max(16, b[0] - a[0]) * 1000 : 0;   // Grad je Sekunde
+    const a = q.h[0], b = q.h.at(-1), v = e.type === "pointerup" && q.h.length > 1 && e.timeStamp - b[0] < 80 ? (b[1] - a[1]) / Math.max(16, b[0] - a[0]) * 1000 : 0;   // Grad je Sekunde
     if (Math.abs(v) > 380 && Math.abs(q.d) > 35) { wheel.rot += q.d; s.getBoundingClientRect(); s.style.transition = ""; wheelSpin(Math.sign(v), Math.min(9, 4 + Math.round(Math.abs(v) / 400))); } else dreh(s, wheel.rot, 420);
   };
   B.addEventListener("dragstart", e => { if (e.target.closest?.(".wheelbox")) e.preventDefault(); }); B.addEventListener("pointerup", auf); B.addEventListener("pointercancel", auf);
@@ -18924,7 +19023,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["👆 Langes Drücken klappt wieder auf allen Knöpfen mit gezeichneten Zeichen",
+  "4.74": ["🎭 Drei neue Genre-Animationen: Drama, Familie und Animation. Ansehen in ⚙ → 🎨 Aussehen",
+           "👋 Leichterer Einstieg für Neue: Willkommen ohne Scrollen, Schlüssel eintragen verzeiht mehr, eine Zeile erklärt Auge und Stern",
+           "Behoben: Auf dem Knopf „Abo-Tagebuch“ stand Programmtext",
+           "♀ Frauen am Werk: drei Punkte bei jedem Film für Regie, Drehbuch und Hauptrolle. Antippen nennt die Namen",
+           "👆 Langes Drücken klappt wieder auf allen Knöpfen mit gezeichneten Zeichen",
            "🏙 Lebenswerk im Personen-Fenster: alle Titel als Häuserzeile nach Jahren. Was du gesehen hast, leuchtet",
            "⛰ Filmreihe als Bergtour: Bewertung, Länge, Kosten und Einnahmen in einem Bild, dazu wie viele Stunden noch fehlen",
            "📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
@@ -20076,6 +20179,7 @@ function allAtGlanceHTML() {
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
       R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
+      R("♀ Frauen am Werk", "bei Filmen neben den Bewertungen: drei Punkte für Regie, Drehbuch und Hauptrolle. Voll = eine Frau dabei, Ring = nein, gestrichelt = nicht eingetragen", "titleset"),
       R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter Inhalt – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "Reiter Inhalt und Mehr – Kosten und Kinokasse als Balken, vom Kino nach Hause, Titel woanders, Webseite, Kinofolgen", "titleset"),
       R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
@@ -20151,22 +20255,24 @@ const hsA = (id, ic, t, sub) => `<button id="${id}">${id === "helpFeedback" ? FB
 function openHelp() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>${zi("m")} So funktioniert's</h2>
-    <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft – mit Filtern, Merkliste, Folgen-Fortschritt und Hinweisen auf Neues. Alles bleibt in deinem Browser gespeichert.</p>
+    <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft. Alles bleibt in deinem Browser gespeichert. Neu hier? <a id="eaAnl" href="${ANL}">Anleitung zum Mitmachen</a></p>
     <div class="hsl">${helpSec("e", "Alles auf einen Blick", "Jede Funktion suchen und hinspringen", allAtGlanceHTML())}
     ${helpSec("symb", "Symbole &amp; Bedienung", "Was die Knöpfe bedeuten", `<div class="symtab">
-      <b>🔍</b><span>Titel oder Person suchen</span>
+      <b>${zi("flamme")}</b><span>Reiter oben: ${zi("flamme")} Trends · ${zi("film")} Kino · ${zi("haus")} Studios</span>
+      <b>${zi("figur")}</b><span>Reiter oben: ${zi("figur")} Personen · ${zi("tcards")} Karten · ${zi("pokal")} Erfolge</span>
+      <b>${zi("suche")}</b><span>Titel oder Person suchen</span>
       <b>✓ ⊘</b><span>Dienst-Logo: 1× nur dieser Dienst, 2× diesen ausblenden, 3× normal</span>
       <b>🟩 🟥</b><span>Kategorie: 1× grün = nur das, 2× rot = ohne das, 3× aus</span>
-      <b>👁</b><span>Gesehene: aus (ausblenden) · mit · nur gesehene</span>
+      <b>${eyeHTML(0)}</b><span>Gesehene: aus (ausblenden) · mit · nur gesehene</span>
       <b>☰ ▦</b><span>Liste oder Kacheln</span>
       <b>📅 ★</b><span>Zeitraum · Bewertung, Jahr und Laufzeit</span>
       <b>FSK</b><span>Altersfreigabe für Filme &amp; Serien durchschalten: 0 · 6 · 12 · 16 · 18. Lange drücken: genau diese Stufe (Standard), bis oder ab</span>
       <b>🌐</b><span>Alle Anbieter: auch Titel, die nicht auf deinen Diensten laufen (abgedunkelt)</span>
-      <b>👥 📂 👁 ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
+      <b>${zi("team")} 📂 ${eyeHTML(0)} ☆</b><span>im Titel: Mitwirkende · eigene Listen · gesehen · merken</span>
       <b>📋</b><span>im Titel: Titel oder Dienst-Logo lange drücken kopiert den Titel</span>
       <b>▶</b><span>Dienst-Logo im Titel antippen: öffnet den Titel direkt beim Dienst, sonst die Liste „Wo ansehen“</span>
       <b>⇅</b><span>Sortier-Richtung umdrehen (Merkliste, Gesehen)</span>
-      <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen</span>
+      <b>★ ✓ ▶</b><span>auf einem Poster: gemerkt · gesehen · am Schauen. Der farbige Streifen darunter zeigt die Genres</span>
       <b>🔔</b><span>Neuigkeiten (neue Folgen, Neues von Personen &amp; Studios)</span>
       <b>🎲</b><span>Zufall, Duell, Filmabend, Stöbern und vieles mehr zum Ausprobieren</span>
       <b>⚙</b><span>Schlüssel, Dienste, Aussehen, Benachrichtigungen, Sichern</span>
@@ -20213,12 +20319,13 @@ function showWelcome() {
       <li><b>Deine Dienste</b> anhaken, z. B. Netflix und Prime Video.</li>
       <li><b>Loslegen:</b> Kategorien antippen, merken, Folgen abhaken.</li>
     </ol>
+    ${isWeb && isIOS && !isStandalone() ? `<p class="eaios"><b>Auf dem iPhone zuerst:</b> Teilen-Symbol, dann „Zum Home-Bildschirm“, und die App dort öffnen. Sie hat einen eigenen Speicher. Richtest du sie hier in Safari ein, fängst du dort von vorne an.</p>` : ""}
+    <div class="actions eaact"><button data-umsch>👀 Erst mal umschauen</button><button class="on" id="welcomeGo">Los geht's</button></div>
+    <p class="note eanote">Umschauen geht ohne Schlüssel, mit erfundenen Beispieltiteln. Lieber geführt? <a href="${ANL}">Anleitung zum Mitmachen</a></p>
     <p class="help">Tipp: <b>Lange drücken</b> auf einen Knopf erklärt ihn. Alle Symbole findest du jederzeit unter <b>ⓘ</b> oben.</p>
     <p class="help">🔒 Deine Listen bleiben <b>nur auf diesem Gerät</b> in diesem Browser – kein Konto, kein Server. Ab und zu über ⚙ sichern schützt vor Verlust.</p>
     <p class="help">Schon eine andere Version genutzt (z. B. die HTML-Datei)? Dort ⚙ → „Sicherung herunterladen“ und hier ⚙ → „Sicherung laden“ – dann sind Merkliste &amp; Co. wieder da.</p>
-    ${isWeb ? `<p class="help">📲 ${isIOS ? "iPhone: Teilen-Symbol → „Zum Home-Bildschirm“ – dann läuft die App im Vollbild und Safari löscht deine Daten nicht." : "Tipp: Über ⓘ → „App &amp; Daten“ bekommst du ein eigenes App-Symbol."}</p>` : ""}
-    <div class="actions"><button data-umsch>👀 Erst mal umschauen</button><button class="on" id="welcomeGo">Los geht's</button></div>
-    <p class="note" style="text-align:right">Umschauen geht ohne Schlüssel, mit erfundenen Beispieltiteln.</p>`;
+    ${isWeb && !isIOS ? `<p class="help">📲 Tipp: Über ⓘ → „App &amp; Daten“ bekommst du ein eigenes App-Symbol.</p>` : ""}`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 function showWhatsNew(fromVer) {
@@ -20292,6 +20399,7 @@ function showInstallStep() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>✅ Fertig eingerichtet!</h2>
     <p><b>Letzter Schritt:</b> Leg dir den Streamingfilter als App auf den Startbildschirm – dann startet er wie eine richtige App, im Vollbild und mit eigenem Symbol.</p>
+    ${isIOS && !isStandalone() ? `<p class="eaios"><b>Auf dem iPhone:</b> Die App auf dem Home-Bildschirm hat einen eigenen Speicher und ist zuerst leer. Damit du nichts doppelt machst: hier ⚙ → 💾 Daten → „Schlüssel mitsichern“ anhaken und Sicherung herunterladen, dort über ⚙ laden.</p>` : ""}
     ${installHelpHTML()}
     <p class="help">Das Symbol kannst du vorher in ⚙ → „🎨 Farbe &amp; App-Symbol“ wählen (Dunkel, Gelb, Weiß).</p>
     <div class="actions"><button class="small" id="installLater">Später</button></div>`;
@@ -20428,7 +20536,7 @@ function renderLook() {
   $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
-  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
+  $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
   $("#optAlAnim").checked = state.opts.alchAnim !== false; $("#optFeel").checked = state.opts.expFeel !== false; $("#optDoors").checked = state.opts.expDoors !== false; $("#optAlch").checked = state.opts.expAlch !== false;
   $("#optShare").checked = !!state.opts.shareBtn; $("#optNextPart").checked = state.opts.nextPart !== false; $("#optLos").checked = state.opts.losAsk !== false; $("#optLst").checked = state.opts.lstNav !== false; $("#optDayCnt").checked = state.opts.dayCnt !== false; $("#optDeStart").checked = !!state.opts.deStart; $("#optYearBox").checked = state.opts.yearBox !== false;
   renderEx();
@@ -20544,7 +20652,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles".split(" "));
+const SU_KEYS = new Set("tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
@@ -20706,9 +20814,9 @@ $("#provList").addEventListener("change", e => {
 // 👋 Erster Start: unten „Fertig, los geht’s“, bis einmal Dienste gewählt sind
 function setupRow() {
   const neu = !localStorage.getItem("su_setupdone"), ok = !!getKey() && !!state.selected?.length; $("#setupRow").hidden = !neu; $("#setupDone").disabled = !!getKey() && !ok;
-  $("#setupDone").textContent = ok ? "Fertig, los geht’s" : getKey() ? "Noch einen Dienst anhaken" : "🔑 Zuerst den Schlüssel eintragen";
+  $("#setupDone").textContent = ok ? "Fertig, los geht’s" : getKey() ? "Noch einen Dienst anhaken" : $("#keyInput").value.trim() ? "🔑 Schlüssel prüfen & übernehmen" : "🔑 Zuerst den Schlüssel eintragen";
 }
-$("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
+$("#setupDone").addEventListener("click", () => { if (getKey()) { $("#settings").close(); return; } if ($("#keyInput").value.trim()) return keyApply("tmdb"); $("#grpKey").open = $("#secKey").open = true; $("#secKey").scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); $("#keyInput").focus({ preventScroll: true }); });
 $("#settings").addEventListener("close", () => {
   const first = !localStorage.getItem("su_setupdone") && !!getKey() && !!state.selected?.length; if (first) { stPut("su_setupdone", "1"); aboSync(true); }
   if (provDirty || first) { provDirty = false; renderNav(); loadView(true); }
@@ -20760,7 +20868,7 @@ async function keyTest(kind, k) {
   } catch { return "net"; }
 }
 async function keyApply(kind) {
-  const T = kind === "tmdb", A = kind === "aus", inp = $(T ? "#keyInput" : A ? "#saInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : A ? "#saMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : A ? "#saSave" : "#omdbSave"), k = inp.value.trim(), old = T ? getKey() : A ? getSa() : getOmdb();
+  const T = kind === "tmdb", A = kind === "aus", inp = $(T ? "#keyInput" : A ? "#saInput" : "#omdbInput"), msg = $(T ? "#keyMsg" : A ? "#saMsg" : "#omdbMsg"), btn = $(T ? "#keySave" : A ? "#saSave" : "#omdbSave"), k = T ? eaKey(inp.value) : inp.value.trim(), old = T ? getKey() : A ? getSa() : getOmdb();
   const say = (t, bad) => { msg.textContent = t; msg.classList.remove("good"); msg.classList.toggle("bad", !!bad); };
   if (btn.disabled) return;
   if (!k && !old) return say("Erst einen Schlüssel einfügen", true);
@@ -20768,7 +20876,7 @@ async function keyApply(kind) {
   if (!k) { if (!await askSteps([{ title: "Schlüssel entfernen?", html: T ? "<p>Ohne TMDB-Schlüssel kann die App nichts laden. Deine Listen bleiben erhalten.</p>" : A ? "<p>Ohne diesen Schlüssel warnt die App nicht mehr, bevor Titel verschwinden.</p>" : "<p>Ohne diesen Schlüssel fehlen die Werte von IMDb und Rotten Tomatoes.</p>", ok: "Entfernen", hold: true }])) return; }
   else {
     btn.disabled = true; say("Prüfe …"); const res = await keyTest(kind, k); btn.disabled = false;
-    if (res !== "ok") return say(res === "bad" ? "Der Schlüssel funktioniert nicht" + (old ? ", der alte bleibt" : "") : "Keine Antwort, bitte nochmal versuchen", true);
+    if (res !== "ok") return say(res === "bad" ? "Der Schlüssel funktioniert nicht" + (old ? ", der alte bleibt" : T ? ". Bitte bei TMDB nochmal ganz kopieren, am einfachsten den kurzen mit 32 Zeichen." : "") : "Keine Antwort, bitte nochmal versuchen", true);
   }
   if (k && !stPut(A ? "su_sakey" : T ? "su_key" : "su_omdb", k)) return say("Der Speicher ist voll, der Schlüssel ließ sich nicht merken", true);
   say("");
@@ -20783,10 +20891,12 @@ async function keyApply(kind) {
 }
 for (const [kind, i, b] of [["tmdb", "#keyInput", "#keySave"], ["omdb", "#omdbInput", "#omdbSave"], ["aus", "#saInput", "#saSave"]]) { $(b).addEventListener("click", () => keyApply(kind)); $(i).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); keyApply(kind); } }); }
 
+// Mitkopiertes („Bearer“, Leerzeichen, Zeilenumbruch, Beschriftung) weglassen
+const eaKey = t => { const x = String(t || "").trim(), z = x.replace(/\s+/g, ""); return (z.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+/) || x.match(/(?<![\da-z])[\da-f]{32}(?![\da-z])/i) || [x.replace(/^bearer\s+/i, "").replace(/\s+/g, "")])[0]; };
 // Beim Einfügen sagen, was erkannt wurde – geprüft wird erst mit dem Knopf
 $("#keyInput").addEventListener("input", () => {
-  const k = $("#keyInput").value.trim(), art = /^eyJ[\w.-]{90,}$/.test(k) ? "Lesezugriffs-Token" : /^[0-9a-f]{32}$/i.test(k) ? "API-Schlüssel" : "", m = $("#keyMsg");
-  m.classList.remove("bad"); m.classList.toggle("good", !!art); m.textContent = !k ? "" : art ? `✓ ${art} erkannt, jetzt prüfen` : "Noch nicht vollständig?";
+  const k = eaKey($("#keyInput").value), art = /^eyJ[\w.-]{90,}$/.test(k) ? "Lesezugriffs-Token" : /^[0-9a-f]{32}$/i.test(k) ? "API-Schlüssel" : "", m = $("#keyMsg");
+  m.classList.remove("bad"); m.classList.toggle("good", !!art); m.textContent = !k ? "" : art ? `✓ ${art} erkannt, jetzt prüfen` : "Noch nicht vollständig?"; setupRow();
 });
 
 // ================= Start =================

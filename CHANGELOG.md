@@ -6,6 +6,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **🎭 Drei neue Genre-Animationen:** Drama (jemand malt eine Sonne auf die beschlagene Scheibe), Familie (das Titelbild wird zum Papierflieger) und Animation (erst Bleistift, dann Farbe).
+- **👋 Leichterer Einstieg für Neue:** Willkommen ohne Scrollen, mit Weg zur Anleitung. Auf dem iPhone steht, was zuerst kommt.
+- **🔑 Schlüssel eintragen verzeiht mehr:** Mitkopiertes fällt weg, der große Knopf unten prüft direkt, und bei einem Fehler steht da, was hilft.
+- **Bei den ersten drei Titeln** erklärt eine Zeile Auge, Stern und Staffeln. ⓘ Symbole erklärt Reiter und Farbstreifen.
+- **Behoben:** Auf dem Knopf „Abo-Tagebuch“ stand Programmtext, und langes Drücken brach auf Knöpfen mit gezeichneten Zeichen ab.
+- **♀ Frauen am Werk:** Neben den Bewertungen zeigen drei Punkte, ob Regie, Drehbuch und Hauptrolle von einer Frau kommen. Voll heißt ja, Ring heißt nein, gestrichelt heißt nicht eingetragen. Antippen nennt die Namen. Abschaltbar in ⚙ beim Titel-Fenster.
 - **🏙 Lebenswerk:** Im Personen-Fenster stehen alle Titel als Häuserzeile nach Jahren, in Farben für Genres oder Rollen. Was du gesehen hast, leuchtet.
 - **⛰ Filmreihe als Bergtour:** Bewertung, Länge, Kosten und Einnahmen aller Teile in einem Bild, dazu, wie viele Stunden dir noch fehlen.
 - **🗺 Entdeckungspfad:** Namen überdecken sich nicht mehr.
