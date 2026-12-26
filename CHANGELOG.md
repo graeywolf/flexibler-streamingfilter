@@ -5,6 +5,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.74 – Beta-Lauf 3 (in der Beta)
+- **✏ Zeichen statt Emojis:** auch in Hauptleiste, Listen, Personen, Sammelkarten und Studios.
+- **🧵 Staffel-Fäden ohne Verraten:** Bei einer angefangenen Serie enden die Fäden bei der Staffel, in der du gerade bist. „Rest zeigen“ holt die übrigen dazu.
+
 ## v4.73 – Nachtlauf: Staffel-Fäden, Gefühls-Haufen im Wald, Schatzkarte
 - **🧵 Staffel-Fäden:** Lange Serien Staffel für Staffel, z. B. Navy CIS oder Doctor Who. Jede Person ist ein Faden, je dicker, desto mehr Folgen. Man sieht sofort, wer wann kommt und geht. Unter „Wann dabei?“ und Filmfäden → Beispiele.
 - **🫙 Gefühls-Haufen im Wald:** Gläser, Deckel und Schnur wirken echt, Efeu und Farne sind matt und natürlich gezeichnet. Vier Gläser hängen vorn, weitere kleiner und dunkler dahinter, alle antippbar. Unten lässt sich auf ein altes Holzregal umschalten.

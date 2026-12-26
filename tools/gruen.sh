@@ -14,7 +14,9 @@ fi
 for t in "$@"; do [ -f "tests/$t.test.js" ] || { echo "✗ tests/$t.test.js gibt es nicht"; exit 1; }; done
 h=$(stand); PORT=${PORT:-$((8300 + RANDOM % 400))}; L=$(mktemp -d); export NODE_PATH=${NODE_PATH:-$(npm root -g)} BASE="http://localhost:$PORT/"
 python3 -m http.server "$PORT" >/dev/null 2>&1 & SRV=$!; trap 'kill $SRV 2>/dev/null; rm -rf "$L"' EXIT; sleep 1
-one() { timeout 300 node "tests/$1.test.js" > "$L/$1" 2>&1; echo $? > "$L/$1.rc"; }
+# Bremse für den ganzen Rechner: alle Klone zusammen höchstens PLAETZE Tests gleichzeitig, sonst werden Tests nur durch Überlast rot
+P="${TMPDIR:-/tmp}/gruen-plaetze"; mkdir -p "$P"
+one() { local i fd; while :; do for i in $(seq "${PLAETZE:-5}"); do exec {fd}>"$P/$i"; if flock -n "$fd"; then timeout 300 node "tests/$1.test.js" > "$L/$1" 2>&1; echo $? > "$L/$1.rc"; exec {fd}>&-; return; fi; exec {fd}>&-; done; sleep 0.5; done; }
 for t in "$@"; do while [ "$(jobs -rp | wc -l)" -gt "${JOBS:-4}" ]; do sleep 0.3; done; one "$t" & done
 while [ "$(jobs -rp | wc -l)" -gt 1 ]; do sleep 0.3; done
 rot=()

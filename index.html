@@ -1484,6 +1484,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .fgflug { position: absolute; left: 0; pointer-events: none; z-index: 3; } .fgh { white-space: nowrap; } .fgrid { gap: 3px; } .fgl { background: none; padding-left: 4px; font-weight: 600; color: color-mix(in srgb, var(--gc) 62%, #e6eaf2); } .fgr > .fgc, .fgr > .fgc:last-child { border-radius: 7px; background: color-mix(in srgb, var(--gc) calc(10% + 62% * var(--c)), #1b2029); text-shadow: 0 1px 2px #000a; }
   #fogMap .fgc.on { background: color-mix(in srgb, var(--gc) 82%, #14171e); } .fgr:has(.on) .fgl { background: none; color: #fff; }
   .btnrow button > .zi, #tileMenu button > .zi, #solarPop button > .zi, .fde button > .zi, #fdSeg button > .zi, button.small > .zi, .epsw button > .zi, .notel > .zi, button.on > .zi { width: 17px; height: 17px; margin-right: 5px; vertical-align: -.24em; } button[aria-label]:has(> .zi:only-child) > .zi, .icon > .zi { margin-right: 0; } #fdB button:not([aria-label]) > .zi { width: 14px; height: 14px; margin-right: 3px; vertical-align: -.18em; } .zi.voll { fill: currentColor; } h2 > .zi { color: var(--accent); } h3 > .zi, h4 > .zi, .hopw > summary > .zi { width: 18px; height: 18px; margin-right: 4px; color: color-mix(in srgb, var(--accent) 74%, #fff); }
+  #tabMore .zi, #tabPeople .zi { width: 18px; height: 18px; vertical-align: -.24em; } .bell > .zi { width: 20px; height: 20px; vertical-align: -.2em; } button.icon > .zi { width: 19px; height: 19px; vertical-align: -.25em; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2038,7 +2039,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   <h1><span>Flexibler</span> <span>Streamingfilter</span></h1>
   <div class="hbtns">
     <button id="btnHelp" data-help="Hilfe: Was die App kann und was die Symbole bedeuten."><i class="hi">ⓘ</i></button>
-    <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst."><i class="bell">🔔</i><span class="badge" id="newsBadge" hidden></span></button>
+    <button id="btnNews" data-help="Neuigkeiten: neue Folgen und neue Titel von Personen & Studios, denen du folgst."><i class="bell"><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10 20.500h4"/></svg></i><span class="badge" id="newsBadge" hidden></span></button>
     <button id="btnRandom" data-help="Was schauen wir heute? Zufall, Film-Duell oder Filmabend mit mehreren Leuten."><i class="hi">🎲</i></button>
     <button id="btnSettings" data-help="Schlüssel, Dienste, Sichern & Laden"><i class="hi">⚙</i></button>
   </div>
@@ -2066,8 +2067,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <input id="search" type="search" placeholder="Titel, Person, 🏷 …" enterkeyhint="search" autocomplete="off">
       <button class="icon" id="searchClose" title="Suche löschen" data-help="Suche löschen und zurück zur Ausgangsansicht">✕</button>
     </div>
-    <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter).">🔍</button>
-    <div class="lsbox" id="lsBox" hidden><input id="lsQ" type="search" placeholder="🔍 In der Liste suchen …" enterkeyhint="search" autocomplete="off"><span class="lsn" id="lsN"></span></div>
+    <button class="icon" id="btnSearch" data-help="Titel oder Person suchen (zeigt alle Anbieter)."><i data-zi="suche"></i></button>
+    <div class="lsbox" id="lsBox" hidden><input id="lsQ" type="search" placeholder="In der Liste suchen …" enterkeyhint="search" autocomplete="off"><span class="lsn" id="lsN"></span></div>
     <button class="icon" id="lsX" hidden title="Suche löschen" data-help="Suche löschen und wieder alle Titel zeigen">✕</button>
     <input id="peopleSearch" type="search" placeholder="Person suchen (z. B. Keanu Reeves) …" enterkeyhint="search" hidden>
   </div>
@@ -2127,14 +2128,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <select id="listSort" title="Sortierung"></select>
       <button class="icon" id="listRev" data-help="Sortier-Richtung umdrehen"></button>
       <select id="wTime" class="wsel" title="Wie viel Zeit hast du?" data-help="⏱ Wie viel Zeit hast du? Filme nach Länge, Serien nach Folgenlänge.">
-        <option value="0">⏱ Zeit</option><option value="30">≤ 30 Min.</option><option value="60">≤ 60 Min.</option><option value="90">≤ 90 Min.</option><option value="120">≤ 2 Std.</option><option value="150">≤ 2½ Std.</option></select>
+        <option value="0">Zeit</option><option value="30">≤ 30 Min.</option><option value="60">≤ 60 Min.</option><option value="90">≤ 90 Min.</option><option value="120">≤ 2 Std.</option><option value="150">≤ 2½ Std.</option></select>
       <select id="wMood" class="wsel" title="Worauf hast du Lust?" data-help="🎭 Stimmung: zeigt nur Titel mit passenden Genres.">
         <option value="">🎭 Stimmung</option><option value="light">😄 Leicht</option><option value="tense">😱 Spannend</option><option value="scary">👻 Gruselig</option><option value="fantasy">🚀 Fantastisch</option><option value="deep">🤔 Nachdenklich</option><option value="love">❤️ Romantisch</option></select>
-      <button class="icon push" id="btnCats" hidden aria-expanded="false" data-help="🏷 Kategorien auf- und zuklappen. Eine gewählte Kategorie bleibt immer sichtbar.">🏷</button>
-      <button class="icon" id="btnGap" hidden aria-expanded="false" data-help="☑ Serien, die als gesehen markiert sind, bei denen aber noch Folgen ohne Haken sind.">☑</button>
-      <button class="icon" id="btnKd" hidden data-help="❓ Kennst du das? Titel per Wischen als gesehen nachtragen – die App schlägt vor, was du wahrscheinlich schon kennst.">❓</button>
-      <button class="icon push" id="btnGalaxy" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut.">🪐</button>
-      <button class="icon" id="btnWall" data-help="Poster-Wand an/aus: alle Poster als große Wand direkt hier – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen. Bleibt eingeschaltet, bis du wieder tippst.">🖼</button>
+      <button class="icon push" id="btnCats" hidden aria-expanded="false" data-help="🏷 Kategorien auf- und zuklappen. Eine gewählte Kategorie bleibt immer sichtbar."><i data-zi="i"></i></button>
+      <button class="icon" id="btnGap" hidden aria-expanded="false" data-help="☑ Serien, die als gesehen markiert sind, bei denen aber noch Folgen ohne Haken sind."><i data-zi="feat"></i></button>
+      <button class="icon" id="btnKd" hidden data-help="❓ Kennst du das? Titel per Wischen als gesehen nachtragen – die App schlägt vor, was du wahrscheinlich schon kennst."><i data-zi="frage"></i></button>
+      <button class="icon push" id="btnGalaxy" hidden data-help="Serien-Galaxie: deine angefangenen Serien als Planeten – Ring = Fortschritt, weit draußen = lange nicht geschaut."><i data-zi="fran"></i></button>
+      <button class="icon" id="btnWall" data-help="Poster-Wand an/aus: alle Poster als große Wand direkt hier – sortiert nach Jahr, Bewertung oder Farbe. Mit zwei Fingern zoomen. Bleibt eingeschaltet, bis du wieder tippst."><i data-zi="bild"></i></button>
       <button class="icon" id="btnLayout2" data-help="Ansicht umschalten: Kacheln oder kompakte Liste (kleines Bild, Titel, Infos) – gut zum Durchscrollen.">☰</button>
     </div>
     <div class="chips" id="seenCats" hidden></div>
@@ -2203,7 +2204,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <div id="updBar" hidden>🆕 Neue Version da – antippen zum Neuladen</div>
 
 <footer>
-  Flexibler Streamingfilter <span id="footVer"></span> · <span id="footFb"><a href="#" id="footFeedback">💬 Feedback</a> · </span><span id="footSp"><a href="#" id="footSupport">☕ Unterstützen</a> · </span><span id="footTime"></span><br>
+  Flexibler Streamingfilter <span id="footVer"></span> · <span id="footFb"><a href="#" id="footFeedback">Feedback</a> · </span><span id="footSp"><a href="#" id="footSupport">☕ Unterstützen</a> · </span><span id="footTime"></span><br>
   Daten: <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a> ·
   Streaming-Verfügbarkeit: <a href="https://www.justwatch.com/de" target="_blank" rel="noopener">JustWatch</a> ·
   Direktlinks: <a href="https://www.wikidata.org" target="_blank" rel="noopener">Wikidata</a> ·
@@ -2964,7 +2965,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.73";
+const VERSION = "4.74";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4762,7 +4763,7 @@ function loadKino(reset) {
                      soon ? (a, b) => (a.date || "").localeCompare(b.date || "") : () => 0),
     () => true,
     () => setStatus(soon ? "Demnächst im Kino in Deutschland" : "Jetzt im Kino in Deutschland"),
-    { noProv: true, extra: it => it.date ? `<div class="note">🎬 ${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : "seit " + fmtDate(it.date)}</div>` : "" });
+    { noProv: true, extra: it => it.date ? `<div class="note">${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : "seit " + fmtDate(it.date)}</div>` : "" });
 }
 async function resolveStudios() {
   if (window.PROBE_ST) { const fest = x => studios.some(s => s.id === x.id); return [["📌 Angepinnt & gefolgt", PROBE_ST.filter(fest)], ["🎬 Erfundene Studios", PROBE_ST.filter(x => !fest(x))]]; }
@@ -4806,7 +4807,7 @@ async function showStudios() {
   $("#grid").innerHTML = ""; setStatus("Lade Studios …");
   const groups = await resolveStudios();
   if (run !== state.run) return;
-  $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${groups.filter(([, l]) => l.length).map(([label, l]) => `<div class="shead">${label}</div>` + l.map(s => studioTile(s)).join("")).join("")}</div>`;
+  $("#grid").innerHTML = `<div class="studios" style="grid-column:1/-1">${groups.filter(([, l]) => l.length).map(([label, l]) => `<div class="shead">${ghLab(label)}</div>` + l.map(s => studioTile(s)).join("")).join("")}</div>`;
   setStatus("Studio oder Sender antippen. Nicht dabei? Oben suchen. Lange drücken pinnt es oben an 📌.");
   if (pinNew) { const [k, id] = pinNew.split(":"); pinNew = ""; pinFall($(`#grid .studio.fest[data-kind="${k}"][data-sid="${id}"]`)); }
 }
@@ -5225,15 +5226,15 @@ function listChipsHTML() {
   const f = v === "watch" ? state.opts.watchFilter : state.opts.seenFilter;
   const chip = (id, label, help = "") => `<button data-lf="${esc(id)}" class="${f === id ? "inc" : ""}"${help ? ` data-help="${esc(help)}"` : ""}>${esc(label)}</button>`;
   if (v === "watch") return `<button class="add qa" data-lf="__qa" data-help="Schnell merken: Titel sprechen oder tippen und direkt merken – auch ganze Listen aus Screenshots einfügen">＋ Titel</button>` + chip("all", "Alle") + (ulist.length || f === "ul" ? chip("ul", "📋 Nutzerlisten", "Listen von anderen, die du mit ★ gemerkt hast") : "") + chip("going", "▶ Angefangen", "Serien, bei denen du Folgen abgehakt hast")
-    + chip("new", "🆕 Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "🎌 Anime")
+    + chip("new", "Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "Anime")
     + (Object.values(watch).some(goneNote) || f === "gone" ? chip("gone", "⚠ Weg", "Gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben") : "")
     + (f === "aus" || getSa() && ausKeys().some(k => ausInfo(k)) ? chip("aus", "⏳ Läuft bald aus", "Gemerkte und angefangene Titel, die in den nächsten 31 Tagen einen deiner Dienste verlassen. Was zuerst geht, steht oben") : "")
     + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über 📂 befüllen · lange drücken = löschen")).join("")
     + (lists.some(l => l.id === f) ? `<button class="add" data-lf="__edit" data-help="Diese Liste umbenennen oder löschen">✎</button>` : "")
     + `<button class="add" data-lf="__new" data-help="Eigene Liste anlegen, z. B. „🎄 Weihnachten“">＋ Liste</button>`
     + `<button class="add" data-lf="__cal" data-help="Kalender: neue Folgen, Starts und eigene Termine">${clapHTML()}Kalender</button>`;
-  return chip("all", "Alle") + chip("new", "🆕 Neu & bald", "Gesehene Serien mit neuer Folge oder Staffel – gerade erschienen oder bald") + chip("rated", "★ bewertet") + chip("top", "★ 4+", "Deine Lieblinge: 4 oder 5 Sterne")
-    + chip("unrated", "unbewertet") + chip("anime", "🎌 Anime");
+  return chip("all", "Alle") + chip("new", "Neu & bald", "Gesehene Serien mit neuer Folge oder Staffel – gerade erschienen oder bald") + chip("rated", "★ bewertet") + chip("top", "★ 4+", "Deine Lieblinge: 4 oder 5 Sterne")
+    + chip("unrated", "unbewertet") + chip("anime", "Anime");
 }
 // ⚡ Merkliste ohne Warten: das Bekannte steht sofort da, Fehlendes und älter als ein Tag kommt im Hintergrund nach (Sichtbares zuerst)
 const WL_H = 24 * 36e5;
@@ -6957,7 +6958,7 @@ async function cardCheck(show) {
       await pool(need, 3, async k => {
         try { cardIdx[k] = await cardEntry(k); } catch {}
         done++; if (done % 50 === 0) bigSave("su_cards", cardIdx);   // Zwischenstand, damit ein Schließen nicht alles verwirft
-        if (live() && need.length > 3) setStatus(`🃏 Lese deine Titel … ${done} / ${need.length}`);
+        if (live() && need.length > 3) setStatus(`Lese deine Titel … ${done} / ${need.length}`);
       });
       bigSave("su_cards", cardIdx); store.set("su_cardcoll", cardColl);
     }
@@ -6969,7 +6970,7 @@ async function cardCheck(show) {
       cardKnown = ids; store.set("su_cardknown", ids);
       const nm = a => a.slice(0, 3).map(c => c.char).join(", ") + (a.length > 3 ? " …" : "");
       if (fresh.length || holo.length) {
-        const txt = [fresh.length ? (fresh.length === 1 ? `🃏 Neue Karte: ${fresh[0].char} (${fresh[0].name})` : `🃏 ${fresh.length} neue Karten: ${nm(fresh)}`) : "",
+        const txt = [fresh.length ? (fresh.length === 1 ? `Neue Karte: ${fresh[0].char} (${fresh[0].name})` : `${fresh.length} neue Karten: ${nm(fresh)}`) : "",
           holo.length ? `✨ Holo: ${nm(holo)}` : ""].filter(Boolean).join(" · ");
         if (fx("pack")) { packQ = [...new Set([...packQ, ...fresh, ...holo].map(c => c.id || c))].slice(-200); store.set("su_pack", packQ); packBar(); toastLater(() => { if (packQ.length) toastAct(txt, "🎴 Aufreißen", () => openPack()); }); } else toastLater(() => toast(txt));
         buzz?.(20);
@@ -7027,8 +7028,8 @@ function renderCards() {
   const SORT = { person: "Nach Person", faces: "👀 Bekannte Gesichter", title: "Nach Titel", rare: "Seltenheit", new: "Neueste", deck: "🗂 Decks" };
   g.innerHTML = `<div class="block"><div class="cbar"><div class="seg"><select id="cSort" title="Sortierung">${Object.entries(SORT).map(([k, l]) => `<option value="${k}"${so === k ? " selected" : ""}>${l}</option>`).join("")}</select>
     <button data-cmiss class="${cardOpt.miss || cardOpt.own ? "on" : ""}" title="Fehlende Karten" data-help="Fehlende Karten: antippen wechselt zwischen „alle zeigen“, „nur meine“ und „nur fehlende“">${cardOpt.miss ? "? Nur fehlende" : cardOpt.own ? "✓ Nur meine" : "✓＋? Alle Karten"}</button>${grouped && !cardOpt.wall ? `<button data-cfoldall id="cFoldAll"></button>` : ""}
-    <button data-cwall class="${cardOpt.wall ? "on" : ""}" title="Posterwand: nur Bilder, dicht an dicht">▦ Wand</button><button data-cstat class="${cardOpt.stat ? "on" : ""}" title="Zahlen &amp; Sammelziele">📊</button>${so === "deck" ? "" : `<button data-chelp aria-expanded="false" title="Wie entstehen Karten?">ⓘ</button>`}</div>
-    <input id="cQ" type="search" placeholder="🔍 Figur, Person oder Titel suchen …" enterkeyhint="search" value="${esc(cardQ)}"></div>
+    <button data-cwall class="${cardOpt.wall ? "on" : ""}" title="Posterwand: nur Bilder, dicht an dicht">▦ Wand</button><button data-cstat class="${cardOpt.stat ? "on" : ""}" title="Zahlen &amp; Sammelziele">${zi("balken")}</button>${so === "deck" ? "" : `<button data-chelp aria-expanded="false" title="Wie entstehen Karten?">ⓘ</button>`}</div>
+    <input id="cQ" type="search" placeholder="Figur, Person oder Titel suchen …" enterkeyhint="search" value="${esc(cardQ)}"></div>
     ${so === "deck" ? "" : `<div class="help" id="cHelp" hidden>${so === "faces" ? `<p style="margin:0 0 8px">👀 Wen kennst du am besten? Geschätzte Zeit mit der Person auf dem Bildschirm: Filme mit ganzer Laufzeit, Serien nach ihren Folgen und wie viel du davon geschaut hast.</p>` : ""}Karten entstehen von selbst aus den Hauptrollen deiner gesehenen Titel. Serien zählen ab 80 % geschaut, Filmreihen erst, wenn alle erschienenen Teile gesehen sind. Je mehr Titel du mit jemandem gesehen hast, desto seltener die Karte (Bronze 3, Silber 8, Gold 15). ✨ Holo ist sehr selten: Titel komplett gesehen, eine der zwei Hauptrollen und mindestens Silber bei der Person. Karte antippen = groß, nochmal = umdrehen. Namen antippen = Gruppe zu- oder aufklappen.</div>`}
     <div id="packBar"></div><div id="cStat"></div><div id="cList"></div></div>`;
   packBar();
@@ -7060,7 +7061,7 @@ function renderCardList() {
   }
   if (!list.length) {
     g.innerHTML = q && all.length ? leerHTML("lupe", `Keine Karte zu „${cardQ.trim()}“.`, ["cq", "Alle Karten zeigen"]) : cardBusy && cardSources().length ? "" : leerHTML("karte", "Noch keine Karten. Zu jedem gesehenen Titel tauchen hier die Hauptrollen auf.", ["add", "Gesehenes nachtragen"], ["dxin", "📥 Deck einlesen"]);
-    setStatus(q && all.length ? `🃏 0 von ${all.length} Karten` : cardBusy && cardSources().length ? "🃏 Lese deine Titel …" : ""); cardFoldBtn(); return;
+    setStatus(q && all.length ? `0 von ${all.length} Karten` : cardBusy && cardSources().length ? "🃏 Lese deine Titel …" : ""); cardFoldBtn(); return;
   }
   const byPid = new Map(); for (const c of list) { if (!byPid.has(c.pid)) byPid.set(c.pid, []); byPid.get(c.pid).push(c); }
   if (so === "person" || so === "faces" || cardOpt.miss) {
@@ -7081,7 +7082,7 @@ function renderCardList() {
   }
   g.innerHTML = html; cardFoldBtn();
   const nH = list.filter(c => c.holo).length;
-  setStatus(q ? `🃏 ${list.length} von ${all.length} Karten für „${cardQ.trim()}“` : `🃏 ${plural(list.length, "Karte", "Karten")} · ${plural(byPid.size, "Person", "Personen")}${nH ? ` · ✨ ${nH} Holo` : ""}`);
+  setStatus(q ? `${list.length} von ${all.length} Karten für „${cardQ.trim()}“` : `${plural(list.length, "Karte", "Karten")} · ${plural(byPid.size, "Person", "Personen")}${nH ? ` · ✨ ${nH} Holo` : ""}`);
   if (so === "person" || so === "faces" || cardOpt.miss) {
     cardIO = new IntersectionObserver(es => es.forEach(en => { if (!en.isIntersecting) return; cardIO.unobserve(en.target); const p = Number(en.target.dataset.cpid); if (!cardVar[p] || cardVar[p].vv !== 3 || Date.now() - cardVar[p].ts > 30 * 864e5) cardQueueVar(p, en.target); }), { rootMargin: "300px" });
     g.querySelectorAll(".cgrp[data-cpid]").forEach(el => cardIO.observe(el));
@@ -7584,7 +7585,7 @@ function openTitleCards(k) {
   tcardKey = k;
   const d = detailCache.get(k), cnt = cardCounts();
   tcardList = cardList().filter(c => (c.ks || [c.k]).includes(k)).sort((a, b) => (b.holo ? 10 : 0) + cardRank(b.pid, cnt[b.pid] || 0) - (a.holo ? 10 : 0) - cardRank(a.pid, cnt[a.pid] || 0));
-  $("#tcardT").textContent = `🃏 ${plural(tcardList.length, "Karte", "Karten")} aus ${d?.title || d?.name || "diesem Titel"}`;
+  $("#tcardT").textContent = `${plural(tcardList.length, "Karte", "Karten")} aus ${d?.title || d?.name || "diesem Titel"}`;
   $("#tcardGrid").innerHTML = tcardList.map(c => cardTile(c, cardRk(c, cnt))).join("");
   raiseDlg($("#tcardDlg"));
 }
@@ -8284,6 +8285,7 @@ for (const [k, id] of Object.entries({ rnd: "rnd", duel: "duel", night: "night",
   const h = $(`#${id}Dlg h2`), ic = $(`#decideDlg [data-dec="${k}"] .ico`), t = h?.firstChild; if (t?.nodeType !== 3) continue;
   t.nodeValue = t.nodeValue.replace(/^[^\p{L}\p{N}]+/u, ""); if (ic) { const c = ic.cloneNode(true); c.setAttribute("class", "hz"); h.prepend(c); }
 }
+for (const e of document.querySelectorAll("i[data-zi]")) e.outerHTML = zi(e.dataset.zi);
 // Übrige Fenster (nicht ⚙ und Entwickler): das Emoji vorn wird zum gezeichneten Zeichen
 const EMO_ZI = { "🔍": "suche", "🔎": "suche", "📋": "liste", "📤": "teilen", "📥": "laden", "🎤": "mikro", "📄": "liste", "👁": "known", "📺": "rs", "⭐": "stern", "📔": "buch", "📼": "seas", "🔔": "glocke", "⚖": "waage", "🌿": "buch", "📖": "buch", "🎧": "kopf", "📅": "seas", "🗂": "tcards", "🌠": "fran", "🎯": "ensemble", "🧮": "rechner", "🕸": "snet", "🖼": "bild", "✂": "schere", "🌫": "wellen", "⚙": "regler", "📳": "handy" };
 for (const d of document.querySelectorAll("dialog")) { if (/^(settings|dev|imp|help)/.test(d.id)) continue;
@@ -8780,7 +8782,7 @@ function renderNav() {
   st.hidden = !subOn;
   if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios" }[m]}</button>`).join("")
     : [["p", "👤 Personen"], ["c", "🃏 Karten"], ["r", "🏆 Erfolge"]].map(([m, t]) => `<button data-sub="${m}" class="${pMode() === m ? "on" : ""}">${t}</button>`).join("");
-  $("#tabMore").innerHTML = ["trend", "kino", "studio"].map(m => `<span class="mo${v === "more" && state.more === m ? " on" : ""}">${MORE_EMO[m]}</span>`).join('<span class="sl">/</span>');
+  $("#tabMore").innerHTML = ["trend", "kino", "studio"].map(m => `<span class="mo${v === "more" && state.more === m ? " on" : ""}">${zi({ trend: "flamme", kino: "film", studio: "haus" }[m])}</span>`).join('<span class="sl">/</span>');
   $("#tabMore").setAttribute("aria-label", "Trends, Kino, Studios" + (v === "more" ? ". Offen: " + { trend: "Trends", kino: "Kino", studio: "Studios" }[state.more] : "")); $("#tabPeople").setAttribute("aria-label", "Personen, Karten, Erfolge" + (v === "people" ? ". Offen: " + { p: "Personen", c: "Karten", r: "Erfolge" }[pMode()] : ""));
   $("#provBar").hidden = v !== "discover" || state.searchOpen;
   $("#searchBox").hidden = v !== "discover" || !state.searchOpen;
@@ -8789,14 +8791,14 @@ function renderNav() {
   const ulAn = v === "watch" && state.opts.watchFilter === "ul" && !wallOn(v), lsv = (v === "watch" || v === "seen") && !wallOn(v) && !ulAn; document.body.classList.toggle("ulan", ulAn);
   if (v !== lsLast) { lsLast = v; state.lsq = ""; $("#lsQ").value = ""; state.tools = false; tqBack.clear(); mselBar(); }
   $("#lsBox").hidden = !lsv; $("#lsX").hidden = !lsv || !state.lsq;
-  $("#lsQ").placeholder = v === "seen" ? "🔍 In Gesehen suchen …" : "🔍 In der Merkliste suchen …";
+  $("#lsQ").placeholder = v === "seen" ? "In Gesehen suchen …" : "In der Merkliste suchen …";
   const studioOpen = v === "more" && state.more === "studio" && !!state.studio;
   $("#moreMineWrap").hidden = !(v === "more" && (state.more === "trend" || studioOpen));
   $("#studioBack").hidden = !studioOpen;
   $("#studioFollow").hidden = !studioOpen;
   $("#studioPin").hidden = !studioOpen;
   $("#studioSolar").hidden = !studioOpen;
-  $("#studioSort").hidden = !studioOpen; $("#studioSort").textContent = state.opts.studioSort === "new" ? "🆕 Neueste" : "🔥 Beliebt";
+  $("#studioSort").hidden = !studioOpen; $("#studioSort").textContent = state.opts.studioSort === "new" ? "Neueste" : "Beliebt";
   if (studioOpen) {
     const pin = studios.some(x => x.kind === state.studio.kind && x.id === state.studio.id);
     $("#studioPin").classList.toggle("on", pin); $("#studioPin").title = pin ? "Angepinnt" : "Anpinnen";
@@ -8805,7 +8807,7 @@ function renderNav() {
     $("#studioFollow").classList.toggle("on", !!fol);
   }
   $("#peopleSearch").hidden = v !== "people" || pMode() !== "p";
-  $("#tabPeople").innerHTML = [["p", "👤"], ["c", "🃏"], ["r", "🏆"]].map(([m, e]) => `<span class="mo${v === "people" && m === pMode() ? " on" : ""}${m === "r" && store.get("su_ach", null)?.n?.length ? " neu" : ""}">${e}</span>`).join('<span class="sl">/</span>');
+  $("#tabPeople").innerHTML = [["p", "figur"], ["c", "tcards"], ["r", "pokal"]].map(([m, e]) => `<span class="mo${v === "people" && m === pMode() ? " on" : ""}${m === "r" && store.get("su_ach", null)?.n?.length ? " neu" : ""}">${zi(e)}</span>`).join('<span class="sl">/</span>');
   $("#ctlDiscover").hidden = v !== "discover";
   $("#ctlMore").hidden = v !== "more";
   $("#ctlWorth").hidden = v !== "worth";
@@ -10705,7 +10707,7 @@ $("#cardReset").addEventListener("click", async () => {
   ["su_cardcoll", "su_cardknown"].forEach(k => localStorage.removeItem(k)); await bigClear();
   cardIdx = {}; cardVar = {}; cardWd = {}; cardColl = {}; cardKnown = null;
   toast("🃏 Karten werden neu eingelesen …"); await cardCheck(true).catch(() => {});
-  toast(`🃏 Fertig – ${plural(cardList().length, "Karte", "Karten")}`);
+  toast(`Fertig – ${plural(cardList().length, "Karte", "Karten")}`);
 });
 $("#exAll").addEventListener("change", e => { state.opts.exAll = e.target.checked; saveOpts(); applyEx(); renderEx(); });
 $("#exSub").addEventListener("change", e => { const a = e.target.dataset.exa; if (!a) return; state.opts.exOff = { ...(state.opts.exOff || {}), [a]: !e.target.checked }; saveOpts(); applyEx(); });
@@ -13797,7 +13799,7 @@ $("#deckPutDlg").addEventListener("change", e => { const d = deckOwn().find(x =>
 $("#deckPutDlg").addEventListener("click", e => { if (e.target.closest("#dkpNew") && deckNew(dkPut.id)) { deckPutRender(); deckRef(); } });
 // Karten für ein Deck auswählen
 let dkQ = "";
-function openDeckPick(id) { DK.id = id; dkQ = ""; $("#deckPickBody").innerHTML = `<input type="search" id="dkQ" placeholder="🔍 Figur, Person oder Titel …"><div class="cgrid dkpick" id="dkPick"></div>`; deckPickList(); if (!$("#deckPickDlg").open) $("#deckPickDlg").showModal(); }
+function openDeckPick(id) { DK.id = id; dkQ = ""; $("#deckPickBody").innerHTML = `<input type="search" id="dkQ" placeholder="Figur, Person oder Titel …"><div class="cgrid dkpick" id="dkPick"></div>`; deckPickList(); if (!$("#deckPickDlg").open) $("#deckPickDlg").showModal(); }
 function deckPickList() { const d = deckOwn().find(x => x.id === DK.id); if (!d) return; const cnt = cardCounts(), q = cardNorm(dkQ), l = [...cardList(), ...mkList()].filter(c => cardMatch(c, q)).sort((a, b) => d.ids.includes(b.id) - d.ids.includes(a.id) || b.ts - a.ts).slice(0, 150); $("#dkPick").innerHTML = l.map(c => cardTile(c, cardRk(c, cnt))).join("") || `<div class="help">Keine Karte gefunden.</div>`; $$("#dkPick .ccard").forEach(el => el.classList.toggle("got", d.ids.includes(el.dataset.cid))); }
 $("#deckPickDlg").addEventListener("input", e => { if (e.target.id === "dkQ") { dkQ = e.target.value; deckPickList(); } });
 $("#deckPickDlg").addEventListener("click", e => { if (e.target.closest("#dkDone")) { dlgBack($("#deckPickDlg")); return; } const el = e.target.closest(".ccard[data-cid]"), d = deckOwn().find(x => x.id === DK.id); if (!el || !d) return; const i = el.dataset.cid, on = !d.ids.includes(i); d.ids = on ? [...d.ids, i] : d.ids.filter(x => x !== i); el.classList.toggle("got", on); buzz(8); deckSave(); });
@@ -15076,9 +15078,12 @@ async function openStafFaden(id) {
   const d = await titleDetails("tv", id).catch(() => null), da = () => dlg.open && run === FS.run; if (!da()) return; if (d) $("#fsDlg h2").textContent = d.name;
   const D = d && await whoTv(id, d, (n, m) => { if (da() && $("#fsW p")) $("#fsW p").textContent = `Lade Staffeln … ${n} von ${m}`; }).catch(() => null); if (!da()) return;
   if (!D) { leer(d ? "Zu dieser Serie fehlen die Staffeln." : "Das ließ sich gerade nicht laden."); return; } if (D.seasons.length < 3) { leer("Dafür braucht es mindestens drei Staffeln."); return; }
-  Object.assign(FS, { D, id, d }); fsMal(); $("#fsSc").scrollTop = 0; if (!isRM()) $("#fsW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
+  Object.assign(FS, { voll: D, id, d, alles: false }); fsMal(); $("#fsSc").scrollTop = 0; if (!isRM()) $("#fsW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
 }
+// Angefangene Serie: nur bis zu der Staffel, in der du gerade bist, damit nichts verraten wird. 0 = nichts zu verbergen
+function fsBis() { const k = "tv:" + FS.id, S = FS.voll.seasons, e = progress[k]?.eps; if (!e || serFertig(k, FS.d)) return 0; const n = Math.max(0, ...Object.keys(e).filter(x => +x > 0 && e[x]?.length).map(Number)), i = S.reduce((m, x, j) => x.n <= n ? j + 1 : m, 0); return n && i < S.length ? Math.max(1, i) : 0; }
 function fsMal() {
+  const V = FS.voll, bis = FS.rest = fsBis(), zu = bis && !FS.alles; FS.D = zu ? { ...V, seasons: V.seasons.slice(0, bis), people: V.people.map(p => { const eps = Object.fromEntries(Object.entries(p.eps).filter(([i]) => +i < bis)); return { ...p, eps, total: Object.values(eps).reduce((a, b) => a + (b || 0), 0) }; }).filter(p => p.total) } : V;
   const W = Math.min(innerWidth, 640), max = W < 390 ? 8 : 9, S = FS.D.seasons; FS.dx = W < 390 ? 22 : 24; const F = FS.F = fsBahnen(FS.D, max), n = Math.max(3, ...F.map(f => f.x + 1)), xr = fsX(n - 1) + 20; $("#fsW").style.height = fsY(S.length - 1) + 70 + "px";
   if (!F.length) { $("#fsW").style.height = "100%"; $("#fsW").innerHTML = `<div class="fde"><p>Zu dieser Serie ist kaum Besetzung eingetragen.</p></div>`; return; }
   const zeile = (s, i) => { const nur = i > 0 && i < S.length - 1 ? F.filter(f => f.a === i && f.b === i && !F.some(o => o.p === f.p && o.b < i)) : [], k = i ? F.filter(f => f.a === i && !nur.includes(f)) : [], g = i < S.length - 1 ? F.filter(f => f.b === i && f.a !== i || f.b === i && !i) : [], z = k.filter(f => F.some(o => o.p === f.p && o.b < i)), neu = k.filter(f => !z.includes(f)), t = (w, l) => l.length ? `<small>${w} ${fsNamen(l.slice(0, 2))}${l.length > 2 ? ` +${l.length - 2}` : ""}</small>` : ""; return t("neu:", neu) + t("zurück:", z) + t("nur hier:", nur) + t("geht:", g); };
@@ -15094,7 +15099,7 @@ function fsKopf() {   // oben mitlaufend: wer gehört gerade zu welcher Bahn
 function fsMark() {
   const s = FS.sel, S = FS.D.seasons, F = FS.F, B = $("#fsB"), x = `<button class="x" data-fsx aria-label="Auswahl schließen">✕</button>`, an = f => !s || (s.p ? f.p.id === s.p : f.a <= s.i && f.b >= s.i);
   document.querySelectorAll("#fsW .fsb, #fsW .fsg").forEach(e => e.classList.toggle("weg", !!s && !F.some(f => String(f.p.id) === (e.dataset.fsb || e.dataset.fsp) && an(f)))); document.querySelectorAll("#fsW .fsr").forEach((e, i) => { e.classList.toggle("on", s?.i === i); e.style.opacity = s?.p && !F.some(f => f.p.id === s.p && f.a <= i && f.b >= i) ? .3 : ""; }); FS.kopf = ""; fsKopf();
-  if (!s) { const n = new Set(F.map(f => f.p.id)).size; B.innerHTML = `<p>${n} Leute in ${S.length} Staffeln. Das Gesicht zeigt, wo jemand dazukommt. <svg class="fsd" viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5.500L32 7V3L2 4.500z"/></svg> Dicker = in mehr Folgen der Staffel dabei.</p><div class="btnrow"><button class="small" data-fsw>Alle im Raster ›</button></div>`; return; }
+  if (!s) { const n = new Set(F.map(f => f.p.id)).size; B.innerHTML = `<p>${n} Leute in ${plural(S.length, "Staffel", "Staffeln")}${FS.rest && !FS.alles ? ", bis dahin schaust du gerade" : ""}. Das Gesicht zeigt, wo jemand dazukommt. <svg class="fsd" viewBox="0 0 34 10" aria-hidden="true"><path d="M2 5.500L32 7V3L2 4.500z"/></svg> Dicker = in mehr Folgen der Staffel dabei.</p><div class="btnrow">${FS.rest ? `<button class="small" data-fsr aria-pressed="${!!FS.alles}">${FS.alles ? "Nur bis zu meiner Staffel" : `Rest zeigen (${plural(FS.voll.seasons.length - FS.rest, "Staffel", "Staffeln")})`}</button>` : ""}<button class="small" data-fsw>Alle im Raster ›</button></div>`; return; }
   if (s.p) { const p = F.find(f => f.p.id === s.p).p, l = F.filter(f => f.p === p).sort((a, b) => a.a - b.a), r = fsRolle(p);
     B.innerHTML = `<div class="fdh"><i style="--c:${l[0].c};${p.img ? `background-image:url('${IMG}w185${esc(p.img)}')` : ""}"></i><div><b>${esc(p.name)}</b><div class="note">${r ? esc(r) + " · " : ""}${plural(p.total, "Folge", "Folgen")}</div><div class="note">Staffel ${l.map(f => f.a === f.b ? S[f.a].n : `${S[f.a].n}–${S[f.b].n}`).join(", ")}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fso="${p.id}">Person öffnen ›</button></div>`; return; }
   const q = S[s.i], da = F.filter(an); B.innerHTML = `<div class="fdh"><i class="po" ${ph(q.poster)}></i><div><b>Staffel ${q.n}</b> <span class="note">${q.jahr} · ${plural(q.tot, "Folge", "Folgen")}</span><div class="note">${fsNamen(da, p => p.name)}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fst>Serie öffnen ›</button></div>`;
@@ -15107,6 +15112,7 @@ $("#fsDlg").addEventListener("click", e => {
   else if (q("fsx") != null) { FS.sel = null; fsMark(); }
   else if ((v = q("fso"))) openPerson(+v, true);
   else if (q("fst") != null) openDetail("tv", FS.id);
+  else if (q("fsr") != null) { FS.alles = !FS.alles; FS.sel = null; buzz(8); fsMal(); if (!FS.alles) $("#fsSc").scrollTop = 0; }
   else if (q("fsw") != null) { $("#fsDlg").close(); openWho("tv:" + FS.id, FS.d); }
 });
 const UNI_ALL = 600;   // mehr wird am Handy zäh
@@ -15505,7 +15511,7 @@ async function pathAllRender() {
   P.allItems = items.slice(0, 200);
   const nm = pathName(head);
   box.innerHTML = `<div class="ph"><b>${head.kind === "x" ? `${head.door.ic} ${items.length} Titel: ${esc(nm)}` : head.kind === "p" ? `🎬 Alle ${items.length} Titel mit ${esc(nm)}` : `👥 Alle ${items.length} Leute aus ${esc(nm)}`}</b>
-      ${head.kind === "p" ? `<span class="chips">${[["pop", "🔥 Bekannt"], ["new", "🆕 Neu"]].map(([v, l]) => `<button class="${(state.opts.pathAllSort || "pop") === v ? "on" : ""}" data-spa="pallsort" data-v="${v}">${l}</button>`).join("")}</span>` : ""}</div>
+      ${head.kind === "p" ? `<span class="chips">${[["pop", "Bekannt"], ["new", "Neu"]].map(([v, l]) => `<button class="${(state.opts.pathAllSort || "pop") === v ? "on" : ""}" data-spa="pallsort" data-v="${v}">${l}</button>`).join("")}</span>` : ""}</div>
     <p class="phelp" data-ex="graph">Antippen oder ↑ hochwischen = nächster Schritt im Pfad · lange drücken = ${head.kind !== "t" ? "Titel" : "Person"} öffnen</p>
     <div class="strip">${P.allItems.map((c, i) => {
       if (c.kind === "t") { const k = keyOf(c.type, c.id); return `<div class="pi${SP.byId.has("t:" + k) ? " inp" : ""}" data-pi="${i}">${c.poster ? `<img src="${IMG}${imgSz("w92")}${esc(c.poster)}" alt="" loading="lazy" draggable="false">` : `<div class="pe">🎬</div>`}${seen[k] ? '<b class="pb ok">✓</b>' : watch[k] ? '<b class="pb st">★</b>' : ""}<span>${esc(c.title)}</span><small>${esc(c.sub || "")}</small></div>`; }
@@ -18794,6 +18800,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.74": ["✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
+           "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu"],
   "4.73": ["🗺 Schatzkarte bei Abenteuerfilmen: Der Weg führt um den Wald und durch eine Höhle zum X · gezeichnete Zeichen statt Emojis in Fenstern und Menüs", "🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🧵 Staffel-Fäden: Wer kommt und geht in langen Serien? Unter „Wann dabei?“ und Filmfäden → Beispiele", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
            "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
@@ -20711,7 +20719,7 @@ function runShortcut() {
   saveOpts(); store.set("su_sort", state.sort); store.set("su_gsel", state.gsel);
   applyAccent();
   $("#footVer").textContent = "v" + VERSION;
-  $("#footTime").textContent = `⏱ ${DEV_TIME.hours} h Entwicklung seit ${DEV_TIME.from}`; $("#footTime").title = devTimeText();
+  $("#footTime").textContent = `${DEV_TIME.hours} h Entwicklung seit ${DEV_TIME.from}`; $("#footTime").title = devTimeText();
   state.opts.watchFilter = "all"; state.opts.seenFilter = "all"; state.opts.wTime = 0; state.opts.wMood = "";   // Merkliste & Gesehen starten immer mit „Alle“
   if (!localStorage.getItem("su_since")) stPut("su_since", String(Date.now()));
   if (getKey() && state.selected?.length) stPut("su_setupdone", "1");
