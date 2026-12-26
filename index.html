@@ -14286,7 +14286,7 @@ function spKick() { SP.calm = 0; if (SP.o.phys) SP.alpha = Math.max(SP.alpha || 
 function spStop() { if (SP.raf) cancelAnimationFrame(SP.raf); SP.raf = 0; }
 function spPhys(dt) {
   if (SP.o.phys) return SP.o.phys();
-  let energy = 0;
+  let energy = 0, eng = null;
   {
     const N = SP.nodes, G = SP.o.grav ?? .012, REP = SP.o.rep ?? 1;
     const GY = SP.o.gy ?? (SP.H > SP.W * 1.2 ? .5 : 1);
@@ -14308,17 +14308,24 @@ function spPhys(dt) {
     }
     if (SP.o.kasten) {   // Entdeckungspfad: Bild und Name sind zusammen ein Kasten, Kästen schieben sich auseinander. Seitlich hält der Bildschirmrand dagegen, so wird aus dem Kreis ein Oval
       const H = SP.follow, K = N.filter(n => n.lw || n === H), rand = SP.W / 2 / SP.cam.s - 6;
+      eng = (a, b, o) => { const l = a.x < b.x ? a : b, r = l === a ? b : a, h = H?.x || 0; return h - l.x + Math.max(l.r, l.lw / 2) + o / 2 > rand && l !== H || r.x - h + Math.max(r.r, r.lw / 2) + o / 2 > rand && r !== H; };   // seitlich kein Platz mehr: dann senkrecht ausweichen
       for (let i = 0; i < K.length; i++) { const a = K[i]; if (H && a !== H && a.parent === H) { const x = a.x - H.x, u = Math.abs(x) + Math.max(a.r, a.lw / 2) - rand; if (u > 0) a.fx -= Math.sign(x) * u * 3; }
         for (let j = i + 1; j < K.length; j++) { const b = K[j], dx = a.x - b.x, dy = a.y - b.y, ox = Math.max(a.r, a.lw / 2) + Math.max(b.r, b.lw / 2) + 5 - Math.abs(dx), oy = a.r + b.r + 24 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
-          if (ox < oy * .7) { const f = ox * 2.6 * (dx < 0 ? -1 : 1); a.fx += f; b.fx -= f; } else { const f = oy * 2.6 * (dy < 0 ? -1 : 1); a.fy += f; b.fy -= f; } } }
+          if (ox < oy * .7 && !eng(a, b, ox)) { const f = ox * 2.6 * (dx < 0 ? -1 : 1); a.fx += f; b.fx -= f; } else { const f = oy * 2.6 * (dy < 0 ? -1 : 1); a.fy += f; b.fy -= f; } } }
     }
     const damp = SP.o.damp ?? .84;
     for (const n of N) {
       if (n.fixed || n === SP.drag?.n) { n.vx = n.vy = 0; continue; }
       n.vx = (n.vx + n.fx / n.m * dt * 6) * damp; n.vy = (n.vy + n.fy / n.m * dt * 6) * damp;
       const sp = Math.hypot(n.vx, n.vy); if (sp > 40) { n.vx *= 40 / sp; n.vy *= 40 / sp; }
-      n.x += n.vx; n.y += n.vy; energy += n.vx * n.vx + n.vy * n.vy;
+      n.x += n.vx; n.y += n.vy;
     }
+    // Was die weichen Kräfte übrig lassen, wird direkt getrennt: Namen dürfen sich nie überdecken, egal wie die Knoten gestartet sind
+    if (SP.o.kasten) { const K = N.filter(n => n.lw || n === SP.follow), fest = n => n.fixed || n === SP.follow || n === SP.drag?.n;
+      for (let i = 0; i < K.length; i++) for (let j = i + 1; j < K.length; j++) { const a = K[i], b = K[j], dx = a.x - b.x, dy = a.y - b.y, ox = Math.max(a.r, a.lw / 2) + Math.max(b.r, b.lw / 2) + 3 - Math.abs(dx), oy = a.r + b.r + 21 - Math.abs(dy); if (ox <= 0 || oy <= 0) continue;
+        const wa = fest(a) ? 0 : 1, wb = fest(b) ? 0 : 1; if (!(wa + wb)) continue; const q = ox < oy * .7 && !eng(a, b, ox), d = q ? dx : dy, z = d < 0 ? -1 : 1, m = (q ? ox : oy) * .35 / (wa + wb), k = q ? "x" : "y", v = "v" + k;
+        a[k] += z * m * wa; b[k] -= z * m * wb; if (wa && a[v] * z < 0) a[v] = 0; if (wb && b[v] * z > 0) b[v] = 0; } }
+    for (const n of N) energy += n.vx * n.vx + n.vy * n.vy;
   }
   return energy;
 }
