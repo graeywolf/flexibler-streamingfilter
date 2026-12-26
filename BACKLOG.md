@@ -6,19 +6,19 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 
 | # | Status | Punkt | Abnahme-Kriterium |
 |---|---|---|---|
-| 251 | in Arbeit (26.12.2026) | 🕙 **Zufall:** Uhr antippen und mit dem Finger genau einstellen, mit Vibration | Test grün, in der Beta sichtbar |
-| 252 | in Arbeit (26.12.2026) | ▶ **Schnellauswahl beim Start:** gezeichnete Zeichen statt Emojis | Test grün, in der Beta sichtbar |
-| 253 | in Arbeit (26.12.2026) | 🎬 **Titel-Fenster:** Fassung B (Zeichen im Kästchen) als Standard, A in ⚙ wählbar | Test grün, in der Beta sichtbar |
-| 254 | in Arbeit (26.12.2026) | ℹ **Titel-Fenster „Mehr“:** Mitarbeitende und Folgenlängen. Später: auflisten, was die Schnittstelle noch hergibt | Test grün, in der Beta sichtbar |
-| 255 | in Arbeit (26.12.2026) | 🌿 **Abenteuer:** beide Animationen im Wechsel. Blätter neu (matt, natürlich, Farne), Schatzkarte wie eine alte Weltkarte | Test grün, in der Beta sichtbar |
-| 256 | in Arbeit (26.12.2026) | 🎵 **Musik:** Klangbild und Schallplatte im Wechsel | Test grün, in der Beta sichtbar |
-| 257 | in Arbeit (26.12.2026) | ⓘ **So funktioniert's:** Satz unter der Überschrift auch aufgeklappt, Zeichen bewegen sich beim Aufklappen, Feedback immer | Test grün, in der Beta sichtbar |
-| 258 | in Arbeit (26.12.2026) | 🌫 **Nebelkarte:** Fassung B mit den Genre-Farben der App. Ab und zu fliegt etwas zum Genre Passendes durch und zieht eine Schneise in den Nebel | Test grün, in der Beta sichtbar |
-| 259 | in Arbeit (26.12.2026) | 🎡 **Rad:** „Raus damit“ mit rotem, gemaltem Kreuz | Test grün, in der Beta sichtbar |
-| 260 | in Arbeit (26.12.2026) | 📊 **Statistik:** Filmwelt über das Seh-Jahr | Test grün, in der Beta sichtbar |
-| 261 | in Arbeit (26.12.2026) | 🫙 **Gefühls-Haufen:** Gläser verschieden groß und in die Tiefe gestaffelt, etwa vier vorne. Echtere Gläser, Deckel, Bretter und Pflanzen, Stämme mit Efeu. Regal als zweite Fassung wählbar | Test grün, in der Beta sichtbar |
-| 262 | in Arbeit (26.12.2026) | 📌 **Erinnerungswand:** leichtes Einrasten, Abgenommenes kommt auf einen Stapel statt weg | Test grün, in der Beta sichtbar |
-| 263 | in Arbeit (26.12.2026) | 🎲 **Was schau ich heute?** Bei Schnellwahl und Uhr steht die Laufzeit in Minuten am Titel, bei „bis …“ weiter das Ende | Test grün, in der Beta sichtbar |
+| 251 | in Beta (26.12.2026) | 🕙 **Zufall:** Uhr antippen und mit dem Finger genau einstellen, mit Vibration | Test grün, in der Beta sichtbar |
+| 252 | in Beta (26.12.2026) | ▶ **Schnellauswahl beim Start:** gezeichnete Zeichen statt Emojis | Test grün, in der Beta sichtbar |
+| 253 | in Beta (26.12.2026) | 🎬 **Titel-Fenster:** Fassung B (Zeichen im Kästchen) als Standard, A in ⚙ wählbar | Test grün, in der Beta sichtbar |
+| 254 | in Beta (26.12.2026) | ℹ **Titel-Fenster „Mehr“:** Mitarbeitende und Folgenlängen. Später: auflisten, was die Schnittstelle noch hergibt | Test grün, in der Beta sichtbar |
+| 255 | in Beta (26.12.2026) | 🌿 **Abenteuer:** beide Animationen im Wechsel. Blätter neu (matt, natürlich, Farne), Schatzkarte wie eine alte Weltkarte | Test grün, in der Beta sichtbar |
+| 256 | in Beta (26.12.2026) | 🎵 **Musik:** Klangbild und Schallplatte im Wechsel | Test grün, in der Beta sichtbar |
+| 257 | in Beta (26.12.2026) | ⓘ **So funktioniert's:** Satz unter der Überschrift auch aufgeklappt, Zeichen bewegen sich beim Aufklappen, Feedback immer | Test grün, in der Beta sichtbar |
+| 258 | in Beta (26.12.2026) | 🌫 **Nebelkarte:** Fassung B mit den Genre-Farben der App. Ab und zu fliegt etwas zum Genre Passendes durch und zieht eine Schneise in den Nebel | Test grün, in der Beta sichtbar |
+| 259 | in Beta (26.12.2026) | 🎡 **Rad:** „Raus damit“ mit rotem, gemaltem Kreuz | Test grün, in der Beta sichtbar |
+| 260 | in Beta (26.12.2026) | 📊 **Statistik:** Filmwelt über das Seh-Jahr | Test grün, in der Beta sichtbar |
+| 261 | in Beta (26.12.2026) | 🫙 **Gefühls-Haufen:** Gläser verschieden groß und in die Tiefe gestaffelt, etwa vier vorne. Echtere Gläser, Deckel, Bretter und Pflanzen, Stämme mit Efeu. Regal als zweite Fassung wählbar | Test grün, in der Beta sichtbar |
+| 262 | in Beta (26.12.2026) | 📌 **Erinnerungswand:** leichtes Einrasten, Abgenommenes kommt auf einen Stapel statt weg | Test grün, in der Beta sichtbar |
+| 263 | in Beta (26.12.2026) | 🎲 **Was schau ich heute?** Bei Schnellwahl und Uhr steht die Laufzeit in Minuten am Titel, bei „bis …“ weiter das Ende | Test grün, in der Beta sichtbar |
 | 264 | bereit, als Nächstes nach 251–263 | 🧵 **Filmfäden je Staffel** (Freigabe 26.12.2026) | Entwurf zeigen, Test grün |
 | 265 | verworfen (26.12.2026) | Lieblinge und Rückblick in der Statistik einzeln ausblenden: bleibt, wie es ist | – |
 | 266 | nur notiert | 🎨 **Gestaltung, die ihm sehr gefällt:** Kosten an der Kinokasse und der geteilte Balken „Hinter der Kamera“: ein Balken, wenige Farben, sofort lesbar. Vorbild für neue Zahlen-Ansichten | – |
