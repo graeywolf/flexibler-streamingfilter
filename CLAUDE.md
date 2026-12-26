@@ -125,6 +125,10 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Tests warten auf ein Ergebnis, nicht auf die Uhr** (`waitForFunction` statt fester Pause). v439 war zweimal rot, weil die Meldung unter Last später kam.
 - **Gezeichnete Zeichen in Knöpfen** brauchen `pointer-events: none`, sonst bricht langes Drücken ab, und der Knopf braucht ein `aria-label`.
 - **Bilder nicht mitten in einer Einblendung aufnehmen.** README-Bilder erneuert `tools/readme.js` mit einem Befehl.
+- **Spät geladene Bilder dürfen die Seite nicht verschieben** (Lauf 4, 26.12.2026: Der Schriftzug kam nach dem Neuzeichnen, die Seite sprang unter dem Finger). Maße merken und beim nächsten Zeichnen gleich mitgeben.
+- **Neue Filter überall eintragen:** `FMK_O`/`FMK_G` (gemerkte Filter, Suche in Worten), `numOk` („nur gesehene“, Merkmale) und Würfel. Das Land fehlte dort an vier Stellen, gemerkt hat es nur der fremde Prüfer.
+- **Von Hand gepflegte Daten** (`daten/tarife.json`): nur Belegtes, mit Quelle und Stand. Widersprüchliches weglassen statt raten. Channels und ähnlich heißende Dienste nie über Wortteile zuordnen.
+- **Bei TMDB mit curl immer `--compressed`,** sonst schneidet der Proxy große Antworten ab.
 - Nach jedem Lauf kurz sagen, was gut und was schlecht lief, und neue Erkenntnisse hier ergänzen.
 - **Routine nach jeder Rückmeldung zu einem Lauf** (Wunsch vom 26.12.2026, ohne dass er danach fragt):
   1. Seine Rückmeldung (Chat, Artefakt, Bogen) Punkt für Punkt durchgehen: gebaut, notiert oder Regel?

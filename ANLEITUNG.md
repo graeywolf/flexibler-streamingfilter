@@ -49,7 +49,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 👣 „Wie viele Schritte?“ (zwei Personen, Titel oder 🌍 Filmwelten), 🌞 Sonnensystem, 🧵 Entdeckungspfad |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 🎬 Kalender (Filmklappe, auch im Titel-Fenster zum Eintragen), Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
-| **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste |
+| **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste. „Tarife“ zeigt Preis, Bild, Geräte, Werbung und Download des Dienstes (auch: Dienst in der Leiste lange drücken) |
 | **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, Dein Geschmack (auch als Netz), 🌍 Filmwelt, Bewertungen |
 
 ---
@@ -117,7 +117,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ❤ | Lange auf eine Kachel in Merkliste/Gesehen drücken: Menü mit ❤ Liebling (steht oben) und 👁/☆ verschieben. Lange auf eine eigene Liste drücken: Liste löschen |
 | 🏆 Erfolge & Raum | Dritte Seite im Reiter 👤/🃏/🏆 (nochmal antippen schaltet weiter): 25 Fundstücke, antippen macht groß und bringt zur Funktion. 🛋 Raum zeigt sie im Regal, dazu ein Begleiter (Figur und Platz wählbar, antippen streichelt, er ist auch selbst unterwegs). Beide Lampen antippen schaltet sie, die Gelenklampe lässt sich ziehen. Die Pflanze wächst mit neu gesehenen Titeln. Wetter wählbar. Zeigt der Fernseher deine Merkliste, öffnet Gedrückthalten den Titel. Fernseher und Bildschirm antippen schaltet um (je rund 50 Programme), darunter gibt es beide in groß, das Fenster zeigt die Tageszeit, nachts mit funkelnden Sternen und Sternschnuppen (antippen schickt sofort eine) |
 | 🧸 Spielzeugkiste im Raum | Kiste antippen: 24 Spielsachen, jedes führt in seinen Bereich. Lieblinge auf Fensterbank, Rechner oder Schreibtisch stellen: freien Platz antippen, dann das Spielzeug. Nochmal antippen legt es zurück. Einmachglas = Gefühls-Haufen, Polaroids = Erinnerungswand |
-| 🪑 Inventar unter dem Raum | Kleiner oder großer Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen. Der Knopf unten rechts im Raum geht näher an Schreibtisch und Fenster heran |
+| 🪑 Inventar unter dem Raum | Kleiner oder großer Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen. Der Knopf unten rechts im Raum geht näher heran: Schreibtisch und Fenster, Regal oder Fernseher |
 | 🖥 Computer im Raum | Antippen schaltet um. Irgendwann streikt er, dann hilft nur die Tastatur daneben. Steht dein Begleiter staunend davor: antippen holt den Bildschirm groß heran. Alles nur Spielerei, deine Daten bleiben unberührt |
 | 🌴 Pflanze im Raum | Wächst mit jedem Titel, den du nach dem Einpflanzen als gesehen einträgst (Datum egal, fünf Folgen zählen wie einer), in elf Stufen bis zum Urwald. Lange drücken: Stufe wählen, normal weiterwachsen lassen, neu einpflanzen |
 | 🐾 Begleiter läuft | Kommt ab und zu durchs Bild, von Haus aus einmal am Tag. Wie oft oder nie: ⚙ → 🎨 oder unter dem Raum |

@@ -1500,7 +1500,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .eahin { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 14px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
   .nokey .keyfehlt { display: inline-block; white-space: nowrap; } #keyMsg.bad { display: block; margin: 8px 0 0; }
   /* Raum einrichten (rm): Tauschmöbel, Spielzeugkiste, Lieblingssachen, Glas, Polaroids, Näherkommen */
-  .rmrahmen { position: relative; max-width: 620px; margin: 0 auto; border-radius: 16px; overflow: hidden; } .rmrahmen .room { transform-origin: 0 0; transition: transform .95s cubic-bezier(.55, .05, .25, 1); } .rmrahmen.nah .room { transform: scale(1.92308) translate(-48%, -1.724%); }
+  .rmrahmen { position: relative; max-width: 620px; margin: 0 auto; border-radius: 16px; overflow: hidden; } .rmrahmen .room { transform-origin: 0 0; transition: transform .95s cubic-bezier(.55, .05, .25, 1); } .rmrahmen.nah .room { transform: var(--nah); } .rmnahw { position: absolute; right: 2%; bottom: calc(2% + 48px); z-index: 5; display: grid; gap: 6px; } .rmnahw[hidden] { display: none; } .rmnahw button { min-height: 40px; padding: 6px 13px; border-radius: 20px; border: 1px solid #ffffff40; background: #14111fe0; color: #fff; font-size: 14px; }
   .rmnahk.rmnahk { position: absolute; right: 2%; bottom: 2%; z-index: 4; width: 40px; height: 40px; padding: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff40; background: #14111fa8; color: #fff; } .rmnahk .zi { width: 22px; height: 22px; }
   .room .rmmoeb, .room .rmscharf { position: absolute; display: block; pointer-events: none; } .rmvorn { clip-path: polygon(0 23%, 87% 3.6%, 89% 4%, 90.5% 52%, 97.6% 56%, 98% 72%, 60% 100%, 0 100%); } .room .rmvorn, .room .rmmoeb[data-rm="kiste"] { filter: brightness(calc(1 + .6 * var(--ls, 0) + .2 * var(--lg, 0))) sepia(calc(.18 * var(--ls, 0))); transition: filter .28s; } .rmscharf { opacity: 0; transition: opacity .3s; } .rmscharf.da { opacity: 1; } .nah .petsay { font-size: 8px; padding: 3px 7px; border-radius: 8px; }
   .room .pfl { -webkit-mask: linear-gradient(90deg, #0000, #000 3% 94%, #0000); mask: linear-gradient(90deg, #0000, #000 3% 94%, #0000); } .room.wand .pfl { -webkit-mask: linear-gradient(88deg, #0000 8.5%, #000 9.5% 94%, #0000); mask: linear-gradient(88deg, #0000 8.5%, #000 9.5% 94%, #0000); } .room.tvg .lava { left: 28.4%; top: 69%; width: 6.6%; } .room.tvg .kons { left: 4.5%; top: 83%; width: 19.5%; } .room .rgl.tvg { clip-path: polygon(0 31%, 98% 0, 100% 64%, 4% 98%); }
@@ -1538,6 +1538,12 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .stv { display: flex; gap: 6px; align-items: flex-end; margin: 8px 2px 4px; } .stv.eng { gap: 2px; } .stv > div { flex: 1 1 0; min-width: 0; max-width: 54px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 12px; font-variant-numeric: tabular-nums; } .stv b { min-height: 15px; } .stv i { width: 100%; border-radius: 5px 5px 2px 2px; background: #56627a; } .stv span { color: #b3b9c5; } .stv.eng span { font-size: 9.500px; } .stv .top i { background: var(--star); } .stv .top b { color: var(--star); } .stv .leer i { height: 3px; opacity: .5; }
   .sov { padding: 6px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; } .sov .zi { width: 14px; height: 14px; margin-left: 4px; vertical-align: -.15em; color: var(--accent); transition: rotate .2s; } .sov[aria-expanded=true] .zi { rotate: 180deg; } .sovt td { padding: 2px 0 10px; font-size: 14px; line-height: 1.45; color: #c3c9d6; }
 
+  /* Tarif-Steckbrief (tf) */
+  .tft { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 12px 14px; margin: 8px 0; border-radius: 14px; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--line); } .tft.dl { border-left-color: #4a9eff; } .tft b { font-size: 16px; } .tft .pr { text-align: right; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; } .tft small { color: var(--muted); } .tfm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 14px; } .tfm > span { display: inline-flex; align-items: center; gap: 5px; } .tfm svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; } .tfm .q { border: 1.5px solid currentColor; border-radius: 5px; padding: 0 5px; font-size: 12px; font-weight: 700; } .tfm .bl { color: #4a9eff; } .tfm .gr { color: var(--muted); } .tfb { height: 6px; grid-column: 1 / -1; border-radius: 3px; background: var(--line); overflow: hidden; } .tfb i { display: block; height: 100%; border-radius: 3px; background: var(--accent); } #tfDlg h2 { display: flex; align-items: center; gap: 10px; } #tfDlg h2 img { width: 36px; height: 36px; border-radius: 9px; }
+  /* Buchreihe zum Wischen (br) */
+  .brw { --bw: 116px; margin: 6px 0 12px; } .brw.gross { --bw: 212px; } .brs { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px calc(50% - var(--bw) / 2) 12px; scrollbar-width: none; } .brs::-webkit-scrollbar { display: none; }
+  .brb { flex: 0 0 var(--bw); width: var(--bw); aspect-ratio: 2 / 3; padding: 0; border: 0; border-radius: 6px; position: relative; overflow: hidden; scroll-snap-align: center; background: linear-gradient(90deg, #0004 0 5%, #fff2 5% 7%, transparent 7%), color-mix(in srgb, var(--accent) 30%, #232833); box-shadow: 0 6px 16px #0007; opacity: .5; transform: scale(.88); transition: transform .25s, opacity .25s; display: grid; place-content: center; justify-items: center; gap: 4px; color: #fff; } .brb.an { opacity: 1; transform: none; } .brb b { font-size: 30px; line-height: 1; } .brb small { font-size: 12px; line-height: 1.25; padding: 0 10px 0 14px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } .brb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .rm .brb { transition: none; }
+  .brt { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; text-align: center; } .brt button { min-height: 44px; padding: 0; border: 0; background: none; box-shadow: none; font-size: 26px; color: var(--accent); } .brt button:disabled { opacity: .25; } .brt span { display: block; font-size: 14px; } .brt small { display: block; color: var(--muted); }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2142,7 +2148,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <option value="180">≤ 6 Mon.</option>
         <option value="365">≤ 1 Jahr</option>
       </select>
-      <button class="cyc" id="optNum" title="Zahlen-Filter" data-help="Zahlen-Filter: Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=). Antippen öffnet die Auswahl.">★ alle</button>
+      <button class="cyc" id="optNum" title="Zahlen-Filter" data-help="Filter: Bewertung, Erscheinungsjahr und Laufzeit – jeweils ab (≥), bis (≤) oder genau (=). Dazu Herkunftsland und nur fertig erzählte Serien. Antippen öffnet die Auswahl.">★ alle</button>
       <button class="cyc" id="optFsk" title="Altersfreigabe: antippen = Stufe, lange drücken = genau / bis / ab"></button>
       <label class="tog" data-help="Alle Anbieter: auch Titel zeigen, die nicht auf deinen Diensten laufen (abgedunkelt)."><input type="checkbox" id="optAll"> <span class="wk">🌐</span> Alle</label>
       <button class="icon push" id="btnLayout" data-help="Ansicht umschalten: Kacheln oder Liste mit mehr Infos.">☰</button>
@@ -2161,6 +2167,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <div class="seg" id="kinoSeg" style="flex-wrap:nowrap" hidden>
         <button data-kino="now">Jetzt</button>
         <button data-kino="soon">Demnächst</button>
+        <button data-kino="leih">Neu zum Leihen</button>
       </div>
       <button id="studioBack" hidden>← Studios</button>
       <button id="studioSort" hidden data-help="Sortierung der Studio-/Sender-Titel: beliebt oder neueste zuerst (nur Erschienenes)">🔥 Beliebt</button>
@@ -2200,6 +2207,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     <div class="filters frow wrow1">
       <button id="wpBtn" aria-haspopup="dialog" data-help="Welchen Dienst prüfen? Öffnet die Liste mit Suche."></button>
       <select id="worthProv" title="Dienst" hidden></select>
+      <button id="tfBtn" data-help="Tarife des gewählten Dienstes: Preis, Bild, Geräte, Werbung, Download.">Tarife</button>
       <button class="icon" id="worthInfoBtn" title="Was ist das?">ⓘ</button>
     </div>
     <div class="filters frow wrow2">
@@ -2954,6 +2962,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="endDlg" class="kino"><button class="dback" data-dclose title="Zurück">←</button><div class="roll"></div><div class="xtra"></div><p class="hint">gedrückt halten = schneller</p></dialog>
 <dialog id="crawlDlg" class="kino crawl"><button class="dback" data-dclose title="Zurück">←</button><p class="intro">Es war einmal in deiner Merkliste …</p><div><section></section></div></dialog>
 <dialog id="stafDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⭐ Neue Staffeln</h2><div data-ex="graph" data-ii class="help">Deine Lieblingsserien. Hier steht, wann die nächste Staffel kommt und wo sie online ist, auch bei Diensten, die du gerade nicht hast. Geprüft wird, wenn du die App öffnest, und mit 🌙 auch, wenn sie zu ist.</div><button class="small" id="hgWeg" data-hg-auf></button><div id="stafList"></div></div></dialog>
+<dialog id="tfDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 tabindex="-1"></h2><div id="tfB"></div></div></dialog>
 <dialog id="wpDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 tabindex="-1">Dienst wählen</h2><input id="wpQ" type="search" placeholder="Dienst suchen, z. B. HBO" aria-label="Dienst suchen"><div id="wpL"></div></div></dialog>
 <dialog id="buchDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="buchT"></h2><div id="buchBox"></div></div></dialog>
 <dialog id="aboDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📔 Abo-Tagebuch</h2><div class="chips"><button class="small" data-abv="t">Meine Abos</button><button class="small" data-abv="w">📼 Wann lief was?</button></div><div id="aboB"></div></div></dialog>
@@ -3592,9 +3601,9 @@ let pressTimer = null, pressFired = false;
 document.addEventListener("pointerdown", e => {
   const el = e.target.closest("[data-help]");
   if (!el) return;
-  pressFired = false; clearTimeout(pressTimer);
+  pressFired = false; clearTimeout(pressTimer); const dg = e.target.closest("#provBar [data-gkey]")?.dataset.gkey;
   pressTimer = setTimeout(() => {
-    pressFired = true; if (el.dataset.lang === "strm") { strmListen(true); return; } if (el.dataset.lang != null) { katMenu(el); return; }
+    pressFired = true; const g = dg && groupByKey(dg); if (g) { buzz(8); tfAuf(g, true); return; } if (el.dataset.lang === "strm") { strmListen(true); return; } if (el.dataset.lang != null) { katMenu(el); return; }
     const t = el.dataset.copy;
     if (t != null && navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(`📋 „${t}“ kopiert – beim Anbieter in die Suche einfügen`, el), () => toast(el.dataset.help, el));
     else toast(el.dataset.help, el);
@@ -3723,18 +3732,20 @@ const NUM_DEF = { vote: ["minVote", "voteMode", "gte"], year: ["yearVal", "yearM
 const numV = f => Number(state.opts[NUM_DEF[f][0]]) || 0;
 const numM = f => state.opts[NUM_DEF[f][1]] || NUM_DEF[f][2];
 const NUM_SYM = { gte: "≥", lte: "≤", eq: "=", bw: "" }, jBis = () => numM("year") === "bw" ? "–" + state.opts.yearBis : "";   // bw = von–bis, kommt aus der Suche in Worten
-const numActive = () => ["vote", "year", "rt"].filter(f => numV(f) > 0).length;
+// 4.74: Herkunftsland und „nur fertig erzählte Serien“ im selben Menü
+const LAENDER = ["DE", "AT", "CH", "US", "GB", "FR", "ES", "IT", "SE", "DK", "NO", "PL", "TR", "KR", "JP", "CN", "IN", "AU", "CA", "BR", "MX"], landV = () => state.opts.land || "", fertigV = () => !!state.opts.fertig;
+const numActive = () => ["vote", "year", "rt"].filter(f => numV(f) > 0).length + (landV() ? 1 : 0) + (fertigV() ? 1 : 0);
 function numText() {
-  return [numV("vote") ? `★ ${NUM_SYM[numM("vote")]} ${numV("vote")}` : "", numV("year") ? `Jahr ${NUM_SYM[numM("year")]} ${numV("year")}${jBis()}` : "", numV("rt") ? `${NUM_SYM[numM("rt")]} ${numV("rt")} Min.` : ""].filter(Boolean).join(" · ");
+  return [numV("vote") ? `★ ${NUM_SYM[numM("vote")]} ${numV("vote")}` : "", numV("year") ? `Jahr ${NUM_SYM[numM("year")]} ${numV("year")}${jBis()}` : "", numV("rt") ? `${NUM_SYM[numM("rt")]} ${numV("rt")} Min.` : "", landV() ? "aus " + regionName(landV()) : "", fertigV() ? "Serien fertig erzählt" : ""].filter(Boolean).join(" · ");
 }
 function numLabel() {
   const v = numV("vote"), y = numV("year"), r = numV("rt"), sym = f => numM(f) === "gte" ? "≥" : NUM_SYM[numM(f)];
-  if (!v && !y && !r) return "★ alle";
-  if (numActive() === 1) return v ? (numM("vote") === "gte" ? `★ ${v}+` : `★${sym("vote")}${v}`) : y ? `📅${sym("year")}${y}${jBis()}` : `⏱${sym("rt")}${r}`;
-  return (v ? `★${numM("vote") === "gte" ? v + "+" : sym("vote") + v}` : "") + (y ? "📅" : "") + (r ? "⏱" : "");
+  const l = landV(), f = fertigV(); if (!v && !y && !r && !l && !f) return "★ alle";
+  if (numActive() === 1) return l ? flagOf(l) + " " + l : f ? "✓ fertig" : v ? (numM("vote") === "gte" ? `★ ${v}+` : `★${sym("vote")}${v}`) : y ? `📅${sym("year")}${y}${jBis()}` : `⏱${sym("rt")}${r}`;
+  return (v ? `★${numM("vote") === "gte" ? v + "+" : sym("vote") + v}` : "") + (y ? "📅" : "") + (r ? "⏱" : "") + (l ? flagOf(l) : "") + (f ? "✓" : "");
 }
 function numParams(t, p) {
-  const v = numV("vote"), y = numV("year"), r = numV("rt"), df = dateField(t);
+  const v = numV("vote"), y = numV("year"), r = numV("rt"), df = dateField(t); if (landV()) p.with_origin_country = landV(); if (fertigV() && t === "tv") p.with_status = "3";
   if (v) { const m = numM("vote"); p["vote_average.gte"] = m === "lte" ? 0.1 : v; if (m !== "gte") p["vote_average.lte"] = m === "eq" ? v + 0.99 : v; }
   if (y) { const m = numM("year"), lo = m === "lte" ? "" : `${y}-01-01`, hi = m === "gte" ? "" : `${m === "bw" ? state.opts.yearBis : y}-12-31`;
     if (lo && !(p[df + ".gte"] > lo)) p[df + ".gte"] = lo;
@@ -3746,6 +3757,8 @@ function numOk(it) {   // dasselbe lokal (z. B. „nur gesehene“)
   if (numV("vote")) { const x = it.vote || 0; if (!x || (numM("vote") === "eq" ? !(x >= numV("vote") && x < numV("vote") + 1) : !cmp("vote", x))) return false; }
   if (numV("year")) { const x = Number(String(it.date || "").slice(0, 4)); if (!x || !cmp("year", x)) return false; }
   if (numV("rt")) { const x = it.type === "movie" ? it.minutes : it.epMin; if (x && !cmp("rt", x, 10)) return false; }
+  if (landV() && Array.isArray(it.ctry) && !it.ctry.includes(landV())) return false;
+  if (fertigV() && it.type === "tv" && it.stt !== undefined && it.stt !== "Ended") return false;
   return true;
 }
 let numT = null;
@@ -3759,7 +3772,9 @@ function numMenu() {
     m.innerHTML = `<h5>★ Bewertung <span class="note">(TMDB · genau 7 = 7,0–7,9)</span></h5>${ops("vote")}${vals("vote", [5, 6, 7, 8, 9])}
       <h5>📅 Erscheinungsjahr</h5>${ops("year")}${vals("year", [2020, 2010, 2000, 1990, 1980])}
       <h5>⏱ Laufzeit <span class="note">(Serien: pro Folge · genau = ±10 Min.)</span></h5>${ops("rt")}${vals("rt", [30, 45, 60, 90, 120, 150], "′")}
-      <button class="small nmreset" data-nmr>Alle Zahlen-Filter aus</button>`;
+      <h5>🌍 Herkunftsland</h5><div class="nmr"><select data-nml aria-label="Herkunftsland"><option value="">alle Länder</option>${LAENDER.map(c => `<option value="${c}"${c === landV() ? " selected" : ""}>${flagOf(c)} ${esc(regionName(c))}</option>`).join("")}</select></div>
+      <h5>📺 Serien</h5><div class="nmr"><button class="${fertigV() ? "" : "on"}" data-nmf="0">alle</button><button class="${fertigV() ? "on" : ""}" data-nmf="1">nur fertig erzählte</button></div>
+      <button class="small nmreset" data-nmr>Alles hier aus</button>`;
   };
   paint(); m.hidden = false;
   const r = $("#optNum").getBoundingClientRect(), mr = m.getBoundingClientRect();
@@ -3772,11 +3787,12 @@ function numMenu() {
     const o = e.target.closest("[data-nmo]"), v = e.target.closest("[data-nmv]");
     if (o) { const [f, k] = o.dataset.nmo.split(":"); state.opts[NUM_DEF[f][1]] = k; }
     else if (v) { const [f, x] = v.dataset.nmv.split(":"); state.opts[NUM_DEF[f][0]] = Number(x); }
-    else if (e.target.closest("[data-nmr]")) Object.values(NUM_DEF).forEach(([k]) => state.opts[k] = 0);
+    else if (e.target.closest("[data-nmf]")) state.opts.fertig = e.target.closest("[data-nmf]").dataset.nmf === "1";
+    else if (e.target.closest("[data-nmr]")) { Object.values(NUM_DEF).forEach(([k]) => state.opts[k] = 0); state.opts.land = ""; state.opts.fertig = false; }
     else return;
     paint(); numApply();
   };
-  m.onchange = e => { const i = e.target.closest("[data-nmi]"); if (!i) return; const f = i.dataset.nmi, x = Math.round(Number(i.value) || 0);
+  m.onchange = e => { const L = e.target.closest("[data-nml]"); if (L) { state.opts.land = L.value; paint(); numApply(); return; } const i = e.target.closest("[data-nmi]"); if (!i) return; const f = i.dataset.nmi, x = Math.round(Number(i.value) || 0);
     state.opts[NUM_DEF[f][0]] = f === "year" ? (x >= 1880 && x <= 2100 ? x : 0) : (x > 0 && x < 1000 ? x : 0); paint(); numApply(); };
 }
 // 4.15: Knöpfe im Titel- und Personen-Fenster einzeln ausblenden: [Schlüssel, Name, CSS-Ziel, Standard]
@@ -4092,12 +4108,12 @@ const apiHTML = () => { const n = omdbUse().n; return `<div class="apil">
   <div><b>🐶 Does the Dog Die</b><span>nicht angeschlossen</span><p>Nur als Link in der Inhalts-Ampel und unter „Was kommt darin vor?“.</p></div></div>`; };
 
 // 🔖 Filter-Lesezeichen (v4.54): höchstens drei, vorn in der Kategorien-Reihe. Merkt Filme/Serien, Sortierung, Kategorien, Dienste und die Filterzeile
-var fmk = store.get("su_fmk", []); const FMK_O = { days: 0, showAll: false, seenMode: "hide", fsk: null, fskMode: "", minVote: 0, voteMode: "", yearVal: 0, yearMode: "", yearBis: 0, rtVal: 0, rtMode: "" };
+var fmk = store.get("su_fmk", []); const FMK_O = { days: 0, showAll: false, seenMode: "hide", fsk: null, fskMode: "", minVote: 0, voteMode: "", yearVal: 0, yearMode: "", yearBis: 0, rtVal: 0, rtMode: "", land: "", fertig: false };
 const fmkJetzt = () => ({ type: state.type, sort: { ...state.sort }, gsel: { ...state.gsel }, psel: { ...state.psel }, o: Object.fromEntries(Object.entries(FMK_O).map(([k, v]) => [k, state.opts[k] ?? v])) });
-const fmkKey = v => JSON.stringify([v.type, v.sort.key, v.sort.dir, Object.entries(v.gsel).sort(), Object.entries(v.psel).sort(), Object.keys(FMK_O).map(k => k === "fskMode" && v.o.fsk == null || k === "voteMode" && !v.o.minVote || k === "yearMode" && !v.o.yearVal || k === "rtMode" && !v.o.rtVal ? "" : v.o[k])]);
-const fmkAn = v => Object.keys(v.gsel).length + Object.keys(v.psel).length > 0 || !!(v.o.days || v.o.fsk != null || v.o.minVote || v.o.yearVal || v.o.rtVal || v.o.showAll || v.o.seenMode !== "hide");
+const fmkKey = v => JSON.stringify([v.type, v.sort.key, v.sort.dir, Object.entries(v.gsel).sort(), Object.entries(v.psel).sort(), Object.keys(FMK_O).map(k => k === "fskMode" && v.o.fsk == null || k === "voteMode" && !v.o.minVote || k === "yearMode" && !v.o.yearVal || k === "rtMode" && !v.o.rtVal ? "" : v.o[k] ?? FMK_O[k])]);
+const fmkAn = v => Object.keys(v.gsel).length + Object.keys(v.psel).length > 0 || !!(v.o.days || v.o.fsk != null || v.o.minVote || v.o.yearVal || v.o.rtVal || v.o.land || v.o.fertig || v.o.showAll || v.o.seenMode !== "hide");
 // Welcher gemerkte Filter gerade an ist: su_fmkan { id, st: 1 grün / 2 rot, vor: Einstellung davor }. Frei gewählte Kategorien bleiben daneben bestehen
-const FMK_G = [["days"], ["showAll"], ["seenMode"], ["fsk", "fskMode"], ["minVote", "voteMode"], ["yearVal", "yearMode", "yearBis"], ["rtVal", "rtMode"]], fmkO = k => state.opts[k] ?? FMK_O[k];
+const FMK_G = [["days"], ["showAll"], ["seenMode"], ["fsk", "fskMode"], ["minVote", "voteMode"], ["yearVal", "yearMode", "yearBis"], ["rtVal", "rtMode"], ["land"], ["fertig"]], fmkO = k => state.opts[k] ?? FMK_O[k];
 const fmkGr = v => FMK_G.filter(g => (v.o[g[0]] ?? FMK_O[g[0]]) !== FMK_O[g[0]]), fmkRotGeht = v => Object.keys(v.gsel).length + Object.keys(v.psel).length > 0;
 function fmkAkt() {
   const a = store.get("su_fmkan", null), m = a && fmk.find(x => x.id === a.id), da = (x, y) => Object.entries(x).every(([k, v]) => y[k] === (a.st === 2 ? 2 : v));
@@ -4123,7 +4139,7 @@ function fmkNeuHTML(a) {
 }
 function fmkSetz(v) {
   state.type = v.type; stPut("su_type", v.type); state.sort = { ...v.sort }; store.set("su_sort", state.sort); state.gsel = { ...v.gsel }; store.set("su_gsel", state.gsel); state.psel = { ...v.psel }; store.set("su_psel", state.psel);
-  for (const k in FMK_O) state.opts[k] = v.o[k] === "" ? undefined : v.o[k]; saveOpts(); renderNav(); loadView(true); $("#cats").scrollLeft = 0;
+  for (const k in FMK_O) { const w = v.o[k] ?? FMK_O[k]; state.opts[k] = w === "" ? undefined : w; } saveOpts(); renderNav(); loadView(true); $("#cats").scrollLeft = 0;
 }
 function fmkTipp(b) {
   const id = b.dataset.fmk; buzz(8);
@@ -4605,8 +4621,8 @@ function factsLine(it) {
 // Bekannte Titel (viele Bewertungen) bleiben auf Wunsch trotzdem – die gibt es fast immer auch auf Deutsch.
 const LANGS = ["de", "en", "ja", "ko", "es", "fr", "it", "da", "sv", "no", "tr", "zh", "hi", "pt"];
 const POPULAR_VOTES = 500;
-function langOut(it) {
-  if (!state.opts.langFilter) return false;
+function langOut(it, wurf) {
+  if (!state.opts.langFilter || (wurf || state.view === "discover") && landV()) return false;   // Land gewählt: dann auch dessen Sprache zeigen
   const L = state.opts.langs || [];
   if (!L.length || !it.lang || L.includes(it.lang)) return false;
   if (it.lang === "ja" && state.gsel?.anime === 1) return false;   // Kategorie „Anime“ grün = Japanisch erwünscht
@@ -4815,7 +4831,15 @@ function loadTrends(reset) {
     ({ it, info }) => (!mine || activeOf(info).length ? true : whyNot(it, info, provIds)),
     () => setStatus(`Trends dieser Woche · ${mine ? "nur auf " + namesOf(provIds, 5) : "alle Anbieter (deine hervorgehoben)"}${mine ? reasonsText() : ""}`));
 }
+function loadLeih(reset) {   // digitaler Start in Deutschland in den letzten 60 Tagen und wirklich leih- oder kaufbar
+  return loadPaged(reset,
+    () => makeSource([{ key: "l", path: "/discover/movie", params: { language: LANG, region: REGION, watch_region: REGION, with_watch_monetization_types: "rent|buy", with_release_type: "4", "release_date.gte": isoDaysAgo(60), "release_date.lte": today(), sort_by: "popularity.desc", include_adult: false }, map: rs => rs.map(r => norm(r, "movie")) }], () => 0),
+    () => true,
+    () => setStatus("Neu zum Leihen und Kaufen, letzte 60 Tage"),
+    { noProv: true, extra: it => it.date ? `<div class="note">seit ${fmtDate(it.date)}</div>` : "" });
+}
 function loadKino(reset) {
+  if (state.kino === "leih") return loadLeih(reset);
   const soon = state.kino === "soon";
   return loadPaged(reset,
     () => makeSource([{ key: "k", path: soon ? "/movie/upcoming" : "/movie/now_playing", params: { language: LANG, region: REGION },
@@ -5090,14 +5114,14 @@ async function titleImages(type, id) {
 }
 function statsInfo(type, d) {
   const base = { genreNames: (d.genres || []).map(g => g.name), genreIds: (d.genres || []).map(g => g.id), lang: d.original_language,
-                 vote: d.vote_average || 0, votes: d.vote_count || 0, date: d.release_date || d.first_air_date || "",
+                 vote: d.vote_average || 0, votes: d.vote_count || 0, date: d.release_date || d.first_air_date || "", ...(type === "tv" ? { stt: d.status || "" } : {}),
                  ctry: type === "movie" ? (d.production_countries || []).map(c => c.iso_3166_1) : (d.origin_country || []) };
   if (type === "movie") return { ...base, minutes: d.runtime || 0 };
   const ep = (d.episode_run_time || [])[0] || d.last_episode_to_air?.runtime || 0;
   return { ...base, minutes: ep * (d.number_of_episodes || 0), epMin: ep };
 }
 async function ensureSeenInfo(items, say) {
-  const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined || s.ctry === undefined);
+  const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined || s.ctry === undefined || fertigV() && s.type === "tv" && s.stt === undefined);
   if (!missing.length) return;
   let n = 0; await pool(missing, 8, async s => { Object.assign(s, statsInfo(s.type, await titleDetails(s.type, s.id))); say?.(++n, missing.length); });
   saveSeen();
@@ -5312,7 +5336,7 @@ const wlInfo = k => providerCache.get(k) || wl.m[k]?.p || null;
 const wlFresh = k => wl.m[k] && Date.now() - wl.m[k].t < WL_H;
 const wlE = d => d && { air_date: d.air_date, season_number: d.season_number, episode_number: d.episode_number, episode_type: d.episode_type, runtime: d.runtime };
 function wlPut(k, d) {   // nur das, was Kacheln, Sortierung und Filter brauchen
-  const o = { id: d.id, title: d.title, name: d.name, release_date: d.release_date, first_air_date: d.first_air_date, poster_path: d.poster_path, vote_average: d.vote_average, vote_count: d.vote_count, popularity: d.popularity, original_language: d.original_language,
+  const o = { id: d.id, title: d.title, name: d.name, overview: d.overview, release_date: d.release_date, first_air_date: d.first_air_date, poster_path: d.poster_path, vote_average: d.vote_average, vote_count: d.vote_count, popularity: d.popularity, original_language: d.original_language,
     genres: (d.genres || []).map(g => ({ id: g.id, name: g.name })), runtime: d.runtime, episode_run_time: d.episode_run_time, number_of_seasons: d.number_of_seasons, next_episode_to_air: wlE(d.next_episode_to_air), last_episode_to_air: wlE(d.last_episode_to_air),
     seasons: d.seasons?.map(x => ({ season_number: x.season_number, episode_count: x.episode_count, air_date: x.air_date })) };
   const de = d.release_dates?.results?.find(x => x.iso_3166_1 === REGION); if (de) o.release_dates = { results: [{ iso_3166_1: REGION, release_dates: de.release_dates.map(x => ({ type: x.type, release_date: x.release_date })) }] };
@@ -5875,6 +5899,16 @@ function detailSkel(k) {
       <div class="dskel"><i style="width:96%"></i><i style="width:92%"></i><i style="width:60%"></i><i style="width:70%;margin-top:22px"></i></div>
       <div class="dskel tiles"><i></i><i></i><i></i></div></div>`;
 }
+// 📡 Ohne Netz: was vom Titel ohnehin auf dem Handy liegt. Kommt das Netz zurück, lädt das Fenster von selbst nach
+function ohneNetz(type, id) {
+  const k = keyOf(type, id), d = wlD(k) || recent[k]?.d, quell = [d && Object.assign(norm(d, type), { genreNames: (d.genres || []).map(g => g.name), runtime: d.runtime || d.episode_run_time?.[0] || 0 }), itemCache.get(k), watch[k], seen[k], progress[k]].filter(Boolean), hol = (...f) => { for (const n of f) for (const q of quell) if (q[n] != null && q[n] !== "" && q[n] !== 0 && !(Array.isArray(q[n]) && !q[n].length)) return q[n]; return null; };
+  const title = hol("title"); if (!title) return false;
+  const gi = hol("genres", "genreIds") || [], gn = hol("genreNames") || gi.map(x => (genreCache[type] || []).find(g => g.id === x)?.name).filter(Boolean), v = hol("vote"), min = hol("runtime", type === "movie" ? "minutes" : "epMin"), txt = hol("overview"), s = seen[k], pr = progress[k], n = pr ? Object.values(pr.eps || {}).reduce((a, l) => a + (l?.length || 0), 0) : 0;
+  const m = [gn.slice(0, 3).join(", "), min ? `${min} Min.` : "", v ? `★ ${Number(v).toFixed(1).replace(".", ",")}` : ""].filter(Boolean), du = [watch[k] ? "auf der Merkliste" : "", s ? `gesehen${s.rating ? `, von dir ${String(s.rating).replace(".", ",")} ★` : ""}` : "", !s && n ? `${n} ${n === 1 ? "Folge" : "Folgen"} gesehen` : ""].filter(Boolean), po = hol("poster"), wo = namesOf(mineOf(wlInfo(k) || recent[k]?.p));
+  $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button>${lstHTML()}</div><div class="dbody onetz"><div class="detail">${po ? `<img class="pthumb" src="${IMG}${imgSz("w342")}${esc(po)}" alt="" onerror="this.remove()">` : ""}<div class="info"><h2>${esc(title)} <span class="year">${esc(hol("year") || "")}</span></h2>${m.length ? `<p>${esc(m.join(" · "))}</p>` : ""}${du.length ? `<p><b>Bei dir:</b> ${esc(du.join(", "))}</p>` : ""}</div></div>${wo ? `<p>Zuletzt bei <b>${esc(wo)}</b></p>` : ""}${noteOf(k) ? `<p>📝 ${esc(noteOf(k))}</p>` : ""}${txt ? `<p>${esc(txt)}</p>` : ""}<p class="help">Gerade keine Verbindung. Das hier liegt auf deinem Handy, der Rest kommt, sobald das Netz da ist. <button class="small" data-onetz>Nochmal versuchen</button></p></div>`;
+  $("[data-onetz]").onclick = () => openDetail(type, id); return true;
+}
+addEventListener("online", () => { if (topDialog()?.id === "detail" && $("#detailBody .onetz") && detailKey) { const [t, id] = detailKey.split(":"); openDetail(t, Number(id)); } });
 async function openDetail(type, id) {
   trailKeep();
   detailKey = keyOf(type, id); ampOpen = null; dTabAn = null;
@@ -5903,7 +5937,8 @@ async function openDetail(type, id) {
     loadDetailExtras(type, d, prov);
   } catch (e) {
     if (detailKey !== k0) return;
-    $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button>${lstHTML()}</div><div class="dbody"><p>${esc(errorText(e))}</p></div>`;
+    if (/^(NETZ|failed to fetch|load failed|networkerror)/i.test(e.message) && ohneNetz(type, id)) return;
+    $("#detailBody").innerHTML = `<div class="dtop"><button class="dback" data-act="close" title="Zurück">←</button>${lstHTML()}</div><div class="dbody onetz"><p>${esc(errorText(e))}</p><button class="small" data-onetz>Nochmal versuchen</button></div>`; $("[data-onetz]").onclick = () => openDetail(type, id);
   }
 }
 // 🕘 Zuletzt angesehen: Titel & Personen, unter dem leeren Suchfeld
@@ -5998,8 +6033,8 @@ function logoMal(k) {
   const d = detailCache.get(k), H = $("#dTitel"); if (!H || detailKey !== k || !logoOn() || H.classList.contains("lg")) return; const p = logoWahl(imagesCache.get(k), d); if (!p) return;
   const i = new Image(); i.crossOrigin = "anonymous"; i.alt = ""; i.onload = () => {
     if (detailKey !== k || H !== $("#dTitel") || !i.naturalWidth) return;
-    if (!LOGO_D.has(p)) { let hell = 1; try { const c = document.createElement("canvas"), w = c.width = 60, h = c.height = Math.max(1, Math.round(60 * i.naturalHeight / i.naturalWidth)), g = c.getContext("2d"); g.drawImage(i, 0, 0, w, h); const a = g.getImageData(0, 0, w, h).data; let n = 0, m = 0; for (let j = 0; j < a.length; j += 4) if (a[j + 3] > 90) { n++; if (Math.max(a[j] * .9, a[j + 1], a[j + 2] * .75) > 105) m++; } hell = n ? m / n : 0; } catch {} const q = Math.min(1, 210 / i.naturalWidth, 62 / i.naturalHeight); LOGO_D.set(p, { d: hell < .3, w: Math.round(i.naturalWidth * q), h: Math.round(i.naturalHeight * q) }); }
-    H.classList.add("lg"); H.insertAdjacentHTML("afterbegin", logoImg2(p));
+    if (!LOGO_D.has(p)) { let hell = 1; try { const c = document.createElement("canvas"), w = c.width = 60, h = c.height = Math.max(1, Math.round(60 * i.naturalHeight / i.naturalWidth)), g = c.getContext("2d"); g.drawImage(i, 0, 0, w, h); const a = g.getImageData(0, 0, w, h).data; let n = 0, m = 0, sw = 0; for (let j = 0; j < a.length; j += 4) if (a[j + 3] > 90) { n++; if (Math.max(a[j] * .9, a[j + 1], a[j + 2] * .75) > 105) m++; if (Math.max(a[j], a[j + 1], a[j + 2]) < 70) sw++; } hell = n ? m / n : 0; if (hell >= .3 && sw / n > .35) hell = -1; } catch {} const q = Math.min(1, 210 / i.naturalWidth, 62 / i.naturalHeight); LOGO_D.set(p, { nix: hell < 0, d: hell < .3, w: Math.round(i.naturalWidth * q), h: Math.round(i.naturalHeight * q) }); }
+    if (LOGO_D.get(p).nix) return; H.classList.add("lg"); H.insertAdjacentHTML("afterbegin", logoImg2(p));
   }; i.src = IMG + imgSz("w300") + p;
 }
 let legN = store.get("su_legn", 0), legK = ""; const legZeig = () => { if (legK !== detailKey && legN < 9) { legK = detailKey; store.set("su_legn", ++legN); } return legN < 9; };   // Erklärzeile nur die ersten Male
@@ -6025,7 +6060,7 @@ function renderDetail(type, d, prov) {
   const fskG = fskGrund(type, d);
   const s = seen[k];
   const title = d.title || d.name || "";
-  const imgs = imagesCache.get(k), lgp = logoOn() && LOGO_D.has(logoWahl(imgs, d)) ? logoWahl(imgs, d) : ""; setTimeout(() => logoMal(k), 0);   // schon vermessen: gleich mitzeichnen, sonst springt die Seite
+  const imgs = imagesCache.get(k), lgp = logoOn() && LOGO_D.get(logoWahl(imgs, d))?.nix === false ? logoWahl(imgs, d) : ""; setTimeout(() => logoMal(k), 0);   // schon vermessen: gleich mitzeichnen, sonst springt die Seite
   const heroPaths = heroList(imgs, d);
 
   let availability;
@@ -8333,7 +8368,7 @@ async function rollDice(_again) {
       const pages = Math.min(first.total_pages || 1, 15);
       const page = 1 + Math.floor(Math.random() * pages);
       const data = page === 1 ? first : await tmdb(s.path, { ...s.params, page });
-      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !RND_SHOWN.has(keyOf(it.type, it.id)) && !langOut(it));
+      const cands = shuffle(s.map(data.results)).filter(it => !seen[keyOf(it.type, it.id)] && !used.has(keyOf(it.type, it.id)) && !RND_SHOWN.has(keyOf(it.type, it.id)) && !langOut(it, true));
       for (const it of cands.slice(0, 8)) {
         if (picks.length >= 3) break;
         const info = await titleProviders(it.type, it.id).catch(() => null);
@@ -8985,7 +9020,7 @@ function renderNav() {
   $("#worthLastWrap").hidden = state.opts.worthSince !== "last";
   $("#worthLast").value = lastSub[state.opts.worthProv] || "";
   const wg = groupByKey(state.opts.worthProv);
-  $("#worthJW").hidden = !wg;
+  $("#worthJW").hidden = $("#tfBtn").hidden = !wg;
   if (wg) { $("#worthJW").href = jwNewUrl(wg.name); $("#worthJW").textContent = `Neu bei ${wg.name} ↗`; }
   ["#typeSeg", "#sortSeg", "#kinoSeg", "#subTabs"].forEach(q => segGlide($(q)));
 }
@@ -10710,7 +10745,7 @@ let zdAlle = false; const zdBerg = () => state.opts.zdStil === "berg";
 function zdTafel(l, hier) {
   const n = l.length, i = Math.max(0, l.findIndex(x => x.k === hier)), ab = zdAlle || n <= 10 ? 0 : Math.min(n - 8, Math.max(0, i - 3)), z = zdAlle || n <= 10 ? l : l.slice(ab, ab + 8), mv = Math.max(...l.map(x => x.v || 0)), mm = Math.max(...l.map(x => x.min || 0)), mg = Math.max(...l.map(x => Math.max(x.rev || 0, x.bud || 0)));
   const pr = (v, m) => Math.max(3, v / m * 100).toFixed(1) + "%", kein = `<span class="zdtx">–</span>`;
-  return `<div class="zdt${mg ? "" : " og"}"><div class="zdtk"><i></i><span>Bewertung</span><span>Länge</span>${mg ? "<span>Kasse</span>" : ""}</div>${z.map(x => `<button data-zdo="${x.k}" class="${seen[x.k] ? "ges" : ""}${x.k === hier ? " hier" : ""}" aria-label="${esc(x.t)}${x.y ? " (" + x.y + ")" : ""}${seen[x.k] ? ", gesehen" : ""}${x.k === hier ? ", gerade offen" : ""}">${x.p ? `<img src="${IMG}${imgSz("w92")}${esc(x.p)}" alt="" loading="lazy">` : "<i></i>"}${!x.da ? `<span class="zdtb">${x.y ? "kommt " + x.y : "kommt noch"}</span>` : `<span>${x.v ? `<b class="${x.v === mv ? "top" : ""}">${dez(x.v)}</b><u><em class="pt${x.v === mv ? " top" : ""}" style="left:${(x.v * 10).toFixed(0)}%"></em></u>` : kein}</span><span>${x.min ? `<b>${x.min}<small> Min.</small></b><u><em style="width:${pr(x.min, mm)}"></em></u>` : kein}</span>${mg ? `<span>${x.rev || x.bud ? `<b>${x.rev ? usd(x.rev) : "–"}</b><u>${x.rev ? `<em style="width:${pr(x.rev, mg)};background:${zdGeld(x)[0]}"></em>` : ""}${x.bud ? `<em style="width:${pr(x.bud, mg)};background:#7d889e"></em>` : ""}</u>` : kein}</span>` : ""}`}</button>`).join("")}</div>${n > 10 ? `<button class="small zdta" data-zdalle aria-expanded="${zdAlle}">${zdAlle ? "Weniger zeigen" : `Alle ${n} Teile zeigen`}</button>` : ""}`;
+  return `<div class="zdt${mg ? "" : " og"}"><div class="zdtk"><i></i><span>Bewertung</span><span>Länge</span>${mg ? "<span>Kasse</span>" : ""}</div>${z.map(x => `<button data-zdo="${x.k}" class="${seen[x.k] ? "ges" : ""}${x.k === hier ? " hier" : ""}" aria-label="${esc(x.t)}${x.y ? " (" + x.y + ")" : ""}${seen[x.k] ? ", gesehen" : ""}${x.k === hier ? ", gerade offen" : ""}">${x.p ? `<img src="${IMG}${imgSz("w92")}${esc(x.p)}" alt="" loading="lazy">` : "<i></i>"}${!x.da ? `<span class="zdtb">${x.y ? "kommt " + x.y : "kommt noch"}</span>` : `<span>${x.v ? `<b class="${x.v === mv ? "top" : ""}">${dez(x.v)}</b><u><em class="pt${x.v === mv ? " top" : ""}" style="left:${(x.v * 10).toFixed(0)}%"></em></u>` : kein}</span><span>${x.min ? `<b>${x.min}<small> Min.</small></b><u><em style="width:${pr(x.min, mm)}"></em></u>` : kein}</span>${mg ? `<span>${x.rev || x.bud ? `<b>${x.rev ? usd(x.rev) : "–"}</b><u>${x.rev ? `<em style="width:${pr(x.rev, mg)};background:${zdGeld(x)[0]}${x.rev < x.bud ? ";z-index:1" : ""}"></em>` : ""}${x.bud ? `<em style="width:${pr(x.bud, mg)};background:#7d889e"></em>` : ""}</u>` : kein}</span>` : ""}`}</button>`).join("")}</div>${n > 10 ? `<button class="small zdta" data-zdalle aria-expanded="${zdAlle}">${zdAlle ? "Weniger zeigen" : `Alle ${n} Teile zeigen`}</button>` : ""}`;
 }
 function zdReiheHTML(l, hier) {
   const svg = zdEtappe(l, hier); if (!svg) return ""; const da = l.filter(x => x.da), min = da.reduce((s, x) => s + (x.min || 0), 0), ges = da.filter(x => seen[x.k]), offen = da.filter(x => !seen[x.k]).reduce((s, x) => s + (x.min || 0), 0), q = l.find(x => x.k === zdCSel), geld = l.some(x => x.rev && x.bud), zu = zdZu("zdReihe"), g = q && zdGeld(q);
@@ -13213,7 +13248,7 @@ async function loadMf(reset) {
 }
 function mfSource(ids) {   // feste Liste aus Wikidata, geprüft mit denselben Filtern wie Entdecken
   const cf = searchCats(), mit = mfKw(1), ohne = mfKw(2), fskZ = d => { const m = /\d+/.exec(fskOf(d._t, d) || ""); return m ? +m[0] : null; }; ids = ids.filter(k => typesNow().includes(k.split(":")[0]));
-  const lade = async l => { const r = await pool(l, 8, async k => { const [t, id] = k.split(":"), d = await exDetails(t, Number(id)).catch(() => null); if (!d) return null; const it = norm(d, t), kw = kwList(d).map(x => String(x.id)); it.minutes = d.runtime || d.episode_run_time?.[0] || 0; if (state.gsel.mini && t === "tv") await titleDetails("tv", d.id).catch(() => null);
+  const lade = async l => { const r = await pool(l, 8, async k => { const [t, id] = k.split(":"), d = await exDetails(t, Number(id)).catch(() => null); if (!d) return null; const it = norm(d, t), kw = kwList(d).map(x => String(x.id)); it.minutes = d.runtime || d.episode_run_time?.[0] || 0; it.ctry = t === "tv" ? d.origin_country || [] : (d.production_countries || []).map(c => c.iso_3166_1); it.stt = d.status || ""; if (state.gsel.mini && t === "tv") await titleDetails("tv", d.id).catch(() => null);
       if (!mit.every(x => x.split("|").some(y => kw.includes(y))) || ohne.some(x => x.split("|").some(y => kw.includes(y))) || mfSpr() && it.lang !== mfSpr() || cf && !cf.ok(it) || !numOk(it) || state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days || daysUntil(it.date) > 0)) return null;
       if (state.opts.fsk != null) { const f = fskZ({ ...d, _t: t }), z = +state.opts.fsk, mo = state.opts.fskMode; if (f == null || (mo === "lte" ? f > z : mo === "gte" ? f < z : f !== z)) return null; } return it; }); return r.filter(Boolean); };
   let i = 0, buf = null; if (state.sort.key === "pop") return { next: async () => { const l = ids.slice(i, i += 20); return lade(l); }, exhausted: () => i >= ids.length };
@@ -13346,6 +13381,39 @@ async function vorlTeile(v) {
   else l = l.filter(x => x.y).sort((a, b) => a.y.localeCompare(b.y)).slice(0, 30);
   vTeile.set(r, l); return l;
 }
+// Buchreihe zum Wischen: je Band ein Cover von Open Library (deutsch, wenn vorhanden), geladen wird nur, was in der Nähe liegt
+const BR = { m: new Map(), c: new Map(), w: new Map(), i: new Map(), gross: false }, brId = v => v.sr || v.q, OL_F = "key,title,author_name,cover_i,editions,editions.title,editions.cover_i,editions.language";
+const olSuch = async (q, n, f = OL_F) => { const u = "https://openlibrary.org/search.json?" + new URLSearchParams({ q, fields: f, limit: n, lang: "de" }); try { return (await holJson("Open Library", u)).docs || []; } catch { await new Promise(r => setTimeout(r, 700)); return (await holJson("Open Library", u)).docs || []; } }, olAusg = d => d.editions?.docs || [];
+function brTeile(v) {
+  if (!/^(Buch|Manga|Comic)$/.test(buchWort(v))) return []; const r = brId(v), m = BR.m.get(r), l = vTeile.get(r); if (m?.length > 1) return m;
+  return buchWort(v) === "Buch" && Array.isArray(l) ? l.filter(x => !x.bald).map(x => ({ o: x.o, n: x.n, id: x.q })) : [];
+}
+async function brBaende(v, d) {   // Manga und Comics: eine Anfrage liefert alle Bände, die Nummer steht im Titel
+  const r = brId(v), g = mxWd?.["br:" + r]; if (BR.m.has(r)) return; if (g && Date.now() - g.t < MX_TAGE) { brSetz(r, g.l); return; } const o = d?.original_language === "ja" ? d.original_title || d.original_name : "", nam = [...new Set([v.sn, v.n, o].filter(Boolean))].map(x => x.replace(/"/g, "")), m = new Map();
+  const re = new RegExp(`^(?:${nam.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\s,:.#–-]*(?:\\(?(?:vol(?:ume)?|band|bd|tome)\\b\\.?)?\\s*#?(\\d{1,3})(?!\\d|\\s*[-–&/]\\s*\\d|-in-)`, "i");
+  for (const x of await olSuch(`title:(${nam.map(x => `"${x}"`).join(" OR ")})`, 400, "title,cover_i")) { const n = +(re.exec(x.title || "")?.[1] || 0); if (n && x.cover_i && !m.has(n)) m.set(n, Number(x.cover_i)); }
+  const l = [...m].sort((a, b) => a[0] - b[0]); brSetz(r, l); if (mxWd) { mxWd["br:" + r] = { t: Date.now(), l }; mxSave(); }
+}
+const brSetz = (r, l) => BR.m.set(r, l.map(([o, c]) => { BR.c.set(r + o, c); return { o, n: "", id: r + o }; }));
+async function brCover(v, x) {   // ein Buch: Titel und Autor müssen passen, kein Werk zweimal in derselben Reihe
+  if (BR.c.has(x.id)) return; const a = v.a[0], nach = y => qaNormT(y).split(" ").pop(); if (!a) { BR.c.set(x.id, 0); return; } BR.c.set(x.id, null);
+  try { const w = BR.w.get(brId(v)) || BR.w.set(brId(v), new Map()).get(brId(v)), b = (await olSuch(x.n.replace(/[–—:"]/g, " ") + " " + a, 5)).find(d => (d.cover_i || olAusg(d)[0]?.cover_i) && (!w.has(d.key) || w.get(d.key) === x.id) && (d.author_name || []).some(y => nach(y) === nach(a))), de = b && olAusg(b).find(y => y.cover_i && y.language?.includes("ger")); if (b) w.set(b.key, x.id); BR.c.set(x.id, Number(de?.cover_i || b?.cover_i || 0) || 0); }
+  catch { BR.c.delete(x.id); }
+}
+function brHTML(v) {
+  const l = brTeile(v); const r = brId(v); if (l.length < 2) return BR.lad === r ? `<div class="help">Suche die Bände …</div>` : "";
+  if (!BR.i.has(r)) BR.i.set(r, Math.max(0, l.findIndex(x => x.id === v.q || v.o && x.o === v.o)));
+  return `<div class="brw${BR.gross ? " gross" : ""}" data-br="${esc(r)}"><div class="brs">${l.map((x, i) => `<button class="brb" data-bi="${i}" aria-label="${esc([x.o ? "Band " + x.o : "", x.n].filter(Boolean).join(", "))}">${x.o ? `<b>${x.o}</b>` : ""}${x.n ? `<small>${esc(x.n)}</small>` : ""}</button>`).join("")}</div><div class="brt"><button data-bz="-1" aria-label="Voriger Band">‹</button><div></div><button data-bz="1" aria-label="Nächster Band">›</button></div></div>`;
+}
+const brWeite = S => S.children[1].offsetLeft - S.children[0].offsetLeft, brHin = (S, i, sanft) => S.scrollTo({ left: i * brWeite(S), behavior: sanft && !isRM() ? "smooth" : "instant" });
+function brAn(B, v) {   // nach jedem Zeichnen: zum gemerkten Band, Knöpfe, Cover in der Nähe
+  const W = B.querySelector(".brw"); if (!W) return; const S = W.querySelector(".brs"), l = brTeile(v), r = brId(v), T = W.querySelector(".brt div"); let da = -1;
+  const bild = i => { const b = S.children[i], c = BR.c.get(l[i]?.id); if (!b || !c) return; const u = `https://covers.openlibrary.org/b/id/${c}-${BR.gross ? "L" : "M"}.jpg`; let m = b.querySelector("img"); if (m?.src === u) return; if (!m) { m = new Image(); m.alt = ""; m.referrerPolicy = "no-referrer"; m.draggable = false; m.onerror = () => { m.remove(); BR.c.set(l[i].id, 0); if (i === da) text(); }; b.append(m); } m.src = u; };
+  const text = () => { const x = l[da], c = BR.c.get(x.id); T.innerHTML = `<b>${x.o ? "Band " + x.o : da + 1} von ${x.o ? l.at(-1).o : l.length}</b>${x.n ? `<span>${esc(x.n)}</span>` : ""}${c === 0 ? "<small>kein Cover gefunden</small>" : ""}`; const [z, w] = W.querySelectorAll("[data-bz]"); z.disabled = !da; w.disabled = da === l.length - 1; };
+  const zeig = i => { i = Math.max(0, Math.min(l.length - 1, i)); if (i === da) return; S.children[da]?.classList.remove("an"); da = i; BR.i.set(r, i); S.children[i].classList.add("an"); text(); clearTimeout(W.t); W.t = setTimeout(() => { for (const j of [i, i + 1, i - 1, i + 2]) if (l[j]) { bild(j); if (!BR.c.has(l[j].id)) brCover(v, l[j]).then(() => { if (!W.isConnected) return; bild(j); if (j === da) text(); }); } }, 140); };
+  brHin(S, BR.i.get(r) || 0); zeig(BR.i.get(r) || 0); S.addEventListener("scroll", () => { if (S.clientWidth && !W.halt) zeig(Math.round(S.scrollLeft / brWeite(S))); }, { passive: true });
+  W.addEventListener("click", e => { const z = e.target.closest("[data-bz]"), b = e.target.closest("[data-bi]"); if (z) { buzz(6); brHin(S, da + +z.dataset.bz, true); } else if (b && +b.dataset.bi !== da) brHin(S, +b.dataset.bi, true); else if (b) { buzz(6); W.halt = true; BR.gross = !BR.gross; W.classList.toggle("gross", BR.gross); const i = da; brHin(S, i); requestAnimationFrame(() => { brHin(S, i); W.halt = false; [i, i - 1, i + 1].forEach(bild); }); } });
+}
 const vorlOffen = new Set();
 const VZI = {"🦸":"figur","🎌":"manga","💬":"comic","🧸":"spielzeug","👾":"spiel","🎬":"film","📖":"buch","🎭":"buehne","📌":"nach"}, vZi = v => zi(VZI[vKind(v.ty)[1]] || "nach");
 function vorlHTML(k, e) {
@@ -13356,18 +13424,18 @@ function vorlHTML(k, e) {
 const buchWort = v => ({ "📖": "Buch", "🎌": "Manga", "💬": "Comic", "👾": "Spiel" })[vKind(v.ty)[1]] || "", buchLinks = v => { const w = buchWort(v), q = [v.n, v.a[0], w].filter(Boolean).join(" "), a = (u, t) => `<a class="blk" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
   return `<div class="btnrow blks">${a(sucheUrl(q), zi("suche") + " Suchen")}${w && w !== "Spiel" ? a(sucheUrl(q + " kaufen oder leihen"), zi("korb") + " Kaufen oder leihen") : ""}</div>`; };
 function vorlBox(v) {
-  const l = vTeile.get(v.sr || v.q), art = [v.a.length ? "von " + v.a.slice(0, 3).join(", ") : "", v.y].filter(Boolean).join(" · "), w = v.tm ? "movie:" + v.tm : v.tt ? "tv:" + v.tt : "", e = vBild.get(v.q), num = Array.isArray(l) && l.some(x => x.o);
+  const l = vTeile.get(v.sr || v.q), art = [v.a.length ? "von " + v.a.slice(0, 3).join(", ") : "", v.y].filter(Boolean).join(" · "), w = v.tm ? "movie:" + v.tm : v.tt ? "tv:" + v.tt : "", e = vBild.get(v.q), num = Array.isArray(l) && l.some(x => x.o), reihe = brHTML(v);
   const mehr = [e?.p || e?.t ? [e.u, e.h] : 0, /^Q\d+$/.test(v.q) ? ["https://www.wikidata.org/wiki/Special:GoToLinkedPage?site=dewiki,enwiki&itemid=" + v.q, "Wikipedia"] : 0].filter(Boolean).map(([u, t]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : t).join(" · ");
-  const kopf = art || mehr || e?.t ? `<div class="vkopf${e?.p || e?.t ? " vcov" : ""}">${e?.p ? `<img src="${esc(e.p)}" alt="Cover" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div>${art ? `<b>${esc(art)}</b>` : ""}${e?.t ? `<span>${esc(e.t)}</span>` : ""}${mehr ? `<span class="note">${mehr}</span>` : ""}</div></div>` : "";
-  return `${kopf}${buchLinks(v)}${w ? `<div class="btnrow"><button class="small" data-vgo="${w}">${zi("film")} ${esc(v.n)} öffnen</button></div>` : ""}${!l ? `<div class="help">Lade die Reihe …</div>` : l === "err" ? `<div class="help">Wikidata ist gerade nicht erreichbar. Zum Wiederholen zuklappen und neu öffnen.</div>` : l.length < 2 ? (art || w ? "" : `<div class="help">Mehr ist dazu nicht eingetragen.</div>`) : `<div class="vreihe"><b>${esc(v.sn || v.n)}</b><span class="note">${plural(l.length, "Teil", "Teile")}</span></div><ol${num ? "" : ` class="ohne"`}>${l.map(x => `<li class="${x.q === v.q ? "here" : ""}${x.bald ? " bald" : ""}">${num ? `<b class="n">${x.o || "·"}</b>` : ""}<span>${x.art ? `<a href="${esc(x.art)}" target="_blank" rel="noopener" title="Bei Wikipedia nachlesen">${esc(x.n)}</a>` : `<a href="${esc(sucheUrl([x.n, v.a[0], buchWort(v)].filter(Boolean).join(" ")))}" target="_blank" rel="noopener" title="Im Web suchen">${esc(x.n)}</a>`}</span><small>${x.bald ? "noch nicht da" : x.y}</small></li>`).join("")}</ol>`}`;
+  const kopf = art || mehr || e?.t ? `<div class="vkopf${e?.p || e?.t ? " vcov" : ""}">${e?.p && !reihe ? `<img src="${esc(e.p)}" alt="Cover" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}<div>${art ? `<b>${esc(art)}</b>` : ""}${e?.t ? `<span>${esc(e.t)}</span>` : ""}${mehr ? `<span class="note">${mehr}</span>` : ""}</div></div>` : "";
+  return `${reihe}${kopf}${buchLinks(v)}${w ? `<div class="btnrow"><button class="small" data-vgo="${w}">${zi("film")} ${esc(v.n)} öffnen</button></div>` : ""}${!l ? `<div class="help">Lade die Reihe …</div>` : l === "err" ? `<div class="help">Wikidata ist gerade nicht erreichbar. Zum Wiederholen zuklappen und neu öffnen.</div>` : l.length < 2 ? (art || w ? "" : `<div class="help">Mehr ist dazu nicht eingetragen.</div>`) : `<div class="vreihe"><b>${esc(v.sn || v.n)}</b><span class="note">${plural(l.length, "Teil", "Teile")}</span></div><ol${num ? "" : ` class="ohne"`}>${l.map(x => `<li class="${x.q === v.q ? "here" : ""}${x.bald ? " bald" : ""}">${num ? `<b class="n">${x.o || "·"}</b>` : ""}<span>${x.art ? `<a href="${esc(x.art)}" target="_blank" rel="noopener" title="Bei Wikipedia nachlesen">${esc(x.n)}</a>` : `<a href="${esc(sucheUrl([x.n, v.a[0], buchWort(v)].filter(Boolean).join(" ")))}" target="_blank" rel="noopener" title="Im Web suchen">${esc(x.n)}</a>`}</span><small>${x.bald ? "noch nicht da" : x.y}</small></li>`).join("")}</ol>`}`;
 }
 // Kleine Zeile im Reiter Reihe: springt zur Buchreihe im Reiter Inhalt
 const vReihe = v => !!buchWort(v) && buchWort(v) !== "Spiel" && (!!v.sr || v.ty.some(t => /reihe|serie|zyklus|logie/i.test(t)) || buchWort(v) !== "Buch");
 function vorlSprung(e) { const i = mxOn("vorl") && e?.v ? e.v.findIndex(vReihe) : -1; if (i < 0) return ""; const w = buchWort(e.v[i]); return `<button data-act="vsprung" data-i="${i}" class="vspr">${vZi(e.v[i])} ${w === "Buch" ? "Buchreihe" : w === "Comic" ? "Comics" : w} ansehen ›</button>`; }
 function vorlHin(i) { const D = $(`#dVorl [data-vl="${i}"]`); if (!D) return; buzz(6); dTabAuf(D); D.open = true; D.scrollIntoView({ block: "start", behavior: isRM() ? "auto" : "smooth" }); }
 async function vorlToggle(D) {
-  const i = Number(D.dataset.vl), k = detailKey, id = k + i, v = MX.get(k)?.wd?.v[i], mal = () => { const B = $(`#dVorl [data-vl="${i}"] .vlb`); if (B && detailKey === k && vorlOffen.has(id)) B.innerHTML = vorlBox(v); }; if (!v) return;
-  if (!D.open) { vorlOffen.delete(id); return; } if (vorlOffen.has(id)) return; vorlOffen.add(id); const r = v.sr || v.q; if (vTeile.get(r) === "err") vTeile.delete(r); mal(); vBildLade(v, k, mal);
+  const i = Number(D.dataset.vl), k = detailKey, id = k + i, v = MX.get(k)?.wd?.v[i], mal = () => { const B = $(`#dVorl [data-vl="${i}"] .vlb`); if (B && detailKey === k && vorlOffen.has(id)) { B.innerHTML = vorlBox(v); brAn(B, v); } }; if (!v) return;
+  if (!D.open) { vorlOffen.delete(id); return; } if (vorlOffen.has(id)) return; vorlOffen.add(id); const r = v.sr || v.q; if (vTeile.get(r) === "err") vTeile.delete(r); mal(); vBildLade(v, k, mal); if (/^(Manga|Comic)$/.test(buchWort(v)) && !BR.m.has(brId(v))) { BR.lad = brId(v); mal(); brBaende(v, detailCache.get(k)).catch(() => {}).then(() => { BR.lad = ""; mal(); }); }
   try { await vorlTeile(v); } catch { vTeile.set(r, "err"); } mal();
 }
 $("#detailBody").addEventListener("toggle", e => { if (e.target.matches?.("details.vorl")) vorlToggle(e.target); }, true);
@@ -13482,7 +13550,7 @@ function revHTML(k, m) {
 }
 $("#detail").addEventListener("toggle", e => { if (e.target.id === "dRevD") e.target.open ? revAuf.add(detailKey) : revAuf.delete(detailKey); }, true);
 function mxPaint(k) {
-  if (detailKey !== k || !$("#dVorl")) return; const m = MX.get(k) || {}; $("#dVorl").innerHTML = vorlHTML(k, m.wd); const vs = $("#dVorlS"); if (vs) vs.innerHTML = vorlSprung(m.wd); bechPaint(k);
+  if (detailKey !== k || !$("#dVorl")) return; const m = MX.get(k) || {}; $("#dVorl").innerHTML = vorlHTML(k, m.wd); $$("#dVorl details[open]").forEach(D => brAn(D, m.wd.v[+D.dataset.vl])); const vs = $("#dVorlS"); if (vs) vs.innerHTML = vorlSprung(m.wd); bechPaint(k);
   $("#dRev").innerHTML = m.rev ? revHTML(k, m) : ""; const s = $("#dMxS"); if (s) { s.innerHTML = m.kino?.length ? ` <span class="note">· ${plural(m.kino.length, "Folge lief", "Folgen liefen")} im Kino</span>` : ""; if ($("#dMx").open) $("#dMxB").innerHTML = mxInner(k); } dTabs();
 }
 function mxLoad(type, d) {
@@ -13854,6 +13922,21 @@ async function urlMal(k) {
 }
 const urlHead = () => { $("#urlHead").textContent = state.opts.trip ? `(${regionName(state.opts.trip)})` : "(aus)"; };
 $("#optUrl").addEventListener("change", e => { if (e.target.value) state.opts.trip = e.target.value; else delete state.opts.trip; saveOpts(); urlHead(); if (state.opts.trip) toast(`🏖 ${regionName(state.opts.trip)}: Steht jetzt in jedem Titel-Fenster`); });
+// ===== Tarif-Steckbrief je Dienst (daten/tarife.json: von Hand gepflegt, mit Quelle und Stand; was nicht sicher belegt ist, fehlt) =====
+let TF = null; const TF_S = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`, tfEu = n => n.toFixed(2).replace(".", ",") + " €", tfTag = d => d.split("-").reverse().map(Number).join(".");
+async function tfLad() { if (TF) return TF; const r = await fetch("daten/tarife.json"); if (!r.ok) throw new Error("HTTP " + r.status); return TF = await r.json(); }
+async function tfAuf(g, leiste) {
+  const D = $("#tfDlg"), B = $("#tfB"); $("#tfDlg h2").innerHTML = `${g.logo ? `<img src="${IMG}w92${esc(g.logo)}" alt="">` : ""}${esc(g.name)}`; B.innerHTML = `<p class="help">Lädt …</p>`; raiseDlg(D); $("#tfDlg h2").focus();
+  let T; try { T = await tfLad(); } catch { B.innerHTML = `<p class="help">Die Tarife konnten nicht geladen werden.</p>`; return; }
+  const o = wpKanal(g) || /presents|store|free|crime|living|sport/i.test(g.name) ? null : T.d[pkey(g.name)], heute = today(), alt = (Date.parse(heute) - Date.parse(T.stand)) / 864e5 > 90, tipp = leiste ? `<p class="help">In der Leiste: 1× tippen = nur dieser, 2× = ausblenden, 3× = normal.</p>` : "";
+  if (!o) { B.innerHTML = `<p class="help">Für diesen Dienst sind noch keine Tarife eingetragen.</p>${tipp}`; return; }
+  const pr = t => t.ab && heute >= t.ab[0] ? t.ab[1] : t.p, mx = Math.max(...o.t.map(pr));
+  B.innerHTML = o.t.map(t => { const p = pr(t); return `<div class="tft${t.d ? " dl" : ""}"><b>${esc(t.n)}</b><span class="pr">${p ? tfEu(p) : "gratis"}</span>${mx ? `<div class="tfb"><i style="width:${p / mx * 100}%"></i></div>` : ""}<div class="tfm">${t.b ? `<span class="q">${t.b}</span>` : ""}${t.g ? `<span>${TF_S("M3 5h18v11H3zM8 20h8").repeat(Math.min(t.g, 6))} ${t.g === 1 ? "1 Gerät" : `${t.g} gleichzeitig`}</span>` : ""}${t.w === 1 ? `<span class="gr">mit Werbung</span>` : t.w === 0 ? "<span>ohne Werbung</span>" : t.w ? `<span class="gr">${esc(t.w)} Werbung</span>` : ""}${t.d ? `<span class="bl">${TF_S("M12 4v11M7 11l5 5 5-5M5 20h14")}Download${t.dg ? ` auf ${t.dg} Geräten` : t.dt ? `, bis ${t.dt} Titel` : ""}</span>` : ""}</div>${t.j ? `<small>im Jahr ${tfEu(t.j)}</small>` : ""}${t.ab && heute < t.ab[0] ? `<small style="grid-column:1/-1">ab ${tfTag(t.ab[0])} ${tfEu(t.ab[1])}</small>` : ""}</div>`; }).join("")
+    + (o.teilen ? `<h3>Teilen</h3><p>${esc(o.teilen)}</p>` : "") + (o.aktion ? `<h3>Frühere Aktion</h3><p>(${esc(o.aktion)})</p>` : "") + (o.neu ? `<p class="help">${esc(o.neu)}</p>` : "")
+    + `<p class="help">${alt ? "<b>Kann veraltet sein.</b> " : ""}Stand ${tfTag(T.stand)}, ohne Gewähr. Vor dem Abschluss beim Anbieter nachsehen. Fehlt eine Angabe, war sie nicht sicher belegt. <a href="${esc(o.q)}" target="_blank" rel="noopener">Quelle ↗</a></p>${tipp}`;
+}
+$("#tfBtn").addEventListener("click", () => { const g = groupByKey(state.opts.worthProv); if (g) tfAuf(g); });
+
 // ===== v4.54: 🎧 Märchen zum Anhören (daten/maerchen.json: feste, von Hand ausgesuchte Liste, LibriVox, gemeinfrei) =====
 const MR = { d: null, a: null, i: -1, f: "", ls: 0 }, mrZeit = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`, mrPos = () => store.get("su_mrch", {});
 function mrRow() { const b = $("#mrRow"); if (!b) return; const an = state.view === "discover" && !state.searchOpen && !!getKey() && kidHere(); b.hidden = !an; if (an && !b.innerHTML) b.innerHTML = `<button data-mropen><span>${zi("kopf")}</span><span><b>Märchen anhören</b><small>Grimm, Andersen und Hauff, kostenlos vorgelesen</small></span><i>›</i></button>`; }
@@ -15026,10 +15109,11 @@ let castIdx = store.get("su_castidx", {});
 let uni = null;
 const CAST_MAX = 1000;
 function tbVor() {   // Für diese Titel lohnt der Platz: die besten (Titel-Universum), dann zuletzt Gesehenes, dann Gemerktes
-  const s = Object.keys(seen), neu = (a, b) => (seen[b].seenAt || 0) - (seen[a].seenAt || 0); return new Set([...new Set([...[...s].sort((a, b) => (seen[b].rating || 0) - (seen[a].rating || 0) || neu(a, b)).slice(0, UNI_ALL), ...s.sort(neu), ...Object.keys(watch)])].slice(0, CAST_MAX));
+  const s = Object.keys(seen), neu = (a, b) => (seen[b].seenAt || 0) - (seen[a].seenAt || 0); return new Set([...new Set([...[...s].sort((a, b) => (seen[b].rating || 0) - (seen[a].rating || 0) || neu(a, b)).slice(0, UNI_ALL), ...Object.keys(progress), ...s.sort(neu), ...Object.keys(watch)])].slice(0, CAST_MAX));
 }
 function saveCastIdx() {   // voll: Fremdes und Altes fliegt zuerst raus, sonst holt jedes Öffnen dieselben Titel wieder neu
-  const ks = Object.keys(castIdx); if (ks.length > CAST_MAX) { const vor = tbVor(); [...ks.filter(k => !vor.has(k)), ...ks.filter(k => vor.has(k))].slice(0, ks.length - CAST_MAX).forEach(k => delete castIdx[k]); } store.set("su_castidx", castIdx);
+  const ks = Object.keys(castIdx); if (ks.length <= CAST_MAX) { store.set("su_castidx", castIdx); return; }   // gekürzt wird nur, was gespeichert wird: gerade Geholtes bleibt bis zum Schließen da
+  const vor = tbVor(); store.set("su_castidx", Object.fromEntries([...ks.filter(k => vor.has(k)), ...ks.filter(k => !vor.has(k)).reverse()].slice(0, CAST_MAX).map(k => [k, castIdx[k]])));
 }
 const tbFehlt = k => !castIdx[k] || !castIdx[k].length && !castCache.has(k);   // leer gemerkt: einmal je Sitzung nachfragen, früher blieb das auch nach einem Netzausfall stehen
 async function tbCast(todo, n, sag) {   // Besetzungen holen. Kommt fünfmal hintereinander nichts, ist das Netz weg: aufhören, statt für jeden Titel einzeln zu warten. Antwort: Kam alles?
@@ -18051,7 +18135,7 @@ const roomWahl = () => `<div class="fxst"><b>Wetter vor dem Fenster</b><span cla
   <div class="fxst"><b>Im Raum</b><div class="segs rfx">${[["roomgeh", "🐾 Begleiter ist unterwegs"], ["tvmerk", "📺 Merkliste im Fernseher"], ["quietsch", "🔊 Hai quietscht"]].map(([k, t]) => `<button class="small${fx(k) ? " on" : ""}" data-rfx="${k}" aria-pressed="${fx(k)}">${t}</button>`).join("")}<button class="small" data-pfneu>🌱 Neu einpflanzen</button></div></div>`;
 function roomKlick(e) {   // true = hier erledigt
   const q = s => e.target.closest(s), l = q("[data-lampe]"), w = q("[data-rwet]"), f = q("[data-rfx]"); if ((WURM.an || WURM.zu) && q(".room, .scrg")) return true; if (q("[data-tast]")) { tastTipp(); return true; }
-  const rs = q("[data-rsache]"), rm = q("[data-rmoeb]"); if (rs) { rmGeh(rs.dataset.rsache); return true; } if (rm) { rmMoebel(rm.dataset.rmoeb); return true; } if (q("[data-rkiste]")) { rmKisteAuf(); return true; } if (q("[data-rnah]")) { buzz(8); rmNah(!ROOM.nah); return true; }
+  const rs = q("[data-rsache]"), rm = q("[data-rmoeb]"); if (rs) { rmGeh(rs.dataset.rsache); return true; } if (rm) { rmMoebel(rm.dataset.rmoeb); return true; } if (q("[data-rkiste]")) { rmKisteAuf(); return true; } if (q("[data-rnahw]")) { buzz(8); rmNah(true, q("[data-rnahw]").dataset.rnahw); return true; } if (q("[data-rnah]")) { buzz(8); if (ROOM.nah) rmNah(false); else { const W = $(".rmnahw"); W.hidden = !W.hidden; $(".rmnahk").setAttribute("aria-expanded", !W.hidden); } return true; }
   if (q("[data-rglas]")) { buzz(10); openFeel(); return true; } if (q("[data-rwand]")) { buzz(10); openWand(); return true; }
   const rd = q("[data-rdeko]"), rt = q("[data-rtep]"), rb = q("[data-rbild]");
   if (rd || rt) { buzz(8); if (rt) state.opts.teppich = rt.dataset.rtep; else if (rd.dataset.rdeko === "alles") state.opts.raumAlles = !state.opts.raumAlles; else { const k = rd.dataset.rdeko; state.opts.raumAus = { ...state.opts.raumAus, [k]: raumHat(k) }; } saveOpts(); roomStay(); } else if (rb) { const [t, id] = rb.dataset.rbild.split(":"); openDetail(t, Number(id)); }
@@ -18128,7 +18212,7 @@ async function pcFilm() {
   if (FILM.an !== k) return; FILM.an = null; const B = $("#scrBig"); SCR.pc = null; scrNeu("pc"); scrLos(); if (B && !B.hidden && SCR.big === "pc") scrBig("pc"); if (petDa(el, k)) { g.wz = 0; petAblauf(); } if (kk && GGR.gang === kk) katzeLebt();
 }
 async function wurm() {   // zieht erst die Dinge, dann das Zimmer in den Bildschirm. Es ändert sich nichts an den Daten
-  const R = $(".room"), bild = R?.querySelector("img"); if (!R || WURM.an) return; rmNah(false); $(".rmnahk")?.remove(); $("#scrBig").hidden = true; ROOM.gang = Symbol(); GGR.gang = Symbol(); clearTimeout(ROOM.pt); clearTimeout(ROOM.wt); pcSet({ wd: today(), wn: 0 }); R.scrollIntoView({ block: "center", behavior: isRM() ? "auto" : "smooth" });
+  const R = $(".room"), bild = R?.querySelector("img"); if (!R || WURM.an) return; rmNah(false); $(".rmnahk")?.remove(); $(".rmnahw")?.remove(); $("#scrBig").hidden = true; ROOM.gang = Symbol(); GGR.gang = Symbol(); clearTimeout(ROOM.pt); clearTimeout(ROOM.wt); pcSet({ wd: today(), wn: 0 }); R.scrollIntoView({ block: "center", behavior: isRM() ? "auto" : "smooth" });
   if (isRM()) { WURM.an = false; FILM.an = null; return wurmSchwarz(); }
   petSagt("Äh … Leute?", 1300); await warte(1300); if (!R.isConnected) return; WURM.an = true; $("#petSay").hidden = true; buzz(60);
   const w = R.clientWidth, h = R.clientHeight, X = w * .753, Y = h * .425, rr = R.getBoundingClientRect(), c = document.createElement("canvas"), q = Math.min(2, devicePixelRatio || 1); c.className = "wurmc"; c.width = w * q; c.height = h * q; R.append(c); const G = c.getContext("2d");
@@ -18244,7 +18328,7 @@ $("#roomDlg").addEventListener("close", () => { $("#roomBody").innerHTML = ""; i
 // ===== Raum einrichten (rm): Möbel tauschen, Dinge als Abkürzung, näher herangehen =====
 // Alle Bilder kommen fertig aus tools/raum3d (LIESMICH.md). RM_LAGE = Ausschnitt im Raum 1000 × 1160, dieselben Zahlen wie FEST und NAH in raum.js
 // state.opts: raumTv "klein" (sonst groß), raumRegal "brett", raumOhne { kiste, glas, pola: true = weggeräumt }, raumFav = [Fensterbank, Fensterbank, Rechner, Tisch, Tisch] mit Schlüsseln aus RM_SACHE
-const RM_LAGE = { tv: [0, 624, 340, 406], brett: [34, 56, 370, 716], kiste: [246, 622, 214, 206], nah: [480, 20, 520, 603.2] }, RM_TV = { klein: SCR_ECK.tv, gross: [[.94, 62.54], [29.83, 55.79], [30.29, 71.04], [2.18, 79.37]] };
+const RM_LAGE = { tv: [0, 624, 340, 406], brett: [34, 56, 370, 716], kiste: [246, 622, 214, 206], nah: [480, 20, 520, 603.2], "nah-regal": [10, 40, 600, 696], "nah-tv": [0, 560, 500, 580] }, RM_TV = { klein: SCR_ECK.tv, gross: [[.94, 62.54], [29.83, 55.79], [30.29, 71.04], [2.18, 79.37]] };
 const rmGross = () => state.opts.raumTv !== "klein", rmBrett = () => state.opts.raumRegal === "brett", rmHat = k => !state.opts.raumOhne?.[k] && (k === "kiste" || state.opts.expFeel !== false);
 const rmImg = (datei, k, R) => { const [x, y, w, h] = RM_LAGE[k]; return `<img class="rmmoeb" data-rm="${k}" src="${R}${datei}.webp" style="left:${x / 10}%;top:${(y / 11.6).toFixed(3)}%;width:${w / 10}%;height:${(h / 11.6).toFixed(3)}%" alt="" draggable="false">`; };
 function rmUnten(R, z) {   // gleich über dem gemalten Zimmer
@@ -18269,17 +18353,19 @@ function rmDinge() {   // Lieblingssachen, Glas mit Murmeln aus deinen Haufen, P
     pola = `<button class="rmpola" data-rwand aria-label="Polaroids: Erinnerungswand öffnen"><svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 5 100 0" fill="none" stroke="#d9c39a" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>${l.map((e, i) => { const x = x0 + 2 + i * 20, y = 7 + (1 - ((x + 8 - 50) / 50) ** 2) * 9; return `<u style="left:${x + 7}%;top:${(y - 6).toFixed(1)}%"></u>` + ghPol(e && { ...e, q: 0 }, dr[i]).replace('style="', `style="left:${x}%;top:${y.toFixed(1)}%;`).replace("></i>", `>${e ? "" : zi(["herz", "stern", "bild"][i]) || zi("stern")}</i>`); }).join("")}</button>`; }
   return pola + glas + sachen;
 }
-function rmGeh(k) { buzz(10); if ($("#rmKiste").open) $("#rmKiste").close(); if ($("#roomDlg").open) $("#roomDlg").close(); if (GO[k]) { GO[k](); renderNav(); loadView(true); scrollTo({ top: 0 }); } else GO_FN[k]?.(); }
+function rmGeh(k) { buzz(10); if ($("#rmKiste").open) $("#rmKiste").close(); if ($("#roomDlg").open) $("#roomDlg").close(); if (!GO[k]) { GO_FN[k]?.(); return; } const los = (n = 0) => { if ((dlgEntry || ignorePop) && n < 25) { setTimeout(los, 40, n + 1); return; } GO[k](); renderNav(); loadView(true); scrollTo({ top: 0 }); }; los(); }
 // Inventar unter dem Raum. Die kleinen Bilder liegen in einem Blatt (inventar.webp), das Möbel selbst lädt erst, wenn es gewählt ist
 const rmInventar = R => { const t = (n, was, wert, name, an) => `<button data-rmoeb="${was}:${wert}" class="${an ? "on" : ""}" aria-pressed="${an}"><i style="background-position:${(n * 100 / 6).toFixed(2)}% 0"></i>${name}</button>`, gl = state.opts.expFeel !== false;
   return `<div class="fxst"><b>Inventar</b><div class="rminv" style="--inv:url('${R}inventar.webp')"><span>Fernseher</span><span>Regal</span>${t(0, "tv", "klein", "Klein", !rmGross())}${t(1, "tv", "gross", "Groß und flach", rmGross())}${t(2, "regal", "", "Schrank", !rmBrett())}${t(3, "regal", "brett", "Wandregal", rmBrett())}<span class="g">Dazu, antippen räumt weg</span>${t(4, "ohne", "kiste", "Spielzeug\u00adkiste", rmHat("kiste"))}${gl ? t(5, "ohne", "glas", "Einmach\u00adglas", rmHat("glas")) + t(6, "ohne", "pola", "Polaroids", rmHat("pola")) : ""}</div></div>`; };
 function rmMoebel(v) { const [was, w] = v.split(":"); buzz(12); if (was === "tv") state.opts.raumTv = w; else if (was === "regal") state.opts.raumRegal = w; else state.opts.raumOhne = { ...state.opts.raumOhne, [w]: !state.opts.raumOhne?.[w] }; saveOpts(); roomStay(); }
 // Näher heran: derselbe Blick, nur dichter dran. Darum passt jede Lampe, jedes Ding und jede Tippfläche weiter genau. Das scharfe Bild lädt erst beim ersten Mal
-function rmNah(an) {
-  const F = $(".rmrahmen"), R = F?.querySelector(".room"); if (!R || WURM.an || WURM.zu) return; ROOM.nah = an; if (an && !R.querySelector(".rmscharf")) { const i = new Image(), [x, y, w, h] = RM_LAGE.nah; i.className = "rmscharf"; i.alt = ""; i.draggable = false; i.style.cssText = `left:${x / 10}%;top:${(y / 11.6).toFixed(3)}%;width:${w / 10}%;height:${(h / 11.6).toFixed(3)}%`; i.onload = () => i.classList.add("da"); i.src = `${BILD}raum/nah-${roomZeit()}.webp`; R.firstElementChild.after(i); }
+const RM_NAH = [["nah", "Schreibtisch und Fenster"], ["nah-regal", "Regal"], ["nah-tv", "Fernseher"]];   // feste Bereiche zum Heranfahren, je ein eigenes scharfes Bild
+function rmNah(an, wo) {
+  const F = $(".rmrahmen"), R = F?.querySelector(".room"); if (!R || WURM.an || WURM.zu) return; ROOM.nah = an; if (wo) ROOM.nahW = wo; const N = ROOM.nahW ||= "nah", W = $(".rmnahw"); if (W) W.hidden = true;
+  if (an) { const [x, y, w, h] = RM_LAGE[N]; F.style.setProperty("--nah", `scale(${(1000 / w).toFixed(5)}) translate(${-x / 10}%, ${(-y / 11.6).toFixed(3)}%)`); if (!R.querySelector(`.rmscharf[data-n="${N}"]`)) { const i = new Image(); i.className = "rmscharf"; i.dataset.n = N; i.alt = ""; i.draggable = false; i.style.cssText = `left:${x / 10}%;top:${(y / 11.6).toFixed(3)}%;width:${w / 10}%;height:${(h / 11.6).toFixed(3)}%`; i.onload = () => i.classList.add("da"); i.src = `${BILD}raum/${N}-${roomZeit()}.webp`; R.firstElementChild.after(i); } }
   F.classList.toggle("nah", an); rmNahKnopf();
 }
-function rmNahKnopf() { const b = $(".rmnahk"); if (!b) return; b.innerHTML = `<svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="${ROOM.nah ? "M10 4v6H4M14 20v-6h6M10 10L4 4M14 14l6 6" : "M4 10V4h6M20 14v6h-6M4 4l7 7M20 20l-7-7"}"/></svg>`; b.setAttribute("aria-label", ROOM.nah ? "Ganzes Zimmer zeigen" : "Näher an Schreibtisch und Fenster"); b.setAttribute("aria-pressed", !!ROOM.nah); }
+function rmNahKnopf() { const b = $(".rmnahk"); if (!b) return; b.innerHTML = `<svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="${ROOM.nah ? "M10 4v6H4M14 20v-6h6M10 10L4 4M14 14l6 6" : "M4 10V4h6M20 14v6h-6M4 4l7 7M20 20l-7-7"}"/></svg>`; b.setAttribute("aria-label", ROOM.nah ? "Ganzes Zimmer zeigen" : "Näher herangehen"); b.setAttribute("aria-pressed", !!ROOM.nah); }
 let rmWahl = null;   // Platz, für den gerade ein Spielzeug gesucht wird
 function rmKisteAuf(platz = null) { buzz(10); rmWahl = platz; rmKisteMal(); raiseDlg($("#rmKiste")); }
 function rmKisteMal() {
@@ -18305,7 +18391,7 @@ function renderRoom(neu) {
       <button class="kons" data-kons aria-label="Spielkonsole öffnen"><img src="${R}konsole.webp" alt="" draggable="false"></button>
       <button class="regal" data-rt="a" aria-label="Regal: Erfolge ansehen"></button>${rmHat("kiste") ? `<button class="rmkist" data-rkiste aria-label="Spielzeugkiste öffnen"></button>` : ""}${rmDinge()}${lebt.vorn}${rmVorn(R, zeit)}
       <i class="ggS" id="ggS"></i>${wzAn() ? `<i class="ggS" id="wzS"></i>` : ""}<button class="pet" data-pet style="left:${px}%;bottom:${100 - py}%;height:${ph}%" aria-label="${PETS[pet]} streicheln"><i class="ggh"><i class="ggb" style="background-image:url('${R}lauf-${pet}.webp')"></i></i><i class="inhand" style="background-image:url('${R}fern.webp')"></i></button>
-      ${wzAn() ? `<button class="wz" id="wz" data-wz aria-label="Würfelkatze streicheln"><canvas width="260" height="260"></canvas></button><i class="wzp" id="wzP" hidden></i>` : ""}<span class="petsay" id="petSay" style="left:${Math.min(74, Math.max(26, px))}%;bottom:${100 - py + ph + 1}%" hidden></span></div><button class="rmnahk" data-rnah></button></div>
+      ${wzAn() ? `<button class="wz" id="wz" data-wz aria-label="Würfelkatze streicheln"><canvas width="260" height="260"></canvas></button><i class="wzp" id="wzP" hidden></i>` : ""}<span class="petsay" id="petSay" style="left:${Math.min(74, Math.max(26, px))}%;bottom:${100 - py + ph + 1}%" hidden></span></div><div class="rmnahw" hidden>${RM_NAH.map(([k, n]) => `<button data-rnahw="${k}">${n}</button>`).join("")}</div><button class="rmnahk" data-rnah></button></div>
     <p class="note">Jeder Erfolg stellt sein Fundstück ins Regal. Antippen lohnt sich fast überall: Spielzeugkiste, Lampen, Fenster, Pflanze, Hai, Fernseher, Bildschirm. Die Gelenklampe lässt sich ziehen.</p>
     <div class="btnrow scrg"><button class="small" data-scrbig="tv">📺 Fernseher groß</button><button class="small" data-scrbig="pc">🖥 Bildschirm groß</button><button class="small" data-kons>🎮 Spiele</button></div><div class="achbig" id="scrBig" hidden></div>
     ${rmInventar(R)}
@@ -19242,7 +19328,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["📺 Staffeln im Vergleich mit Text zum Aufklappen, Regie und Drehbuch je Folge, bei Personen Alter und andere Namen",
+  "4.74": ["📚 Buchreihen und Mangas: Cover aller Bände zum Durchwischen, antippen macht sie groß",
+           "💶 Tarife je Streamingdienst: im Abo-Check oder Dienst in der Leiste lange drücken",
+           "🛋 Raum: auch an Regal und Fernseher heranfahren",
+           "🔎 Entdecken: nach Herkunftsland filtern, nur fertig erzählte Serien (beides unter ★). Kino: neu zum Leihen und Kaufen",
+           "📺 Staffeln im Vergleich mit Text zum Aufklappen, Regie und Drehbuch je Folge, bei Personen Alter und andere Namen",
            "✒ Titel-Fenster: echter Schriftzug, Werbespruch und die Gründe für die FSK (antippen)",
            "🎬 Neue Genre-Animationen: Lasso (Western), Dia-Abend (Doku) und Puzzle (Mystery)",
            "🎞 Oben beim Film: Zeichen für eine Szene nach dem Abspann und für wahre Geschichten",
@@ -20349,7 +20439,7 @@ function allAtGlanceHTML() {
       R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, die in fünf Stufen wachsen. Antippen zeigt alle Stufen", "room"),
       R("☆ Merkliste", "eigene Listen, Als Nächstes, Posterwand mit Lupe, Serien-Galaxie", "watch"),
       R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen"),
-      R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer", "worth"),
+      R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer · Knopf „Tarife“: Preise, Bild, Geräte, Download (oder Dienst in der Leiste lange drücken)", "worth"),
       R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats"))}
     ${G("suche", "Entdecken &amp; Suchen",
       R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz"),
@@ -20407,12 +20497,14 @@ function allAtGlanceHTML() {
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
       R("▶ Trailer je Staffel", "Trailer antippen, die Auswahl steht unter dem Video"),
+      R("🌍 Herkunftsland · fertig erzählte Serien", "Entdecken, auf ★ tippen, ganz unten", "num"),
+      R("🎬 Neu zum Leihen und Kaufen", "Reiter Kino, dritter Knopf: digital neu in den letzten 60 Tagen"),
       R("📊 Staffeln im Vergleich", "Reiter Staffeln, aufklappen: höhere Säule = besser bewertet, gelb = beste. Staffel antippen zeigt, worum es geht (kann etwas verraten)"),
       R("✒ Echter Schriftzug", "statt des Titels, wenn TMDB einen hat. Abschaltbar unter ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("Warum diese FSK?", "gepunktet unterstrichene FSK antippen, zum Beispiel „Gewalt, Bedrohung“. Meist nur bei neueren Filmen eingetragen"),
       R("🎞 Nach dem Abspann, wahre Geschichte", "kleine Zeichen neben den Bewertungen. Grüner Haken = es kommt noch eine Szene, grau = keine eingetragen. Antippen erklärt es"),
       R("♀ Frauen am Werk", "bei Filmen neben den Bewertungen: drei Punkte für Regie, Drehbuch und Hauptrolle. Voll = eine Frau dabei, Ring = nein, gestrichelt = nicht eingetragen", "titleset"),
-      R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter Inhalt – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("👭 Bechdel-Test · 📖 Vorlage mit Buchreihe", "neben den Bewertungen und im Reiter Inhalt, Bände zum Wischen mit Cover – an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("💬 Meinungen von Zuschauern · ℹ️ Mehr zum Titel", "Reiter Inhalt und Mehr – Kosten und Kinokasse als Balken, vom Kino nach Hause, Titel woanders, Webseite, Kinofolgen", "titleset"),
       R("📑 Blättern mit ‹ ›", "Titel aus einer Liste öffnen, Pfeile oben rechts. Abschaltbar: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("👁 „Geschaut?“", "fragt nach dem Zurückkommen vom Streamingdienst · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
@@ -20886,7 +20978,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
+const SU_KEYS = new Set("land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {

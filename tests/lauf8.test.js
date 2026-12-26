@@ -15,7 +15,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     // Lupe
     await p.click('#btnSearch'); check('🔍 Lupe wächst zum Feld', await ev(() => document.querySelector('#searchBox').getAnimations().length > 0 && document.activeElement.id === 'search')); await p.click('#searchClose'); await w(300);
     // Glocke
-    await ev(() => bellRun(0)); check('🔔 schwingt', await ev(() => document.querySelector('.bell').getAnimations().length === 1)); await ev(() => document.querySelector('.bell').getAnimations()[0].finish());
+    await ev(() => bellRun(0)); check('🔔 schwingt', await ev(() => document.querySelector('.bell').getAnimations().length === 2)); await ev(() => document.querySelector('.bell').getAnimations().forEach(a => a.finish()));
     await ev(() => { state.opts.fx_bell = false; bellRun(0); }); check('🔔 abschaltbar', await ev(() => !document.querySelector('.bell').getAnimations().length)); await ev(() => { delete state.opts.fx_bell; });
     // Filterleiste
     await p.waitForFunction(() => document.querySelectorAll('#grid .card').length > 8, null, { timeout: 40000 }); await w(500); await p.mouse.move(200, 600); for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 260); await w(180); } await w(500);
