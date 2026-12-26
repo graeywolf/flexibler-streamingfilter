@@ -8801,7 +8801,7 @@ function renderNav() {
     const pin = studios.some(x => x.kind === state.studio.kind && x.id === state.studio.id);
     $("#studioPin").classList.toggle("on", pin); $("#studioPin").title = pin ? "Angepinnt" : "Anpinnen";
     const fol = follows.studios[state.studio.kind + ":" + state.studio.id];
-    $("#studioFollow").textContent = fol ? "⭐ Gefolgt" : "☆ Folgen";
+    $("#studioFollow").innerHTML = fol ? zi("stern", "voll") + "Gefolgt" : zi("stern") + "Folgen";
     $("#studioFollow").classList.toggle("on", !!fol);
   }
   $("#peopleSearch").hidden = v !== "people" || pMode() !== "p";
@@ -12950,7 +12950,7 @@ const UL = { id: 0, run: 0, page: 0, mine: false, hab: new Set(), g: 0 };
 function ulKopf() { const b = $("#ulBody [data-ulk]"); if (!b) return; const an = ulHat(UL.id); b.classList.toggle("on", an); b.textContent = an ? "★ Gemerkt" : "☆ Merken"; }
 function ulOpen(id) {
   const x = ulist.find(y => y.id === id); if (!x) return; Object.assign(UL, { id, x: { ...x }, mine: false });
-  $("#ulTitel").textContent = "📋 " + x.name; $("#ulBody").innerHTML = `${x.d ? `<p class="help">${esc(x.d)}</p>` : ""}<div class="btnrow"><button class="small" data-ulm aria-pressed="false">Auf meinen Diensten</button><button class="small on" data-ulk>★ Gemerkt</button></div><div class="help" id="ulSt"></div><div class="grid mini" id="ulRes"></div><button class="small" data-uln hidden style="width:100%;margin-top:8px">Mehr zeigen</button>`;
+  $("#ulTitel").textContent = x.name; $("#ulBody").innerHTML = `${x.d ? `<p class="help">${esc(x.d)}</p>` : ""}<div class="btnrow"><button class="small" data-ulm aria-pressed="false">Auf meinen Diensten</button><button class="small on" data-ulk>★ Gemerkt</button></div><div class="help" id="ulSt"></div><div class="grid mini" id="ulRes"></div><button class="small" data-uln hidden style="width:100%;margin-top:8px">Mehr zeigen</button>`;
   raiseDlg($("#ulDlg")); $("#ulDlg .dlg").scrollTop = 0; ulLade(true);
 }
 async function ulLade(neu) {
@@ -16075,7 +16075,7 @@ function flyMark(src, dst) {
   e.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${dx * .35}px,${Math.min(0, dy) * .5 - 40}px) scale(.8) rotate(-7deg)`, opacity: 1, offset: .45, easing: "ease-in" }, { transform: `translate(${dx}px,${dy}px) scale(.08) rotate(16deg)`, opacity: .7 }], { duration: 620, easing: "ease-out" }).onfinish = () => { e.remove(); end(); };
 }
 $("#btnRandom").addEventListener("click", e => { if (fxOn("gum")) e.currentTarget.animate(["1", "1.22,.74", ".86,1.18", "1.08,.93", "1"].map(x => ({ transform: `scale(${x})` })), { duration: 560, easing: "ease-out" }); });
-document.addEventListener("click", e => { const q = ['[data-cact="follow"]', "#studioFollow", '[data-std="follow"]'].find(x => e.target.closest(x)); if (q) setTimeout(() => { const b = [...$$(q)].find(x => x.offsetWidth); if (b?.textContent.includes("⭐") && !(q.includes("cact") && labFolgen())) sparks(b); }, 40); });
+document.addEventListener("click", e => { const q = ['[data-cact="follow"]', "#studioFollow", '[data-std="follow"]'].find(x => e.target.closest(x)); if (q) setTimeout(() => { const b = [...$$(q)].find(x => x.offsetWidth); if (/Gefolgt/.test(b?.textContent) && !(q.includes("cact") && labFolgen())) sparks(b); }, 40); });
 
 // 🎨 Farbsuche: Farbanteile je Poster, nur auf diesem Gerät berechnet: 24 Farbtöne + dunkel + hell (je eine Stelle 0–z), dahinter die 20 häufigsten Farben (2 Stellen Farbe aus 8×8×8, 1 Stelle Menge)
 const pmix = store.get("su_pmix", {}); let pmixT = null;

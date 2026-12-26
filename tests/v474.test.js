@@ -2,13 +2,15 @@
 const { start, check, finish, OUT } = require('./lib'), path = require('path');
 (async () => {
   const { browser, page: p, errors } = await start({}), ev = (f, a) => p.evaluate(f, a), w = t => p.waitForTimeout(t), shot = n => p.screenshot({ path: path.join(OUT, `v474-${n}.png`) }), wart = (f, a) => p.waitForFunction(f, a, { timeout: 12000 }).then(() => true, () => false);
+  const voll = async () => { for (let i = 0; i < 9; i++) { if (!await ev(() => { const i = path.doors.findIndex(x => !x.rnd); if (i < 0) return false; pathDoor(i); return true; })) break; await wart(() => !path.busy && path.trail.length === 2); await ev(() => pathStep(path.trail[0])); await wart(() => path.trail.length === 1 && path.doors); await w(250); } };   // alle Türen einmal öffnen
   for (const W of [412, 360]) {
     await p.setViewportSize({ width: W, height: W === 412 ? 838 : 740 }); await ev(() => openPath({ kind: 't', type: 'movie', id: 381288, title: 'Split', poster: '' })); await wart(() => path?.doors?.length > 5); await w(600);
-    for (let i = 0; i < 9; i++) { if (!await ev(() => { const i = path.doors.findIndex(x => !x.rnd); if (i < 0) return false; pathDoor(i); return true; })) break; await wart(() => !path.busy && path.trail.length === 2); await ev(() => pathStep(path.trail[0])); await wart(() => path.trail.length === 1 && path.doors); await w(250); }
+    await voll();
     await wart(() => SP.calm > 20); await w(300); await shot('pfad-' + W);
     const u = await ev(() => { const K = SP.nodes.map(n => ({ n: pathName(n), l: n.el.querySelector('.spl').getBoundingClientRect(), b: n.el.querySelector('.spf').getBoundingClientRect() })), o = []; K.forEach(a => { if (a.l.left < 0 || a.l.right > innerWidth) o.push('Rand ' + a.n); K.forEach(b => { if (a !== b) for (const q of ['b', 'l']) { const r = b[q]; if (Math.min(a.l.right, r.right) - Math.max(a.l.left, r.left) > 4 && Math.min(a.l.bottom, r.bottom) - Math.max(a.l.top, r.top) > 4) o.push(a.n + ' × ' + b.n); } }); }); return [K.length, o]; });
     check(`Pfad ${W}: alle Namen lesbar, auch bei vollem Kreis`, u[0] > 12 && !u[1].length, u[0] + ' ' + u[1].join(', '));
   }
+  await ev(() => openPath({ kind: 't', type: 'movie', id: 272, title: 'Batman Begins', poster: '' })); await wart(() => path?.doors?.some(d => d.id.startsWith('col'))); await w(600); await voll();   // eigener Titel: die Reihe von „Split“ schwankt bei TMDB
   const auf = async (art, ziel, f) => { await ev(a => { const n = SP.nodes.find(n => n.door?.id.startsWith(a)); SP.o.onLong(n); }, art); const ok = await wart(ziel) && (!f || await ev(f)); await ev(() => history.back()); await w(700); return ok && await ev(() => topDialog()?.id === 'spaceDlg' && path.trail.length === 1); };
   check('Merkmal öffnet seine Titel, zurück in den Pfad', await auf('kw', () => $('#studioDlg').open && $$('#stdGrid .card').length > 5, () => !$('#stdChips [data-std="follow"]') && !!$('#stdChips [data-std="suche"]')));
   check('Studio', await auf('co1', () => $('#studioDlg').open && $$('#stdGrid .card').length > 2, () => !!$('#stdChips [data-std="follow"]')));
