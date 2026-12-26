@@ -28,7 +28,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 272 | in Beta | ⏱ **B Tempo und kein Netz:** große Listen, Statistik, langes Benutzen; erst messen (127) | Messwerte vorher/nachher |
 | 273 | in Beta | ✏ **C Restliche Emojis** in Listen, Personen, Karten, Statistik (ohne ⚙, 🎲 bleibt) | Bild; danach Code nach Textabfragen durchsuchen |
 | 274 | in Beta | 📊 **D Zahlenbilder** im Sinn von „Hinter der Kamera“, z. B. Personen, Filmreihen | je 2 bis 3 Fassungen |
-| 275 | in Beta; Lasso, Dia, Puzzle warten auf Auswahl (`tools/entwuerfe`) | 🎭 **E Neue Genre-Animationen**, Entwürfe zur Auswahl | Bildfolgen |
+| 275 | in Beta; Lasso, Dia, Puzzle: ja, siehe 293 (`tools/entwuerfe`) | 🎭 **E Neue Genre-Animationen**, Entwürfe zur Auswahl | Bildfolgen |
 | 276 | erledigt, gab es schon (seit den Decks) | 📤 **F Decks und Kategorien als Datei weitergeben** (112) | Herkunft „von …“, nie überschreiben |
 | 277 | bereit, Beta-Lauf 3 | 🔎 **Was TMDB hergibt** (267): 1. für „Mehr“, 2. insgesamt: schon genutzt, noch frei. Je Punkt Idee in Klammern, vorgeschlagener Ort in der App oder neue Rubrik. Hübsch gestaltet für ihn, kein Artefakt nötig | Bildblatt, Quelle: Dokumentation |
 | 278 | in Beta | 🛋 **Raum einrichten (Housing), Schwerpunkt Dinge als Abkürzung:** Gegenstände führen in ihren Bereich, z. B. Würfel → 🎲, Einmachglas auf der Fensterbank → Gefühls-Haufen, Polaroids an der Wand → Erinnerungswand. Nicht alles einzeln: gesammelt in Spielzeugkiste oder auf dem Schreibtisch (kleines Glücksrad usw.). **Entscheidung:** Alles liegt in der Spielzeugkiste, Lieblingssachen lassen sich von dort auf den Schreibtisch stellen. **Technik (seine Idee):** Zimmer im 3D-Modell in leeren Raum und einzelne Möbelbilder zerlegen, feste Plätze, je Platz passend berechnet; Umschauen über weitere Kamerastandpunkte. **Festgelegt (26.12.2026):** Das 3D-Modell bleibt Werkstatt (`tools/raum3d`), die App bekommt nur fertige Bilder je Blickwinkel. Kein freies Umschauen und kein echtes 3D in der App: feste Bereiche antippen, kurze festgelegte Kamerafahrt, dann ein eigenes scharfes Bild dieses Bereichs. Möbel an festen Plätzen. Speicher im Blick behalten, Größe je Ding nennen. Unten im Raum ein **Inventar** zum Auswählen. Wenige Umbauten für den Anfang, z. B. Schrank gegen Wandregal | Erst Liste: Menüpunkt → Gegenstand → sinnvoll? |
@@ -39,10 +39,21 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 283 | auf dev, `tools/readme.js` | 🖼 **README-Bilder erneuern** | – |
 | 284 | in Beta | 🧵 **Staffel-Fäden nur bis zu deiner Staffel**, „Rest zeigen“ gegen Spoiler | Test |
 | 285 | nur gemerkt | 🏡 **Zweiter Ort neben dem Raum**, z. B. Garten oder Keller, kein ähnliches Zimmer. Noch ohne Idee, wozu | – |
-| 286 | „Frauen am Werk“ in Beta, Rest wartet auf Auswahl | ✓✗~ **Weitere Zeichen wie der Bechdel-Test:** Frauen am Werk (F-Rating: Regie, Drehbuch, Hauptrolle, aus TMDB ableitbar), Szene nach dem Abspann, wahre Geschichte, Neuverfilmung, Serie fertig erzählt | fehlt eine Angabe: „~“, nie „nein“ raten |
-| 287 | nur gemerkt, später | 🌐 **Sprachen als Zusatzpaket:** Texte aus index.html herauslösen, je Sprache eine eigene Datei, die erst bei Auswahl geladen und offline gemerkt wird; TMDB-Sprache mitschalten. Rund 2.800 Textstücke, 18.000 Wörter | gehört zu 229 (Aufteilen), Mehrzahl und Datumsformate beachten |
+| 286 | „Frauen am Werk“ in Beta, Rest siehe 290 | ✓✗~ **Weitere Zeichen wie der Bechdel-Test:** Frauen am Werk (F-Rating: Regie, Drehbuch, Hauptrolle, aus TMDB ableitbar), Szene nach dem Abspann, wahre Geschichte, Neuverfilmung, Serie fertig erzählt | fehlt eine Angabe: „~“, nie „nein“ raten |
+| 287 | gemerkt, vom Besitzer gewünscht (später) | 🌐 **Sprachen als Zusatzpaket:** Englisch zuerst (App ganz auf Englisch bedienbar), danach z. B. Russisch als Paket zum Nachladen. Texte aus index.html herauslösen, je Sprache eine eigene Datei, die erst bei Auswahl geladen und offline gemerkt wird; TMDB-Sprache mitschalten. Rund 2.800 Textstücke, 18.000 Wörter | gehört zu 229 (Aufteilen), Mehrzahl und Datumsformate beachten |
 | 288 | bereit | 📡 **Gemerkter Titel ohne Netz:** Titel-Fenster zeigt offline nur einen Hinweis, obwohl Poster, Jahr und Genres auf dem Handy liegen | – |
 | 289 | bereit | 🔍 **Suche ohne Treffer:** „Titel stehen darunter“ weglassen, wenn auch keine Titel gefunden wurden | – |
+| 290 | bereit, Beta-Lauf 4 | ✓ **Zeichen oben im Titel-Fenster** neben Bechdel und Frauen am Werk: Szene nach dem Abspann (gibt es keine Angabe: ausgegraut, lange drücken erklärt es), Serie fertig erzählt (kleine Info, auch abgesetzt/läuft), wahre Geschichte (nur zeigen, wenn es zutrifft, sonst unsichtbar) | TMDB-Stichwörter und Status. Fehlende Angabe heißt nicht „nein“ |
+| 291 | bereit, Beta-Lauf 4 | 🖼 **Lieblingsbild an der Wand im Raum** muss sichtbar bleiben, zuerst prüfen | Platz nicht von Pflanze oder Lampe verdeckt |
+| 292 | bereit, Beta-Lauf 4 | 🔔 **Glocke:** Beim Klingeln wackeln und kurz gelb werden | „weniger Bewegung“ beachten |
+| 293 | bereit, Beta-Lauf 4 | 🎭 **Lasso, Dia, Puzzle einbauen**, Puzzle vorher heller. Mehrere je Genre sind in Ordnung und wechseln sich ab | Entwürfe in `tools/entwuerfe` |
+| 294 | bereit, Beta-Lauf 4 | 🎬 **TMDB, Titel:** 1 FSK-Gründe, 2 Werbespruch, 6 gesprochene Sprachen, 17 Text zur Reihe | keine neue Abfrage |
+| 295 | bereit, Beta-Lauf 4 | 🔎 **TMDB, Stöbern:** 7 neu zum Leihen und Kaufen, 8 nur fertig erzählte Serien, 9 Herkunftsland-Filter | – |
+| 296 | bereit, Beta-Lauf 4 | 📺 **TMDB, Staffeln:** 12 Staffeln im Vergleich, 13 Text je Staffel zum Aufklappen, stört nicht | Spoiler |
+| 297 | bereit, Beta-Lauf 4 | 👤 **TMDB, Personen:** 15 Alter und Todestag, 16 andere Namen (Fenster und Suche) | nur lateinische Schrift |
+| 298 | bereit, Beta-Lauf 4 | 🆕 **10 Diese Woche neu, nur aus der Merkliste:** erst prüfen, was Glocke und „Neu & bald“ schon zeigen | nichts doppelt bauen |
+| 299 | wartet auf Antwort | 14 Regie je Folge · 18 echter Schriftzug · Bilder zur Reihe | Beispiele geschickt |
+| 300 | gemerkt | 19 Plakat ohne Schrift für Sammelkarten und Raum | – |
 | 270 | live 4.73 | 🧵 **Staffel-Fäden feiner:** dünner, gedämpft, weichen Gesichtern aus, Bedeutung der Dicke steht unten | `v487` |
 | 267 | nur notiert | 🔎 Auflisten, was TMDB für „Mehr“ im Titel-Fenster noch hergibt | Liste im Chat |
 | 249 | live 4.73 | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
