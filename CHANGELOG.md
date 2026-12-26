@@ -5,7 +5,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## v4.74 – Beta-Lauf 3 (in der Beta)
+## v4.74 – Buchreihen, Tarife und ein Raum zum Einrichten
+- **📋 Listen von Nutzern:** eigener Bereich mit Pfeil zum Auf- und Zuklappen, jede Liste ist als Knopf erkennbar.
 - **🛋 Raum aus der Nähe:** Das Regal zeigt auf Wunsch Filmhüllen der eigenen Lieblinge (4 und 5 Sterne) mit echten Postern, Antippen öffnet den Titel. Der Fernseher spielt Trailer aus der Merkliste.
 - Tarife: Netflix, WOW und Apple TV direkt beim Anbieter geprüft, laufende Angebote ergänzt. Der Steckbrief sagt, woher die Angaben stammen.
 - Titel-Fenster: Bewertungen in zwei Zeilen (oben 🍅, TMDB, IMDb und Metacritic, darunter Frauen am Werk, Bechdel, Abspann und Preise), Erklärzeile unter dem Trailer entfernt.
@@ -31,7 +32,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🎭 Drei neue Genre-Animationen:** Drama (jemand malt eine Sonne auf die beschlagene Scheibe), Familie (das Titelbild wird zum Papierflieger) und Animation (erst Bleistift, dann Farbe).
 - **👋 Leichterer Einstieg für Neue:** Willkommen ohne Scrollen, mit Weg zur Anleitung. Auf dem iPhone steht, was zuerst kommt.
 - **🔑 Schlüssel eintragen verzeiht mehr:** Mitkopiertes fällt weg, der große Knopf unten prüft direkt, und bei einem Fehler steht da, was hilft.
-- **Bei den ersten drei Titeln** erklärt eine Zeile Auge, Stern und Staffeln. ⓘ Symbole erklärt Reiter und Farbstreifen.
+- ⓘ Symbole erklärt Reiter und Farbstreifen.
 - **Behoben:** Auf dem Knopf „Abo-Tagebuch“ stand Programmtext, und langes Drücken brach auf Knöpfen mit gezeichneten Zeichen ab.
 - **♀ Frauen am Werk:** Neben den Bewertungen zeigen drei Punkte, ob Regie, Drehbuch und Hauptrolle von einer Frau kommen. Voll heißt ja, Ring heißt nein, gestrichelt heißt nicht eingetragen. Antippen nennt die Namen. Abschaltbar in ⚙ beim Titel-Fenster.
 - **🏙 Lebenswerk:** Im Personen-Fenster stehen alle Titel als Häuserzeile nach Jahren, in Farben für Genres oder Rollen. Was du gesehen hast, leuchtet.

@@ -1085,6 +1085,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .ulz .ulo { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 4px 8px 8px; } .ulz .ulo > span:last-child { min-width: 0; } .ulz b, .ulz small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; } .ulz small { color: var(--muted); font-weight: 400; margin-top: 2px; }
   .ulp { display: flex; flex: none; width: 92px; height: 66px; } .ulp img, .ulp i { width: 44px; height: 66px; object-fit: cover; border-radius: 6px; margin-right: -20px; box-shadow: 0 0 0 2px var(--card); background: var(--line); display: grid; place-items: center; font-style: normal; } .ulz .uls { flex: none; font-size: 20px; color: #ffd34d; padding: 14px; }
   .ftl { display: grid; gap: 6px; } .ftl button { text-align: left; padding: 8px 10px; min-width: 0; } .ftl b, .ftl small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ftl small { color: var(--muted); font-weight: 400; } .ftl button.on small { color: inherit; opacity: .8; }
+  .ulsec { border-top: 1px solid var(--line); margin: 16px -10px 0; padding: 10px; background: color-mix(in srgb, var(--accent) 6%, transparent); border-radius: 0 0 12px 12px; } .ulk { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 52px; padding: 7px 12px; text-align: left; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } .ulk > .zi { width: 21px; height: 21px; margin: 0; color: var(--accent); flex: none; } .ulk span, .ftl button > span { flex: 1; min-width: 0; } .ulk b, .ulk small { display: block; } .ulk small { color: var(--muted); font-weight: 400; font-size: 13px; }
+  .ulp { flex: none; width: 9px; height: 9px; margin: 0 4px; border: solid var(--accent); border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); transition: transform .2s; pointer-events: none; } [aria-expanded="true"] > .ulp { transform: rotate(135deg) translate(-2px, 2px); } .ftl .on > .ulp { border-color: currentColor; transform: rotate(135deg) translate(-2px, 2px); }
+  .ftl { margin-top: 8px; } .ftl button { display: flex; align-items: center; gap: 10px; min-height: 48px; background: var(--card); }
   .ftres { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); scroll-margin-top: 60px; } .ftb .btnrow { margin-top: 8px; }
   .keyfehlt { display: none; } .nokey .keyfehlt { display: inline; margin-left: 6px; padding: 2px 9px; border-radius: 99px; background: #ff5d5d; color: #1a0505; font-size: 12px; font-weight: 700; } .nokey #secKey { border: 2px solid #ff5d5d; } #secKey { scroll-margin-top: 62px; }
   .nokey #btnSettings { position: relative; border-color: #ff5d5d; box-shadow: 0 0 0 2px #ff5d5d; animation: nokp 1.1s ease-out 1s 3; } .nokey #btnSettings::after { content: "!"; position: absolute; top: -6px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: #ff5d5d; color: #1a0505; font: 800 13px/18px system-ui; text-align: center; } @keyframes nokp { 0% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 2px #ff5d5d99; } 100% { box-shadow: 0 0 0 2px #ff5d5d, 0 0 0 16px #ff5d5d00; } } .rm.nokey #btnSettings { animation: none; }
@@ -13124,7 +13127,7 @@ function ftInner(k) {
   return `<div class="help" data-ii="sum" data-ex="detail">Merkmale antippen, unten erscheinen Titel, die sie auch haben. Lange drücken merkt ein Merkmal mit ★. Nutzer tragen sie ein, es kann also etwas fehlen.</div>
     ${c.kw ? ftSec("h", "Handlung &amp; Themen", g.h, 7) + ftSec("w", "Gut zu wissen", g.w, 8, ` <span class="note">nur Eingetragenes, ohne Gewähr</span>`) + ftSec("m", "Stimmung", g.m, 5) + ftSec("k", "Machart", g.k, 5) : `<div class="note">TMDB lädt …</div>`}${c.wd ? wd : `<div class="note">Wikidata lädt …</div>`}
     ${leer ? `<div class="help">${c.err ? "Gerade nicht erreichbar, bitte später nochmal aufklappen." : "Für diesen Titel hat noch niemand Merkmale eingetragen."}</div>` : c.ekw || c.ewd ? `<div class="note">${c.ekw ? "TMDB" : "Wikidata"} war gerade nicht erreichbar.</div>` : ""}
-    <div class="ftg"><h4>Listen von Nutzern${c.li?.length ? ` <span class="note">lange drücken = merken ★</span>` : ""}</h4>${c.li ? c.li.length ? `<div class="ftl">${c.li.map(x => `<button data-ftli="${x.id}" class="${s.li === x.id ? "on" : ""}${ulHat(x.id) ? " stn" : ""}"><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></button>`).join("")}</div>` : `<div class="note">Keine passende Themenliste gefunden, nur Sammlungen wie „Gesehen“.</div>` : `<button class="small" data-ftlists>${zi("liste")} In welchen Listen steht der Titel?</button>`}</div>
+    <div class="ftg ulsec"><button class="ulk" data-ftlists aria-expanded="${!!c.li && !s.liZu}">${zi("liste")}<span><b>Listen von Nutzern${c.li?.length ? ` (${c.li.length})` : ""}</b><small>${c.li && !s.liZu ? c.li.length ? "Antippen zeigt die Titel, lange drücken merkt ★" : "Keine Themenliste gefunden, nur Sammlungen wie „Gesehen“" : "In welchen Listen steht dieser Titel?"}</small></span><i class="ulp"></i></button>${c.li?.length && !s.liZu ? `<div class="ftl">${c.li.map(x => `<button data-ftli="${x.id}" aria-pressed="${s.li === x.id}" class="${s.li === x.id ? "on" : ""}${ulHat(x.id) ? " stn" : ""}"><span><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></span><i class="ulp"></i></button>`).join("")}</div>` : ""}</div>
     <div class="ftg"><h4>Mehr nachlesen</h4><div class="links ftx">${imdb ? `<a href="https://www.imdb.com/title/${esc(imdb)}/keywords/" target="_blank" rel="noopener">IMDb-Stichwörter</a><a href="https://www.imdb.com/title/${esc(imdb)}/parentalguide/" target="_blank" rel="noopener">IMDb-Leitfaden für Eltern</a>` : ""}${dddLink(k)}</div><p class="note ltip">Dort steht nichts? Dann hat noch niemand etwas eingetragen. Vorkommen kann trotzdem etwas.</p></div>
     ${s.sel.length || s.li ? `<div class="ftres"><div class="ftb"><b>${s.li ? zi("liste") + " " + esc(c.li?.find(x => x.id === s.li)?.name || "Liste") : s.sel.map(x => esc(mstOhne(x.n))).join(s.and ? " + " : " oder ")}</b><div class="btnrow">${s.sel.length > 1 ? `<button class="small" data-ftand>${s.and ? "Alles davon" : "Eins davon"} ⇄</button>` : ""}<button class="small${s.mine ? " on" : ""}" data-ftmine aria-pressed="${s.mine}">Auf meinen Diensten</button>${stoe ? `<button class="small" data-ftex>${zi("stoeb")} In Stöbern</button>` : ""}<button class="small" data-ftx>✕ Leeren</button></div></div><div class="help" id="ftSt">${esc(s.st)}</div><div class="grid mini" id="ftRes">${s.res}</div>${s.next ? `<button class="small" data-ftnext style="width:100%;margin-top:8px">Mehr zeigen</button>` : ""}</div>` : ""}`;
 }
@@ -13173,7 +13176,8 @@ $("#detail").addEventListener("click", e => {
   if (x.ftc) { buzz(6); const i = s.sel.findIndex(y => y.key === x.ftc); if (i >= 0) s.sel.splice(i, 1); else s.sel.push({ key: x.ftc, n: x.n }); const erste = i < 0 && s.sel.length === 1, p = los(); if (erste) ftHin(p); }
   else if (x.ftmore) { s.more[x.ftmore] = true; ftPaint(); }
   else if (x.ftand != null) { s.and = !s.and; ftSearch(); } else if (x.ftmine != null) { s.mine = !s.mine; ftSearch(); } else if (x.ftnext != null) { b.disabled = true; ftSearch(false); } else if (x.ftx != null) { s.sel = []; los(); }
-  else if (x.ftlists != null) { b.disabled = true; const end = ringBtn(b), k = s.k; ftLists(k).then(() => { if (FT.k === k) ftPaint(); }).catch(er => toast(errorText(er))).finally(() => { end(); b.disabled = false; }); }
+  else if (x.ftlists != null && ftCache.get(s.k)?.li) { s.liZu = !s.liZu; ftPaint(); }
+  else if (x.ftlists != null) { s.liZu = false; b.disabled = true; const end = ringBtn(b), k = s.k; ftLists(k).then(() => { if (FT.k === k) ftPaint(); }).catch(er => toast(errorText(er))).finally(() => { end(); b.disabled = false; }); }
   else if (x.ftli) { s.sel = []; s.li = Number(x.ftli); ftHin(ftSearch()); }
   else if (x.ftex != null) { EX.kw = s.sel.filter(y => y.key[0] === "t").map(y => ({ id: Number(y.key.slice(1)), name: y.n })); EX.topics = s.sel.filter(y => y.key[0] === "P").map(y => ({ q: y.key.slice(4), name: y.n, en: "", n: 0 })); exSave(); openExplore(); exStart(); }
 });
@@ -19357,32 +19361,21 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": [
-    "Raum aus der Nähe: Im Regal können Filmhüllen deiner Lieblinge stehen, der Fernseher spielt Trailer aus deiner Merkliste",
-    "Titel-Fenster aufgeräumt: 🍅, TMDB und IMDb stehen in einer Zeile, alles andere darunter. Mehr als zwei Zeilen werden es nicht","📚 Buchreihen und Mangas: Cover aller Bände zum Durchwischen, antippen macht sie groß",
-           "💶 Tarife je Streamingdienst: im Abo-Check oder Dienst in der Leiste lange drücken",
-           "🛋 Raum: auch an Regal und Fernseher heranfahren",
-           "🔎 Entdecken: nach Herkunftsland filtern, nur fertig erzählte Serien (beides unter ★). Kino: neu zum Leihen und Kaufen",
-           "📺 Staffeln im Vergleich mit Text zum Aufklappen, Regie und Drehbuch je Folge, bei Personen Alter und andere Namen",
-           "✒ Titel-Fenster: echter Schriftzug, Werbespruch und die Gründe für die FSK (antippen)",
-           "🎬 Neue Genre-Animationen: Lasso (Western), Dia-Abend (Doku) und Puzzle (Mystery)",
-           "🎞 Oben beim Film: Zeichen für eine Szene nach dem Abspann und für wahre Geschichten",
-           "📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei. Im Optimierer holt + jeden Dienst dazu",
-           "🔔 Die Glocke wird beim Klingeln gelb, das Lieblingsbild im Raum verschwindet nicht mehr hinter der Pflanze",
-           "🧸 Raum: Spielzeugkiste mit 24 Dingen, jedes führt in seinen Bereich. Lieblinge kommen auf Fensterbank, Rechner oder Schreibtisch",
-           "📺 Großer Fernseher und Wandregal zum Tauschen, Glas mit deinen Titelbildern, Polaroids über dem Fenster. Der Knopf unten rechts fährt näher heran",
-           "🎭 Drei neue Genre-Animationen: Drama, Familie und Animation. Ansehen in ⚙ → 🎨 Aussehen",
-           "👋 Leichterer Einstieg für Neue: Willkommen ohne Scrollen, Schlüssel eintragen verzeiht mehr, eine Zeile erklärt Auge und Stern",
-           "Behoben: Auf dem Knopf „Abo-Tagebuch“ stand Programmtext",
-           "♀ Frauen am Werk: drei Punkte bei jedem Film für Regie, Drehbuch und Hauptrolle. Antippen nennt die Namen",
-           "👆 Langes Drücken klappt wieder auf allen Knöpfen mit gezeichneten Zeichen",
-           "🏙 Lebenswerk im Personen-Fenster: alle Titel als Häuserzeile nach Jahren. Was du gesehen hast, leuchtet",
-           "📚 Filmreihe als Tafel: Bewertung, Länge, Kosten und Einnahmen aller Teile, dazu wie viele Stunden noch fehlen. Umschaltbar auf Bergtour",
-           "🖼 Bilder zur ganzen Filmreihe: im Reiter Reihe und zur Auswahl für Sammelkarten und Polaroids",
-           "📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
-           "✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
-           "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu",
-           "⚡ Posterwand sortiert auch mit vielen Titeln fast sofort, Filmfäden öffnen ab dem zweiten Mal ohne Warten. Ohne Netz sagt die App, was trotzdem geht"],
+  "4.74": ["📚 Buchreihen und Mangas: Cover aller Bände zum Durchwischen, antippen macht sie groß. Titel → Inhalt",
+           "💶 Tarife je Streamingdienst: Preise, Bildqualität, Downloads und Angebote. Im Abo-Check oder Dienst in der Leiste lange drücken",
+           "📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei",
+           "✒ Titel-Fenster: echter Schriftzug, Werbespruch, Gründe für die FSK, Zeichen für eine Szene nach dem Abspann. Bewertungen in höchstens zwei Zeilen",
+           "♀ Frauen am Werk: drei Punkte bei jedem Film für Regie, Drehbuch und Hauptrolle",
+           "🛋 Raum: Spielzeugkiste mit 24 Dingen, großer Fernseher und Wandregal zum Tauschen, Einmachglas und Polaroids",
+           "🔍 Raum aus der Nähe: im Regal Filmhüllen deiner Lieblinge, im Fernseher Trailer aus deiner Merkliste",
+           "🎬 Sechs neue Genre-Animationen: Drama, Familie, Animation, Western, Doku und Mystery",
+           "📺 Staffeln im Vergleich, Regie und Drehbuch je Folge. Angefangene Serien: Staffel-Fäden verraten nichts mehr",
+           "🏙 Lebenswerk bei Personen: alle Titel als Häuserzeile, Gesehenes leuchtet. Filmreihen als Tafel oder Bergtour",
+           "🔎 Entdecken: Herkunftsland und nur fertig erzählte Serien (unter ★). Kino: neu zum Leihen und Kaufen",
+           "📋 Listen von Nutzern (Titel → Inhalt) sind jetzt gut zu finden und klappen auf",
+           "📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht fühlen sich verschieden an",
+           "⚡ Schneller bei vielen Titeln, und ohne Netz zeigt ein gemerkter Titel, was auf dem Handy liegt",
+           "Behoben: Programmtext auf „Abo-Tagebuch“, langes Drücken auf gezeichneten Zeichen, Lieblingsbild im Raum"],
   "4.73": ["🗺 Schatzkarte bei Abenteuerfilmen: Der Weg führt um den Wald und durch eine Höhle zum X · gezeichnete Zeichen statt Emojis in Fenstern und Menüs", "🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🧵 Staffel-Fäden: Wer kommt und geht in langen Serien? Unter „Wann dabei?“ und Filmfäden → Beispiele", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
            "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
@@ -20717,7 +20710,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "26.12.2026", hours: 86 };
+const DEV_TIME = { from: "18.12.2026", to: "26.12.2026", hours: 91 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {

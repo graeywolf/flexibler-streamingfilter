@@ -8,3 +8,4 @@
 | 25.12.2026, ca. 20:20 Uhr | **ca. 78 Std.** (geschätzt, 75 bis 82) | bis v4.70 live, dazu die drei Vorstellungsvideos |
 | 25.12.2026, ca. 23:15 Uhr | **ca. 80 Std.** (geschätzt, 77 bis 84) | bis v4.72 live |
 | 26.12.2026, ca. 12:10 Uhr | **ca. 86 Std.** (geschätzt, 82 bis 90) | bis v4.73 |
+| 26.12.2026, ca. 19:00 Uhr | **ca. 91 Std.** (geschätzt, 87 bis 96) | bis v4.74 live |
