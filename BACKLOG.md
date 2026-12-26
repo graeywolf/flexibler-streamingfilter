@@ -60,7 +60,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 304 | live 4.74 | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
 | 309 | live 4.74 | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
 | 310 | bereit | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
-| 311 | Idee | 👻 **Horror: zweite Animation** neben „Dreimal Licht“ | Wunsch aus Lauf 4. Erst Entwürfe zeigen. Übrige Animationen: Rückfrage gestellt, ob angekreuzt „gut“ oder „überarbeiten“ heißt |
+| 311 | bereit | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Wahl aus Lauf 4, alle übrigen bleiben. Bei Horror eine andere Variante. Je zwei bis drei Entwürfe als Bildfolge zeigen, erst dann einbauen |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 313 | Notiz | 📖 **Eigener Bücher-Bereich:** Bücher suchen und merken | nur notiert, nicht bauen. Quelle wäre Open Library (kennt Titel, Autor, Cover) |
 | 314 | Notiz | 📚 **Bücherecke im Raum:** Lieblingsbücher hinstellen, wahlweise mit Rücken oder Vorderseite (Cover) | nur notiert. Gleiche Technik wie die Filmhüllen (309) |
