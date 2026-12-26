@@ -5,7 +5,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## In Arbeit (4.75)
+## v4.75 – Kartenpackungen als Editionen, Leseecke, Bücher und Mate
 - Kartenpackungen als Editionen: Bild ohne Schrift, Schriftzug und Genre-Druck (Krimi, Western, Horror, Fantasy, Komödie, Thriller, Drama, Romantik, Science-Fiction, Action, Familie, Doku, Geschichte), gemischte Packungen als Plakatwand. Holo-Folie nur, wenn eine Holo-Karte drin ist, und dann bei etwa jeder vierten.
 - Maskottchen-Packung mit neun Platzhalterkarten, verdient durch Zeit im Raum. Kartenstapel auf dem Teppich führt zur Sammlung.
 - Kartenpäckchen: gezeichnete Metallfolie in vier Farben mit Schweißnähten, Knittern und wanderndem Glanz. Der Streifen biegt sich beim Aufreißen, die Karten steigen oben heraus. Neue Kartenrückseite und Lichtstreif beim Umdrehen.

@@ -3098,7 +3098,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.74";
+const VERSION = "4.75";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -5176,7 +5176,7 @@ async function titleImages(type, id) {
   // ohne Schrift = meist echte Szenenbilder; mit Schrift = oft dasselbe Motiv pro Sprache → davon nur eins (deutsch bevorzugt)
   const plain = all.filter(i => !i.iso_639_1), txt = all.filter(i => i.iso_639_1).sort((a, b) => (b.iso_639_1 === "de") - (a.iso_639_1 === "de"));
   const scenes = [...plain, ...txt.slice(0, 1)];
-  const res = { backdrops: all.slice(0, 80).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 80).map(i => i.file_path), posters: (r.posters || []).slice(0, 40).map(i => i.file_path), pleer: (r.posters || []).find(i => !i.iso_639_1)?.file_path, logos: (r.logos || []).filter(i => /\.png$/.test(i.file_path) && i.aspect_ratio > .8).map(i => [i.file_path, i.iso_639_1 || ""]) };
+  const res = { backdrops: all.slice(0, 80).map(i => i.file_path), scenes: (scenes.length ? scenes : all).slice(0, 80).map(i => i.file_path), posters: (r.posters || []).slice(0, 40).map(i => i.file_path), pleer: (r.posters || []).filter(i => !i.iso_639_1).slice(0, 4).map(i => i.file_path), logos: (r.logos || []).filter(i => /\.png$/.test(i.file_path) && i.aspect_ratio > .8).map(i => [i.file_path, i.iso_639_1 || ""]) };
   imagesCache.set(k, res);
   return res;
 }
@@ -16840,11 +16840,12 @@ function packBar() {
 }
 // Das markanteste Genre bestimmt die Packung. TMDB sortiert nicht nach Wichtigkeit, darum zählt ein Gewicht, der Platz in der Liste nur ein wenig
 const PK_GEW = { 27: ["horror", 10], 37: ["western", 10], 99: ["doku", 10], 10762: ["familie", 9], 10752: ["geschichte", 9], 10768: ["geschichte", 9], 14: ["fantasy", 8], 878: ["scifi", 8], 10765: ["sf", 8], 80: ["krimi", 6], 10749: ["romantik", 6], 36: ["geschichte", 6], 53: ["thriller", 5], 10751: ["familie", 5], 35: ["komoedie", 5], 28: ["action", 4], 10759: ["action", 4], 9648: ["thriller", 3], 12: ["action", 2], 18: ["drama", 1], 10766: ["drama", 1], 10402: ["drama", 1] };
-const PK_ZWEI = { horror: ["blut", "haende"], fantasy: ["drache", "wald"], komoedie: ["knall", "popcorn"] };   // zwei Fassungen, je Titel immer dieselbe
+const PK_ZWEI = { horror: ["blut", "haende"], komoedie: ["knall", "popcorn"] };   // zwei Fassungen, je Titel immer dieselbe. Fantasy: Drache nur, wenn im Titel welche vorkommen, sonst Zauberwald
 function pkGenre(d) {
   const g = (d.genres || []).map(x => x.id); let b = "kino", max = 0; if (g.includes(16) && g.includes(10751)) return "familie";
   g.forEach((id, i) => { const x = PK_GEW[id]; if (x && x[1] - i > max || x && b === "kino") { b = x[0]; max = x[1] - i; } });
   if (b === "sf") { const w = (d.keywords?.results || d.keywords?.keywords || []).map(x => x.name), z = r => w.filter(x => r.test(x)).length; b = z(/magic|dragon|witch|wizard|fantasy|sword|myth|medieval|kingdom|vampire|werewol|supernatural|demon|fairy|elves|angel/i) > z(/space|future|robot|alien|android|dystop|scien|time travel|artificial|cyber|apocalyp|parallel|superhero|technolog/i) ? "fantasy" : "scifi"; }
+  if (b === "fantasy") return (d.keywords?.results || d.keywords?.keywords || []).some(x => /dragon/i.test(x.name)) ? "drache" : "wald";
   return PK_ZWEI[b] ? PK_ZWEI[b][d.id % 2] : b;
 }
 const pkBildLad = (u, cors) => new Promise(r => { if (!u) { r(null); return; } const i = new Image(); if (cors) i.crossOrigin = "anonymous"; i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
@@ -16853,11 +16854,15 @@ function pkLogoHell(i) {   // dunkle Schriftzüge werden weiß, sonst sieht man 
   try { const s = document.createElement("canvas"), x = s.getContext("2d"); s.width = 60; s.height = 30; x.drawImage(i, 0, 0, 60, 30); const a = x.getImageData(0, 0, 60, 30).data; let n = 0, h = 0; for (let j = 0; j < a.length; j += 4) if (a[j + 3] > 90) { n++; h += Math.max(a[j], a[j + 1], a[j + 2]); } if (n && h / n < 95) { c.globalCompositeOperation = "source-in"; c.fillStyle = "#fff"; c.fillRect(0, 0, v.width, v.height); } } catch {}
   return v;
 }
+function pkVoll(i) {   // wie viel im oberen Teil des Plakats zu sehen ist (Unterschiede zwischen Nachbarpunkten), leere Himmel und weiße Flächen liegen unter 7
+  try { const v = document.createElement("canvas"), c = v.getContext("2d"); v.width = 24; v.height = 36; c.drawImage(i, 0, 0, 24, 36); const a = c.getImageData(0, 0, 24, 24).data; let n = 0; for (let j = 0; j < a.length - 96; j += 4) for (const k of [4, 96]) n += (Math.abs(a[j] - a[j + k]) + Math.abs(a[j + 1] - a[j + k + 1]) + Math.abs(a[j + 2] - a[j + k + 2])) / 3; return n / 1104; } catch { return 99; }
+}
 async function pkQuelle(p) {
   if (p.pet) return { art: "pet", k: "pet", imgs: await Promise.all(["klappe", "katze", "drache", "hai", "axolotl"].map(x => pkBildLad(`${BILD}raum/${x}.webp`))) };
   if (!p.k) { const po = [...new Set(p.map(c => c.e.po).filter(Boolean))].slice(0, 5), l = (await Promise.all(po.map(x => pkBildLad(IMG + "w342" + x)))).filter(Boolean); return l.length ? { art: "wand", k: po.join(), imgs: l } : null; }
-  const [t, id] = p.k.split(":"), [d, im] = await Promise.all([tmdb(`/${t}/${id}`, { language: LANG, append_to_response: "keywords" }), titleImages(t, id)]), frei = im.pleer || im.scenes[0], [img, lg] = await Promise.all([pkBildLad((frei || d.poster_path) && IMG + "w780" + (frei || d.poster_path)), pkBildLad(frei && logoWahl(im) && IMG + "w500" + logoWahl(im), true)]);
-  return img ? { art: pkGenre(d), k: p.k, tv: t === "tv", t: d.title || d.name || p[0].e.t, img, logo: pkLogoHell(lg), voll: !frei } : null;
+  const [t, id] = p.k.split(":"), [d, im] = await Promise.all([tmdb(`/${t}/${id}`, { language: LANG, append_to_response: "keywords" }), titleImages(t, id)]), leer = im.pleer.length ? im.pleer : im.scenes.slice(0, 1), frei = !!leer.length, lg = pkBildLad(frei && logoWahl(im) && IMG + "w500" + logoWahl(im), true); let img = null, best = -1;
+  for (const x of frei ? leer : [d.poster_path]) { const b = x && await pkBildLad(IMG + "w780" + x, true); if (!b) continue; const m = pkVoll(b); if (m > best) { best = m; img = b; } if (m > 7) break; }
+  return img ? { art: pkGenre(d), k: p.k, tv: t === "tv", t: d.title || d.name || p[0].e.t, img, logo: pkLogoHell(await lg), voll: !frei } : null;
 }
 // Druck fertig machen. Ohne Netz oder nach 4 Sekunden kommt die neutrale Packung mit der Filmrolle
 const PK_HINT = { drache: 0, drama: 0, kino: 0, pet: 0, wald: 1, scifi: 1, wand: 1, doku: 1, familie: 3, action: 3, haende: 3, thriller: 2 };
@@ -21217,7 +21222,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "26.12.2026", hours: 91 };
+const DEV_TIME = { from: "18.12.2026", to: "26.12.2026", hours: 94 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {

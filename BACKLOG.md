@@ -73,7 +73,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 322 | bereit, Nachtlauf | 🔋 **Dauertest:** wird die App nach 30 Minuten langsamer, läuft im Hintergrund etwas weiter? | Messwerte |
 | 321 | bereit, Nachtlauf | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
 | 320 | bereit, Nachtlauf | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
-| 319 | offen | 🍾 **Ende der Mate-Saison** ist geschätzt (Ende Februar, Ende September). Besitzer lässt woanders suchen, danach `MATE_ZEIT`, `MATE_HILF`, `mateTage` anpassen | belegtes Datum |
+| 319 | erledigt | 🍾 **Ende der Mate-Saison** bleibt geschätzt (Ende Februar, Ende September). Eine ausführliche Suche fand kein belegtes Datum, passt aber zu den Zeiten. In der App steht „geschätzt“. Der Besitzer kann den Hersteller fragen | belegtes Datum, falls je eins auftaucht |
 | 318 | gebaut, geht mit 4.75 live | 📦 **Kisten als Ordner** für Bücher, unterstes Fach für Mangas und Comics, 🔔 Mate-Saison, Kosten und Vorrat | `tests/v490le.test.js` |
 | 317 | gebaut, geht mit 4.75 live | 🍾 **Mate-Zähler** am Kasten im Raum (Monat und Jahr) und 👣 **Verbindungsleute streichen** bei „Wie viele Schritte“ | `tests/v490le.test.js`, `tests/v476.test.js` |
 | 316 | gebaut, geht mit 4.75 live | 🍾 **Mate im Raum:** Flasche in der Leseecke, leere am Teppich, gemischter Kasten mit Zimmerlicht und Schatten. Sorte nach Jahreszeit oder fest, Begleiter schimpft über den Hai. Etiketten eigene Zeichnung ohne Markennamen | `tests/v490le.test.js` |
