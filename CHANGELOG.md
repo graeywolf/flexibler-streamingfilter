@@ -11,6 +11,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - Fenster, die hinter einem anderen noch offen lagen (z. B. Universum → Titel daraus → wieder Universum), öffneten sich unsichtbar. Behoben für alle Fenster.
 - Frauen am Werk: Die Erklärung zeigt die drei Punkte untereinander mit Beschriftung und Namen statt eines Fließtexts.
 - Kartenrückseite: „Bekannt für“ führt mit einem Tipp zum Titel, davor ✓ (gesehen) oder ★ (gemerkt). „Aktiv seit“ nimmt das Jahr des ersten eigenen Auftritts, nicht den Start der Serie.
+- Mehrere auswählen überall (Entdecken, Trends, Personen, Fenster): lange drücken → „Mehrere auswählen“, weitere antippen. Unten oder mit erneutem langem Drücken alle merken, als gesehen eintragen, bewerten oder in eine Liste legen, mit ↶. Das Bewerten und das zweite lange Drücken gibt es auch in Merkliste und Gesehen.
+- Personen-Fenster: Beim Zurückkommen aus einem Titel bleiben „alle Titel“, Sortierung und Karriere-Kurve erhalten.
 - Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
 - Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.
 

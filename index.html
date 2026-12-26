@@ -1605,7 +1605,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #petkDlg { width: fit-content; max-width: none; margin: auto; border: 0; padding: 0; background: none; overflow: visible; } #petkDlg::backdrop { background: #070810d9; }
   /* v4.76 Erklärung als Schaubild in der Sprechblase */
   .fawb { min-width: 218px; font-size: 14px; line-height: 1.35; } .fawb p { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; } .fawb p .zi { width: 17px; height: 17px; color: var(--accent); } .fawb p span { margin-left: auto; padding-left: 12px; color: var(--muted); font-size: 13px; } .fawb > div { display: grid; grid-template-columns: 12px 76px 1fr; align-items: baseline; gap: 9px; padding: 3px 0; } .fawb i { width: 12px; height: 12px; align-self: start; margin-top: 3px; border-radius: 50%; box-sizing: border-box; border: 2px solid #7d8597; } .fawb .ja i { background: #5bd28a; border-color: #5bd28a; } .fawb .offen i { border-style: dashed; } .fawb > div b { font-weight: 600; } .fawb > div:not(.ja) b, .fawb > div:not(.ja) span { color: #b3b9c5; font-weight: 400; } .fawb small { display: block; margin-top: 7px; font-size: 12px; color: #b3b9c5; } #toast.b-suess .fawb :is(b, span, small, .zi) { color: inherit !important; }
-  .cl button.ckf, .cl .ckf { display: block; min-height: 0; padding: 0 12px 11px 0; text-align: left; line-height: 1.35; } .cl button.ckf:active { color: var(--accent); }
+  .cl button.ckf, .cl .ckf { display: block; min-height: 0; padding: 0 12px 0 0; text-align: left; line-height: 1.35; } .cl button.ckf:active { color: var(--accent); }
+  /* v4.76 Mehrere auswählen, überall */
+  .card.msa { outline: 3px solid var(--accent); outline-offset: -1px; } .card.msa .poster { position: relative; } .card.msa .poster::after { content: "✓"; position: absolute; inset: auto; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #06121f; font: 700 26px/44px system-ui; text-align: center; opacity: 1; } #selBar.ma button { padding-inline: 8px; } @media (max-width: 385px) { #selBar.ma [data-ma="merk"] .zi, #selBar.ma [data-ma="mehr"] .zi { display: none; } } .mast { display: flex; } #tileMenu .mast button { flex: 1; padding: 8px 0; border: 0; background: none; color: var(--star); font-size: 22px; line-height: 1; text-align: center; } .mastn { padding: 0 4px 4px; color: var(--muted); } dialog:has(> #selBar) .dlg { padding-bottom: 90px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -3513,10 +3515,11 @@ function trailShowing(e) {
   return true;
 }
 // Beim Weiterklicken Scrollstelle und Aufgeklapptes merken, beim Zurück dort weitermachen
+const PERS_W = new Map();   // je Person: alle Titel oder nur meine Dienste, Sortierung, Karriere-Kurve. Gilt beim Zurückkommen
 function trailKeep() {
   const e = trail[trail.length - 1]; if (!e || !document.getElementById(e.d)?.open) return;
   if (e.d === "detail" && "t:" + detailKey === e.k) e.sc = { y: $("#detailBody").scrollTop, o: $$("#detailBody details[open][id]").map(x => x.id), r: !!$("#recBox")?.innerHTML, c: !!$("#collBox")?.innerHTML, t: $("#dTabs .an")?.dataset.dtab };
-  else if (e.d === "credDlg" && trailCred === e.k) e.sc = { y: $("#credBody").scrollTop };
+  else if (e.d === "credDlg" && trailCred === e.k) { e.sc = { y: $("#credBody").scrollTop }; const s = personState; if (s?.p && e.k === "p:" + s.p.id) PERS_W.set(s.p.id, { all: s.all, sort: s.sort, career: s.career }); }
 }
 function trailRest(e) {
   const z = e.sc; if (z?.t && e.d === "detail") { dTabAn = { k: e.k.slice(2), t: z.t }; dTabs(); } if (!z || !(z.y > 60)) return; const det = e.d === "detail", box = () => $(det ? "#detailBody" : "#credBody"), t0 = Date.now(); let auf = !det, stop = false; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, aus, { once: true, capture: true }));
@@ -3651,6 +3654,7 @@ addEventListener("popstate", e => {
   if (!dlgEntry) {
     const n = e.state?.sfNav;
     if (!n || openDialogs().length) return;
+    if (MA.an) { maAus(); return; }
     if (state.tools && msel.size) { mselAus(); return; }   // Auswahl läuft: nur sie beenden
     navRestoring = true;
     state.view = n.view; state.more = n.more; state.studio = n.studio || null; state.pcards = !!n.pcards; state.proom = !!n.proom;
@@ -3661,6 +3665,7 @@ addEventListener("popstate", e => {
   dlgEntry = false;
   trailClose();
   const d = topDialog(); if (!d) return;
+  if (MA.an && MA.wo === d) { maAus(); ensureDlgEntry(); return; }   // erst nur die Auswahl beenden
   if (d.id === "credDlg" && credBack(true)) { ensureDlgEntry(); return; }
   if (d.id === "gallery" && Z.on) { zoomClose(); ensureDlgEntry(); return; }
   if (d.id === "gallery" && gal.txt && $("#gGrid").hidden) { galGrid(true); ensureDlgEntry(); return; }
@@ -6952,11 +6957,64 @@ document.addEventListener("click", e => {
   if (l) { let id = l.dataset.msl; if (id === "+") { const x = newListPrompt(); if (!x) return; id = x.id; } mselDo("list", id); return; }
   if (b.dataset.ms === "x") mselAus(); else if (b.dataset.ms === "list") $("#selLst").hidden = !$("#selLst").hidden; else mselDo(b.dataset.ms);
 });
-$("#grid").addEventListener("click", e => { if (!state.tools || !["watch", "seen"].includes(state.view)) return; const c = e.target.closest("#grid > .card"); if (!c || e.target.closest(".tq, .stars")) return; e.stopPropagation(); e.preventDefault(); const k = keyOf(c.dataset.type, c.dataset.id); msel.has(k) ? msel.delete(k) : msel.add(k); buzz(6); if (msel.size) mselBar(); else mselAus(); }, true);
+$("#grid").addEventListener("click", e => { if (!state.tools || !["watch", "seen"].includes(state.view)) return; const c = e.target.closest("#grid > .card"); if (!c || e.target.closest(".tq, .stars")) return; e.stopPropagation(); e.preventDefault(); if (pressFired) { pressFired = false; return; } const k = keyOf(c.dataset.type, c.dataset.id); msel.has(k) ? msel.delete(k) : msel.add(k); buzz(6); if (msel.size) mselBar(); else mselAus(); }, true);
 // Die Auswahl hat einen eigenen Verlaufseintrag: Zurück beendet nur sie. Endet sie anders, kommt er wieder weg
-function selWeg(n = 0) { if (state.tools || !history.state?.sfSel && !dlgEntry && !ignorePop) return; if (history.state?.sfSel && !dlgEntry && !ignorePop) popWeg(); else if (n < 25) setTimeout(selWeg, 60, n + 1); }
-function mselAn(k) { state.tools = true; if (!history.state?.sfSel) try { history.pushState({ sfNav: navCur, sfSel: 1 }, ""); } catch {} msel.clear(); tqBack.clear(); if (k) msel.add(k); applyLs(); mselBar(); toast("☑ Weitere Titel antippen. ✕ unten beendet die Auswahl."); }
+function selWeg(n = 0) { if (state.tools || MA.an && MA.wo === document.body || !history.state?.sfSel && !dlgEntry && !ignorePop) return; if (history.state?.sfSel && !dlgEntry && !ignorePop) popWeg(); else if (n < 25) setTimeout(selWeg, 60, n + 1); }
+function mselAn(k) { state.tools = true; if (!history.state?.sfSel) try { history.pushState({ sfNav: navCur, sfSel: 1 }, ""); } catch {} msel.clear(); tqBack.clear(); if (k) msel.add(k); applyLs(); mselBar(); toast("☑ Weitere Titel antippen. Fertig? Unten wählen oder lange drücken."); }
 function mselAus() { if (!state.tools) return; state.tools = false; msel.clear(); tqBack.clear(); mselBar(); applyLs(); selWeg(); }
+// ☑ Mehrere auswählen überall sonst (Entdecken, Trends, Personen, Fenster): lange drücken → „Mehrere auswählen“, weitere antippen, dann unten oder noch einmal lange drücken
+const MA = { s: new Map(), an: false, wo: null };
+const maKarte = c => { const k = keyOf(c.dataset.type, Number(c.dataset.id)); return [k, itemCache.get(k) || watch[k] || seen[k] || progress[k] || { title: c.querySelector(".title")?.firstChild?.textContent?.trim() || "Titel", year: "", poster: null }]; };
+const maMal = () => { $$(".card.msa").forEach(c => c.classList.remove("msa")); if (MA.an) MA.wo.querySelectorAll(".card[data-id][data-type]").forEach(c => c.classList.toggle("msa", MA.s.has(keyOf(c.dataset.type, Number(c.dataset.id))))); };
+function maLeiste() {
+  $("#selBar")?.remove(); maMal(); if (!MA.an) return; const b = document.createElement("div"); b.id = "selBar"; b.className = "ma"; b.setAttribute("role", "toolbar");
+  b.innerHTML = `<button class="small" data-ma="x" title="Auswahl beenden">✕ ${MA.s.size} gewählt</button><i></i><button class="small" data-ma="merk">${zi("stern")}Merken</button><button class="small" data-ma="mehr">${zi("known")}Gesehen</button><button class="small" data-ma="list" aria-label="In eine Liste">${zi("ordner")}</button><div id="selLst" hidden>${lists.map(l => `<button class="small" data-mal="${esc(l.id)}">${esc(l.name)}</button>`).join("")}<button class="small" data-mal="+">＋ neue Liste</button></div>`;
+  MA.wo.append(b); document.body.style.setProperty("--selH", b.offsetHeight + "px");
+}
+function maAn(c) {
+  mselAus(); MA.an = true; MA.wo = c.closest("dialog") || document.body; MA.s = new Map([maKarte(c)]);
+  if (MA.wo === document.body && !history.state?.sfSel) try { history.pushState({ sfNav: navCur, sfSel: 1 }, ""); } catch {}
+  maLeiste(); toast("Weitere Titel antippen. Fertig? Unten wählen oder lange drücken.");
+}
+function maAus() { if (!MA.an) return; const s = MA.wo === document.body; MA.an = false; MA.s.clear(); maLeiste(); if (s) selWeg(); }
+function maDo(a, arg, ks = [...MA.s.keys()]) {   // seenold, seennow, stern (arg = 1 bis 5), merk, list (arg = Liste). Schon Eingetragenes bleibt, wie es ist
+  const vor = ks.map(k => [k, watch[k] && { ...watch[k] }, seen[k] && { ...seen[k] }]), d0 = [...diary], T = x => plural(x, "Titel", "Titel"), jetzt = Date.now(), wo = MA.s; let n = 0, da = 0;
+  for (const k of ks) {
+    const [type, id0] = k.split(":"), id = Number(id0), it = { ...(wo.get(k) || watch[k] || seen[k] || progress[k]), type, id }, d = detailCache.get(k);
+    if (a === "merk" || a === "list") {
+      if (a === "merk" && (watch[k] || seen[k])) { da++; continue; }
+      watch[k] ||= { ...record(it), added: jetzt, lastMine: mineOf(providerCache.get(k)) }; if (a === "list") watch[k].lists = [...new Set([...(watch[k].lists || []), arg])]; n++; continue;
+    }
+    if (seen[k] && a !== "stern") { da++; continue; }
+    if (!seen[k]) {
+      const heute = a === "seennow"; seen[k] = { ...record(it), seenAt: heute ? jetzt : 0, ...(heute ? {} : { late: 1 }), rating: 0, ...(d ? statsInfo(type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}), ...(goneTake(k) || {}) }; delete watch[k];
+      if (heute && type === "movie") logDiary(k); if (!d) titleDetails(type, id).then(x => { if (seen[k]) { Object.assign(seen[k], statsInfo(type, x)); saveSeen(); } }).catch(() => {});
+    }
+    if (a === "stern") seen[k].rating = arg; n++;
+  }
+  const zu = () => { saveWatch(); saveSeen(); store.set("su_diary", diary); updateCounts(); zdNeu(); QA.dirty = true; ks.forEach(k => { const [t, id] = k.split(":"); $$(`.card[data-type="${t}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))); }); if (["watch", "seen"].includes(state.view)) loadView(false); };
+  const rest = da ? `, ${da} ${da === 1 ? "war" : "waren"} schon da` : "", txt = { merk: `★ ${T(n)} gemerkt${rest}`, list: `📂 ${T(n)} in „${lists.find(l => l.id === arg)?.name}“`, seenold: `👁 ${T(n)}: früher gesehen${rest}`, seennow: `👁 ${T(n)}: heute gesehen${rest}`, stern: `${"★".repeat(arg)} für ${T(n)}` }[a];
+  maAus(); if (state.tools) mselAus(); if (!n) { toast("Alle gewählten Titel sind schon eingetragen."); return; } vib(a === "merk" || a === "list" ? "merk" : "gesehen"); zu();
+  toastUndo(txt, () => { vor.forEach(([k, w, s]) => { if (w) watch[k] = w; else delete watch[k]; if (s) seen[k] = s; else delete seen[k]; }); diary = d0; zu(); });
+}
+function maMenu(x, y) {   // Menü für alle Gewählten, auch in Merkliste und Gesehen
+  const inL = state.tools && msel.size, ks = inL ? [...msel] : [...MA.s.keys()], n = ks.length, wo = inL ? document.body : MA.wo; if (!n) return; let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; } wo.append(m); const offen = !inL || state.view === "watch";
+  m.innerHTML = `<b>${plural(n, "Titel", "Titel")} gewählt</b>${offen ? `<button data-mm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-mm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>` : ""}${inL ? "" : `<button data-mm="merk">${zi("stern")}Merken</button>`}<div class="mast" role="group" aria-label="Alle bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-mms="${i}" aria-label="${plural(i, "Stern", "Sterne")} für alle">★</button>`).join("")}</div><small class="mastn">Sterne für alle${offen ? ", zählt auch als gesehen" : ""}</small><button data-mm="aus">✕ Auswahl beenden</button>`;
+  m.hidden = false; const r = m.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px"; m.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + "px";
+  const zu = () => { m.hidden = true; document.removeEventListener("pointerdown", raus, true); }, raus = e => { if (!m.contains(e.target)) zu(); }; setTimeout(() => document.addEventListener("pointerdown", raus, true), 0);
+  m.onclick = e => { const a = e.target.closest("[data-mm]")?.dataset.mm, s = Number(e.target.closest("[data-mms]")?.dataset.mms); if (!a && !s) return; zu(); if (a === "aus") { if (inL) mselAus(); else maAus(); } else maDo(s ? "stern" : a, s || null, ks); };
+}
+document.addEventListener("click", e => {   // Kachel antippen = dazu oder weg, solange die Auswahl läuft
+  if (!MA.an || e.defaultPrevented) return;   // verbraucht: Loslassen nach dem langen Drücken
+  const L = e.target.closest("#selBar.ma [data-mal]"), b = e.target.closest("#selBar.ma [data-ma]");
+  if (L || b) { e.stopPropagation(); buzz(8); if (L) { let id = L.dataset.mal; if (id === "+") { const x = newListPrompt(); if (!x) return; id = x.id; } maDo("list", id); return; }
+    const a = b.dataset.ma; if (a === "x") maAus(); else if (a === "list") { const l = $("#selLst"); l.hidden = !l.hidden; document.body.style.setProperty("--selH", $("#selBar").offsetHeight + "px"); } else if (a === "merk") maDo("merk"); else { const r = b.getBoundingClientRect(); maMenu(r.left, r.top); } return; }
+  const c = e.target.closest(".card[data-id][data-type]"); if (!c || !["movie", "tv"].includes(c.dataset.type) || !MA.wo.contains(c) || topDialog() && !topDialog().contains(c)) return;
+  e.stopPropagation(); e.preventDefault(); const [k, it] = maKarte(c); if (MA.s.has(k)) MA.s.delete(k); else MA.s.set(k, it); buzz(6); if (MA.s.size) maLeiste(); else maAus();
+}, true);
+document.addEventListener("cancel", e => { if (MA.an && e.target === MA.wo && e.cancelable) { e.preventDefault(); e.stopImmediatePropagation(); maAus(); } }, true);
+document.addEventListener("close", e => { if (MA.an && e.target === MA.wo) maAus(); }, true);
+new MutationObserver(() => { if (MA.an) maMal(); }).observe($("#grid"), { childList: true });   // beim Weiterscrollen geladene Kacheln
 $("#lsX").addEventListener("click", () => { state.lsq = ""; $("#lsQ").value = ""; $("#lsX").hidden = true; applyLs(); buzz(6); });
 // ⊞ Galerie als Raster
 var gal = { urls: [] };
@@ -7826,6 +7884,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     x0 = e.clientX; y0 = e.clientY; stop();
     t = setTimeout(() => {
       t = null; clearTimeout(pressTimer); pressFired = true; buzz(15);
+      if (MA.an || inList && state.tools && msel.size) { const k = keyOf(c.dataset.type, Number(c.dataset.id)); if (MA.an && !MA.s.has(k) && MA.wo.contains(c)) { MA.s.set(...maKarte(c)); maLeiste(); } if (!MA.an && !msel.has(k)) { msel.add(k); mselBar(); } maMenu(x0, y0); return; }   // alle Gewählten auf einmal
       if (inList) tileMenu(c, x0, y0); else tileMenuAny(c, x0, y0);
     }, 550);
   }, true);
@@ -7849,9 +7908,10 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       + (seen[k] ? "" : `<button data-tm="watch">${watch[k] ? "☆ Von der Merkliste nehmen" : "☆ Merken"}</button>`)
       + (seen[k] || watch[k] ? `<button data-tm="fav">${favs[k] ? zi("herz") + "Kein Liebling mehr" : zi("herz") + "Liebling"}</button>` : "")
       + (state.opts.expFeel !== false ? `<button data-tm="feel">${ghI("glas")} Auf einen Gefühls-Haufen …</button>` : "") + erinKnopf(k)
-      + (state.opts.expAlch !== false ? `<button data-tm="alch">${zi("stoeb")}Mischen mit …</button>` : "")
+      + (state.opts.expAlch !== false ? `<button data-tm="alch">${zi("stoeb")}Mischen mit …</button>` : "") + `<button data-tm="mehrere">☑ Mehrere auswählen</button>`
       + `<button data-tm="x">✕ Abbrechen</button>`;
     placeMenu(m, c, x, y, a => {
+      if (a === "mehrere") { maAn(c); return; }
       if (a === "feel") { openFeel({ type, id, title, poster: itemCache.get(k)?.poster || watch[k]?.poster || seen[k]?.poster || null }); return; }
       if (a === "erin") { erinTausch({ type, id, title, poster: itemCache.get(k)?.poster || watch[k]?.poster || seen[k]?.poster || null }); return; }
       if (a === "alch") { openAlch({ type, id, title, poster: itemCache.get(k)?.poster || watch[k]?.poster || seen[k]?.poster || null }); return; }
@@ -8111,11 +8171,11 @@ function credBack() {
   return true;
 }
 let personState = null, personRun = 0;
-async function openPerson(pid, fresh = false) {
+async function openPerson(pid, fresh = false, wahl = null) {
   trailKeep(); const y0 = $("#credDlg").open ? $("#credBody").scrollTop : 0;
   if (fresh || !$("#credDlg").open || topDialog() !== $("#credDlg")) { credStack = []; raiseDlg($("#credDlg")); }
   else credStack.push({ y: y0, html: $("#credBody").innerHTML, st: personState, full: !!personState?.infos });
-  trailCred = "p:" + pid; trailPush("credDlg", trailCred, () => openPerson(pid, true));
+  trailCred = "p:" + pid; trailPush("credDlg", trailCred, () => openPerson(pid, true, PERS_W.get(pid)));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
   zdSel = null; $("#credBody").scrollTop = 0; const run = ++personRun, weg = () => run !== personRun;   // inzwischen etwas anderes offen? Dann nichts mehr anzeigen
   try {
@@ -8137,7 +8197,7 @@ async function openPerson(pid, fresh = false) {
       roles.set(k, x);
     }
     if (!p.profile_path) pgenTop(p.id, [...map.values()].sort((a, b) => (b.popularity || 0) - (a.popularity || 0)));
-    if (weg()) return; personState = { p, items, works: [...map.values()].map(r => norm(r)).sort((a, b) => b.votes - a.votes), infos: null, all: false, sort: "pop", roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
+    if (weg()) return; personState = { p, items, works: [...map.values()].map(r => norm(r)).sort((a, b) => b.votes - a.votes), infos: null, all: false, sort: "pop", ...wahl, roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
     renderPerson();
     viewedPut("p:" + p.id, p.name, "", p.profile_path);
     personState.infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
@@ -9117,6 +9177,7 @@ function jwNewUrl(name) {
   return `https://www.justwatch.com/de/Anbieter/${slug}/Neu`;
 }
 function loadView(reset = true) {
+  if (reset) maAus();
   if (state.view !== "watch" && state.view !== "seen") GRID_VIEW = "";   // 4.15: andere Ansicht füllt #grid
   if (!getKey()) { state.run++; noKeyStatus(); $("#grid").innerHTML = ""; return; }
   if (reset) renderHomeNext();
@@ -19876,6 +19937,8 @@ const WHATSNEW = {
            "🌠 Universum und andere Fenster gehen auch dann auf, wenn sie weiter hinten noch offen waren",
            "♀ Frauen am Werk: Antippen zeigt jetzt drei Punkte untereinander, jeder mit Namen",
            "🃏 Kartenrückseite: Titel bei „Bekannt für“ lassen sich antippen, ✓ gesehen und ★ gemerkt stehen davor",
+           "☑ Mehrere auswählen geht jetzt überall, auch in Entdecken und in Fenstern: Titel lange drücken, weitere antippen, dann alle auf einmal merken, als gesehen eintragen, bewerten oder in eine Liste legen",
+           "👤 Personen: „Alle Titel“, Sortierung und Karriere-Kurve bleiben, wenn du aus einem Titel zurückkommst",
            "🔍 Der Knopf ← holt keinen alten Finger-Zoom mehr hervor",
            "🎴 Kartenpackungen: kein Bildrauschen mehr auf manchen Handys"],
   "4.75": [
@@ -21037,7 +21100,7 @@ function allAtGlanceHTML() {
       R("⏸ Serie ruht · ⏱ Aufholplan", "in „Weiterschauen“ lange drücken. Wie viel bis zur nächsten Staffel offen ist, steht über dem Fortschritt", "disc"),
       R("☑ Nicht abgehakte Folgen", "Gesehen – zum Aufklappen über den Kacheln", "seen"),
       R("❓ Kennst du das?", "🎲 oben oder Gesehen → ❓ – per Wischen nachtragen, auch aus 🌠 Universen", "kd"),
-      R("☑ Mehrere Titel bearbeiten", "Merkliste oder Gesehen: Titel lange drücken → Mehrere auswählen, unten Aktion wählen", "watch"),
+      R("☑ Mehrere Titel bearbeiten", "überall: Titel lange drücken → Mehrere auswählen, weitere antippen. Dann unten wählen oder lange drücken: merken, gesehen, Sterne, Liste", "watch"),
       R("📅 Gesehen-Datum ändern", "Titel-Fenster → „gesehen am … ✎“ bei den Sternen"),
       R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen"),
       R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel"),

@@ -63,6 +63,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
+| 338 | auf dev | 👤 **Personen: „Alle“ bleibt** beim Zurückkommen (Wunsch vom 26.12.2026) | tests/v496 |
+| 337 | auf dev | ☑ **Mehrere auswählen überall**, zweites langes Drücken öffnet das Menü für alle (Wunsch vom 26.12.2026) | tests/v497 |
 | 336 | in Beta | 🃏 **Kartenrückseite:** „Bekannt für“ antippbar (Wunsch vom 26.12.2026) | tests/v496 |
 | 335 | in Beta | ♀ **Frauen am Werk:** Erklärung als drei Punkte untereinander (Wunsch vom 26.12.2026) | tests/v488fw |
 | 334 | in Beta | 🌠 **Universum ging beim zweiten Mal nicht auf** (lag offen hinter dem Titel), zentral für alle Fenster behoben | tests/v492 |

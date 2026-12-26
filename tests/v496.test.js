@@ -12,5 +12,10 @@ const { start, check, finish } = require('./lib.js');   // Kartenrückseite anti
   check('Aktiv seit zählt nur echte Rollen', await ev(() => { const y = cardVar[6193]?.y0; return y >= 1975 && y < 1995; }), String(await ev(() => cardVar[6193]?.y0)));
   await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); delete seen['movie:27205']; saveSeen(); }); await p.waitForFunction(() => !cardKnown.length, null, { timeout: 20000 }).catch(() => {});
   check('Doch nicht gesehen: Karten verschwinden wieder', da[0] > 1 && da[1] > 1 && await ev(() => cardList().length === 0 && packCards().length === 0 && cardKnown.length === 0), da.join());
+  const karten = () => ev(() => document.querySelectorAll('#personGrid .card').length), bereit = () => p.waitForFunction(() => $('#credDlg').open && personState?.infos && $('#personGrid .card'), null, { timeout: 40000 });
+  await ev(() => openPerson(6193)); await bereit(); const wenig = await karten();
+  await ev(() => { personState.all = true; personState.sort = 'new'; renderPerson(); }); const alle = await karten(); await ev(() => $('#personGrid .card').click()); await p.waitForFunction(() => $('#detail').open && !$('#credDlg').open); await w(600); await ev(() => $('#detail .dback').click());
+  await bereit(); check('Personen: „Alle“ und Sortierung bleiben beim Zurückkommen', await ev(() => personState.all === true && personState.sort === 'new') && await karten() === alle && alle > wenig, wenig + ' → ' + alle);
+  await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(500); await ev(() => { personState = null; openPerson(6193); }); await bereit(); check('Neu geöffnet: wieder deine Dienste', await ev(() => !personState.all));
   await browser.close(); finish(errors);
 })().catch(e => { console.error(e); process.exit(1); });
