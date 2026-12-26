@@ -1485,6 +1485,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #fogMap .fgc.on { background: color-mix(in srgb, var(--gc) 82%, #14171e); } .fgr:has(.on) .fgl { background: none; color: #fff; }
   .btnrow button > .zi, #tileMenu button > .zi, #solarPop button > .zi, .fde button > .zi, #fdSeg button > .zi, button.small > .zi, .epsw button > .zi, .notel > .zi, button.on > .zi { width: 17px; height: 17px; margin-right: 5px; vertical-align: -.24em; } button[aria-label]:has(> .zi:only-child) > .zi, .icon > .zi { margin-right: 0; } #fdB button:not([aria-label]) > .zi { width: 14px; height: 14px; margin-right: 3px; vertical-align: -.18em; } .zi.voll { fill: currentColor; } h2 > .zi { color: var(--accent); } h3 > .zi, h4 > .zi, .hopw > summary > .zi { width: 18px; height: 18px; margin-right: 4px; color: color-mix(in srgb, var(--accent) 74%, #fff); }
   #tabMore .zi, #tabPeople .zi { width: 18px; height: 18px; vertical-align: -.24em; } .bell > .zi { width: 20px; height: 20px; vertical-align: -.2em; } button.icon > .zi { width: 19px; height: 19px; vertical-align: -.25em; }
+  .vibd { margin: 2px 0 8px; } .vibd summary { color: var(--muted); font-size: 13px; cursor: pointer; } #vibL button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; margin-top: 6px; text-align: left; border-radius: 10px; } #vibL span { flex: 1 1 0; min-width: 0; } #vibL b, #vibL small { display: block; } #vibL small { color: var(--muted); } #vibL svg { flex: 0 0 42%; height: 16px; } #vibL rect { fill: var(--accent); }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2274,6 +2275,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
       <div class="fxsub" id="fxSub"></div>
       <label class="tog" data-help="Kurzes Vibrieren beim Tippen und leichte Ticks an Reglern (nur Android)"><input type="checkbox" id="optHaptics"> 📳 Vibration beim Tippen &amp; an Reglern</label>
+      <details class="vibd" id="vibD"><summary>Muster fühlen</summary><div id="vibL"></div></details>
       <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
     </details>
     <details class="sset" id="secStart"><summary>🌲 Startbild &amp; Saison</summary>
@@ -3220,7 +3222,7 @@ document.addEventListener("close", e => {
   if (vis && toastTop) { try { t.showPopover(); } catch {} }
 }, true);
 function toast(text, at) {
-  const t = $("#toast"); t.textContent = text; t._undo = null; t.classList.remove("undo", "runs"); t.style.translate = t.style.opacity = ""; t.getAnimations().forEach(a => a.cancel());
+  const t = $("#toast"); t.textContent = text; t._undo = null; t._rueck = false; t.classList.remove("undo", "runs"); t.style.translate = t.style.opacity = ""; t.getAnimations().forEach(a => a.cancel());
   { const host = topDialog() || document.body; if (t.parentElement !== host) { if (toastTop) { try { t.hidePopover(); } catch {} } host.appendChild(t); } }   // 4.15: sonst ist ↶ in Fenstern nicht antippbar
   t.classList.remove("at", "below", "b-leucht", "b-suess"); t.style.transformOrigin = ""; t.style.left = t.style.top = ""; t.style.removeProperty("--ax");
   // als Popover liegt die Meldung in der obersten Ebene – auch über offenen Fenstern. Neu öffnen = wieder ganz nach vorn.
@@ -3259,7 +3261,7 @@ function toastRun(ms) { const t = $("#toast"); t.style.setProperty("--ms", ms + 
 // 4.15: Meldung mit „↶ Rückgängig“ – Meldung antippen nimmt die Aktion zurück
 function toastUndo(text, fn) {
   toast(text + " · ↶ antippen = rückgängig");
-  const t = $("#toast"); t._undo = fn; t.classList.add("undo"); t.tabIndex = 0;
+  const t = $("#toast"); t._undo = fn; t._rueck = true; t.classList.add("undo"); t.tabIndex = 0;
   toastRun(6000);
 }
 // 4.15: Meldung mit eigenem Knopf – nur der Knopf löst die Aktion aus
@@ -3321,7 +3323,7 @@ async function offerNextPart(k) {
   } catch {}
 }
 $("#toast").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) { e.preventDefault(); e.currentTarget.click(); } });
-$("#toast").addEventListener("click", () => { const t = $("#toast"), fn = t._undo; if (!fn) return; t._undo = null; t.classList.remove("undo"); hideToast(); fn(); });
+$("#toast").addEventListener("click", () => { const t = $("#toast"), fn = t._undo; if (!fn) return; t._undo = null; t.classList.remove("undo"); hideToast(); if (t._rueck) vib("zurueck"); fn(); });
 function norm(r, type) {
   return {
     type: r.media_type || type, id: r.id, title: r.title || r.name || "",
@@ -6230,7 +6232,7 @@ $("#detail").addEventListener("click", e => {
       const w0 = watch[k]; if (w0) vanish($("#detailBody .pthumb"), w0.poster || it.poster, true);
       if (watch[k]) delete watch[k];
       else { watch[k] = { ...record(it), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; if ($("#qaDlg").open && qaTarget()) watch[k].lists = [qaTarget()]; }
-      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : rausTxt(k)); refreshActs(k); if (watch[k]) { animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
+      saveWatch(); dirty = true; toast(watch[k] ? "★ Gemerkt" : rausTxt(k)); refreshActs(k); if (watch[k]) { vib("merk"); animIc("watch", "a-star"); flyMark($("#detailBody .pthumb"), $('#detailBody [data-act="watch"] .ic')); }
       if (!watch[k] && w0) memoUndo(k, w0); if (watch[k]) hgFrag(k); break; }
     case "seen":
       if (seen[k]) { unsee(k, "Nicht mehr als gesehen markiert", () => { dirty = true; }); dirty = true; refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink"); break; }
@@ -6242,7 +6244,7 @@ $("#detail").addEventListener("click", e => {
         const wt = mw ? " und von der Merkliste genommen" : ""; const nach = f => { const q = $("#epAskDlg"); if (q.open) q.addEventListener("close", () => setTimeout(() => { if (!toastDa() && detailKey === k && $("#detail").open) f(); }, 60), { once: true }); else f(); };   // bei Serien erst nach „Alles gesehen?“
         setTimeout(() => nach(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); }), 0);
       }
-      saveSeen(); dirty = true; refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
+      saveSeen(); dirty = true; vib("gesehen"); refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
       if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
       if (seen[k]) { seenMilestone(); offerNextPart(k); } break;
     case "trailer": {
@@ -8251,6 +8253,7 @@ async function rollDice(_again) {
     out.innerHTML = picks.map(p => cardHTML(p.it, p.info, p.min ? `<div class="rfert">${t === -1 ? endAt(p.min).replace(" · ", "") : p.min + " Min." + (p.it.type === "tv" ? " je Folge" : "")}</div>` : "")).join("");
     if (old.some(Boolean)) [...out.querySelectorAll(".card .poster")].forEach((e, i) => meltIn(e, old[i], i * 130));
     else [...out.children].forEach((c, i) => hopWave([c], 0, 340 + i * 90, [{ transform: `translateY(-26px) rotate(${[-5, 4, -3][i % 3]}deg)`, opacity: 0 }, { transform: `translateY(4px) rotate(${[2, -2, 1][i % 3]}deg)`, opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }]));
+    if (!picks.length) vib("leer");
     status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
   } catch (e) { if (run === rndRun) status.textContent = errorText(e); }
   finally { if (run === rndRun) out.classList.remove("busy"); }
@@ -9295,7 +9298,7 @@ function afterProg(k) {
     if (st.aired >= 3 && st.watched >= st.aired && progress[k].cele !== st.aired) {
       progress[k].cele = st.aired;
       const roll = ["Ended", "Canceled"].includes(d.status) && epAdd.k === k && epAdd.n <= 12 && fxOn("credits");   // nicht beim Nachtragen ganzer Serien
-      setTimeout(() => { if (roll) endRoll(k, d, st.aired); else confetti(["🎉", "📺", "✨", "🍿", "⭐"]); toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!${movedTxt}` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
+      setTimeout(() => { vib("fertig"); if (roll) endRoll(k, d, st.aired); else confetti(["🎉", "📺", "✨", "🍿", "⭐"]); toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!${movedTxt}` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
     } else if (auto) toast(`👁 Alle Folgen gesehen – liegt jetzt unter Gesehen. Mit 👁 oben holst du sie zurück.`);
   }
   saveProgress(); dirty = true; refreshProg();
@@ -10712,6 +10715,8 @@ $("#cardReset").addEventListener("click", async () => {
 $("#exAll").addEventListener("change", e => { state.opts.exAll = e.target.checked; saveOpts(); applyEx(); renderEx(); });
 $("#exSub").addEventListener("change", e => { const a = e.target.dataset.exa; if (!a) return; state.opts.exOff = { ...(state.opts.exOff || {}), [a]: !e.target.checked }; saveOpts(); applyEx(); });
 $("#optMood").addEventListener("change", e => { state.opts.moodFilter = e.target.checked; if (!e.target.checked) state.opts.wMood = ""; saveOpts(); renderNav(); if (state.view === "watch") loadView(true); });
+$("#vibD").addEventListener("toggle", e => { if (!e.target.open) return; $("#vibL").innerHTML = Object.entries(VIB).map(([k, [n, t, m]]) => { let x = 0; const l = [].concat(m), sum = l.reduce((a, b) => a + b, 0); return `<button type="button" data-vib="${k}"><span><b>${n}</b><small>${t}</small></span><svg viewBox="0 0 330 16" aria-hidden="true">${l.map((d, i) => { const r = i % 2 ? "" : `<rect x="${x}" y="3" width="${d}" height="10" rx="4"/>`; x += d; return r; }).join("")}</svg></button>`; }).join("") + (navigator.vibrate ? "" : `<p class="help">Dieses Gerät kann im Browser nicht vibrieren.</p>`); });
+$("#vibL").addEventListener("click", e => { const b = e.target.closest("[data-vib]"); if (!b) return; const an = state.opts.haptics; state.opts.haptics = true; vib(b.dataset.vib); state.opts.haptics = an; if (!isRM()) b.querySelectorAll("rect").forEach((r, i) => r.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 160, delay: +r.getAttribute("x"), fill: "backwards" })); });
 $("#optHaptics").addEventListener("change", e => { state.opts.haptics = e.target.checked; saveOpts(); if (e.target.checked) buzz(30); });
 $("#optSaver").addEventListener("change", e => { state.opts.imgSaver = e.target.value; saveOpts(); toast(saverOn() ? "📶 Kleinere Bilder sind jetzt aktiv" : "Bilder wieder in voller Größe"); });
 $("#optReduceMotion").addEventListener("change", e => { state.opts.reduceMotion = e.target.checked; saveOpts(); applyMotion(); });
@@ -15955,6 +15960,9 @@ $("#tabs").addEventListener("scroll", tabsFit, { passive: true }); addEventListe
   t.addEventListener("pointerup", end); t.addEventListener("pointercancel", end);
   t.addEventListener("click", e => { if (Date.now() - swiped < 350) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
 })();
+// 📳 Jede Bedeutung hat ihr eigenes Muster (Millisekunden: an, Pause, an …). Fühlen: ⚙ → „Muster fühlen“
+const VIB = { merk: ["Gemerkt", "ein kurzer Stups", 18], gesehen: ["Gesehen", "zweimal kurz", [16, 70, 16]], fertig: ["Serie geschafft", "kurz, kurz, lang", [16, 70, 16, 70, 80]], erfolg: ["Neuer Erfolg", "immer länger", [12, 50, 28, 50, 48, 50, 90]], zurueck: ["Rückgängig", "lang, dann kurz", [45, 60, 12]], weg: ["Gelöscht", "ein langes Brummen", 110], leer: ["Nichts gefunden", "zweimal lang", [45, 110, 45]] };
+const vib = k => buzz(VIB[k][2]);
 function buzz(p) { if (state.opts.haptics !== false && navigator.vibrate) try { navigator.vibrate(p); } catch {} }
 document.addEventListener("click", e => { if (e.target.closest("button:not(:disabled), .card, a.btnlink, .ptile a, label.tog, [data-spa], [data-pid], .drow, .nx")) buzz(10); }, true);
 const rangeLast = new WeakMap();
@@ -17141,7 +17149,7 @@ async function achMeld(neu) {   // erst melden, wenn kein Fenster mehr offen ist
   const w = achQ.length; achQ.push(...neu); if (w) return;
   while (openDialogs().length || toastOpen()) await new Promise(r => setTimeout(r, 500));
   const l = achQ; achQ = []; if (!ach().n.length) return;   // inzwischen schon angesehen
-  const auf = achStufe(l[0]) > 1; toastAct(l.length > 1 ? `🏆 ${l.length} Fundstücke neu oder gewachsen` : auf ? `🏆 Neue Stufe: ${achName(l[0])}` : `🏆 Erfolg: ${achName(l[0], 1)}`, "Ansehen", () => { openRoom("a"); if (l.length === 1) achShow(l[0], auf); });
+  const auf = achStufe(l[0]) > 1; vib("erfolg"); toastAct(l.length > 1 ? `🏆 ${l.length} Fundstücke neu oder gewachsen` : auf ? `🏆 Neue Stufe: ${achName(l[0])}` : `🏆 Erfolg: ${achName(l[0], 1)}`, "Ansehen", () => { openRoom("a"); if (l.length === 1) achShow(l[0], auf); });
 }
 let achT = null; const achSoon = () => { clearTimeout(achT); achT = setTimeout(achCheck, 1500); };
 document.addEventListener("click", achSoon, true); setTimeout(achCheck, 4000);
@@ -18223,7 +18231,7 @@ function labHalten(b, ok, fertig, hold = /lösch|leeren/i.test(ok)) {
   const v = labV("halt"), z = $("#dangerHint"); b._halt?.(); b._halt = null; b.className = ""; b.style.removeProperty("--p"); b.textContent = ok; b.removeAttribute("aria-label"); z.hidden = true; b.onclick = fertig; if (!v || !hold) return;
   b.className = "halt h-" + v; b.setAttribute("aria-label", ok); z.hidden = false; z.textContent = "Loslassen bricht ab"; b.innerHTML = `<i></i><span>${v === "suess" ? '<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" fill="#ff8f86"/><g fill="#17130a"><ellipse cx="12" cy="16" rx="2.6" ry="3.8"/><ellipse cx="24" cy="16" rx="2.6" ry="3.8"/></g><path class="m" fill="none" stroke="#17130a" stroke-width="2.4" stroke-linecap="round"/><path class="tr" d="M30 6c4 6 3 9 0 9s-4-3 0-9z" fill="#8fd6ff" opacity="0"/></svg>' : ""}${esc(ok)}: halten</span>`;
   let p = 0, an = false, raf = 0, alt = 0, zu = false; const m = b.querySelector(".m"), mal = () => { b.style.setProperty("--p", p.toFixed(3)); if (m) { m.setAttribute("d", `M12 ${25 + p * 2}Q18 ${29 - p * 11} 24 ${25 + p * 2}`); b.querySelector(".tr").setAttribute("opacity", p > .3 ? 1 : 0); b.style.transform = an && p > .05 ? `translate(${((Math.random() - .5) * p * 7).toFixed(1)}px,${((Math.random() - .5) * p * 5).toFixed(1)}px)` : ""; } };
-  const f = t => { raf = 0; if (zu) return; const dt = Math.min(.034, (t - (alt || t)) / 1000); alt = t; p = Math.max(0, Math.min(1, p + (an ? dt / 1.2 : -dt * 2.6))); mal(); if (p >= 1) { zu = true; buzz(30); fertig(); return; } if (p > 0 || an) raf = requestAnimationFrame(f); };
+  const f = t => { raf = 0; if (zu) return; const dt = Math.min(.034, (t - (alt || t)) / 1000); alt = t; p = Math.max(0, Math.min(1, p + (an ? dt / 1.2 : -dt * 2.6))); mal(); if (p >= 1) { zu = true; vib("weg"); fertig(); return; } if (p > 0 || an) raf = requestAnimationFrame(f); };
   const los = e => { if (e.button) return; an = true; alt = 0; if (!raf) raf = requestAnimationFrame(f); }, weg = () => { if (an && p > .15 && !zu) z.textContent = v === "suess" ? "Puh, nochmal gut gegangen!" : "Abgebrochen. Zum Bestätigen länger halten"; else if (an && !zu) z.textContent = "Bitte gedrückt halten"; an = false; }, ev = [["pointerdown", los], ["pointerup", weg], ["pointercancel", weg], ["pointerleave", weg], ["contextmenu", e => e.preventDefault()]]; ev.forEach(([n, g]) => b.addEventListener(n, g)); b._halt = () => { zu = true; cancelAnimationFrame(raf); b.style.transform = ""; ev.forEach(([n, g]) => b.removeEventListener(n, g)); };
   b.onclick = e => { if (e.detail === 0) fertig(); }; mal();
 }
@@ -18800,7 +18808,8 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
+  "4.74": ["📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
+           "✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
            "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu"],
   "4.73": ["🗺 Schatzkarte bei Abenteuerfilmen: Der Weg führt um den Wald und durch eine Höhle zum X · gezeichnete Zeichen statt Emojis in Fenstern und Menüs", "🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🧵 Staffel-Fäden: Wer kommt und geht in langen Serien? Unter „Wann dabei?“ und Filmfäden → Beispiele", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
            "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",

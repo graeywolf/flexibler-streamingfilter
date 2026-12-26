@@ -7,6 +7,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
 - **✏ Zeichen statt Emojis:** auch in Hauptleiste, Listen, Personen, Sammelkarten und Studios.
+- **📳 Vibration mit Bedeutung:** Gemerkt, Gesehen, Serie geschafft, neuer Erfolg, Rückgängig, Gelöscht und „Nichts gefunden“ haben je ein eigenes Muster. In ⚙ unter „Muster fühlen“ lassen sie sich einzeln ausprobieren.
 - **🧵 Staffel-Fäden ohne Verraten:** Bei einer angefangenen Serie enden die Fäden bei der Staffel, in der du gerade bist. „Rest zeigen“ holt die übrigen dazu.
 
 ## v4.73 – Nachtlauf: Staffel-Fäden, Gefühls-Haufen im Wald, Schatzkarte
