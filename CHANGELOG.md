@@ -23,7 +23,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **Behoben:** Auf dem Knopf „Abo-Tagebuch“ stand Programmtext, und langes Drücken brach auf Knöpfen mit gezeichneten Zeichen ab.
 - **♀ Frauen am Werk:** Neben den Bewertungen zeigen drei Punkte, ob Regie, Drehbuch und Hauptrolle von einer Frau kommen. Voll heißt ja, Ring heißt nein, gestrichelt heißt nicht eingetragen. Antippen nennt die Namen. Abschaltbar in ⚙ beim Titel-Fenster.
 - **🏙 Lebenswerk:** Im Personen-Fenster stehen alle Titel als Häuserzeile nach Jahren, in Farben für Genres oder Rollen. Was du gesehen hast, leuchtet.
-- **⛰ Filmreihe als Bergtour:** Bewertung, Länge, Kosten und Einnahmen aller Teile in einem Bild, dazu, wie viele Stunden dir noch fehlen.
+- **🖼 Bilder zur Filmreihe:** im Reiter „Reihe“ und zur Auswahl für Sammelkarten und Polaroids.
+- **📚 Filmreihe als Tafel** (umschaltbar auf Bergtour): Bewertung, Länge, Kosten und Einnahmen aller Teile, dazu, wie viele Stunden dir noch fehlen.
 - **🗺 Entdeckungspfad:** Namen überdecken sich nicht mehr.
 - **✏ Zeichen statt Emojis:** auch in Hauptleiste, Listen, Personen, Sammelkarten und Studios.
 - **📳 Vibration mit Bedeutung:** Gemerkt, Gesehen, Serie geschafft, neuer Erfolg, Rückgängig, Gelöscht und „Nichts gefunden“ haben je ein eigenes Muster. In ⚙ unter „Muster fühlen“ lassen sie sich einzeln ausprobieren.

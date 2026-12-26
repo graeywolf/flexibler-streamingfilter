@@ -19,7 +19,7 @@ const { start, closeDialogs, check, finish, OUT } = require('./lib.js'); const f
   await page.evaluate(() => { zdStadt(personState.p, 'r'); }); await tipp('movie:163'); check('nach Zurück passt das Bild zur Person', /Ocean/.test(await page.textContent('#zdPers .zdi')));
   await page.click('#zdPers [data-cact="copen"]'); await page.waitForFunction(() => detailKey === 'movie:163' && document.querySelector('#detail').open); check('Öffnen führt zum Titel', true);
   await closeDialogs(page); await page.waitForTimeout(400);
-  const reihe = async id => { await page.evaluate(m => { openDetail('movie', m); dTabAn = { k: 'movie:' + m, t: 'r' }; }, id); await page.waitForSelector('#zdReihe .zdk', { timeout: 40000 }); await page.waitForTimeout(300); };
+  const reihe = async id => { await page.evaluate(m => { state.opts.zdStil = 'berg'; openDetail('movie', m); dTabAn = { k: 'movie:' + m, t: 'r' }; }, id); await page.waitForSelector('#zdReihe .zdk', { timeout: 40000 }); await page.waitForTimeout(300); };
   for (const [id, w, n] of [[671, 412, 8], [671, 360, 8], [646, 360, 26], [121, 360, 3]]) {
     await page.setViewportSize({ width: w, height: 900 }); await reihe(id);
     const r = await page.evaluate(() => { const b = document.querySelector('#zdReihe'); return { da: zdTeile.filter(x => x.da).length, l: zdTeile.length, min: zdTeile.filter(x => x.min).length, geld: zdTeile.filter(x => x.rev && x.bud).length, berge: b.querySelectorAll('svg.zdv > path[stroke-width], svg.zdv > path[stroke-dasharray]').length, breit: b.scrollWidth <= b.clientWidth + 1, kopf: b.querySelector('.zdh span').textContent, NaN: /NaN|undefined|Infinity/.test(b.innerHTML) }; });

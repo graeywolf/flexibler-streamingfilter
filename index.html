@@ -1522,6 +1522,13 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 
   .detail .ratings .zei { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; } .zei .zi { width: 16px; height: 16px; } .zei i { font-style: normal; font-weight: 700; } .zei.ja i { color: #5bd28a; } .zei.offen { opacity: .5; }
 
+  /* 4.74 Filmreihe als Tafel, Bilder zur Reihe */
+  .zdt { display: grid; gap: 3px; margin-top: 8px; } .zdtk, .zdt button { display: grid; grid-template-columns: 34px 1fr 1fr 1.150fr; gap: 0 12px; align-items: center; } .zdt.og .zdtk, .zdt.og button { grid-template-columns: 34px 1fr 1fr; } .zdtk { font-size: 12px; color: #b3b9c5; padding: 0 6px 2px; }
+  .zdt button { width: 100%; padding: 4px 6px; border: 0; border-radius: 9px; background: none; color: var(--text); text-align: left; font-size: 14px; } .zdt button.hier { background: #ffffff12; } .zdt img, .zdt button > i { width: 34px; height: 51px; border-radius: 6px; object-fit: cover; background: var(--line); display: block; box-sizing: border-box; } .zdt button:not(.ges) img { filter: brightness(.62); } .zdt .ges img { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .zdt b { display: block; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; } .zdt b small { font-weight: 400; color: #b3b9c5; font-size: 12px; } .zdt b.top { color: var(--star); } .zdt u { position: relative; display: block; height: 5px; margin-top: 5px; border-radius: 3px; background: #ffffff14; text-decoration: none; } .zdt em { position: absolute; left: 0; top: 0; height: 100%; border-radius: 3px; background: #7f8ba3; } .zdt em.pt { width: 9px; height: 9px; top: -2px; margin-left: -4px; border-radius: 50%; background: #fff; } .zdt em.pt.top { background: var(--star); } .zdtx, .zdtb { color: #8b93a5; } .zdtb { grid-column: 2 / -1; }
+  .zdta { width: 100%; margin-top: 7px; } .zdl button { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; padding: 4px 9px; font-size: 12.5px; background: none; color: var(--accent); border: 0; } .zdl button .zi { width: 15px; height: 15px; }
+  .rbild { position: relative; height: 118px; border-radius: 12px; overflow: hidden; margin: 4px 0 8px; } .rbild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; } .rbild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, #000c); } .rbild b { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 8px; color: #fff; font-size: 15px; text-shadow: 0 1px 4px #000; }
+
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -3768,7 +3775,7 @@ const BTNS = [["coll", "📚 Teil der Reihe", '#detail [data-act="coll"]', 1], [
   ["career", "📈 Karriere (Personen)", '#credDlg [data-cact="career"]', 1], ["solar", "🌞 Sonnensystem (Personen)", '#credDlg [data-cact="solar"]', 1], ["pcards", "🃏 Karten (Personen)", '#credDlg [data-cact="pcards"]', 1]];
 const btnOn = b => state.opts.btns?.[b[0]] ?? !!b[3];
 // Zeichen für den unteren Bereich im Titel-Fenster. 24er-Raster, Strich 1.6, runde Enden, Farbe = currentColor.
-const ZI = { abspann: '<rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M8 8.500h8M8 12h8M11 15.500h2"/>', echt: '<path d="M5 4.500h10l4 4v11H5zM8.500 13.500l2.500 2.500 4.500-5"/>', venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
+const ZI = { zdtaf: '<path d="M4 6h4M4 12h4M4 18h4M11.500 6H20M11.500 12h6M11.500 18h8"/>', abspann: '<rect x="3.500" y="4" width="17" height="16" rx="2.500"/><path d="M8 8.500h8M8 12h8M11 15.500h2"/>', echt: '<path d="M5 4.500h10l4 4v11H5zM8.500 13.500l2.500 2.500 4.500-5"/>', venus: '<circle cx="12" cy="8" r="5.500"/><path d="M12 13.500v8M8.500 18h7"/>',
   muell: `<path d="M4.500 7h15M9.500 7V4.500h5V7M6.500 7l.9 12.500h9.200L17.500 7M10.300 10.500v5.500M13.700 10.500v5.500"/>`, teilen: `<path d="M12 14.500V3.500M8 7l4-3.800L16 7M5 12v8h14v-8"/>`, laden: `<path d="M12 3.500v11M8 11l4 3.800 4-3.800M5 14v6h14v-6"/>`, kopf: `<path d="M4 17v-4a8 8 0 0 1 16 0v4"/><rect x="3.500" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/>`, mikro: `<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>`, nadel: `<path d="M8.500 3.500h7M9.500 3.500l.4 6-3 3.500h10.200l-3-3.500.4-6M12 13v7.500"/>`, mond: `<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>`,
   // Reiter
   e: `<circle cx="12" cy="12" r="8.5"/><path d="M15.800 8.200l-2.300 5.300-5.300 2.300 2.300-5.300z"/>`,
@@ -6093,6 +6100,13 @@ async function merkMissing(items, after) {
   saveWatch(); updateCounts?.(); after?.();
   toastUndo(`☆ ${plural(add.length, "Titel", "Titel")} gemerkt${fail ? ` (${fail} nicht ladbar)` : ""}`, () => { ks.forEach(k => { if (watch[k]?.added === now) delete watch[k]; }); saveWatch(); updateCounts?.(); after?.(); toast("↶ wieder von der Merkliste genommen"); });
 }
+// Bilder zur ganzen Filmreihe (Hintergründe und Plakate), einmal je Sitzung geholt
+const REIHB = new Map();
+async function reiheBilder(cid) {
+  if (!cid) return null; if (REIHB.has(cid)) return REIHB.get(cid);
+  const r = await tmdb(`/collection/${cid}/images`, { include_image_language: "de,en,null" }), gut = l => (l || []).slice().sort((a, b) => (b.iso_639_1 === "de") - (a.iso_639_1 === "de")), x = { b: (r.backdrops || []).filter(i => !i.iso_639_1).slice(0, 8).map(i => i.file_path), p: gut(r.posters).slice(0, 8).map(i => i.file_path) }; REIHB.set(cid, x); return x;
+}
+const reiheVon = async k => k?.startsWith("movie:") ? cardIdx[k]?.coll || (detailCache.get(k) || await titleDetails("movie", Number(k.split(":")[1])))?.belongs_to_collection?.id || 0 : 0;
 async function showCollection() {
   const k = detailKey, [type, id] = k.split(":");
   const d = detailCache.get(k); const c = d?.belongs_to_collection; if (!c) return;
@@ -6106,7 +6120,7 @@ async function showCollection() {
     if (detailKey !== k || box._nr !== nr) return;
     box._parts = parts;
     const nSeen = parts.filter(it => seen[keyOf("movie", it.id)]).length;
-    box.innerHTML = `<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
+    box.innerHTML = `${col.backdrop_path ? `<div class="rbild"><img src="${IMG}${imgSz("w780")}${esc(col.backdrop_path)}" alt="" onerror="this.parentNode.remove()"><b>${esc(col.name || "")}</b></div>` : ""}<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
       <div class="collrow">${parts.map((it, i) => `<div class="collitem${String(it.id) === id ? " here" : ""}"><span class="cnum">${i + 1}</span>${cardHTML(it, infos[i])}</div>`).join("")}</div><div id="zdReihe"></div>`;
     zdReiheLad(k, c.id, parts);
   } catch (e) { if (box._nr === nr) box.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
@@ -7403,22 +7417,23 @@ function cardOwn(c) {
   return { p: x.p, po: x.m === "po", face: x.m === "f", whole: x.m === "w" };
 }
 function cardCands(c) {
-  const out = [], add = (p, m) => { if (p && !out.some(x => x.p === p)) out.push({ p, m }); }, g = cardWd["g" + cardWid(c)] || {}, b = cardWd["b" + c.k] || {};
+  const out = [], add = (p, m, r) => { if (p && !out.some(x => x.p === p)) out.push({ p, m, r }); }, g = cardWd["g" + cardWid(c)] || {}, b = cardWd["b" + c.k] || {};
   (g.st || []).slice(0, 10).forEach(p => add(p, "s")); add(cardTvm(c), "w"); (g.po || []).slice(0, 5).forEach(p => add(p, "po"));
   (b.s || []).forEach(p => add(p, "w")); add(c.img, "f"); add(c.e?.bd, "w"); (b.l || []).slice(0, 8).forEach(p => add(p, "w"));
+  const rb = REIHB.get(cardIdx[c.k]?.coll); if (rb) { rb.p.forEach(p => add(p, "po", 1)); rb.b.forEach(p => add(p, "w", 1)); }
   return out;
 }
 function cardPkClose() { cardPk = null; $("#cPk").hidden = true; $("#cImg").hidden = !cardImgOn(); $("#cImg").classList.remove("on"); }
 function cardPkPaint() {
   const c = cardShown[cardCur]; if (!c || !cardPk) return; const l = cardCands(c), p = cardPic(c).p, i = l.findIndex(x => x.p === p);
-  $("#cPk").innerHTML = `<button class="small" data-pk="-1" title="Voriges Bild">‹</button><span>${l.length ? `Bild ${i + 1 || "–"} von ${l.length}` : "lädt …"}</span><button class="small" data-pk="1" title="Nächstes Bild">›</button>${cardPick[c.id] ? `<button class="small" data-pk="auto" title="Wieder automatisch wählen">↺</button>` : ""}<button class="small" data-pk="ok">✓</button>`;
+  $("#cPk").innerHTML = `<button class="small" data-pk="-1" title="Voriges Bild">‹</button><span>${l.length ? `${l[i]?.r ? "Reihe: " : ""}Bild ${i + 1 || "–"} von ${l.length}` : "lädt …"}</span><button class="small" data-pk="1" title="Nächstes Bild">›</button>${l.some(x => x.r) ? `<button class="small" data-pk="reihe" title="Zu den Bildern der ganzen Reihe springen">${l[i]?.r ? "Film" : "Reihe"}</button>` : ""}${cardPick[c.id] ? `<button class="small" data-pk="auto" title="Wieder automatisch wählen">↺</button>` : ""}<button class="small" data-pk="ok">✓</button>`;
 }
-function cardPkToggle() { if (cardPk) { cardPkClose(); return; } cardPk = true; $("#cImg").classList.add("on"); $("#cFlip").classList.remove("back"); $("#cPk").hidden = false; cardPkPaint(); $("#cPk").scrollIntoView({ block: "nearest" }); }
+function cardPkToggle() { if (cardPk) { cardPkClose(); return; } cardPk = true; $("#cImg").classList.add("on"); $("#cFlip").classList.remove("back"); $("#cPk").hidden = false; cardPkPaint(); { const c = cardShown[cardCur], co = c && cardIdx[c.k]?.coll; if (co && !REIHB.has(co)) reiheBilder(co).then(() => { if (cardPk) cardPkPaint(); }).catch(() => {}); } $("#cPk").scrollIntoView({ block: "nearest" }); }
 function cardPkGo(v) {
   const c = cardShown[cardCur]; if (!c) return; if (v === "ok") { cardPkClose(); return; }
   if (v === "auto") delete cardPick[c.id];
   else {
-    const l = cardCands(c); if (!l.length) return; const p = cardPic(c).p, i = l.findIndex(x => x.p === p), x = l[i < 0 ? 0 : (i + Number(v) + l.length) % l.length];
+    const l = cardCands(c); if (!l.length) return; const p = cardPic(c).p, i = l.findIndex(x => x.p === p), x = v === "reihe" ? l.find(y => !!y.r !== !!l[i]?.r) || l[0] : l[i < 0 ? 0 : (i + Number(v) + l.length) % l.length];
     cardPick[c.id] = { p: x.p, m: x.m, t: c.collName || c.e?.t || "", n: c.name, ch: c.char, k: c.k, at: Date.now() };
   }
   store.set("su_cardpick", cardPick); $("#cFlip").classList.remove("back");
@@ -10653,15 +10668,22 @@ function zdEtappe(l, hier) {   // l: [{ k, t, y, v, c, min, bud, rev, kino, da }
   const zl = (nm, y) => `<svg x="0" y="${y - 7}" width="14" height="14" viewBox="0 0 24 24" class="zi" style="color:#8b93a5">${ZI[nm]}</svg>`;
   return `<svg class="zdv" data-zdv="c" viewBox="0 0 ${W} ${(geld ? M + R : B + 4) + 17}" role="img" aria-label="Teile der Reihe mit Bewertung, Länge, Einnahmen und Kosten"><line x1="${L}" x2="${W}" y1="${B + .5}" y2="${B + .5}" stroke="#3a4256"/>${zl("stern", 60)}${eng ? "" : zl("dauer", B + 10)}${geld ? zl("geld", M) : ""}${s}${o}</svg>`;
 }
+// Fassung „Tafel“ (Standard): je Teil Plakat, Bewertung, Länge, Kasse. Lange Reihen zeigen erst acht Teile rund um den offenen
+let zdAlle = false; const zdBerg = () => state.opts.zdStil === "berg";
+function zdTafel(l, hier) {
+  const n = l.length, i = Math.max(0, l.findIndex(x => x.k === hier)), ab = zdAlle || n <= 10 ? 0 : Math.min(n - 8, Math.max(0, i - 3)), z = zdAlle || n <= 10 ? l : l.slice(ab, ab + 8), mv = Math.max(...l.map(x => x.v || 0)), mm = Math.max(...l.map(x => x.min || 0)), mg = Math.max(...l.map(x => Math.max(x.rev || 0, x.bud || 0)));
+  const pr = (v, m) => Math.max(3, v / m * 100).toFixed(1) + "%", kein = `<span class="zdtx">–</span>`;
+  return `<div class="zdt${mg ? "" : " og"}"><div class="zdtk"><i></i><span>Bewertung</span><span>Länge</span>${mg ? "<span>Kasse</span>" : ""}</div>${z.map(x => `<button data-zdo="${x.k}" class="${seen[x.k] ? "ges" : ""}${x.k === hier ? " hier" : ""}" aria-label="${esc(x.t)}${x.y ? " (" + x.y + ")" : ""}${seen[x.k] ? ", gesehen" : ""}${x.k === hier ? ", gerade offen" : ""}">${x.p ? `<img src="${IMG}${imgSz("w92")}${esc(x.p)}" alt="" loading="lazy">` : "<i></i>"}${!x.da ? `<span class="zdtb">${x.y ? "kommt " + x.y : "kommt noch"}</span>` : `<span>${x.v ? `<b class="${x.v === mv ? "top" : ""}">${dez(x.v)}</b><u><em class="pt${x.v === mv ? " top" : ""}" style="left:${(x.v * 10).toFixed(0)}%"></em></u>` : kein}</span><span>${x.min ? `<b>${x.min}<small> Min.</small></b><u><em style="width:${pr(x.min, mm)}"></em></u>` : kein}</span>${mg ? `<span>${x.rev || x.bud ? `<b>${x.rev ? usd(x.rev) : "–"}</b><u>${x.rev ? `<em style="width:${pr(x.rev, mg)};background:${zdGeld(x)[0]}"></em>` : ""}${x.bud ? `<em style="width:${pr(x.bud, mg)};background:#7d889e"></em>` : ""}</u>` : kein}</span>` : ""}`}</button>`).join("")}</div>${n > 10 ? `<button class="small zdta" data-zdalle aria-expanded="${zdAlle}">${zdAlle ? "Weniger zeigen" : `Alle ${n} Teile zeigen`}</button>` : ""}`;
+}
 function zdReiheHTML(l, hier) {
   const svg = zdEtappe(l, hier); if (!svg) return ""; const da = l.filter(x => x.da), min = da.reduce((s, x) => s + (x.min || 0), 0), ges = da.filter(x => seen[x.k]), offen = da.filter(x => !seen[x.k]).reduce((s, x) => s + (x.min || 0), 0), q = l.find(x => x.k === zdCSel), geld = l.some(x => x.rev && x.bud), zu = zdZu("zdReihe"), g = q && zdGeld(q);
-  return `<div class="zdk${zu ? " zu" : ""}"><button class="zdh" data-zdauf aria-expanded="${!zu}" data-help="Die Reihe als Bergtour: hoher Berg = gut bewertet, breiter Berg = langer Film, Fahne = gesehen. Die Münze zeigt die Einnahmen, das Graue darin die Kosten.">${zi("zdberg")}<span>Alle am Stück: ${da.some(x => !x.min) ? "über " : ""}${zdStd(min)}<small>${!ges.length ? "Noch keinen Gipfel erreicht" : ges.length < da.length ? `${ges.length} von ${da.length} geschafft${offen ? `, noch ${da.some(x => !x.min && !ges.includes(x)) ? "über " : ""}${zdStd(offen)}` : ""}` : "Alle Gipfel geschafft"}</small></span>${ZI_PF}</button>${zu ? "" : `${svg}<div class="zdl"><span><i style="background:var(--accent)"></i>gesehen</span>${geld ? `<span><i style="background:var(--good);border-radius:50%"></i>eingespielt</span><span><i style="background:#5d687e;border-radius:50%"></i>gekostet</span>` : ""}</div>${q ? `<div class="zdi"><div><b>${esc(q.t)}</b>${q.y ? ` (${q.y})` : ""}<small>${[q.da && q.v ? "★ " + dez(q.v) : "", q.min ? q.min + " Min." : "", q.da ? "" : "kommt noch"].filter(Boolean).join(" · ") || "Noch keine Angaben"}</small>${q.rev || q.bud ? `<small>${[q.bud && usd(q.bud) + " gekostet", q.rev && usd(q.rev) + " eingespielt", g[1]].filter(Boolean).join(" · ")}</small>` : ""}</div>${q.k === hier ? "" : `<button class="small" data-zdo="${q.k}">Öffnen ›</button>`}</div>` : ""}`}</div>`;
+  return `<div class="zdk${zu ? " zu" : ""}"><button class="zdh" data-zdauf aria-expanded="${!zu}" data-help="${zdBerg() ? "Die Reihe als Bergtour: hoher Berg = gut bewertet, breiter Berg = langer Film, Fahne = gesehen. Die Münze zeigt die Einnahmen, das Graue darin die Kosten." : "Alle Teile im Vergleich. Blauer Rand = gesehen, gelb = am besten bewertet. Kasse: farbig sind die Einnahmen, grau die Kosten."}">${zi(zdBerg() ? "zdberg" : "zdtaf")}<span>Alle am Stück: ${da.some(x => !x.min) ? "über " : ""}${zdStd(min)}<small>${!ges.length ? zdBerg() ? "Noch keinen Gipfel erreicht" : "Noch keinen Teil gesehen" : ges.length < da.length ? `${ges.length} von ${da.length} geschafft${offen ? `, noch ${da.some(x => !x.min && !ges.includes(x)) ? "über " : ""}${zdStd(offen)}` : ""}` : zdBerg() ? "Alle Gipfel geschafft" : "Alle Teile gesehen"}</small></span>${ZI_PF}</button>${zu ? "" : `${zdBerg() ? svg : zdTafel(l, hier)}<div class="zdl"><span><i style="background:var(--accent)"></i>gesehen</span>${geld ? `<span><i style="background:var(--good);border-radius:50%"></i>eingespielt</span><span><i style="background:#5d687e;border-radius:50%"></i>gekostet</span>` : ""}<button data-zdstil aria-label="Als ${zdBerg() ? "Tafel" : "Bergtour"} zeigen">${zi(zdBerg() ? "zdtaf" : "zdberg")}${zdBerg() ? "Tafel" : "Bergtour"}</button></div>${q && zdBerg() ? `<div class="zdi"><div><b>${esc(q.t)}</b>${q.y ? ` (${q.y})` : ""}<small>${[q.da && q.v ? "★ " + dez(q.v) : "", q.min ? q.min + " Min." : "", q.da ? "" : "kommt noch"].filter(Boolean).join(" · ") || "Noch keine Angaben"}</small>${q.rev || q.bud ? `<small>${[q.bud && usd(q.bud) + " gekostet", q.rev && usd(q.rev) + " eingespielt", g[1]].filter(Boolean).join(" · ")}</small>` : ""}</div>${q.k === hier ? "" : `<button class="small" data-zdo="${q.k}">Öffnen ›</button>`}</div>` : ""}`}</div>`;
 }
-const zdNehm = (it, d) => ({ k: keyOf("movie", it.id), t: it.title, y: Number((it.date || "").slice(0, 4)) || 0, da: !!it.date && it.date <= today(), v: it.votes ? it.vote : 0, min: d?.runtime || 0, bud: d?.budget > 1e4 ? d.budget : 0, rev: d?.revenue > 1e4 ? d.revenue : 0, kino: !!d && imKino(d) });
+const zdNehm = (it, d) => ({ k: keyOf("movie", it.id), t: it.title, p: it.poster, y: Number((it.date || "").slice(0, 4)) || 0, da: !!it.date && it.date <= today(), v: it.votes ? it.vote : 0, min: d?.runtime || 0, bud: d?.budget > 1e4 ? d.budget : 0, rev: d?.revenue > 1e4 ? d.revenue : 0, kino: !!d && imKino(d) });
 const zdNeu = () => { zdPersonNeu(); zdReiheNeu(); };   // nach „gesehen“ oder ↶
 const zdReiheNeu = () => { const b = $("#zdReihe"); if (b && zdTeile.length) b.innerHTML = zdReiheHTML(zdTeile, detailKey); };
 async function zdReiheLad(k, cid, parts) {   // Länge und Kasse stehen nur beim einzelnen Film; einmal geholt, bleiben sie gemerkt
-  zdTeile = []; zdCSel = null; if (parts.filter(x => x.date && x.date <= today()).length < 2) return;
+  zdTeile = []; zdCSel = null; zdAlle = false; if (parts.filter(x => x.date && x.date <= today()).length < 2) return;
   const b = $("#zdReihe"), da = parts.map(x => detailCache.get(keyOf("movie", x.id))); if (da.some(x => !x)) b.innerHTML = `<div class="help">Lade Längen und Einnahmen …</div>`;
   const l = parts.map((it, i) => zdNehm(it, da[i])); await pool(l.map((_, i) => i).filter(i => !da[i]), 4, async i => { l[i] = zdNehm(parts[i], await titleDetails("movie", parts[i].id).catch(() => null)); });
   if (detailKey !== k || !b.isConnected) return; zdTeile = l; zdReiheNeu();
@@ -10669,7 +10691,9 @@ async function zdReiheLad(k, cid, parts) {   // Länge und Kasse stehen nur beim
 $("#detail").addEventListener("click", e => {
   const t = e.target, o = t.closest("[data-zdo]"), v = t.closest('[data-zdv="c"]');
   if (t.closest("[data-zdauf]")) { state.opts.zdReihe = zdZu("zdReihe"); saveOpts(); zdReiheNeu(); }
-  else if (o) { trailKeep(); openDetail("movie", Number(o.dataset.zdo.split(":")[1])); }
+  else if (t.closest("[data-zdalle]")) { zdAlle = !zdAlle; zdReiheNeu(); }
+  else if (t.closest("[data-zdstil]")) { state.opts.zdStil = zdBerg() ? "tafel" : "berg"; saveOpts(); buzz(8); zdReiheNeu(); }
+  else if (o) { if (o.dataset.zdo === detailKey) return; trailKeep(); openDetail("movie", Number(o.dataset.zdo.split(":")[1])); }
   else if (v) { const q = zdNah(v, e, [])[1], z = zdTeile.find(p => q.x >= p.y0 && q.x < p.y0 + p.w); if (z) { zdCSel = zdCSel === z.k ? null : z.k; zdReiheNeu(); } }
 });
 
@@ -12602,16 +12626,17 @@ async function polAuf(k) {
   try {
     const r = await tmdb(`/${e.type}/${e.id}/images`, { include_image_language: "de,en,null" }); if (run !== PO.run) return;
     const p = (r.posters || []).slice().sort((a, b) => (b.iso_639_1 === "de") - (a.iso_639_1 === "de")).slice(0, 6), s = (r.backdrops || []).filter(x => !x.iso_639_1).slice(0, 14); PO.l = [...s.slice(0, 7).map(x => [x.file_path, 1]), ...p.map(x => [x.file_path, 0]), ...s.slice(7).map(x => [x.file_path, 1])];
+    reiheVon(k).then(reiheBilder).then(b => { if (!b || run !== PO.run) return; PO.l = [...PO.l, ...[...b.p.map(p => [p, 0, 1]), ...b.b.map(p => [p, 1, 1])].filter(x => !PO.l.some(y => y[0] === x[0]))]; polBilder(); }).catch(() => {});
   } catch { if (run !== PO.run) return; PO.l = null; } polBilder();
 }
 function polMal() {
   const e = erin[PO.k]; if (!e) return;
-  $("#polBody").innerHTML = `<h2>${esc(e.title)}</h2><div class="polg">${ghPol(e, -1.5)}</div><input type="text" id="polN" maxlength="40" value="${esc(e.n || "")}" placeholder="Eigene Worte dazu …" aria-label="Eigene Worte auf dem Polaroid" autocomplete="off"><h3 class="fh">Anderes Bild</h3><div class="alstrip" id="polB"></div>
+  $("#polBody").innerHTML = `<h2>${esc(e.title)}</h2><div class="polg">${ghPol(e, -1.5)}</div><input type="text" id="polN" maxlength="40" value="${esc(e.n || "")}" placeholder="Eigene Worte dazu …" aria-label="Eigene Worte auf dem Polaroid" autocomplete="off"><h3 class="fh">Anderes Bild</h3><div class="alstrip" id="polB"></div><div id="polR" hidden><h3 class="fh">Bilder zur ganzen Reihe</h3><div class="alstrip"></div></div>
     <div class="actions"><button data-po="auf">Titel öffnen ›</button><button data-po="weg">${ghI("weg")} Abnehmen</button></div>`; polBilder();
 }
 function polBilder() {
-  const e = erin[PO.k], b = $("#polB"); if (!e || !b) return; const s = b.scrollLeft;
-  b.innerHTML = `${PO.l?.length ? "" : `<span class="note">${PO.l ? "Lade Bilder …" : "Bilder gerade nicht erreichbar."}</span>`}${(PO.l || []).map(([p, q], i) => `<button class="polt${q ? " quer" : ""}${p === e.img ? " on" : ""}" data-pi="${i}" aria-label="${q ? "Szenenbild" : "Titelbild"} ${i + 1}" style="background-image:url('${IMG}${imgSz(q ? "w300" : "w185")}${esc(p)}')"></button>`).join("")}<button class="polt buch" data-po="buch">${ghI("buch")}<span>Buchcover</span></button>`; b.scrollLeft = s;
+  const e = erin[PO.k], b = $("#polB"); if (!e || !b) return; const s = b.scrollLeft, bi = r => (PO.l || []).map(([p, q, z], i) => !!z !== !!r ? "" : `<button class="polt${q ? " quer" : ""}${p === e.img ? " on" : ""}" data-pi="${i}" aria-label="${q ? "Szenenbild" : "Titelbild"} ${i + 1}" style="background-image:url('${IMG}${imgSz(q ? "w300" : "w185")}${esc(p)}')"></button>`).join("");
+  b.innerHTML = `${PO.l?.length ? "" : `<span class="note">${PO.l ? "Lade Bilder …" : "Bilder gerade nicht erreichbar."}</span>`}${bi(0)}<button class="polt buch" data-po="buch">${ghI("buch")}<span>Buchcover</span></button>`; b.scrollLeft = s; const R = $("#polR"), h = bi(1), rs = R.lastElementChild.scrollLeft; R.hidden = !h; R.lastElementChild.innerHTML = h; R.lastElementChild.scrollLeft = rs;
 }
 function polSetz(img, q) { const e = erin[PO.k]; if (!e) return; e.img = img; if (q) e.q = 1; else delete e.q; e.x = Math.min(e.x, 1 - erinB(e)); erinSave(); $("#ghPolDlg .polg").innerHTML = ghPol(e, -1.5); polBilder(); buzz(8); }
 async function polBuch(b) {   // nur auf Antippen: Vorlage bei Wikidata, Umschlag bei Open Library oder AniList
@@ -19188,7 +19213,8 @@ const WHATSNEW = {
            "♀ Frauen am Werk: drei Punkte bei jedem Film für Regie, Drehbuch und Hauptrolle. Antippen nennt die Namen",
            "👆 Langes Drücken klappt wieder auf allen Knöpfen mit gezeichneten Zeichen",
            "🏙 Lebenswerk im Personen-Fenster: alle Titel als Häuserzeile nach Jahren. Was du gesehen hast, leuchtet",
-           "⛰ Filmreihe als Bergtour: Bewertung, Länge, Kosten und Einnahmen in einem Bild, dazu wie viele Stunden noch fehlen",
+           "📚 Filmreihe als Tafel: Bewertung, Länge, Kosten und Einnahmen aller Teile, dazu wie viele Stunden noch fehlen. Umschaltbar auf Bergtour",
+           "🖼 Bilder zur ganzen Filmreihe: im Reiter Reihe und zur Auswahl für Sammelkarten und Polaroids",
            "📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
            "✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
            "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu",
@@ -20333,7 +20359,7 @@ function allAtGlanceHTML() {
       R("👁 Kennst du aus … · 🎞 Ähnliche Titel", "Reiter Entdecken"),
       R("🧵 Staffel-Fäden", "Serie → Entdecken → „Wann dabei?“ → Als Fäden, oder 🎲 → Filmfäden → Beispiele"),
       R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien im Reiter Entdecken, 📺 auch bei Filmreihen im Reiter Reihe"),
-      R("📚 Filmreihe", "Reiter Reihe: alle Teile der Reihe nach. ⛰ Bergtour: hoch = gut bewertet, breit = lang, Fahne = gesehen, Münze = Einnahmen und Kosten"),
+      R("📚 Filmreihe", "Reiter Reihe: alle Teile im Vergleich: Bewertung, Länge, Einnahmen und Kosten. Blauer Rand = gesehen. Unten umschaltbar auf ⛰ Bergtour"),
       R("🏷 Was kommt darin vor?", "Reiter Inhalt, aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
@@ -20814,7 +20840,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
+const SU_KEYS = new Set("zdStil tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {

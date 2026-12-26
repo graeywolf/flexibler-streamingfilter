@@ -53,9 +53,9 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 296 | bereit, Beta-Lauf 4 | 📺 **TMDB, Staffeln:** 12 Staffeln im Vergleich, 13 Text je Staffel zum Aufklappen, stört nicht | Spoiler |
 | 297 | bereit, Beta-Lauf 4 | 👤 **TMDB, Personen:** 15 Alter und Todestag, 16 andere Namen (Fenster und Suche) | nur lateinische Schrift |
 | 298 | bereit, Beta-Lauf 4 | 🆕 **10 Diese Woche neu, nur aus der Merkliste:** erst prüfen, was Glocke und „Neu & bald“ schon zeigen | nichts doppelt bauen |
-| 299 | bereit, Beta-Lauf 4 | ⛰ **Reiter „Reihe“: Fassung C „Tafel“ statt Bergtour** (je Teil Plakat, Bewertung, Länge, Einnahmen und Kosten). Er mag A auch: Bergtour bleibt umschaltbar. Lange Reihen (27 Bond-Filme) einklappen | Entwurf aus Lauf 3; Lebenswerk bleibt A Häuserzeile |
+| 299 | in Beta | ⛰ **Reiter „Reihe“: Fassung C „Tafel“ statt Bergtour** (je Teil Plakat, Bewertung, Länge, Einnahmen und Kosten). Er mag A auch: Bergtour bleibt umschaltbar. Lange Reihen (27 Bond-Filme) einklappen | Entwurf aus Lauf 3; Lebenswerk bleibt A Häuserzeile |
 | 301 | bereit, Beta-Lauf 4 | ✒ **18 Echter Schriftzug** im Titel-Fenster, sonst normaler Titel | dunkle Schriftzüge auf dunklem Grund lesbar machen, Titel bleibt als Text für Vorlesen und Suche |
-| 302 | bereit, Beta-Lauf 4 | 🖼 **Bilder zur ganzen Reihe:** im Reiter „Reihe“ und als eigener Abschnitt in der Bildauswahl (Sammelkarten, Gefühls-Haufen, Erinnerungswand) | wirken wie Plakate, er findet sie besser als die Filmbilder |
+| 302 | in Beta | 🖼 **Bilder zur ganzen Reihe:** im Reiter „Reihe“ und als eigener Abschnitt in der Bildauswahl (Sammelkarten, Gefühls-Haufen, Erinnerungswand) | wirken wie Plakate, er findet sie besser als die Filmbilder |
 | 303 | bereit, Beta-Lauf 4 | 🎬 **14 Regie und Drehbuch je Folge:** kleine Zeile, wenn man eine Folge öffnet | – |
 | 304 | bereit, Beta-Lauf 4 | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
 | 305 | mit 4.74 | 🐞 Programmtext auf „Abo-Tagebuch“ und abbrechendes langes Drücken: auf `dev` behoben, geht mit 4.74 live, nicht eilig | – |
