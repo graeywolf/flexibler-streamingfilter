@@ -108,6 +108,10 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Gegenseitig prüfen statt Punkte vergeben:** Ein anderer Agent sucht die Schwachstellen eines Entwurfs, bevor er eingebaut wird. Noten von 0 bis 10 taugen nur zum Aussortieren, die Reihenfolge legt der Besitzer fest.
 - Bewährt haben sich verschiedene Blickwinkel (täglicher Nutzer, neuer Nutzer, Gestalter).
 - **Fremder Code-Prüfer vor der ersten Beta** (nur lesen, Verdächtiges nachstellen, Auftrag „täglicher Nutzer mit vielen Daten“): fand am 26.12.2026 zehn Fehler, die 100 grüne Tests nicht zeigten.
+- **Mehrere Entwürfe gleichzeitig:** Jeder Agent bekommt einen eigenen Klon, eigene CSS-Kürzel und eine eigene Testdatei. Zurück kommt ein Patch, eingespielt wird mit `git apply --3way`. Danach auf doppelte Zeilen und doppelte Zeichen prüfen. Reparaturen zuerst einbauen, dann die Klone ziehen.
+- **Klassen wie `.leer` nie an ein `<dialog>` hängen**, wenn sie `display` setzen. Eine Regel fängt es inzwischen ab.
+- **Nachts testen:** Tests mit leerem Anfang dürfen nicht an der Uhrzeit hängen (Erfolg „Nachteule“).
+- Höchstens fünf bis acht Fragen am Morgen, jede mit Vorauswahl.
 - **Beta erst, wenn alle betroffenen Tests fertig und grün sind.** Jeder Testlauf schreibt in einen eigenen Ordner.
 - Nach jedem Lauf kurz sagen, was gut und was schlecht lief, und neue Erkenntnisse hier ergänzen.
 - Gegen das Wochenlimit hilft der Wecker nicht.
