@@ -74,10 +74,10 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | „Alles gesehen?“ | Beim Markieren einer Serie als gesehen: alle erschienenen Folgen abhaken (zählen nicht im Tagebuch als heute geschaut). Abschaltbar: ⚙ → 👁 Gesehen & Fortschritt |
 | 🔍 neben Alle/Filme/Serien | In Merkliste und Gesehen: sucht nur in dieser Liste |
 | ✕ | Neben der Suche: Suche löschen. Mehrere Titel bearbeiten: Titel lange drücken → ☑ Mehrere auswählen, weitere antippen. Unten: 👁 Gesehen / ☆ Merkliste, 📂 In Liste, ❤, 🗑. ✕ unten beendet die Auswahl |
-| 🗂 Reiter im Titel | Unter den Diensten: 🧭 Entdecken, 📚 Reihe (bei Serien 📺 Staffeln), 🏷 Inhalt, ℹ️ Mehr. Dein Reiter wird für Filme und Serien getrennt gemerkt, angefangene Serien starten bei Staffeln |
+| 🗂 Reiter im Titel | Unter den Diensten: Entdecken, Reihe (bei Serien 📺 Staffeln), Inhalt, Mehr. Dein Reiter wird für Filme und Serien getrennt gemerkt, angefangene Serien starten bei Staffeln |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
 | 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt alle Titel links und die Leiste rechts. Zeiten ohne Titel sind kurz und laufen im Zeitraffer durch. 📳 gibt bei jedem Zeitraum mit Titeln ein kleines Tak (an/aus oben). Auf der dünnen Linie oben ist jedes Jahr gleich breit. 🔍 sucht einen Titel und fährt hin, bei mehreren Zeiten von der ersten bis zur letzten. 〰 verbindet Titel, die zu mehreren Zeiten spielen, mit farbigen Linien (Antippen nennt den Titel, ↓ ↑ springt zur nächsten Zeit). „Reihen“ zeigt Filmreihen, Universen und Buchreihen als Balken untereinander, auch weit in der Zukunft (Dune, Star Trek). Antippen klappt die Titel mit Quelle auf, 📌 heftet eine Reihe zum Vergleichen oben an, die Auswahl darüber vergrößert einen Teil der Achse. Alle Angaben sind ohne Gewähr. ⓘ sagt, woher die Zeiten kommen und wie genau sie sind, dort kannst du auch Fehler melden |
-| 🎵 Soundtrack | Im Titel-Fenster unter 🏷 Inhalt aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
+| 🎵 Soundtrack | Im Titel-Fenster unter Inhalt aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
 | 🎧 Märchen | Kategorie „Kinder“ oder „Familie“ antippen, dann „Märchen anhören“ über den Titeln. Auch unter ⚙ → 🎨 → 🧸 Kindermodus |
 | 🔁 Nochmal gesehen | Titel-Fenster unter den Sternen „Heute nochmal“, oder in Gesehen lange drücken |
 | 🎓 Üben | `anleitung.html`: die App mit Beispieldaten ausprobieren, eigene Daten bleiben unberührt. Fünf Anlässe, geht auch ohne Schlüssel |
@@ -89,17 +89,17 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 | 🆓 | Gratis-Dienste & Mediatheken als ein Knopf in der Leiste. Auswahl: ⚙ → Meine Dienste ganz oben |
 | 📈 Bewertung | Karriere-Kurve: farbigen Knopf über der Kurve antippen = TMDB → IMDb → 🍅 Rotten Tomatoes (gilt für alle); lange auf die Kurve drücken = Auswahl |
 | 👀 Bekannte Gesichter | Sammelkarten-Sortierung: wen du am längsten auf dem Bildschirm hattest |
-| 🌠 Universum | Im Titel-Fenster unter 🧭 Entdecken: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
+| 🌠 Universum | Im Titel-Fenster unter Entdecken: alle Filme & Serien aus demselben Franchise/Universum (Wikidata) |
 | 🛡 Inhalts-Ampel | Gesicht unter den Knöpfen im Titel-Fenster: 🟢 nichts Auffälliges eingetragen, 🟡 ein Blick lohnt sich, 🔴 bitte vorher anschauen, ⚪ zu wenig Angaben. Antippen zeigt warum. Einstellen: ⚙ → 👆 Bedienung → Inhalts-Ampel. Grün ist keine Garantie |
 | 🪄 Suche in Worten | 🔍 antippen und beschreiben: „Krimi nach 2015 unter 2 Stunden“, „lustige Filme aus den 90ern“, „koreanische Serien ohne Horror“, „gute Filme ab 12 auf Netflix“. Den Vorschlag antippen stellt die Filter ein, ↶ nimmt es zurück |
 | 🙈 Nicht mein Ding | ⚙ → 📺 Dienste & Inhalte: Arten antippen, die nie vorgeschlagen werden sollen. Gezielte Suche und deine Listen bleiben, wie sie sind |
 | ⏳ Läuft bald aus | Braucht einen kostenlosen Schlüssel (⚙ → 🔑 Zugänge, etwa 2 Minuten). Danach zeigt die Merkliste, was deine Dienste bald verlässt, und 🔔 meldet es |
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
-| 📖 Nach dem Buch … | Im Titel-Fenster unter 🏷 Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
+| 📖 Nach dem Buch … | Im Titel-Fenster unter Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
-| 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter 🏷 Inhalt und ℹ️ Mehr |
-| 🏷 Was kommt darin vor? | Im Titel-Fenster unter 🏷 Inhalt aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden. Lange drücken = mit ★ merken, alle gemerkten stehen unter 🔍 |
+| 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter Inhalt und Mehr |
+| 🏷 Was kommt darin vor? | Im Titel-Fenster unter Inhalt aufklappen: Themen, Stimmung, Schauplätze, Listen anderer Nutzer. Merkmal antippen = andere Filme und Serien damit, mehrere lassen sich verbinden. Lange drücken = mit ★ merken, alle gemerkten stehen unter 🔍 |
 | 📋 Nutzerlisten merken | In „Was kommt darin vor?“ bei „Listen von Nutzern“ eine Liste lange drücken = ★. Übersicht: Merkliste → 📋 Nutzerlisten. Antippen öffnet die Liste, ★ nimmt sie wieder weg |
 | 🧪 Stöbern | 🎲 → Stöbern: Schlagwörter & Themen (mit Vorschlägen), Channel-Gruppen, Laufzeit max. X, vergessene Ecke (ohne Bild/Beschreibung/Abo) |
 | 📊 Kosten und Kinokasse · Vom Kino nach Hause | Im Titel-Fenster unter „Mehr“. Der Strich im Balken markiert das 2,5-Fache der Kosten, ab dort hat sich ein Film im Kino meist gelohnt |
@@ -221,7 +221,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedbac
 - **Kinderabend:** Filme, FSK ≤ 6.
 - **Was kommt als Nächstes?** Merkliste → oben „▶ Als Nächstes“ → „✓ gesehen“ hakt die Folge ab.
 - **Termine im Handy-Kalender:** Merkliste → 🎬 Kalender → „.ics exportieren“ → Datei mit dem Kalender öffnen.
-- **Ganze Filmreihe:** Film öffnen → Reiter „📚 Reihe“.
+- **Ganze Filmreihe:** Film öffnen → Reiter „Reihe“.
 - **Was schauen wir heute?** 🎲 → ⚔️ Film-Duell → Merkliste und Art auswählen (z. B. nur Anime) → immer den lieberen Titel antippen, bis ein Sieger feststeht. Zu wenig gemerkt? „✨ Mit Vorschlägen auffüllen“ nimmt beliebte Titel deiner Dienste dazu, auch beim 🎡 Rad. Gemerkt werden sie nur mit ☆.
 - **Filmabend zu dritt:** 🎲 → 🍿 Filmabend → pro Person Kategorien antippen (1× 👍, 2× 🚫, „＋ Kategorie“ für eigene) → bei mehreren Wünschen „eins davon reicht“ oder „alles zusammen“ wählen → „Filme finden“. „nur meine Dienste“ aus zeigt auch alles andere; „⬇ Mehr suchen“ lädt weitere Treffer.
 - **Welches Jahr steht am Titel?** Das Jahr, in dem der Film zuerst regulär ins Kino kam, meist im Herkunftsland. Bei Serien die erste Ausstrahlung. Kam er in Deutschland erst in einem späteren Jahr ins Kino, kannst du das im Titel-Fenster einblenden (⚙ → Bedienung → 🎬 Titel-Fenster, Standard aus).
