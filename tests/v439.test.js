@@ -1,3 +1,4 @@
+process.on('unhandledRejection', e => { console.log('✗ Abbruch: ' + String(e.stack).replace(/\n/g, ' | ').slice(0, 900)); process.exit(1); });
 // v4.39: Genre-Animationen, Personenbilder statt Buchstaben, Erfolge, Raum mit Begleiter, roter Faden
 const { start, fresh, check, finish, OUT } = require('./lib');
 const path = require('path');

@@ -1,6 +1,14 @@
-from PIL import Image; import os,sys
+from PIL import Image; import os
 H='hi/'; O='../../bilder/raum/'; g=0
+def ab(a,b,q,k=1,alpha=False):
+    global g
+    if not os.path.exists(H+a+'.png'): return          # nicht neu berechnet: vorhandenes Bild bleibt
+    i=Image.open(H+a+'.png').convert('RGBA' if alpha else 'RGB')
+    if k!=1: i=i.resize((round(i.width*k),round(i.height*k)),Image.LANCZOS)
+    i.save(O+b+'.webp',quality=q,method=6,alpha_quality=85); s=os.path.getsize(O+b+'.webp'); g+=s; print(b,i.size,s//1024,'KB',end=' · ')
 for z in ('tag','abend','morgen','nacht'):
-    for a,b,q in [(f'gross-{z}',f'zimmer-{z}',84),(f'pfl-{z}',f'pflanze-{z}',84)]+[(f'ebene-{z}-{n}',f'wuchs-{n}-{z}',80) for n in range(1,6)]:
-        i=Image.open(H+a+'.png'); i=i.convert('RGBA' if 'ebene' in a else 'RGB'); i.save(O+b+'.webp',quality=q,method=6,alpha_quality=85); s=os.path.getsize(O+b+'.webp'); g+=s; print(b,i.size,s//1024,end=' · ')
+    ab(f'gross-{z}',f'zimmer-{z}',84); ab(f'pfl-{z}',f'pflanze-{z}',84)
+    for n in range(1,6): ab(f'ebene-{z}-{n}',f'wuchs-{n}-{z}',80,alpha=True)
+    ab(f'tv-{z}',f'tv-gross-{z}',82,alpha=True); ab(f'tvwand-{z}',f'tv-wand-{z}',82,alpha=True); ab(f'brett-{z}',f'brett-{z}',80,.7,True); ab(f'kiste-{z}',f'kiste-{z}',82,alpha=True); ab(f'nah-{z}',f'nah-{z}',80)
+ab('sachen','sachen',82,alpha=True)
 print('\nzusammen',g//1024,'KB')

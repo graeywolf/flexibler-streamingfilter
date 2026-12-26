@@ -6,6 +6,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **🧸 Spielzeugkiste im Raum:** 24 Spielsachen, jedes führt in seinen Bereich. Lieblinge kommen auf Fensterbank, Rechner oder Schreibtisch.
+- **🛋 Inventar unter dem Raum:** großer oder kleiner Fernseher, Schrank oder Wandregal. Kiste, Glas und Polaroids lassen sich wegräumen.
+- **🫙 Einmachglas** mit deinen Titelbildern (Gefühls-Haufen) und **Polaroids** über dem Fenster (Erinnerungswand).
+- **🔍 Näher heran:** Der Knopf unten rechts fährt an Schreibtisch und Fenster.
 - **🎭 Drei neue Genre-Animationen:** Drama (jemand malt eine Sonne auf die beschlagene Scheibe), Familie (das Titelbild wird zum Papierflieger) und Animation (erst Bleistift, dann Farbe).
 - **👋 Leichterer Einstieg für Neue:** Willkommen ohne Scrollen, mit Weg zur Anleitung. Auf dem iPhone steht, was zuerst kommt.
 - **🔑 Schlüssel eintragen verzeiht mehr:** Mitkopiertes fällt weg, der große Knopf unten prüft direkt, und bei einem Fehler steht da, was hilft.
