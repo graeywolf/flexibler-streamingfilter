@@ -40,7 +40,7 @@ const path = require('path');
   await page.evaluate(() => { const im = [...$$('#hStrip img')].find(i => i.naturalWidth && Math.abs(i.getBoundingClientRect().left - $('#dHero').getBoundingClientRect().left) < 3), b = document.createElement('div'); b.id = 'probe'; b.style.cssText = 'position:fixed;inset:0;z-index:99;background:#111;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start'; $('#detail').append(b);
     for (const l of [...GFX.GENRE.map(o => [o.id]), ['fantasy', 'horror'], ['scifi', 'western']]) { const c = document.createElement('canvas'), k = document.createElement('div'); k.append(c); b.append(k); GFX.titel(c, im, 200, 84, l, l.length > 1 ? .75 : GFX.GENRE.find(o => o.id === l[0]).still); } });
   await w(200); await shot('alle-genres');
-  const farb = await page.evaluate(() => $$('#probe canvas').length); check('alle sechs Genres und Überlagerungen zeichnen', farb === 8); await page.evaluate(() => { $('#probe').remove(); $('#detail').close(); });
+  const farb = await page.evaluate(() => $$('#probe canvas').length); check('alle sechs Genres und Überlagerungen zeichnen', farb === 14); await page.evaluate(() => { $('#probe').remove(); $('#detail').close(); });
   await w(400);
   await page.evaluate(() => { state.gsel = { fantasy: 1, western: 1, drama: 1 }; renderNav(); loadView(true); }); await page.waitForSelector('canvas.gfxl', { timeout: 6000 }); await w(800);
   g = await page.evaluate(() => { const c = $('canvas.gfxl'); return c && { g: c.dataset.g, b: c.getBoundingClientRect().width, s: document.documentElement.scrollWidth <= innerWidth + 1 }; });

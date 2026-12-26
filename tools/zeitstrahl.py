@@ -2,6 +2,7 @@
 """Baut daten/zeitstrahl.json: wann Filme und Serien spielen (Wikidata P2408, CC0).
 Aufruf: tools/zeitstrahl.py ORDNER   (darin film.json, tv.json, per.json aus den Abfragen unten; mit --holen werden sie geladen)
        tools/zeitstrahl.py ORDNER --reihen [--holen]   baut stattdessen daten/reihen.json (siehe unten)
+       tools/zeitstrahl.py --hand                      wendet nur die Handliste daten/zeitstrahl_hand.json auf beide Dateien an
 Format: {"p":[[von,bis,Name],…], "t":[[Art 0=Film 1=Serie, TMDB-Nummer, Index in p, Titel, Bekanntheit],…]}"""
 import json, os, re, subprocess, sys, pathlib
 T = 'SELECT ?f ?fLabel ?id ?p ?sl WHERE { ?f wdt:%s ?id ; wdt:P2408 ?p ; wikibase:sitelinks ?sl . SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". } }'
@@ -13,6 +14,27 @@ def hol(n, q):
 REIHEN = '--reihen' in sys.argv
 if '--holen' in sys.argv and not REIHEN:
     for n, q in Q.items(): hol(n, q)
+# ---------- Von Hand geprüfte Zeiten (daten/zeitstrahl_hand.json) gewinnen immer gegen Wikidata ----------
+def hand_liste(pl, liste):
+    H = json.loads((pathlib.Path('daten') / 'zeitstrahl_hand.json').read_text()); pi = {tuple(p): i for i, p in enumerate(pl)}
+    for h in H['t']:
+        da = [r for r in liste if r[:2] == [h['art'], h['id']]]; liste[:] = [r for r in liste if r[:2] != [h['art'], h['id']]]
+        for p in map(tuple, h['neu']):
+            if p not in pi: pi[p] = len(pl); pl.append(list(p))
+            liste.append([h['art'], h['id'], pi[p], da[0][3] if da else h['titel'], da[0][4] if da else h['bekannt']])
+    liste.sort(key=lambda r: (sum(pl[r[2]][:2]) / 2, -r[4]))
+def hand_reihen(gruppen):
+    H = json.loads((pathlib.Path('daten') / 'zeitstrahl_hand.json').read_text()); neu = {('tv:' if h['art'] else 'movie:') + str(h['id']): sorted([p[0], p[1]] for p in h['neu']) for h in H['t'] + H['r'] if h['neu']}; n = 0
+    for g in gruppen:
+        for x in g['w']:
+            if x.get('k') in neu and x['z'] != neu[x['k']]: print('Reihe', g['n'], '|', x['n'], x['z'], '->', neu[x['k']]); x['z'] = neu[x['k']]; n += 1
+        g['w'].sort(key=lambda x: (min(x['z']), x['n']))
+    return n
+if '--hand' in sys.argv:   # nur die Handliste auf die fertigen Dateien anwenden, ohne neu zu laden
+    d = pathlib.Path('daten'); j = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    Z = json.loads((d / 'zeitstrahl.json').read_text()); R = json.loads((d / 'reihen.json').read_text()); a = len(Z['t'])
+    hand_liste(Z['p'], Z['t']); (d / 'zeitstrahl.json').write_text(j(Z)); print(a, '->', len(Z['t']), 'Einträge,', hand_reihen(R['g']), 'Zeilen in Reihen'); (d / 'reihen.json').write_text(j(R)); sys.exit()
+
 rows = lambda n: json.load(open(W / (n + '.json')))['results']['bindings']
 val = lambda x, k: x.get(k, {}).get('value', '')
 def jahr(s):
@@ -148,7 +170,7 @@ if REIHEN:
             y = {kk: v for kk, v in x.items() if kk in ('n', 'k', 'q', 'c', 'b', 'r') and v}; y.update({'f': 1} if x.get('f') else {}); y['z'] = eng(x['z']); W4.append(y)
         n = next((b[0] for b in BELEG if key(b[0]) == k), None) or re.sub(r'[- ](Franchise|Universum|Filmreihe|Reihe|Saga|Multiversum)$', '', gn[hg])
         aus.append({'n': n, 'q': hg, 's': max(s, 30) if k in fest else s, 'w': W4, 'o': [[kk, v[1]] for kk, v in sorted(o.items(), key=lambda q: -q[1][0])[:12]], 'on': len(o)})
-    aus.sort(key=lambda g: -g['s'])
+    aus.sort(key=lambda g: -g['s']); hand_reihen(aus)
     for n, q in OHNE:
         if G.get(q): print('hat inzwischen Jahreszahlen:', n)
     (z / 'reihen.json').write_text(json.dumps({'q': 'Wikidata (CC0), Zitate aus TMDB', 'g': aus, 'x': [[n, q] for n, q in OHNE if not G.get(q)]}, ensure_ascii=False, separators=(',', ':')))
@@ -170,6 +192,6 @@ for (art, i), (t, sl, ps) in out.items():
     for p in sorted(fein, key=lambda p: p[1] - p[0])[:3]:
         if p not in pi: pi[p] = len(pl); pl.append(list(p))
         liste.append([art, i, pi[p], t, sl])
-liste.sort(key=lambda r: (sum(pl[r[2]][:2]) / 2, -r[4]))
+hand_liste(pl, liste)
 (z / 'zeitstrahl.json').write_text(json.dumps({'q': 'Wikidata (CC0)', 'p': pl, 't': liste}, ensure_ascii=False, separators=(',', ':')))
 print(len(liste), 'Einträge,', len({(r[0], r[1]) for r in liste}), 'Titel,', len(pl), 'Zeiträume')

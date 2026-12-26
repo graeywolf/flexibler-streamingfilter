@@ -51,6 +51,8 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Übersichtlich-Modus (Standard aus): Was neu in eine Umschaltleiste kommt, braucht einen zweiten erreichbaren Ort.
 - **Jede neue Funktion** kommt in ⓘ → „Alles auf einen Blick“ (`allAtGlanceHTML`, bei Bedarf `GO_FN`).
 - **Löschen von Eigenem** immer über `askDel()` (Warnung mit Inhalt, dann gedrückt halten), nie `confirm()`. Einzelne Titel stattdessen mit ↶ in der Meldung.
+- **Zahlen sichtbar machen** (Lieblingsstil des Besitzers, 26.12.2026): Vorbilder sind „Hinter der Kamera“ (`teamBild`: ein geteilter Balken, wenige ruhige Farben, darunter die Legende mit Zahlen) und die Kosten an der Kinokasse (`geldBild`: Grün und Rot sagen das Ergebnis ohne Text). Man soll alles auf einen Blick sehen. Diese Vorgabe jedem Gestalter-Agenten mitgeben. **Warum er es mag:** Ein Bild trägt mehrere Informationen zugleich (wie viel insgesamt, wer hat den größten Anteil, genaue Zahl), jede einzeln gut ablesbar, nichts muss erklärt werden. Also den Gedanken übernehmen, nicht die Balkenform kopieren. Andere, kreative Darstellungen sind ausdrücklich erwünscht.
+- **Zeichen statt Emojis** (26.12.2026): In Fenstern, Überschriften und Knöpfen gezeichnete Zeichen (`zi("name")`) in Akzentfarbe. Ausnahmen: ⚙ Einstellungen, der Würfel 🎲, Emojis mit eigener Bedeutung (🍅, Flaggen, Genres, eigene Kategorien).
 - Zahlen-Filter folgen dem Muster ≥ ab / ≤ bis / = genau.
 
 ## Branches & Kanäle
@@ -63,7 +65,9 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Beta veröffentlichen: `tools/publish_beta.sh` (nimmt `dev:index.html`, erzeugt `beta/` mit `tools/make_beta.py`, prüft, committet nur `beta/` auf `main`, pusht). Fußzeile über `COAUTHOR="Co-Authored-By: …"`.
 
 ### Wohin veröffentlichen? (Festlegung des Besitzers vom 22.12.2026)
-- **Gemeinsame Arbeit im Chat** (er schreibt mit, einzelne Wünsche): bauen, testen, dann **direkt live** als neue Version. Die Freigabe gilt dafür dauerhaft, nicht extra nachfragen. Die Beta danach auf denselben Stand bringen.
+- **Gemeinsame Arbeit im Chat** (er schreibt mit, kein langer Agentenlauf; Festlegung vom 26.12.2026): **Live-Pfad.** Auf `dev` bauen, das Betroffene testen, sammeln, dann Video schicken, sein „passt“ abwarten und gesammelt live stellen (nächster Punkt). Die Beta nur, wenn er etwas vorher am Handy ausprobieren will. Nach einem langen Lauf von selbst wieder hierher wechseln.
+- **Live sammeln (Wunsch vom 25.12.2026):** Eine Live-Version lohnt ab etwa **5 kleinen Änderungen oder 2 großen mit ein paar kleinen**, in der Regel höchstens eine am Tag. Will er früher live, freundlich bremsen: „Das wäre noch zu klein, wollen wir noch etwas dazunehmen?“ und offene Punkte aus `BACKLOG.md` vorschlagen. Sofort live gehen echte Fehler, die ihn stören, und alles, wo er nach dem Hinweis dabei bleibt. Nach jeder Änderung kurz sagen, wie viele schon gesammelt sind.
+- **Gesamttest an einer Kopie** (eigener Klon oder `git worktree`), damit im Arbeitsordner weitergebaut werden kann. Er gilt nur für genau den getesteten Stand: Kommt danach etwas dazu, vor dem Live-Stellen neu testen.
 - **Unbeaufsichtigter Lauf** (Zeitbudget wie „1,5–3 Stunden“, Hilfs-Agenten bauen selbst oder entwickeln Ideen): nur **Beta**, live erst nach seiner Freigabe.
 - Sagt er ausdrücklich „erst Beta“ oder „nur notieren“, gilt das.
 - Live-Release: `dev` nach `main` mergen, dann Release-Schritte unten.
@@ -100,12 +104,30 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Zeitpunkt nachsehen:** `get_session` ohne Nummer → `external_metadata.rate_limit_info.resetsAt` (Unix-Zeit). Den Verbrauch in Prozent sieht Claude nicht, nur der Besitzer (Einstellungen → Nutzung).
 - **Wecker stellen:** `send_later` auf 5 Minuten nach `resetsAt`, mit der Liste der laufenden Agenten und Aufträge. Beim Aufwachen nur Abgebrochenes fortsetzen. Dauert der Lauf länger, danach den nächsten Wecker stellen.
 - **Bei wenig Rest** nur ein bis zwei Agenten starten, die übrigen erst nach dem Neustart. Auch sonst höchstens drei bis vier gleichzeitig: einer baut, einer prüft, ein bis zwei entwerfen.
+- **Menge der Entwürfe nicht kürzen** (Wunsch vom 26.12.2026): Viele Entscheidungen am Morgen sind in Ordnung, solange jede eine Vorauswahl hat. Solange Tokens da sind, so viele Entwürfe wie hineinpassen.
 - Kleine Pakete (drei bis fünf Punkte), jedes sofort testen und in die Beta bringen.
 - **Nach dem Ziel fragen, nicht nach der Dauer:** „Welche drei Sachen sollen am Ende fertig in der Beta sein?“ Nennt er nur eine Mindestzeit, trotzdem kurz nach den drei Sachen fragen. Sie kommen zuerst, neue Ideen erst danach.
 - **Erst Fertiges einbauen, dann Neues entwerfen.** Entwürfe entstehen in eigenen Ordnern, an `index.html` baut immer nur einer.
 - **Gegenseitig prüfen statt Punkte vergeben:** Ein anderer Agent sucht die Schwachstellen eines Entwurfs, bevor er eingebaut wird. Noten von 0 bis 10 taugen nur zum Aussortieren, die Reihenfolge legt der Besitzer fest.
 - Bewährt haben sich verschiedene Blickwinkel (täglicher Nutzer, neuer Nutzer, Gestalter).
+- **Fremder Code-Prüfer vor der ersten Beta** (nur lesen, Verdächtiges nachstellen, Auftrag „täglicher Nutzer mit vielen Daten“): fand am 26.12.2026 zehn Fehler, die 100 grüne Tests nicht zeigten.
+- **Mehrere Entwürfe gleichzeitig:** Jeder Agent bekommt einen eigenen Klon, eigene CSS-Kürzel und eine eigene Testdatei. Zurück kommt ein Patch, eingespielt wird mit `git apply --3way`. Danach auf doppelte Zeilen und doppelte Zeichen prüfen. Reparaturen zuerst einbauen, dann die Klone ziehen.
+- **Klassen wie `.leer` nie an ein `<dialog>` hängen**, wenn sie `display` setzen. Eine Regel fängt es inzwischen ab.
+- **Nachts testen:** Tests mit leerem Anfang dürfen nicht an der Uhrzeit hängen (Erfolg „Nachteule“).
+- Jede Frage am Morgen mit Bild und Vorauswahl. Mehr als acht sind in Ordnung, wenn sie im Artefakt schnell zu beantworten sind.
+- **Beta erst, wenn alle betroffenen Tests fertig und grün sind.** Jeder Testlauf schreibt in einen eigenen Ordner.
+- **Vor dem Gesamttest ist Schluss mit Änderungen** (Lauf 2, 26.12.2026: eine späte Korrektur kostete einen zweiten ganzen Durchgang). Späte Funde sammeln, dann einmal testen. Gesichert wird erst, wenn die betroffenen Prüfungen grün sind.
+- **Kritiker brauchen Bewegung:** Bei Animationen ein Video oder eine Bildfolge geben, nicht ein Standbild.
+- **Reparaturen vor den Entwürfen in alle Klone holen,** sonst zeigen Entwurfsbilder alte Fehler.
+- **Ändert sich ein Aussehen,** gleich in `tests/` nach den alten Klassen und Zahlen suchen. Neue Tippflächen mit `elementFromPoint` prüfen: Am 26.12.2026 lagen vier sichtbare Gläser unter einem unsichtbaren Rahmen.
 - Nach jedem Lauf kurz sagen, was gut und was schlecht lief, und neue Erkenntnisse hier ergänzen.
+- **Routine nach jeder Rückmeldung zu einem Lauf** (Wunsch vom 26.12.2026, ohne dass er danach fragt):
+  1. Seine Rückmeldung (Chat, Artefakt, Bogen) Punkt für Punkt durchgehen: gebaut, notiert oder Regel?
+  2. Alles, was über den Einzelfall hinaus gilt, hier eintragen, mit dem **Warum**, nicht nur dem Was.
+  3. Gegenlesen: Steht jeder Punkt in `BACKLOG.md`, `FRAGEN.md` oder hier? Fehlt etwas, nachtragen.
+  4. Prüfen, ob ein Fehler schon einmal vorkam. **Ab dem zweiten Mal reicht keine Regel mehr:** Ursache suchen und eine technische Sperre bauen.
+- **Code darf nicht am sichtbaren Text hängen** (26.12.2026: Das Feuerwerk beim Folgen prüfte auf „⭐“ im Knopf und fiel beim Zeichentausch still aus). Zustand über Klasse, `aria-pressed` oder Daten abfragen. Vor jedem Umbau von Beschriftungen in `index.html` und `tests/` nach `textContent`/`innerText` mit `includes`, `startsWith`, `match`, `test` und nach dem alten Zeichen suchen.
+- **Zu früh gesichert (zweimal passiert).** Ursache: Tests liefen im Hintergrund, während schon gesichert und veröffentlicht wurde, und nichts hielt das auf. Danach kam noch eine kleine Änderung, für die der grüne Stand nicht mehr galt. Sperre: `tools/gruen.sh test1 test2 …` lässt die betroffenen Tests laufen und merkt sich bei Grün genau diesen Stand von `index.html`. `tools/publish_beta.sh` weigert sich ohne diesen Vermerk, `tools/gruen.sh --ist` prüft ihn vor dem Sichern.
 - Gegen das Wochenlimit hilft der Wecker nicht.
 
 ## Bekannte Stolperfallen

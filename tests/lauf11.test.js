@@ -25,7 +25,7 @@ const { start, check, finish, OUT } = require('./lib');
     await ev(() => openDetail('movie', 862)); await p.waitForSelector('#hCount b', { timeout: 30000 }); await w(700); check('👁 Auge zu', await ev(() => $('#detailBody [data-act="seen"] .eyz').dataset.a === '0')); await shot('l11-titel');
     const x = () => ev(() => $('#hCount b').getBoundingClientRect().x), x0 = await x(); await ev(() => { const s = $('#hStrip'); s.style.scrollSnapType = 'none'; s.scrollLeft = s.clientWidth * 1.5; }); await w(80); const x1 = await x(); check('🟡 Punkt folgt schon beim Ziehen', x1 > x0 + 4 && x1 < x0 + 13, `${x0} → ${x1}`); await ev(() => { $('#hStrip').style.scrollSnapType = ''; $('#hStrip').scrollLeft = $('#hStrip').clientWidth * 2; }); await w(300); check('🟡 Bild 2 für Vorlesehilfen', await ev(() => /^Bild 2 von/.test($('#hCount').getAttribute('aria-label'))));
     await p.click('#detailBody [data-act="seen"]'); await w(350); check('👁 Auge geht auf', await ev(() => $('#detailBody [data-act="seen"] .eyz')._a > .4)); await w(700); await shot('l11-auge');
-    await p.click('#detailBody [data-act="seen"]'); await w(500); check('👁 wieder zu', await ev(() => !seen['movie:862'] && $('#detailBody [data-act="seen"] .eyz')._a === 0)); check('🪐 Universum-Zeichen', await ev(() => !!document.querySelector('[data-act="fran"] .lbz .au')));
+    await p.click('#detailBody [data-act="seen"]'); await w(500); check('👁 wieder zu', await ev(() => !seen['movie:862'] && $('#detailBody [data-act="seen"] .eyz')._a === 0)); check('🪐 Universum-Zeichen', await ev(() => !!document.querySelector('[data-act="fran"] :is(.zi, .zb)')));
     await ev(() => { document.querySelector('[data-act="recs"]')?.scrollIntoView({ block: 'center' }); }); await w(200); await ev(() => document.querySelector('[data-act="recs"]').click()); await w(120); check('⭕ Ähnliche Titel: Knopf wird zum Kreis', await ev(() => document.querySelector('[data-act="recs"]').classList.contains('ringing'))); await w(330); await shot('l11-ring'); await p.waitForFunction(() => document.querySelector('#recBox .card') && !document.querySelector('.ringing'), null, { timeout: 30000 }); check('⭕ und wieder zum Knopf', true);
   });
   await part('📺', async () => {
@@ -44,7 +44,7 @@ const { start, check, finish, OUT } = require('./lib');
   });
   await part('📊', async () => {
     await ev(() => { state.view = 'stats'; renderNav(); loadView(true); }); await p.waitForSelector('.cols .bar', { state: 'attached', timeout: 30000 }); check('📊 warten auf den Blick', await ev(() => document.querySelector('.cols .bar').style.scale === '1 0')); await ev(() => document.querySelector('.cols').scrollIntoView({ block: 'center' })); await w(300); await shot('l11-saeulen'); await w(1200); check('📊 gewachsen', await ev(() => [...document.querySelector('.cols').querySelectorAll('.bar')].every(b => !b.style.scale && !b.getAnimations().length)));
-    await ev(() => loadView(true)); await w(900); check('📊 nur beim ersten Mal', await ev(() => !document.querySelector('.cols .bar').style.scale)); check('🌌 Titel-Universum-Zeichen', await ev(() => !!document.querySelector('[data-uni] .lbz')));
+    await ev(() => loadView(true)); await w(900); check('📊 nur beim ersten Mal', await ev(() => !document.querySelector('.cols .bar').style.scale)); check('🌌 Titel-Universum-Zeichen', await ev(() => !!document.querySelector('[data-uni] .zi')));
   });
   await part('👀 je Reiter', async () => {
     await ev(() => scrollTo(0, 0)); await w(300);

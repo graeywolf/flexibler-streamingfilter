@@ -5,6 +5,49 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.73 – Nachtlauf: Staffel-Fäden, Gefühls-Haufen im Wald, Schatzkarte
+- **🧵 Staffel-Fäden:** Lange Serien Staffel für Staffel, z. B. Navy CIS oder Doctor Who. Jede Person ist ein Faden, je dicker, desto mehr Folgen. Man sieht sofort, wer wann kommt und geht. Unter „Wann dabei?“ und Filmfäden → Beispiele.
+- **🫙 Gefühls-Haufen im Wald:** Gläser, Deckel und Schnur wirken echt, Efeu und Farne sind matt und natürlich gezeichnet. Vier Gläser hängen vorn, weitere kleiner und dunkler dahinter, alle antippbar. Unten lässt sich auf ein altes Holzregal umschalten.
+- **📌 Erinnerungswand:** Bilder rasten beim Schieben leicht aneinander ein. Abgenommenes landet mit deinen Worten auf einem Stapel unten links (auch hinziehen geht) und lässt sich wieder aufhängen. Gelöscht wird nur dort, mit Nachfrage.
+- **🎲 Was schau ich heute?** Die Uhr lässt sich drehen und antippen, in Schritten von 5 Minuten mit leichtem Vibrieren. Unter jedem Titel steht die Laufzeit, bei „bis …“ das Ende. Zu lange Titel kommen jetzt auch bei den festen Zeiten nicht mehr.
+- **🐉 Gäste im Nebel:** Manchmal fliegt beim Antippen einer Lücke eine Figur aus dem Genre vorbei und zieht eine Schneise. Häufigkeit in ⚙ → Genre-Animationen. Die Farben der Karte sind jetzt die Genre-Farben der App.
+- **🎭 Genre-Animationen:** Abenteuer mit natürlichen Blättern und Farnen, dazu im Wechsel eine alte Landkarte. Ihr roter Weg folgt dem Pfad um den Wald, verschwindet in einer Höhle und kommt hinter dem Berg am X heraus. Musik wechselt zwischen Schallplatte und Klangbild.
+- **🎬 Titel-Fenster:** Knöpfe mit kleinen Bildern (in ⚙ auf schlicht umstellbar). Unter „Mehr“ neu: Leute hinter der Kamera, Folgenlängen je Staffel.
+- **✏ Zeichen statt Emojis:** Überschriften, Knöpfe und Menüs der Fenster tragen gezeichnete Zeichen in deiner Farbe. Einstellungen, Würfel und Genres bleiben.
+- **✨ Kleineres:** Schnellauswahl beim Start mit gezeichneten Zeichen, ⓘ-Zeichen bewegen sich beim Aufklappen, gemaltes Kreuz am Filmabend-Rad, Filmwelt steht in der Statistik über dem Seh-Jahr.
+- **🎲 Würfel-Menü neu gestaltet:** ruhige Liste mit gezeichneten Zeichen und kleinen Bildern der jeweiligen Funktion statt bunter Knöpfe. Bunt bleibt nur die Farbsuche. Die Akzentfarbe färbt mit.
+- **🫙 Gefühls-Haufen neu gestaltet:** Deine Haufen hängen als Einmachgläser an einer Lichterkette, mit den Titelbildern als Murmeln. Antippen öffnet sie. Im Haufen ist das große Glas weg, zwei Nachbargläser wechseln direkt.
+- **📌 Erinnerungswand:** Polaroids von Titeln, die dir etwas bedeuten, mit Poster, Szenenbild oder Buchcover und eigenen Worten. Frei verschiebbar. Aufhängen: lange auf ein Titelbild drücken → „Zu meinen Erinnerungen“.
+- **📊 Statistik neu geordnet:** fast halb so lang, gezeichnete Zeichen, alles in deiner Akzentfarbe. Das ganze Seh-Jahr ist auf einmal zu sehen, mit den Titeln je Monat. „Dein Geschmack“ zeigt Genres als Balken mit Anzahl und Schnitt, das Netz kommt auf Knopfdruck.
+- **ⓘ So funktioniert's:** ruhige Liste mit kurzer Erklärung je Bereich. Die offene Überschrift bleibt oben stehen und klappt wieder zu.
+- **🎡 Filmabend-Rad ruhiger:** nur noch deine Akzentfarbe, ganze Poster, Titel zweizeilig. Der Gewinner leuchtet, der Rest tritt zurück.
+- **🗺 Nebelkarte schlichter:** jede Reihe ist eine durchgehende Bahn, je heller, desto mehr gesehen. Der Reihenname leuchtet beim Antippen.
+- **🌫 Szenen-Strom „Einzeln“:** feste Leiste am Daumen mit Merken, Titel zeigen und Gesehen. Bild halten zeigt den Titel, noch einmal halten öffnet ihn, in beiden Ansichten. Der Zurück-Knopf lag unsichtbar hinter dem Bild, behoben.
+- **🔧 Behoben:** Wer die Filmfäden ohne Daten oder während des Ladens schloss, behielt ein leeres Fenster vor der App. Das Filmabend-Rad blieb hängen, wenn man während der Drehung die Felder änderte. Der Zeitstrahl nannte manchmal ein starkes Jahrzehnt als Lücke. Abgebrochenes „Auf einen Gefühls-Haufen“ legte den Titel später doch noch ab.
+- **🎬 Titel-Fenster aufgeräumt:** Gezeichnete Zeichen statt Emojis in den Reitern, auf allen Knöpfen und in den aufklappbaren Zeilen. Die Reiter sind vier gleich große Flächen, der offene geht in den Bereich darunter über.
+- **📊 Reiter Mehr:** Kosten und Kinokasse als Balken (grün gelohnt, gelb knapp, rot Verlust, grau ohne Urteil bei wenigen Kinos oder solange der Film läuft). Neu „Vom Kino nach Hause“: nach wie vielen Tagen es ihn digital und auf Blu-ray gab.
+- **🗺 Nebelkarte:** Der Nebel liegt wieder als geschlossene Decke auf den Lücken. Vorher bestand er aus Klecksen und war am Rand abgeschnitten.
+- **🧭 Stimmungs-Kompass:** Wer erneut auf die Scheibe drückt, sieht erst wieder die Wörter. Die Titel kommen nach dem Loslassen.
+- **❓ Kennst du das?** Beim Wischen zeigt ein gestrichelter Rahmen, ab wo die Karte wegfliegt. 🌠 Universen starten schneller: erst deine 40 liebsten Titel, der Rest nur bei Bedarf.
+- **🎲 Fenster unter dem Würfel:** gezeichnete Zeichen vor den Überschriften statt Emojis. Bei Zufall steckt „Gewürfelt wird aus“ hinter ⓘ (gelb, wenn deine Auswahl eingeschränkt ist). Farbsuche und Unsichtbare Handschrift haben schlichtere Knöpfe.
+- **🏁 Abo-Endspurt:** Im Abo-Tagebuch zeigt jeder laufende Dienst, was von Gemerktem und Angefangenem nur dort läuft. Mit Enddatum steht dabei, was du bis dahin schaffst, ohne Enddatum, wie viele Tage es dauert. Stunden am Tag wählbar.
+- **🕙 „Bis wann?“ bei Zufall:** Neben den Dauern gibt es „bis …“ mit Uhrzeit. Es kommen nur Titel, die bis dahin zu Ende sind, mit „fertig um …“.
+- **🌍 Plakate aus anderen Ländern:** Poster oder Banner antippen → „Andere Länder“. Je Sprache das beliebteste Plakat, zuerst Deutsch und das Original. Der Knopf kommt ab fünf Sprachen.
+- **🎭 Vier neue Genre-Animationen:** Komödie (der Vorhang klemmt), Abenteuer (durchs Dickicht, nur Filme), Krieg und Historie (eine Buchseite wendet sich), Musik (Schallplatte). Sie kommen, wenn keines der sechs bisherigen Genres dabei ist.
+- **🖋 Unsichtbare Handschrift:** Wer kein Foto hat, bekommt ein neutrales Bild mit dem Werkzeug des Fachs (Kamera, Noten, Drehbuch, Schere). Es bleibt immer gleich.
+- **🎲 Zufall:** Zwei schnelle Würfe hintereinander kommen sich nicht mehr in die Quere.
+- **📔 Abo-Tagebuch:** Schreibt von selbst mit, welchen Bezahldienst du wann hattest, sobald du ihn in ⚙ an- oder abwählst. Dazu, was du in der Zeit dort geschaut hast, eine Notiz und „gelohnt? 👍 😐 👎“. Früheres lässt sich nachtragen, bei Probezeiten erinnert die App zwei Tage vor dem Ende. Zu finden in ⚙ → Meine Dienste und in der Statistik.
+- **📼 Wann lief was?** Zweite Seite im Abo-Tagebuch: gemerkte und angefangene Titel, seit wann und bis wann sie bei welchem Dienst liefen, mit „Nicht mehr da“, „Bald weg“ und „Nur kurz da“. Unscheinbar steht dasselbe im Titel-Fenster ganz unten unter „Mehr“. Kostet keine Abfragen.
+- **🎬 Seh-Kalender:** Vergangene Tage zeigen das Poster des Geschauten, mehrere als Stapel mit Zahl. Darunter „Geschaut in diesem Monat“ mit Folgen und Sternen. Schalter „👁 Geschautes zeigen“. Nachgetragenes ohne Datum fehlt.
+- **👁 „Geschaut?“:** Wer aus der App zum Streamingdienst geht und nach etwa 70 % der Laufzeit zurückkommt, wird einmal gefragt (Film: gesehen, Serie: nächste Folge abhaken, beides mit ↶). Nach zwölf Stunden vergessen, abschaltbar.
+- **🏆 Vom Sieger direkt los:** Film-Duell und Filmabend-Rad zeigen beim Ergebnis bis zu drei eigene Dienste zum Antippen. Was in 14 Tagen verschwindet, belegt bis zu zwei Plätze sicher (braucht den Schlüssel für „Läuft bald aus“).
+- **✎ Zettel-Suche:** Die Suche in Merkliste und Gesehen findet auch „Warum gemerkt?“.
+- **🕛 „Heute“ nach Mitternacht:** Zwischen 0 und 1 Uhr (im Sommer 2 Uhr) nahm die App noch das Datum vom Vortag. Behoben.
+- **👣 Wie viele Schritte:** Start und Ziel dürfen auch 🌍 Filmwelten sein, z. B. Marvel, Star Wars oder jede Filmreihe. Alle Titel einer Welt zählen dabei als ein Punkt.
+- **🪢 Filmfäden:** „Andere Leute“ bringt nicht mehr ständig dieselbe Filmreihe, höchstens zwei Leute aus einem Universum, schon Gezeigtes tritt zurück. Neu daneben: „✨ Ganz neu“ tauscht alle sechs.
+- **🧵 Entdeckungspfad:** Lange drücken, nochmal antippen und der Knopf unten öffnen jetzt auch Merkmale (alle Titel dazu, mit „🔎 In der Suche eingrenzen“), Filmreihen (Titel, Reiter Reihe, gleich an der richtigen Stelle), Studios und Sender. Bilder und Namen verdecken sich nicht mehr, auch bei vollem Kreis.
+- **🕰 Zeitstrahl:** 59 Angaben berichtigt und 40 bekannte Titel ergänzt, jeweils mit Beleg (`daten/zeitstrahl_hand.json`). Die Handliste gewinnt auch bei jedem Neubau der Daten.
+
 ## v4.72 – Der Computer im Raum führt ein Eigenleben
 - **⌨ Der Computer ist kaputt:** Nach 8 bis 12 Mal Umschalten streikt der Bildschirm. Dein Begleiter versucht es und gibt auf. Tippst du auf die leuchtende Tastatur, öffnet sich eine kleine Befehlszeile mit sechs Schritten (`ls`, `cat`, `cd`, `ls -a`, `mv`, `reboot`), per Knopf oder selbst getippt. Der Bildschirm bleibt kaputt, bis du ihn reparierst. Alles nur nachgemacht.
 - **🏆 Hackerman:** neuer geheimer Erfolg, das Fundstück steht auf dem Schreibtisch. Danach öffnet die Tastatur die Befehlszeile jederzeit.

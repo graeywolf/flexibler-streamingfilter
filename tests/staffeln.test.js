@@ -33,7 +33,7 @@ const holen = require('util').promisify(require('child_process').execFile);
   await w(1500);
   await ev(() => { state.selected = [8, 9]; detailCache.clear(); openDetail('tv', 95396); });
   await p.waitForSelector('#dStaf button');
-  check('Knopf im Serien-Fenster', (await text('#dStaf')).includes('☆ An neue Staffel erinnern'));
+  check('Knopf im Serien-Fenster', (await text('#dStaf')).includes('An neue Staffel erinnern'));
   await p.click('#dStaf button'); await w(1500);
   const x1 = await X();
   check('eingeschaltet, Stand gemerkt, keine Meldung', x1?.s === 2 && !x1.neu && (await text('#dStaf')).includes('Erinnert an'), JSON.stringify(x1));

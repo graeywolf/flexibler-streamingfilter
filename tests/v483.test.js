@@ -1,0 +1,37 @@
+// Wünsche vom 26.12.: Zeichen in den Überschriften, Zufall aufgeräumt, Kompass, Farbsuche, Nebel, Handschrift, „Kennst du das?“
+const { start, check, finish, OUT } = require('./lib'), path = require('path');
+(async () => {
+  const { browser, page: p, errors } = await start({ seen: [['movie', 603], ['movie', 27205], ['movie', 155], ['movie', 157336], ['movie', 24428], ['movie', 1726]] }), ev = (f, a) => p.evaluate(f, a), w = t => p.waitForTimeout(t), shot = n => p.screenshot({ path: path.join(OUT, `v483-${n}.png`) }), wart = (f, a, t = 30000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false), zu = async () => { await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(350); };
+  await wart(() => state.groups.length > 20); await p.setViewportSize({ width: 360, height: 740 });
+  const K = await ev(() => ['rnd', 'duel', 'night', 'wheel', 'col', 'fog', 'hand', 'alch'].map(x => { const h = $(`#${x}Dlg h2`); return [x, !!h.querySelector('.hz, .zi, svg'), /\p{Emoji_Presentation}|\p{Extended_Pictographic}/u.test(h.textContent.replace('ⓘ', ''))]; }));
+  check('Überschriften: gezeichnetes Zeichen statt Emoji', K.every(x => x[1] && !x[2]), JSON.stringify(K));
+  await ev(() => openRandom()); await w(700); check('Zufall: Auswahl erst hinter ⓘ', await ev(() => !$('#rndFrom').offsetHeight && !!$('#rndDlg h2 .ibt'))); await shot('zufall');
+  await p.click('#rndDlg h2 .ibt'); await w(250); check('ⓘ zeigt die Auswahl', await ev(() => $('#rndFrom').offsetHeight > 20 && /Dienste:/.test($('#rndFrom').textContent))); await ev(() => { state.type = 'movie'; renderRndFrom(); }); check('Eingeschränkt: ⓘ fällt auf', await ev(() => $('#rndDlg h2 .ibt').classList.contains('eng'))); await ev(() => { state.type = 'all'; }); await zu();
+  // Kompass
+  await ev(() => openCompass()); await w(500); const f = await p.locator('#compField').boundingBox(), tipp = (x, y) => [f.x + f.width * x, f.y + f.height * y];
+  await p.mouse.click(...tipp(.5, .62)); check('Kompass: Titel kommen', await wart(() => $$('#compDots .cdot:not(.weg)').length > 5)); await w(1500); await shot('kompass-voll');
+  const frei = await ev(([x, y, b]) => { for (let i = 0; i < 400; i++) { const a = i * .5, r = 6 + i * .4, X = x + Math.cos(a) * r, Y = y + Math.sin(a) * r, e = document.elementFromPoint(X, Y); if (e?.closest('#compField') && !e.closest('.cdot')) return [X, Y]; } }, tipp(.5, .5));
+  await p.mouse.move(...frei); await p.mouse.down(); await p.mouse.move(frei[0] + 14, frei[1] + 4, { steps: 4 }); await w(700);
+  check('Kompass: gedrückt halten blendet die Titel aus, Wörter sind da', await ev(() => [...$$('#compDots .cdot')].every(e => getComputedStyle(e).opacity === '0') && [...$$('#compField .cw')].every(e => getComputedStyle(e).opacity === '1'))); await shot('kompass-wahl');
+  await p.mouse.up(); check('Kompass: danach kommen neue Titel', await wart(() => !$('#compBody').classList.contains('neu') && $$('#compDots .cdot:not(.weg)').length > 3)); await w(1200);
+  const d = await p.locator('#compDots .cdot').first().boundingBox(); await p.mouse.click(d.x + d.width / 2, d.y + d.height / 2); check('Kompass: Titel antippen öffnet ihn weiterhin', await wart(() => $('#detail').open)); await zu();
+  // Farbsuche
+  await ev(() => openColq()); await w(1500); check('Farbsuche: keine Emojis in den Knöpfen, alles in der Breite', await ev(() => !/\p{Emoji_Presentation}|⚫|⚪/u.test($('.cqtop').textContent) && [...$$('.cqrow > *')].every(e => e.getBoundingClientRect().right <= $('.cqtop').getBoundingClientRect().right + 1))); await ev(() => { $('#cqFine').open = true; }); await w(300); await shot('farbe'); await zu();
+  // Nebel: Leinwand deckt die ganze Karte, auch wenn das Fenster beim Messen noch aufgeht
+  await ev(() => openFog()); await wart(() => $('#fogCv')); await w(1500); const N = await ev(() => { const c = $('#fogCv'), g = $('#fogMap .fgrid'), x = c.getContext('2d'), a = []; $$('#fogMap .fgc').forEach(b => { if (FG.cells.get(b.dataset.fg).clear < .05) a.push(x.getImageData(10 + b.offsetLeft + b.offsetWidth / 2, 10 + b.offsetTop + b.offsetHeight / 2, 1, 1).data[3], x.getImageData(10 + b.offsetLeft + b.offsetWidth, 10 + b.offsetTop + b.offsetHeight / 2, 1, 1).data[3]); }); return { w: c.width - g.offsetWidth, h: c.height - g.offsetHeight, min: Math.min(...a), max: Math.max(...a), n: a.length }; });
+  check('Nebel: überall dicht, keine Löcher', N.w === 20 && N.h === 20 && N.n > 100 && N.min > 110, JSON.stringify(N)); await shot('nebel'); await zu();
+  // Handschrift
+  await ev(() => openHand()); await wart(() => HD.rows); await w(500); check('Handschrift: vier Knöpfe mit gezeichneten Zeichen', await ev(() => $$('#handSeg button .zi').length === 4 && !/\p{Extended_Pictographic}/u.test($('#handSeg').textContent))); await shot('hand'); await zu();
+  // Kennst du das: Universen nur in kleinen Schritten
+  const U = await ev(async () => { const alt = wdSparql, S0 = seen; let n = 0, fragen = []; const neu = {}; for (let i = 1; i <= 160; i++) neu['movie:' + (800000 + i)] = { type: 'movie', id: 800000 + i, title: 'x' }; const merk = { ...seen }; Object.keys(seen).forEach(k => delete seen[k]); Object.assign(seen, neu);
+    try { wdSparql = async q => { n++; fragen.push((q.match(/"\d+"/g) || []).length); return n === 1 ? [] : Array.from({ length: 30 }, (_, i) => ({ grpLabel: { value: 'Welt ' + n }, mm: { value: '800001' }, tm: { value: String(700000 + n * 100 + i) }, itemLabel: { value: 'T' + i } })); }; const f = kdFeeder({ src: 'fran', type: 'all' }); KD.shown = new Set(); const a = await f(), nach1 = n, b = await f(), nach2 = n; return { a: a.length, nach1, b: b.length, nach2, fragen }; } finally { wdSparql = alt; Object.keys(seen).forEach(k => delete seen[k]); Object.assign(seen, merk); } });
+  check('Universen: erst 40 Titel fragen, weiter nur bei Bedarf', U.a >= 30 && U.nach1 === 2 && U.nach2 === 3 && U.fragen.every(x => x <= 40), JSON.stringify(U));
+  // Wischen mit gestricheltem Rahmen
+  await ev(() => { openKd?.(); }).catch(() => {}); await ev(() => { store.set('su_kd', { ...kdO(), src: 'top' }); kdStart(); }); check('Kennst du das: Karte da', await wart(() => $('#kdCard'))); await w(900); await ev(() => { if (!$('#kdDlg').open) $('#kdDlg').showModal(); }); await w(300);
+  const c = await p.locator('#kdCard').boundingBox(), X = c.x + c.width / 2, Y = c.y + c.height * .7; await p.mouse.move(X, Y); await p.mouse.down(); await p.mouse.move(X, Y - 60, { steps: 5 }); await w(200);
+  check('Wischen: gestrichelter Rahmen erscheint, noch nichts entschieden', await ev(() => !!$('#kdZiel') && !$('#kdZiel .an'))); await shot('kd'); const ob = await ev(() => $('#kdZiel').getBoundingClientRect().top); await p.mouse.move(X, ob - 4, { steps: 4 }); await w(100);
+  check('Wischen: über der Linie leuchtet sie', await ev(() => $('#kdZiel .unsure').classList.contains('an'))); await p.mouse.up(); await w(150); check('Loslassen: Rahmen weg, Karte entschieden', await ev(() => !$('#kdZiel') && kdPend.length === 1));
+  // Kosten
+  check('Laufender Hit zeigt Gewinn, Gleichstand kein Verlust', await ev(() => /good/.test(geldBild({ budget: 1e8, revenue: 3.1e8, release_date: aboTagPlus(today(), -20) })) && /Etwa so viel/.test(geldBild({ budget: 1e8, revenue: 9.99e7, release_date: '2020-01-01' }))));
+  await browser.close(); finish(errors);
+})().catch(e => { console.error(e.message); process.exit(1); });

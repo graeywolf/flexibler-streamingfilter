@@ -6,7 +6,10 @@ Format:
 - **[Datum] Punkt #N – Frage?** Gewählt: … · Antwort: _offen_
 
 ## Offen
-_(nichts offen)_
+- **[26.12.2026] Punkt #218 – Welches Würfel-Menü?** Gewählt: nichts eingebaut, Empfehlung „A: ruhige Liste“ · Antwort: **A einbauen** (26.12.2026)
+- **[26.12.2026] Punkt #231 – „Geschaut?“ von Anfang an eingeschaltet?** Gewählt: ja, höchstens eine Frage je Titel, abschaltbar · Antwort: _offen_
+- **[26.12.2026] Punkt #230 – Posterbilder im Kalender von Anfang an?** Gewählt: ja, Schalter direkt im Kalender · Antwort: _offen_
+- **[26.12.2026] Punkt #207 – Filmwelt als Brücke zwischen zwei Titeln?** Gewählt: nein, sonst wäre fast alles nur einen Schritt entfernt · Antwort: _offen_
 
 ## Erledigt
 - **Punkt #5 – Staffel-Plakate zoomen?** Entfällt, normale Plakate sind schon zoombar.
