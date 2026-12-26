@@ -47,7 +47,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 290 | in Beta | ✓ **Zeichen oben im Titel-Fenster** neben Bechdel und Frauen am Werk: Szene nach dem Abspann (gibt es keine Angabe: ausgegraut, lange drücken erklärt es), Serie fertig erzählt (kleine Info, auch abgesetzt/läuft), wahre Geschichte (nur zeigen, wenn es zutrifft, sonst unsichtbar) | TMDB-Stichwörter und Status. Fehlende Angabe heißt nicht „nein“ |
 | 291 | in Beta | 🖼 **Lieblingsbild an der Wand im Raum** muss sichtbar bleiben, zuerst prüfen | Platz nicht von Pflanze oder Lampe verdeckt |
 | 292 | in Beta | 🔔 **Glocke:** Beim Klingeln wackeln und kurz gelb werden | „weniger Bewegung“ beachten |
-| 293 | bereit, Beta-Lauf 4 | 🎭 **Lasso, Dia, Puzzle einbauen**, Puzzle vorher heller. Mehrere je Genre sind in Ordnung und wechseln sich ab | Entwürfe in `tools/entwuerfe` |
+| 293 | in Beta | 🎭 **Lasso, Dia, Puzzle einbauen**, Puzzle vorher heller. Mehrere je Genre sind in Ordnung und wechseln sich ab | Entwürfe in `tools/entwuerfe` |
 | 294 | bereit, Beta-Lauf 4 | 🎬 **TMDB, Titel:** 1 FSK-Gründe, 2 Werbespruch, 6 gesprochene Sprachen, 17 Text zur Reihe | keine neue Abfrage |
 | 295 | bereit, Beta-Lauf 4 | 🔎 **TMDB, Stöbern:** 7 neu zum Leihen und Kaufen, 8 nur fertig erzählte Serien, 9 Herkunftsland-Filter | – |
 | 296 | bereit, Beta-Lauf 4 | 📺 **TMDB, Staffeln:** 12 Staffeln im Vergleich, 13 Text je Staffel zum Aufklappen, stört nicht | Spoiler |
