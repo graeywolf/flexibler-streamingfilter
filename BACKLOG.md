@@ -6,19 +6,19 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 
 | # | Status | Punkt | Abnahme-Kriterium |
 |---|---|---|---|
-| 249 | auf dev (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
-| 250 | auf dev (Beta-Lauf 2, 26.12.2026) | 📊 **Statistikseite komplett durchgehen:** weniger Emojis, Stil des Würfel-Menüs, Akzentfarbe. Diagramme weiter unten prüfen: Sinn, Platzbedarf, schönere Formen statt nur blauer Balken | Fassungen mit Bild |
-| 238 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎡 **Filmabend-Rad schlichter:** weniger bunt, an die Akzentfarbe angelehnt | Fassungen mit Bild |
-| 239 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎲 **Zufall:** „Gewürfelt wird aus“ hinter ⓘ, damit es aufgeräumter ist | klein |
-| 240 | auf dev (Beta-Lauf 2, 26.12.2026) | 🧭 **Stimmungs-Kompass:** Drückt oder zieht man erneut auf der Scheibe, verschwinden die Titel, damit die Beschriftungen wieder lesbar sind | klein |
-| 241 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎨 **Farbsuche:** Emojis bei „heller“ und „dunkler“ weg, höchstens kleine gezeichnete Zeichen | klein |
-| 242 | auf dev, Fehler behoben und schlichte Fassung | 🌫 **Nebelkarte:** Fehler, der Nebel liegt nur stückweise und ist teils abgeschnitten (auch live). Dazu eine schlichtere Fassung, in der die Reihen trotzdem erkennbar bleiben | Fehler zuerst, dann Fassungen |
-| 243 | auf dev (Beta-Lauf 2, 26.12.2026) | 🖋 **Unsichtbare Handschrift:** Menüpunkte oben ohne Emojis, eckiger, passend zum Würfel-Menü | klein |
-| 244 | auf dev (Beta-Lauf 2, 26.12.2026) | 🎞 **Szenen-Strom:** Knöpfe unten rechts bei „Einzeln“ verständlicher und ohne Emojis. Lange drücken zeigt den Titel, nochmal lange drücken öffnet ihn (in beiden Ansichten) | Fassungen mit Bild |
-| 245 | auf dev (Beta-Lauf 2, 26.12.2026) | 🫙 **Gefühls-Haufen neu gestalten:** Startseite größer und stimmungsvoll wie die Titel-Alchemie: Lichterkette mit hängenden Einmachgläsern als Weg in die Haufen (kleine Titelbilder darin), Pflanzen am Rand, Erinnerungswand mit Polaroids aus eigenen Titeln und Büchern, frei verschiebbar, hinzufügen per langem Drücken auf Bilder. Innen kein großes Glas mehr, gleiche Stimmung | groß, erst Entwurf |
-| 246 | auf dev (Beta-Lauf 2, 26.12.2026) | ⚗ **Titel-Alchemie:** Emoji vor der Überschrift weg oder gezeichneter Kessel | klein |
-| 247 | auf dev (Beta-Lauf 2, 26.12.2026) | 👋 **Kennst du das? Universen:** weniger auf einmal bei Wikidata fragen, damit es schneller losgeht | klein |
-| 248 | auf dev (Beta-Lauf 2, 26.12.2026) | 👋 **Kennst du das? Wischen:** gestrichelte Linie zeigt, ab wo die Karte wegfliegt | klein |
+| 249 | in Beta (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
+| 250 | in Beta (Beta-Lauf 2, 26.12.2026) | 📊 **Statistikseite komplett durchgehen:** weniger Emojis, Stil des Würfel-Menüs, Akzentfarbe. Diagramme weiter unten prüfen: Sinn, Platzbedarf, schönere Formen statt nur blauer Balken | Fassungen mit Bild |
+| 238 | in Beta (Beta-Lauf 2, 26.12.2026) | 🎡 **Filmabend-Rad schlichter:** weniger bunt, an die Akzentfarbe angelehnt | Fassungen mit Bild |
+| 239 | in Beta (Beta-Lauf 2, 26.12.2026) | 🎲 **Zufall:** „Gewürfelt wird aus“ hinter ⓘ, damit es aufgeräumter ist | klein |
+| 240 | in Beta (Beta-Lauf 2, 26.12.2026) | 🧭 **Stimmungs-Kompass:** Drückt oder zieht man erneut auf der Scheibe, verschwinden die Titel, damit die Beschriftungen wieder lesbar sind | klein |
+| 241 | in Beta (Beta-Lauf 2, 26.12.2026) | 🎨 **Farbsuche:** Emojis bei „heller“ und „dunkler“ weg, höchstens kleine gezeichnete Zeichen | klein |
+| 242 | in Beta, Fehler behoben und schlichte Fassung | 🌫 **Nebelkarte:** Fehler, der Nebel liegt nur stückweise und ist teils abgeschnitten (auch live). Dazu eine schlichtere Fassung, in der die Reihen trotzdem erkennbar bleiben | Fehler zuerst, dann Fassungen |
+| 243 | in Beta (Beta-Lauf 2, 26.12.2026) | 🖋 **Unsichtbare Handschrift:** Menüpunkte oben ohne Emojis, eckiger, passend zum Würfel-Menü | klein |
+| 244 | in Beta (Beta-Lauf 2, 26.12.2026) | 🎞 **Szenen-Strom:** Knöpfe unten rechts bei „Einzeln“ verständlicher und ohne Emojis. Lange drücken zeigt den Titel, nochmal lange drücken öffnet ihn (in beiden Ansichten) | Fassungen mit Bild |
+| 245 | in Beta (Beta-Lauf 2, 26.12.2026) | 🫙 **Gefühls-Haufen neu gestalten:** Startseite größer und stimmungsvoll wie die Titel-Alchemie: Lichterkette mit hängenden Einmachgläsern als Weg in die Haufen (kleine Titelbilder darin), Pflanzen am Rand, Erinnerungswand mit Polaroids aus eigenen Titeln und Büchern, frei verschiebbar, hinzufügen per langem Drücken auf Bilder. Innen kein großes Glas mehr, gleiche Stimmung | groß, erst Entwurf |
+| 246 | in Beta (Beta-Lauf 2, 26.12.2026) | ⚗ **Titel-Alchemie:** Emoji vor der Überschrift weg oder gezeichneter Kessel | klein |
+| 247 | in Beta (Beta-Lauf 2, 26.12.2026) | 👋 **Kennst du das? Universen:** weniger auf einmal bei Wikidata fragen, damit es schneller losgeht | klein |
+| 248 | in Beta (Beta-Lauf 2, 26.12.2026) | 👋 **Kennst du das? Wischen:** gestrichelte Linie zeigt, ab wo die Karte wegfliegt | klein |
 | 236 | auf dev (Beta-Lauf 2, 26.12.2026), Fassungen zur Wahl | 🎨 **Titel-Fenster, unterer Bereich im Stil des neuen Würfel-Menüs:** gezeichnete, schlichte Zeichen statt Emojis in den vier Reitern und auf allen Knöpfen. Größe und Zweierreihen (4 nach unten) bleiben die bevorzugte Fassung. Zwei Ideen zur Auswahl, dazu eine oder zwei mit anderer Anordnung (untereinander, dünner). Auch Staffeln und Inhalt durchsehen | Bilder A/B/C für die Entscheidung, Test |
 | 237 | auf dev (Beta-Lauf 2, 26.12.2026), Fassungen zur Wahl | 📊 **Reiter „Mehr“ anschaulicher:** Kosten und Einnahmen als kleine Grafik (Gewinn oder Verlust auf einen Blick), Vorhandenes schöner zeigen, prüfen, was TMDB sonst noch Passendes hergibt | kein Muss, Vorschläge mit Bild |
 | 235 | auf `dev` (Beta-Lauf 2, 26.12.2026) | 🌍 **Plakate aus aller Welt** in der Bildergalerie | Haken: viele Titel haben kaum Auswahl |
