@@ -6,6 +6,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- Titel-Fenster: Bewertungen in zwei Zeilen (oben 🍅, TMDB, IMDb und Metacritic, darunter Frauen am Werk, Bechdel, Abspann und Preise), Erklärzeile unter dem Trailer entfernt.
 - **📚 Buchreihen und Mangas:** Alle Bände mit Cover zum Durchwischen (Open Library, deutsch, wenn vorhanden), antippen macht sie groß. Fehlt ein Cover, steht der Band als gezeichnetes Buch da.
 - **💶 Tarife je Dienst:** Preis je Tarif als Balken, Bildqualität, Geräte gleichzeitig, Werbung, Download blau, Teilen, frühere Aktion. Im Abo-Check „Tarife“ oder Dienst in der Leiste lange drücken. Daten von Hand in `daten/tarife.json` mit Quelle und Stand. Unsichere Angaben fehlen, nach 90 Tagen steht „Kann veraltet sein“ dabei.
 - **🔎 Stöbern:** Herkunftsland und „nur fertig erzählte Serien“ unter ★, im Kino-Reiter neu zum Leihen und Kaufen.
