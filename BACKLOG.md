@@ -58,6 +58,10 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 302 | in Beta | 🖼 **Bilder zur ganzen Reihe:** im Reiter „Reihe“ und als eigener Abschnitt in der Bildauswahl (Sammelkarten, Gefühls-Haufen, Erinnerungswand) | wirken wie Plakate, er findet sie besser als die Filmbilder |
 | 303 | in Beta | 🎬 **14 Regie und Drehbuch je Folge:** kleine Zeile, wenn man eine Folge öffnet | – |
 | 304 | in Beta | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
+| 309 | in Beta | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
+| 310 | bereit | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
+| 311 | Idee | 👻 **Horror: zweite Animation** neben „Dreimal Licht“ | Wunsch aus Lauf 4. Erst Entwürfe zeigen. Übrige Animationen: Rückfrage gestellt, ob angekreuzt „gut“ oder „überarbeiten“ heißt |
+| 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 305 | mit 4.74 | 🐞 Programmtext auf „Abo-Tagebuch“ und abbrechendes langes Drücken: auf `dev` behoben, geht mit 4.74 live, nicht eilig | – |
 | 307 | in Beta | 💶 **Steckbrief je Dienst:** Preis im Monat je Tarif, in Klammern frühere Aktionen (z. B. Weihnachten), Bildqualität (SD/HD/4K), Geräte gleichzeitig, Teilen, Werbung. Tarif mit Download blau. Ort: Abo-Check, eigener Knopf ⓘ neben dem gewählten Dienst; dazu lange drücken auf den Dienst in den Leisten | Es gibt keine freie Schnittstelle dafür: eigene Datei `daten/`, von Hand recherchiert, mit Quelle und „Stand“ je Dienst, nach etwa 3 Monaten „kann veraltet sein“. Zuerst die rund 12 großen Dienste. Nichts raten, Lücken weglassen |
 | 308 | in Beta | 📚 **Buchreihe zum Wischen:** je Band ein Cover, auch bei Mangas und Comics (Open Library) | Startet beim Band der Vorlage. Cover kommen erst, wenn der Band in die Nähe rückt |

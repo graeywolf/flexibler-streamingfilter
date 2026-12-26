@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **🛋 Raum aus der Nähe:** Das Regal zeigt auf Wunsch Filmhüllen der eigenen Lieblinge (4 und 5 Sterne) mit echten Postern, Antippen öffnet den Titel. Der Fernseher spielt Trailer aus der Merkliste.
+- Tarife: Netflix, WOW und Apple TV direkt beim Anbieter geprüft, laufende Angebote ergänzt. Der Steckbrief sagt, woher die Angaben stammen.
 - Titel-Fenster: Bewertungen in zwei Zeilen (oben 🍅, TMDB, IMDb und Metacritic, darunter Frauen am Werk, Bechdel, Abspann und Preise), Erklärzeile unter dem Trailer entfernt.
 - **📚 Buchreihen und Mangas:** Alle Bände mit Cover zum Durchwischen (Open Library, deutsch, wenn vorhanden), antippen macht sie groß. Fehlt ein Cover, steht der Band als gezeichnetes Buch da.
 - **💶 Tarife je Dienst:** Preis je Tarif als Balken, Bildqualität, Geräte gleichzeitig, Werbung, Download blau, Teilen, frühere Aktion. Im Abo-Check „Tarife“ oder Dienst in der Leiste lange drücken. Daten von Hand in `daten/tarife.json` mit Quelle und Stand. Unsichere Angaben fehlen, nach 90 Tagen steht „Kann veraltet sein“ dabei.
