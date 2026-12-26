@@ -77,7 +77,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 332 | in Beta | 🏙 **Lebenswerk:** Pfeile zum Durchklicken der Titel (Wunsch vom 26.12.2026) | tests/v492 |
 | 331 | in Beta | 🔍 **← holte den alten Finger-Zoom hervor** (Zoom steckt im Verlaufseintrag des Browsers) | tests/v492 |
 | 330 | in Beta, am Handy prüfen | 🎴 **Packungen mit Bildrauschen** auf dem Handy: vermutlich der Grafikchip, hier nicht nachstellbar. Jetzt ohne Chip gezeichnet | Rückmeldung vom Handy |
-| 325 | bereit, Nachtlauf | 👀 **Prüfrunde mit frischem Blick:** neuer Nutzer, täglicher Nutzer, Gestalter | nur Liste, nichts bauen |
+| 325 | erledigt, Funde unten (P1 bis P36) | 👀 **Prüfrunde mit frischem Blick:** neuer Nutzer, täglicher Nutzer, Gestalter | nur Liste, nichts bauen |
 | 323 | gebaut (dev, 4.75) | 🎴 **Kartenpäckchen als echte Folie** zum Aufreißen, neue Kartenrückseite | `tests/lauf9.test.js` |
 | 324 | gebaut (4.75) | 🎴 **Packungen als Editionen:** gehört zum auslösenden Film oder zur Serie (Bild, Schriftzug), Genre bestimmt Aussehen und Aufschrift. Rückmeldung: Krimi (Absperrband) sehr gut; Familie, Action, Holo, Science-Fiction gut (Regenbogen weniger übers Bild); Plakatwand gut; Schwarzgold raus; Horror-Krallen, Fantasy-Goldrahmen und Komödie werden neu entworfen. Bei mehreren Genres das markanteste nehmen, nicht blind das erste **Gewählt:** Fantasy Zauberwald und Drache (neu gezeichnet), Horror Blut und Schattenhände, Komödie Comic-Knall und Popcorn, Western und Doku sehr gut, Romantik, Geschichte. Holo-Look nur, wenn eine Holo-Karte drin ist, und auch dann nur bei etwa jeder vierten Packung. Leere Packungen verschwinden nach dem Öffnen | Thriller, Drama und Drache in neuer Fassung gezeigt |
 | 327 | Idee, später | 📚 **Karten für Bücher:** gelesene Bücher geben auch Sammelkarten | nur gemerkt |
@@ -395,3 +395,54 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 170 | live 4.61 | 🖋 **Unsichtbare Handschrift auch unter 🎲**, bleibt in der Statistik | Test `v461` |
 | 169 | live 4.61 | 🌍 **Filmwelt schöner:** Länder als Knöpfe, Land antippen zeigt Poster statt Textmeldung | Test `v461` |
 | 167 | live 4.61 | 🐸 **Frosch** springt langsamer und landet auf den Folgen | misst laufend neu, Test `lauf18` |
+
+## Prüfrunde Lauf 5 (27.12.2026): Funde, noch nicht gebaut, warten auf die Auswahl des Besitzers
+Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
+
+### Täglicher Nutzer mit vielen Daten
+| Nr | Art | Fund | Vorschlag |
+|---|---|---|---|
+| P1 | F S | Letzte Folge über „Als Nächstes“ oder „Weiterschauen“ abgehakt: Serie landet nicht unter Gesehen, kein Abspann | `afterProg` auch dort, mit ↶ |
+| P2 | F S | „Schon gesehen“ heißt in Entdecken „früher“, in der Merkliste trägt es heute ein, auch bei mehreren | überall „früher / heute“ |
+| P3 | F M | Reiterwechsel und Zurück verliert Scrollstelle, Nachgeladenes und Suchtext | je Reiter merken |
+| P4 | F S | Studio öffnet mitten in der Liste | nach oben |
+| P5 | F S | „Als Nächstes“ stellt gemerkte Serien nach hinten, auch eben geschaute | `progress[k].updated` nehmen, „noch 13“ zeigen |
+| P6 | F S | Leiste springt nach dem Abhaken an den Anfang | seitliche Stelle behalten |
+| P7 | F S | Titel-Fenster vergisst „Kennst du aus“ und „mehr“, wenn ein anderer Titel dazwischen lag | in `trailKeep` aufnehmen |
+| P8 | G S | Nach „gesehen“ per langem Drücken fehlen die Sterne | Sterne in der Meldung |
+| P9 | G S | Namenssuche gehorcht einem vergessenen Genre-Filter | erst alles zeigen, Filter als Knopf |
+| P10 | G S | Kalenderliste beginnt am Monatsersten | ab heute, Vergangenes in eine Klappe |
+| P11 | F S | Kalender, Handschrift, Abo-Tagebuch, Stöbern, Filmabend öffnen an der alten Stelle | neu geöffnet nach oben |
+| P12 | G M | 🎲 Zufall kennt „nur Gemerktes“ nicht | Schalter neben den Zeiten |
+
+### Neuer Nutzer
+| Nr | Art | Fund | Vorschlag |
+|---|---|---|---|
+| P13 | F S | „✕ zurücksetzen“ räumt nur Kategorien ab, Jahr und Art bleiben auch nach dem Neustart, der Zufall gehorcht ihnen still | alles abräumen, im Zufall zeigen |
+| P14 | G S | „Nichts gefunden“ bei mehreren Genres ohne Ausweg | Knopf „Filter zurücksetzen“ |
+| P15 | F S–M | Hilfe-Suche kennt bewerten, abhaken, Handy wechseln, Sicherung, Sprache nicht | Suchwörter je Zeile |
+| P16 | F S | „Kinostart ab …“ bei Filmen, die schon liefen (längere Fassung) | „Wieder im Kino“, sobald es einen früheren Start gab |
+| P17 | F S | Abo-Check öffnet mitten in der Liste | nach oben |
+| P18 | G S | RTL+ und HBO Max weit hinten in der Dienstwahl | feste kurze Liste |
+| P19 | G S | Suche: Titel erst nach Merkmalen und Leuten, genauer Treffer nicht vorn | genauer Treffer zuerst |
+| P20 | G M | Tippfehler enden ohne Treffer | „Meintest du …“ |
+| P21 | G S | Langes Drücken auf Titelbilder wird in der Einrichtung nicht erklärt | ein Satz im Übungsknopf |
+| P22 | G S | „Gesehen“ leer, obwohl Folgen abgehakt sind | Hinweis auf angefangene Serien |
+| P23 | F S | „An neue Staffel erinnern“ bei abgeschlossenen Serien | ausblenden |
+| P24 | F S | Hinweis verdeckt das Menü der Mehrfachauswahl, Sterne wirken vergeben | Meldung schließen, Umriss |
+
+### Gestalter
+| Nr | Art | Fund | Vorschlag |
+|---|---|---|---|
+| P25 | F S | Kleine Leiste beim Scrollen zeigt „// ▾“ bei Reitern mit Zeichen | Zeichen und Name |
+| P26 | F S | Abo-Check nennt den gewählten Dienst nicht, Plakate grau | gewählten zuerst, Farbe |
+| P27 | F S | Kino: „seit 2006“ bei Wiederaufführungen | „wieder im Kino“ |
+| P28 | F S | 360 Pixel: Texte laufen in Bilder oder brechen im Wort | Platz anpassen |
+| P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel |
+| P30 | F S | Serien-Genres englisch, Statistik widerspricht sich bei Fantasy | deutsch und zusammengefasst |
+| P31 | G S–M | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
+| P32 | G M | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |
+| P33 | G S | „2026 · Film“ zerreißt auf der Kachel | zusammenhalten |
+| P34 | G S | Filmreihe: Nummer liegt auf der Wertung | untere Ecke |
+| P35 | G S | Abo-Optimierer: Wasserlinie schneidet die Zahl | heller Rand, Vergleich „jetzt / beste Kombi“ |
+| P36 | F S | Kleinkram: Text sagt Stern statt Glocke, Zeichen kleben am Text, „gesehen“ mal blau | angleichen |
