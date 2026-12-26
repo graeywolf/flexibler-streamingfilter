@@ -22,6 +22,9 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 264 | in Beta (26.12.2026) | 🧵 **Staffel-Fäden:** lange Serie von oben nach unten, jede Person eine Bahn, Gesicht = kommt dazu, Spitze = geht. Einstieg: „Wann dabei?“ und Filmfäden → Beispiele/Suche | `tests/v487.test.js` |
 | 265 | verworfen (26.12.2026) | Lieblinge und Rückblick in der Statistik einzeln ausblenden: bleibt, wie es ist | – |
 | 266 | nur notiert | 🎨 **Gestaltung, die ihm sehr gefällt:** Kosten an der Kinokasse und der geteilte Balken „Hinter der Kamera“: ein Balken, wenige Farben, sofort lesbar. Vorbild für neue Zahlen-Ansichten | – |
+| 268 | auf dev (26.12.2026) | 🗺 **Schatzkarte:** roter Weg folgt dem Pfad, durch eine Höhle statt über den Berg | `v486`, Bild |
+| 269 | auf dev (26.12.2026) | ✏ **Zeichen statt Emojis** in Überschriften, Knöpfen und Menüs (ohne ⚙, 🎲 bleibt). Rest in Listen, Karten, Statistik offen | Bild |
+| 270 | auf dev (26.12.2026) | 🧵 **Staffel-Fäden feiner:** dünner, gedämpft, weichen Gesichtern aus, Bedeutung der Dicke steht unten | `v487` |
 | 267 | nur notiert | 🔎 Auflisten, was TMDB für „Mehr“ im Titel-Fenster noch hergibt | Liste im Chat |
 | 249 | in Beta (Beta-Lauf 2, 26.12.2026) | ℹ️ **Fenster „So funktioniert's“:** gezeichnete Zeichen in der Akzentfarbe, schönere Aufklapper, evtl. zwei nebeneinander wie im Titel-Fenster | Fassungen mit Bild |
 | 250 | in Beta (Beta-Lauf 2, 26.12.2026) | 📊 **Statistikseite komplett durchgehen:** weniger Emojis, Stil des Würfel-Menüs, Akzentfarbe. Diagramme weiter unten prüfen: Sinn, Platzbedarf, schönere Formen statt nur blauer Balken | Fassungen mit Bild |

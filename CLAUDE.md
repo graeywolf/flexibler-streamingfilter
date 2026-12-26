@@ -51,7 +51,8 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Übersichtlich-Modus (Standard aus): Was neu in eine Umschaltleiste kommt, braucht einen zweiten erreichbaren Ort.
 - **Jede neue Funktion** kommt in ⓘ → „Alles auf einen Blick“ (`allAtGlanceHTML`, bei Bedarf `GO_FN`).
 - **Löschen von Eigenem** immer über `askDel()` (Warnung mit Inhalt, dann gedrückt halten), nie `confirm()`. Einzelne Titel stattdessen mit ↶ in der Meldung.
-- **Zahlen sichtbar machen** (Lieblingsstil des Besitzers, 26.12.2026): Vorbilder sind „Hinter der Kamera“ (`teamBild`: ein geteilter Balken, wenige ruhige Farben, darunter die Legende mit Zahlen) und die Kosten an der Kinokasse (`geldBild`: Grün und Rot sagen das Ergebnis ohne Text). Man soll alles auf einen Blick sehen. Diese Vorgabe jedem Gestalter-Agenten mitgeben.
+- **Zahlen sichtbar machen** (Lieblingsstil des Besitzers, 26.12.2026): Vorbilder sind „Hinter der Kamera“ (`teamBild`: ein geteilter Balken, wenige ruhige Farben, darunter die Legende mit Zahlen) und die Kosten an der Kinokasse (`geldBild`: Grün und Rot sagen das Ergebnis ohne Text). Man soll alles auf einen Blick sehen. Diese Vorgabe jedem Gestalter-Agenten mitgeben. **Warum er es mag:** Ein Bild trägt mehrere Informationen zugleich (wie viel insgesamt, wer hat den größten Anteil, genaue Zahl), jede einzeln gut ablesbar, nichts muss erklärt werden. Also den Gedanken übernehmen, nicht die Balkenform kopieren. Andere, kreative Darstellungen sind ausdrücklich erwünscht.
+- **Zeichen statt Emojis** (26.12.2026): In Fenstern, Überschriften und Knöpfen gezeichnete Zeichen (`zi("name")`) in Akzentfarbe. Ausnahmen: ⚙ Einstellungen, der Würfel 🎲, Emojis mit eigener Bedeutung (🍅, Flaggen, Genres, eigene Kategorien).
 - Zahlen-Filter folgen dem Muster ≥ ab / ≤ bis / = genau.
 
 ## Branches & Kanäle
@@ -64,7 +65,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Beta veröffentlichen: `tools/publish_beta.sh` (nimmt `dev:index.html`, erzeugt `beta/` mit `tools/make_beta.py`, prüft, committet nur `beta/` auf `main`, pusht). Fußzeile über `COAUTHOR="Co-Authored-By: …"`.
 
 ### Wohin veröffentlichen? (Festlegung des Besitzers vom 22.12.2026)
-- **Gemeinsame Arbeit im Chat** (er schreibt mit, einzelne Wünsche): bauen, das Betroffene testen, dann **gleich in die Beta**, damit er es ausprobieren kann. Live erst **gesammelt** (nächster Punkt); ist genug beisammen, gilt die Freigabe dauerhaft.
+- **Gemeinsame Arbeit im Chat** (er schreibt mit, kein langer Agentenlauf; Festlegung vom 26.12.2026): **Live-Pfad.** Auf `dev` bauen, das Betroffene testen, sammeln, dann Video schicken, sein „passt“ abwarten und gesammelt live stellen (nächster Punkt). Die Beta nur, wenn er etwas vorher am Handy ausprobieren will. Nach einem langen Lauf von selbst wieder hierher wechseln.
 - **Live sammeln (Wunsch vom 25.12.2026):** Eine Live-Version lohnt ab etwa **5 kleinen Änderungen oder 2 großen mit ein paar kleinen**, in der Regel höchstens eine am Tag. Will er früher live, freundlich bremsen: „Das wäre noch zu klein, wollen wir noch etwas dazunehmen?“ und offene Punkte aus `BACKLOG.md` vorschlagen. Sofort live gehen echte Fehler, die ihn stören, und alles, wo er nach dem Hinweis dabei bleibt. Nach jeder Änderung kurz sagen, wie viele schon gesammelt sind.
 - **Gesamttest an einer Kopie** (eigener Klon oder `git worktree`), damit im Arbeitsordner weitergebaut werden kann. Er gilt nur für genau den getesteten Stand: Kommt danach etwas dazu, vor dem Live-Stellen neu testen.
 - **Unbeaufsichtigter Lauf** (Zeitbudget wie „1,5–3 Stunden“, Hilfs-Agenten bauen selbst oder entwickeln Ideen): nur **Beta**, live erst nach seiner Freigabe.
@@ -120,6 +121,12 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Reparaturen vor den Entwürfen in alle Klone holen,** sonst zeigen Entwurfsbilder alte Fehler.
 - **Ändert sich ein Aussehen,** gleich in `tests/` nach den alten Klassen und Zahlen suchen. Neue Tippflächen mit `elementFromPoint` prüfen: Am 26.12.2026 lagen vier sichtbare Gläser unter einem unsichtbaren Rahmen.
 - Nach jedem Lauf kurz sagen, was gut und was schlecht lief, und neue Erkenntnisse hier ergänzen.
+- **Routine nach jeder Rückmeldung zu einem Lauf** (Wunsch vom 26.12.2026, ohne dass er danach fragt):
+  1. Seine Rückmeldung (Chat, Artefakt, Bogen) Punkt für Punkt durchgehen: gebaut, notiert oder Regel?
+  2. Alles, was über den Einzelfall hinaus gilt, hier eintragen, mit dem **Warum**, nicht nur dem Was.
+  3. Gegenlesen: Steht jeder Punkt in `BACKLOG.md`, `FRAGEN.md` oder hier? Fehlt etwas, nachtragen.
+  4. Prüfen, ob ein Fehler schon einmal vorkam. **Ab dem zweiten Mal reicht keine Regel mehr:** Ursache suchen und eine technische Sperre bauen.
+- **Zu früh gesichert (zweimal passiert).** Ursache: Tests liefen im Hintergrund, während schon gesichert und veröffentlicht wurde, und nichts hielt das auf. Danach kam noch eine kleine Änderung, für die der grüne Stand nicht mehr galt. Sperre: `tools/gruen.sh test1 test2 …` lässt die betroffenen Tests laufen und merkt sich bei Grün genau diesen Stand von `index.html`. `tools/publish_beta.sh` weigert sich ohne diesen Vermerk, `tools/gruen.sh --ist` prüft ihn vor dem Sichern.
 - Gegen das Wochenlimit hilft der Wecker nicht.
 
 ## Bekannte Stolperfallen

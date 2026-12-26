@@ -11,8 +11,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **📌 Erinnerungswand:** Bilder rasten beim Schieben leicht aneinander ein. Abgenommenes landet mit deinen Worten auf einem Stapel unten links (auch hinziehen geht) und lässt sich wieder aufhängen. Gelöscht wird nur dort, mit Nachfrage.
 - **🎲 Was schau ich heute?** Die Uhr lässt sich drehen und antippen, in Schritten von 5 Minuten mit leichtem Vibrieren. Unter jedem Titel steht die Laufzeit, bei „bis …“ das Ende. Zu lange Titel kommen jetzt auch bei den festen Zeiten nicht mehr.
 - **🐉 Gäste im Nebel:** Manchmal fliegt beim Antippen einer Lücke eine Figur aus dem Genre vorbei und zieht eine Schneise. Häufigkeit in ⚙ → Genre-Animationen. Die Farben der Karte sind jetzt die Genre-Farben der App.
-- **🎭 Genre-Animationen:** Abenteuer mit natürlichen Blättern und Farnen, dazu im Wechsel eine alte Landkarte. Musik wechselt zwischen Schallplatte und Klangbild.
+- **🎭 Genre-Animationen:** Abenteuer mit natürlichen Blättern und Farnen, dazu im Wechsel eine alte Landkarte. Ihr roter Weg folgt dem Pfad um den Wald, verschwindet in einer Höhle und kommt hinter dem Berg am X heraus. Musik wechselt zwischen Schallplatte und Klangbild.
 - **🎬 Titel-Fenster:** Knöpfe mit kleinen Bildern (in ⚙ auf schlicht umstellbar). Unter „Mehr“ neu: Leute hinter der Kamera, Folgenlängen je Staffel.
+- **✏ Zeichen statt Emojis:** Überschriften, Knöpfe und Menüs der Fenster tragen gezeichnete Zeichen in deiner Farbe. Einstellungen, Würfel und Genres bleiben.
 - **✨ Kleineres:** Schnellauswahl beim Start mit gezeichneten Zeichen, ⓘ-Zeichen bewegen sich beim Aufklappen, gemaltes Kreuz am Filmabend-Rad, Filmwelt steht in der Statistik über dem Seh-Jahr.
 - **🎲 Würfel-Menü neu gestaltet:** ruhige Liste mit gezeichneten Zeichen und kleinen Bildern der jeweiligen Funktion statt bunter Knöpfe. Bunt bleibt nur die Farbsuche. Die Akzentfarbe färbt mit.
 - **🫙 Gefühls-Haufen neu gestaltet:** Deine Haufen hängen als Einmachgläser an einer Lichterkette, mit den Titelbildern als Murmeln. Antippen öffnet sie. Im Haufen ist das große Glas weg, zwei Nachbargläser wechseln direkt.

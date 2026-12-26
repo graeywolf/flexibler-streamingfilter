@@ -6,6 +6,7 @@ cd "$(git rev-parse --show-toplevel)"
 SRC=${1:-dev}
 back=$(git rev-parse --abbrev-ref HEAD)
 [ -z "$(git status --porcelain)" ] || { echo "Arbeitskopie nicht sauber – erst committen."; exit 1; }
+tools/gruen.sh --ist "$SRC" || { echo "Erst testen: tools/gruen.sh <betroffene Tests>"; exit 1; }   # Sperre: nur ein grün getesteter Stand geht raus
 tmp=$(mktemp --suffix=.html)
 git show "$SRC:index.html" > "$tmp"
 mk=$(mktemp --suffix=.py); git show "$SRC:tools/make_beta.py" > "$mk"   # Skript passend zum Stand, nicht das von main
