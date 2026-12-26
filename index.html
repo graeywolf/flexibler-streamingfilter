@@ -1485,7 +1485,14 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #fogMap .fgc.on { background: color-mix(in srgb, var(--gc) 82%, #14171e); } .fgr:has(.on) .fgl { background: none; color: #fff; }
   .btnrow button > .zi, #tileMenu button > .zi, #solarPop button > .zi, .fde button > .zi, #fdSeg button > .zi, button.small > .zi, .epsw button > .zi, .notel > .zi, button.on > .zi { width: 17px; height: 17px; margin-right: 5px; vertical-align: -.24em; } button[aria-label]:has(> .zi:only-child) > .zi, .icon > .zi { margin-right: 0; } #fdB button:not([aria-label]) > .zi { width: 14px; height: 14px; margin-right: 3px; vertical-align: -.18em; } .zi.voll { fill: currentColor; } h2 > .zi { color: var(--accent); } h3 > .zi, h4 > .zi, .hopw > summary > .zi { width: 18px; height: 18px; margin-right: 4px; color: color-mix(in srgb, var(--accent) 74%, #fff); }
   #tabMore .zi, #tabPeople .zi { width: 18px; height: 18px; vertical-align: -.24em; } .bell > .zi { width: 20px; height: 20px; vertical-align: -.2em; } button.icon > .zi { width: 19px; height: 19px; vertical-align: -.25em; }
+  .zi { pointer-events: none; } small > .zi { width: 15px; height: 15px; vertical-align: -.22em; } .kidv.fx-kopf .hbtns .bell > .zi { display: none; }
   .vibd { margin: 2px 0 8px; } .vibd summary { color: var(--muted); font-size: 13px; cursor: pointer; } #vibL button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; margin-top: 6px; text-align: left; border-radius: 10px; } #vibL span { flex: 1 1 0; min-width: 0; } #vibL b, #vibL small { display: block; } #vibL small { color: var(--muted); } #vibL svg { flex: 0 0 42%; height: 16px; } #vibL rect { fill: var(--accent); }
+  /* zd: Lebenswerk und Etappen */
+  .zdk { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 11px; margin: 8px 0; } .zdk svg.zdv { display: block; overflow: visible; width: 100%; touch-action: manipulation; cursor: pointer; } .zdk text { fill: #b3b9c5; font: 500 10px system-ui, sans-serif; font-variant-numeric: tabular-nums; } .zdk text.h { fill: var(--text); font-weight: 650; }
+  .zdh { display: flex; align-items: center; gap: 7px; width: 100%; padding: 0; border: 0; background: none; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.3; text-align: left; } .zdh > .zi { flex: none; width: 19px; height: 19px; color: var(--accent); } .zdh > span { flex: 1; min-width: 0; } .zdh small { display: block; font-size: 12.5px; font-weight: 400; color: #b3b9c5; } button.zdh { min-height: 40px; } .zdh .pf { transition: rotate .2s; color: var(--muted); } .zdk.zu .zdh .pf { rotate: -90deg; }
+  .zdl { display: flex; flex-wrap: wrap; gap: 4px 13px; margin-top: 8px; font-size: 12.5px; color: #b3b9c5; } .zdl span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; } .zdl i { width: 10px; height: 10px; border-radius: 2.5px; flex: none; } .zdl b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .zds { display: flex; gap: 6px; margin-top: 9px; } .zds button { min-height: 34px; padding: 4px 13px; border-radius: 999px; font-size: 12.5px; }
+  .zdi { display: flex; align-items: center; gap: 10px; margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 13px; line-height: 1.4; } .zdi > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .zdi button { flex: none; min-height: 36px; } .zdi small { display: block; font-size: 12.5px; color: #b3b9c5; } .zdv .sel { stroke: #fff; stroke-width: 1.4; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -3542,7 +3549,8 @@ document.addEventListener("pointerdown", e => {
     else toast(el.dataset.help, el);
   }, 550);
 });
-["pointerup", "pointercancel", "pointerleave", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
+["pointerup", "pointercancel", "scroll"].forEach(ev => document.addEventListener(ev, () => clearTimeout(pressTimer), true));
+document.addEventListener("pointerleave", e => { if (!e.target.closest || e.target.matches("[data-help]") || !e.target.closest("[data-help]")) clearTimeout(pressTimer); }, true);   // vom Zeichen auf den Knopfrand rutschen bricht nicht ab
 document.addEventListener("click", e => { if (pressFired && !e.target.closest("#tileMenu, #katMenu")) { e.stopPropagation(); e.preventDefault(); pressFired = false; } }, true);
 document.addEventListener("contextmenu", e => { if (e.target.closest("[data-help], [data-copy], [data-mk], .ep")) e.preventDefault(); });
 
@@ -6069,7 +6077,8 @@ async function showCollection() {
     box._parts = parts;
     const nSeen = parts.filter(it => seen[keyOf("movie", it.id)]).length;
     box.innerHTML = `<div class="help">${plural(parts.length, "Teil", "Teile")} · ${nSeen} davon gesehen${nSeen === parts.length && parts.length ? " 🎉" : ""} ${missBtnHTML(parts, "data-collmiss")}</div>
-      <div class="collrow">${parts.map((it, i) => `<div class="collitem${String(it.id) === id ? " here" : ""}"><span class="cnum">${i + 1}</span>${cardHTML(it, infos[i])}</div>`).join("")}</div>`;
+      <div class="collrow">${parts.map((it, i) => `<div class="collitem${String(it.id) === id ? " here" : ""}"><span class="cnum">${i + 1}</span>${cardHTML(it, infos[i])}</div>`).join("")}</div><div id="zdReihe"></div>`;
+    zdReiheLad(k, c.id, parts);
   } catch (e) { if (box._nr === nr) box.innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 
@@ -7909,7 +7918,7 @@ async function openPerson(pid, fresh = false) {
   else credStack.push({ y: y0, html: $("#credBody").innerHTML, st: personState, full: !!personState?.infos });
   trailCred = "p:" + pid; trailPush("credDlg", trailCred, () => openPerson(pid, true));
   $("#credBody").innerHTML = `<div class="dtop"><button class="dback" data-cact="back" title="Zurück">←</button></div><div class='dbody'>Lade …</div>`;
-  $("#credBody").scrollTop = 0; const run = ++personRun, weg = () => run !== personRun;   // inzwischen etwas anderes offen? Dann nichts mehr anzeigen
+  zdSel = null; $("#credBody").scrollTop = 0; const run = ++personRun, weg = () => run !== personRun;   // inzwischen etwas anderes offen? Dann nichts mehr anzeigen
   try {
     let p = await tmdb(`/person/${pid}`, { language: LANG, append_to_response: "combined_credits,external_ids" });
     if (!p.biography) { try { const en = await tmdb(`/person/${pid}`, { language: "en-US" }); p.biography = en.biography ? en.biography + " (englisch)" : ""; } catch {} }
@@ -7963,6 +7972,7 @@ function renderPerson() {
       <button class="small" data-cact="path" data-help="Entdeckungspfad: von dieser Person aus weitertippen">${zi("path")}Pfad</button>
       <button class="small crb ${personState.career ? "on" : ""}" data-cact="career" data-help="Karriere-Kurve: alle Titel nach Jahr und Bewertung">${zi("epcurve")}Karriere</button></div>
     </div>
+    ${zdPersonHTML()}
     ${personState.career ? `<div id="careerBox">${careerHTML()}</div>` : ""}
     <div class="help">${infos ? `${rows.length} Titel${all ? "" : " auf " + esc(namesOf(activeProviders(), 5))}${unseen && nSeen ? ` · ${nSeen} gesehene ausgeblendet` : ""}` : "Prüfe Verfügbarkeit …"}</div>
     <div class="grid mini" id="personGrid">${rows.map(r => cardHTML(r.it, r.info, personRoleHTML(r.it))).join("")}</div></div>`;
@@ -7975,11 +7985,14 @@ $("#credDlg").addEventListener("click", e => {
   if (person) { openPerson(Number(person.dataset.pid)); return; }
   const card = e.target.closest(".card");
   if (card) { trailKeep(); $("#credDlg").close(); openDetail(card.dataset.type, Number(card.dataset.id)); return; }
+  const zv = e.target.closest('[data-zdv="p"]'); if (zv) { zdPersonNeu(); const z = zdNah($('#zdPers [data-zdv="p"]'), e, zdPkt)[0]; if (z) { zdSel = zdSel === z.k ? null : z.k; zdPersonNeu(); } return; }
   const b = e.target.closest("[data-cact]"); if (!b) return;
   switch (b.dataset.cact) {
     case "close": $("#credDlg").close(); break;
     case "back": if (credStack.length) history.back(); else dlgBack($("#credDlg")); break;
     case "bio": b.classList.toggle("open"); break;
+    case "zdauf": state.opts.zdPers = zdZu("zdPers"); saveOpts(); zdPersonNeu(); break;
+    case "zdart": state.opts.zdArt = b.dataset.a; saveOpts(); zdPersonNeu(); break;
     case "pgallery": openPersonGallery(personState.p.id); break;
     case "mine": personState.all = false; renderPerson(); break;
     case "all": personState.all = true; renderPerson(); break;
@@ -10531,6 +10544,102 @@ function careerHTML() {
     <div class="cleg">${srcBtn}<span><i class="cs"></i>gesehen (${nSeen})</span><span><i class="cn"></i>nicht gesehen</span><span>größer = bekannter · gelb = Trend</span>${nMiss && !loading ? `<span>${nMiss} ohne ${esc(CR_SRC[src][1])}-Wert</span>` : ""}${loadNote}</div>
     <div class="help">🏔 Höhepunkt: <b>${esc(peak.title)}</b> (${peak.year}, ${crFmt(peak.v, src)}) · 🔥 Bekanntester Titel: <b>${esc(big.title)}</b> (${big.year})</div></div>`;
 }
+
+// ===== zd: Lebenswerk (Personen-Fenster) und Etappen (Reiter Reihe) – mehrere Angaben in einem Bild =====
+// Lebenswerk: jedes Haus = ein paar Jahre, jedes Fenster = ein Titel, Farbe = Genre oder Rolle, Licht an = gesehen. Alles aus den schon geladenen Daten der Person
+const ZD_G = { 10759: 28, 10765: 878, 10768: 10752, 10762: 10751 }, ZD_N = { 28: "Action", 12: "Abenteuer", 16: "Animation", 35: "Komödie", 80: "Krimi", 18: "Drama", 10751: "Familie", 14: "Fantasy", 36: "Historie", 27: "Horror", 10402: "Musik", 9648: "Mystery", 10749: "Liebe", 878: "Sci-Fi", 53: "Thriller", 10752: "Krieg", 37: "Western" };
+const ZD_R = { h: ["Hauptrolle", "#4fb3ff"], n: ["Nebenrolle", "#f2c14e"], k: ["Kleine Rolle", "#a779ff"], v: ["Nur Stimme", "#5bd28a"], s: ["In Serien", "#ff7f66"], c: ["Hinter der Kamera", "#d6b98c"] }, ZD_REST = "#8b93a5", ZD_C = { 53: "#e0bd92", 9648: "#c9b8ff", 27: "#ff8fa3" };   // Thriller, Mystery und Horror heben sich hier von Action und Krimi ab
+ZI.zdberg = `<path d="M2.500 19.500 9 7l4 7.500 2.500-4.500 6 9.500z"/><path d="M9 7V3l3.500 1.500L9 6"/>`;
+let zdSel = null, zdPkt = [], zdCSel = null;
+function zdWerke(p) {
+  const c = p.combined_credits || {}, spielt = !p.known_for_department || p.known_for_department === "Acting", m = new Map(), h = today();
+  const nimm = (r, rolle, txt) => {
+    const date = r.release_date || r.first_air_date || "", g = (r.genre_ids || []).map(x => ZD_G[x] || x), k = keyOf(r.media_type, r.id); if (r.media_type !== "movie" && r.media_type !== "tv" || !date || !g.length || m.has(k)) return;
+    if ((r.genre_ids || []).some(x => NOSHOW.has(x) && x !== 99) || SELF.test(r.character || "") || date <= h && (r.vote_count || 0) < 10) return;
+    m.set(k, { k, t: r.title || r.name || "", y: Number(date.slice(0, 4)), date, g, r: rolle, txt, neu: date > h, v: r.vote_average || 0, c: r.vote_count || 0 });
+  };
+  for (const r of c.cast || []) nimm(r, /\(voice|\(stimme/i.test(r.character || "") ? "v" : r.media_type === "tv" ? "s" : r.order <= 2 ? "h" : r.order <= 9 ? "n" : "k", r.character ? "als " + roleDe(cleanChar(r.character)) : "");
+  for (const r of c.crew || []) if (r.job === "Director" || !spielt && r.department === p.known_for_department) nimm(r, "c", jobDe(r.job));
+  return [...m.values()].sort((a, b) => a.date.localeCompare(b.date));
+}
+function zdStadt(p, art) {
+  const l = zdWerke(p); if (l.length < 5) return null;
+  const nG = {}; l.forEach(x => (nG[x.g[0]] = (nG[x.g[0]] || 0) + 1)); const top = Object.entries(nG).filter(([g]) => ZD_N[g]).sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => Number(x[0]));
+  const grp = x => art === "r" ? x.r : top.find(g => x.g[0] === g) ?? "", ord = art === "r" ? Object.keys(ZD_R) : [...top, ""], name = g => art === "r" ? ZD_R[g][0] : ZD_N[g] || "Anderes", farbe = g => art === "r" ? ZD_R[g][1] : g ? state.opts.genreCol?.[g] || ZD_C[g] || genreCol(g) || ZD_REST : ZD_REST;
+  const W = 340, y0 = l[0].y, y1 = l[l.length - 1].y, st = [1, 2, 3, 5, 10, 20].find(s => Math.floor(y1 / s) - Math.floor(y0 / s) < 13) || 25, b0 = Math.floor(y0 / st), nb = Math.floor(y1 / st) - b0 + 1, H = Array.from({ length: nb }, () => []);
+  l.forEach(x => H[Math.floor(x.y / st) - b0].push(x)); const max = Math.max(...H.map(x => x.length)), platz = Math.min(W / nb, 60);
+  let sp = 1, z = 0; for (let s = 1; s <= 8; s++) { const c = Math.min(13, (platz - 8) / s, 122 / Math.ceil(max / s)); if (c > z + .2) { z = c; sp = s; } }
+  const oben = Math.ceil(max / sp) * z + 14, bo = oben + 4, x0 = (W - platz * nb) / 2; let s = "", i = 0; zdPkt = [];
+  H.forEach((a, n) => {
+    const w = sp * z + 5, x = x0 + n * platz + (platz - w) / 2, rh = Math.ceil(a.length / sp), hh = rh * z + 5, jahr = (b0 + n) * st;
+    if (a.length) { const nurNeu = a.every(q => q.neu); s += `<rect x="${x.toFixed(1)}" y="${(bo - hh).toFixed(1)}" width="${w.toFixed(1)}" height="${hh.toFixed(1)}" rx="2.5" fill="${nurNeu ? "none" : "#10141d"}" stroke="#3a4256"${nurNeu ? ' stroke-dasharray="3 3"' : ""}/>`; }
+    a.sort((p, q) => p.neu - q.neu || ord.indexOf(grp(p)) - ord.indexOf(grp(q)) || !!seen[q.k] - !!seen[p.k]).forEach((q, j) => {
+      const fx = x + 2.5 + (j % sp) * z + z * .1, fy = bo - 2.5 - (Math.floor(j / sp) + 1) * z + z * .1, f = farbe(grp(q)), an = !!seen[q.k], g = (z * .8).toFixed(1); zdPkt.push({ ...q, i, px: fx + z * .4, py: fy + z * .4 });
+      s += `<rect data-i="${i++}" x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="${g}" height="${g}" rx="${(z * .16).toFixed(1)}" ${q.neu ? `fill="none" stroke="${f}" stroke-dasharray="2 1.5"` : `fill="${f}"${an ? ' class="an"' : ' fill-opacity=".27"'}`}${zdSel === q.k ? ' class="sel"' : ""}/>`;
+    });
+    const jede = platz >= 25 ? 1 : 2; if (n % jede === 0) s += `<text x="${(x + w / 2).toFixed(1)}" y="${bo + 14}" text-anchor="middle">${jahr}</text>`;
+  });
+  s = `<line x1="0" x2="${W}" y1="${bo + .5}" y2="${bo + .5}" stroke="#3a4256"/>` + s;
+  const leg = ord.map(g => { const a = l.filter(x => grp(x) === g && !x.neu); return a.length ? `<span><i style="background:${farbe(g)}"></i>${name(g)} <b>${a.length}</b></span>` : ""; }).join("");
+  const da = l.filter(x => !x.neu), n = da.filter(x => seen[x.k]).length, neu = l.length - da.length;
+  return { svg: `<svg class="zdv" data-zdv="p" viewBox="0 0 ${W} ${(bo + 18).toFixed(0)}" role="img" aria-label="Titel nach Jahren, gesehene leuchten">${s}</svg>`, leg, n, da: da.length, neu, st, l };
+}
+const zdZu = o => state.opts[o] === false;
+function zdPersonHTML() {
+  const p = personState?.p; if (!p) return ""; const art = state.opts.zdArt === "r" ? "r" : "g", b = zdStadt(p, art); if (!b) return ""; const zu = zdZu("zdPers"), q = zdPkt.find(x => x.k === zdSel);
+  return `<div class="zdk${zu ? " zu" : ""}" id="zdPers"><button class="zdh" data-cact="zdauf" aria-expanded="${!zu}" data-help="Lebenswerk: Jedes Fenster ist ein Titel, die hellen hast du gesehen. Antippen klappt das Bild ein oder aus. Gezählt wird das erste Genre bei TMDB, sehr unbekannte Titel fehlen.">${zi("haus")}<span>Lebenswerk: ${plural(b.da, "Titel", "Titel")}<small>${b.n ? `${b.n} davon gesehen, dort brennt Licht` : "Noch keinen davon gesehen"}</small></span>${ZI_PF}</button>${zu ? "" : `${b.svg}<div class="zdl">${b.leg}${b.neu ? `<span><i style="border:1px dashed #b3b9c5"></i>Kommt noch <b>${b.neu}</b></span>` : ""}</div>${q ? `<div class="zdi"><div><b>${esc(q.t)}</b> (${q.y})<small>${[q.txt && esc(q.txt), q.c ? "★ " + dez(q.v) : "", seen[q.k] ? "gesehen" : q.neu ? "kommt noch" : ""].filter(Boolean).join(" · ")}</small></div><button class="small" data-cact="copen" data-k="${q.k}">Öffnen ›</button></div>` : ""}<div class="zds" role="group" aria-label="Farben zeigen"><button class="small ${art === "g" ? "on" : ""}" data-cact="zdart" data-a="g">Genres</button><button class="small ${art === "r" ? "on" : ""}" data-cact="zdart" data-a="r">Rollen</button></div>`}</div>`;
+}
+const zdPersonNeu = () => { const b = $("#zdPers"); if (b) b.outerHTML = zdPersonHTML(); };
+// nächster Punkt zum Finger, in den Maßen des Bildes
+function zdNah(svg, e, l, r = 20) { const m = svg.getScreenCTM().inverse(), q = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); let b = null, bd = r * r; l.forEach(p => { const d = (p.px - q.x) ** 2 + (p.py - q.y) ** 2; if (d < bd) { bd = d; b = p; } }); return [b, q]; }
+
+// Etappen: jeder Teil ein Berg. Höhe = Bewertung, Breite = Länge, Fahne = gesehen, Münze darunter = Einnahmen, das Graue darin die Kosten
+const zdStd = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return (h ? h + " Std." : "") + (h && r ? " " : "") + (r || !h ? r + " Min." : ""); };
+let zdTeile = [];
+function zdGeld(x) {   // wie geldBild: [Farbe, Satz]
+  if (!x.rev || !x.bud) return ["", ""]; const f = x.rev / x.bud; if (x.kino && f < 2.5) return ["#7f8aa0", "läuft noch im Kino"];
+  return f >= 2.5 ? ["var(--good)", `das ${fmt1(f)}-Fache der Kosten`] : f >= 1 ? ["var(--warn)", `das ${fmt1(f)}-Fache, vermutlich knapp`] : ["var(--bad)", "weniger als gekostet"];
+}
+function zdEtappe(l, hier) {   // l: [{ k, t, y, v, c, min, bud, rev, kino, da }]
+  const da = l.filter(x => x.da), n = l.length; if (da.length < 2) return ""; const W = 340, L = 20, mm = da.map(x => x.min).filter(Boolean).sort((a, b) => a - b), med = mm[mm.length >> 1] || 100, br = x => x.min || med, sum = l.reduce((s, x) => s + br(x), 0), f = (W - L) / sum;
+  const vs = da.map(x => x.v).filter(Boolean), lo = Math.min(5, Math.floor(Math.min(...vs) - .5)), hi = Math.max(...vs), T = 26, B = 118, Y = v => B - 14 - (v - lo) / Math.max(.5, hi - lo) * (B - T - 14), mr = Math.max(1, ...l.map(x => Math.max(x.rev || 0, x.bud || 0))), eng = (W - L) / n < 30, R = Math.min(19, Math.max(eng ? 8 : 5, Math.min(...l.map(br)) * f / 2 - .5)), geld = l.some(x => x.rev || x.bud), M = B + (eng ? 8 : 20) + R;
+  let x = L, s = "", o = "";
+  l.forEach((q, i) => {
+    const w = br(q) * f, c = x + w / 2, an = !!seen[q.k], top = q.da && q.v ? Y(q.v) : B - 16, sel = zdCSel === q.k, h = B - top; q.x = c; q.w = w; q.y0 = x;
+    const u = w * .14, berg = `M${(x - (i ? u : 0)).toFixed(1)} ${B}C${(x + w * .22).toFixed(1)} ${(B - h * .12).toFixed(1)} ${(c - w * .2).toFixed(1)} ${top.toFixed(1)} ${c.toFixed(1)} ${top.toFixed(1)}S${(x + w * .78).toFixed(1)} ${(B - h * .12).toFixed(1)} ${(x + w + (i < n - 1 ? u : 0)).toFixed(1)} ${B}Z`;
+    if (sel) s += `<rect x="${x.toFixed(1)}" y="4" width="${w.toFixed(1)}" height="${geld ? M + R + 24 : B + 16}" rx="5" fill="#fff" fill-opacity=".07"/>`;
+    s += !q.da || !q.v ? `<path d="${berg}" fill="none" stroke="#6f7a90" stroke-dasharray="3 3"/>` : `<path d="${berg}" fill="${an ? "var(--accent)" : "#3f495e"}" stroke="${q.k === hier ? "#fff" : "var(--card)"}" stroke-width="${eng ? .8 : 1.4}" stroke-linejoin="round"/>`;
+    if (an) { const m = Math.min(1, w / 24); o += `<path d="M${c.toFixed(1)} ${(top + 2).toFixed(1)}v${(-13 * m).toFixed(1)}h${(8 * m).toFixed(1)}l${(-2.4 * m).toFixed(1)} ${(3 * m).toFixed(1)} ${(2.4 * m).toFixed(1)} ${(3 * m).toFixed(1)}h${(-8 * m).toFixed(1)}" fill="var(--accent)" stroke="var(--accent)" stroke-linejoin="round"/>`; }
+    if (q.da && q.v && (!eng || sel || q.v === hi)) o += `<text class="h" x="${c.toFixed(1)}" y="${(an ? top - 15 : top - 5).toFixed(1)}" text-anchor="middle" font-size="11">${dez(q.v)}</text>`;
+    if (!eng) o += `<text x="${c.toFixed(1)}" y="${B + 13}" text-anchor="middle">${q.min ? q.min : "–"}</text>`;
+    if (geld) {
+      const r = v => Math.sqrt(v / mr) * R, a = q.rev ? r(q.rev) : 0, b = q.bud ? r(q.bud) : 0, g = zdGeld(q)[0];
+      s += !a && !b ? `<circle cx="${c.toFixed(1)}" cy="${M}" r="2" fill="#6f7a90"/>` : a && b ? (a >= b ? `<circle cx="${c.toFixed(1)}" cy="${M}" r="${a.toFixed(1)}" fill="${g}"/><circle cx="${c.toFixed(1)}" cy="${M}" r="${Math.max(1, b).toFixed(1)}" fill="#5d687e"/>` : `<circle cx="${c.toFixed(1)}" cy="${M}" r="${b.toFixed(1)}" fill="#5d687e"/><circle cx="${c.toFixed(1)}" cy="${M}" r="${a.toFixed(1)}" fill="${g}"/>`) : `<circle cx="${c.toFixed(1)}" cy="${M}" r="${(a || b).toFixed(1)}" fill="none" stroke="#8b93a5" stroke-dasharray="3 2.5"/>`;
+    }
+    if (!eng || i === 0 || i === n - 1 || (i + 1) % 5 === 0 && n - 1 - i > 2) o += `<text x="${c.toFixed(1)}" y="${(geld ? M + R : B + 4) + 13}" text-anchor="middle">${eng ? i + 1 : q.y || "offen"}</text>`;
+    x += w;
+  });
+  const zl = (nm, y) => `<svg x="0" y="${y - 7}" width="14" height="14" viewBox="0 0 24 24" class="zi" style="color:#8b93a5">${ZI[nm]}</svg>`;
+  return `<svg class="zdv" data-zdv="c" viewBox="0 0 ${W} ${(geld ? M + R : B + 4) + 17}" role="img" aria-label="Teile der Reihe mit Bewertung, Länge, Einnahmen und Kosten"><line x1="${L}" x2="${W}" y1="${B + .5}" y2="${B + .5}" stroke="#3a4256"/>${zl("stern", 60)}${eng ? "" : zl("dauer", B + 10)}${geld ? zl("geld", M) : ""}${s}${o}</svg>`;
+}
+function zdReiheHTML(l, hier) {
+  const svg = zdEtappe(l, hier); if (!svg) return ""; const da = l.filter(x => x.da), min = da.reduce((s, x) => s + (x.min || 0), 0), ges = da.filter(x => seen[x.k]), offen = da.filter(x => !seen[x.k]).reduce((s, x) => s + (x.min || 0), 0), q = l.find(x => x.k === zdCSel), geld = l.some(x => x.rev && x.bud), zu = zdZu("zdReihe"), g = q && zdGeld(q);
+  return `<div class="zdk${zu ? " zu" : ""}"><button class="zdh" data-zdauf aria-expanded="${!zu}" data-help="Die Reihe als Bergtour: hoher Berg = gut bewertet, breiter Berg = langer Film, Fahne = gesehen. Die Münze zeigt die Einnahmen, das Graue darin die Kosten.">${zi("zdberg")}<span>Alle am Stück: ${da.some(x => !x.min) ? "über " : ""}${zdStd(min)}<small>${!ges.length ? "Noch keinen Gipfel erreicht" : ges.length < da.length ? `${ges.length} von ${da.length} geschafft${offen ? `, noch ${zdStd(offen)}` : ""}` : "Alle Gipfel geschafft"}</small></span>${ZI_PF}</button>${zu ? "" : `${svg}<div class="zdl"><span><i style="background:var(--accent)"></i>gesehen</span>${geld ? `<span><i style="background:var(--good);border-radius:50%"></i>eingespielt</span><span><i style="background:#5d687e;border-radius:50%"></i>gekostet</span>` : ""}</div>${q ? `<div class="zdi"><div><b>${esc(q.t)}</b>${q.y ? ` (${q.y})` : ""}<small>${[q.da && q.v ? "★ " + dez(q.v) : "", q.min ? q.min + " Min." : "", q.da ? "" : "kommt noch"].filter(Boolean).join(" · ") || "Noch keine Angaben"}</small>${q.rev || q.bud ? `<small>${[q.bud && usd(q.bud) + " gekostet", q.rev && usd(q.rev) + " eingespielt", g[1]].filter(Boolean).join(" · ")}</small>` : ""}</div>${q.k === hier ? "" : `<button class="small" data-zdo="${q.k}">Öffnen ›</button>`}</div>` : ""}`}</div>`;
+}
+const zdNehm = (it, d) => ({ k: keyOf("movie", it.id), t: it.title, y: Number((it.date || "").slice(0, 4)) || 0, da: !!it.date && it.date <= today(), v: it.votes ? it.vote : 0, min: d?.runtime || 0, bud: d?.budget > 1e4 ? d.budget : 0, rev: d?.revenue > 1e4 ? d.revenue : 0, kino: !!d && imKino(d) });
+const zdReiheNeu = () => { const b = $("#zdReihe"); if (b && zdTeile.length) b.innerHTML = zdReiheHTML(zdTeile, detailKey); };
+async function zdReiheLad(k, cid, parts) {   // Länge und Kasse stehen nur beim einzelnen Film; einmal geholt, bleiben sie gemerkt
+  zdTeile = []; zdCSel = null; if (parts.filter(x => x.date && x.date <= today()).length < 2) return;
+  const b = $("#zdReihe"), da = parts.map(x => detailCache.get(keyOf("movie", x.id))); if (da.some(x => !x)) b.innerHTML = `<div class="help">Lade Längen und Einnahmen …</div>`;
+  const l = parts.map((it, i) => zdNehm(it, da[i])); await pool(l.map((_, i) => i).filter(i => !da[i]), 4, async i => { l[i] = zdNehm(parts[i], await titleDetails("movie", parts[i].id).catch(() => null)); });
+  if (detailKey !== k || !b.isConnected) return; zdTeile = l; zdReiheNeu();
+}
+$("#detail").addEventListener("click", e => {
+  const t = e.target, o = t.closest("[data-zdo]"), v = t.closest('[data-zdv="c"]');
+  if (t.closest("[data-zdauf]")) { state.opts.zdReihe = zdZu("zdReihe"); saveOpts(); zdReiheNeu(); }
+  else if (o) { trailKeep(); openDetail("movie", Number(o.dataset.zdo.split(":")[1])); }
+  else if (v) { const q = zdNah(v, e, [])[1], z = zdTeile.find(p => q.x >= p.y0 && q.x < p.y0 + p.w); if (z) { zdCSel = zdCSel === z.k ? null : z.k; zdReiheNeu(); } }
+});
 
 // ✨ Jahresrückblick als Story
 function yearEvents(year) {
@@ -18815,7 +18924,10 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
-  "4.74": ["📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
+  "4.74": ["👆 Langes Drücken klappt wieder auf allen Knöpfen mit gezeichneten Zeichen",
+           "🏙 Lebenswerk im Personen-Fenster: alle Titel als Häuserzeile nach Jahren. Was du gesehen hast, leuchtet",
+           "⛰ Filmreihe als Bergtour: Bewertung, Länge, Kosten und Einnahmen in einem Bild, dazu wie viele Stunden noch fehlen",
+           "📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
            "✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
            "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu"],
   "4.73": ["🗺 Schatzkarte bei Abenteuerfilmen: Der Weg führt um den Wald und durch eine Höhle zum X · gezeichnete Zeichen statt Emojis in Fenstern und Menüs", "🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🧵 Staffel-Fäden: Wer kommt und geht in langen Serien? Unter „Wann dabei?“ und Filmfäden → Beispiele", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
@@ -19893,7 +20005,8 @@ const GO_FN = { dx: () => { cardOpt.sort = "deck"; cardOpt.miss = false; state.v
   num: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); setTimeout(numMenu, 350); },
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), anim: () => openSettings("#secAnim"), startb: () => openSettings("#secStart"), kidset: () => openSettings("#secKid"), fotoset: () => openSettings("#secFoto"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
-  const R = (name, where, go) => `<span>${ohneE(name)}<small>${where}</small></span>${go ? `<button class="small" data-go="${go}" aria-label="hinbringen" title="hinbringen">${HS_R}</button>` : "<span></span>"}`;
+  const WZ = { "👤": "figur", "🃏": "tcards", "🏆": "pokal", "🔥": "flamme", "🎬": "film", "🏢": "haus", "🔍": "suche", "❓": "frage", "🪐": "fran", "🖼": "bild" }, wz = t => t.replace(/(Reiter |→ )((?:👤|🃏|🏆|🔥|🎬|🏢|🔍|❓|🪐|🖼)(?:\/(?:👤|🃏|🏆|🎬|🏢))*)/gu, (a, v, z, i) => /⚙ →[^·.]*$/.test(t.slice(0, i + v.length)) ? a : v + z.split("/").map(x => zi(WZ[x])).join("/"));
+  const R = (name, where, go) => `<span>${ohneE(name)}<small>${wz(where)}</small></span>${go ? `<button class="small" data-go="${go}" aria-label="hinbringen" title="hinbringen">${HS_R}</button>` : "<span></span>"}`;
   const G = (ic, titel, ...l) => `<details class="gogrp"><summary>${zi(ic)}<span>${titel}</span> <span class="note">${l.length}</span>${ZI_PF}</summary><div class="goall">${l.map(x => `<div class="gor">${x}</div>`).join("")}</div></details>`;
   return `<input id="goQ" type="search" placeholder="Funktion suchen …" autocomplete="off" aria-label="Funktion suchen"><div id="goGrps">
     ${G("rs", "Reiter",
@@ -19958,7 +20071,7 @@ function allAtGlanceHTML() {
       R("👁 Kennst du aus … · 🎞 Ähnliche Titel", "Reiter Entdecken"),
       R("🧵 Staffel-Fäden", "Serie → Entdecken → „Wann dabei?“ → Als Fäden, oder 🎲 → Filmfäden → Beispiele"),
       R("🕸 Serien-Netz · 🟩 Folgen-Heatmap · 📈 Serien-Kurve · 📺 Wer ist wann dabei?", "bei Serien im Reiter Entdecken, 📺 auch bei Filmreihen im Reiter Reihe"),
-      R("📚 Filmreihe", "Reiter Reihe: alle Teile der Reihe nach"),
+      R("📚 Filmreihe", "Reiter Reihe: alle Teile der Reihe nach. ⛰ Bergtour: hoch = gut bewertet, breit = lang, Fahne = gesehen, Münze = Einnahmen und Kosten"),
       R("🏷 Was kommt darin vor?", "Reiter Inhalt, aufklappen – Stichwörter, Schauplätze, Nutzerlisten; antippen sucht Titel mit demselben Merkmal · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("🛡 Inhalts-Ampel", "Gesicht unter den Knöpfen – antippen zeigt Hinweise für Eltern · einstellen: ⚙ → 👆 Bedienung", "ampset"),
       R("🎵 Soundtrack reinhören", "Reiter Inhalt, aufklappen – Hörproben von je 30 Sekunden · an/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster"),
@@ -19971,6 +20084,7 @@ function allAtGlanceHTML() {
       R("🙈 Knöpfe ausblenden · „fertig um“", "⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"))}
     ${G("figur", "Personen &amp; Karten",
       R("☀ Sonnensystem · 📈 Karriere-Kurve · 🧵 Pfad", "Knöpfe unter dem Namen"),
+      R("🏙 Lebenswerk", "Personen-Fenster: jedes Fenster ist ein Titel, Licht heißt gesehen. Umschalten zwischen Genres und Rollen"),
       R("📺 Welche Folgen?", "Personen-Fenster → bei kurzen Auftritten auf „2 Folgen“ tippen"),
       R("🕸 Personen-Netz", "Reiter 👤", "net"),
       R("🪢 Filmfäden", "🎲 oben · Statistik → unter dem Titel-Universum · Reiter 👤. Gesicht antippen: austauschen (mit Suche) oder passende Leute dazu holen. „Andere Leute“ mischt, „Ganz neu“ tauscht alle sechs. 🎬 Beispiele wie Star Wars, eigene Bilder merken, auch Titel deiner Dienste", "faden"),

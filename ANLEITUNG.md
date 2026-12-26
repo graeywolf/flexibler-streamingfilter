@@ -34,9 +34,9 @@ Kurz: Er ist wie ein **Bibliotheksausweis** für die Film-Datenbank TMDB.
 
 ### Feedback geben
 
-Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf 💬 Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
+Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** tippen, oder oben auf ⓘ und dort ans Ende. Es öffnet sich ein kurzes Formular, ohne Konto. Name und Bild sind freiwillig.
 
-<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „💬 Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
+<p><img src="bilder/readme/feedback.webp" width="600" alt="Zwei Bilder aus der App: Der Knopf „Feedback“ ist gelb umrahmt, einmal ganz unten auf der Seite und einmal im Fenster hinter ⓘ. Ein Pfeil zeigt darauf."></p>
 
 ---
 

@@ -6,6 +6,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.74 – Beta-Lauf 3 (in der Beta)
+- **🏙 Lebenswerk:** Im Personen-Fenster stehen alle Titel als Häuserzeile nach Jahren, in Farben für Genres oder Rollen. Was du gesehen hast, leuchtet.
+- **⛰ Filmreihe als Bergtour:** Bewertung, Länge, Kosten und Einnahmen aller Teile in einem Bild, dazu, wie viele Stunden dir noch fehlen.
+- **🗺 Entdeckungspfad:** Namen überdecken sich nicht mehr.
 - **✏ Zeichen statt Emojis:** auch in Hauptleiste, Listen, Personen, Sammelkarten und Studios.
 - **📳 Vibration mit Bedeutung:** Gemerkt, Gesehen, Serie geschafft, neuer Erfolg, Rückgängig, Gelöscht und „Nichts gefunden“ haben je ein eigenes Muster. In ⚙ unter „Muster fühlen“ lassen sie sich einzeln ausprobieren.
 - **🧵 Staffel-Fäden ohne Verraten:** Bei einer angefangenen Serie enden die Fäden bei der Staffel, in der du gerade bist. „Rest zeigen“ holt die übrigen dazu.
