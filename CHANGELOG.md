@@ -6,12 +6,15 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## In Arbeit (4.76)
+- **Original und Neuverfilmung:** Bild „Andere Fassungen“ im Universum-Fenster (Plakate nach Jahr und Wertung, ✓ gesehen, darunter die Liste), kurzer Hinweis auf dem Knopf „Universum“. Beleg ist „basiert auf“ bei Wikidata plus ein zweites Zeichen (Titel, Stichwort „remake“ bei TMDB, andere Sprache). Ableger, Fortsetzungen und Parodien bleiben draußen.
+- **Plakate ohne Schrift** (abschaltbar): Filmhüllen im Regal, Wandbild, Polaroids und Merkliste im Fernseher, Karten ohne Foto, gemischte Kartenpackungen, große Karten von Nebenfiguren (Szene mit Schriftzug statt fremdsprachigem Titelbild). Bevorzugt dasselbe Motiv wie das bekannte Plakat, fast leere Plakate werden gemieden. Nah am Regal steht der Titel klein auf der Hülle. Je Titel eine Anfrage in 60 Tagen.
 - Lebenswerk: Pfeile neben „Rollen“ gehen Titel für Titel durch die Häuser (im Haus von unten nach oben). Ein gesehener, angetippter Titel ist jetzt auch umrandet.
 - Staffeln im Vergleich: Balken beginnen fest bei 5 (bei schwächeren Staffeln tiefer) statt knapp unter der schlechtesten, dazu eine Erklärung hinter ⓘ.
 - Fenster, die hinter einem anderen noch offen lagen (z. B. Universum → Titel daraus → wieder Universum), öffneten sich unsichtbar. Behoben für alle Fenster.
 - Frauen am Werk: Die Erklärung zeigt die drei Punkte untereinander mit Beschriftung und Namen statt eines Fließtexts.
 - Kartenrückseite: „Bekannt für“ führt mit einem Tipp zum Titel, davor ✓ (gesehen) oder ★ (gemerkt). „Aktiv seit“ nimmt das Jahr des ersten eigenen Auftritts, nicht den Start der Serie.
 - Mehrere auswählen überall (Entdecken, Trends, Personen, Fenster): lange drücken → „Mehrere auswählen“, weitere antippen. Unten oder mit erneutem langem Drücken alle merken, als gesehen eintragen, bewerten oder in eine Liste legen, mit ↶. Das Bewerten und das zweite lange Drücken gibt es auch in Merkliste und Gesehen.
+- Lange drücken auf einen Titel: „Merken“ steht immer ganz oben, auch bei schon Gesehenem (der Titel bleibt gesehen). Gilt auch für mehrere auf einmal.
 - Personen-Fenster: Beim Zurückkommen aus einem Titel bleiben „alle Titel“, Sortierung und Karriere-Kurve erhalten.
 - Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
 - Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.

@@ -36,3 +36,7 @@ Format:
 - **Umschauen ohne Schlüssel:** echte oder erfundene Titel? → erfunden, damit keine fremden Bilder und keine falschen Angaben im Repository liegen.
 - **#148 Lieblingsstaffeln:** Lieblingsserien, deren neue Staffeln man abwartet, oder einzelne Lieblingsstaffeln? → **beantwortet:** Serien, deren neue Staffeln gemeldet werden, auch ohne passendes Abo und auch ohne Dienst. ❤ Serien sind von selbst dabei.
 - **#149 Kündigen:** Dienste ohne belegte Seite (z. B. MUBI)? → Websuche statt geratenem Link.
+
+## Lauf 5 (26.12.2026, Beta 4.76)
+- **#310 Titel auf den Hüllen im Regal:** nur beim Näherkommen oder immer? → gebaut: nur beim Näherkommen.
+- **#310 Eigene Figurenplakate auf Karten:** auch gegen Bilder ohne Schrift tauschen? → gebaut: bleiben, weil sie die Figur zeigen.

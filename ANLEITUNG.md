@@ -132,6 +132,8 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⚖️ Geschmacks-Waage | 📊: zwei Titel vergleichen → Rangliste, auch als Sortierung in Gesehen |
 | 🌿 Rezeptbuch | in ⚗️ oben rechts: Tipp = aufschlagen · „✎ Ins Buch“ = eintragen, nochmal = streichen |
 | 🎨 Farbsuche | 🎲 oben: Farbe ziehen, „Heller, dunkler, blasser“ = genauer Ton |
+| 🎞 Original und Neuverfilmung | Titel-Fenster → Entdecken → Universum. Der Knopf sagt schon, ob es ein Original oder andere Fassungen gibt. Im Bild stehen sie nach Jahr, je höher desto besser bewertet, ✓ heißt gesehen |
+| 🖼 Plakate ohne Schrift | Raum und Sammelkarten zeigen Plakate ohne Titel darauf. Gibt es keins, bleibt das normale. Ausschalten: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
 | 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ✨ tauscht alle sechs, ⇄ tauscht eine Person aus (alle aus deinen Titeln, Suche nach Name oder Titel). Gesicht antippen → „🧵 Passende Leute dazu“ baut das Bild um diese Person neu auf. 🎬 Beispiele: Star Wars, Marvel, Harry Potter und mehr, oder jede Filmreihe über die Suche. 📌 merkt ein Bild. Oben rechts wählst du, welche Titel an den Fäden hängen: gesehene, gemerkte, dazu was auf deinen Diensten läuft, was im Kino ist oder bald kommt, oder die bekanntesten. Das Auge links oben am Poster ist offen, wenn du den Titel gesehen hast, Antippen wechselt (ohne Datum, mit ↶). Filmjahr oder „Mein Weg“ |

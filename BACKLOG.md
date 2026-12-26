@@ -59,12 +59,13 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 303 | live 4.74 | 🎬 **14 Regie und Drehbuch je Folge:** kleine Zeile, wenn man eine Folge öffnet | – |
 | 304 | live 4.74 | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
 | 309 | live 4.74 | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
-| 310 | bereit, Nachtlauf (zuerst) | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
+| 310 | in Beta | 🖼 **Plakate ohne Schrift** für Karten und Raum (Wahl aus Lauf 4) | TMDB-Bilder ohne Sprache |
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
-| 338 | auf dev | 👤 **Personen: „Alle“ bleibt** beim Zurückkommen (Wunsch vom 26.12.2026) | tests/v496 |
-| 337 | auf dev | ☑ **Mehrere auswählen überall**, zweites langes Drücken öffnet das Menü für alle (Wunsch vom 26.12.2026) | tests/v497 |
+| 339 | in Beta | ☆ **Gesehenes auch merken** im Menü beim langen Drücken, „Merken“ immer ganz oben (Wunsch vom 26.12.2026) | tests/v497 |
+| 338 | in Beta | 👤 **Personen: „Alle“ bleibt** beim Zurückkommen (Wunsch vom 26.12.2026) | tests/v496 |
+| 337 | in Beta | ☑ **Mehrere auswählen überall**, zweites langes Drücken öffnet das Menü für alle (Wunsch vom 26.12.2026) | tests/v497 |
 | 336 | in Beta | 🃏 **Kartenrückseite:** „Bekannt für“ antippbar (Wunsch vom 26.12.2026) | tests/v496 |
 | 335 | in Beta | ♀ **Frauen am Werk:** Erklärung als drei Punkte untereinander (Wunsch vom 26.12.2026) | tests/v488fw |
 | 334 | in Beta | 🌠 **Universum ging beim zweiten Mal nicht auf** (lag offen hinter dem Titel), zentral für alle Fenster behoben | tests/v492 |
@@ -253,7 +254,7 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 | 96 | live (4.54) | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
 | 97 | live (4.54) | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
 | 98 | live (4.54) | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
-| 99 | bereit, Nachtlauf | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
+| 99 | in Beta | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
 | 100 | verschoben (Besitzer) | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
 
 Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu prüfen), Film-Leiter, Bingo, Merklisten-Treffen.
