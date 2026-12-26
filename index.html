@@ -1108,6 +1108,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #mrP { position: sticky; bottom: -1px; margin: 14px -4px 0; padding: 12px 14px; border-radius: 18px; background: #33284f; box-shadow: 0 -6px 24px #0009; display: grid; gap: 8px; } #mrP[hidden] { display: none; } .mrt { display: flex; gap: 10px; align-items: center; } .mrt u { text-decoration: none; font-size: 30px; } .mrt b, .mrt small { display: block; } .mrt small { color: #c9c2e2; } #mrS { width: 100%; accent-color: #c79bff; min-height: 28px; } .mrz { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; } .mrz button { min-height: 44px; } .mrz .on { width: 58px; height: 58px; border-radius: 50%; font-size: 22px; padding: 0; } #mrN { justify-self: center; min-height: 36px; }
   body:has(#selBar) #toast:not(.at) { bottom: calc(var(--selH, 60px) + 20px); }
   #dMyRate .stars { font-size: 22px; gap: 0; margin: -4px 0 -4px -5px; } #dMyRate .stars span { padding: 11px 5px; }   /* 4.54: Tippfläche rund 32 × 44 */
+  dialog:not([open]) { display: none !important; }   /* sonst hält eine Klasse mit display ein geschlossenes Fenster sichtbar */
   .leer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; } .leer button { min-height: 44px; padding: 8px 16px; }
   #ansage { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
   header h1 { display: flex; flex-wrap: wrap; align-content: flex-end; column-gap: .28em; line-height: 1.3; height: 1.3em; }   /* wird es eng, bleibt „Streamingfilter“ ganz lesbar */
@@ -1392,6 +1393,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .ghl { position: absolute; left: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; } .ghq { margin: 0; padding: 0 6px 0 18px; font: italic 17px/1.4 Georgia, "Noto Serif", serif; color: #f1e3c2; text-align: center; text-wrap: balance; text-shadow: 0 1px 6px #000a; } .ghh { position: absolute; z-index: 6; left: 14px; right: 14px; top: 58px; padding: 12px 14px; border-radius: 12px; background: #222a22; border: 1px solid #6d6a55; color: #efe9dc !important; }
   .ghw { display: flex; flex-direction: column; align-items: center; padding: 8px 4px; border: 0; background: none; color: inherit; } .ghwp { position: relative; display: block; width: min(212px, 53vw); height: 196px; } .ghwp .ghp { position: absolute; width: min(118px, 29vw); } .ghwp .ghp:nth-child(1) { left: 2px; top: 6px; } .ghwp .ghp:nth-child(2) { right: 0; top: 0; } .ghwp .ghp:nth-child(3) { left: 44px; top: 24px; } .ghwp .ghp.quer { width: min(138px, 34vw); } .ghwp .ghp.quer:nth-child(3) { left: 34px; top: 44px; } .ghw .ght { margin-top: 14px; padding: 6px 12px 7px; rotate: -1.500deg; } .ghw .ght b { font-size: 15px; } .ghwp em { visibility: hidden; }
   .ghp { display: block; box-sizing: border-box; width: 100%; padding: 6% 6% 0; background: linear-gradient(160deg, #fbf5e6, #ece1c9); border-radius: 2px; transform: rotate(var(--r)); box-shadow: 0 5px 14px #0009; color: #2b2417; } .ghp i { display: block; aspect-ratio: 3/4; background: #3d463c center 25%/cover; box-shadow: inset 0 0 0 1px #0003; } .ghp.quer i { aspect-ratio: 4/3; } .ghp em { display: grid; place-items: center; height: 2.500em; padding: 0 2px; font: italic 600 12.500px/1.15 Georgia, "Noto Serif", serif; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
+  .ghp em b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-weight: inherit; } .ghp em b.lg { font-size: .76em; line-height: 1.04; -webkit-line-clamp: 3; }
   .ghp:not(.quer) em { margin-top: 1px; } .ghp::before { content: ""; position: absolute; left: 50%; top: -7px; width: 38%; height: 14px; margin-left: -19%; background: #d9c48fb0; transform: rotate(-2deg); }
   .ghkopf { overflow: visible; margin: 0 calc(50% - min(50vw, 310px)) 10px !important; max-width: none !important; } .ghj.mitte { z-index: 3; }
   .ghe { position: absolute; padding: 0; border: 0; border-radius: 0; background: none; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; z-index: 2; } #wandBox.passt .ghe { touch-action: none; } .ghe.zieh { will-change: transform; } .ghe .ghp { transition: scale .16s, box-shadow .16s; } .ghe.zieh .ghp { scale: 1.07; box-shadow: 0 16px 28px #000b; } .ghe.neu .ghp { animation: ghauf .55s cubic-bezier(.3, 1.3, .5, 1) backwards .15s; } @keyframes ghauf { from { transform: translateY(-40px) rotate(12deg) scale(1.15); opacity: 0; } }
@@ -3366,7 +3368,8 @@ const trailMeta = new Map();   // Titel/Person → { n, p }
 function trailInfo(e) {
   const k = e.d === "detail" ? e.k.slice(2) : e.d === "credDlg" ? e.k : null;
   if (k) { const m = trailMeta.get(k) || itemCache.get(k) || {}; return { n: m.n || m.title || "…", p: m.p || m.poster, i: k.startsWith("p:") ? "👤" : "🎬", r: k.startsWith("p:") }; }
-  const t = (document.querySelector(`#${e.d} h2`)?.textContent || "Fenster").trim(), i = t.match(/^\p{Extended_Pictographic}\uFE0F?/u)?.[0] || "🗂";
+  const h = document.querySelector(`#${e.d} h2`)?.cloneNode(true), z = h?.querySelector("svg.hz, svg.zi")?.outerHTML; h?.querySelectorAll(".ibt, svg").forEach(x => x.remove());
+  const t = (h?.textContent || "Fenster").trim(), i = z || t.match(/^\p{Extended_Pictographic}\uFE0F?/u)?.[0] || "🗂";
   return { n: t.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "") || t, i };
 }
 function trailClose() { document.getElementById("spur")?.remove(); }
@@ -5626,10 +5629,12 @@ function heatmapHTML(monate = []) {
     }
     cells.push(`<div class="hmc">${col.join("")}</div>`);
   }
+  if (today.getMonth() !== lastM) neu.push({ w: 52, day: today });   // laufender Monat, der noch keinen Montag hatte
   const mitte = neu.reduce((a, x) => Math.abs(x.w - 26) < Math.abs(a - 26) ? x.w : a, 0) || 26, n = Math.max(mitte, 53 - mitte);
   const halb = (a, b) => `<div class="sxm" style="--n:${n}"><div class="sxk">${neu.filter(x => x.w >= a && x.w < b).map(x => {
     const ende = Math.min(b, neu.find(y => y.w > x.w)?.w ?? b), sp = ende - x.w, z = mz.get(x.day.getFullYear() + "-" + x.day.getMonth()), nm = x.day.toLocaleDateString("de-DE", { month: "short" }).replace(".", "").slice(0, 3);
-    return sp < 2 && ende < 53 || sp < 3 && z == null && ende < b ? "" : `<span style="grid-column:${x.w - a + 1} / span ${sp}"${z != null ? ` title="${nm}: ${plural(z, "Titel", "Titel")} gesehen"` : ""}>${nm}${z && sp > 2 ? ` <b>${z}</b>` : ""}${z ? `<i style="width:${(z / mMax * 100).toFixed(0)}%"></i>` : ""}</span>`; }).join("")}</div>${cells.slice(a, b).join("")}</div>`;
+    const kurz = ende === 53 && sp < 3;   // laufender Monat, kaum begonnen: Schild rechtsbündig, damit die Zahl Platz hat
+    return sp < 2 && ende < 53 || sp < 3 && z == null && ende < b ? "" : `<span style="grid-row:1;grid-column:${kurz ? 53 - a - 2 : x.w - a + 1} / span ${kurz ? 3 : sp}${kurz ? ";text-align:right" : ""}"${z != null ? ` title="${nm}: ${plural(z, "Titel", "Titel")} gesehen"` : ""}>${nm}${z && (sp > 2 || kurz) ? ` <b>${z}</b>` : ""}${z ? `<i style="width:${(z / mMax * 100).toFixed(0)}%"></i>` : ""}</span>`; }).join("")}</div>${cells.slice(a, b).join("")}</div>`;
   return `<div class="panel"><h3 class="sxh">${zi("raster")}Dein Seh-Jahr</h3>
     <div class="sxj">${halb(0, mitte)}${halb(mitte, 53)}</div>
     <div class="hmleg"><span>${plural(active, "aktiver Tag", "aktive Tage")} · ${best} am Stück</span><span>weniger <i class="hm l0"></i><i class="hm l1"></i><i class="hm l2"></i><i class="hm l3"></i><i class="hm l4"></i> mehr</span></div>
@@ -8433,7 +8438,7 @@ function backupText() {
 function newerThan(t) {
   const n = { w: Object.values(watch).filter(x => (x.added || 0) > t).length, s: Object.values(seen).filter(x => Math.max(x.seenAt || 0, x.addedAt || 0) > t).length,
     e: diary.filter(x => x.t > t && x.s).length };
-  n.r = recipes.filter(x => x.ts > t).length; return { ...n, sum: n.w + n.s + n.e + n.r };
+  n.r = recipes.filter(x => x.ts > t).length; n.p = Object.values(erin).filter(x => x.t > t).length; return { ...n, sum: n.w + n.s + n.e + n.r + n.p };
 }
 function restoreBackup(text) {
   let obj;
@@ -8452,7 +8457,7 @@ function restoreBackup(text) {
     location.reload();
   };
   if (nw.sum) {   // 4.15: ältere Sicherung würde Neueres überschreiben → deutlich warnen
-    const days = Math.floor((Date.now() - exp) / 864e5), li = [[nw.w, "gemerkte Titel"], [nw.s, "gesehene Titel"], [nw.e, "abgehakte Folgen"], [nw.r, "Rezepte der Alchemie"]].filter(x => x[0]);
+    const days = Math.floor((Date.now() - exp) / 864e5), li = [[nw.w, "gemerkte Titel"], [nw.s, "gesehene Titel"], [nw.e, "abgehakte Folgen"], [nw.r, "Rezepte der Alchemie"], [nw.p, "Bilder an deiner Erinnerungswand"]].filter(x => x[0]);
     $("#bkOldText").innerHTML = `<p>Diese Sicherung ist vom <b>${new Date(exp).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })}</b> (${days ? `vor ${plural(days, "Tag", "Tagen")}` : "heute"}). Seitdem ist hier Neues dazugekommen, das <b>verloren geht</b>:</p>
       <ul>${li.map(([n, t]) => `<li><b>${n}</b> ${t}</li>`).join("")}</ul>
       <div class="bkcmp"><span></span><b>Sicherung</b><b>Jetzt</b><span>☆ Gemerkt</span><span>${count(obj.data.su_watch)}</span><span>${Object.keys(watch).length}</span><span>👁 Gesehen</span><span>${count(obj.data.su_seen)}</span><span>${Object.keys(seen).length}</span></div>`;
@@ -11376,7 +11381,7 @@ function timelineHTML(items) {
   const topD = decs.reduce((a, b) => b.n > a.n ? b : a);
   // Lücke = deutlich weniger als in den Jahrzehnten links und rechts daneben (muss nicht null sein)
   const cur = Math.floor(now / 10) * 10, miss = x => { const nb = decs.filter(y => Math.abs(y.d - x.d) === 10); return nb.reduce((a, y) => a + y.n, 0) / 2 - x.n; };
-  const cand = decs.filter(x => x.d >= 1950 && x.d < cur), gapD = [...cand].sort((a, b) => miss(b) - miss(a))[0], gaps = cand.filter(x => miss(x) > Math.max(2, x.n * .5)), nix = decs.filter(x => x.d >= 1950 && !x.n).slice(-3);   // nix: auch das laufende Jahrzehnt, wenn noch gar nichts da ist
+  const cand = decs.filter(x => x.d >= 1950 && x.d < cur), gaps = cand.filter(x => miss(x) > Math.max(2, x.n * .5)), gapD = [...(gaps.length ? gaps : cand)].sort((a, b) => miss(b) - miss(a))[0], nix = decs.filter(x => x.d >= 1950 && !x.n).slice(-3);   // nix: auch das laufende Jahrzehnt, wenn noch gar nichts da ist
   const dn = d => d >= 2000 ? `${d}er` : `${String(d).slice(2)}er`, dnD = d => dn(d) + "n";
   return `<div class="panel"><h3 class="sxh">${zi("film")}Dein Leben in Filmen</h3>
     <div data-ex="graph" class="help">Aus welchen Jahren deine Titel stammen. Jahrzehnt antippen zoomt hinein und bringt Vorschläge.</div>
@@ -11963,7 +11968,7 @@ function feelScore(o, prof, ctx) {
   return { o, sc: sc + (o.it.votes ? (o.it.vote - 6) * .4 : -.5), rec, hit: hit.sort((a, b) => b.v - a.v) };
 }
 function openFeel(add) {
-  FE.run++; FE.busy = false;
+  FE.run++; FE.busy = false; FE.give = null;
   if (add && !feels.length) { FE.id = feelNew([add]).id; add = null; } else if (add) { FE.give = add; FE.id = null; }
   else FE.id = null;   // immer zuerst die Startseite mit allen Gläsern
   FE.res = null; FE.prof = []; renderFeel(); raiseDlg($("#feelDlg")); if (FE.id) feelRun();
@@ -12188,7 +12193,7 @@ function ghGlas(o) {
 }
 const ghName = f => f.name || ghLab(f.auto) || "Ohne Namen";
 const ghBild = p => /^\/[\w.-]+$/.test(p || "") ? IMG + imgSz("w342") + p : /^https:\/\/(covers\.openlibrary\.org|s4\.anilist\.co)\/[\w./%-]+$/.test(p || "") ? p : "";
-const ghPol = (e, r = 0) => `<span class="ghp${e?.q ? " quer" : ""}" style="--r:${r}deg"><i${e && ghBild(e.img) ? ` style="background-image:url('${esc(ghBild(e.img))}')"` : ""}></i><em>${esc(e?.n || e?.title || "")}</em></span>`;
+const ghPol = (e, r = 0) => `<span class="ghp${e?.q ? " quer" : ""}" style="--r:${r}deg"><i${e && ghBild(e.img) ? ` style="background-image:url('${esc(ghBild(e.img))}')"` : ""}></i><em>${(t => `<b${t.length > 28 ? ' class="lg"' : ""}>${esc(t)}</b>`)(e?.n || e?.title || "")}</em></span>`;
 // Startseite: oben drei Gläser, rechts hinunter zwei, der Rest in Bögen darunter. „Neuer Haufen“ hängt immer unten rechts beim Daumen
 function ghHome() {
   const g = FE.give, W = ghW(), jw = Math.min(132, W * .275), jh = jw * 1.32, oben = 74, P = Math.max(jh + 84, Math.min(276, (innerHeight - oben - 26) / 3)), n = feels.length;
@@ -12254,12 +12259,12 @@ function wandOrdnen() {   // ordentlich aufhängen, ↶ holt die alte Anordnung 
 (() => {
   const box = $("#wandBox"), sc = $("#ghWand .dlg"); let d = null, tm = 0, tippWeg = false;
   const los = () => { if (!d || d.an) return; d.an = true; d.el.classList.add("zieh"); const z = 1 + Math.max(0, ...Object.values(erin).map(a => a.z || 0)); d.e.z = z; d.el.style.zIndex = 5; buzz(12); try { d.el.setPointerCapture(d.pid); } catch {} rand(); };
-  const setz = () => { const W = ghW(), w = erinB(d.e) * W; d.nx = Math.max(-w * .25, Math.min(W - w * .75, d.x0 + d.cx - d.sx)); d.ny = Math.max(40, d.y0 + d.cy - d.sy + sc.scrollTop - d.st); d.el.style.transform = `translate(${d.nx - d.x0}px,${d.ny - d.y0}px)`; const h = d.ny + (erinH(d.e) + .3) * W; if (h > box.offsetHeight) box.style.height = Math.ceil(h) + "px"; };
+  const setz = () => { const W = ghW(), w = erinB(d.e) * W; d.nx = Math.max(-w * .25, Math.min(W - w * .75, d.x0 + d.cx - d.sx)); d.ny = Math.max(40, Math.min(d.hm, d.y0 + d.cy - d.sy + sc.scrollTop - d.st)); d.el.style.transform = `translate(${d.nx - d.x0}px,${d.ny - d.y0}px)`; const h = d.ny + (erinH(d.e) + .3) * W; if (h > box.offsetHeight) box.style.height = Math.ceil(h) + "px"; };
   const rand = () => { if (!d?.an) return; const v = d.cy > innerHeight - 90 ? 7 : d.cy < 80 ? -7 : 0; if (v) { const s = sc.scrollTop; sc.scrollTop += v; if (sc.scrollTop !== s || v > 0) setz(); } d.raf = requestAnimationFrame(rand); };
-  const ende = ok => { clearTimeout(tm); if (!d) return; const x = d; d = null; cancelAnimationFrame(x.raf); if (!x.an) return; tippWeg = true; setTimeout(() => { tippWeg = false; }, 350); x.el.classList.remove("zieh"); const W = ghW(); if (ok && erin[x.k] === x.e) { x.e.x = +(x.nx / W).toFixed(4); x.e.y = +(x.ny / W).toFixed(4); erinSave(); } wandMal(); };
+  const ende = ok => { clearTimeout(tm); if (!d) return; const x = d; d = null; cancelAnimationFrame(x.raf); if (!x.an) return; tippWeg = true; setTimeout(() => { tippWeg = false; }, 350); x.el.classList.remove("zieh"); const W = ghW(); if (ok && erin[x.k] === x.e) { x.e.x = +(x.nx / W).toFixed(4); x.e.y = +(x.ny / W).toFixed(4); erinSave(); } wandMal(); if (ok && performance.now() - x.t < 650 && Math.hypot(x.cx - x.sx, x.cy - x.sy) < 7) polAuf(x.k); };   // etwas länger getippt, nicht gezogen: trotzdem öffnen
   box.addEventListener("pointerdown", e => {
     const el = e.target.closest(".ghe"); if (!el || d || (e.button || 0) > 0) return; const k = el.dataset.ek, W = ghW(), en = erin[k]; if (!en) return;
-    d = { el, k, e: en, pid: e.pointerId, sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, x0: en.x * W, y0: en.y * W, st: sc.scrollTop, nx: en.x * W, ny: en.y * W }; clearTimeout(tm); tm = setTimeout(los, 230);
+    d = { el, k, e: en, pid: e.pointerId, sx: e.clientX, sy: e.clientY, cx: e.clientX, cy: e.clientY, x0: en.x * W, y0: en.y * W, st: sc.scrollTop, nx: en.x * W, ny: en.y * W, t: performance.now(), hm: box.offsetHeight }; clearTimeout(tm); tm = setTimeout(los, 230);
   });
   box.addEventListener("pointermove", e => { if (!d || e.pointerId !== d.pid) return; d.cx = e.clientX; d.cy = e.clientY; if (!d.an) { if (Math.hypot(d.cx - d.sx, d.cy - d.sy) < 7) return; if (box.classList.contains("passt") || e.pointerType === "mouse") los(); else { clearTimeout(tm); d = null; return; } } setz(); });
   box.addEventListener("pointerup", e => { if (d && e.pointerId === d.pid) ende(true); }); box.addEventListener("pointercancel", e => { if (d && e.pointerId === d.pid) ende(d.an); });
@@ -12354,7 +12359,7 @@ $("#feelPickDlg").addEventListener("click", e => {
   if (b.dataset.fp === "tab") { FP.sr++; clearTimeout(feT); FP.tab = b.dataset.id; FP.q = ""; feelPickRender(); return; }
   if (b.dataset.fp === "done") { dlgBack($("#feelPickDlg")); return; }
   const x = FP.l[Number(b.dataset.i)]; if (!x) return; const k = keyOf(x.type, x.id), on = !b.classList.contains("got");
-  if (FP.wand) { if (on) erinAdd(x); else { delete erin[k]; erinSave(); } }
+  if (FP.wand) { if (on) erinAdd(x); else erinDel(k, () => b.classList.toggle("got", !!erin[k])); }
   else if (on) feelAddItem(x); else { f.items = f.items.filter(y => keyOf(y.type, y.id) !== k); feelSave(); }
   b.classList.toggle("got", on); FP.dirty = true; buzz(10); if (on) hopWave([b], 0, 200, [{ transform: "scale(1)" }, { transform: "scale(.92)" }, { transform: "scale(1)" }]);
 });
@@ -12399,7 +12404,7 @@ $("#feelBody").addEventListener("click", async e => {
   if (a === "retry") { b.closest("#feelEnd").textContent = "Lade weitere …"; feelMoreUI(); return; }
   if (a === "fold") { state.opts.feelFold = { ...(state.opts.feelFold || {}), [b.dataset.s]: !feelFold(b.dataset.s) }; saveOpts(); renderFeel(); return; }
   if (a === "wt") { const x = f.items[Number(b.dataset.i)], i = FEEL_W.findIndex(w => w[0] === feelW(x)); x.w = FEEL_W[(i + 1) % FEEL_W.length][0]; feelSave(); buzz(8); const sl = b.closest(".alstrip").scrollLeft; renderFeel(); $("#feelBody .alstrip").scrollLeft = sl; feelLater(); return; }
-  if (a === "rm") { const x = f.items.splice(Number(b.dataset.i), 1)[0]; feelSave(); renderFeel(); feelRun(); toastUndo(`${x.title} vom Haufen genommen`, () => { if (feels.includes(f)) { f.items.push(x); feelSave(); if (feelCur() === f && $("#feelDlg").open) feelRun(); } }); return; }
+  if (a === "rm") { const x = f.items.splice(Number(b.dataset.i), 1)[0]; feelSave(); renderFeel(); feelRun(); toastUndo(`${x.title} vom Haufen genommen`, () => { if (feels.includes(f)) { f.items.push(x); feelSave(); if ($("#feelDlg").open) { if (feelCur() === f) feelRun(); else if (!feelCur()) renderFeel(); } } }); return; }
   if (a === "tr") { feelTr(b.dataset.k, b.dataset.l); return; }
   if (a === "moretr") { FE.moreTr = !FE.moreTr; renderFeel(); return; }
   if (a === "plus" || a === "minus") {
@@ -18278,7 +18283,7 @@ function wheelPool() {
 function wheelShuffle() {
   const p = wheelPool(), o = wheelOpts();
   for (let i = p.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
-  wheel.items = shuffle(ausVor(p).slice(0, o.n)); wheel.res = null;
+  wheel.items = shuffle(ausVor(p).slice(0, o.n)); wheel.res = null; wheel.spinning = false;
   renderWheel();
 }
 const wheelZeilen = (t, max) => {   // Titel auf höchstens zwei Zeilen, damit man ihn im Feld lesen kann
@@ -18347,8 +18352,8 @@ function wheelSpin(dir = 1, um = 6) {
   const svg = $("#whSvg"), pin = $("#whPin"); svg.style.transition = "";
   svg.style.transform = `rotate(${wheel.rot}deg)`;
   let last = -1, lt = performance.now();   // solange es schnell dreht, leuchtet kein Feld: kein Flackern, kein Ruckeln
-  const tick = () => {
-    if (!wheel.spinning) return;
+  const W = wheel, tick = () => {
+    if (!W.spinning || !svg.isConnected) return; if (!$("#wheelDlg").open) { W.spinning = false; return; }
     const m = getComputedStyle(svg).transform; let ang = 0;
     if (m && m !== "none") { const v = m.match(/matrix\(([^)]+)\)/)[1].split(",").map(Number); ang = Math.atan2(v[1], v[0]) * 180 / Math.PI; }
     const idx = Math.floor((((-ang) % 360 + 360) % 360) / seg);

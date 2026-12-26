@@ -14,6 +14,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **🎡 Filmabend-Rad ruhiger:** nur noch deine Akzentfarbe, ganze Poster, Titel zweizeilig. Der Gewinner leuchtet, der Rest tritt zurück.
 - **🗺 Nebelkarte schlichter:** jede Reihe ist eine durchgehende Bahn, je heller, desto mehr gesehen. Der Reihenname leuchtet beim Antippen.
 - **🌫 Szenen-Strom „Einzeln“:** feste Leiste am Daumen mit Merken, Titel zeigen und Gesehen. Bild halten zeigt den Titel, noch einmal halten öffnet ihn, in beiden Ansichten. Der Zurück-Knopf lag unsichtbar hinter dem Bild, behoben.
+- **🔧 Behoben:** Wer die Filmfäden ohne Daten oder während des Ladens schloss, behielt ein leeres Fenster vor der App. Das Filmabend-Rad blieb hängen, wenn man während der Drehung die Felder änderte. Der Zeitstrahl nannte manchmal ein starkes Jahrzehnt als Lücke. Abgebrochenes „Auf einen Gefühls-Haufen“ legte den Titel später doch noch ab.
 - **🎬 Titel-Fenster aufgeräumt:** Gezeichnete Zeichen statt Emojis in den Reitern, auf allen Knöpfen und in den aufklappbaren Zeilen. Die Reiter sind vier gleich große Flächen, der offene geht in den Bereich darunter über.
 - **📊 Reiter Mehr:** Kosten und Kinokasse als Balken (grün gelohnt, gelb knapp, rot Verlust, grau ohne Urteil bei wenigen Kinos oder solange der Film läuft). Neu „Vom Kino nach Hause“: nach wie vielen Tagen es ihn digital und auf Blu-ray gab.
 - **🗺 Nebelkarte:** Der Nebel liegt wieder als geschlossene Decke auf den Lücken. Vorher bestand er aus Klecksen und war am Rand abgeschnitten.
