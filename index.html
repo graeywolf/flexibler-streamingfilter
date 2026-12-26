@@ -11573,7 +11573,7 @@ $("#strmMine").addEventListener("change", e => { state.opts.strmAll = !e.target.
   });
   box.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); const s = e.target.closest("section"); stHeld = false; if (s) tm = setTimeout(() => { stHeld = true; const i = Number(s.dataset.i); strmHalt(i); }, 380); });
   box.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
-  ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", stop, true); box.addEventListener("contextmenu", e => e.preventDefault());
+  ["pointerup", "pointercancel"].forEach(ev => box.addEventListener(ev, stop)); box.addEventListener("scroll", e => { if (e.target === box) stop(); }, true); box.addEventListener("contextmenu", e => e.preventDefault());
   // dasselbe beim Vorbeiziehen: ein ziehendes Bild festhalten holt es samt Titel nach vorn, am großen Bild gilt die Regel von oben
   const F = $("#strmFly"); F.addEventListener("pointerdown", e => { x0 = e.clientX; y0 = e.clientY; stop(); stHeld = false; const el = e.target.closest("[data-f]"), g = e.target.closest("#strmBig img, #strmBig .stt.on"); if (g ? ST.pick == null : !el || ST.pick != null) return; tm = setTimeout(() => { if (g) strmHalt(ST.pick); else if (el.isConnected) { flyPick(el); strmReveal(Number(el.dataset.f)); } stHeld = true; }, 380); });
   F.addEventListener("pointermove", e => { if (Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); }); ["pointerup", "pointercancel"].forEach(ev => F.addEventListener(ev, stop)); F.addEventListener("contextmenu", e => e.preventDefault());

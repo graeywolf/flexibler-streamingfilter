@@ -41,6 +41,9 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   check('Knopf „Lücke füllen“ nennt ein gestricheltes Jahrzehnt', G[1].includes(G[2]), JSON.stringify(G));
   // 10 Dein Weg
   const W = await ev(() => { openFog(); return trailInfo({ d: 'fogDlg' }); }); check('Dein Weg: Nebelkarte mit gezeichnetem Zeichen, ohne ⓘ', W.n === 'Nebelkarte' && /^<svg/.test(W.i), JSON.stringify(W).slice(0, 90)); await zu();
+  // Szenen-Strom: Ein Bild, das sich beim Laden zurechtrückt, bricht das Halten nicht ab
+  await ev(() => { state.opts.strmFly = false; state.opts.strmAll = true; openStrm(); }); await p.waitForFunction(() => $('#strmBox img.in')); await w(900); await p.mouse.move(180, 300); await p.mouse.down(); await w(120); await ev(() => [...document.querySelectorAll('#strmBox section, #strmBox section *')].forEach(x => x.dispatchEvent(new Event('scroll')))); await w(420); await p.mouse.up(); await w(200);
+  check('Halten im Szenen-Strom übersteht nachladende Bilder', await ev(() => !!$('.stt.on'))); await zu();
   check('Ältere Sicherung zählt neue Polaroids mit', await ev(() => newerThan(Date.now() - 6e5).p === 4));
   await browser.close(); finish(errors);
 })().catch(e => { console.error(e.message); process.exit(1); });
