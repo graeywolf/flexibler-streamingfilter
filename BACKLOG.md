@@ -36,7 +36,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 280 | in Beta | 👀 **Im Raum umsehen:** heutige Ansicht bleibt der Überblick (Gläser, Polaroids klein). Antippen führt mit Schwenk näher heran, z. B. nach rechts zu Schreibtisch, Fenster und Fensterbank. Dort groß und scharf mit echten Bildern: Murmeln in den Gläsern, eigene Polaroids. Kein freies Zoomen überall nötig, leichter für das Handy | Bild vorher prüfen |
 | 281 | in Beta | 🛋 **Raum:** Poster und Polaroids an der Wand (Lavalampe und Teppichfarben gibt es schon) | – |
 | 282 | in Beta | 📳 **Vibrationsmuster je Bedeutung** (108): Anwendungsfälle vorschlagen, zum Fühlen im Artefakt, falls das Handy es dort zulässt, sicher aber in der Beta. Letzter Ausweg: Video mit Brummton | Testseite |
-| 283 | bereit, Beta-Lauf 3 | 🖼 **README-Bilder erneuern** | – |
+| 283 | auf dev, `tools/readme.js` | 🖼 **README-Bilder erneuern** | – |
 | 284 | in Beta | 🧵 **Staffel-Fäden nur bis zu deiner Staffel**, „Rest zeigen“ gegen Spoiler | Test |
 | 285 | nur gemerkt | 🏡 **Zweiter Ort neben dem Raum**, z. B. Garten oder Keller, kein ähnliches Zimmer. Noch ohne Idee, wozu | – |
 | 286 | „Frauen am Werk“ in Beta, Rest wartet auf Auswahl | ✓✗~ **Weitere Zeichen wie der Bechdel-Test:** Frauen am Werk (F-Rating: Regie, Drehbuch, Hauptrolle, aus TMDB ableitbar), Szene nach dem Abspann, wahre Geschichte, Neuverfilmung, Serie fertig erzählt | fehlt eine Angabe: „~“, nie „nein“ raten |

@@ -96,6 +96,10 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⏳ Läuft bald aus | Braucht einen kostenlosen Schlüssel (⚙ → 🔑 Zugänge, etwa 2 Minuten). Danach zeigt die Merkliste, was deine Dienste bald verlässt, und 🔔 meldet es |
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
+| ♀ Frauen am Werk | Neben den Bewertungen eines Films: Haben Frauen Regie geführt, das Drehbuch geschrieben oder eine der beiden Hauptrollen? Antippen zeigt, wer. Abschaltbar in ⚙ |
+| Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Titel und Rolle |
+| Bergtour | Bei Filmreihen im Reiter „Reihe“: hoher Berg = gut bewertet, breiter Berg = langer Film, Fahne = gesehen. Oben steht, wie lange alles am Stück dauert |
+| Muster fühlen | ⚙ → Vibration: Gemerkt, Gesehen, Gelöscht und mehr vibrieren verschieden. Dort kannst du jedes Muster ausprobieren |
 | 📖 Nach dem Buch … | Im Titel-Fenster unter Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
 | 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter Inhalt und Mehr |

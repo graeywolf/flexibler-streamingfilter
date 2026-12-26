@@ -29,7 +29,7 @@ Du filterst, merkst dir Titel und hakst Folgen ab. Kostenlos, ohne Anmeldung bei
 <p>
   <img src="bilder/readme/was-schauen.webp" width="31%" alt="Drei Vorschläge für höchstens 90 Minuten">
   <img src="bilder/readme/sammelkarten.webp" width="31%" alt="Sammelkarten mit goldenem und schillerndem Rand">
-  <img src="bilder/readme/statistik.webp" width="31%" alt="Statistik mit Geschmacks-Radar">
+  <img src="bilder/readme/statistik.webp" width="31%" alt="Eigene Statistik: Titel, Stunden, Sterne und die letzten 30 Tage">
 </p>
 
 ## So fängst du an

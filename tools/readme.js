@@ -32,11 +32,11 @@ const setze = (name, l, extra = {}) => { const f = path.join(TMP, name + '.json'
 
 (async () => {
   const b = await chromium.launch();
-  const seite = async (h, demo = true, dw = 360) => {
+  const seite = async (h, demo = true, dw = 412) => {
     const p = await b.newPage({ viewport: { width: dw, height: h }, deviceScaleFactor: 2, locale: 'de-DE', timezoneId: 'Europe/Berlin' }); p.setDefaultTimeout(20000);
     await p.goto(BASE + (demo ? '?demo=1' : '')); await p.waitForTimeout(demo ? 2500 : 1500); if (demo) await p.waitForSelector('#grid .card');
-    if (demo) await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); state.opts.fx_saison = false; state.opts.gfxT = 0; document.querySelector('#toast')?.classList.remove('show'); });
-    await p.waitForTimeout(500); return p;
+    if (demo) await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); state.opts.fx_saison = false; state.opts.gfxT = 0; saveOpts(); saiView(true); document.querySelector('#toast')?.classList.remove('show'); });
+    await p.addStyleTag({ content: '#demoBar { display: none !important; } ::-webkit-scrollbar { display: none; }' }); await p.waitForTimeout(700); return p;
   };
   let nr = 0; const bild = async (p, opt = {}) => { const f = path.join(TMP, `${String(++nr).padStart(4, '0')}.png`); await p.screenshot({ path: f, ...opt }); return f; };
   const ablauf = p => {   // Film aus Einzelbildern: ruhige Stellen kosten nur ein Bild
@@ -51,30 +51,30 @@ const setze = (name, l, extra = {}) => { const f = path.join(TMP, name + '.json'
   };
   const macht = {
     async filtern() {
-      const p = await seite(604), a = ablauf(p); await a.halt(1100); await a.tipp('#svcQuick [data-id="337"], #svcQuick button:last-of-type'); await a.lauf(6); await a.halt(1100);
-      await p.evaluate(() => [...document.querySelectorAll('#moods .chip, #moods button')].find(x => /Komödie/.test(x.textContent))?.setAttribute('data-rm', '1')); await a.tipp('[data-rm]'); await a.lauf(6); await a.halt(1100);
-      await a.tipp('#grid .card:nth-of-type(3) .poster'); await a.lauf(8); await p.waitForTimeout(600); await a.halt(2200); setze('filtern', a.l, { t: 'Dienst und Kategorie antippen', q: 70 }); await p.close();
+      const p = await seite(690), a = ablauf(p); await a.halt(1100); await a.tipp('#provBar [data-gkey="disney plus"]'); await a.lauf(6); await a.halt(1100);
+      await a.tipp('#cats [data-cat="comedy"]'); await a.lauf(6); await a.halt(1100);
+      await a.tipp('#grid .card:has-text("Marmelade") .poster'); await a.lauf(8); await p.waitForTimeout(600); await a.halt(2200); setze('filtern', a.l, { t: 'Dienst und Kategorie antippen', q: 70 }); await p.close();
     },
     async folgen() {
-      const p = await seite(604), a = ablauf(p); await p.evaluate(() => { delete watch[Object.keys(watch).find(k => /Marisol/.test(watch[k].title))]; saveWatch(); for (const k in progress) if (/Marisol/.test(progress[k].title)) delete progress[k]; saveProgress(); loadView(true); }); await p.waitForTimeout(1200);
+      const p = await seite(690), a = ablauf(p); await p.evaluate(() => { delete watch[Object.keys(watch).find(k => /Marisol/.test(watch[k].title))]; saveWatch(); for (const k in progress) if (/Marisol/.test(progress[k].title)) delete progress[k]; saveProgress(); loadView(true); }); await p.waitForTimeout(1200);
       await a.halt(900); await a.tipp('#grid .card:has-text("Marisol") .poster'); await a.lauf(7); await p.waitForTimeout(500); await a.halt(900); await a.tipp('#detailBody [data-act="watch"]'); await a.lauf(9); await p.waitForTimeout(900); await a.halt(800);
-      await a.tipp('#detailBody [data-dt="s"]'); await a.lauf(4); await p.evaluate(() => { const e = [...document.querySelectorAll('#detailBody .ep, #detailBody [data-ep]')].find(x => x.offsetParent); e?.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(500); await a.halt(700);
-      for (let i = 0; i < 3; i++) { await p.evaluate(i => { document.querySelector('[data-rm]')?.removeAttribute('data-rm'); [...document.querySelectorAll('#detailBody .ep, #detailBody [data-ep]')].filter(x => x.offsetParent)[i].setAttribute('data-rm', '1'); }, i); await a.tipp('[data-rm]'); await a.lauf(3); }
+      await a.tipp('#detailBody [data-dtab="r"]'); await a.lauf(4); await p.evaluate(() => { for (let d = document.querySelector('#detailBody button.ep'); d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; document.querySelector('#detailBody button.ep').scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(500); await a.halt(700);
+      for (let i = 0; i < 3; i++) { await p.evaluate(i => { document.querySelector('[data-rm]')?.removeAttribute('data-rm'); [...document.querySelectorAll('#detailBody button.ep')].filter(x => x.checkVisibility())[i].setAttribute('data-rm', '1'); }, i); await a.tipp('[data-rm]'); await a.lauf(3); }
       await p.waitForTimeout(700); await a.halt(900); await p.evaluate(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); state.view = 'watch'; renderNav(); loadView(true); scrollTo(0, 0); hideToast(); }); await p.waitForTimeout(1500); await a.halt(2600);
       setze('folgen', a.l, { t: 'Serie merken, Folgen abhaken', q: 70 }); await p.close();
     },
     async 'was-schauen'() {
-      const p = await seite(676); await p.evaluate(() => openTonight()); await p.waitForTimeout(1500); await p.evaluate(() => [...document.querySelectorAll('dialog[open] button')].find(x => /90/.test(x.textContent))?.click()); await p.waitForTimeout(2500); setze('was-schauen', [[await bild(p), 0]], { t: 'Was schauen wir heute?' }); await p.close();
+      const p = await seite(774); await p.evaluate(() => { state.opts.reduceMotion = true; openRandom(); }); await p.waitForTimeout(1500); await p.evaluate(() => document.querySelector('#rndTime [data-t="90"]').click()); await p.waitForTimeout(3000); setze('was-schauen', [[await bild(p), 0]], { t: 'Was schauen wir heute?' }); await p.close();
     },
     async sammelkarten() {
-      const p = await seite(676); await p.evaluate(() => { state.pcards = true; state.view = 'people'; renderNav(); loadView(true); }); await p.waitForSelector('#cSort'); await p.waitForTimeout(3000); await p.evaluate(() => { hideToast(); scrollTo(0, 0); }); await p.waitForTimeout(500); setze('sammelkarten', [[await bild(p), 0]], { t: 'Sammelkarten' }); await p.close();
+      const p = await seite(774); await p.evaluate(() => { state.pcards = true; state.view = 'people'; renderNav(); loadView(true); }); await p.waitForSelector('#cSort'); await p.waitForTimeout(3000); await p.evaluate(() => { hideToast(); scrollTo(0, 0); }); await p.waitForTimeout(500); setze('sammelkarten', [[await bild(p), 0]], { t: 'Sammelkarten' }); await p.close();
     },
     async statistik() {
-      const p = await seite(676); await p.evaluate(() => { state.view = 'stats'; renderNav(); loadView(true); }); await p.waitForTimeout(3000); await p.evaluate(() => { hideToast(); const h = [...document.querySelectorAll('#stats h3, #stats summary, #stats h2')].find(x => /Geschmacks-Radar/.test(x.textContent)); h?.closest('details')?.setAttribute('open', ''); scrollTo(0, 0); const o = document.querySelector('header').getBoundingClientRect().bottom; h && scrollTo(0, h.getBoundingClientRect().top - 60); }); await p.waitForTimeout(1500); setze('statistik', [[await bild(p), 0]], { t: 'Eigene Statistik' }); await p.close();
+      const p = await seite(774); await p.evaluate(() => { state.view = 'stats'; renderNav(); loadView(true); }); await p.waitForTimeout(3000); await p.evaluate(() => { hideToast(); scrollTo(0, 0); }); await p.waitForTimeout(1500); setze('statistik', [[await bild(p), 0]], { t: 'Eigene Statistik' }); await p.close();
     },
     async start() {
       const p = await seite(760, false); const r = await p.evaluate(() => { const a = [...document.querySelectorAll('dialog[open] button')].filter(x => /umschauen|Los geht/i.test(x.textContent)); a[0].scrollIntoView({ block: 'center' }); const q = a.map(x => x.getBoundingClientRect()); return { t: Math.min(...q.map(x => x.top)), b: Math.max(...q.map(x => x.bottom)) }; });
-      await p.waitForTimeout(400); setze('start', [[await bild(p, { clip: { x: 0, y: Math.max(0, r.t - 16), width: 360, height: r.b - r.t + 74 } }), 0]]); await p.close();
+      await p.waitForTimeout(400); setze('start', [[await bild(p, { clip: { x: 0, y: Math.max(0, r.t - 16), width: 412, height: r.b - r.t + 74 } }), 0]]); await p.close();
     },
     async feedback() {
       const p = await seite(400, true, 390), mal = (sel, txt) => p.evaluate(([sel, txt]) => {
@@ -86,6 +86,6 @@ const setze = (name, l, extra = {}) => { const f = path.join(TMP, name + '.json'
       setze('feedback', [[a, 0], [await bild(p), 0]], { w: 780, neben: 1 }); await p.close();
     },
   };
-  let rot = 0; for (const [n, f] of Object.entries(macht)) if (!NUR.length || NUR.includes(n)) await f().catch(e => { rot = 1; console.error('✗', n, e.message.split('\n')[0]); });
+  let rot = 0; for (const [n, f] of Object.entries(macht)) if (!NUR.length || NUR.includes(n)) await f().catch(e => { rot = 1; console.error('✗', n, e.message.split('\n').slice(0, 4).join(' · ')); });
   await b.close(); fs.rmSync(TMP, { recursive: true, force: true }); process.exit(rot);
 })();
