@@ -49,6 +49,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | **👤** | Personen suchen und ihnen folgen, 🕸 Personen-Netz, 👣 „Wie viele Schritte?“ (zwei Personen, Titel oder 🌍 Filmwelten), 🌞 Sonnensystem, 🧵 Entdeckungspfad |
 | **Merkliste** | Gemerkte Titel, „▶ Als Nächstes“, eigene Listen, 🎬 Kalender (Filmklappe, auch im Titel-Fenster zum Eintragen), Filter „Angefangen / Neu & bald / Anime“, Sortierung |
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
+| **Bücher** | Titel oder Autor suchen, ＋ merkt. Buch antippen: Gemerkt, Lese ich, Gelesen, Sterne, Lieblingsbuch, Verfilmungen und die ganze Reihe |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste. „Tarife“ zeigt Preis, Bild, Geräte, Werbung und Download des Dienstes (auch: Dienst in der Leiste lange drücken) |
 | **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, Dein Geschmack (auch als Netz), 🌍 Filmwelt, Bewertungen |
 

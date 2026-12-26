@@ -1532,7 +1532,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .rbild { position: relative; height: 118px; border-radius: 12px; overflow: hidden; margin: 4px 0 8px; } .rbild img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; display: block; } .rbild::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 35%, #000c); } .rbild b { position: absolute; z-index: 1; left: 12px; right: 12px; bottom: 8px; color: #fff; font-size: 15px; text-shadow: 0 1px 4px #000; }
 
   /* 4.74 Schriftzug, Werbespruch, FSK-Gründe */
-  #dTitel.lg .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #dTitel.lg img { display: inline-block; max-width: 100%; height: auto; max-height: 62px; object-fit: contain; object-position: left center; vertical-align: bottom; margin-right: 6px; filter: drop-shadow(0 1px 3px #0009); } #dTitel.lg img.dunkel { filter: brightness(0) invert(1) drop-shadow(0 1px 3px #0009); }
+  #dTitel.lg.zwei .tx { position: static; width: auto; height: auto; clip-path: none; font-size: 14px; font-weight: 500; opacity: .8; } #dTitel.zwei img { display: block !important; margin-bottom: 5px; }
+  #dTitel.lg:not(.zwei) .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } #dTitel.lg img { display: inline-block; max-width: 100%; height: auto; max-height: 62px; object-fit: contain; object-position: left center; vertical-align: bottom; margin-right: 6px; filter: drop-shadow(0 1px 3px #0009); } #dTitel.lg img.dunkel { filter: brightness(0) invert(1) drop-shadow(0 1px 3px #0009); }
   .tagl { margin: 8px 0 -2px; font-style: italic; color: #c3c9d6; font-size: 14px; } .fskw { text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; } .rtxt { margin: 2px 0 8px; font-size: 14px; line-height: 1.45; cursor: pointer; } .rtxt.zu { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
   /* 4.74 Staffeln im Vergleich, Regie je Folge */
@@ -1551,6 +1552,16 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .room .rmfh { width: 5.3%; aspect-ratio: 2/3; transform: translate(-50%, -97%); pointer-events: none; border-radius: 1.5px; background: #14121c; box-shadow: -1.5px 0 0 #0c0b12, 1.5px 2px 3px #0009; filter: brightness(var(--hell, 1)); } .rmfh img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; } .rmfh::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, #ffffff38 0 4%, #0003 6% 9%, #ffffff00 11% 52%, #ffffff24 60%, #ffffff00 70%); } .rmrahmen[data-wo="nah-regal"] .rmfh { pointer-events: auto; }
   .rmber { display: none; position: absolute; left: 2%; bottom: 2%; z-index: 5; gap: 2px; padding: 3px; border-radius: 22px; background: #14111fe0; border: 1px solid #ffffff40; } .rmrahmen[data-wo="nah-regal"] .rmber[data-b="nah-regal"], .rmrahmen[data-wo="nah-tv"] .rmber[data-b="nah-tv"] { display: flex; } .rmber button { min-height: 38px; padding: 4px 13px; border: 0; border-radius: 19px; background: none; color: #fff; font-size: 14px; } .rmber button[aria-pressed="true"] { background: var(--accent); color: #0c1016; } .rmber .zi { width: 17px; height: 17px; margin-right: 6px; vertical-align: -.22em; }
   #rtB h3 { margin: 12px 0 8px; } .rtl { aspect-ratio: 16/9; display: grid; place-items: center; color: #cfd6e4; background: repeating-linear-gradient(0deg, #1a1d26 0 2px, #22262f 2px 4px); } #rtB .btnrow a { align-self: center; margin-left: 4px; color: var(--accent); } .rmber[data-b="nah-tv"] { bottom: auto; top: 2%; }
+  /* v4.75 Bücher */
+  .bkr { grid-column: 1/-1; min-width: 0; } .bks input { width: 100%; box-sizing: border-box; margin-bottom: 12px; } #bkA > .help { padding: 8px 2px; } .bkl { display: grid; justify-items: center; gap: 8px; text-align: center; padding: 26px 8px !important; line-height: 2.1; } .bkl > .zi { width: 40px; height: 40px; } .bkl > b { color: var(--text); font-size: 17px; line-height: 1.2; }
+  .bkb { display: flex; gap: 2px; height: 12px; border-radius: 6px; overflow: hidden; } .bkg { display: flex; gap: 6px; margin: 8px 0 14px; } .bkg button { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 38px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--text); font-size: 13px; } .bkg button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); } .bkg button:disabled { opacity: .45; } .bkg i { width: 9px; height: 9px; border-radius: 3px; }
+  .bcv { position: relative; display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: 100%; aspect-ratio: 2/3; padding: 10% 7% 7% 13%; overflow: hidden; border-radius: 3px 7px 7px 3px; color: #fff; text-align: left; background: linear-gradient(90deg, #0006 0 4%, #fff2 5% 7%, #0000 9%), linear-gradient(160deg, hsl(var(--h) 42% 38%), hsl(calc(var(--h) + 24) 46% 20%)); box-shadow: 0 4px 12px #0007; } .bcv b { font: 700 13px/1.22 Georgia, serif; hyphens: auto; overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; } .bcv small { font: italic 10.5px Georgia, serif; opacity: .85; } .bcv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .bkw { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 12px; } .bkk { position: relative; padding: 0; border: 0; background: none; color: inherit; text-align: left; } .bkk > small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; } .bst { color: #ffc44d; letter-spacing: 1px; } .bkh { position: absolute; top: 5px; right: 5px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #000a; } .bkh .zi { width: 15px; height: 15px; fill: currentColor; }
+  .bkz { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 8px 10px 8px 8px; border-radius: 12px; background: var(--card); } .bka { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; color: inherit; text-align: left; } .bka .bcv { flex: 0 0 50px; width: 50px; } .bka .bcv b { font-size: 7px; } .bka .bcv small { display: none; } .bka > span:last-child { min-width: 0; display: grid; gap: 3px; } .bka > span:last-child b { overflow-wrap: anywhere; } .bka > span:last-child small { color: var(--muted); font-size: 13px; } .bka .bkv { display: flex; align-items: center; gap: 5px; color: var(--zf) !important; } .bkv .zi { width: 15px; height: 15px; }
+  .bkp { box-shadow: none !important; flex: 0 0 44px; height: 44px; padding: 0; border: 1.5px solid var(--accent); border-radius: 50%; background: none; color: var(--accent); font-size: 20px; } .bkp.on { background: var(--accent); color: var(--on-accent, #06203a); } .bkp .tk, .bkm .tk { width: 16px; height: 16px; } .bkp *, .bkm *, .bkhz * { pointer-events: none; }
+  .bko { display: flex; gap: 14px; margin-top: 42px; } #bkBox .note a { color: inherit; } .bko > .bcv { flex: 0 0 116px; width: 116px; height: 174px; } .bko > div { min-width: 0; } .bko h2 { margin: 0 0 4px; font-size: 21px; overflow-wrap: anywhere; } .bko p { margin: 0 0 6px; } .bkn { display: flex; margin: 0 0 8px -6px; } .bkn button { width: 34px; height: 40px; padding: 0; border: 0; background: none; color: color-mix(in srgb, var(--text) 22%, transparent); font-size: 25px; } .bkn .an { color: #ffc44d; } .bkhz.on .zi { fill: currentColor; }
+  .bkx { display: flex; gap: 6px; margin: 14px 0; } .bkx button { flex: 1; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--text); } .bkx .on { border-color: var(--accent); background: var(--accent); color: var(--on-accent, #06203a); font-weight: 700; } #bkBox h3 { margin: 14px 0 8px; } .bkf { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; } .bkf button { flex: 0 0 96px; padding: 0; border: 0; background: none; color: inherit; text-align: left; } .bkf img { display: block; width: 96px; aspect-ratio: 2/3; border-radius: 8px; object-fit: cover; margin-bottom: 5px; } .bkf b { font-size: 12.5px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .bkf small { color: var(--muted); font-size: 12px; } .bkd { margin-top: 12px; }
+  ul.emo { list-style: none; padding: 0; margin: 6px 0 14px; } ul.emo li { display: flex; gap: 8px; margin: 0 0 7px; } ul.emo li > i { flex: none; min-width: 22px; font-style: normal; text-align: center; } ul.emo li > span { min-width: 0; overflow-wrap: anywhere; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2119,6 +2130,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     <button data-view="people" id="tabPeople" aria-label="Personen, Karten, Erfolge" data-help="👤 Personen suchen und ihnen folgen – nochmal antippen öffnet deine 🃏 Sammelkarten, ein drittes Mal 🏆 Erfolge und Raum.">👤</button>
     <button data-view="watch" data-help="Gemerkte Titel und Serien, die du gerade schaust.">Merkliste <span class="cnt" id="cntWatch"></span></button>
     <button data-view="seen" data-help="Alles, was du gesehen hast – mit deinen Sternen.">Gesehen <span class="cnt" id="cntSeen"></span></button>
+    <button data-view="books" data-help="Bücher suchen, merken und bewerten. Zeigt auch, was verfilmt ist.">Bücher <span class="cnt" id="cntBooks"></span></button>
     <button data-view="worth" data-help="Lohnt sich ein Monat bei einem Dienst, den du gerade nicht hast?">Abo-Check</button>
     <button data-view="stats" data-help="Deine Zahlen: geschaute Zeit, Lieblingsgenres, Bewertungen.">Statistik</button>
   </div>
@@ -2372,6 +2384,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     </details>
     <details class="sgrp" id="grpUse"><summary><span>👆 Bedienung<small>Titel-Fenster, Ampel, Würfel-Menü, Liste</small></span></summary>
     <details class="sset" id="secTitle"><summary>🎬 Titel-Fenster</summary>
+      <label class="tog" data-help="Das Logo des Films oder der Serie statt des Titels: deutsch, sonst englisch. Aus zeigt immer den Titel als Text."><input type="checkbox" id="optTLogo"> ✒ Logo (Schriftzug) statt Titel zeigen</label>
       <label class="tog" data-help="Die Knöpfe unter „Entdecken“ im Titel-Fenster: mit kleinen Bildern wie im Würfel-Menü, oder ganz schlicht mit einem Zeichen in deiner Farbe.">🧭 Knöpfe im Titel-Fenster <select id="optTStil"><option value="bild">Bilder</option><option value="zi">schlicht</option></select></label>
       <label class="tog">📺 Namen unter den Diensten <select id="optPName"><option value="kurz">kurz</option><option value="aus">aus, nur Logos</option><option value="voll">ganz, mit Art des Links</option></select></label>
       <div class="help" data-ex="set">Was unter den Logos von Netflix und Co. steht: nur der Name, gar nichts, oder dazu, ob der Link direkt zum Titel führt.</div>
@@ -2389,7 +2402,6 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog"><input type="checkbox" id="optStPin"> 📌 Angepinnte Studios unter dem Poster zeigen</label>
       <label class="tog"><input type="checkbox" id="optBech"> 👭 Bechdel-Test bei Filmen</label>
       <label class="tog"><input type="checkbox" id="optFaw"> ♀ Frauen am Werk bei Filmen</label>
-      <label class="tog"><input type="checkbox" id="optTLogo"> ✒ Echter Schriftzug statt Titel</label>
       <label class="tog"><input type="checkbox" id="optZei"> 🎞 Szene nach dem Abspann und wahre Geschichte</label>
       <div class="help" data-ex="set">Reden zwei Frauen im Film über etwas anderes als einen Mann? ✓ ja, ✗ nein, ~ umstritten. Sagt nichts darüber, wie gut ein Film ist.</div>
       <label class="tog"><input type="checkbox" id="optVorl"> 📖 Vorlage zeigen: Buch, Manga, Comic oder Spiel</label>
@@ -2972,6 +2984,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 <dialog id="stafDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>⭐ Neue Staffeln</h2><div data-ex="graph" data-ii class="help">Deine Lieblingsserien. Hier steht, wann die nächste Staffel kommt und wo sie online ist, auch bei Diensten, die du gerade nicht hast. Geprüft wird, wenn du die App öffnest, und mit 🌙 auch, wenn sie zu ist.</div><button class="small" id="hgWeg" data-hg-auf></button><div id="stafList"></div></div></dialog>
 <dialog id="tfDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 tabindex="-1"></h2><div id="tfB"></div></div></dialog>
 <dialog id="wpDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 tabindex="-1">Dienst wählen</h2><input id="wpQ" type="search" placeholder="Dienst suchen, z. B. HBO" aria-label="Dienst suchen"><div id="wpL"></div></div></dialog>
+<dialog id="bkDlg" aria-labelledby="bkT"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><div id="bkBox"></div></div></dialog>
 <dialog id="buchDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2 id="buchT"></h2><div id="buchBox"></div></div></dialog>
 <dialog id="aboDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>📔 Abo-Tagebuch</h2><div class="chips"><button class="small" data-abv="t">Meine Abos</button><button class="small" data-abv="w">📼 Wann lief was?</button></div><div id="aboB"></div></div></dialog>
 <dialog id="kuendDlg"><div class="dlg"><div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div><h2>✂ Dienst kündigen</h2><div id="kuendList"></div></div></dialog>
@@ -3090,7 +3103,7 @@ const MOVIE_TO_TV = { 28: 10759, 12: 10759, 16: 16, 35: 35, 80: 80, 99: 99, 18: 
 const ST_KEYS = new Set(["su_watch", "su_seen", "su_progress", "su_diary", "su_fav", "su_lists", "su_news", "su_cal", "su_follow", "su_studios", "su_customcats", "su_feels", "su_erin", "su_erinab", "su_recipes", "su_opts"]), ST_RAW = new Map(), stBad = new Set();
 const BACKUP_KEYS = ["su_pc", "su_providers", "su_opts", "su_watch", "su_seen", "su_customcats", "su_lastsub", "su_gsel", "su_psel", "su_sort", "su_type", "su_studios",
   "su_progress", "su_follow", "su_news", "su_diary", "su_cal", "su_night", "su_hiddencats", "su_catorder", "su_lists", "su_catemoji", "su_provhist", "su_fav",
-  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_erin", "su_erinab", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm", "su_lz", "su_abo"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
+  "su_kd", "su_kdpend", "su_cardopt", "su_feels", "su_erin", "su_erinab", "su_recipes", "su_scale", "su_cardpick", "su_pack", "su_ach", "su_achz", "su_spiel", "su_pflanze", "su_rtipp", "su_decksin", "su_cardmk", "su_ampok", "su_mrch", "su_staf", "su_fmk", "su_fmkan", "su_mst", "su_ulist", "su_fdm", "su_lz", "su_abo", "su_buecher"];   // 4.5.1: „Kennst du das?“-Merker & Karten-Ansicht
 // Übriges Eigenes: wird nicht abgeglichen. Passt es nicht in den Speicher, bleibt der neue Stand hier (für Hinweis und Sicherung)
 const stNeu = new Map();
 const ST_CACHE = ["su_omdbcache", "su_aus", "su_boot", "su_devlog", "su_ampc", "su_feelwd", "su_fog", "su_castidx", "su_unireihe", "su_crewidx", "su_pmix", "su_pgen", "su_cqp", "su_eprt", "su_eptot", "su_recent", "su_watchinfo"];   // lädt sich alles neu
@@ -4190,6 +4203,8 @@ function dddLink(k) {
 // ★ Gemerkte Merkmale: [{ key: t<Stichwort> | P…Q…, n }], lange drücken auf ein Merkmal
 var ulist = store.get("su_ulist", []); const ulHat = id => ulist.some(x => x.id === Number(id));   // gemerkte Nutzerlisten {id, name, n, d, p}
 var mst = store.get("su_mst", []); const mstHat = k => mst.some(x => x.key === k);
+// 📖 Eigene Bücher: { Nummer: { k, n Titel, a Autor, y Jahr, c Cover-Nummer oder p Cover-Adresse, s w|l|r, r Sterne, h Liebling, t, q Wikidata, sr/sn/o Reihe } }
+let buecher = store.get("su_buecher", null) || {};
 const baseName = n => n.replace(/\s+(basic|standard)\s+with\s+ads$/i, "").replace(/\s+with\s+ads$/i, "").trim();
 // ⚡ Startdaten (Dienste, Genres) vom letzten Mal sofort nehmen, im Hintergrund auffrischen – sonst wartet jeder Start auf vier Anfragen
 const bootSlim = x => ({ results: x.results.map(p => ({ provider_id: p.provider_id, provider_name: p.provider_name, logo_path: p.logo_path, display_priority: p.display_priorities?.[REGION] ?? p.display_priority })) });
@@ -6033,18 +6048,23 @@ function renderHero(paths) {
 // Warum diese FSK? TMDB liefert die Gründe auf Englisch (vor allem bei Filmen ab 2024). Unbekannte Begriffe bleiben weg
 const FSK_W = { violence: "Gewalt", threat: "Bedrohung", injury: "Verletzung", "stressful scenes": "belastende Szenen", language: "Sprache", "self-harm": "Selbstschädigung", sexuality: "Sexualität", "sexualized violence": "sexualisierte Gewalt", "sexualised violence": "sexualisierte Gewalt", "drug consumption": "Drogenkonsum", discrimination: "Diskriminierung" };
 const fskGrund = (type, d) => { const l = (type === "movie" ? d.release_dates : d.content_ratings)?.results?.find(r => r.iso_3166_1 === REGION); return [...new Set([l, ...(l?.release_dates || [])].flatMap(x => x?.descriptors || []).map(x => FSK_W[String(x).trim().toLowerCase()]).filter(Boolean))]; };
-// ✒ Echter Schriftzug: deutsch, sonst englisch bei gleichem Titel, sonst sprachfrei. Dunkle werden weiß gemacht. Der Titel bleibt als Text für Vorlesen und Kopieren
+// ✒ Echter Schriftzug: deutsch, sonst englisch, erst dann ohne Sprachangabe (da liegen auch arabische und andere). Heißt der Titel hier anders, steht er klein darunter. Dunkle werden weiß gemacht. Der Titel bleibt als Text für Vorlesen und Kopieren
 const logoOn = () => state.opts.titelLogo !== false, LOGO_D = new Map();
-function logoWahl(imgs, d) { const l = imgs?.logos || [], f = c => l.find(x => x[1] === c)?.[0], t = d.title || d.name, o = d.original_title || d.original_name; return f("de") || (t === o ? f("en") : "") || f("") || ""; }
+function logoWahl(imgs, d) { const l = imgs?.logos || [], f = c => l.find(x => x[1] === c)?.[0]; return f("de") || f("en") || f("") || ""; }
+// Original nicht englisch: Der englische Titel ist hier nicht bekannt, deshalb nur bei erkennbar deutschem Titel
+const DE_T = /[äöüß]|(^|\s)(der|die|das|des|dem|den|und|ein|eine|einer|im|ins|zum|zur|mein|meine|von|vom|nach|mit|auf|reise|wer|wie|ich|wir|ist)(?=\s|$)/i, logoZwei = (p, imgs, d) => { const t = d.title || d.name || ""; return !!p && imgs?.logos?.find(x => x[0] === p)?.[1] !== "de" && qaNormT(t) !== qaNormT(d.original_title || d.original_name) && (d.original_language === "en" || DE_T.test(t)); };
 const logoImg2 = p => { const x = LOGO_D.get(p); return `<img src="${IMG}${imgSz("w300")}${esc(p)}" crossorigin="anonymous" width="${x.w}" height="${x.h}" alt=""${x.d ? ` class="dunkel"` : ""}>`; };
 function logoMal(k) {
   const d = detailCache.get(k), H = $("#dTitel"); if (!H || detailKey !== k || !logoOn() || H.classList.contains("lg")) return; const p = logoWahl(imagesCache.get(k), d); if (!p) return;
   const i = new Image(); i.crossOrigin = "anonymous"; i.alt = ""; i.onload = () => {
     if (detailKey !== k || H !== $("#dTitel") || !i.naturalWidth) return;
     if (!LOGO_D.has(p)) { let hell = 1; try { const c = document.createElement("canvas"), w = c.width = 60, h = c.height = Math.max(1, Math.round(60 * i.naturalHeight / i.naturalWidth)), g = c.getContext("2d"); g.drawImage(i, 0, 0, w, h); const a = g.getImageData(0, 0, w, h).data; let n = 0, m = 0, sw = 0; for (let j = 0; j < a.length; j += 4) if (a[j + 3] > 90) { n++; if (Math.max(a[j] * .9, a[j + 1], a[j + 2] * .75) > 105) m++; if (Math.max(a[j], a[j + 1], a[j + 2]) < 70) sw++; } hell = n ? m / n : 0; if (hell >= .3 && sw / n > .35) hell = -1; } catch {} const q = Math.min(1, 210 / i.naturalWidth, 62 / i.naturalHeight); LOGO_D.set(p, { nix: hell < 0, d: hell < .3, w: Math.round(i.naturalWidth * q), h: Math.round(i.naturalHeight * q) }); }
-    if (LOGO_D.get(p).nix) return; H.classList.add("lg"); H.insertAdjacentHTML("afterbegin", logoImg2(p));
+    if (LOGO_D.get(p).nix) return; H.classList.add("lg"); H.classList.toggle("zwei", logoZwei(p, imagesCache.get(k), d)); H.insertAdjacentHTML("afterbegin", logoImg2(p));
   }; i.src = IMG + imgSz("w300") + p;
 }
+// Kurz auf den Schriftzug tippen: Hinweis mit Schalter
+function logoAn(an) { state.opts.titelLogo = an; saveOpts(); const H = $("#dTitel"); if (H) { H.classList.remove("lg", "zwei"); H.querySelector("img")?.remove(); logoMal(detailKey); } const o = $("#optTLogo"); if (o) o.checked = an; }
+$("#detail").addEventListener("click", e => { if (!e.target.closest("#dTitel.lg img")) return; toastAct("✒ Logo statt Titel", "Ausschalten", () => { logoAn(false); toastAct("Titel als Text. Auch in ⚙ → Titel-Fenster", "Wieder an", () => logoAn(true)); }); });
 let legN = store.get("su_legn", 0), legK = ""; const legZeig = () => { if (legK !== detailKey && legN < 9) { legK = detailKey; store.set("su_legn", ++legN); } return legN < 9; };   // Erklärzeile nur die ersten Male
 function renderDetail(type, d, prov) {
   const k = keyOf(type, d.id);
@@ -6087,7 +6107,7 @@ function renderDetail(type, d, prov) {
       <div class="detail">
         <div class="pcol">${d.poster_path ? `<img class="pthumb" data-act="gallery" src="${IMG}${imgSz("w342")}${esc(d.poster_path)}" alt="" title="Bilder ansehen">` : ""}<div id="dPin">${stPinHTML(type, d)}</div></div>
         <div class="info">
-          <h2 id="dTitel"${lgp ? ` class="lg"` : ""} data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${lgp ? logoImg2(lgp) : ""}<span class="tx">${esc(title)}</span> <span class="year">${esc(it.year)}</span></h2>
+          <h2 id="dTitel"${lgp ? ` class="lg${logoZwei(lgp, imgs, d) ? " zwei" : ""}"` : ""} data-copy="${esc(title)}" data-help="Lange drücken kopiert den Titel">${lgp ? logoImg2(lgp) : ""}<span class="tx">${esc(title)}</span> <span class="year">${esc(it.year)}</span></h2>
           <div class="sub">${[(d.genres || []).length ? `<span class="gmixb" data-act="gmix" data-help="Antippen: mehr Titel mit derselben Genre-Mischung auf deinen Diensten">${(d.genres || []).map(g => `<span class="dg" style="--gc:${genreCol(g.id) || "inherit"}">${esc(g.name)}</span>`).join(", ")}</span>` : "", esc(extra), stTag, fsk && fskG.length ? `<span class="fskw" data-act="fskw" data-help="${esc(fsk)} wegen: ${fskG.join(", ")}">${esc(fsk)}</span>` : esc(fsk), deStart(type, d)].filter(Boolean).join(" · ")}</div>
           <div class="ratings${getOmdb() || type === "movie" && mxOn("zei") ? " two" : ""}" id="dRatings">
             <span data-help="TMDB ★ ${d.vote_average ? dez(d.vote_average) : "–"} von ${(d.vote_count || 0).toLocaleString("de-DE")} Stimmen"><b class="rb tmdb">TMDB</b>${d.vote_average ? dez(d.vote_average) : "–"}</span>${(() => {   // Reihenfolge und Zeilen: ratOrd
@@ -8891,6 +8911,7 @@ function updateCounts() {
   const nw = Object.keys(watch).length, ns = Object.keys(seen).length;
   rollText($("#cntWatch"), nw ? `(${nw})` : "", true);
   rollText($("#cntSeen"), ns ? `(${ns})` : "", true);
+  { const n = Object.keys(buecher).length; rollText($("#cntBooks"), n ? `(${n})` : "", true); }
   const unread = news.filter(n => !n.read).length;
   $("#newsBadge").textContent = unread > 99 ? "99+" : unread;
   $("#newsBadge").hidden = !unread; if (unread > (bellN ?? 0)) bellRun(bellN == null ? 1800 : 200); bellN = unread;
@@ -8916,7 +8937,7 @@ function renderNav() {
   $$("#typeSeg button").forEach(b => b.classList.toggle("on", b.dataset.type === state.type));
   $("#typeSeg").hidden = v === "people";
   // Kino (nur Filme) und Studio-Übersicht brauchen keinen Filme/Serien-Umschalter: Die Zeile fällt ganz weg
-  $("#nav .row2").hidden = v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio));
+  $("#nav .row2").hidden = v === "books" || v === "more" && (state.more === "kino" || (state.more === "studio" && !state.studio));
   const st = $("#subTabs"), subOn = tidy() && (v === "more" || v === "people");
   st.hidden = !subOn;
   if (subOn) st.innerHTML = v === "more" ? ["trend", "kino", "studio"].map(m => `<button data-sub="${m}" class="${state.more === m ? "on" : ""}">${{ trend: "🔥 Trends", kino: "🎬 Kino", studio: "🏢 Studios" }[m]}</button>`).join("")
@@ -9048,6 +9069,7 @@ function loadView(reset = true) {
   if (state.view === "seen") return loadSeen();
   if (state.view === "worth") return loadWorth(reset);
   if (state.view === "stats") return loadStats();
+  if (state.view === "books") return loadBooks();
 }
 
 // 🧭 Übersichtlich-Modus (Standard aus) – aus = Bedienung wie bis 4.3
@@ -11567,6 +11589,82 @@ async function buchWand() {
   g.innerHTML = l.length ? l.map(({ x, v }, i) => { let h = 0; for (const c of v.q) h = (h * 31 + c.charCodeAt(0)) % 360; return `<div class="wp bk" data-k="${x.k}" data-bi="${i}" role="button" tabindex="0" aria-label="${esc(`${v.n}${v.a[0] ? " von " + v.a[0] : ""}, Vorlage zu ${x.title}`)}" style="--h:${h};animation-delay:${Math.min(i, 40) * 14}ms"><b>${esc(v.n)}</b><small>${esc(v.a[0] || { "🎌": "Manga", "💬": "Comic" }[v.i] || "")}</small>${x.poster ? `<img class="bkf" loading="lazy" alt="" src="${IMG}${imgSz("w92")}${esc(x.poster)}">` : ""}</div>`; }).join("") : `<div class="help" style="grid-column:1/-1;padding:8px">Zu diesen Titeln ist bei Wikidata kein Buch eingetragen.</div>`;
   bwObs = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; bwObs.unobserve(e.target); bwQ.push([e.target, l[+e.target.dataset.bi]]); bwLos(); }), { rootMargin: "300px" }); g.querySelectorAll(".bk").forEach(e => bwObs.observe(e));
 }
+// ===== 📖 Bücher (v4.75): suchen bei Open Library, merken, lesen, bewerten. Verfilmungen und Reihen kommen von Wikidata =====
+const BK = { q: "", f: "", l: null, run: 0, wd: new Map(), auf: null, dr: 0, v: new Map(), tm: 0 }, BK_S = { r: ["Gelesen", "gelesen"], l: ["Lese ich", "lese ich"], w: ["Gemerkt", "gemerkt"] }, BK_OK = /^(OL\d+W|Q\d+)$/;
+const bkSave = () => { store.set("su_buecher", buecher); updateCounts(); }, bkHat = b => buecher[b.k] || (b.q ? Object.values(buecher).find(x => x.q === b.q) : null) || null;
+const bkBild = b => Number(b.c) > 0 ? `https://covers.openlibrary.org/b/id/${Number(b.c)}-M.jpg` : /^https/.test(b.p || "") ? ghBild(b.p) : "";
+function bkCov(b) { let h = 0; for (const c of b.n + b.a) h = (h * 31 + c.charCodeAt(0)) % 360; const u = bkBild(b); return `<span class="bcv" style="--h:${h}"><b>${esc(b.n)}</b><small>${esc(b.a || "")}</small>${u ? `<img loading="lazy" alt="" referrerpolicy="no-referrer" src="${esc(u)}" onerror="this.remove()">` : ""}</span>`; }
+const bkSt = n => n ? `<span class="bst" aria-label="${plural(n, "Stern", "Sterne")}">${"★".repeat(n)}</span>` : "";
+function loadBooks() {
+  state.run++; $("#more").hidden = true; setStatus(""); const g = $("#grid"); g.innerHTML = `<div class="bkr"><div class="bks"><input id="bkQ" type="search" placeholder="Buch oder Autor suchen …" enterkeyhint="search" autocomplete="off" aria-label="Buch oder Autor suchen"></div><div id="bkA"></div></div>`; $("#bkQ").value = BK.q; bkMal();
+}
+function bkMal() {
+  const A = $("#bkA"); if (!A || state.view !== "books") return; if (BK.q.trim().length > 1) return bkTreffer(A);
+  const l = Object.values(buecher).sort((a, b) => b.t - a.t), z = { r: 0, l: 0, w: 0 }, F = { r: "var(--good, #48c98a)", l: "#ffc44d", w: "#7283a8" }; l.forEach(b => z[b.s]++); if (!z[BK.f]) BK.f = "";
+  if (!l.length) { A.innerHTML = `<div class="help bkl">${zi("buch")}<b>Noch keine Bücher</b><span>Such oben nach einem Titel oder Autor, zum Beispiel <button class="small" data-bkq="Tolkien">Tolkien</button> <button class="small" data-bkq="Stephen King">Stephen King</button> <button class="small" data-bkq="Harry Potter">Harry Potter</button></span></div>`; return; }
+  const t = BK.f ? l.filter(b => b.s === BK.f) : l;
+  A.innerHTML = `<div class="bkb" aria-hidden="true">${Object.keys(z).map(k => z[k] ? `<i style="flex:${z[k]};background:${F[k]}"></i>` : "").join("")}</div><div class="bkg">${Object.keys(z).map(k => `<button data-bkf="${k}" aria-pressed="${BK.f === k}"${z[k] ? "" : " disabled"}><i style="background:${F[k]}"></i>${z[k]} ${BK_S[k][1]}</button>`).join("")}</div><div class="bkw">${t.map(b => `<button class="bkk" data-bk="${b.k}" aria-label="${esc(`${b.n}${b.a ? " von " + b.a : ""}, ${BK_S[b.s][1]}`)}">${bkCov(b)}${b.h ? `<span class="bkh">${zi("herz")}</span>` : ""}<small>${b.s === "r" && b.r ? bkSt(b.r) : BK_S[b.s][1]}</small></button>`).join("")}</div>`;
+}
+function bkTreffer(A) {
+  const l = BK.l; if (!l || l === "err") { A.innerHTML = l ? `<div class="help">${navigator.onLine === false ? "Du bist offline." : "Open Library antwortet gerade nicht."} <button class="small" data-bkn>↻ Nochmal</button></div>` : `<div class="help">Suche Bücher …</div>`; return; }
+  A.innerHTML = l.length ? l.map((b, i) => { const h = bkHat(b), w = BK.wd.get(b.k); return `<div class="bkz"><button class="bka" data-bi="${i}">${bkCov(b)}<span><b>${esc(b.n)}</b><small>${esc([b.a, b.y].filter(Boolean).join(" · "))}</small>${w?.f.length ? `<small class="bkv">${zi("film")} verfilmt</small>` : ""}</span></button><button class="bkp${h ? " on" : ""}" data-bkp="${i}" aria-pressed="${!!h}" aria-label="${esc(b.n)} ${h ? "ist gemerkt" : "merken"}">${h ? TICK : "＋"}</button></div>`; }).join("") : `<div class="help">Kein Buch gefunden. Manchmal hilft der englische Titel oder nur der Nachname.</div>`;
+}
+async function bkSuche() {
+  const q = BK.q.trim(), run = ++BK.run; if (q.length < 2) { BK.l = null; bkMal(); return; } BK.l = null; bkMal();
+  try {
+    const nach = x => qaNormT(x || "").split(" ").pop(), da = new Set(), l = (await olSuch(q, 40, OL_F + ",first_publish_year,edition_count")).filter(d => /^\/works\/OL\d+W$/.test(d.key || "") && d.title && d.author_name?.length && (d.cover_i || d.edition_count > 2)).map(d => { const e = olAusg(d).find(x => x.language?.includes("ger")); return { k: d.key.slice(7), n: String(e?.title || d.title).slice(0, 160), o0: d.title, a: String(d.author_name[0]).slice(0, 80), y: d.first_publish_year ? String(d.first_publish_year) : "", c: Number(e?.cover_i || d.cover_i || 0) || 0 }; }).filter(b => { const k = qaNormT(b.o0) + "|" + nach(b.a); if (da.has(k)) return false; da.add(k); return true; }).slice(0, 24);
+    if (run !== BK.run) return; BK.l = l; bkMal(); if (!l.length) return; await bkWiki(l); if (run === BK.run) bkMal();
+  } catch { if (run === BK.run && !Array.isArray(BK.l)) { BK.l = "err"; bkMal(); } }
+}
+// Eine Anfrage für alle Treffer: deutscher Titel, Reihe und was danach gedreht wurde (nach dem Buch, einem Teil davon oder der ganzen Reihe)
+async function bkWiki(l) {
+  const T = [["OL", l.filter(b => /^OL/.test(b.k) && !BK.wd.has(b.k))], ["Q", l.filter(b => /^Q/.test(b.k) && !BK.wd.has(b.k))]].filter(x => x[1].length);
+  for (const [art, m] of T) {
+    const wer = art === "OL" ? `VALUES ?ol { ${m.map(b => `"${b.k}"`).join(" ")} } ?b wdt:P648 ?ol .` : `VALUES ?b { ${m.map(b => "wd:" + b.k).join(" ")} }`;
+    const rows = await wdSparql(`SELECT ?ol ?b ?bLabel ?sr ?srLabel ?o ?f ?fLabel ?tm ?tt ?d WHERE { ${wer} OPTIONAL { ?b p:P179 ?ps . ?ps ps:P179 ?sr . OPTIONAL { ?ps pq:P1545 ?o } } OPTIONAL { { ?f wdt:P144 ?b } UNION { ?b wdt:P527 ?te . ?f wdt:P144 ?te } UNION { ?b wdt:P179 ?re . ?f wdt:P144 ?re } { ?f wdt:P4947 ?tm } UNION { ?f wdt:P4983 ?tt } OPTIONAL { ?f wdt:P577 ?d } } SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". } } LIMIT 3000`), W = {};
+    for (const x of rows) { const q = wdQ(x.b), k = art === "OL" ? x.ol?.value : q, e = W[k] ||= { q, n: wdName(x.bLabel), sr: "", sn: "", o: 0, f: [] }; if (x.sr && wdName(x.srLabel) && !/bibliogra|liste/i.test(x.srLabel.value) && !e.o) { e.sr = wdQ(x.sr); e.sn = x.srLabel.value; e.o = /^\d+$/.test(x.o?.value || "") ? +x.o.value : 0; }
+      const id = x.tm?.value || x.tt?.value, t = x.tm ? "movie" : "tv", y = jahrOf(x.d); if (!/^\d+$/.test(id || "")) continue; const f = e.f.find(v => v.t === t && v.id === +id); if (!f) e.f.push({ t, id: +id, n: wdName(x.fLabel), y }); else if (y && (!f.y || y < f.y)) f.y = y; }
+    m.forEach(b => BK.wd.set(b.k, W[b.k] || { q: "", n: "", sr: "", sn: "", o: 0, f: [] }));
+  }
+  l.forEach(bkErg);
+}
+function bkErg(b) { const w = BK.wd.get(b.k); if (!w?.q) return; b.q = w.q; if (w.n && /^OL/.test(b.k)) b.n = w.n; if (w.sr) { b.sr = w.sr; b.sn = w.sn; b.o = w.o; } }
+const bkRein = (b, s) => { const { k, n, a, y, c, p, q, sr, sn, o } = b, alt = bkHat(b); if (alt) return alt; return buecher[k] = JSON.parse(JSON.stringify({ k, n, a, y, c, p, q, sr, sn, o, s, t: Date.now() })); };
+function bkRaus(k) { const alt = buecher[k]; if (!alt) return; delete buecher[k]; bkSave(); toastUndo(`„${alt.n}“ entfernt`, () => { buecher[k] = alt; bkSave(); bkMal(); bkFenster(); }); }
+async function bkAuf(b) {
+  BK.auf = b; const dr = ++BK.dr; BK.films = null; bkFenster(); const D = $("#bkDlg"); raiseDlg(D); D.querySelector(".dlg").scrollTop = 0;
+  const da = () => dr === BK.dr && D.open;
+  try { await bkWiki([b]); } catch { if (da()) { BK.films = "err"; bkFenster(); } return; } const h = bkHat(b); if (h && h.k === b.k && b.q && !h.q) { bkErg(h); bkSave(); } if (!da()) return; bkFenster();
+  const v = bkV(b); if (v) vorlTeile(v).catch(() => {}).then(() => { if (da()) bkFenster(); });
+  const F = [], l = (BK.wd.get(b.k)?.f || []).slice(0, 24); await pool(l, 5, async f => { try { const d = await tmdb(`/${f.t}/${f.id}`, { language: "de-DE" }); if (d.poster_path && !d.adult) F.push({ ...f, n: d.title || d.name || f.n, y: (d.release_date || d.first_air_date || "").slice(0, 4) || f.y, p: d.poster_path, z: d.vote_count || 0 }); } catch {} });
+  if (da()) { BK.films = F.sort((a, b) => b.z - a.z).slice(0, 12); bkFenster(); }
+}
+const bkV = b => { const q = b.q || BK.wd.get(b.k)?.q; return q ? { q, n: b.n, ty: ["Roman"], a: b.a ? [b.a] : [], sr: b.sr || "", sn: b.sn || "", o: b.o || 0 } : null; };
+function bkFenster() {
+  const b = BK.auf, B = $("#bkBox"); if (!b) return; const h = bkHat(b), s = h?.s, r = h?.r || 0, v = bkV(b), F = BK.films, reihe = v && brHTML(v);
+  B.innerHTML = `<div class="bko">${bkCov(h || b)}<div><h2 id="bkT">${esc(b.n)}</h2><p class="note">${esc([b.a, b.y].filter(Boolean).join(" · "))}</p><div class="bkn" role="group" aria-label="Deine Sterne">${[1, 2, 3, 4, 5].map(i => `<button data-bkr="${i}" class="${i <= r ? "an" : ""}" aria-label="${plural(i, "Stern", "Sterne")}" aria-pressed="${i === r}">★</button>`).join("")}</div><button class="small bkhz${h?.h ? " on" : ""}" data-bkh aria-pressed="${!!h?.h}">${zi("herz")} Lieblingsbuch</button></div></div>
+    <div class="bkx">${["w", "l", "r"].map(k => `<button data-bks="${k}" class="${s === k ? "on" : ""}" aria-pressed="${s === k}">${BK_S[k][0]}</button>`).join("")}</div>
+    ${F === "err" ? `<p class="help">Verfilmungen lassen sich gerade nicht nachsehen, Wikidata antwortet nicht.</p>` : !F ? `<p class="help">Suche Verfilmungen …</p>` : F.length ? `<h3>${zi("film")} Verfilmt</h3><div class="bkf">${F.map(f => `<button data-bkgo="${f.t}:${f.id}"><img loading="lazy" alt="" src="${IMG}${imgSz("w185")}${esc(f.p)}"><b>${esc(f.n)}</b><small>${esc([f.y, f.t === "tv" ? "Serie" : ""].filter(Boolean).join(" · "))}${seen[f.t + ":" + f.id] ? " · " + zi("gesehen") : ""}</small></button>`).join("")}</div>` : `<p class="help">Keine Verfilmung eingetragen.</p>`}
+    ${reihe ? `<h3>${zi("buch")} ${esc(b.sn || "Die ganze Reihe")}</h3>${reihe}` : ""}${buchLinks({ n: b.n, a: b.a ? [b.a] : [], ty: ["Roman"] })}${/^OL/.test(b.k) ? `<p class="note"><a href="https://openlibrary.org/works/${b.k}" target="_blank" rel="noopener">Open Library ↗</a></p>` : ""}${h ? `<button class="small bkd" data-bkweg>Aus meinen Büchern entfernen</button>` : ""}`;
+  if (reihe) brAn(B, v);
+}
+$("#bkDlg").addEventListener("click", e => {
+  const b = BK.auf, x = n => e.target.closest(`[data-${n}]`)?.dataset[n]; if (!b) return; const go = x("bkgo"); if (go) { const [t, id] = go.split(":"); openDetail(t, Number(id)); return; }
+  if (e.target.closest("[data-bkweg]")) { const h = bkHat(b); if (h) bkRaus(h.k); bkFenster(); bkMal(); return; }
+  const s = x("bks"), r = x("bkr"), hz = e.target.closest("[data-bkh]"); if (!s && !r && !hz) return; const neu = !bkHat(b), h = bkRein(b, s || (hz ? "w" : "r")); buzz(8);
+  if (s) h.s = s; if (r) { h.r = h.r === +r ? 0 : +r; if (h.r) h.s = "r"; } if (hz) h.h = h.h ? 0 : 1; bkSave(); if (neu) vib("merk"); bkFenster(); bkMal();
+});
+$("#bkDlg").addEventListener("close", () => { BK.dr++; BK.auf = null; });
+$("#grid").addEventListener("input", e => { if (e.target.id !== "bkQ") return; BK.q = e.target.value; clearTimeout(BK.tm); BK.tm = setTimeout(bkSuche, BK.q.trim().length < 2 ? 0 : 450); });
+$("#grid").addEventListener("keydown", e => { if (e.target.id === "bkQ" && e.key === "Enter") { clearTimeout(BK.tm); e.target.blur(); bkSuche(); } });
+$("#grid").addEventListener("click", e => {
+  if (state.view !== "books") return; const x = n => e.target.closest(`[data-${n}]`), f = x("bkf"), k = x("bk"), i = e.target.closest(".bka"), q = x("bkq"), p = x("bkp");
+  if (f) { BK.f = BK.f === f.dataset.bkf ? "" : f.dataset.bkf; buzz(6); bkMal(); } else if (k && buecher[k.dataset.bk]) bkAuf(buecher[k.dataset.bk]); else if (i && BK.l?.[i.dataset.bi]) bkAuf(BK.l[i.dataset.bi]); else if (q) { BK.q = $("#bkQ").value = q.dataset.bkq; bkSuche(); } else if (x("bkn")) bkSuche();
+  else if (p) { const b = BK.l?.[p.dataset.bkp]; if (!b) return; const h = bkHat(b); if (h) return bkAuf(b); bkRein(b, "w"); bkSave(); vib("merk"); toast(`„${b.n}“ gemerkt`); bkMal(); }
+});
+// Vorlage im Titel-Fenster und in der Bücherwand: gleich merken
+const bkKnopf = v => { if (!/^(Buch|Manga|Comic)$/.test(buchWort(v)) || !BK_OK.test(v.q)) return ""; BK.v.set(v.q, v); const h = bkHat({ k: v.q, q: v.q }); return `<button class="blk bkm${h ? " on" : ""}" data-bkm="${v.q}">${h ? TICK + " " + BK_S[h.s][0] : zi("buch") + " Buch merken"}</button>`; };
+document.addEventListener("click", e => { const m = e.target.closest("[data-bkm]"), v = m && BK.v.get(m.dataset.bkm); if (!v) return; e.preventDefault(); const p = vBild.get(v.q)?.p || "", b = { k: v.q, q: v.q, n: v.n, a: v.a[0] || "", y: v.y || "", p, sr: v.sr, sn: v.sn, o: v.o }, h = bkHat(b); if (h) return bkAuf(h); bkRein(b, "w"); bkSave(); vib("merk"); m.outerHTML = bkKnopf(v); toastAct(`„${v.n}“ gemerkt`, "Öffnen", () => bkAuf(buecher[v.q])); });
 // Buch antippen: eigenes Fenster mit Links, Reihe und dem Film dazu
 let buRun = 0;
 async function buchAuf(k) {
@@ -13429,7 +13527,7 @@ function vorlHTML(k, e) {
 }
 // Mehr zum Buch: Websuche, Wikipedia (deutsch, sonst englisch). Nur Druckwerke, bei Figuren und Spielen ohne „Kaufen oder leihen“
 const buchWort = v => ({ "📖": "Buch", "🎌": "Manga", "💬": "Comic", "👾": "Spiel" })[vKind(v.ty)[1]] || "", buchLinks = v => { const w = buchWort(v), q = [v.n, v.a[0], w].filter(Boolean).join(" "), a = (u, t) => `<a class="blk" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
-  return `<div class="btnrow blks">${a(sucheUrl(q), zi("suche") + " Suchen")}${w && w !== "Spiel" ? a(sucheUrl(q + " kaufen oder leihen"), zi("korb") + " Kaufen oder leihen") : ""}</div>`; };
+  return `<div class="btnrow blks">${a(sucheUrl(q), zi("suche") + " Suchen")}${w && w !== "Spiel" ? a(sucheUrl(q + " kaufen oder leihen"), zi("korb") + " Kaufen oder leihen") : ""}${v.q ? bkKnopf(v) : ""}</div>`; };
 function vorlBox(v) {
   const l = vTeile.get(v.sr || v.q), art = [v.a.length ? "von " + v.a.slice(0, 3).join(", ") : "", v.y].filter(Boolean).join(" · "), w = v.tm ? "movie:" + v.tm : v.tt ? "tv:" + v.tt : "", e = vBild.get(v.q), num = Array.isArray(l) && l.some(x => x.o), reihe = brHTML(v);
   const mehr = [e?.p || e?.t ? [e.u, e.h] : 0, /^Q\d+$/.test(v.q) ? ["https://www.wikidata.org/wiki/Special:GoToLinkedPage?site=dewiki,enwiki&itemid=" + v.q, "Wikipedia"] : 0].filter(Boolean).map(([u, t]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t} ↗</a>` : t).join(" · ");
@@ -17128,19 +17226,7 @@ function drache(g,f,s){ // Blick nach +x, Spannweite etwa 4
   g.quadraticCurveTo(P[11][0]-.02,P[11][1]+v*.1,P[11][0],P[11][1]);g.lineTo(-.4,0);g.closePath();g.fill()};
  seite(1);seite(-1);
  const h=s*.07;g.beginPath();g.moveTo(1.96,h);g.lineTo(1.82,h-.09);g.lineTo(1.62,h-.12);g.lineTo(1.28,h-.27);g.lineTo(1.42,h-.09);g.quadraticCurveTo(1.05,-.03+h,.62,-.15);g.quadraticCurveTo(.1,-.24,-.4,-.12);g.quadraticCurveTo(-1.05,-.09+s*.13,-1.55,-.03+s*.2);g.quadraticCurveTo(-2,.01+s*.22,-2.4,-.01);g.lineTo(-2.46,-.17);g.lineTo(-2.82,.03);g.lineTo(-2.44,.2);g.lineTo(-2.4,.05);g.quadraticCurveTo(-2,.07+s*.22,-1.55,.05+s*.2);g.quadraticCurveTo(-1.05,.09+s*.13,-.4,.12);g.quadraticCurveTo(.1,.24,.62,.15);g.quadraticCurveTo(1.05,.05+h,1.42,h+.09);g.lineTo(1.28,h+.27);g.lineTo(1.62,h+.12);g.lineTo(1.82,h+.09);g.closePath();g.fill()}
-let tuerBild;function tuer(){if(tuerBild)return tuerBild;const w=300,h=290,c=el(w,h),g=c.getContext("2d"),r=rnd(5);
- const oben=x=>30-26*sin(cl(x/w)*PI*.5);const form=()=>{g.beginPath();g.moveTo(0,h);g.lineTo(0,oben(0));for(let x=0;x<=w;x+=6)g.lineTo(x,oben(x)+8);g.lineTo(w,h-20);g.quadraticCurveTo(w*.5,h-2,0,h);g.closePath()};
- const holz=(x,y,b,t,hell)=>{g.fillStyle=lg(g,x,y,x,y+t,[0,hell?"#8d5228":"#6f3d1c"],[.25,"#5c3116"],[1,"#2b1407"]);g.fillRect(x,y,b,t);for(let i=0;i<t*b/140;i++){g.fillStyle=`rgba(${r()<.5?"20,8,2":"190,120,66"},${.1+r()*.12})`;g.fillRect(x+r()*b,y+r()*t,10+r()*50,1)}};
- g.save();form();g.clip();holz(0,0,w,h,1);[[34,50,w-68,92],[34,170,w-68,84]].forEach(([x,y,b,t])=>{g.clearRect(x,y,b,t);const n=6,d=t/n;for(let i=0;i<n;i++){g.fillStyle=lg(g,0,y+i*d,0,y+i*d+d,[0,"#c47a3c"],[.12,"#7a441f"],[.72,"#331807"],[.74,"rgba(0,0,0,0)"],[1,"rgba(0,0,0,0)"]);g.fillRect(x,y+i*d,b,d)}g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=4;g.strokeRect(x,y,b,t)});g.restore();
- form();g.strokeStyle="rgba(255,190,110,.55)";g.lineWidth=3;g.stroke();g.fillStyle="#caa15a";g.fillRect(w-20,142,8,26);return tuerBild=c}
 const GENRE=[
-{id:"horror",genre:"Horror",name:"Dreimal Licht",dur:2.1,still:.97,
- draw(g,t,W,H,k){const an=(a,b,s)=>t<a?0:t<b?s*seg(t,a,a+.03):s*exp(-(t-b)*13);const L=t<.12?1-.55*seg(t,.02,.06)*(1-seg(t,.07,.1)*.8):max(exp(-(t-.12)*16),an(.46,.6,.72),an(.93,1.09,.8),an(1.38,1.46,.62),glatt(seg(t,1.66,2.06)));
-  const naeh=t>1.36?.035:t>.9?.015:0;const z=1+naeh*(1-seg(t,1.6,2.05));g.save();g.translate(W/2,H/2);g.scale(z,z);g.translate(-W/2,-H/2);g.drawImage(bild[k],0,0,W,H);
-  if(t>.4&&t<.88)gestalt(g,W*.70,H*.9,H*.4,.96);else if(t>.9&&t<1.33)gestalt(g,W*.66,H*1.08,H*.88,.97);else if(t>1.35&&t<1.64)gestalt(g,W*.57,H*2.35,H*2.35,.98);g.restore();
-  if(t<2.05){const d=1-L;g.fillStyle=`rgba(1,3,4,${cl(d*.985)})`;g.fillRect(0,0,W,H);const v=cl((1-glatt(seg(t,1.7,2.1)))*seg(t,.1,.2));g.fillStyle=rg(g,W*.6,H*.42,W*.62,[0,"rgba(0,0,0,0)"],[.35,`rgba(0,0,0,${.12*v})`],[1,`rgba(0,0,0,${.86*v})`]);g.fillRect(0,0,W,H)}},
- linie(g,t,W){ // Spinne läuft über die Linie, stutzt, rennt weiter
-  const weg=t<.7?.62*glatt(seg(t,0,.7)):t<1.05?.62:mix(.62,1.1,rein(seg(t,1.05,1.6))*.5+seg(t,1.05,1.6)*.5),x=W*weg,geh=!(t>.7&&t<1.05),y=9.4;g.strokeStyle="#aab6b6";g.lineWidth=.9;g.lineCap="round";for(let i=0;i<8;i++){const s=i<4?1:-1,q=(i%4-1.5),ph=geh?sin(t*46+i*2.1)*1.5:0;g.beginPath();g.moveTo(x+q*.8,y);g.lineTo(x+q*3+ph*.5,y-2.6-(s>0?.6:0));g.lineTo(x+q*4.6+ph,13);g.stroke()}g.fillStyle="#c8d2d0";g.beginPath();g.ellipse(x-2.2,y-.4,3.1,2.5,0,0,TAU);g.fill();kreis(g,x+1.8,y,1.7)}},
 {id:"scifi",genre:"Science-Fiction",name:"Hologramm",dur:2,still:.78,
  draw(g,t,W,H,k){const B=mix(-.02,1.32,glatt(seg(t,.12,1.55))),bx=B*W,nx=40,ny=17,w=W/nx,h=H/ny,sw=SW/nx,sh=SH/ny;g.fillStyle="#050a1c";g.fillRect(0,0,W,H);
   const da=1-seg(t,1.7,2),fest=floor(cl((B-.4)*nx,0,nx));if(fest>0)g.drawImage(bild[k],0,0,fest*sw,SH,0,0,fest*w,H);
@@ -17185,18 +17271,7 @@ const GENRE=[
   const r=rnd(77);for(let i=0;i<95;i++){const s=.08+r()*.84,seite=(r()-.5)*2,z=r(),b=.05+s*1.5+abs(seite)*.12+.1,l=(t-b)/(.45+z*.4),dr=r()*TAU,wi=6+r()*20;if(l<=0||l>=1)continue;const c=bahn(s),e=1-pow(1-l,2),nx=-sin(w),ny=cos(w),x=c[0]+nx*seite*gr*1.25+cos(dr+e*4*(seite<0?-1:1))*wi*e+18*e*(1-z),y=c[1]+ny*seite*gr*1.25+sin(dr+e*4*(seite<0?-1:1))*wi*e-10*e;if(y>H+T*.75)continue;const a=sin(l*PI)*(y>H?.5:1),R=.7+z*1.2;schein(g,x,y,R*5,"255,190,80",.55*a);g.fillStyle=`rgba(255,240,196,${a})`;kreis(g,x,y,R*.75)}
   g.globalCompositeOperation="source-over"},
  linie(g,t,W){const u=seg(t,0,1.45),x=mix(-24,W+30,u),y=9+2.4*sin(u*9);g.globalCompositeOperation="lighter";const r=rnd(3);for(let i=0;i<46;i++){const s=r(),l=(t-s*1.45-.05)/.5,dy=r()*7;if(l<0||l>1)continue;g.fillStyle=`rgba(255,206,110,${(1-l)*.9})`;kreis(g,mix(-24,W+30,s)-12,9+2.4*sin(s*9)+dy*l,.5+r()*.8)}g.globalCompositeOperation="source-over";if(u<1){g.save();g.translate(x,y);g.scale(7.2,7.2);
-  const f=sin(t*20);g.fillStyle="#ffd98a";g.beginPath();g.moveTo(1.6,-.12);g.quadraticCurveTo(1,-.3,.5,-.1);g.quadraticCurveTo(-.4,-.25,-1.9,.12);g.quadraticCurveTo(-.4,.35,.5,.2);g.quadraticCurveTo(1,.05,1.6,-.12);g.fill();g.beginPath();g.moveTo(.45,-.05);g.quadraticCurveTo(.4,-.9*f-.1,-.5,-1.35*f-.1);g.quadraticCurveTo(-.3,-.6*f,-.75,-.55*f);g.quadraticCurveTo(-.3,-.2*f,-.4,.05);g.fill();g.restore()}}},
-{id:"western",genre:"Western",name:"Saloontür",dur:2,still:.52,
- draw(g,t,W,H,k){const geh=t<.95?0:glatt(seg(t,.95,1.75)),z=1.16-.16*glatt(seg(t,.25,1.9)),hell=1-glatt(seg(t,.35,1.7));g.save();g.translate(W/2,H*.52);g.scale(z,z);g.translate(-W/2,-H*.52);g.drawImage(bild[k],0,0,W,H);g.restore();
-  if(t>=2)return;g.globalCompositeOperation="screen";schein(g,W/2,H*.5,W*.62,"255,186,96",.8*hell);g.globalCompositeOperation="source-over";
-  // Raum innen: dunkel oben und unten
-  const d=1-geh;if(d>.01){g.fillStyle=lg(g,0,0,0,H,[0,`rgba(16,7,2,${.88*d})`],[.16,`rgba(16,7,2,${.35*d})`],[.5,"rgba(16,7,2,0)"],[.84,`rgba(16,7,2,${.3*d})`],[1,`rgba(16,7,2,${.92*d})`]);g.fillRect(0,0,W,H)}
-  const x=max(0,t-.24),phi=t<.24?0:1.28*exp(-x*1.35)*sin(x*6.4)*1.0,win=t<.95?phi:mix(phi,1.35,glatt(seg(t,.95,1.3)));const tb=tuer(),bw=W*.505,S=mix(1,3.1,pow(geh,1.5)),alpha=1-seg(t,1.45,1.78);
-  if(alpha>0){g.save();g.globalAlpha=alpha;g.translate(W/2,H*.5);g.scale(S,S);const n=46,D=W*1.05,yo=-H*.41,hh=H*.86;for(const v of[-1,1]){const a=win*(v<0?1:.93);const P=u=>{const zz=u*bw*sin(a),f=D/(D+zz);return[v*(W*.5-u*bw*cos(a))*f,f]};for(let i=0;i<n;i++){const[a0,f0]=P(i/n),[a1]=P((i+1)/n),wd=abs(a1-a0)+.5;g.drawImage(tb,i/n*tb.width,0,tb.width/n,tb.height,min(a0,a1),yo*f0,wd,hh*f0);if(a!==0){g.fillStyle=a>0?`rgba(12,4,0,${.42*abs(sin(a))})`:`rgba(255,190,110,${.1*abs(sin(a))})`;}}
-    }g.restore()}
-  // Staub im Licht
-  g.globalCompositeOperation="lighter";const r=rnd(9);for(let i=0;i<44;i++){const b=.26+r()*.5,l=(t-b)/(.8+r()*.6),x0=W*(.2+r()*.6),y0=H*(.45+r()*.5),dx=(r()-.35)*70,dy=-r()*46,R=.4+r()*.75;if(l<=0||l>=1)continue;const e=1-pow(1-l,2);g.fillStyle=`rgba(255,206,140,${.6*sin(l*PI)})`;kreis(g,x0+dx*e,y0+dy*e,R)}g.globalCompositeOperation="source-over"},
- linie(g,t,W){const u=seg(t,0,1.6),x=mix(-14,W+16,u*.86+.14*u*u),hop=abs(sin(u*PI*4.4)),R=4.6,y=12.6-R-hop*1.3;g.save();g.translate(x,y);g.rotate(x/R);g.strokeStyle="#c79255";g.lineWidth=.75;const r=rnd(4);for(let i=0;i<13;i++){g.beginPath();g.ellipse((r()-.5)*2,(r()-.5)*2,R*(.55+r()*.42),R*(.3+r()*.5),r()*PI,r()*2,4+r()*2.2);g.stroke()}g.restore();for(let i=0;i<12;i++){const s=(i+.5)/12,l=(u-s)*6;if(l<0||l>1)continue;const q=mix(-14,W+16,s*.86+.14*s*s);g.fillStyle=`rgba(214,168,110,${.5*(1-l)})`;kreis(g,q-4-6*l,12-3*l,1+2*l)}}}
+  const f=sin(t*20);g.fillStyle="#ffd98a";g.beginPath();g.moveTo(1.6,-.12);g.quadraticCurveTo(1,-.3,.5,-.1);g.quadraticCurveTo(-.4,-.25,-1.9,.12);g.quadraticCurveTo(-.4,.35,.5,.2);g.quadraticCurveTo(1,.05,1.6,-.12);g.fill();g.beginPath();g.moveTo(.45,-.05);g.quadraticCurveTo(.4,-.9*f-.1,-.5,-1.35*f-.1);g.quadraticCurveTo(-.3,-.6*f,-.75,-.55*f);g.quadraticCurveTo(-.3,-.2*f,-.4,.05);g.fill();g.restore()}}}
 ];
 // Beta-Lauf 2: vier weitere Genres. Die nicht gewählten Fassungen liegen in entwuerfe/genre-animationen-lauf2.js
 // Fertig gemalte Teile je Leinwand: Verschwindet die Leinwand, verschwinden auch sie (WeakMap), es bleibt nichts im Speicher.
@@ -17444,6 +17519,68 @@ GENRE.push(
   linie(g, t, W) { // Bleistiftstrich, dahinter wird er bunt
     const e = 1 - glatt(seg(t, 1.45, 1.74)), u = glatt(seg(t, 0, .8)), v = glatt(seg(t, .55, 1.35)), y = x => 13 + 3.4 * sin(x / 9) * sin(x / 61); g.globalAlpha = e; const L = (a, b, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = "round"; g.beginPath(); for (let x = a; x < b; x += 3) g.lineTo(x, y(x)); g.stroke(); }; L(0, W * u, "#c9ccd6", 1.1); if (v > 0) L(0, W * v, lg(g, 0, 0, W, 0, [0, "#ff6f61"], [.3, "#ffc14d"], [.55, "#5fd18a"], [.78, "#4fb3ff"], [1, "#b98cff"]), 3.4); const st = (x, c, d) => { g.save(); g.translate(x, y(x)); g.rotate(-.9); g.fillStyle = "#e8c79a"; linien(g, [0, 0], [5, -2], [5, 2]); g.fill(); g.fillStyle = c; g.fillRect(5, -2, 14, 4); g.fillStyle = d; g.fillRect(16, -2, 3, 4); g.restore(); }; if (u < 1) st(W * u, "#ffcf4a", "#e88a92"); if (v > 0 && v < 1) st(W * v, "#4c93cf", "#cfd6e2"); g.globalAlpha = 1; } }
 );
+// Horror und Western neu (Wahl vom 26.12.2026). Saloontür und „Dreimal Licht“ sind weg
+GENRE.push(
+{ id: "horror", genre: "Horror", name: "Die letzte Aufnahme", dur: 2.8, still: 1.3,
+  draw(g, t, W, H, k) { if (t >= this.dur) { g.drawImage(bild[k], 0, 0, W, H); return; } const S = H / 156, ende = glatt(seg(t, 2.35, 2.75)), st = t < .16 ? min(1, t / .04) * (1 - t / .16) : max(...[.92, 1.42, 1.98].map(b => t > b && t < b + .2 ? 1 - (t - b) / .2 : 0)), w = (1 - ende) * seg(t, 0, .16), z = 1 + .05 * w, wx = 2.4 * S * sin(t * 2.7) * w, wy = 1.6 * S * cos(t * 3.4) * w; g.fillStyle = "#000"; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2 + wx, H / 2 + wy); g.scale(z, z); g.translate(-W / 2, -H / 2); g.drawImage(bild[k], 0, 0, W, H); if (t > .5 && t < 1) gestalt(g, W * .3, H * .8, H * .34, .9); else if (t > 1.5 && t < 2.06) { gestalt(g, W * .62, H * 1.5, H * 1.45, .97); } g.restore();
+    if (w > .01) { g.save(); g.globalAlpha = w; g.globalCompositeOperation = "color"; g.fillStyle = "#3f9a52"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "multiply"; g.fillStyle = "#7fbf8a"; g.fillRect(0, 0, W, H); g.globalCompositeOperation = "source-over"; g.fillStyle = rg(g, W / 2, H / 2, W * .56, [0, "rgba(0,10,2,0)"], [.55, "rgba(0,10,2,.25)"], [1, "rgba(0,6,1,.92)"]); g.fillRect(0, 0, W, H); if (t > 1.62 && t < 2.06) { g.fillStyle = "#d9ffe0"; for (const x of [-4.4, 4.8]) { g.shadowColor = "#b9ffc8"; g.shadowBlur = 8; kreis(g, W * .628 + wx + x * S, H * .235 + wy + (x > 0 ? 1.5 * S : 0), 1.9 * S); } g.shadowBlur = 0; } const r = rnd(floor(t * 24) + 3); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(${r() < .5 ? "190,255,200" : "0,20,4"},${r() * .22})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1); } g.fillStyle = "rgba(0,0,0,.16)"; for (let y = 0; y < H; y += 3) g.fillRect(0, y, W, 1);
+      g.strokeStyle = g.fillStyle = "rgba(226,255,232,.9)"; g.lineWidth = 1.4 * S; const m = 11 * S, e = 13 * S; for (const [x, y, a, b] of [[m, m, 1, 1], [W - m, m, -1, 1], [m, H - m, 1, -1], [W - m, H - m, -1, -1]]) { linien(g, [x + a * e, y], [x, y], [x, y + b * e]); g.stroke(); } g.font = `700 ${10 * S}px ui-monospace, monospace`; g.textBaseline = "middle"; g.textAlign = "left"; if (t % 1 < .6) { g.fillStyle = "#ff4a3d"; kreis(g, m + 9 * S, m + 11 * S, 3.2 * S); } g.fillStyle = "rgba(226,255,232,.9)"; g.fillText("REC", m + 16 * S, m + 11.500 * S); g.textAlign = "right"; g.fillText(`03:33:${String(7 + floor(t)).padStart(2, "0")}`, W - m - 6 * S, H - m - 9 * S); g.restore(); }
+    if (st > 0) { const r = rnd(floor(t * 60)); for (let i = 0; i < 26; i++) { const y = r() * H, h = 1 + r() * 9 * S; g.drawImage(bild[k], 0, y * SH / H, SW, max(1, h * SH / H), (r() - .5) * 60 * S * st, y, W, h); } g.fillStyle = `rgba(214,236,218,${.3 * st})`; for (let i = 0; i < 340 * st; i++) g.fillRect(r() * W, r() * H, 2 + r() * 12, 1.2); } },
+ linie(g,t,W){ // Spinne läuft über die Linie, stutzt, rennt weiter
+  const weg=t<.7?.62*glatt(seg(t,0,.7)):t<1.05?.62:mix(.62,1.1,rein(seg(t,1.05,1.6))*.5+seg(t,1.05,1.6)*.5),x=W*weg,geh=!(t>.7&&t<1.05),y=9.4;g.strokeStyle="#aab6b6";g.lineWidth=.9;g.lineCap="round";for(let i=0;i<8;i++){const s=i<4?1:-1,q=(i%4-1.5),ph=geh?sin(t*46+i*2.1)*1.5:0;g.beginPath();g.moveTo(x+q*.8,y);g.lineTo(x+q*3+ph*.5,y-2.6-(s>0?.6:0));g.lineTo(x+q*4.6+ph,13);g.stroke()}g.fillStyle="#c8d2d0";g.beginPath();g.ellipse(x-2.2,y-.4,3.1,2.5,0,0,TAU);g.fill();kreis(g,x+1.8,y,1.7)} },
+{ id: "horror", nr: 2, genre: "Horror", name: "Augen im Dunkeln", dur: 2.6, still: 1.2,
+  P: [[.2, .34, 9, .3, 0], [.78, .28, 8, .42, 1], [.52, .2, 6, .62, 0], [.35, .72, 11, .52, 1], [.66, .66, 13, .7, 0], [.9, .62, 7, .8, 0], [.08, .66, 7, .76, 1], [.44, .48, 7, .88, 0], [.62, .4, 5, .94, 1], [.27, .14, 5, .98, 0], [.87, .13, 5, .9, 0], [.13, .9, 6, 1, 0], [.8, .86, 8, .96, 1], [.5, .9, 6, 1.02, 0]],
+  paar(g, x, y, r, auf, bx, by, c) { if (auf <= .02) return; const f = c ? ["255,120,60", "#ffb066", "#e2491d"] : ["240,226,120", "#fff6b8", "#d8b83a"]; g.save(); g.globalCompositeOperation = "lighter"; schein(g, x, y, r * 5, f[0], .2 * auf); g.restore(); for (const v of [-1, 1]) { const X = x + v * r * 1.35; g.save(); g.translate(X, y); g.rotate(v * .2); g.beginPath(); g.moveTo(-r, 0); g.quadraticCurveTo(-v * r * .1, -r * 1.05 * auf, r, 0); g.quadraticCurveTo(0, r * .85 * auf, -r, 0); g.clip(); g.fillStyle = rg(g, 0, 0, r, [0, f[1]], [.7, f[2]], [1, "#3a1604"]); g.fillRect(-r, -r, 2 * r, 2 * r); g.fillStyle = "#050302"; g.beginPath(); g.ellipse(bx * r * .5, by * r * .3, r * .17, r * .62, 0, 0, TAU); g.fill(); g.fillStyle = "rgba(255,255,255,.85)"; kreis(g, bx * r * .5 - r * .2, by * r * .3 - r * .24, r * .1); g.restore(); } },
+  draw(g, t, W, H, k) { g.drawImage(bild[k], 0, 0, W, H); if (t >= this.dur) return; const S = H / 156, licht = glatt(seg(t, 2.1, 2.55)), zu = t > 1.62 ? 1 - seg(t, 1.62, 1.68) + (t > 1.8 ? aus(seg(t, 1.8, 1.86)) : 0) : 1, nah = seg(t, 1.8, 1.82), weg = 1 - seg(t, 2.06, 2.12), d = (t < .3 ? glatt(t / .3) : 1 - licht) * .965; g.fillStyle = `rgba(3,3,6,${d})`; g.fillRect(0, 0, W, H); const sehen = glatt(seg(t, 1.24, 1.36)); this.P.forEach(([x, y, r, b, c], i) => { const auf = aus(seg(t, b, b + .1)) * zu * weg, z = t > b + .35 && t < b + .43 && i % 3 === 0 && t < 1.2 ? .1 : 1, bx = mix(sin(i * 9 + floor(t * 3.4 + i * .3) * 2.1), (.5 - x) * 1.6, sehen), by = mix(cos(i * 5), (.55 - y) * 1.2, sehen); this.paar(g, W * mix(.5, x, 1 + .1 * nah), H * mix(.5, y, 1 + .1 * nah), r * S * (1 + .5 * nah), auf * z, bx, by, c); }); },
+ linie(g, t, W) { // Augenpaare klappen über der Linie auf, sehen sich um, dann alle zugleich zu
+    const n = max(4, floor(W / 62)), r = rnd(5); for (let i = 0; i < n; i++) { const b = .08 + r() * .7, x = W * (i + .25 + r() * .5) / n, a = aus(seg(t, b, b + .1)) * (1 - seg(t, 1.5, 1.6)) * (abs(t - b - .5) < .04 ? .1 : 1); this.paar(g, x, 12, 3.4 + r() * 1.6, a, t < 1.05 ? sin(i * 4 + floor(t * 3.4) * 2.1) : (.5 - x / W) * 1.6, .2, i % 3 === 0); } } },
+{ id: "western", nr: 3, genre: "Western", name: "Das Duell", dur: 2.8, still: 1.02,
+  // Zwei Silhouetten vor der Abendsonne. Einer zieht, dem anderen fliegt der Hut weg, die Kugel schlägt durchs Bild
+  mann(g, x, y, h, v, arm, wind, hut = 1) { g.save(); g.translate(x, y); g.scale(v * h / 100, h / 100); g.fillStyle = "#140a10"; g.strokeStyle = "#140a10"; g.lineCap = "round"; g.lineJoin = "round";
+    g.beginPath(); g.moveTo(-7, -46); g.lineTo(-13, -22); g.lineTo(-14, -3); g.lineTo(-17, 0); g.lineTo(-5, 0); g.lineTo(-7, -4); g.lineTo(-4, -24); g.lineTo(1, -38); g.lineTo(7, -23); g.lineTo(9, -4); g.lineTo(8, 0); g.lineTo(20, 0); g.lineTo(16, -3.5); g.lineTo(15, -24); g.lineTo(8, -47); g.closePath(); g.fill(); // Beine, Stiefel
+    g.beginPath(); g.moveTo(-8, -78); g.quadraticCurveTo(-13, -70, -11, -52); g.quadraticCurveTo(-14 - 5 * wind, -36, -19 - 11 * wind, -17 - 3 * wind); g.lineTo(-13 - 7 * wind, -19); g.lineTo(-9 - 4 * wind, -14); g.quadraticCurveTo(-3, -30, 0, -42); g.lineTo(8, -40); g.quadraticCurveTo(11, -60, 8, -77); g.quadraticCurveTo(0, -83, -8, -78); g.fill(); // Mantel
+    g.beginPath(); g.ellipse(1, -86, 4.6, 6, 0, 0, TAU); g.fill(); g.fillRect(-2, -82, 5, 6);
+    if (hut) this.hut(g, 1, -89.500, 0);
+    g.lineWidth = 5; linien(g, [-6, -75], [-12, -63], [-9, -50]); g.stroke(); // hinterer Arm
+    const a = mix(1.25, -.03, arm), ex = 6 + 11 * cos(mix(1.75, .25, arm)), ey = -74 + 11 * sin(mix(1.75, .25, arm)), hx = ex + 13 * cos(a), hy = ey + 13 * sin(a); linien(g, [6, -75], [ex, ey], [hx, hy]); g.stroke(); kreis(g, hx, hy, 2.7);
+    g.save(); g.translate(hx, hy); g.rotate(a); g.fillRect(-1, -3.4, 13, 2.3); g.fillRect(1.5, -4, 5, 3.8); g.restore(); // Revolver
+    g.restore(); return [x + v * (hx + 13 * cos(a)) * h / 100, y + (hy - 2.4 + 13 * sin(a)) * h / 100]; },
+  hut(g, x, y, r) { g.save(); g.translate(x, y); g.rotate(r); g.fillStyle = "#140a10"; g.beginPath(); g.moveTo(-14, -1); g.quadraticCurveTo(-6, 2.6, 0, 1.6); g.quadraticCurveTo(8, 2.6, 14, -1.5); g.quadraticCurveTo(8, -1, 6.5, -2.5); g.lineTo(5.500, -10); g.quadraticCurveTo(3, -12, 0, -9.8); g.quadraticCurveTo(-3, -12, -5.500, -10); g.lineTo(-6.5, -2.5); g.quadraticCurveTo(-8, -1, -14, -1); g.fill(); g.restore(); },
+  weit(q, W, H) { const S = H / 156, r = rnd(21), y = H * .8; q.fillStyle = lg(q, 0, 0, 0, y, [0, "#4a2140"], [.35, "#a83d3f"], [.72, "#ee7f3e"], [1, "#ffd07c"]); q.fillRect(0, 0, W, H); schein(q, W * .5, H * .62, H * .9, "255,214,120", .8); q.fillStyle = lg(q, 0, H * .3, 0, y, [0, "#fff3c8"], [1, "#ffb45a"]); kreis(q, W * .5, H * .6, H * .27);
+    for (let i = 0; i < 6; i++) { q.fillStyle = `rgba(255,190,130,${.10 + r() * .14})`; q.beginPath(); q.ellipse(r() * W, H * (.12 + r() * .3), W * (.1 + r() * .14), 1.6 * S, 0, 0, TAU); q.fill(); }
+    const haus = (x, b, h, f) => { q.fillStyle = "#5b2632"; q.fillRect(x, y - h, b, h + 1); q.beginPath(); if (f) { q.moveTo(x - 2 * S, y - h * .82); q.lineTo(x - 2 * S, y - h * 1.18); q.lineTo(x + b * .3, y - h * 1.18); q.lineTo(x + b * .5, y - h * 1.36); q.lineTo(x + b * .7, y - h * 1.18); q.lineTo(x + b + 2 * S, y - h * 1.18); q.lineTo(x + b + 2 * S, y - h * .82); } else { q.moveTo(x - 3 * S, y - h); q.lineTo(x + b / 2, y - h * 1.5); q.lineTo(x + b + 3 * S, y - h); } q.fill(); q.fillStyle = "#ffbe6a"; q.fillRect(x + b * .2, y - h * .62, b * .16, h * .26); q.fillStyle = "#37141f"; q.fillRect(x + b * .58, y - h * .56, b * .2, h * .56); };
+    haus(W * .24, 30 * S, 24 * S, 1); haus(W * .33, 24 * S, 16 * S, 0); haus(W * .62, 26 * S, 18 * S, 1); haus(W * .7, 34 * S, 25 * S, 0);
+    q.fillStyle = lg(q, 0, y, 0, H, [0, "#b4572f"], [.3, "#74301f"], [1, "#2c1016"]); q.fillRect(0, y, W, H - y); for (let i = 0; i < 80; i++) { const v = pow(r(), .7); q.fillStyle = `rgba(${r() < .5 ? "255,180,110" : "30,8,8"},${.1 + r() * .16})`; q.beginPath(); q.ellipse(r() * W, y + v * (H - y), (3 + r() * 12) * (.4 + v) * S, .6 + v, 0, 0, TAU); q.fill(); } },
+  szene(g, t, W, H) { const S = H / 156, wind = .5 + .4 * sin(t * 7), z = 1 + .05 * seg(t, 0, 1.05); g.save(); g.translate(W / 2, H * .7); g.scale(z, z); g.translate(-W / 2, -H * .7); g.drawImage(teil(g, "du-weit", W, H, (q, w, h) => this.weit(q, w, h)), 0, 0, W, H);
+    const u = seg(t, 0, 1.25), kx = mix(W * .3, W * .74, u), ky = H * .86 - abs(sin(u * PI * 4)) * 9 * S; g.save(); g.translate(kx, ky); g.rotate(u * 16); g.strokeStyle = "#5a2a20"; g.lineWidth = 1 * S; const r = rnd(4); for (let i = 0; i < 14; i++) { g.beginPath(); g.ellipse((r() - .5) * 3 * S, (r() - .5) * 3 * S, 8 * S * (.5 + r() * .45), 8 * S * (.3 + r() * .5), r() * PI, r() * 2, 4 + r() * 2.2); g.stroke(); } g.restore();
+    const h = H * .8, y = H * .97, ziel = aus(seg(t, .86, .98)), zwei = aus(seg(t, .95, 1.2)) * .5; g.fillStyle = "rgba(20,6,10,.4)"; for (const x of [.15, .85]) { g.beginPath(); g.ellipse(W * x, y, 26 * S, 3.4 * S, 0, 0, TAU); g.fill(); }
+    const m = this.mann(g, W * .15, y, h, 1, ziel, wind), weg = t > 1.05; this.mann(g, W * .85, y, h, -1, zwei, -wind * .4, !weg);
+    if (weg) { const f = t - 1.05; g.save(); g.translate(W * .85 + 60 * f * S * 1.4, y - h * .9 - 95 * f * S + 190 * f * f * S); g.scale(-h / 100, h / 100); this.hut(g, 0, 0, -f * 13); g.restore(); }
+    if (t > 1.02) { const f = t - 1.02, a = exp(-f * 20); g.save(); g.globalCompositeOperation = "lighter"; schein(g, m[0] + 8 * S, m[1], 60 * S, "255,220,140", a); g.fillStyle = `rgba(255,246,210,${a})`; g.beginPath(); for (let i = 0; i < 14; i++) { const w = i / 14 * TAU, R = (i % 2 ? 5 : 17) * S; g.lineTo(m[0] + 9 * S + cos(w) * R * 1.5, m[1] + sin(w) * R * .8); } g.fill(); g.restore(); const q = rnd(8); for (let i = 0; i < 9; i++) { const l = cl(f / (.5 + q() * .5)); if (l <= 0 || l >= 1) continue; const R = (5 + 13 * l) * S; g.globalAlpha = .55 * (1 - l); schein(g, m[0] + (8 + (q() * 34) * l) * S, m[1] - 24 * l * q() * S, R, "245,225,205", .9); } g.globalAlpha = 1; }
+    g.restore(); },
+  risse(W, H, s = 5) { const r = rnd(s), n = 12, X = W * .53, Y = H * .4, w = [...Array(n)].map((_, i) => (i + (r() - .5) * .66) / n * TAU), R = [0, .16, .46, 2.6], P = w.map(a => R.map((q, j) => { const d = q * H * (j && j < 3 ? .75 + r() * .55 : 1), b = a + (j ? (r() - .5) * .22 : 0); return [X + cos(b) * d, Y + sin(b) * d]; })); return { X, Y, P, n }; },
+  draw(g, t, W, H, k) { const S = H / 156, bum = 1.06; g.drawImage(bild[k], 0, 0, W, H); if (t >= this.dur) return; const { X, Y, P, n } = this.risse(W, H); const los = 1.52;
+    if (t < los) { g.save(); const ruck = t > bum ? 3.4 * S * exp(-(t - bum) * 16) : 0; g.translate(ruck * sin(t * 150), ruck * cos(t * 131)); this.szene(g, t, W, H); g.restore(); }
+    else for (let j = 0; j < 3; j++) for (let i = 0; i < n; i++) { const a = P[i], b = P[(i + 1) % n], q = rnd(i * 7 + j * 31 + 1), c = [(a[j][0] + b[j][0] + a[j + 1][0] + b[j + 1][0]) / 4, (a[j][1] + b[j][1] + a[j + 1][1] + b[j + 1][1]) / 4], s = t - los - j * .12 - q() * .14, f = max(0, s), alpha = 1 - seg(s, .5, .85); if (alpha <= 0) continue; g.save(); g.globalAlpha = alpha; const vx = (c[0] - X) * .35 * f, vy = -30 * S * f + 420 * S * f * f; g.translate(c[0] + vx, c[1] + vy); g.rotate((q() - .5) * 3.4 * f); g.scale(1 - .25 * f, 1 - .25 * f); g.translate(-c[0], -c[1]); g.beginPath(); g.moveTo(...a[j]); g.lineTo(...a[j + 1]); g.lineTo(...b[j + 1]); g.lineTo(...b[j]); g.closePath(); g.save(); g.clip(); g.drawImage(teil(g, "du-fest", W, H, (z, w, h) => this.szene(z, los, w, h)), 0, 0, W, H); g.restore(); g.strokeStyle = "rgba(255,240,215,.75)"; g.lineWidth = .9 * S; g.stroke(); g.restore(); }
+    if (t > bum && t < los + .25) { const l = aus(seg(t, bum, bum + .16)), e = 1 - seg(t, los, los + .2); g.save(); g.globalAlpha = e; g.lineCap = "round"; for (const [c, b] of [["rgba(20,6,4,.75)", 2.4], ["rgba(255,248,232,.95)", 1.1]]) { g.strokeStyle = c; g.lineWidth = b * S; for (let i = 0; i < n; i++) { const a = P[i]; g.beginPath(); g.moveTo(X, Y); for (let j = 1; j < 4; j++) { const v = cl(l * 3 - (j - 1)); if (v <= 0) break; g.lineTo(mix(a[j - 1][0], a[j][0], v), mix(a[j - 1][1], a[j][1], v)); } g.stroke(); if (l > .5) for (let j = 1; j < 3; j++) { g.beginPath(); g.moveTo(...a[j]); g.lineTo(...P[(i + 1) % n][j]); g.stroke(); } } }
+      g.save(); g.beginPath(); g.arc(X, Y, 7 * S, 0, TAU); g.clip(); g.drawImage(bild[k], 0, 0, W, H); g.restore(); g.strokeStyle = "#fff6e2"; g.lineWidth = 2 * S; g.beginPath(); g.arc(X, Y, 7 * S, 0, TAU); g.stroke(); g.restore(); g.fillStyle = `rgba(255,240,210,${.75 * exp(-(t - bum) * 22)})`; g.fillRect(0, 0, W, H); }
+    if (t < .2) { g.globalAlpha = 1 - t / .2; g.drawImage(bild[k], 0, 0, W, H); g.globalAlpha = 1; } },
+ linie(g,t,W){const u=seg(t,0,1.6),x=mix(-14,W+16,u*.86+.14*u*u),hop=abs(sin(u*PI*4.4)),R=4.6,y=12.6-R-hop*1.3;g.save();g.translate(x,y);g.rotate(x/R);g.strokeStyle="#c79255";g.lineWidth=.75;const r=rnd(4);for(let i=0;i<13;i++){g.beginPath();g.ellipse((r()-.5)*2,(r()-.5)*2,R*(.55+r()*.42),R*(.3+r()*.5),r()*PI,r()*2,4+r()*2.2);g.stroke()}g.restore();for(let i=0;i<12;i++){const s=(i+.5)/12,l=(u-s)*6;if(l<0||l>1)continue;const q=mix(-14,W+16,s*.86+.14*s*s);g.fillStyle=`rgba(214,168,110,${.5*(1-l)})`;kreis(g,q-4-6*l,12-3*l,1+2*l)}} },
+{ id: "western", nr: 4, genre: "Western", name: "Der Steckbrief", dur: 2.4, still: 1.12,
+  // Das Titelbild hängt als Steckbrief an der Bretterwand. Drei Schüsse, dann wird das vergilbte Foto farbig und groß
+  wand(q, W, H) { const r = rnd(12), n = 6, d = H / n; for (let i = 0; i < n; i++) { q.fillStyle = lg(q, 0, i * d, 0, i * d + d, [0, "#7b5232"], [.08, "#5e3b22"], [.9, "#432816"], [1, "#160b05"]); q.fillRect(0, i * d, W, d); for (let j = 0; j < 46; j++) { q.fillStyle = `rgba(${r() < .6 ? "20,8,2" : "196,146,96"},${.08 + r() * .14})`; q.fillRect(r() * W, i * d + r() * d, 20 + r() * 90, .6 + r()); } for (let j = 0; j < 2; j++) { const x = r() * W, y = i * d + d * (.3 + r() * .4); q.fillStyle = "rgba(20,8,3,.7)"; q.beginPath(); q.ellipse(x, y, 7, 3.4, 0, 0, TAU); q.fill(); } } q.fillStyle = rg(q, W / 2, H / 2, W * .6, [0, "rgba(255,190,110,.16)"], [1, "rgba(10,4,0,.62)"]); q.fillRect(0, 0, W, H); },
+  papier(q, W, H, k) { const r = rnd(31), p = this.rahmen(W, H), pad = 7 * H / 156; q.save(); q.beginPath(); const e = (x0, y0, x1, y1) => { for (let i = 0; i <= 16; i++) q.lineTo(mix(x0, x1, i / 16) + (r() - .5) * 2.6, mix(y0, y1, i / 16) + (r() - .5) * 2.6); }; e(p.x, p.y, p.x + p.w, p.y); e(p.x + p.w, p.y, p.x + p.w, p.y + p.h); e(p.x + p.w, p.y + p.h, p.x, p.y + p.h); e(p.x, p.y + p.h, p.x, p.y); q.closePath(); q.shadowColor = "rgba(0,0,0,.6)"; q.shadowBlur = 9; q.shadowOffsetY = 3; q.fillStyle = "#d9b67d"; q.fill(); q.shadowColor = "transparent"; q.clip(); q.fillStyle = rg(q, W / 2, H / 2, p.w * .62, [0, "#ecd3a0"], [.6, "#dab77f"], [1, "#94652f"]); q.fillRect(p.x, p.y, p.w, p.h); for (let i = 0; i < 260; i++) { q.fillStyle = `rgba(${r() < .7 ? "96,56,18" : "255,240,200"},${r() * .13})`; kreis(q, p.x + r() * p.w, p.y + r() * p.h, r() * 3); }
+    q.fillStyle = "#3a1d0c"; q.textAlign = "center"; q.textBaseline = "middle"; q.font = `900 ${H * .155}px Georgia, "Times New Roman", serif`; q.save(); q.translate(W / 2, p.y + H * .108); q.scale(1.18, 1); q.fillText("GESUCHT", 0, 0); q.restore(); q.font = `700 ${H * .068}px Georgia, "Times New Roman", serif`; q.fillText("GUTER FILM  ·  1000 $ BELOHNUNG", W / 2, p.y + p.h - H * .062);
+    q.fillStyle = "#3a1d0c"; q.fillRect(p.fx - 2, p.fy - 2, p.fw + 4, p.fh + 4); q.restore(); for (const x of [p.x + pad, p.x + p.w - pad]) { q.fillStyle = "#1c120c"; kreis(q, x, p.y + pad, 2.6 * H / 156); q.fillStyle = "#9b8d7f"; kreis(q, x - .7, p.y + pad - .8, 1 * H / 156); } },
+  rahmen: (W, H) => { const fh = H * .58, fw = fh * W / H; return { fw, fh, fx: (W - fw) / 2, fy: H * .225, w: fw + W * .06, h: H * .95, x: (W - fw - W * .06) / 2, y: H * .025 }; },
+  draw(g, t, W, H, k) { if (t >= this.dur) { g.drawImage(bild[k], 0, 0, W, H); return; } const S = H / 156, p = this.rahmen(W, H), auf = glatt(seg(t, 1.42, 2.2)), z = mix(1, W / p.fw, auf), Z = [[.5, .3, .36], [.76, .68, .3], [1, .47, .66]], ruck = Z.reduce((a, [b]) => a + (t > b ? 3 * S * exp(-(t - b) * 18) : 0), 0);
+    g.save(); g.translate(W / 2 + ruck * sin(t * 160), mix(H / 2, H / 2, auf) + ruck * cos(t * 143)); g.scale(z, z); g.translate(-W / 2, -mix(H / 2, p.fy + p.fh / 2, auf)); g.drawImage(teil(g, "sb-wand", W, H, (q, w, h) => this.wand(q, w, h), 1), 0, 0, W, H); g.save(); const wh = .012 * sin(t * 5) * (1 - auf) + ruck * .003; g.translate(W / 2, p.y); g.rotate(wh); g.translate(-W / 2, -p.y); g.drawImage(teil(g, "sb-pap", W, H, (q, w, h) => this.papier(q, w, h, k)), 0, 0, W, H); g.drawImage(bild[k], p.fx, p.fy, p.fw, p.fh);
+    const alt = 1 - glatt(seg(t, 1.5, 2.2)); if (alt > 0) { g.save(); g.beginPath(); g.rect(p.fx, p.fy, p.fw, p.fh); g.clip(); g.globalAlpha = alt; g.globalCompositeOperation = "color"; g.fillStyle = "#9a6a34"; g.fillRect(p.fx, p.fy, p.fw, p.fh); g.globalCompositeOperation = "source-over"; g.fillStyle = `rgba(226,180,112,.2)`; g.fillRect(p.fx, p.fy, p.fw, p.fh); g.restore(); }
+    for (const [b, x, y] of Z) { if (t < b) continue; const X = p.fx + p.fw * x, Y = p.fy + p.fh * y, f = t - b, a = 1 - seg(t, 1.6, 2), r = rnd(b * 100 | 0); g.globalAlpha = a; g.fillStyle = "#e9cf9d"; g.beginPath(); for (let i = 0; i < 15; i++) { const w = i / 15 * TAU, R = (i % 2 ? 5 : 8.5 + r() * 3.4) * S; g.lineTo(X + cos(w) * R, Y + sin(w) * R); } g.fill(); g.fillStyle = "#0d0604"; kreis(g, X, Y, 4 * S); g.strokeStyle = "rgba(50,24,8,.8)"; g.lineWidth = .8 * S; for (let i = 0; i < 6; i++) { const w = r() * TAU, R = (12 + r() * 12) * S * cl(f * 14); g.beginPath(); g.moveTo(X + cos(w) * 5 * S, Y + sin(w) * 5 * S); g.lineTo(X + cos(w + .12) * R * .6, Y + sin(w + .12) * R * .6); g.lineTo(X + cos(w) * R, Y + sin(w) * R); g.stroke(); } g.globalAlpha = 1; for (let i = 0; i < 9; i++) { const l = f / (.3 + r() * .4), w = r() * TAU; if (l >= 1) continue; g.fillStyle = `rgba(236,208,156,${1 - l})`; g.fillRect(X + cos(w) * 44 * S * aus(l), Y + sin(w) * 34 * S * aus(l) + 40 * S * l * l, 2.4 * S, 1.6 * S); } schein(g, X, Y, 32 * S, "255,226,160", exp(-f * 16)); schein(g, X, Y - 26 * S * f, (8 + 18 * f) * S, "250,240,220", .5 * (1 - cl(f / .7))); }
+    g.restore(); g.restore(); const bl = Z.reduce((a, [b]) => a + (t > b ? .34 * exp(-(t - b) * 24) : 0), 0); if (bl > .01) { g.fillStyle = `rgba(255,236,196,${bl})`; g.fillRect(0, 0, W, H); } if (t < .2) { g.globalAlpha = 1 - t / .2; g.drawImage(bild[k], 0, 0, W, H); g.globalAlpha = 1; } },
+ linie(g, t, W) { // Drei Schüsse in die Linie, es staubt, dann ist sie wieder ganz
+    const Z = [[.3, .28], [.56, .72], [.82, .5]], e = 1 - glatt(seg(t, 1.4, 1.7)); g.globalAlpha = e * seg(t, 0, .12); g.fillStyle = "#b98a52"; g.fillRect(0, 11.6, W, 2.8); for (const [b, x] of Z) { if (t < b) continue; const f = t - b, X = W * x, r = rnd(b * 100 | 0); g.fillStyle = "#e9cf9d"; g.beginPath(); for (let i = 0; i < 11; i++) { const w = i / 11 * TAU, R = i % 2 ? 4 : 7; g.lineTo(X + cos(w) * R, 13 + sin(w) * R); } g.fill(); g.fillStyle = "#0d0604"; kreis(g, X, 13, 3); for (let i = 0; i < 8; i++) { const l = f / (.3 + r() * .3), w = r() * TAU; if (l < 1) { g.fillStyle = `rgba(236,208,156,${1 - l})`; g.fillRect(X + cos(w) * 34 * aus(l), 13 + sin(w) * 10 * aus(l), 2.4, 1.6); } } schein(g, X, 13, 24, "255,226,160", exp(-f * 14)); } g.globalAlpha = 1; } }
+);
 GENRE.push(
 { id: "western", nr: 2, genre: "Western", name: "Das Lasso", dur: 3.4, still: 1.62,
   // Das Titelbild geht durch. Ein Lasso fängt es ein und zieht es zurück an seinen Platz.
@@ -17502,7 +17639,7 @@ GENRE.push(
     const e = 1 - glatt(seg(t, 1.45, 1.74)), z = W * .62, b = 15, da = seg(t, 0, .12), f = glatt(seg(t, .78, 1.05)), x = t < .5 ? mix(-20, z, glatt(seg(t, 0, .5))) : t < .78 ? mix(z, W * .24, glatt(seg(t, .5, .76))) : mix(W * .24, z, f), kl = t < 1.05 ? 0 : exp(-(t - 1.05) * 5); g.globalAlpha = e * da; g.fillStyle = "rgba(150,166,214,.55)"; g.fillRect(0, 12, z - b, 2.2); g.fillRect(z + b, 12, W - z - b, 2.2); schein(g, x, 13, 24, "255,240,190", .7 * e); g.save(); g.translate(mix(W * .24, z, f), mix(17, 13.1, f) - 9 * sin(f * PI)); g.rotate((1 - f) * .5); g.fillStyle = "#ffdf96"; g.fillRect(-b, -1.1, b * 2, 2.2); g.restore(); if (kl > .02) { g.fillStyle = "#fff2cc"; stern(g, z - b, 13, 9, kl); stern(g, z + b, 13, 9, kl); g.fillStyle = `rgba(255,226,150,${kl})`; g.fillRect(z - 60 * (1.6 - kl), 12, 120 * (1.6 - kl), 2.2); } g.globalAlpha = 1; } }
 );
 const IDS = { 99: ["doku"], 9648: ["mystery"], 27: ["horror"], 878: ["scifi"], 10765: ["scifi", "fantasy"], 80: ["krimi"], 10749: ["romantik"], 14: ["fantasy"], 37: ["western"], 10402: ["musik"], 36: ["historie"], 10752: ["historie"], 10768: ["historie"], 12: ["abenteuer"], 35: ["komoedie"], 16: ["zeichen"], 10751: ["familie"], 10762: ["familie"], 18: ["drama"] }, RANG = ["doku", "musik", "historie", "abenteuer", "komoedie", "zeichen", "familie", "mystery", "drama"];
-const fuer = genres => { const a = [...new Set((genres || []).flatMap(g => IDS[g.id ?? g] || []))], alt = a.filter(x => !RANG.includes(x)); if (alt.length) return alt; const da = RANG.filter(x => a.includes(x)), w = da.filter((x, i) => !i || x === "zeichen" || x === "familie"); return w.length ? [w[Math.random() * w.length | 0]] : []; }, dran = {}, von = ids => ids.flatMap(i => { const l = GENRE.filter(o => o.id === i); if (l.length < 2) return l; dran[i] = (dran[i] ?? (Math.random() * 2 | 0)) + 1; return [l[dran[i] % l.length]]; });   // zwei Fassungen: abwechselnd
+const fuer = genres => { const a = [...new Set((genres || []).flatMap(g => IDS[g.id ?? g] || []))], alt = a.filter(x => !RANG.includes(x)); if (alt.length) return alt; const da = RANG.filter(x => a.includes(x)), w = da.filter((x, i) => !i || x === "zeichen" || x === "familie"); return w.length ? [w[Math.random() * w.length | 0]] : []; }, dran = {}, von = ids => ids.flatMap(i => { const l = GENRE.filter(o => o.id === i || o.id + "#" + (o.nr || 1) === i); if (l.length < 2) return l; dran[i] = (dran[i] ?? (Math.random() * l.length | 0)) + 1; return [l[dran[i] % l.length]]; });   // mehrere Fassungen: abwechselnd. "western#2" meint genau eine
 const lauf = (c, dur, mal, stand) => { c.dataset.t = "0"; let v = 0, t = 0; const f = n => { if (!c.isConnected) return; if (v) t += min(.05, (n - v) / 1000); v = n; if (t >= dur) { c.remove(); return; } mal(t); c.dataset.t = t.toFixed(2); requestAnimationFrame(f); }; if (stand != null) mal(stand); else requestAnimationFrame(f); };
 const lein = (c, w, h) => { const d = min(2, devicePixelRatio || 1); c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.width = w + "px"; c.style.height = h + "px"; const g = c.getContext("2d"); return [g, d]; };
 // quelle: Bild oder Leinwand, deckungsgleich mit der Fläche w × h zugeschnitten (wie object-fit: cover)
@@ -17523,7 +17660,8 @@ let gfxKey = "";
 $("#detail").addEventListener("close", () => { gfxKey = ""; $("#detail canvas.gfxt")?.remove(); });
 function gfxHero(k, genres) {   // einmal je geöffnetem Titel, erst wenn das Bild wirklich da ist
   if (gfxKey === k) return; gfxKey = k; $("#detail canvas.gfxt")?.remove(); if (!fxOn("gtitel")) return;
-  const ids = gfxWurf(GFX.fuer(genres).filter(x => x !== "horror" || !pKid(genres)), gfxP("t")); if (!ids.length) return; let n = 0;
+  const ids = gfxWurf(GFX.fuer(genres).filter(x => x !== "horror" || !pKid(genres)), gfxP("t")).map(x => x === "western" && pKid(genres) ? "western#2" : x); if (!ids.length) return;   // bei Kindertiteln wird nicht geschossen, da kommt das Lasso
+  let n = 0;
   const los = () => {
     const h = $("#dHero"); if (gfxKey !== k || !$("#detail").open || ++n > 40) return; const m = h && h.getBoundingClientRect(), im = h && [...h.querySelectorAll("#hStrip img")].find(i => { const q = i.getBoundingClientRect(); return q.left <= m.left + m.width / 2 && q.right > m.left + m.width / 2; });
     if (!im || !im.complete || !im.naturalWidth || h.classList.contains("moved")) return void setTimeout(los, 200);
@@ -17538,7 +17676,7 @@ function gfxLine() {   // Linie unter der Filterleiste, wenn nach einem dieser G
 }
 function gfxSetHTML() {
   const z = (n, on) => `<div class="segs gfxp">${GFX_P.map(p => `<button class="small${on && gfxP(n) === p ? " on" : ""}" data-gfxp="${n}|${p}">${p} %</button>`).join("")}<button class="small${on ? "" : " on"}" data-gfxp="${n}|0">aus</button></div>`;
-  return `<div class="fxst"><b>🎭 Genre-Animationen</b><span class="note" data-ii>Dreizehn Genres haben eine eigene Animation, Abenteuer und Musik sogar zwei. Wie oft sie kommt, stellst du hier ein. Hat ein Titel mehrere von Horror, Sci-Fi, Krimi, Romantik, Fantasy und Western, würfelt jedes für sich. Dann laufen auch mal zwei zugleich. Komödie, Abenteuer, Historie, Musik, Animation, Familie und Drama kommen nur, wenn keines davon dabei ist, und immer nur eines.</span>
+  return `<div class="fxst"><b>🎭 Genre-Animationen</b><span class="note" data-ii>Fünfzehn Genres haben eine eigene Animation, Horror, Abenteuer und Musik zwei, Western sogar drei. Wie oft sie kommt, stellst du hier ein. Hat ein Titel mehrere von Horror, Sci-Fi, Krimi, Romantik, Fantasy und Western, würfelt jedes für sich. Dann laufen auch mal zwei zugleich. Komödie, Abenteuer, Historie, Musik, Animation, Familie und Drama kommen nur, wenn keines davon dabei ist, und immer nur eines.</span>
     <span class="note">Über dem Bild im Titel-Fenster</span>${z("t", fx("gtitel"))}<span class="note">Unter der Filterleiste</span>${z("l", fx("gleiste"))}<span class="note">Nebelkarte: beim Antippen kommt etwas zum Genre Passendes vorbei</span>${z("n", gfxP("n") > 0)}<span class="note">Ansehen</span><div class="gfxpv" id="gfxPv"></div><div class="segs">${Object.entries(GFX_NAMES).map(([k, t]) => `<button class="small" data-gfxpv="${k}">${t}</button>`).join("")}</div></div>`;
 }
 function gfxProbe(id) {   // Vorschau in ⚙: gemalte Abendlandschaft statt Titelbild
@@ -18970,6 +19108,7 @@ async function storageReport() {
   const G = [
     ["⭐ Merkliste & eigene Listen", ["su_watch", "su_lists", "su_ulist", "su_lz"], "su_watch", "Titel"],
     ["📔 Abo-Tagebuch", ["su_abo"], "su_abo", "Einträge"],
+    ["📖 Bücher", ["su_buecher"], "su_buecher", "Bücher"],
     ["👁 Gesehen, Sterne & Tagebuch", ["su_seen", "su_diary"], "su_seen", "Titel"],
     ["📺 Serien-Fortschritt", ["su_progress"], "su_progress", "Serien"],
     ["👤 Gefolgt & Neuigkeiten", ["su_follow", "su_news", "su_newscheck", "su_studios"], null, ""],
@@ -19361,6 +19500,11 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.75": ["📖 Neuer Reiter „Bücher“: Titel oder Autor suchen, merken, als „Lese ich“ oder „Gelesen“ markieren, Sterne und Lieblingsbuch. Zeigt, was verfilmt ist",
+           "📚 Beruht ein Film oder eine Serie auf einem Buch, kannst du es im Titel-Fenster unter Inhalt gleich merken",
+           "🎬 Neue Genre-Animationen: Duell und Steckbrief bei Western, „Die letzte Aufnahme“ und „Augen im Dunkeln“ bei Horror. Die Saloontür ist weg",
+           "ℹ️ „Was ist neu“ und „Alles auf einen Blick“ haben wieder Emojis vorn, bei allen Versionen",
+           "✒ Logo im Titel-Fenster: deutsch oder englisch statt zufällig arabisch. Antippen schaltet es aus, in ⚙ steht der Schalter jetzt ganz oben"],
   "4.74": ["📚 Buchreihen und Mangas: Cover aller Bände zum Durchwischen, antippen macht sie groß. Titel → Inhalt",
            "💶 Tarife je Streamingdienst: Preise, Bildqualität, Downloads und Angebote. Im Abo-Check oder Dienst in der Leiste lange drücken",
            "📺 Abo-Check: neue Dienstauswahl mit Suche, HBO Max steht jetzt dabei",
@@ -19872,7 +20016,6 @@ const WHATSNEW = {
   "1.0": ["Start: Filme & Serien auf deinen Diensten entdecken (Deutschland)", "Kategorien wie Anime, Fantasy, Krimi", "Schlüssel und Daten nur im Browser"],
 };
 const helpSec = (ic, title, sub, body) => `<details class="helpsec hsz" name="hsz"><summary>${zi(ic, "a-" + ic)}<span class="hst"><b>${title}</b><small>${sub}</small></span>${ZI_PF}</summary><div class="hsb">${body}</div></details>`;
-const ohneE = t => t.replace(/(^|<li>|· )(?:[\p{Extended_Pictographic}☆⌨]\uFE0F?\u200D?)+\s*(?=[\p{Lu}„<\d])/gu, "$1");   // Zeichen stehen schon an der Gruppe
 const HS_R = `<svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12.500 6.500L18 12l-5.500 5.500"/></svg>`;
 const ul = items => `<ul>${items.map(x => `<li>${x}</li>`).join("")}</ul>`;
 function cmpVer(a, b) {
@@ -19882,8 +20025,11 @@ function cmpVer(a, b) {
 }
 function newsListHTML(fromVer) {
   const vers = Object.keys(WHATSNEW).filter(v => !fromVer || cmpVer(v, fromVer) > 0).sort((a, b) => cmpVer(b, a));
-  return vers.map(v => `<b>v${v}</b>${ul(WHATSNEW[v])}`).join("");
+  return vers.map(v => `<b>v${v}</b><ul class="emo">${WHATSNEW[v].map(x => { const [e, t] = wnEmo(x); return `<li><i>${e}</i><span>${t}</span></li>`; }).join("")}</ul>`).join("");
 }
+// Neuigkeiten: Das Emoji vorn zeigt den Bereich und steht statt des Punktes. Fehlt eines, wird es nach dem Inhalt gewählt
+const WN_E = [[/behoben|nicht mehr|kein .* mehr/i, "🔧"], [/abo-check|lohnt sich/i, "💶"], [/raum\b/i, "🛋"], [/trailer/i, "▶️"], [/person|gesicht|gastrolle|figur/i, "👤"], [/studio/i, "🏢"], [/kategorie/i, "🏷"], [/gesehen/i, "👁"], [/merkliste|liste/i, "☆"], [/bewertung|imdb|auszeichnung|★/i, "⭐"], [/dienst|channel|netflix|prime|direktlink|„direkt“/i, "📺"], [/update|version|startbildschirm|offline|browser/i, "📱"], [/schlüssel|daten\b/i, "🔑"], [/statistik|staffel/i, "📊"], [/such|sortier|filter|entdecken/i, "🔎"], [/titel|bild|beschreibung/i, "🎬"]];
+function wnEmo(x) { const m = x.match(/^([^\p{L}\p{N}\s„(<＋][^\p{L}\p{N}\s]*)\s+/u); return m ? [m[1], x.slice(m[0].length)] : [(WN_E.find(([r]) => r.test(x)) || [0, "✨"])[1], x]; }
 // 🔭 Ideen & Grenzen: was noch kommen könnte – und wo der Haken ist. Antippen klappt die Erklärung auf.
 const IDEAS = [
   ["📦", "Merkliste direkt aus Netflix, Prime Video & Disney+ übernehmen", "⏸ zurückgestellt",
@@ -20443,6 +20589,7 @@ const GO = {
   studio: () => { state.view = "more"; state.more = "studio"; state.studio = null; }, people: () => { state.view = "people"; pSet("p"); }, room: () => { state.view = "people"; pSet("r"); ROOM.tab = "a"; }, raum: () => { state.view = "people"; pSet("r"); ROOM.tab = "r"; },
   cards: () => { state.view = "people"; state.pcards = true; }, watch: () => { state.view = "watch"; }, seen: () => { state.view = "seen"; }, worth: () => { state.view = "worth"; },
   stats: () => { state.view = "stats"; },
+  books: () => { state.view = "books"; },
 };
 const ANL = "anleitung.html";
 const GO_FN = { dx: () => { cardOpt.sort = "deck"; cardOpt.miss = false; state.view = "people"; state.pcards = true; renderNav(); loadView(true); scrollTo({ top: 0 }); }, spiele: () => ksAuf(), wand: () => openWand(), ul: () => { state.view = "watch"; state.opts.watchFilter = "ul"; state.opts.wallIn_watch = false; saveOpts(); renderNav(); loadView(true); }, hg: () => openSettings("#secNotify"), aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
@@ -20451,7 +20598,7 @@ const GO_FN = { dx: () => { cardOpt.sort = "deck"; cardOpt.miss = false; state.v
   kd: () => openKd(), backup: () => openSettings("#secBackup"), store: () => openSettings("#secData"), look: () => openSettings("#secLook"), anim: () => openSettings("#secAnim"), startb: () => openSettings("#secStart"), kidset: () => openSettings("#secKid"), fotoset: () => openSettings("#secFoto"), tidyset: () => openSettings("#secTidy"), titleset: () => openSettings("#secTitle"), ampset: () => openSettings("#secAmp"), apiset: () => openSettings("#secApi"), dev: () => openDev(), devset: () => openSettings("#secDev") };
 function allAtGlanceHTML() {
   const WZ = { "👤": "figur", "🃏": "tcards", "🏆": "pokal", "🔥": "flamme", "🎬": "film", "🏢": "haus", "🔍": "suche", "❓": "frage", "🪐": "fran", "🖼": "bild" }, wz = t => t.replace(/(Reiter |→ )((?:👤|🃏|🏆|🔥|🎬|🏢|🔍|❓|🪐|🖼)(?:\/(?:👤|🃏|🏆|🎬|🏢))*)/gu, (a, v, z, i) => /⚙ →[^·.]*$/.test(t.slice(0, i + v.length)) ? a : v + z.split("/").map(x => zi(WZ[x])).join("/"));
-  const R = (name, where, go) => `<span>${ohneE(name)}<small>${wz(where)}</small></span>${go ? `<button class="small" data-go="${go}" aria-label="hinbringen" title="hinbringen">${HS_R}</button>` : "<span></span>"}`;
+  const R = (name, where, go) => `<span>${name}<small>${wz(where)}</small></span>${go ? `<button class="small" data-go="${go}" aria-label="hinbringen" title="hinbringen">${HS_R}</button>` : "<span></span>"}`;
   const G = (ic, titel, ...l) => `<details class="gogrp"><summary>${zi(ic)}<span>${titel}</span> <span class="note">${l.length}</span>${ZI_PF}</summary><div class="goall">${l.map(x => `<div class="gor">${x}</div>`).join("")}</div></details>`;
   return `<input id="goQ" type="search" placeholder="Funktion suchen …" autocomplete="off" aria-label="Funktion suchen"><div id="goGrps">
     ${G("rs", "Reiter",
@@ -20463,6 +20610,7 @@ function allAtGlanceHTML() {
       R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, die in fünf Stufen wachsen. Antippen zeigt alle Stufen", "room"),
       R("☆ Merkliste", "eigene Listen, Als Nächstes, Posterwand mit Lupe, Serien-Galaxie", "watch"),
       R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen"),
+      R("📖 Bücher", "Reiter Bücher: Titel oder Autor suchen, merken, Sterne, Lieblingsbuch, Verfilmungen und Reihe. Merken geht auch im Titel-Fenster → Inhalt", "books"),
       R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer · Knopf „Tarife“: Preise, Bild, Geräte, Download (oder Dienst in der Leiste lange drücken)", "worth"),
       R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats"))}
     ${G("suche", "Entdecken &amp; Suchen",
@@ -20655,7 +20803,7 @@ function openHelp() {
       "<b>Wie viel ist weg?</b> Steht unter dem Schlüssel in ⚙ → 🔑, mit Verlauf über 35 Tage.",
       "<b>Wie genau?</b> Dienste ändern Termine manchmal kurzfristig, und nicht jeder nennt welche."]) + `<div class="btnrow"><button class="small" data-go="aus">⚙ Schlüssel eintragen</button></div>`)}
     ${helpSec("handy", "App &amp; Daten", "Installieren, sichern, mitnehmen", installHelpHTML() + `<p>🔒 Alles liegt nur in diesem Browser auf diesem Gerät, auf keinem Server. „Sichern &amp; Laden“ nimmt deine Listen mit, z. B. auf ein neues Handy.</p><div class="btnrow"><button class="small" data-go="backup">💾 Sichern &amp; Laden</button><button class="small" data-go="store">🔒 Deine Daten</button></div>`)}
-    ${helpSec("funke", `Was ist neu in v${VERSION}`, "Alle Neuerungen, neueste zuerst", newsListHTML(null).replace(/<li>[^<]+/g, ohneE))}
+    ${helpSec("funke", `Was ist neu in v${VERSION}`, "Alle Neuerungen, neueste zuerst", newsListHTML(null))}
     ${helpSec("sonne", "Ideen &amp; Grenzen", "Was noch kommt und wo der Haken ist", ideasHTML())}</div>
     <div class="hsl hsa">${linkDa(FEEDBACK_LINKS) ? hsA("helpFeedback", "rev", "Feedback", "Fehler melden oder Idee schicken") : ""}${linkDa(SUPPORT_LINKS) ? hsA("helpSupport", "tasse", "Unterstützen", "Wenn dir die App gefällt") : ""}${hsA("helpWelcome", "tuer", "Begrüßung nochmal zeigen", "Die erste Seite vom Anfang")}</div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
@@ -21286,7 +21434,7 @@ async function shareIn(title, text, url) {
   } catch (e) { $("#qaRes").innerHTML = `<div class="help">${esc(errorText(e))}</div>`; }
 }
 function woTake() {
-  let o = null; try { o = JSON.parse(localStorage.getItem("su_wo") || "null"); } catch {} localStorage.removeItem("su_wo"); if (!o || !getKey() || Date.now() - o.t > 30 * 6e4 || !["discover", "watch", "seen", "stats", "more", "people", "worth"].includes(o.v)) return null;
+  let o = null; try { o = JSON.parse(localStorage.getItem("su_wo") || "null"); } catch {} localStorage.removeItem("su_wo"); if (!o || !getKey() || Date.now() - o.t > 30 * 6e4 || !["discover", "watch", "seen", "stats", "more", "people", "worth", "books"].includes(o.v)) return null;
   if (o.v === "more" && o.m === "studio") return null; state.view = o.v; if (o.m) state.more = o.m; state.pcards = !!o.c; state.proom = !!o.r; return o;
 }
 function woHin(o) {
