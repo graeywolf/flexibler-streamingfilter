@@ -6,7 +6,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## In Arbeit (4.75)
-- **📖 Bücher:** neuer Reiter. Titel oder Autor suchen (Open Library), merken, „Lese ich“, „Gelesen“, Sterne, Lieblingsbuch. Balken zeigt den Stand, Antippen filtert. Das Buch-Fenster zeigt Verfilmungen (Wikidata, Poster von TMDB), die ganze Reihe und Links. Merken geht auch bei der Buchvorlage im Titel-Fenster und in der Bücherwand. Liegt in der Sicherung.
+- **📖 Bücher:** neuer Reiter. Titel oder Autor suchen (Open Library), merken, „Lese ich“, „Gelesen“, Sterne, Lieblingsbuch. Balken zeigt den Stand, Antippen filtert. Das Buch-Fenster zeigt Verfilmungen (Wikidata, Poster von TMDB), die ganze Reihe und Links. Merken geht auch bei der Buchvorlage im Titel-Fenster und in der Bücherwand, von dort führen Knöpfe zu allen Büchern des Autors und zu den eigenen. Liegt in der Sicherung.
 - **🎬 Genre-Animationen:** Western mit Duell und Steckbrief (statt Saloontür, Lasso bleibt), Horror mit „Die letzte Aufnahme“ und „Augen im Dunkeln“ (statt „Dreimal Licht“). Bei Kindertiteln kommt nur das Lasso.
 - **✒ Logo im Titel-Fenster:** deutsch, sonst englisch, erst dann ohne Sprachangabe. Heißt der Titel hier anders (Navy CIS), steht er klein darunter. Antippen schaltet das Logo aus, der Schalter steht in ⚙ → Titel-Fenster ganz oben.
 - **ℹ️ Neuigkeiten und „Alles auf einen Blick“:** Emojis wieder vorn, statt der Punkte, bei allen Versionen.
