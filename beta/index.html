@@ -3198,9 +3198,10 @@ const typesNow = () => (state.type === "all" ? ["movie", "tv"] : [state.type]);
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const when = iso => { const n = daysUntil(iso); return n === 0 ? "heute" : n === 1 ? "morgen" : n > 0 ? `in ${n} Tagen` : `vor ${-n} Tagen`; };
 
+let tbLang = 0;
 function setStatus(text, isErr = false, hint = "") {
   if (text === NOKEY_TXT) return noKeyStatus();
-  const el = $("#status");
+  const el = $("#status"); clearTimeout(tbLang); if (/^Lade [^\d]*…$/.test(text) && !["watch", "seen", "stats"].includes(state.view)) tbLang = setTimeout(() => { if (el.textContent === text) el.insertAdjacentHTML("beforeend", `<span class="hint">Das Netz ist gerade langsam. Merkliste, Gesehen und Statistik gehen trotzdem.</span>`); }, 8000);
   el.innerHTML = esc(text) + (hint ? `<span class="hint">${esc(hint)}</span>` : "");
   el.classList.toggle("err", isErr); if (isErr && /abgelehnt/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-setkey="1">🔑 Schlüssel prüfen</button>'); if (isErr && getKey() && !/Schlüssel/.test(text)) el.insertAdjacentHTML("beforeend", ' <button class="small" data-again="1">↻ Nochmal</button>');
 }
@@ -3237,7 +3238,7 @@ function errorText(e) {
   if (e.message === "BADKEY") return "Der TMDB-Schlüssel wurde abgelehnt. Bitte in den Einstellungen prüfen.";
   if (e.message === "HTTP 429") return "TMDB bremst gerade, zu viele Anfragen auf einmal. In einer Minute klappt es wieder.";
   if (/^HTTP 5/.test(e.message)) return "TMDB hat gerade eine Störung. Versuch es gleich nochmal.";
-  if (e.message === "NETZ" || /failed to fetch|networkerror|load failed/i.test(e.message)) return navigator.onLine === false ? "Du bist offline. Gesehen und Statistik gehen trotzdem." : "Keine Antwort von TMDB. Ist die Internetverbindung in Ordnung?";
+  if (e.message === "NETZ" || /failed to fetch|networkerror|load failed/i.test(e.message)) return navigator.onLine === false ? "Du bist offline. Merkliste, Gesehen und Statistik gehen trotzdem." : "Keine Antwort von TMDB. Ist die Internetverbindung in Ordnung?";
   return "Fehler beim Laden (" + e.message + "). Internetverbindung prüfen.";
 }
 function ranges(nums) {
@@ -3644,7 +3645,7 @@ function pump() {
     fn().then(res, rej).finally(() => { active--; pump(); });
   }
 }
-let TMDB_WAIT = 15000;
+let TMDB_WAIT = 15000, tbWeg = 0;   // tbWeg: so viele Anfragen hintereinander blieben ohne Antwort. Ab drei kein zweiter Versuch mehr, bis wieder etwas ankommt
 async function tmdb(path, params = {}, prio = false) {
   const key = getKey();
   if (!key) throw new Error("NOKEY");
@@ -3657,8 +3658,8 @@ async function tmdb(path, params = {}, prio = false) {
     try {
       for (let attempt = 0; ; attempt++) {
         let res;   // höchstens 15 Sekunden warten, dann ein zweiter Versuch – eine hängende Anfrage hielt sonst die ganze Ansicht auf
-        try { res = await fetch(url, { headers, signal: AbortSignal.timeout?.(attempt ? 25000 : TMDB_WAIT) }); if (res.ok) { const j = await res.json(); return nm ? nmdAus(j, nm, path) : j; } }
-        catch (e) { if (attempt || navigator.onLine === false) throw new Error("NETZ"); DEV.retry++; await new Promise(r => setTimeout(r, 500)); continue; }
+        try { res = await fetch(url, { headers, signal: AbortSignal.timeout?.(attempt ? 25000 : TMDB_WAIT) }); tbWeg = 0; if (res.ok) { const j = await res.json(); return nm ? nmdAus(j, nm, path) : j; } }
+        catch (e) { if (attempt || navigator.onLine === false || tbWeg > 2) { tbWeg++; throw new Error("NETZ"); } DEV.retry++; await new Promise(r => setTimeout(r, 500)); continue; }
         if (res.status >= 500 && !attempt) { DEV.retry++; await new Promise(r => setTimeout(r, 800)); continue; }
         if (res.status === 429 && attempt < 2) { DEV.retry++; await new Promise(r => setTimeout(r, 1200)); continue; }
         if (res.status === 401) throw new Error("BADKEY");
@@ -9496,7 +9497,7 @@ const crHolt = new Map(), titelCred = k => { if (!crHolt.has(k)) { if (crHolt.si
 async function titleCast(k, max = 15) {
   const ck = max === 15 ? k : k + "#" + max; if (castCache.has(ck)) return castCache.get(ck);
   const [t, id] = k.split(":");
-  const r = await titelCred(k).catch(() => ({ cast: [], crew: [] }));
+  const r = await titelCred(k).catch(e => /^HTTP 4(?!29)/.test(e?.message) ? {} : null); if (!r) return [];   // Netz weg: nichts merken, sonst gilt der Titel für immer als „ohne Besetzung“
   const list = [...(r.cast || []).slice(0, max).map((x, i) => { const c = x.character || x.roles?.[0]?.character || "", self = SELF.test(c); return { id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0, self, gast: self ? !SELBST.test(c) : i >= 60, eps: x.total_episode_count || 0, cid: x.roles?.map(y => y.credit_id) }; }),
     ...(r.crew || []).filter(x => x.job === "Director" || (x.jobs || []).some(j => j.job === "Director")).map(x => ({ id: x.id, name: x.name, img: x.profile_path, pop: x.popularity || 0 }))];
   castCache.set(ck, list); return list;
@@ -11371,7 +11372,7 @@ async function openEnsemble(k, d) {
   const body = $("#ensBody"); body.innerHTML = `<div class="help">Schaue nach, was du von wem kennst …</div>`;
   const cast = await titleCast(k);
   const uniqCast = [...new Map(cast.map(p => [p.id, p])).values()].slice(0, 18);
-  if (!uniqCast.length) { body.innerHTML = `<p class="help">Keine Besetzung bei TMDB.</p>`; return; }
+  if (!uniqCast.length) { body.innerHTML = `<p class="help">${castCache.has(k) ? "Keine Besetzung bei TMDB." : "Die Besetzung ließ sich gerade nicht laden."}</p>`; return; }
   const seenKeys = new Set(Object.keys(seen));
   const rows = await pool(uniqCast, 6, async p => { const w = await personWorks(p.id); const hits = [...w.values()].filter(x => x.k !== k && seenKeys.has(x.k)); return { ...p, n: hits.length, hits }; });
   const people = rows.filter(Boolean);
@@ -11528,17 +11529,16 @@ async function renderWall(flip = true) {
   it.forEach((x, i) => {
     const s = sepOf(x);
     if (s && s !== last) { html += `<div class="wsep">${sort === "color" ? `<i style="background:${HUE_COL[s] || "#888"}"></i>` : ""}${esc(s)}<small>${counts[s]}</small></div>`; last = s; }
-    const d = flip ? "" : ` style="animation-delay:${Math.min(i, 60) * 12}ms"`;
+    const d = i > 120 ? ` style="animation:none"` : flip ? "" : ` style="animation-delay:${Math.min(i, 60) * 12}ms"`;   // weiter unten sieht es niemand: spart bei 2000 Postern 1900 Animationen
     html += x.poster ? `<img class="wp" loading="lazy" alt="${esc(x.title)}" src="${IMG}${imgSz("w185")}${esc(x.poster)}" data-k="${x.k}"${d}>` : `<div class="wp noimg" data-k="${x.k}"${d}>${esc(x.title)}</div>`;
   });
   g.innerHTML = html;
-  if (before) g.querySelectorAll(".wp").forEach(el => {
-    el.style.animation = "none";
-    const a = before.get(el.dataset.k), b = el.getBoundingClientRect(); if (!a) return;
+  if (before) { const E = [...g.querySelectorAll(".wp")], H = innerHeight + 300, weit = r => r.bottom < -300 || r.top > H; E.forEach(el => el.style.animation = "none"); E.map(el => [el, el.getBoundingClientRect()]).forEach(([el, b]) => {   // erst alles messen, dann bewegen, und nur was man sieht
+    const a = before.get(el.dataset.k); if (!a || weit(a) && weit(b)) return;
     const dx = a.left - b.left, dy = a.top - b.top, sc = a.width / b.width;
     if (Math.abs(dx) + Math.abs(dy) < 2 && Math.abs(sc - 1) < .01) return;
     el.animate([{ transform: `translate(${dx}px,${dy}px) scale(${sc})` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
-  });
+  }); }
 }
 // 🔎 Lupe im Gedränge: alle Poster als runder Haufen. Unter dem Finger rücken sie auseinander und werden groß
 const BL = { P: [], box: null, cv: null, raf: 0, k: 0, on: false, X: 0, Y: 0, hit: null, sm: new Map(), z: 1, zt: 1, cx: 0, cy: 0, ox: 0, oy: 0, down: false };
@@ -14966,7 +14966,18 @@ $("#btnGalaxy").addEventListener("click", openGalaxy);
 // Cluster bilden sich von selbst („Nolan-Welt“), ungesehene Titel deiner Lieblingsleute leuchten als Tipp.
 let castIdx = store.get("sb_castidx", {});
 let uni = null;
-function saveCastIdx() { const ks = Object.keys(castIdx); if (ks.length > 1000) ks.slice(0, ks.length - 1000).forEach(k => delete castIdx[k]); store.set("sb_castidx", castIdx); }
+const CAST_MAX = 1000;
+function tbVor() {   // Für diese Titel lohnt der Platz: die besten (Titel-Universum), dann zuletzt Gesehenes, dann Gemerktes
+  const s = Object.keys(seen), neu = (a, b) => (seen[b].seenAt || 0) - (seen[a].seenAt || 0); return new Set([...new Set([...[...s].sort((a, b) => (seen[b].rating || 0) - (seen[a].rating || 0) || neu(a, b)).slice(0, UNI_ALL), ...s.sort(neu), ...Object.keys(watch)])].slice(0, CAST_MAX));
+}
+function saveCastIdx() {   // voll: Fremdes und Altes fliegt zuerst raus, sonst holt jedes Öffnen dieselben Titel wieder neu
+  const ks = Object.keys(castIdx); if (ks.length > CAST_MAX) { const vor = tbVor(); [...ks.filter(k => !vor.has(k)), ...ks.filter(k => vor.has(k))].slice(0, ks.length - CAST_MAX).forEach(k => delete castIdx[k]); } store.set("sb_castidx", castIdx);
+}
+const tbFehlt = k => !castIdx[k] || !castIdx[k].length && !castCache.has(k);   // leer gemerkt: einmal je Sitzung nachfragen, früher blieb das auch nach einem Netzausfall stehen
+async function tbCast(todo, n, sag) {   // Besetzungen holen. Kommt fünfmal hintereinander nichts, ist das Netz weg: aufhören, statt für jeden Titel einzeln zu warten. Antwort: Kam alles?
+  let weg = 0, ok = 0, i = 0; await pool(todo, n, async k => { if (weg > 4 || navigator.onLine === false) return; const c = await titleCast(k).catch(() => []); if (castCache.has(k)) { weg = 0; ok++; castIdx[k] = castFeld(c); } else weg++; sag?.(++i); });
+  if (ok) saveCastIdx(); return ok === todo.length;
+}
 // ================= 🪢 Filmfäden: jede Person ein Faden, jeder Titel eine Station, gemeinsame Titel sind Knoten =================
 // Daten: seen, watch, castIdx (füllt das Titel-Universum schon). Oben die Gesichter, nach unten läuft die Zeit.
 const fdFace = async id => follows.persons[id]?.profile_path || (await tmdb(`/person/${id}`)).profile_path || "";
@@ -15110,11 +15121,12 @@ function fdFoot() {
   if (!s.k) return; const o = R.find(y => y.k === s.k); if (!o) { FD.sel = null; return; }
   B.innerHTML = `<div class="fdh"><i class="po" ${ph(o.t.poster)}></i><div><b>${esc(o.t.title)}</b> <span class="note">${esc(o.t.year || "")}</span><div class="note">${o.m.length > 1 ? "Hier treffen sich " : "Am Faden von "}${o.m.map(i => `<em style="color:${FD_COL[i]}">${esc(L[i].name)}</em>`).join(", ").replace(/, (?=[^,]*$)/, " und ")}</div></div>${x}</div><div class="btnrow"><button class="small on" data-fd="topen">Titel öffnen ›</button></div>`;
 }
-const castFeld = c => c.slice(0, 18).map(p => [p.id, p.name, p.img || null, "self" in p ? 0 : 1]), fdOhne = new Set();   // viertes Feld: Regie. Sonst fällt sie bei kurzen Besetzungen unter die Nebenrollen
+const castFeld = c => c.slice(0, 18).map(p => [p.id, p.name, p.img || null, "self" in p ? 0 : 1]), fdOhne = new Set(); let tbLeise = false;   // viertes Feld: Regie. Sonst fällt sie bei kurzen Besetzungen unter die Nebenrollen
 async function fdLoad(ks) {   // mit ks: nur diese auffrischen, still im Hintergrund. Antwort: Kam eine Regie dazu, die vorher als Nebenrolle durchfiel? Ohne ks: fehlende Besetzungen holen, alte ohne Regie-Feld einmal auffrischen. Gleicher Speicher wie Titel-Universum und „Kennst du das?“
-  const all = ks || [...new Set([...Object.keys(seen).sort((a, b) => (seen[b].seenAt || 0) - (seen[a].seenAt || 0)), ...Object.keys(watch)])], alt = k => castIdx[k]?.[0]?.length < 4 && !fdOhne.has(k); let mehr = false;
-  const todo = [...(ks ? [] : all).filter(k => !castIdx[k]?.length && !fdOhne.has(k)).slice(0, 300), ...all.filter(alt).slice(0, 150)]; if (!todo.length) return mehr; let n = 0;
-  await pool(todo, 6, async k => { const c = await titleCast(k).catch(() => []); if (c.length) { castIdx[k] = castFeld(c); mehr ||= castIdx[k].some((p, i) => p[3] && i >= 10 && i < 15); } else fdOhne.add(k); const el = $("#fdL"); n++; if (el) el.textContent = `Schaue Besetzungen nach … ${n} von ${todo.length}`; }); saveCastIdx(); return mehr;
+  const vor = ks ? null : tbVor(), all = ks || [...new Set([...Object.keys(seen).sort((a, b) => (seen[b].seenAt || 0) - (seen[a].seenAt || 0)), ...Object.keys(watch)])].filter(k => vor.has(k)), alt = k => castIdx[k]?.[0]?.length < 4 && !fdOhne.has(k); let mehr = false;
+  const fehlt = ks ? [] : all.filter(k => !castIdx[k]?.length && !fdOhne.has(k)).slice(0, 300), da = ks ? 0 : all.filter(k => castIdx[k]?.length).length, jetzt = fehlt.splice(0, Math.max(12, 200 - da));   // 200 Titel reichen für ein gutes Bild. Neu Gesehenes kommt immer mit, der Rest leise für das nächste Öffnen
+  const todo = [...jetzt, ...all.filter(alt).slice(0, 150)]; let n = 0, weg = 0; if (fehlt.length && !tbLeise) { tbLeise = true; setTimeout(() => tbCast(fehlt, 3).catch(() => {}).finally(() => { tbLeise = false; }), 3000); } if (!todo.length) return mehr;
+  await pool(todo, 6, async k => { if (weg > 4 || navigator.onLine === false) return; const c = await titleCast(k).catch(() => []); if (!castCache.has(k)) { weg++; return; } weg = 0; if (c.length) { castIdx[k] = castFeld(c); mehr ||= castIdx[k].some((p, i) => p[3] && i >= 10 && i < 15); } else fdOhne.add(k); const el = $("#fdL"); n++; if (el) el.textContent = `Schaue Besetzungen nach … ${n} von ${todo.length}`; }); saveCastIdx(); return mehr;
 }
 function fdLeer(html) {   // Mitte statt Fußzeile, und nichts Altes bleibt stehen
   cancelAnimationFrame(FD.raf); FD.list = []; FD.rows = []; FD.pts = null; FD.sel = null; $("#fdDlg").classList.add("leer"); $("#fdF").innerHTML = $("#fdSeg").innerHTML = $("#fdB").innerHTML = ""; $("#fdW").style.height = ""; $("#fdW").innerHTML = `<div class="fde">${html}</div>`;
@@ -15195,7 +15207,7 @@ function fdMerk() {
 async function openFaeden() {
   const dlg = $("#fdDlg"), run = ++FD.run; raiseDlg(dlg); fdTausch(false); fdLeer("<p id=\"fdL\">Lade …</p>"); await fdLoad(); if (!dlg.open || run !== FD.run) return; FD.ppl = fdPeople(); FD.bsp = FD.ext = null; FD.was = "watch"; FD.kino = state.opts.fdKino !== false;
   const fest = (state.opts.fdIds || []).map(i => FD.ppl.get(i)).filter(Boolean); FD.list = fest.length > 1 ? fest : fdPick(FD.ppl);
-  if (FD.list.length < 2 || !fdRows(true).some(o => o.m.length > 1)) { const n = Object.keys(seen).length; fdLeer(leerHTML("garn", `Noch keine Treffpunkte. ${n ? `Du hast ${plural(n, "Titel", "Titel")} als gesehen markiert.` : "Du hast noch nichts als gesehen markiert."} Sobald in zweien dieselben Leute stecken, laufen hier ihre Fäden zusammen.`, ["add", "Gesehenes nachtragen"]) + `<p>Oder schau dir ein Beispiel an:</p><div class="fdbs">${FD_BSP.map((b, i) => fdKn(i, b)).join("")}</div>`); return; }
+  if (FD.list.length < 2 || !fdRows(true).some(o => o.m.length > 1)) { const n = Object.keys(seen).length; if (n && Object.keys(seen).filter(tbFehlt).length > n / 2) { fdLeer(`<p>Die Besetzungen deiner Titel ließen sich gerade nicht laden.</p><button class="small" data-fd="heim">↻ Nochmal</button>`); return; } fdLeer(leerHTML("garn", `Noch keine Treffpunkte. ${n ? `Du hast ${plural(n, "Titel", "Titel")} als gesehen markiert.` : "Du hast noch nichts als gesehen markiert."} Sobald in zweien dieselben Leute stecken, laufen hier ihre Fäden zusammen.`, ["add", "Gesehenes nachtragen"]) + `<p>Oder schau dir ein Beispiel an:</p><div class="fdbs">${FD_BSP.map((b, i) => fdKn(i, b)).join("")}</div>`); return; }
   await Promise.all(FD.list.map(async p => { p.img ??= await fdFace(p.id).catch(() => ""); })); if (!dlg.open || run !== FD.run) return;
   dlg.classList.remove("leer"); fdRender(); $("#fdSc").scrollTop = 0; if (!isRM()) $("#fdW").animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1300, easing: "ease-out" });
   if (FD.kino) { const ext = await fdExt(FD.list).catch(() => null); if (dlg.open && run === FD.run && FD.kino && !FD.sel && ext?.size) { const y = $("#fdSc").scrollTop; FD.ext = ext; fdRender(); $("#fdSc").scrollTop = y; } }   // Bild steht schon, Kinofilme kommen nach
@@ -15379,10 +15391,8 @@ async function uniBuild(me) {
   $("#spChips").innerHTML = [["all", "Alle"], ["movie", "🎬 Filme"], ["tv", "📺 Serien"]].map(([v, l]) => `<button class="${me.ty === v ? "on" : ""}" data-spa="utype" data-v="${v}">${l}</button>`).join("") + [60, 120, ...(all.length > 120 ? [UNI_ALL] : [])].map(c => `<button class="${me.cap === c || c === 60 && me.cap === UNI_ALL && all.length <= 120 ? "on" : ""}" data-spa="ucap" data-c="${c}">${c === 60 ? "Top 60" : c === 120 ? "bis 120" : all.length > c ? `beste ${c}` : `alle ${all.length}`}</button>`).join("") + `<button class="${state.opts.uniTips === false ? "" : "on"}" data-spa="utips">✨ Tipps</button>`;
   $("#spTools").innerHTML = `<button class="icon" data-spa="uhole" title="Neu sortieren" data-help="Alles zieht sich zusammen und verteilt sich neu.">${fxOn("hole") ? "🕳" : "🌬"}</button><button class="icon" data-spa="uset" title="Kräfte einstellen" data-help="Abstand, Linienlänge, Federung und Zug zur Mitte einstellen.">🎛</button><button class="icon" data-spa="fit" title="Alles zeigen">⤢</button>`;
   if (items.length < 3) { spLeer("planet", `${items.length} von 3 ${me.ty === "movie" ? "Filmen" : me.ty === "tv" ? "Serien" : "Titeln"} gesehen. Ab drei entsteht hier dein Universum.`, ["add", "Gesehenes nachtragen"]); return; }
-  const todo = items.filter(t => !castIdx[t.k]); let done = 0;
-  if (todo.length) $("#spStatus").textContent = `Schaue Besetzungen nach … 0/${todo.length}`;
-  await pool(todo, 6, async t => { const c = await titleCast(t.k).catch(() => []); castIdx[t.k] = castFeld(c); if (uni === me) $("#spStatus").textContent = `Schaue Besetzungen nach … ${++done}/${todo.length}`; });
-  if (todo.length) saveCastIdx();
+  const todo = items.map(t => t.k).filter(tbFehlt); let ganz = true;
+  if (todo.length) { $("#spStatus").textContent = `Schaue Besetzungen nach … 0/${todo.length}`; ganz = await tbCast(todo, 6, n => { if (uni === me) $("#spStatus").textContent = `Schaue Besetzungen nach … ${n}/${todo.length}`; }); }
   if (uni !== me) return;
   // Person -> Titel
   const who = new Map();
@@ -15414,6 +15424,7 @@ async function uniBuild(me) {
   if (items.length > 250) { const ids = SP.byId; for (let i = 0; i < 270;) { const t = performance.now(); while (i < 270 && performance.now() - t < 30) { spPhys(.016); i++; } $("#spStatus").textContent = `Ordne ${items.length} Titel … ${Math.round(i / 2.7)} %`; await new Promise(r => setTimeout(r)); if (SP.byId !== ids) return; } spRender(); } else spSettle(many ? 270 : 110);   // sehr viele Titel in Häppchen, damit die App nicht einfriert
   spFit(36, 1.3); if (many) spStop(); else { SP.fitWhenCalm = performance.now(); spKick(); }   // viele Titel: fertig ausgerechnet zeigen, bewegt sich erst beim Ziehen
   $("#spStatus").innerHTML = `${plural(items.length, "Titel", "Titel")} · ${solo ? "noch keine gemeinsamen Schauspieler oder Regie. Mit jedem gesehenen Titel wächst dein Universum." : `Linien = gemeinsame Schauspieler oder Regie${netz.length ? " · Schild = Filmreihe, Universum oder wer die Gruppe verbindet" : ""}${me.hubs.length ? " · 👤 oben hebt alle Titel einer Person hervor" : ""}`}`;
+  if (!ganz) $("#spStatus").innerHTML = `Ein Teil der Besetzungen ließ sich gerade nicht laden, darum fehlen Verbindungen. <button class="small" data-spa="uneu">↻ Nochmal</button>`;
   if (state.opts.uniTips !== false) uniTips(me);
 }
 // ✨ Tipps: das bekannteste noch nicht gesehene Werk deiner Knotenpunkt-Personen
@@ -15500,6 +15511,7 @@ function uniTap(n) {
 function uniAct(a, b) {
   if (!uni) return;
   if (a === "ucap") { uni.cap = Number(b.dataset.c); state.opts.uniCap = uni.cap; saveOpts(); uniBuild(uni); }
+  if (a === "uneu") uniBuild(uni);
   if (a === "utype") { uni.ty = b.dataset.v; uniBuild(uni); }
   if (a === "leute") { uniLeute(true); return; }
   if (a === "uhole") { uniHole(); return; }
@@ -19126,7 +19138,8 @@ const WHATSNEW = {
            "⛰ Filmreihe als Bergtour: Bewertung, Länge, Kosten und Einnahmen in einem Bild, dazu wie viele Stunden noch fehlen",
            "📳 Vibration mit Bedeutung: Gemerkt, Gesehen, Gelöscht und mehr fühlen sich verschieden an. Ausprobieren in ⚙ bei „Muster fühlen“",
            "✏ Leisten, Listen, Karten und Studios: gezeichnete Zeichen statt Emojis",
-           "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu"],
+           "🧵 Staffel-Fäden: Schaust du eine Serie gerade, enden die Fäden bei deiner Staffel. „Rest zeigen“ holt alles dazu",
+           "⚡ Posterwand sortiert auch mit vielen Titeln fast sofort, Filmfäden öffnen ab dem zweiten Mal ohne Warten. Ohne Netz sagt die App, was trotzdem geht"],
   "4.73": ["🗺 Schatzkarte bei Abenteuerfilmen: Der Weg führt um den Wald und durch eine Höhle zum X · gezeichnete Zeichen statt Emojis in Fenstern und Menüs", "🎡 Filmabend-Rad und 🌫 Nebelkarte ruhiger in deiner Akzentfarbe · Szenen-Strom: Leiste am Daumen, zweimal halten öffnet den Titel", "📊 Statistik: kürzer, übersichtlicher und in deiner Akzentfarbe", "🫙 Gefühls-Haufen: Gläser zwischen Efeu an der Lichterkette oder im alten Regal, dazu die Erinnerungswand (lange auf ein Titelbild drücken)", "🎲 Was schau ich heute? Uhr zum Drehen, Laufzeit am Titel", "🧵 Staffel-Fäden: Wer kommt und geht in langen Serien? Unter „Wann dabei?“ und Filmfäden → Beispiele", "🐉 Gäste im Nebel: Manchmal fliegt auf der Nebelkarte jemand vorbei", "🎲 Würfel-Menü: ruhige Liste mit gezeichneten Zeichen und kleinen Bildern", "🎬 Titel-Fenster: gezeichnete Zeichen statt Emojis und größere Reiter", "📊 Reiter Mehr: Kosten und Kinokasse als Balken, dazu „Vom Kino nach Hause“", "🗺 Nebelkarte: der Nebel liegt wieder überall dicht", "🧭 Kompass: Beim neuen Wählen machen die Titel Platz", "❓ Kennst du das?: gestrichelter Rahmen beim Wischen, Universen starten schneller", "🏁 Abo-Endspurt: was du nur bei diesem Dienst bekommst und ob die Zeit bis zum Aboende reicht (📔 Abo-Tagebuch)", "🕙 Zufall mit „bis …“: Uhrzeit wählen, alles ist bis dahin zu Ende", "🌍 Plakate aus anderen Ländern: Poster antippen → Andere Länder", "🎭 Vier neue Genre-Animationen: Komödie, Abenteuer, Historie und Musik",
            "👣 Wie viele Schritte: jetzt auch zwischen 🌍 Filmwelten, z. B. von Marvel zu Star Wars",
            "📔 Abo-Tagebuch: welchen Dienst du wann hattest, was du dort geschaut hast und ob es sich gelohnt hat. ⚙ → Meine Dienste oder Statistik",
@@ -19719,8 +19732,7 @@ function kdSetup() {
 async function kdKnownPeople(status) {
   const items = Object.values(seen).sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.seenAt || 0) - (a.seenAt || 0)).slice(0, 150).map(s => keyOf(s.type, s.id));
   Object.keys(progress).forEach(k => { if (!items.includes(k)) items.push(k); });
-  const todo = items.filter(k => !castIdx[k]); let done = 0;
-  if (todo.length) { await pool(todo, 6, async k => { const c = await titleCast(k).catch(() => []); castIdx[k] = castFeld(c); status?.(`Schaue Besetzungen nach … ${++done}/${todo.length}`); }); saveCastIdx(); }
+  const todo = items.filter(tbFehlt); if (todo.length) await tbCast(todo, 6, n => status?.(`Schaue Besetzungen nach … ${n}/${todo.length}`));
   const m = new Map();
   items.forEach(k => (castIdx[k] || []).forEach(([id, name, img, regie], i) => { if (i >= 10 && i < 15 && !regie) return; const x = m.get(id) || { id, name, img: null, n: 0 }; if (x.k !== k) { x.k = k; x.n++; } if (!x.img && img) x.img = img; m.set(id, x); }));
   return [...m.values()].filter(x => x.n >= 2).sort((a, b) => b.n - a.n).slice(0, 40);
