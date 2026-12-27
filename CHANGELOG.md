@@ -5,6 +5,29 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.76 – Bücherkisten, Lese-Rückblick und Vibration
+- Mehrere auswählen: Die Sterne im Menü sind nur umrandet, in der Meldung „4 Titel gemerkt“ steht kein Stern mehr davor.
+- Titel lange drücken: Loslassen löst nicht mehr versehentlich einen Knopf aus, wenn das Menü unter dem Finger aufgeht.
+- **Original und Neuverfilmung:** Bild „Andere Fassungen“ im Universum-Fenster (Plakate nach Jahr und Wertung, ✓ gesehen, darunter die Liste), kurzer Hinweis auf dem Knopf „Universum“. Beleg ist „basiert auf“ bei Wikidata plus ein zweites Zeichen (Titel, Stichwort „remake“ bei TMDB, andere Sprache). Ableger, Fortsetzungen und Parodien bleiben draußen.
+- **Plakate ohne Schrift** (abschaltbar): Karten ohne Foto, gemischte Kartenpackungen, große Karten von Nebenfiguren (Szene mit Schriftzug statt fremdsprachigem Titelbild). Bevorzugt dasselbe Motiv wie das bekannte Plakat, fast leere Plakate werden gemieden. Im Raum bleiben die Plakate mit Schrift. Je Titel eine Anfrage in 60 Tagen.
+- Lebenswerk: Pfeile neben „Rollen“ gehen Titel für Titel durch die Häuser (im Haus von unten nach oben). Ein gesehener, angetippter Titel ist jetzt auch umrandet.
+- Staffeln im Vergleich: Balken beginnen fest bei 5 (bei schwächeren Staffeln tiefer) statt knapp unter der schlechtesten, dazu eine Erklärung hinter ⓘ.
+- Fenster, die hinter einem anderen noch offen lagen (z. B. Universum → Titel daraus → wieder Universum), öffneten sich unsichtbar. Behoben für alle Fenster.
+- Frauen am Werk: Die Erklärung zeigt die drei Punkte untereinander mit Beschriftung und Namen statt eines Fließtexts.
+- Kartenrückseite: „Bekannt für“ führt mit einem Tipp zum Titel, davor ✓ (gesehen) oder ★ (gemerkt). „Aktiv seit“ nimmt das Jahr des ersten eigenen Auftritts, nicht den Start der Serie.
+- Mehrere auswählen überall (Entdecken, Trends, Personen, Fenster): lange drücken → „Mehrere auswählen“, weitere antippen. Unten oder mit erneutem langem Drücken alle merken, als gesehen eintragen, bewerten oder in eine Liste legen, mit ↶. Das Bewerten und das zweite lange Drücken gibt es auch in Merkliste und Gesehen.
+- Lange drücken auf einen Titel: „Merken“ steht immer ganz oben, auch bei schon Gesehenem (der Titel bleibt gesehen). Gilt auch für mehrere auf einmal.
+- Verstorbene: Bild im Personen-Fenster schwarz-weiß mit kleinem †, wie auf der Kartenrückseite.
+- Aus der Code-Prüfung: Wird ein gesehener Titel wieder gemerkt, bleiben Zettel und Listen erhalten. „Doch nicht gesehen“ überschreibt keinen neueren Merkeintrag. Netzfehler merkt sich die Suche nach anderen Fassungen nicht mehr.
+- Weniger Akku: Eine geschlossene Packung und der von einem Fenster verdeckte Raum zeichnen nicht mehr weiter.
+- Miniserien haben auf der Kachel im Genre-Streifen ganz rechts ein schwarzes Stück. Die Angabe kommt mit der Dienste-Abfrage mit, ohne zusätzliche Anfrage.
+- Personen-Fenster: Beim Zurückkommen aus einem Titel bleiben „alle Titel“, Sortierung und Karriere-Kurve erhalten.
+- Zurück-Knopf ← holt keinen alten Finger-Zoom mehr hervor (der Browser merkte ihn sich im Verlauf).
+- Kartenpackungen werden ohne Grafikchip gezeichnet, damit auf manchen Handys kein Rauschen erscheint.
+- **📳 Vibrationssprache:** Eine Tabelle mit festen Mustern für alles in der App (Tippen, Umschalten, Einrasten, langes Drücken, Gemerkt, Gesehen, Sterne mit einem Schlag je Stern, Serie geschafft, Erfolg, Seltenes, Rückgängig, Gelöscht, Warnung, Nichts gefunden, Fehler). Beim Halten zum Löschen werden die Stöße länger. Je Aktion kommt genau ein Muster, eine Bremse verhindert Dauerfeuer beim Ziehen. ⚙ → 🎨 → Animationen: Stärke aus, leicht, normal, kräftig und jedes Muster als Bild zum Antippen.
+- Bücherkisten füllen sich auf Wunsch selbst nach Genre (`state.opts.kisteA`). Genres stehen als `gn` am Buch, einmal aus den Schlagworten von Open Library, bis zu 20 Bücher je Anfrage. Von Hand Hineingelegtes bleibt, von Hand Herausgenommenes (`xn`) kommt für dieses Genre nicht wieder.
+- Lese-Rückblick: gelesene Bücher je Monat als Stapel, Säulen oder Regal, darunter das Jahr, Farben nach Genre oder Sternen, dazu Schnitt, Autoren und wer am meisten gelesen wurde. Lesemonat am Buch (`d`, auch nur ein Jahr), änderbar im Buch-Fenster. Bücher ohne Datum stehen getrennt und zählen nicht mit.
+
 ## v4.75 – Kartenpackungen als Editionen, Leseecke, Bücher und Mate
 - Kartenpackungen als Editionen: Bild ohne Schrift, Schriftzug und Genre-Druck (Krimi, Western, Horror, Fantasy, Komödie, Thriller, Drama, Romantik, Science-Fiction, Action, Familie, Doku, Geschichte), gemischte Packungen als Plakatwand. Holo-Folie nur, wenn eine Holo-Karte drin ist, und dann bei etwa jeder vierten.
 - Maskottchen-Packung mit neun Platzhalterkarten, verdient durch Zeit im Raum. Kartenstapel auf dem Teppich führt zur Sammlung.
