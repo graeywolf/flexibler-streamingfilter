@@ -8,8 +8,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 ## 1. Einrichten (ca. 5 Minuten)
 
 1. **App öffnen und zuerst aufs Handy legen:** [graeywolf.github.io/flexibler-streamingfilter](https://graeywolf.github.io/flexibler-streamingfilter/)
-   - **Android (im Browser):** Menü ⋮ → „App installieren“ / „Zum Startbildschirm hinzufügen“
-   - **iPhone/iPad (Safari):** Teilen-Symbol □↑ → „Zum Home-Bildschirm“
+   - **Android (im Browser):** Menü ⋮ → „Installieren und Verknüpfung erstellen“ (oder „App installieren“ / „Zum Startbildschirm hinzufügen“) → **„Installieren“**, nicht „Verknüpfung erstellen“. Nur dann verhält sie sich wie eine richtige App.
+   - **iPhone/iPad (Safari):** ⋯ → „Teilen“ □↑ → „Zu Home-Bildschirm hinzufügen“ (älter: „Zum Home-Bildschirm“) → „Hinzufügen“. Gibt es den Schalter „Als Web-App öffnen“, muss er an sein.
+   - Mit Bildern Schritt für Schritt: [Anleitung zum Durchklicken](https://graeywolf.github.io/flexibler-streamingfilter/anleitung.html#neu)
    - **PC (Chrome/Edge):** Installieren-Symbol in der Adressleiste
    - Danach die App **vom Startbildschirm** öffnen und alles dort eintragen. Auf dem iPhone ist das wichtig: Sie hat dort einen eigenen Speicher, ein Schlüssel aus Safari würde fehlen.
    - Alternativ: `index.html` herunterladen und lokal im Browser öffnen.
