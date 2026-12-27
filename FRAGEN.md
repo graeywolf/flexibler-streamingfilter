@@ -11,7 +11,7 @@ Format:
 - **[26.12.2026] Punkt #230 – Posterbilder im Kalender von Anfang an?** Gewählt: ja, Schalter direkt im Kalender · Antwort: _offen_
 - **[26.12.2026] Punkt #207 – Filmwelt als Brücke zwischen zwei Titeln?** Gewählt: nein, sonst wäre fast alles nur einen Schritt entfernt · Antwort: _offen_
 - **[27.12.2026] Punkt #350 – Was passiert mit den Karten, die schon da sind?** Mit welcher Stufe sie ursprünglich kamen, ist nicht gespeichert. Vorschlag: heutigen Stand einfrieren · Antwort: **Sammlung neu aufreißen, nach der neuen Regel** (27.12.2026)
-- **[27.12.2026] Punkt #350 – Ab Silber jede neue Hauptrolle Holo oder nur mit Glück?** Vorschlag: mit Glück, etwa jede dritte · Antwort: _offen_
+- **[27.12.2026] Punkt #350 – Ab Silber jede neue Hauptrolle Holo oder nur mit Glück?** Vorschlag: mit Glück, etwa jede dritte · Antwort: **ja, mit Glück** (27.12.2026)
 - **[27.12.2026] Punkt #350 – Einzelne Karten von Hand auf- oder zurückstufen?** Vorschlag: ja, auf der Kartenrückseite, höchstens bis zur gerade verdienten Stufe · Antwort: **nein**
 
 ## Erledigt
