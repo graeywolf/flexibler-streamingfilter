@@ -10,6 +10,8 @@ Format:
 - **[26.12.2026] Punkt #231 – „Geschaut?“ von Anfang an eingeschaltet?** Gewählt: ja, höchstens eine Frage je Titel, abschaltbar · Antwort: _offen_
 - **[26.12.2026] Punkt #230 – Posterbilder im Kalender von Anfang an?** Gewählt: ja, Schalter direkt im Kalender · Antwort: _offen_
 - **[26.12.2026] Punkt #207 – Filmwelt als Brücke zwischen zwei Titeln?** Gewählt: nein, sonst wäre fast alles nur einen Schritt entfernt · Antwort: _offen_
+- **[27.12.2026] Punkt #350 – Was passiert mit den Karten, die schon da sind?** Mit welcher Stufe sie ursprünglich kamen, ist nicht gespeichert. Vorschlag: heutigen Stand einfrieren · Antwort: _offen_
+- **[27.12.2026] Punkt #350 – Einzelne Karten von Hand auf- oder zurückstufen?** Vorschlag: ja, auf der Kartenrückseite, höchstens bis zur gerade verdienten Stufe · Antwort: _offen_
 
 ## Erledigt
 - **Punkt #5 – Staffel-Plakate zoomen?** Entfällt, normale Plakate sind schon zoombar.
