@@ -24,7 +24,7 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - **Raum:** Schalter „Alles zeigen“, Schatten der Gelenklampe bleibt, das 3D-Modell bleibt Werkstatt (`tools/raum3d`). Der Mate-Zähler ist perfekt; für den Vorrat kein Textfeld, sondern Knöpfe. Kein Markenname auf der Flasche.
 - **Bedeutung der Zeichen:** Ein Stern heißt für ihn „gemerkt“ oder „Bewertung“. Sterne deshalb nicht als Schmuck vor Zahlen setzen, und wählbare Sterne nicht gefüllt zeigen, solange nichts vergeben ist.
 - **Mehr Information statt Überraschung,** wenn beides gegeneinander steht (Rollen-Karten, 27.12.2026).
-- Lizenz: keine. Werbespruch bleibt.
+- **Lizenz:** Das Repository bekommt keine, Code und Texte sind also nicht zur Weiterverwendung freigegeben. **Werbespruch:** Der Slogan eines Films im Titel-Fenster bleibt.
 
 ## Zusammenarbeit
 - Er ist meist am Handy, liest Dateien im Repository nicht und sieht Zwischentexte oft nicht: Wichtiges in die Schlussantwort.
@@ -32,11 +32,12 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - Verbrauch im Blick behalten: Vor teuren Schritten (Gesamttest, Lauf, Video) kurz sagen, dass sie etwas kosten. Bei wenig Rest lieber notieren.
 - Bereits beantwortete Artefakte nicht überschreiben, für jeden Lauf ein neues. Unten den Beta-Stand mit Bildern zeigen.
 - Eine Projektgeschichte gibt es nur im Chat, nie im Repository.
-- Die App nutzt er zurzeit allein, bald auch Freunde zum Testen.
+- Zielgruppe: ein Nutzer, später Beta-Tester.
+- **Im Repository immer „Beta-Tester“ schreiben,** nie wer die Leute privat sind. Auch sonst sachlich bleiben: keine Beziehungen, keine Lebensumstände (27.12.2026).
 
 ## Videos
 - **Mit echten Titeln und Bildern, keine erfundenen Sachen.** Decks kommen in Videos nicht vor.
-- Reihenfolge: Video zu 4.76, dann das Video für Freunde (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
+- Reihenfolge: Video zu 4.76, dann das Video für Beta-Tester (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
 - Nie einen echten Schlüssel zeigen. Trailer und Buchcover sind in der Cloud-Umgebung gesperrt: Er müsste sie am Handy aufnehmen oder freigeben, daran erinnern.
 
 ## Netz in der Cloud-Umgebung
@@ -47,4 +48,4 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
 - Bücherkisten am Handy mit der echten Buchdatenbank ausprobieren.
 - Person öffnen, mehrere Titel auswählen, zurückwischen: Endet die Auswahl und bleibt das Fenster offen?
-- Einladungstext für Freunde (213), Adresse für „Unterstützen“.
+- Einladungstext für Beta-Tester (213), Adresse für „Unterstützen“.

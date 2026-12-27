@@ -21,6 +21,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 
 ## Datenschutz – wichtigste Regel
 - **Keine personenbezogenen Daten des Besitzers** in Dateien, Commits, Commit-Texten, Tests oder Anfragen an fremde Dienste: kein Name, keine E-Mail, kein Wohnort, keine Kinos/Orte aus seinem Alltag, keine Namen anderer eigener Repositories.
+- **Sachlich schreiben (Wunsch vom 27.12.2026):** Wer die App testet, heißt im Repository „Beta-Tester“. Nichts über Beziehungen oder Lebensumstände, auch nicht nebenbei.
 - Die private Wortliste steht **nicht** im Repository. Ist die Umgebungsvariable `PRIVATE_TERMS` gesetzt, prüft `tools/check.sh` sie mit. Ist sie nicht gesetzt: besonders sorgfältig sein.
 - Commits enthalten **keine** Zeile `Claude-Session:` und keine Links zu Sitzungen. Als Fußzeile nur `Co-Authored-By: …` (Name des Modells laut Sitzungsvorgabe, Adresse `noreply@anthropic.com`).
 - Als User-Agent für eigene Anfragen etwas Allgemeines wie `streamingfilter-test/1.0`, nie persönliche Angaben.
