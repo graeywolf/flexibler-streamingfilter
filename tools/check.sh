@@ -16,7 +16,7 @@ for f in index.html beta/index.html; do
   rm -f "$tmp"
 done
 
-FILES=$(git ls-files -co --exclude-standard | grep -v '^archiv/' | grep -v '\.png$')
+FILES=$(git ls-files -co --exclude-standard | grep -v '\.png$')
 
 # 2) keine E-Mail-Adressen (außer der Co-Author-Adresse)
 if grep -nIoE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' $FILES | grep -v 'noreply@anthropic.com' | grep -v '@media\|@keyframes\|@supports\|@import\|@font-face\|@page'; then
