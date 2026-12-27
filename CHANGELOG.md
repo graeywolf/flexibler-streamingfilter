@@ -5,7 +5,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
-## In Arbeit (4.76)
+## v4.76 – Bücherkisten, Lese-Rückblick und Vibration
+- Mehrere auswählen: Die Sterne im Menü sind nur umrandet, in der Meldung „4 Titel gemerkt“ steht kein Stern mehr davor.
+- Titel lange drücken: Loslassen löst nicht mehr versehentlich einen Knopf aus, wenn das Menü unter dem Finger aufgeht.
 - **Original und Neuverfilmung:** Bild „Andere Fassungen“ im Universum-Fenster (Plakate nach Jahr und Wertung, ✓ gesehen, darunter die Liste), kurzer Hinweis auf dem Knopf „Universum“. Beleg ist „basiert auf“ bei Wikidata plus ein zweites Zeichen (Titel, Stichwort „remake“ bei TMDB, andere Sprache). Ableger, Fortsetzungen und Parodien bleiben draußen.
 - **Plakate ohne Schrift** (abschaltbar): Karten ohne Foto, gemischte Kartenpackungen, große Karten von Nebenfiguren (Szene mit Schriftzug statt fremdsprachigem Titelbild). Bevorzugt dasselbe Motiv wie das bekannte Plakat, fast leere Plakate werden gemieden. Im Raum bleiben die Plakate mit Schrift. Je Titel eine Anfrage in 60 Tagen.
 - Lebenswerk: Pfeile neben „Rollen“ gehen Titel für Titel durch die Häuser (im Haus von unten nach oben). Ein gesehener, angetippter Titel ist jetzt auch umrandet.

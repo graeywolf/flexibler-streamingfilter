@@ -59,24 +59,24 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 303 | live 4.74 | 🎬 **14 Regie und Drehbuch je Folge:** kleine Zeile, wenn man eine Folge öffnet | – |
 | 304 | live 4.74 | 🛋 **Raum: auch an Regal und Fernseherecke heranfahren** | Je Bereich eigenes Bild, rund 120 KB. Was es dort Besonderes gibt, wird später besprochen |
 | 309 | live 4.74 | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
-| 310 | in Beta | 🖼 **Plakate ohne Schrift** nur für Karten. Im Raum mit Schrift, damit man den Titel erkennt (Entscheidung vom 27.12.2026) | TMDB-Bilder ohne Sprache |
+| 310 | live in 4.76 | 🖼 **Plakate ohne Schrift** nur für Karten. Im Raum mit Schrift, damit man den Titel erkennt (Entscheidung vom 27.12.2026) | TMDB-Bilder ohne Sprache |
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
 | 312 | bereit | 🎬 **Vorstellungsvideo für Freunde** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
-| 343 | in Beta | 🤏 **Miniserie an der Kachel**: schwarzes Stück rechts im Genre-Streifen (Wunsch vom 26.12.2026) | tests/v498 |
-| 342 | in Beta | 🔋 **Dauerläufer aus dem Akkutest (322)**: Packung und verdeckter Raum halten an. Später möglich: Nebelkarte und Raum mit Timer statt 60 Aufrufen, Obergrenze für detailCache | tests/v498 |
-| 341 | in Beta | 🔍 **Zwölf Funde des Code-Prüfers** zu 4.76 (Zettel beim Wiedermerken, altes Datum, Auswahl in Fenstern, Tempo) | tests/v498 |
-| 340 | in Beta | 👤 **Verstorbene** im Personen-Fenster schwarz-weiß mit † (Wunsch vom 26.12.2026) | tests/v496 |
-| 339 | in Beta | ☆ **Gesehenes auch merken** im Menü beim langen Drücken, „Merken“ immer ganz oben (Wunsch vom 26.12.2026) | tests/v497 |
-| 338 | in Beta | 👤 **Personen: „Alle“ bleibt** beim Zurückkommen (Wunsch vom 26.12.2026) | tests/v496 |
-| 337 | in Beta | ☑ **Mehrere auswählen überall**, zweites langes Drücken öffnet das Menü für alle (Wunsch vom 26.12.2026) | tests/v497 |
-| 336 | in Beta | 🃏 **Kartenrückseite:** „Bekannt für“ antippbar (Wunsch vom 26.12.2026) | tests/v496 |
-| 335 | in Beta | ♀ **Frauen am Werk:** Erklärung als drei Punkte untereinander (Wunsch vom 26.12.2026) | tests/v488fw |
-| 334 | in Beta | 🌠 **Universum ging beim zweiten Mal nicht auf** (lag offen hinter dem Titel), zentral für alle Fenster behoben | tests/v492 |
-| 333 | in Beta | 📺 **Staffel-Balken** übertreiben nicht mehr, ⓘ erklärt sie | tests/v492 |
-| 332 | in Beta | 🏙 **Lebenswerk:** Pfeile zum Durchklicken der Titel (Wunsch vom 26.12.2026) | tests/v492 |
-| 331 | in Beta | 🔍 **← holte den alten Finger-Zoom hervor** (Zoom steckt im Verlaufseintrag des Browsers) | tests/v492 |
-| 330 | in Beta, am Handy prüfen | 🎴 **Packungen mit Bildrauschen** auf dem Handy: vermutlich der Grafikchip, hier nicht nachstellbar. Jetzt ohne Chip gezeichnet | Rückmeldung vom Handy |
+| 343 | live in 4.76 | 🤏 **Miniserie an der Kachel**: schwarzes Stück rechts im Genre-Streifen (Wunsch vom 26.12.2026) | tests/v498 |
+| 342 | live in 4.76 | 🔋 **Dauerläufer aus dem Akkutest (322)**: Packung und verdeckter Raum halten an. Später möglich: Nebelkarte und Raum mit Timer statt 60 Aufrufen, Obergrenze für detailCache | tests/v498 |
+| 341 | live in 4.76 | 🔍 **Zwölf Funde des Code-Prüfers** zu 4.76 (Zettel beim Wiedermerken, altes Datum, Auswahl in Fenstern, Tempo) | tests/v498 |
+| 340 | live in 4.76 | 👤 **Verstorbene** im Personen-Fenster schwarz-weiß mit † (Wunsch vom 26.12.2026) | tests/v496 |
+| 339 | live in 4.76 | ☆ **Gesehenes auch merken** im Menü beim langen Drücken, „Merken“ immer ganz oben (Wunsch vom 26.12.2026) | tests/v497 |
+| 338 | live in 4.76 | 👤 **Personen: „Alle“ bleibt** beim Zurückkommen (Wunsch vom 26.12.2026) | tests/v496 |
+| 337 | live in 4.76 | ☑ **Mehrere auswählen überall**, zweites langes Drücken öffnet das Menü für alle (Wunsch vom 26.12.2026) | tests/v497 |
+| 336 | live in 4.76 | 🃏 **Kartenrückseite:** „Bekannt für“ antippbar (Wunsch vom 26.12.2026) | tests/v496 |
+| 335 | live in 4.76 | ♀ **Frauen am Werk:** Erklärung als drei Punkte untereinander (Wunsch vom 26.12.2026) | tests/v488fw |
+| 334 | live in 4.76 | 🌠 **Universum ging beim zweiten Mal nicht auf** (lag offen hinter dem Titel), zentral für alle Fenster behoben | tests/v492 |
+| 333 | live in 4.76 | 📺 **Staffel-Balken** übertreiben nicht mehr, ⓘ erklärt sie | tests/v492 |
+| 332 | live in 4.76 | 🏙 **Lebenswerk:** Pfeile zum Durchklicken der Titel (Wunsch vom 26.12.2026) | tests/v492 |
+| 331 | live in 4.76 | 🔍 **← holte den alten Finger-Zoom hervor** (Zoom steckt im Verlaufseintrag des Browsers) | tests/v492 |
+| 330 | live in 4.76 | 🎴 **Packungen mit Bildrauschen** auf dem Handy: vermutlich der Grafikchip, hier nicht nachstellbar. Jetzt ohne Chip gezeichnet | Rückmeldung vom Handy |
 | 325 | erledigt, Funde unten (P1 bis P36) | 👀 **Prüfrunde mit frischem Blick:** neuer Nutzer, täglicher Nutzer, Gestalter | nur Liste, nichts bauen |
 | 323 | gebaut (dev, 4.75) | 🎴 **Kartenpäckchen als echte Folie** zum Aufreißen, neue Kartenrückseite | `tests/lauf9.test.js` |
 | 324 | gebaut (4.75) | 🎴 **Packungen als Editionen:** gehört zum auslösenden Film oder zur Serie (Bild, Schriftzug), Genre bestimmt Aussehen und Aufschrift. Rückmeldung: Krimi (Absperrband) sehr gut; Familie, Action, Holo, Science-Fiction gut (Regenbogen weniger übers Bild); Plakatwand gut; Schwarzgold raus; Horror-Krallen, Fantasy-Goldrahmen und Komödie werden neu entworfen. Bei mehreren Genres das markanteste nehmen, nicht blind das erste **Gewählt:** Fantasy Zauberwald und Drache (neu gezeichnet), Horror Blut und Schattenhände, Komödie Comic-Knall und Popcorn, Western und Doku sehr gut, Romantik, Geschichte. Holo-Look nur, wenn eine Holo-Karte drin ist, und auch dann nur bei etwa jeder vierten Packung. Leere Packungen verschwinden nach dem Öffnen | Thriller, Drama und Drache in neuer Fassung gezeigt |
@@ -85,8 +85,8 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 328 | gebaut (4.75) | 🎴 **Kartenstapel im Raum**, führt zu den Sammelkarten; zwei, drei lose Karten daneben. Später vielleicht in einem weiteren Bereich mit Kameraschwenk | erste Fassung für 4.75 |
 | 326 | Platzhalter gebaut (4.75), **richtige Motive offen, später:** Begleiter in Filmszenen, z. B. Hai als Pirat, Katze als Detektivin (Besitzer: klingt gut) | 🧸 **Maskottchen-Päckchen:** sehr seltene Sammelkarten der Begleiter, nur 3 Karten; kommen durch Beschäftigung mit Begleitern und Raum | Aussehen der Packung „perfekt“, Motive der Karten offen |
 | 322 | gemessen, zwei Dauerläufer behoben (342) | 🔋 **Dauertest:** wird die App nach 30 Minuten langsamer, läuft im Hintergrund etwas weiter? | Messwerte |
-| 321 | in Beta | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
-| 320 | in Beta | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
+| 321 | live in 4.76 | 📚 **Lese-Rückblick:** Bücher je Monat im Stil des Mate-Zählers | Test, Bild |
+| 320 | live in 4.76 | 📦 **Kisten automatisch füllen** nach Genre (Fantasy, Krimi, Sci-Fi) | Schlagworte von Open Library |
 | 319 | erledigt | 🍾 **Ende der Mate-Saison** bleibt geschätzt (Ende Februar, Ende September). Eine ausführliche Suche fand kein belegtes Datum, passt aber zu den Zeiten. In der App steht „geschätzt“. Der Besitzer kann den Hersteller fragen | belegtes Datum, falls je eins auftaucht |
 | 318 | gebaut, geht mit 4.75 live | 📦 **Kisten als Ordner** für Bücher, unterstes Fach für Mangas und Comics, 🔔 Mate-Saison, Kosten und Vorrat | `tests/v490le.test.js` |
 | 317 | gebaut, geht mit 4.75 live | 🍾 **Mate-Zähler** am Kasten im Raum (Monat und Jahr) und 👣 **Verbindungsleute streichen** bei „Wie viele Schritte“ | `tests/v490le.test.js`, `tests/v476.test.js` |
@@ -258,7 +258,7 @@ Von einem Agenten vorgeschlagen, von einem zweiten unabhängig geprüft (14 Idee
 | 96 | live (4.54) | ⏸ **Serie ruht** | N4 W1 R3 · S | Lange drücken in „Weiterschauen“ blendet eine Serie aus, die nächste abgehakte Folge weckt sie |
 | 97 | live (4.54) | 🔖 **Filter-Lesezeichen** | N3 W1 R3 · S | Höchstens 3 Plätze, erst nach dem ersten Speichern sichtbar |
 | 98 | live (4.54) | ⏱ **Aufholplan** | N2 W2 R1 · S | Eine Zeile im Fortschritt: „Staffel 4 in 38 Tagen, noch 19 Folgen“ |
-| 99 | in Beta | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
+| 99 | live in 4.76 | 🪞 **Original und Neuverfilmung** | N2 W3 R3 · S–M | Gruppe „Andere Fassungen“ im 🌠 Universum |
 | 100 | verschoben (Besitzer) | 🎟 **Doppelvorstellung** | N2 W4 R4 · M | Nur als Experiment, Partner nur über gleiche Regie, Kamera oder Musik |
 
 Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu prüfen), Film-Leiter, Bingo, Merklisten-Treffen.
@@ -273,7 +273,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 105 | Idee | 🎬 **Vorstellungsvideo und Seite vor der Installation:** kurze Filme je Anwendungsfall | erfundene Beispieldaten |
 | 106 | erste Fassung live (4.39), im Umbau | 🐾 **Begleiter:** wächst durch Schauen und Datenpflege | wird nie traurig, krank oder kleiner; abschaltbar. Favoriten: Axolotl, Kinokatze, Waschbär, Drache, Projektor, Klappe; in 7 Macharten geschickt (`entwuerfe/bilder/`), Auswahl offen. Läuft selten durchs Bild, schläft/gähnt/isst im Regal (107) · Rückmeldung 23.12.: am liebsten Faltpapier und Aufkleber, Pixel nur wenn sehr klein in der Ecke; Filmklappe als Aufkleber besonders gern |
 | 107 | erste Fassung live (4.39), im Umbau | 🏠 **Regal mit Erfolgen:** Wer eine Funktion erstmals nutzt, bekommt ihr Fundstück (z. B. Gefühlsglas, Alchemie-Trank) aufs Regal | klein halten, kein ganzes Haus. Tippen = Erfolg ansehen, lange drücken oder „Hingehen“ = zur Funktion; mehrere zusammen schalten Regalbretter frei; Schlafplatz für 106 |
-| 108 | in Beta | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
+| 108 | live in 4.76 | 📳 **Vibrationssprache:** feste Muster je Bedeutung, Stärke-Auswahl, Test in ⚙ | Web kann nur Dauer und Pausen, keine Stärke; nicht auf iPhone |
 | 110 | live (4.34) | 👤 **Personen ohne Foto nach Genre** (ersetzt die Figuren aus 85) | Baukasten Figur + Szene + Farben je Genre, Mischungen bei mehreren Genres; 16 Genres, Familie = kleiner Teddy statt Bär; 11 Stile als Musterblätter geschickt (`entwuerfe/bilder/`), Auswahl offen; gilt auch für Sammelkarten · Rückmeldung 23.12.: alle Stile außer Klötzchen gefallen (Neon sehr, Knete vor allem für Kindertitel). Zweite Runde mit neuen Figuren geschickt (4× Horror, 2× Drama, 2× Mystery, Doku mit Savanne); Dritte Runde: Raumschiff = Jäger, Geist kleiner. **In Beta (4.33, mehr Abwechslung 4.34)**, Standard Scherenschnitt und Tusche im Wechsel, Kindermodus Knete und Papiertheater |
 | 111 | live (4.34) | 🖼 **Poster-Ladeanimation wählbar:** neben „Entwickeln“ 2 bis 3 weitere (z. B. Farbe steigt von unten nach oben) | Auswahl oder Abwechseln in ⚙; erst Muster zeigen, Besitzer schaut noch in Bewegungslabor 6 · vier Muster als Video geschickt (Farbe steigt, Sofortbild, Lichtstrahl, Mosaik), alle eingebaut, Standard „Farbe steigt“, Sofortbild beginnt dunkel |
 | 112 | live | 📤 **Decks und Kategorien als Datei weitergeben** | beim Laden mit Herkunft „von …“ daneben stellen, nie überschreiben |
@@ -396,7 +396,16 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 | 169 | live 4.61 | 🌍 **Filmwelt schöner:** Länder als Knöpfe, Land antippen zeigt Poster statt Textmeldung | Test `v461` |
 | 167 | live 4.61 | 🐸 **Frosch** springt langsamer und landet auf den Folgen | misst laufend neu, Test `lauf18` |
 
-## Prüfrunde Lauf 5 (27.12.2026): Funde, noch nicht gebaut, warten auf die Auswahl des Besitzers
+## Für 4.77 (Auswahl des Besitzers vom 27.12.2026, ab Montag bauen)
+- **Freigegeben:** P1 bis P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P21, P23, P24 (Sterne schon erledigt, nur noch die Meldung), P25 bis P29, P33 bis P36.
+- **P31 Emojis in Knöpfen:** freigegeben, aber vorher zeigen, welche Knöpfe sich ändern.
+- **P32 Personen-Fenster:** erst zwei Entwürfe zeigen.
+- **P30 Serien-Genres:** „Action & Adventure“ bleibt englisch. Nicht bauen.
+- **P20, P22:** nicht gewählt. Zu P22 seine Idee: ein eigener Bereich „Angefangene“ bei Gesehen.
+- **344 Vibration je Bedeutung abschalten:** direkt dort, wo man die Muster ausprobiert. Seine drei Stufen findet er gut.
+- **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
+
+## Prüfrunde Lauf 5 (27.12.2026): Funde
 Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 
 ### Täglicher Nutzer mit vielen Daten

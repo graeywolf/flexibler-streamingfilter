@@ -1608,7 +1608,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .fawb { min-width: 218px; font-size: 14px; line-height: 1.35; } .fawb p { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; } .fawb p .zi { width: 17px; height: 17px; color: var(--accent); } .fawb p span { margin-left: auto; padding-left: 12px; color: var(--muted); font-size: 13px; } .fawb > div { display: grid; grid-template-columns: 12px 76px 1fr; align-items: baseline; gap: 9px; padding: 3px 0; } .fawb i { width: 12px; height: 12px; align-self: start; margin-top: 3px; border-radius: 50%; box-sizing: border-box; border: 2px solid #7d8597; } .fawb .ja i { background: #5bd28a; border-color: #5bd28a; } .fawb .offen i { border-style: dashed; } .fawb > div b { font-weight: 600; } .fawb > div:not(.ja) b, .fawb > div:not(.ja) span { color: #b3b9c5; font-weight: 400; } .fawb small { display: block; margin-top: 7px; font-size: 12px; color: #b3b9c5; } #toast.b-suess .fawb :is(b, span, small, .zi) { color: inherit !important; }
   .cl button.ckf, .cl .ckf { display: block; min-height: 0; padding: 0 12px 0 0; text-align: left; line-height: 1.35; } .cl button.ckf:active { color: var(--accent); }
   /* v4.76 Mehrere auswählen, überall */
-  .card.msa { outline: 3px solid var(--accent); outline-offset: -1px; } .card.msa .poster { position: relative; } .card.msa .poster::after { content: "✓"; position: absolute; inset: auto; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #06121f; font: 700 26px/44px system-ui; text-align: center; opacity: 1; } #selBar.ma button { padding-inline: 8px; } @media (max-width: 385px) { #selBar.ma [data-ma="merk"] .zi, #selBar.ma [data-ma="mehr"] .zi { display: none; } } .mast { display: flex; } #tileMenu .mast button { flex: 1; padding: 8px 0; border: 0; background: none; color: var(--star); font-size: 22px; line-height: 1; text-align: center; } .mastn { padding: 0 4px 4px; color: var(--muted); } dialog:has(> #selBar) .dlg { padding-bottom: 90px; }
+  .card.msa { outline: 3px solid var(--accent); outline-offset: -1px; } .card.msa .poster { position: relative; } .card.msa .poster::after { content: "✓"; position: absolute; inset: auto; left: 50%; top: 50%; translate: -50% -50%; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #06121f; font: 700 26px/44px system-ui; text-align: center; opacity: 1; } #selBar.ma button { padding-inline: 8px; } @media (max-width: 385px) { #selBar.ma [data-ma="merk"] .zi, #selBar.ma [data-ma="mehr"] .zi { display: none; } } .mast { display: flex; } #tileMenu .mast button { flex: 1; padding: 8px 0; border: 0; background: none; color: var(--muted); font-size: 22px; line-height: 1; text-align: center; } .mastn { padding: 0 4px 4px; color: var(--muted); } dialog:has(> #selBar) .dlg { padding-bottom: 90px; }
   /* v4.76 Original und Neuverfilmung (nv): Plakate auf einer Wertungsleiter, links das älteste */
   .nvh { display: block; font-size: 11.5px; line-height: 1.2; color: var(--accent); } .nvb { border-top: 1px solid var(--line); margin: 10px 0; padding-top: 8px; } .nvb h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 7px; } .nvb h3 .zi { color: var(--accent); } .nvb > .note { margin: 3px 0 0; }
   .nvs { position: relative; margin: 8px 0 2px; padding-left: 20px; } .nvs > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } .nvs line { stroke: var(--line); stroke-width: 1; } .nvs text { fill: var(--muted); font-size: 10.5px; } .nvs path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .55; }
@@ -3130,7 +3130,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.75";
+const VERSION = "4.76";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -7075,16 +7075,16 @@ function maDo(a, arg, ks = [...MA.s.keys()]) {   // seenold, seennow, stern (arg
     if (a === "stern") seen[k].rating = arg; n++;
   }
   const zu = () => { saveWatch(); saveSeen(); store.set("su_diary", diary); updateCounts(); zdNeu(); QA.dirty = true; ks.forEach(k => { const [t, id] = k.split(":"); $$(`.card[data-type="${t}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))); }); if (["watch", "seen"].includes(state.view)) loadView(false); };
-  const rest = da ? `, ${da} ${da === 1 ? "war" : "waren"} schon da` : "", txt = { merk: `★ ${T(n)} gemerkt${rest}`, list: `📂 ${T(n)} in „${lists.find(l => l.id === arg)?.name}“`, seenold: `👁 ${T(n)}: früher gesehen${rest}`, seennow: `👁 ${T(n)}: heute gesehen${rest}`, stern: `${"★".repeat(arg)} für ${T(n)}` }[a];
+  const rest = da ? `, ${da} ${da === 1 ? "war" : "waren"} schon da` : "", txt = { merk: `${T(n)} gemerkt${rest}`, list: `📂 ${T(n)} in „${lists.find(l => l.id === arg)?.name}“`, seenold: `👁 ${T(n)}: früher gesehen${rest}`, seennow: `👁 ${T(n)}: heute gesehen${rest}`, stern: `${"★".repeat(arg)} für ${T(n)}` }[a];
   maAus(); if (state.tools) mselAus(); if (!n) { toast("Alle gewählten Titel sind schon eingetragen."); return; } vib(a === "merk" || a === "list" ? "merk" : "gesehen"); zu(); statNach(nach);
   toastUndo(txt, () => { vor.forEach(([k, w, s]) => { if (w) watch[k] = w; else delete watch[k]; if (s) seen[k] = s; else delete seen[k]; }); diary = d0; store.set("su_weg", g0); zu(); });
 }
 function maMenu(x, y) {   // Menü für alle Gewählten, auch in Merkliste und Gesehen
   const inL = state.tools && msel.size, ks = inL ? [...msel] : [...MA.s.keys()], n = ks.length, wo = inL ? document.body : MA.wo; if (!n) return; let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; } wo.append(m); const offen = !inL || state.view === "watch";
-  m.innerHTML = `<b>${plural(n, "Titel", "Titel")} gewählt</b>${inL && offen ? "" : `<button data-mm="merk">${zi("stern")}${inL ? "Auch merken <small>(bleiben gesehen)</small>" : "Merken"}</button>`}${offen ? `<button data-mm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-mm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>` : ""}<div class="mast" role="group" aria-label="Alle bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-mms="${i}" aria-label="${plural(i, "Stern", "Sterne")} für alle">★</button>`).join("")}</div><small class="mastn">Sterne für alle${offen ? ", zählt auch als gesehen" : ""}</small><button data-mm="aus">✕ Auswahl beenden</button>`;
+  m.innerHTML = `<b>${plural(n, "Titel", "Titel")} gewählt</b>${inL && offen ? "" : `<button data-mm="merk">${zi("stern")}${inL ? "Auch merken <small>(bleiben gesehen)</small>" : "Merken"}</button>`}${offen ? `<button data-mm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-mm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>` : ""}<div class="mast" role="group" aria-label="Alle bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-mms="${i}" aria-label="${plural(i, "Stern", "Sterne")} für alle">☆</button>`).join("")}</div><small class="mastn">Sterne für alle${offen ? ", zählt auch als gesehen" : ""}</small><button data-mm="aus">✕ Auswahl beenden</button>`;
   m.hidden = false; const r = m.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px"; m.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + "px";
   const zu = () => { m.hidden = true; document.removeEventListener("pointerdown", raus, true); }, raus = e => { if (!m.contains(e.target)) zu(); }; setTimeout(() => document.addEventListener("pointerdown", raus, true), 0);
-  m.onclick = e => { const a = e.target.closest("[data-mm]")?.dataset.mm, s = Number(e.target.closest("[data-mms]")?.dataset.mms); if (!a && !s) return; zu(); if (a === "aus") { if (inL) mselAus(); else maAus(); } else maDo(s ? "stern" : a, s || null, ks); };
+  let frei = false; m.onpointerdown = () => { frei = true; }; m.onclick = e => { const a = e.target.closest("[data-mm]")?.dataset.mm, s = Number(e.target.closest("[data-mms]")?.dataset.mms); if ((!a && !s) || (!frei && e.detail)) return; zu(); if (a === "aus") { if (inL) mselAus(); else maAus(); } else maDo(s ? "stern" : a, s || null, ks); };
 }
 document.addEventListener("click", e => {   // Kachel antippen = dazu oder weg, solange die Auswahl läuft
   if (!MA.an || e.defaultPrevented) return;   // verbraucht: Loslassen nach dem langen Drücken
@@ -7981,14 +7981,14 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     }, 550);
   }, true);
   function placeMenu(m, c, x, y, onAct) {
-    m.hidden = false; c.classList.add("tmsel");
+    m.hidden = false; c.classList.add("tmsel"); let frei = false; m.onpointerdown = () => { frei = true; };   // Loslassen des langen Drucks wählt nichts aus, auch wenn das Menü unter dem Finger liegt
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
     m.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + "px";
     const close = () => { m.hidden = true; c.classList.remove("tmsel"); document.removeEventListener("pointerdown", out, true); };
     const out = e => { if (!m.contains(e.target)) close(); };
     setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
-    m.onclick = e => { const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return; close(); onAct(a); };
+    m.onclick = e => { const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a || (!frei && e.detail)) return; close(); onAct(a); };
   }
   function tileMenuAny(c, x, y) {
     const type = c.dataset.type, id = Number(c.dataset.id), k = keyOf(type, id);
@@ -8032,14 +8032,14 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     m.innerHTML = `<b>${esc(title)}</b>${watch[k] ? `<button data-tm="raus">☆ Von der Merkliste nehmen</button>` : v === "seen" ? `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>` : ""}<button data-tm="fav">${favs[k] ? zi("herz") + "Kein Liebling mehr" : zi("herz") + "Liebling (steht oben)"}</button>
       ${v === "watch" ? `<button data-tm="move">${zi("known")}Schon gesehen</button>`
         : `${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">${zi("dreh")}Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">${zi("dreh")}Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}${erinKnopf(k)}<button data-tm="mehr">☑ Mehrere auswählen</button><button data-tm="x">✕ Abbrechen</button>`;
-    m.hidden = false; c.classList.add("tmsel");
+    m.hidden = false; c.classList.add("tmsel"); let frei = false; m.onpointerdown = () => { frei = true; };   // Loslassen des langen Drucks wählt nichts aus, auch wenn das Menü unter dem Finger liegt
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
     m.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + "px";
     const close = () => { m.hidden = true; c.classList.remove("tmsel"); document.removeEventListener("pointerdown", out, true); };
     const out = e => { if (!m.contains(e.target)) close(); };
     setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
-    m.onclick = e => {
+    m.onclick = e => { if (!frei && e.detail) return;
       const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return;
       close(); if (a === "mehr") { mselAn(k); return; }
       if (a === "erin") { erinTausch({ type: c.dataset.type, id: Number(c.dataset.id), title: watch[k]?.title || seen[k]?.title || title, poster: watch[k]?.poster || seen[k]?.poster || itemCache.get(k)?.poster || null }); return; }
@@ -21646,7 +21646,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "26.12.2026", hours: 94 };
+const DEV_TIME = { from: "18.12.2026", to: "27.12.2026", hours: 98 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {

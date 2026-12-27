@@ -40,6 +40,7 @@ Format:
 ## Lauf 5 (26.12.2026, Beta 4.76)
 - **#310 Titel auf den Hüllen im Regal:** nur beim Näherkommen oder immer? → **beantwortet:** Im Raum wieder die Plakate mit Schrift, dann erkennt man alles auch von Weitem.
 - **#310 Eigene Figurenplakate auf Karten:** auch gegen Bilder ohne Schrift tauschen? → gebaut: bleiben, weil sie die Figur zeigen.
-- **#108 Vibration:** Stärke am Anfang? → gebaut: „normal“, Tippen ist damit etwas deutlicher als vorher. Am Handy fühlen.
+- **#108 Vibration:** Stärke am Anfang? → gebaut: „normal“, am Handy getestet, passt.
 - **#343 Miniserie im Genre-Streifen:** nur schwarz, mit hellem Rand oder höher? → **beantwortet:** schwarz mit hellem Rand (B).
-- **#321 Lese-Rückblick:** Bücherstapel, Säulen oder Regal als Standard? → gebaut: Bücherstapel, der Knopf unter dem Jahr wechselt.
+- **#321 Lese-Rückblick:** Bücherstapel, Säulen oder Regal als Standard? → **beantwortet:** Bücherstapel, der Knopf unter dem Jahr wechselt.
+- **#310 Karten ohne Foto:** Plakat mit oder ohne Schrift? → **beantwortet:** ohne Schrift lassen.
