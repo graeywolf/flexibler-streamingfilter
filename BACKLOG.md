@@ -418,6 +418,18 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **346 Kartenrückseite, „Rollen-Karten“:** Knopf „mehr“ neben „1 von 8 gesammelt“, klappt die fehlenden Karten auf: Rolle und Titel, ein Tipp öffnet den Titel (merken, wo läuft es). Der Name der Person steht schon oben. Daten sind da (`cardMissing`).
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
+### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, wartet auf sein „los“, nur Beta)
+1. **Sammelkarten:** 350, 349, 352 mit 346.
+2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
+3. **Fehler:** 345, P1 bis P7, P11, P13, P16, P17, P23 bis P28, P36.
+4. **Danach, wenn Volumen bleibt:** 351 mit P8, 348 (Rest), 344, P9, P10, P12, P14, P15, P18, P19, P21, P29, P33 bis P35.
+5. **Nur Entwürfe:** P31, P32, neuer Sofa-Hai von allen Seiten (357).
+
+### Nur gemeinsam mit dem Besitzer
+- **347** privates Repository (als Nächstes, am 28.12. tagsüber).
+- **Bilder (326, 357):** zuerst die Hai-Reihe fertig, dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
+- **Videos:** 4.76, danach Beta-Tester (312), Rundgang (315).
+
 ## Prüfrunde Lauf 5 (27.12.2026): Funde
 Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 
