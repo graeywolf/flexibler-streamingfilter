@@ -1,0 +1,50 @@
+# Entscheidungen und Geschmack des Besitzers
+
+Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren geht. Vor neuen Vorschlägen hier nachsehen. Aufgaben stehen in `BACKLOG.md`, Arbeitsregeln in `CLAUDE.md`. Neue Entscheidungen, die sonst nirgends stehen, hier ergänzen (nichts Privates, das Repository ist öffentlich).
+
+## Nicht wieder vorschlagen
+- **Ideen:** Haushalt, gemeinsame Abstimmung, Familien-Statistik; Funktionen mit KI; Abgleich mit Letterboxd; „Passt zu dir“; Flop-oder-Hit-Spiel; Bestenliste; Soundtrack-Modus; IMDb-Wert je Folge; Bilder von fanart.tv; YouTube-Suche; Firmensitz der Studios; Schwarz-Weiß und Bildformat als Merkmal; lange englische Inhaltsangabe; Kulissen-Video je Folge.
+- **Umbauten:** Reiter selbst auswählen, Fußzeile kürzen, Filterzeile hinter einen Knopf legen, größere Tippflächen, stärkere Kontraste, größere Schrift.
+- **Stil:** Schnee mag er nicht. Saloontüren mag er generell nicht. Keine Belohnungen wie beim Glücksspiel, kein trauriges Haustier, keine Tagesserien, die man verlieren kann.
+- **Geht technisch nicht:** Does the Dog Die.
+
+## Erst bauen, wenn er es ausdrücklich sagt
+- `index.html` aufteilen (229), Unterstützen-Links (Adresse fehlt), Teilen und Kurzbefehle, Geräte-Abgleich, Push-Server, Garten und Keller im Raum (285), BACKLOG 121.
+- Helles Design: ganz hinten.
+- App auf Englisch (Texte mit Platzhaltern), danach Sprachpakete: nur gemerkt.
+
+## So hat er gewählt (bleibt so)
+- **Titel-Fenster:** Knöpfe B ist Standard, A umschaltbar. Reiter-Zeile 3. Schriftzüge findet er sehr cool. Buchreihe im Reiter Inhalt.
+- **Ansichten:** Szenen-Strom A, Filmabend-Rad A, Statistik B, ⓘ A, Nebelkarte B, Historie A, Komödie A, Kompass B. Ensemble-Radar in der alten Fassung. „Kennst du das?“ trägt als „früher gesehen“ ein.
+- **Filmreihe:** Tafel ist Standard, Bergtour umschaltbar. **Lebenswerk:** Häuserzeile, „übel toll“.
+- **Kartenpackungen:** Bild und Schriftzug des Titels vorn, das markanteste Genre bestimmt den Stil. Holo-Look nur bei etwa 25 % der Packungen, die eine Holo-Karte enthalten. Nach dem Öffnen verschwinden sie. Maskottchen-Packung: drei Karten, sehr selten.
+- **Karten ohne Foto:** Plakat ohne Schrift. **Im Raum:** Plakate mit Schrift, damit man jeden Titel erkennt.
+- **Miniserien** mag er sehr, daher das schwarze Stück mit hellem Rand im Genre-Streifen.
+- **Lese-Rückblick:** Bücherstapel. **Vibration:** „normal“, die Stufen passen.
+- **Raum:** Schalter „Alles zeigen“, Schatten der Gelenklampe bleibt, das 3D-Modell bleibt Werkstatt (`tools/raum3d`). Der Mate-Zähler ist perfekt; für den Vorrat kein Textfeld, sondern Knöpfe. Kein Markenname auf der Flasche.
+- **Bedeutung der Zeichen:** Ein Stern heißt für ihn „gemerkt“ oder „Bewertung“. Sterne deshalb nicht als Schmuck vor Zahlen setzen, und wählbare Sterne nicht gefüllt zeigen, solange nichts vergeben ist.
+- **Mehr Information statt Überraschung,** wenn beides gegeneinander steht (Rollen-Karten, 27.12.2026).
+- Lizenz: keine. Werbespruch bleibt.
+
+## Zusammenarbeit
+- Er ist meist am Handy, liest Dateien im Repository nicht und sieht Zwischentexte oft nicht: Wichtiges in die Schlussantwort.
+- Kurze Antworten, gern Stichpunkte. Bei laufender Auswahl nicht vorpreschen.
+- Verbrauch im Blick behalten: Vor teuren Schritten (Gesamttest, Lauf, Video) kurz sagen, dass sie etwas kosten. Bei wenig Rest lieber notieren.
+- Bereits beantwortete Artefakte nicht überschreiben, für jeden Lauf ein neues. Unten den Beta-Stand mit Bildern zeigen.
+- Eine Projektgeschichte gibt es nur im Chat, nie im Repository.
+- Die App nutzt er zurzeit allein, bald auch Freunde zum Testen.
+
+## Videos
+- **Mit echten Titeln und Bildern, keine erfundenen Sachen.** Decks kommen in Videos nicht vor.
+- Reihenfolge: Video zu 4.76, dann das Video für Freunde (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
+- Nie einen echten Schlüssel zeigen. Trailer und Buchcover sind in der Cloud-Umgebung gesperrt: Er müsste sie am Handy aufnehmen oder freigeben, daran erinnern.
+
+## Netz in der Cloud-Umgebung
+- Nicht freigegeben (Stand 27.12.2026): `covers.openlibrary.org`, `archive.org`, `www.youtube-nocookie.com`, `en.wikipedia.org`, `s4.anilist.co`, `is1-ssl.mzstatic.com`, `api.tally.so`, `my.plus.rtl.de`.
+- Open Library war am 26.12.2026 gestört. Das Füllen der Bücherkisten ist deshalb in der App nur mit nachgestellten Antworten getestet.
+
+## Noch offen bei ihm
+- Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
+- Bücherkisten am Handy mit der echten Buchdatenbank ausprobieren.
+- Person öffnen, mehrere Titel auswählen, zurückwischen: Endet die Auswahl und bleibt das Fenster offen?
+- Einladungstext für Freunde (213), Adresse für „Unterstützen“.

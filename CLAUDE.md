@@ -6,7 +6,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Persönliche Web-App (PWA) in **einer Datei**: `index.html` (Vanilla JS, kein Build-Schritt). Daten von TMDB, optional OMDb (IMDb/Rotten Tomatoes) und Wikidata.
 - Live: https://graeywolf.github.io/flexibler-streamingfilter/ (GitHub Pages, Branch `main`, Ordner `/`).
 - Genutzt vor allem als installierte App auf einem Android-Handy im **Hochformat**.
-- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), `ZEIT.md` (Entwicklungszeit zum Weiterzählen), `archiv/` (alte Versionen).
+- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), **`ENTSCHEIDUNGEN.md` (Geschmack, Verworfenes, getroffene Wahl: vor jedem Vorschlag und nach jedem Zusammenfassen lesen)**, `ZEIT.md` (Entwicklungszeit zum Weiterzählen), `archiv/` (alte Versionen).
 
 ## Kommunikation mit dem Besitzer
 - Deutsch, mit „du“, kurz und strukturiert. Fragen immer **am Ende** der Antwort.
@@ -16,7 +16,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
   - An jede Fassung schreiben: Stilname (Clean, Kino, Glanz, Süß), ★ falls von ihm gesternt, und wo sie landen würde (Clean / Verspielt = Standard / Kindermodus / nur zur Auswahl in ⚙). Einen Satz Begründung zur Empfehlung.
   - Die Frage selbst gehört in den Antworttext, nicht nur in die Bildunterschrift.
 - **Zu jeder Live-Version ein Video, ohne dass er danach fragt.** Es zeigt alle sichtbaren Neuerungen dieser Version. Gab es zu früheren Versionen noch keins, nachliefern. Werkzeug: `tools/video.js` mit einer Szenen-Datei `tools/video/vX.Y.js` (nur Demo-Daten). Vor dem Schicken das Kontrollbild ansehen. Videos nicht committen.
-- **An `/compact` erinnern (Wunsch vom 27.12.2026):** Nach jeder Live-Version kurz fragen, ob er jetzt `/compact` eingeben möchte. Ebenso nach einem abgeschlossenen großen Thema oder vor einer langen Pause, aber nie mitten in einer Aufgabe. Vorher alles sichern und Offenes in `BACKLOG.md` oder `FRAGEN.md` eintragen. Zum Wochenstart oder für ein neues großes Thema stattdessen einen neuen Chat vorschlagen. **Warum:** Ein langer Verlauf kostet bei jeder Nachricht mit, besonders nach einer Pause von über einer Stunde.
+- **An `/compact` erinnern (Wunsch vom 27.12.2026):** Nach jeder Live-Version kurz fragen, ob er jetzt `/compact` eingeben möchte. Ebenso nach einem abgeschlossenen großen Thema oder vor einer langen Pause, aber nie mitten in einer Aufgabe. Vorher alles sichern und nachtragen, was nur im Chat steht: Offenes in `BACKLOG.md` oder `FRAGEN.md`, Verworfenes, Geschmack und kleine Wünsche in `ENTSCHEIDUNGEN.md`. Zum Wochenstart oder für ein neues großes Thema stattdessen einen neuen Chat vorschlagen. **Warum:** Ein langer Verlauf kostet bei jeder Nachricht mit, besonders nach einer Pause von über einer Stunde.
 - Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
 
 ## Datenschutz – wichtigste Regel
