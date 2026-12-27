@@ -16,6 +16,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
   - An jede Fassung schreiben: Stilname (Clean, Kino, Glanz, Süß), ★ falls von ihm gesternt, und wo sie landen würde (Clean / Verspielt = Standard / Kindermodus / nur zur Auswahl in ⚙). Einen Satz Begründung zur Empfehlung.
   - Die Frage selbst gehört in den Antworttext, nicht nur in die Bildunterschrift.
 - **Zu jeder Live-Version ein Video, ohne dass er danach fragt.** Es zeigt alle sichtbaren Neuerungen dieser Version. Gab es zu früheren Versionen noch keins, nachliefern. Werkzeug: `tools/video.js` mit einer Szenen-Datei `tools/video/vX.Y.js` (nur Demo-Daten). Vor dem Schicken das Kontrollbild ansehen. Videos nicht committen.
+- **An `/compact` erinnern (Wunsch vom 27.12.2026):** Nach jeder Live-Version kurz fragen, ob er jetzt `/compact` eingeben möchte. Ebenso nach einem abgeschlossenen großen Thema oder vor einer langen Pause, aber nie mitten in einer Aufgabe. Vorher alles sichern und Offenes in `BACKLOG.md` oder `FRAGEN.md` eintragen. Zum Wochenstart oder für ein neues großes Thema stattdessen einen neuen Chat vorschlagen. **Warum:** Ein langer Verlauf kostet bei jeder Nachricht mit, besonders nach einer Pause von über einer Stunde.
 - Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
 
 ## Datenschutz – wichtigste Regel
@@ -84,7 +85,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 2. Entwicklungszeit fortschreiben: neue Zeile in `ZEIT.md` und `DEV_TIME` (Fußzeile). `VERSION`, `WHATSNEW`, `version.json`, `CHANGELOG.md` (neuer Abschnitt `## vX.Y – Titel` oben), `ANLEITUNG.md`, `TODO.md`/`BACKLOG.md` abhaken.
 3. `tools/check.sh` und `tests/run.sh` grün.
 4. Commit auf `main` (Text: `vX.Y: …`), pushen, nach ~1 Minute `version.json` live prüfen.
-5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“).
+5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“). Danach an `/compact` erinnern.
 6. Hat sich das Aussehen geändert: prüfen, ob README-Bilder (`bilder/readme/`), interaktive Anleitung (`anleitung.html`), `ANLEITUNG.md` und Video-Szenen noch passen. Veraltetes in `BACKLOG.md` eintragen und dem Besitzer sagen.
 
 ## Autonomer Lauf („Lange Schicht“)
