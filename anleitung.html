@@ -46,7 +46,7 @@
 <main id="start">
   <h1>Was möchtest du machen?</h1>
   <p>Such dir etwas aus. Du bedienst dabei die echte App mit Beispieldaten. Deine eigenen Daten bleiben unberührt.</p>
-  <details id="neu"><summary><span>🔑</span><b>Ich fange gerade an</b><small>Schlüssel holen, Dienste anhaken, aufs Handy legen</small></summary>
+  <details id="neu"><summary><span>🔑</span><b>Ich fange gerade an</b><small>Aufs Handy legen, Schlüssel holen, Dienste anhaken</small></summary>
     <div id="nP"></div><div id="nB" aria-live="polite"></div><div class="knoepfe"><button id="nZ">Zurück</button><button id="nW" class="voll">Weiter</button></div>
   </details>
   <div id="faelle"></div>
@@ -110,12 +110,13 @@ const FAELLE = [
 ];
 // 🔑 Einstieg: Schritt für Schritt bis zur eigenen App. Die Übung arbeitet mit einem erfundenen Schlüssel und speichert nichts
 const NEU = [
+  ["Zuerst: aufs Handy legen", `<p>Öffne die App im Browser und lege sie auf den Startbildschirm:</p><p><b>Android:</b> im Browser-Menü ⋮ „App installieren“ oder „Zum Startbildschirm hinzufügen“<br><b>iPhone:</b> in Safari Teilen → „Zum Home-Bildschirm“</p><a class="gross" href="./" target="_blank" rel="noopener">App im Browser öffnen ↗</a><p>Danach die App <b>vom Startbildschirm</b> öffnen und alles dort eintragen. Auf dem iPhone ist das wichtig: Sie hat dort einen eigenen Speicher, ein Schlüssel aus Safari würde fehlen.</p><p>Am Computer kannst du diesen Schritt überspringen.</p>`],
   ["Wozu brauche ich einen Schlüssel?", `<div class="weg"><span><b>📱</b>App fragt</span><i>🔑 →</i><span><b>🎬</b>TMDB prüft</span><i>→</i><span><b>🍿</b>Filme kommen</span></div><p>Die App selbst enthält keine Filme. Titel, Bilder und wo etwas läuft, holt sie jedes Mal frisch bei der Film-Datenbank TMDB.</p><p>Dabei zeigt sie deinen Schlüssel vor, wie einen <b>Bibliotheksausweis</b>. Ohne ihn gibt TMDB nichts heraus.</p>`],
   ["Warum bekomme ich keinen fertigen?", `<p>TMDB gibt jeden Schlüssel an <b>eine Person</b>, man darf ihn nicht weiterreichen. Hinter der App steht auch keine Firma mit eigenem Server: Ein gemeinsamer Schlüssel wäre für alle sichtbar und könnte jederzeit gesperrt werden. Dann ginge die App bei niemandem mehr.</p><p>Deshalb holt sich jeder einmal seinen eigenen. Er kostet nichts, bleibt in deinem Browser und geht nur an TMDB.</p>`],
   ["Konto bei TMDB anlegen", `<p>Name, Passwort, E-Mail. TMDB schickt dir eine Mail, dort den Link antippen. Danach kommst du hierher zurück.</p><a class="gross" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">TMDB-Konto anlegen ↗</a>`],
   ["Schlüssel beantragen", `<p>Eingeloggt diese Seite öffnen und den Zweck <b>„persönlich“</b> wählen. Fragt TMDB nach der App, reicht „Mein Streamingfilter, nur für mich“.</p><a class="gross" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Schlüssel beantragen ↗</a><p>Klemmt die Seite am Handy: im Browser-Menü „Desktopwebsite“ einschalten oder kurz an den Computer gehen.</p>`],
   ["Kopieren und einfügen", `<p>Probier es hier einmal aus, mit einem erfundenen Schlüssel:</p><div class="ueb"><small>So steht es bei TMDB</small><button data-ue="1" class="puls">a1b2c3d4e5f6… antippen zum Kopieren</button><small>So sieht es in der App aus, unter ⚙ → 🔑</small><button data-ue="2">Schlüssel hier einfügen</button><button data-ue="3">Prüfen &amp; übernehmen</button></div><p id="uT">Bei TMDB stehen zwei, ein kurzer und ein sehr langer. Beide gehen.</p>`],
-  ["Dienste anhaken und aufs Handy legen", `<p>Hake in der App an, was du hast, zum Beispiel Netflix. Dann ist sie fertig.</p><p><b>Android:</b> im Chrome-Menü ⋮ „App installieren“<br><b>iPhone:</b> in Safari Teilen → „Zum Home-Bildschirm“. Mach das am besten zuerst und trag den Schlüssel dann in der App vom Home-Bildschirm ein, denn sie hat einen eigenen Speicher.</p><a class="gross" href="./">App öffnen und loslegen</a>`],
+  ["Dienste anhaken", `<p>Hake in der App an, was du hast, zum Beispiel Netflix. Dann ist sie fertig.</p><p>Liegt sie schon auf deinem Handy? Dann öffne sie <b>vom Startbildschirm</b>, nicht hier im Browser.</p><a class="gross" href="./">Am Computer: App hier öffnen</a>`],
 ];
 let nS = 0, uS = 0;
 function neuMal() {
@@ -126,7 +127,7 @@ $("#nB").addEventListener("click", e => {
   const b = e.target.closest("[data-ue]"); if (!b || +b.dataset.ue !== uS + 1) return; uS++; b.classList.remove("puls"); b.classList.add("ok"); $(`[data-ue="${uS + 1}"]`)?.classList.add("puls");
   if (uS === 1) b.textContent = "✓ kopiert"; if (uS === 2) b.textContent = "a1b2c3d4e5f6…"; if (uS === 3) b.textContent = "✓ Schlüssel passt"; $("#uT").textContent = ["Jetzt in der App ins Feld tippen und einfügen.", "Und bestätigen.", "Genau so geht es mit deinem echten Schlüssel. Den gibst du nur in der App ein, nie woanders."][uS - 1];
 });
-neuMal(); if (location.hash === "#schluessel") $("#neu").open = true;
+neuMal(); if (location.hash === "#schluessel") { $("#neu").open = true; nS = 1; neuMal(); }
 let fall = null, nr = 0, uhr = 0, ring = null;
 $("#faelle").innerHTML = FAELLE.map((f, i) => `<button class="fall" data-f="${i}"><span>${f.ic}</span><b>${esc(f.t)}</b><small>${esc(f.u)}</small></button>`).join("");
 const laden = () => new Promise((ja, nein) => {

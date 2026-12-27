@@ -7,17 +7,18 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 
 ## 1. Einrichten (ca. 5 Minuten)
 
-1. **App öffnen:** [graeywolf.github.io/flexibler-streamingfilter](https://graeywolf.github.io/flexibler-streamingfilter/)
-   - **Android (Chrome):** Menü ⋮ → „App installieren“ / „Zum Startbildschirm hinzufügen“
+1. **App öffnen und zuerst aufs Handy legen:** [graeywolf.github.io/flexibler-streamingfilter](https://graeywolf.github.io/flexibler-streamingfilter/)
+   - **Android (im Browser):** Menü ⋮ → „App installieren“ / „Zum Startbildschirm hinzufügen“
    - **iPhone/iPad (Safari):** Teilen-Symbol □↑ → „Zum Home-Bildschirm“
    - **PC (Chrome/Edge):** Installieren-Symbol in der Adressleiste
+   - Danach die App **vom Startbildschirm** öffnen und alles dort eintragen. Auf dem iPhone ist das wichtig: Sie hat dort einen eigenen Speicher, ein Schlüssel aus Safari würde fehlen.
    - Alternativ: `index.html` herunterladen und lokal im Browser öffnen.
 2. **TMDB-Schlüssel holen** (kostenlos, [wozu eigentlich?](#wozu-brauche-ich-einen-schlüssel)):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
    - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Prüfen & übernehmen**.
 3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“, jeder Haken gilt sofort) → **Fertig, los geht’s**.
-   Danach kommt der Hinweis „Letzter Schritt: als App installieren“. Wer ein anderes App-Symbol möchte (Dunkel, Gelb, Weiß), wählt es **vorher** unter ⚙ → „🎨 Farbe & App-Symbol“.
+   Wer noch im Browser ist, bekommt danach den Hinweis „Letzter Schritt: als App installieren“. Wer ein anderes App-Symbol möchte (Dunkel, Gelb, Weiß), wählt es **vor dem Installieren** unter ⚙ → „🎨 Farbe & App-Symbol“.
 4. Optional: einen **OMDb-Schlüssel** für IMDb, Rotten Tomatoes und Auszeichnungen ([omdbapi.com](https://www.omdbapi.com/apikey.aspx), „FREE“).
 
 > Prime-Abo = „Amazon Prime Video“. „Amazon Video“ ist nur der Leih- und Kauf-Shop.
