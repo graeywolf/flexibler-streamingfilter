@@ -25,6 +25,7 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - **Bedeutung der Zeichen:** Ein Stern heißt für ihn „gemerkt“ oder „Bewertung“. Sterne deshalb nicht als Schmuck vor Zahlen setzen, und wählbare Sterne nicht gefüllt zeigen, solange nichts vergeben ist.
 - **Mehr Information statt Überraschung,** wenn beides gegeneinander steht (Rollen-Karten, 27.12.2026).
 - **Lizenz:** Das Repository bekommt keine, Code und Texte sind also nicht zur Weiterverwendung freigegeben. **Werbespruch:** Der Slogan eines Films im Titel-Fenster bleibt.
+- **Bildstile für Karten (27.12.2026):** mag Street Style, Optische Welle, Systematisches Raster, Farbfeld, Holzschnitt, Botanische Skulptur, Sanfte Fabel, Mid-Century. Nicht: Punk-Comic, Aura.
 
 ## Zusammenarbeit
 - Er ist meist am Handy, liest Dateien im Repository nicht und sieht Zwischentexte oft nicht: Wichtiges in die Schlussantwort.
