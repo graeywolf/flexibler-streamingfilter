@@ -403,6 +403,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **P30 Serien-Genres:** „Action & Adventure“ bleibt englisch. Nicht bauen.
 - **P20, P22:** nicht gewählt. Zu P22 seine Idee: ein eigener Bereich „Angefangene“ bei Gesehen.
 - **344 Vibration je Bedeutung abschalten:** direkt dort, wo man die Muster ausprobiert. Seine drei Stufen findet er gut.
+- **345 Fehler: FSK wirkt nicht bei „Nur gesehene“** (von ihm gefunden, 27.12.2026). Der lokale Filter prüft FSK nicht (`numOk`), auch in der Suche nachsehen. „≥ 18“ ohne „Nur gesehene“ geht (bei TMDB nachgeprüft: From = 18, Lost = 18 und 16).
+- **346 Kartenrückseite, „Rollen-Karten“:** Knopf „mehr“ neben „1 von 8 gesammelt“, klappt die fehlenden Karten auf: Rolle und Titel, ein Tipp öffnet den Titel (merken, wo läuft es). Der Name der Person steht schon oben. Daten sind da (`cardMissing`).
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ## Prüfrunde Lauf 5 (27.12.2026): Funde
