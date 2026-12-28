@@ -405,9 +405,9 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
   - **Idee des Besitzers:** ein Mathebuch (kein ganzer Mathebereich) im Raum. Es zeigt schön dargestellte Formeln, man tippt eine an, sieht das Bild und verändert es unten mit etwa zwei Reglern. Es geht ums Staunen, nicht ums Lernen. Bei manchen ein Endlos-Zoom aus der eingestellten oder einer Standard-Ansicht, für eine gewisse Zeit.
   - **Favoriten, in dieser Reihenfolge:** Mandelbrot (absoluter Favorit), Multiplikationskreise, Newton, Julia, Fibonacci-Spirale und Goldener Winkel, Penrose, Spirographen, Lissajous, Sierpinski. Weitere Möglichkeiten: Koch-Schneeflocke, Drachenkurve, Voronoi, Bifurkation, Burning Ship.
   - **Schritt 1 (gebaut am 28.12.2026, in der Beta):** Buch im Raum, Fenster mit Auswahl, zwei bis drei Regler, Farbpaletten. Multiplikationskreise, Spirograph, Goldener Winkel (Canvas 2D).
-  - **Schritt 2 (gebaut am 28.12.2026, in der Beta, wartet auf seine Rückmeldung):** Mandelbrot und Julia mit Reglern (WebGL, Ersatzweg ohne WebGL).
+  - **Schritt 2 (gebaut am 28.12.2026, live in 4.78):** Mandelbrot und Julia mit Reglern (WebGL, Ersatzweg ohne WebGL).
   - **Seine Rückmeldung zu Schritt 1 (28.12.2026, gebaut):** Vibration abschaltbar, Tempo in drei Stufen, − und + beim Halten, besondere Muster durchschalten, Erklärung zur Formel und zu den Mustern.
-  - **Schritt 3 (gebaut am 28.12.2026, wartet auf seine Rückmeldung):** Endlos-Zoom als Schleife: auf eine kleine Mandelbrot-Kopie zufahren und dort unauffällig wieder von vorn beginnen. Die Rechnung aus Schritt 2 reicht bis 10¹²-fach, der Weg nach innen kann also lang sein.
+  - **Schritt 3 (gebaut am 28.12.2026, live in 4.78):** Endlos-Zoom als Schleife: auf eine kleine Mandelbrot-Kopie zufahren und dort unauffällig wieder von vorn beginnen. Die Rechnung aus Schritt 2 reicht bis 10¹²-fach, der Weg nach innen kann also lang sein.
   - **Hinweise beim Öffnen (sein Wunsch vom 28.12.2026, gebaut):** Zoomen mit zwei Fingern wird vorgemacht, dazu „Antippen: Bild ganz groß“. Ein eigener Vollbild-Knopf mit Drehen ist nicht nötig, das Antippen genügt ihm.
   - **Technik:** alles berechnet, keine Bilddateien, keine Bibliothek. Eigene Datei, die erst beim Öffnen lädt (auch offline und in der Beta bedenken), Ziel 20 bis 40 KB. Berechnung, Darstellung und Farben trennen.
   - **Akku:** in Bewegung gröber rechnen, im Stillstand scharf, Zoom nach etwa einer Minute anhalten, bei verdecktem Fenster steht alles still, „Bewegung reduzieren“ beachten.
@@ -430,7 +430,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, freigegeben, nur Beta; 1 bis 5 sind Pflicht)
-**Stand 28.12.: live in 4.77. 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 ist in der Beta (4.78). Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
+**Stand 28.12. abends: 4.78 ist live (Mathebuch Schritt 1 bis 3, P29). Davor live in 4.77: 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 live in 4.78. Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
 
 1. **Sammelkarten:** 350, 349, 352 mit 346.
 2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
@@ -487,7 +487,7 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 | P26 | F S | Abo-Check nennt den gewählten Dienst nicht, Plakate grau | gewählten zuerst, Farbe |
 | P27 | F S | Kino: „seit 2006“ bei Wiederaufführungen | „wieder im Kino“ |
 | P28 | F S | 360 Pixel: Texte laufen in Bilder oder brechen im Wort | Platz anpassen |
-| P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel → **in Beta (4.78)**, ein Schalter gilt für die ganze App |
+| P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel → **live (4.78)**, ein Schalter gilt für die ganze App |
 | P30 | F S | Serien-Genres englisch, Statistik widerspricht sich bei Fantasy | deutsch und zusammengefasst |
 | P31 | G S–M | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
 | P32 | G M | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |
