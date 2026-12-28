@@ -6,7 +6,7 @@ const { start, fresh, check, finish } = require('./lib');
     await p.evaluate(() => {
       const mk = (id, l) => { watch[keyOf('movie', id)] = { type: 'movie', id, title: 'W' + id, year: '2000', added: Date.now(), lists: l }; };
       lists.push({ id: 'lx', name: 'Gruselig' }); [11, 12, 13].forEach(id => mk(id, ['lx'])); [14, 15, 16, 17].forEach(id => mk(id, []));
-      state.opts.wheel = { type: 'all', mine: false, n: 8 }; saveOpts();
+      state.opts.showAll = true; state.opts.wheel = { type: "all", n: 8 }; saveOpts();
     });
     await p.evaluate(() => openWheel()); await p.waitForTimeout(2500);
     check('Rad: Listen-Auswahl da', await p.evaluate(() => !!$('#whList')));

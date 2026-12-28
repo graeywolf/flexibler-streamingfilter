@@ -430,7 +430,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, freigegeben, nur Beta; 1 bis 5 sind Pflicht)
-**Stand 28.12.: live in 4.77. 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. Offen: P29 (Schalter „nur meine Dienste“ überall gleich, mittelgroß). Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
+**Stand 28.12.: live in 4.77. 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 ist in der Beta (4.78). Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
 
 1. **Sammelkarten:** 350, 349, 352 mit 346.
 2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
@@ -487,7 +487,7 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 | P26 | F S | Abo-Check nennt den gewählten Dienst nicht, Plakate grau | gewählten zuerst, Farbe |
 | P27 | F S | Kino: „seit 2006“ bei Wiederaufführungen | „wieder im Kino“ |
 | P28 | F S | 360 Pixel: Texte laufen in Bilder oder brechen im Wort | Platz anpassen |
-| P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel |
+| P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel → **in Beta (4.78)**, ein Schalter gilt für die ganze App |
 | P30 | F S | Serien-Genres englisch, Statistik widerspricht sich bei Fantasy | deutsch und zusammengefasst |
 | P31 | G S–M | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
 | P32 | G M | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |

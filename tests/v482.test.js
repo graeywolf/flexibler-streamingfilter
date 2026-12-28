@@ -8,10 +8,10 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
     await p.setViewportSize({ width: b, height: b === 360 ? 740 : 838 });
     // Rad
     for (const n of [6, 8, 12]) {
-      await ev(n => { state.opts.wheel = { mine: false, n }; openWheel(); }, n); await wart(n => $$('#whSvg .wfeld').length === n, n); await w(300);
+      await ev(n => { state.opts.showAll = true; state.opts.wheel = { n }; openWheel(); }, n); await wart(n => $$('#whSvg .wfeld').length === n, n); await w(300);
       check(`${b}: Rad mit ${n} Feldern, nichts ragt heraus`, await ev(() => $('#wheelDlg .dlg').scrollWidth <= $('#wheelDlg .dlg').clientWidth && [...$$('#whSvg text')].every(t => { const rx = Math.abs(+t.getAttribute('transform').match(/translate\((\S+)/)[1]); return rx < 60 && rx - t.getBBox().width > 16.5; })), await ev(() => [...$$('#whSvg text')].map(t => Math.round(t.getBBox().width)).join()));
     }
-    check(`${b}: Rad ohne Emojis`, await ev(e => !new RegExp(e, 'u').test($('#wheelDlg').textContent), EMO)); await shot('rad-' + b);
+    check(`${b}: Rad ohne Emojis`, await ev(e => !new RegExp(e, 'u').test($('#wheelDlg').textContent.replace('🌐', '')), EMO)); await shot('rad-' + b);
     await ev(() => { state.opts.wheel.n = 8; wheelShuffle(); }); await w(300); await ev(() => wheelSpin()); await w(300); check(`${b}: am Anfang leuchtet nichts`, await ev(() => !$('.wfeld.an') && wheel.spinning));
     await wart(() => wheel.res, null, 9000); await w(600);
     check(`${b}: genau das Siegerfeld leuchtet, unter dem Zeiger`, await ev(() => { const a = $$('.wfeld.an'), n = wheel.items.length, g = (((-wheel.rot) % 360) + 360) % 360; return a.length === 1 && wheel.items[+a[0].dataset.i] === wheel.res && Math.floor(g / (360 / n)) === +a[0].dataset.i && $('.wheelbox').matches('.fertig') && getComputedStyle($('.wfeld:not(.an)')).opacity < .5; })); await shot('rad-sieger-' + b);
@@ -27,7 +27,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   // Szenen-Strom, einzeln
   const halt = async (x, y, ms = 520) => { await p.mouse.move(x, y); await p.mouse.down(); await w(ms); await p.mouse.up(); await w(250); };
   for (const b of [360, 412]) {
-    await p.setViewportSize({ width: b, height: b === 360 ? 740 : 838 }); await ev(() => { state.opts.strmFly = false; state.opts.strmAll = true; openStrm(); }); await wart(() => $('#strmBox img.in')); await w(600);
+    await p.setViewportSize({ width: b, height: b === 360 ? 740 : 838 }); await ev(() => { state.opts.strmFly = false; state.opts.showAll = true; openStrm(); }); await wart(() => $('#strmBox img.in')); await w(600);
     const L = () => ev(() => $$('.stbtn button').map(x => x.textContent.trim()).join('|'));
     check(`${b}: Leiste: Merken, Titel zeigen, Gesehen?`, await L() === 'Merken|Titel zeigen|Gesehen?', await L());
     check(`${b}: Leiste unten, eine Zeile, groß genug, überlappt nichts`, await ev(() => { const r = $$('.stbtn button').map(x => x.getBoundingClientRect()), f = $('#strmFull').getBoundingClientRect(), a = $('#strmBare').getBoundingClientRect(); return r.every(x => x.height >= 50 && x.width >= 72 && x.bottom <= innerHeight && x.top > innerHeight - 90) && r[0].left >= f.right && r[2].right <= a.left && $$('.stbtn small').every(s => s.scrollWidth <= s.clientWidth + 1); }));

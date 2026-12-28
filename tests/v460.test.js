@@ -8,7 +8,7 @@ const { start, check, finish, OUT } = require('./lib');
   const zu = async () => { await ev(() => openDialogs().forEach(d => d.close())); await w(700); };
 
   // Alchemie
-  await ev(() => { state.opts.alchAnim = false; state.opts.alchAll = true; AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
+  await ev(() => { state.opts.alchAnim = false; state.opts.showAll = true; AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
   await warte(() => document.querySelector('#alOut .alres')); await p.click('[data-al="wahl"]');
   await warte(() => /passt/.test($('#alSt')?.textContent || ''), null, 90000);
   const z = await ev(() => { const l = [...document.querySelectorAll('.alcol:last-child [data-mk]')].map(b => ({ k: b.dataset.mk, n: +b.querySelector('small').textContent })).filter(x => x.n > 0 && x.n < 6).sort((a, b) => a.n - b.n)[0]; return l; });

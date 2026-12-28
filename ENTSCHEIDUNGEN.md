@@ -56,6 +56,9 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - Kein Vollbild-Knopf, keine Leiste, kein automatisches Drehen: Antippen macht das Bild groß, das genügt. Er hatte es nur übersehen, deshalb steht es jetzt beim Öffnen dabei. **Merke:** Gesten kurz zeigen, sonst findet sie niemand.
 - Kein Zeitstrahl für besondere Zahlen. Pfeile und „Mehr dazu“ genügen. Er möchte dort lesen, warum bestimmte Zahlen besondere Muster geben.
 
+## 🌐 Alle
+- Überall derselbe Schalter mit rollender Weltkugel, an heißt alles. Einmal umgelegt, gilt er in der ganzen App (28.12.2026). Bei wenig Platz kleiner, aber nichts darf dadurch verrutschen. Neue Stellen immer mit `weltTog()` und `nurMeine()`, nie mit eigener Einstellung.
+
 ## Noch offen bei ihm
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
 - Bücherkisten am Handy mit der echten Buchdatenbank ausprobieren.

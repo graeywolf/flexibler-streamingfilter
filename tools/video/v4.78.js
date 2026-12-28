@@ -16,5 +16,12 @@ module.exports = {
     await step('kreise', async (cut, ende) => { await ev(() => mbAuf()); await p.waitForSelector('.mbform'); await cap('Multiplikationskreise: tausend Muster'); cut(); await w(300); await tap('[data-mb="kreise"]'); await fertig(); await w(500); await zieh('k', 160, 4200); await w(700); await tap('[data-mbp="ozean"]'); await zieh('k', 570, 2600); await w(1200); ende(); });
     await step('spiro', async (cut, ende) => { await ev(() => mbAuf()); await p.waitForSelector('.mbform'); await w(400); await cap('Spirograph: Das Rad rollt, der Stift malt'); cut(); await tap('[data-mb=\"spiro\"]'); await fertig(); await w(900); await zieh('d', 250, 1600); await zieh('r', 640, 1800); await w(900); ende(); });
     await step('gold', async (cut, ende) => { await ev(() => mbAuf()); await p.waitForSelector('.mbform'); await w(400); await cap('Goldener Winkel: winzig verdreht, alles anders'); cut(); await tap('[data-mb=\"gold\"]'); await fertig(); await w(800); await zieh('w', 640, 2600); await w(500); await zieh('w', 500, 1500); await zieh('a', 750, 900); await w(1500); ende(); });
+    await step('welt', async (cut, ende) => {   // ein Schalter für alles
+      await zu(); await ev(() => { state.opts.showAll = false; state.opts.weltTipp = false; state.view = 'discover'; saveOpts(); renderNav(); loadView(true); scrollTo(0, 0); }); await p.waitForSelector('#grid .card'); await w(1800);
+      await cap('🌐 Alle: überall derselbe Schalter'); cut(); await w(900); await tap('label:has(#optAll)'); await w(2600); await tap('label:has(#optAll)'); await w(1800);
+      await ev(() => openPerson(6384)); await da(() => personState?.infos && document.querySelector('#credBody [data-welt]')); await ev(() => $('#credBody .ptit').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(1300);
+      await cap('Einmal umgelegt, gilt er in der ganzen App'); await w(700); await tap('#credBody label:has([data-welt])'); await w(2600); await zu(); await w(1200);
+      await ev(() => openDuel()); await w(1600); await ev(() => $('#duelDlg').close()); await ev(() => openWheel()); await da(() => document.querySelector('#wheelBody [data-welt]')); await w(1700); await ev(() => $('#wheelDlg').close()); await ev(() => openNight()); await w(1700); ende(); await zu();
+    });
   },
 };

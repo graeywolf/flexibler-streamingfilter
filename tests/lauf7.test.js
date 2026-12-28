@@ -9,7 +9,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     await p.evaluate(async () => {
       lists = [{ id: 'l1', name: 'Wochenende' }]; store.set('su_lists', lists);
       for (const [t, i, l] of [['movie', 129], ['movie', 128], ['movie', 372058], ['movie', 4935], ['movie', 694, 1], ['movie', 348, 1], ['movie', 539, 1], ['movie', 27205], ['movie', 155], ['movie', 680], ['movie', 13], ['tv', 1429]]) { const r = await tmdb(`/${t}/${i}`, { language: LANG }); watch[t + ':' + i] = { ...record(norm(r, t)), added: 1, ...(l ? { lists: ['l1'] } : {}) }; }
-      saveWatch(); state.opts.duelMine = false; saveOpts(); openDuel();
+      saveWatch(); state.opts.showAll = true; saveOpts(); openDuel();
     });
     await p.waitForSelector('[data-dg="🎌 Anime"]', { timeout: 40000 }); await p.waitForTimeout(400); await shot('l7-duell');
     const info = () => p.evaluate(() => document.querySelector('#duelInfo').textContent);

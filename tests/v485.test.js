@@ -26,7 +26,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   await p.click('[data-fe="open"][data-id="a"]'); await w(500); await p.locator('#feelBody [data-fe="rm"]').first().click(); await w(250); await ev(() => document.querySelector('[data-fe="list"]').click()); await w(250); await p.click('#toast'); await w(300);
   check('↶ auf der Startseite zählt sofort richtig', await ev(() => /3 Titel/.test(document.querySelector('[data-id="a"]').textContent))); await zu();
   // 4 Rad
-  await ev(async () => { for (const id of [157336, 27205, 13, 129, 680, 155, 496243, 414906, 346698]) { const r = norm(await tmdb('/movie/' + id, { language: LANG }), 'movie'); watch['movie:' + id] = { ...record(r), added: Date.now() }; } saveWatch(); state.opts.fx_confetti = false; state.opts.wheel = { mine: false, n: 8 }; openWheel(); });
+  await ev(async () => { for (const id of [157336, 27205, 13, 129, 680, 155, 496243, 414906, 346698]) { const r = norm(await tmdb('/movie/' + id, { language: LANG }), 'movie'); watch['movie:' + id] = { ...record(r), added: Date.now() }; } saveWatch(); state.opts.fx_confetti = false; state.opts.showAll = true; state.opts.wheel = { n: 8 }; openWheel(); });
   await p.waitForFunction(() => document.querySelectorAll('#whSvg .wfeld').length === 8); await ev(() => wheelSpin()); await w(400); await p.click('#wheelBody [data-wn="6"]').catch(() => ev(() => { state.opts.wheel.n = 6; wheelShuffle(); })); await w(200);
   check('Felder während der Drehung geändert: Drehen geht wieder', await ev(() => { if (wheel.spinning) return false; wheelSpin(); return wheel.spinning && document.querySelectorAll('.wfeld').length === 6; }));
   await w(300); await zu(); await w(300); check('Rad geschlossen: Bildschleife hört auf', await ev(async () => { let n = 0; const o = getComputedStyle; window.getComputedStyle = (...a) => { if (a[0].id === 'whSvg') n++; return o(...a); }; await new Promise(r => setTimeout(r, 400)); window.getComputedStyle = o; return n === 0 && !wheel.spinning; }));
@@ -42,7 +42,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   // 10 Dein Weg
   const W = await ev(() => { openFog(); return trailInfo({ d: 'fogDlg' }); }); check('Dein Weg: Nebelkarte mit gezeichnetem Zeichen, ohne ⓘ', W.n === 'Nebelkarte' && /^<svg/.test(W.i), JSON.stringify(W).slice(0, 90)); await zu();
   // Szenen-Strom: Ein Bild, das sich beim Laden zurechtrückt, bricht das Halten nicht ab
-  await ev(() => { state.opts.strmFly = false; state.opts.strmAll = true; openStrm(); }); await p.waitForFunction(() => $('#strmBox img.in')); await w(900); await p.mouse.move(180, 300); await p.mouse.down(); await w(120); await ev(() => [...document.querySelectorAll('#strmBox section, #strmBox section *')].forEach(x => x.dispatchEvent(new Event('scroll')))); await w(420); await p.mouse.up(); await w(200);
+  await ev(() => { state.opts.strmFly = false; state.opts.showAll = true; openStrm(); }); await p.waitForFunction(() => $('#strmBox img.in')); await w(900); await p.mouse.move(180, 300); await p.mouse.down(); await w(120); await ev(() => [...document.querySelectorAll('#strmBox section, #strmBox section *')].forEach(x => x.dispatchEvent(new Event('scroll')))); await w(420); await p.mouse.up(); await w(200);
   check('Halten im Szenen-Strom übersteht nachladende Bilder', await ev(() => !!$('.stt.on'))); await zu();
   check('Ältere Sicherung zählt neue Polaroids mit', await ev(() => newerThan(Date.now() - 6e5).p === 4));
   await browser.close(); finish(errors);

@@ -11,6 +11,6 @@ module.exports = {
       await ev(() => $('#secKey').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(800); await p.fill('#keyInput', 'eyJ.proxy-injected'); await cap('Prüfen & übernehmen'); await w(700); await p.click('#keySave'); await p.waitForFunction(() => !!getKey()); await cap('Alles Rote ist weg'); await w(1600);
       await ev(() => { localStorage.su_setupdone = '1'; $('#settings').close(); }); await w(2600);
     });
-    await step('kugel', async cut => { await ev(() => { openDetail('movie', 27205); }); await p.waitForSelector('[data-act="recs"]'); await w(800); await p.click('[data-act="recs"]'); await p.waitForSelector('[data-recall]'); await w(500); await ev(() => $('[data-recall]').scrollIntoView({ block: 'center' })); await cap('Blaue Weltkugel rollt'); cut(); await w(700); for (let i = 0; i < 2; i++) { await p.click('[data-recall]'); await w(1800); } });
+    await step('kugel', async cut => { await ev(() => { openDetail('movie', 27205); }); await p.waitForSelector('[data-act="recs"]'); await w(800); await p.click('[data-act="recs"]'); await p.waitForSelector('#recBox [data-welt]'); await w(500); await ev(() => $('#recBox [data-welt]').scrollIntoView({ block: 'center' })); await cap('Blaue Weltkugel rollt'); cut(); await w(700); for (let i = 0; i < 2; i++) { await p.click('#recBox [data-welt]'); await w(1800); } });
   },
 };
