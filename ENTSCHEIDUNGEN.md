@@ -33,6 +33,9 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 ## Zusammenarbeit
 - Er ist meist am Handy, liest Dateien im Repository nicht und sieht Zwischentexte oft nicht: Wichtiges in die Schlussantwort.
 - Kurze Antworten, gern Stichpunkte. Bei laufender Auswahl nicht vorpreschen.
+- **Größere Themen erkundet er zuerst in einem anderen Chat** und bringt eine kurze Zusammenfassung mit (28.12.2026). Darin sind die Favoriten und das Nicht-Gewünschte wichtig, technische Vorschläge sind nur Anregung. Bilder entstehen im Bildgenerator, Code, 3D und Mathematisches hier.
+- **Vor dem Live-Stellen noch einmal nachfragen,** auch wenn schon alles besprochen ist (28.12.2026).
+- **Verschoben (28.12.2026):** Hai-Bilder (357) und privates Repository (347), bis er sich meldet.
 - Verbrauch im Blick behalten: Vor teuren Schritten (Gesamttest, Lauf, Video) kurz sagen, dass sie etwas kosten. Bei wenig Rest lieber notieren.
 - Bereits beantwortete Artefakte nicht überschreiben, für jeden Lauf ein neues. Unten den Beta-Stand mit Bildern zeigen.
 - Eine Projektgeschichte gibt es nur im Chat, nie im Repository.

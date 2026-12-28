@@ -11,3 +11,4 @@
 | 26.12.2026, ca. 19:00 Uhr | **ca. 91 Std.** (geschätzt, 87 bis 96) | bis v4.74 live |
 | 26.12.2026, ca. 21:40 Uhr | **ca. 94 Std.** (geschätzt, 90 bis 99) | bis v4.75 |
 | 27.12.2026, ca. 1:35 Uhr | **ca. 98 Std.** (geschätzt, 94 bis 103) | bis v4.76 live |
+| 28.12.2026, ca. 12:30 Uhr | **ca. 108 Std.** (geschätzt, 103 bis 114) | bis v4.77 live |

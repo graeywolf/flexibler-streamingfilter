@@ -401,7 +401,14 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **P31 Emojis in Knöpfen:** gebaut (28.12.2026): „Angefangen“, „Geschautes zeigen“, „In Handy-Kalender“. Optimierer 🧮 und Spiele 🎮 behalten ihr Emoji.
 - **P32 Personen-Fenster:** gebaut (28.12.2026), Kacheln aus Entwurf A mit der Filterzeile aus Entwurf B.
 - **P38 Vibration, alle Muster wie ein Tick:** erledigt (28.12.2026). Bei „kräftig“ sind die Muster am Handy deutlich zu unterscheiden, die Muster bleiben unverändert. Antippen zum Fühlen bleibt auch live. Die Motor-Probe ist wieder entfernt.
-- **P37 Mathebuch im Raum (Idee, 28.12.2026, erst wenn Zeit ist):** Ein Buch im Raum öffnet „schöne Mathematik“ zum Staunen: Bild antippen, mit zwei bis drei Reglern verändern, alles im Browser berechnet, keine Bilddateien, keine Bibliothek. Favoriten: Mandelbrot (mit Endlos-Zoom), Multiplikationskreise, Newton, Julia, Fibonacci/Goldener Winkel, Penrose, Spirographen, Lissajous, Sierpinski. Vorschlag für den Anfang: Multiplikationskreise, Spirograph, Goldener Winkel (Canvas 2D), dazu Mandelbrot und Julia (WebGL). Eigene Datei, die erst beim Öffnen lädt. Zoom läuft als Schleife bis zur Genauigkeitsgrenze, dann blendet er über; bei verdecktem Fenster steht alles still.
+- **P37 Mathebuch im Raum (freigegeben am 28.12.2026, als Nächstes nach 4.77, in drei Schritten bauen und nach jedem Schritt zeigen):**
+  - **Idee des Besitzers:** ein Mathebuch (kein ganzer Mathebereich) im Raum. Es zeigt schön dargestellte Formeln, man tippt eine an, sieht das Bild und verändert es unten mit etwa zwei Reglern. Es geht ums Staunen, nicht ums Lernen. Bei manchen ein Endlos-Zoom aus der eingestellten oder einer Standard-Ansicht, für eine gewisse Zeit.
+  - **Favoriten, in dieser Reihenfolge:** Mandelbrot (absoluter Favorit), Multiplikationskreise, Newton, Julia, Fibonacci-Spirale und Goldener Winkel, Penrose, Spirographen, Lissajous, Sierpinski. Weitere Möglichkeiten: Koch-Schneeflocke, Drachenkurve, Voronoi, Bifurkation, Burning Ship.
+  - **Schritt 1:** Buch im Raum, Fenster mit Auswahl, zwei bis drei Regler, Farbpaletten. Multiplikationskreise, Spirograph, Goldener Winkel (Canvas 2D).
+  - **Schritt 2:** Mandelbrot und Julia mit Reglern (WebGL, Ersatzweg ohne WebGL).
+  - **Schritt 3:** Endlos-Zoom als Schleife: auf eine kleine Mandelbrot-Kopie zufahren und dort unauffällig wieder von vorn beginnen. Einfache Genauigkeit reicht etwa bis 10.000- bis 100.000-fach.
+  - **Technik:** alles berechnet, keine Bilddateien, keine Bibliothek. Eigene Datei, die erst beim Öffnen lädt (auch offline und in der Beta bedenken), Ziel 20 bis 40 KB. Berechnung, Darstellung und Farben trennen.
+  - **Akku:** in Bewegung gröber rechnen, im Stillstand scharf, Zoom nach etwa einer Minute anhalten, bei verdecktem Fenster steht alles still, „Bewegung reduzieren“ beachten.
 - **P30 Serien-Genres:** „Action & Adventure“ bleibt englisch. Nicht bauen.
 - **P20, P22:** nicht gewählt. Zu P22 seine Idee: ein eigener Bereich „Angefangene“ bei Gesehen.
 - **344 Vibration je Bedeutung abschalten:** direkt dort, wo man die Muster ausprobiert. Seine drei Stufen findet er gut.
@@ -421,7 +428,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, freigegeben, nur Beta; 1 bis 5 sind Pflicht)
-**Stand 28.12.: 1 bis 5 gebaut (in Beta). Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. Offen: P29 (Schalter „nur meine Dienste“ überall gleich, mittelgroß). Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
+**Stand 28.12.: live in 4.77. 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. Offen: P29 (Schalter „nur meine Dienste“ überall gleich, mittelgroß). Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
 
 1. **Sammelkarten:** 350, 349, 352 mit 346.
 2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
