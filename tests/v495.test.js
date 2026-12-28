@@ -27,6 +27,7 @@ const { start, check, finish, fresh } = require('./lib');
   await ev(() => { epFrag = { k: 'tv:1399', t: Date.now() }; }); await genau('Folge abhaken', () => ev(() => toggleEp(1, 1)), ['gesehen']); await genau('Haken weg', () => ev(() => toggleEp(1, 1)), ['um']);
   // lange drücken: ein Muster, das Loslassen zählt nicht
   await mit(); await w(500); const c = await p.locator('#grid .card').first().boundingBox(); await p.mouse.move(c.x + c.width / 2, c.y + 60);
+  await p.waitForFunction(() => !cardBusy && cardKnown?.length, null, { timeout: 40000 }).catch(() => {}); await w(600);   // „neue Karten“ meldet sich mit einem eigenen Stoß
   await genau('Lange drücken auf einen Titel', async () => { await p.mouse.down(); await w(800); await p.mouse.up(); }, ['lang'], 500); check('… und das Menü ist da', await ev(() => !!document.querySelector('#tileMenu'))); await p.keyboard.press('Escape'); await fresh(p); await mit();
   // Wichtigeres wird nicht abgeschnitten, Bremse beim Ziehen
   await genau('Tippen schneidet „Erfolg“ nicht ab', async () => { await ev(() => vib('erfolg')); await w(40); await p.click('#tabs [data-view="discover"]'); }, ['erfolg']);
