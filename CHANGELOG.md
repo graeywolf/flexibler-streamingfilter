@@ -7,8 +7,9 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ## v4.78 – Mathebuch (in Arbeit)
 - **Mathebuch im Raum (P37, Schritt 1):** aufgeschlagenes Buch auf den Dielen (3D-Modell, vier Tageszeiten) und Knopf unter dem Raum. Inhaltsseite mit Formeln, darunter je Formel Bild, Formel mit den eingestellten Werten, zwei bis drei Regler mit Feinschritten, sechs Farbreihen, Zufall, Anfang, Bild sichern oder teilen. Ziehen und mit zwei Fingern vergrößern, einmal antippen zeigt nur das Bild.
-- Formeln: Multiplikationskreise, Spirograph (Rad rollt sichtbar im Ring), Goldener Winkel mit einfärbbaren Spiralen.
-- Der Rechenteil `daten/mathe.js` (22 KB) lädt erst beim Öffnen und ist auch offline da. Bewegung hält nach einer Minute an. Einstellungen in `su_mathe`, in der Sicherung enthalten.
+- **Schritt 2:** Mandelbrot (Hochzahl 2 bis 8, Schritte, Farbwellen, bis 10¹²-fach) und Julia (Punkt auf einer kleinen Mandelbrot-Karte wählen, Wanderung am Rand entlang). Gerechnet auf der Grafikkarte (WebGL 2): eine genaue Bahn für die Bildmitte, je Bildpunkt nur die Abweichung. In Bewegung gröber, danach in Streifen scharf. Ersatz ohne Grafikkarte von Hand, dort langsamer.
+- Weitere Formeln: Multiplikationskreise, Spirograph (Rad rollt sichtbar im Ring), Goldener Winkel mit einfärbbaren Spiralen.
+- Der Rechenteil `daten/mathe.js` (38 KB) lädt erst beim Öffnen und ist auch offline da. Bewegung hält nach einer Minute an. Einstellungen in `su_mathe`, in der Sicherung enthalten.
 - ⓘ „Was ist neu“: Der Stern funkelt beim Aufklappen.
 
 ## v4.77 – Folgenführer, Karten mit Glück und eine große Prüfrunde
