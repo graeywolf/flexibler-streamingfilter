@@ -1639,6 +1639,11 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .spoi { display: inline-block; vertical-align: middle; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: #ff8a80; border: 1px solid #ff5a4d; white-space: nowrap; }
   .fgs { margin: 12px 0; } .fge { position: relative; padding: 8px; margin: -8px; border-radius: 14px; content-visibility: auto; contain-intrinsic-size: auto 120px; } .fge.ziel { background: color-mix(in srgb, var(--accent) 16%, transparent); } .fge .st { overflow: hidden; } .fge .st img { width: 100%; height: 100%; object-fit: cover; display: block; } .fge.zu .st img { filter: blur(14px); transform: scale(1.15); } .fge p { grid-column: 1 / -1; margin: 0 !important; } .fge.zu p { display: none; } .fge .small { margin-top: 6px; }
   .epgo { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; justify-content: center; } button.epb { display: block; width: 100%; text-align: left; font-size: 13px; padding: 7px 10px; min-height: 0; white-space: normal; } button.epb::after { content: "›"; float: right; color: var(--muted); }
+  .dgrid.mb button.coll > span { min-width: 0; max-width: calc(100% - 46px); white-space: normal; overflow-wrap: break-word; hyphens: manual; } .dgrid .spoi { display: table; margin-top: 2px; font-style: normal; font-size: 10.5px; padding: 0 7px; } @media (max-width: 400px) { .dgrid.mb button.coll > span { max-width: calc(100% - 38px); font-size: 12.5px; letter-spacing: -.25px; } .dgrid.mb button.coll > .zb { width: 38px !important; height: 24px !important; } }
+  .title .year.jt { white-space: nowrap; }
+  .mast button.an { color: var(--star); } #toast .mast { justify-content: center; margin-top: 4px; } #toast .mast button { min-width: 44px; min-height: 40px; font-size: 25px; flex: 0 0 auto; padding: 4px 0; background: none !important; border: 0; margin: 0; box-shadow: none; }
+  .vbk { position: relative; display: grid; } .vbk > button:first-child { padding-right: 52px !important; } .vbk.nix > button:first-child { opacity: .45; } #vibL .vbz { position: absolute; top: 0; right: 0; width: 52px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; } .vbz i { width: 32px; height: 18px; border-radius: 99px; background: var(--line); position: relative; transition: background .15s; } .vbz i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: translate .15s; } .vbz[aria-checked="true"] i { background: var(--accent); } .vbz[aria-checked="true"] i::after { translate: 14px 0; }
+  #navMini .zi, #navMini svg { width: 15px; height: 15px; vertical-align: -2px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2434,7 +2439,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog" style="margin-top:6px" data-help="Aus = schlichtes Design wie vor Version 3.3. An = die Effekte darunter, einzeln abschaltbar."><input type="checkbox" id="optFx"> ✨ Lebendiges Design (Effekte)</label>
       <div class="fxsub" id="fxSub"></div>
       <div class="vbs" id="vbSt" role="group" aria-label="Vibration" data-help="Vibrieren: wie lange die Stöße dauern. Das Web kennt keine echte Stärke, längere Stöße fühlen sich aber kräftiger an."><b>📳 Vibration</b><div class="segs"><button type="button" data-vbst="aus">aus</button><button type="button" data-vbst="leicht">leicht</button><button type="button" data-vbst="normal">normal</button><button type="button" data-vbst="kraeftig">kräftig</button></div></div>
-      <details class="vibd" id="vibD"><summary>Muster fühlen und ansehen</summary><div id="vibL"></div></details>
+      <details class="vibd" id="vibD"><summary>Muster fühlen, einzeln an und aus</summary><div id="vibL"></div></details>
       <label class="tog" data-help="Schaltet Animationen, Konfetti und Ambiente-Effekte ab. Folgt sonst der Systemeinstellung."><input type="checkbox" id="optReduceMotion"> 🐢 Bewegung reduzieren</label>
     </details>
     <details class="sset" id="secStart"><summary>🌲 Startbild &amp; Saison</summary>
@@ -2531,7 +2536,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         <label class="tog"><input type="checkbox" id="nEp"> Neue Folgen, Staffelstart &amp; 🏁 Staffel komplett bei Serien, die du schaust oder gemerkt hast</label>
         <label class="tog"><input type="checkbox" id="nFollow"> Neues von Personen &amp; Studios, denen du folgst</label>
         <label class="tog"><input type="checkbox" id="nWatch"> Merkliste: Titel jetzt auf deinen Diensten</label>
-      <label class="tog"><input type="checkbox" id="nStaf"> ⭐ Neue Staffeln deiner Lieblingsserien, auch bei Diensten, die du nicht hast</label>
+      <label class="tog"><input type="checkbox" id="nStaf"> 🔔 Neue Staffeln deiner Lieblingsserien, auch bei Diensten, die du nicht hast</label>
         <label class="tog"><input type="checkbox" id="nPush"> 📲 Zusätzlich als Mitteilung aufs Handy <span class="note">(wenn die App geöffnet wird und etwas Neues findet)</span></label>
         <label class="tog"><input type="checkbox" id="nHg"> 🌙 An neue Staffeln erinnern, auch wenn die App zu ist</label>
         <div class="note" id="hgZeile"><span id="hgStand"></span> <button class="small" id="hgProbe" hidden>Jetzt testen</button></div>
@@ -3446,6 +3451,11 @@ function toastUndo(text, fn) {
   toastRun(6000);
 }
 // 4.15: Meldung mit eigenem Knopf – nur der Knopf löst die Aktion aus
+function toastStern(text, k) {   // Meldung mit Sternen zum gleich Bewerten
+  toast(text); const t = $("#toast"), b = document.createElement("div"); b.className = "mast"; b.innerHTML = [1, 2, 3, 4, 5].map(i => `<button aria-label="${plural(i, "Stern", "Sterne")}">☆</button>`).join("");
+  b.onclick = e => { e.stopPropagation(); const n = [...b.children].indexOf(e.target.closest("button")) + 1; if (!n || !seen[k]) return; seen[k].rating = n; saveSeen(); vibStern(n); [...b.children].forEach((x, i) => { x.textContent = i < n ? "★" : "☆"; x.className = i < n ? "an" : ""; }); if (detailKey === k && $("#detail").open) rerenderDetail(); if (state.view === "seen") loadView(false); toastRun(1200); };
+  t.append(b); toastRun(8000);
+}
 function toastAct(text, label, fn, ms = 8000) {
   toast(text);
   const t = $("#toast"), b = document.createElement("button");
@@ -3559,16 +3569,18 @@ function trailShowing(e) {
 }
 // Beim Weiterklicken Scrollstelle und Aufgeklapptes merken, beim Zurück dort weitermachen
 const PERS_W = new Map();   // je Person: alle Titel oder nur meine Dienste, Sortierung, Karriere-Kurve. Gilt beim Zurückkommen
+var trailZur = false;   // läuft gerade ein Zurück: dann bleibt die Stelle im Fenster
 function trailKeep() {
   const e = trail[trail.length - 1]; if (!e || !document.getElementById(e.d)?.open) return;
-  if (e.d === "detail" && "t:" + detailKey === e.k) e.sc = { y: $("#detailBody").scrollTop, o: $$("#detailBody details[open][id]").map(x => x.id), r: !!$("#recBox")?.innerHTML, c: !!$("#collBox")?.innerHTML, t: $("#dTabs .an")?.dataset.dtab };
+  if (e.d === "detail" && "t:" + detailKey === e.k) e.sc = { y: $("#detailBody").scrollTop, o: $$("#detailBody details[open][id]").map(x => x.id), r: !!$("#recBox")?.innerHTML, c: !!$("#collBox")?.innerHTML, t: $("#dTabs .an")?.dataset.dtab, kn: !!$("#dKnown.open"), ov: !!$("#dOv:not(.clamp)") };
   else if (e.d === "credDlg" && trailCred === e.k) { e.sc = { y: $("#credBody").scrollTop }; const s = personState; if (s?.p && e.k === "p:" + s.p.id) PERS_W.set(s.p.id, { all: s.all, sort: s.sort, career: s.career }); }
 }
 function trailRest(e) {
-  const z = e.sc; if (z?.t && e.d === "detail") { dTabAn = { k: e.k.slice(2), t: z.t }; dTabs(); } if (!z || !(z.y > 60)) return; const det = e.d === "detail", box = () => $(det ? "#detailBody" : "#credBody"), t0 = Date.now(); let auf = !det, stop = false; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, aus, { once: true, capture: true }));
+  const z = e.sc; if (z?.t && e.d === "detail") { dTabAn = { k: e.k.slice(2), t: z.t }; dTabs(); } if (!z || !(z.y > 60) && !z.kn && !z.ov) return; const det = e.d === "detail", box = () => $(det ? "#detailBody" : "#credBody"), t0 = Date.now(); let auf = !det, stop = false; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown"].forEach(n => addEventListener(n, aus, { once: true, capture: true }));
   const tick = () => {
     if (stop || Date.now() - t0 > 6000 || !document.getElementById(e.d)?.open || (det ? "t:" + detailKey !== e.k : trailCred !== e.k)) return; const b = box();
     if (!auf && $("#dProvLinks")) { auf = true; z.o.forEach(id => { const x = document.getElementById(id); if (x) x.open = true; }); if (z.c && !$("#collBox")?.innerHTML) showCollection(); if (z.r && !$("#recBox")?.innerHTML) showRecs(); }
+    if (det && z.ov && $("#dOv.clamp") && $("#dOvMore")) { ovToggle(); z.ov = false; } if (det && z.kn && $("#dKnown .eye")) { $("#dKnown").classList.add("open"); z.kn = false; }
     if (auf) { const max = b.scrollHeight - b.clientHeight; b.scrollTop = Math.min(z.y, max); if (max >= z.y && Date.now() - t0 > 900) return; } setTimeout(tick, 120);
   }; setTimeout(tick, 30);
 }
@@ -3579,7 +3591,7 @@ function trailBack(id) {
   trail.pop();
   const e = trail[trail.length - 1], top = topDialog();
   if (top && TRAIL_SKIP.has(top.id)) return;   // Zwischenfenster (z. B. Merkmale eines Titels) liegt noch offen
-  if (e && !trailShowing(e)) { trail.pop(); try { e.re(); trailRest(e); } catch {} }
+  if (e && !trailShowing(e)) { trail.pop(); trailZur = true; try { e.re(); trailRest(e); } catch {} trailZur = false; }
 }
 // 🧵 Spur-Leiste: lange auf ← zeigt den ganzen Weg als kleine Poster, Antippen springt dorthin zurück
 const trailMeta = new Map();   // Titel/Person → { n, p }
@@ -3631,6 +3643,7 @@ HTMLDialogElement.prototype.close = function (...a) { if (this.open) try { dlgHo
 HTMLDialogElement.prototype.showModal = function () {
   if (this.open && topDialog() !== this) this.close();   // liegt es noch offen hinter einem anderen, holt der Browser es nicht nach vorn: erst schließen
   this.classList.remove("fw"); origShowModal.call(this); if (HUB_DLG[this.id]) useTick(HUB_DLG[this.id]); saiDlg(this); try { dlgFrom(this); } catch {}
+  if (!trailZur && this.id !== "detail" && this.id !== "credDlg") { this.scrollTop = 0; this.querySelectorAll(":scope > .dlg").forEach(x => { x.scrollTop = 0; }); }
   if (this.id !== "detail" && this.id !== "credDlg") { const me = this; trailPush(me.id, "dlg", () => raiseDlg(me)); }
   const i = dlgOrder.indexOf(this); if (i >= 0) dlgOrder.splice(i, 1);
   dlgOrder.push(this);
@@ -3677,6 +3690,18 @@ $("#hubDlg").addEventListener("click", e => {
 // Reiter 👤/🃏/🏆: p = Personen, c = Sammelkarten, r = Erfolge & Raum
 const pMode = () => state.pcards ? "c" : state.proom ? "r" : "p", pSet = m => { state.pcards = m === "c"; state.proom = m === "r"; };
 const PMODE = { p: "👤 Personen", c: "🃏 Deine Sammelkarten", r: "🏆 Erfolge & Raum" };
+// Wo man in welcher Ansicht war: Scrollstelle, wie viel geladen war, Suchtext. Gilt für den Weg zurück
+const NAV_W = new Map(), navId = c => [c.view, c.view === "more" ? c.more : "", c.studio?.id || "", c.pcards ? "c" : c.proom ? "r" : ""].join("|"); let navY = 0, navLauf = 0, navQ = "";
+addEventListener("scroll", () => { if (!document.querySelector("dialog[open]")) navY = scrollY; }, { passive: true });
+function navHin(c) {
+  const z = NAV_W.get(navId(c)); if (!z || !(z.y > 60)) { scrollTo({ top: 0, behavior: "instant" }); return; }
+  const lauf = ++navLauf, t0 = Date.now(), run0 = state.run; let stop = false, mal = 0; const aus = () => { stop = true; }; ["pointerdown", "wheel", "keydown", "touchmove"].forEach(n => addEventListener(n, aus, { once: true, capture: true, passive: true }));
+  const tick = () => {
+    if (stop || lauf !== navLauf || Date.now() - t0 > 9000 || navId(navCur) !== navId(c)) return; const n = $$("#grid > .card").length, max = document.documentElement.scrollHeight - innerHeight;
+    if (max < z.y && !state.loading) { if (GMORE && GMORE.run === state.run) gridMoreStep(GMORE); else if (n && n < z.n && !$("#more").hidden && mal++ < 15) $("#more").click(); }
+    if (max >= z.y - 4 && n) { scrollTo({ top: z.y, behavior: "instant" }); if (!state.loading || Math.abs(scrollY - z.y) < 6 && Date.now() - t0 > 1500) return; } setTimeout(tick, 90);
+  }; setTimeout(tick, 30);
+}
 function navTrack() {
   const cur = { view: state.view, more: state.more, studio: state.studio, pcards: !!state.pcards, proom: pMode() === "r" };
   const same = navCur && navCur.view === cur.view && navCur.more === cur.more && navCur.pcards === cur.pcards && navCur.proom === cur.proom && (navCur.studio?.id ?? null) === (cur.studio?.id ?? null);
@@ -3684,6 +3709,8 @@ function navTrack() {
     if (!navCur) history.replaceState({ sfNav: cur }, "");
     else if (!same && !navRestoring && !dlgEntry) history[history.state?.sfSel ? "replaceState" : "pushState"]({ sfNav: cur }, "");
   } catch {}
+  if (navCur && !same) { NAV_W.set(navId(navCur), { y: navY, n: $$("#grid > .card").length, q: navCur.view === "discover" ? navQ : "" }); if (!navRestoring) { navLauf++; navY = 0; scrollTo({ top: 0, behavior: "instant" }); } }
+  if (cur.view === "discover") navQ = state.query;
   if (navCur && !same && !navRestoring) useTick(cur.view === "more" ? cur.more : cur.view === "people" && cur.proom ? "room" : cur.view === "people" && cur.pcards ? "cards" : cur.view);
   navCur = cur; saiView();
 }
@@ -3701,7 +3728,8 @@ addEventListener("popstate", e => {
     if (state.tools && msel.size) { mselAus(); return; }   // Auswahl läuft: nur sie beenden
     navRestoring = true;
     state.view = n.view; state.more = n.more; state.studio = n.studio || null; state.pcards = !!n.pcards; state.proom = !!n.proom;
-    renderNav(); loadView(true);
+    if (n.view === "discover") { const q = NAV_W.get(navId(n))?.q || ""; if (q && !state.query) { state.query = $("#search").value = q; state.searchOpen = true; } }
+    renderNav(); loadView(true); navHin(n);
     navRestoring = false;
     return;
   }
@@ -4786,14 +4814,15 @@ function cardHTML(it, info, extra = "") {
   const others = info ? uniqGroups(info.ids.filter(id => !state.selected.includes(id)), info.ids) : [];
   const poster = it.poster ? `style="background-image:url('${IMG}${imgSz("w342")}${esc(it.poster)}')"` : "";
   let logos = mine.map(id => logoImg(id)).join("");
-  if (dim) logos = others.length
+  const wz = state.view === "worth" && groupByKey(state.opts.worthProv), wi = wz && info?.ids.find(id => wz.ids.includes(id));
+  if (wi) logos = logoImg(wi) + mine.filter(id => id !== wi).map(id => logoImg(id)).join("") + (others.length > 1 ? `<span class="note">auch ${esc(namesOf(others.filter(id => !wz.ids.includes(id)).slice(0, 2)))}</span>` : ""); else if (dim) logos = others.length
     ? `<span class="note warn">nur bei ${esc(namesOf(others.slice(0, 2)))}${others.length > 2 ? " …" : ""}</span>`
     : `<span class="note warn">nicht im Abo</span>`;
   const typeTag = state.type === "all" ? ` · ${it.type === "movie" ? "Film" : "Serie"}` : "";
   const hint = posterHint(it.type, wlD(k));   // „Neu bei …“ steht nur noch unter 🔔
   const gn = it.genres ? genreNamesOf(it) : "";
   return `
-    <div class="card${dim ? " dim" : ""}" data-type="${it.type}" data-id="${it.id}">
+    <div class="card${dim && !wi ? " dim" : ""}" data-type="${it.type}" data-id="${it.id}">
       <div class="poster" ${poster}>
         ${it.poster ? "" : `<div class="noimg">${esc(it.title)}</div>`}
         ${it.votes ? `<span class="rating${it.vote >= 8.5 && it.votes >= 500 && (fx("top9") || kidT(it.genres)) ? " top" : ""}">★ ${dez(it.vote)}</span>` : ""}
@@ -4802,7 +4831,7 @@ function cardHTML(it, info, extra = "") {
         ${dnaHTML(it)}${ampKachel(it)}
       </div>
       <div class="meta">
-        <div class="title">${esc(it.title)} <span class="year">${esc(it.year)}${typeTag}</span></div>
+        <div class="title">${esc(it.title)} <span class="year${typeTag && it.year ? " jt" : ""}">${esc(it.year)}${typeTag}</span></div>
         ${hint ? `<div class="lx hintl${hint.good ? " good" : ""}">${esc(hint.text)}</div>` : ""}
         ${gn ? `<div class="lx gen">${genreSpans(it)}</div>` : ""}
         ${!extra && factsLine(it) ? `<div class="lx facts">${esc(factsLine(it))}</div>` : ""}
@@ -4881,7 +4910,7 @@ async function loadSeenOnly() {
   const rows = items.map((s, i) => ({ it: { ...s, genres: s.genreIds || [], vote: s.vote || 0, votes: s.votes || 0, date: s.date || "", pop: s.seenAt }, info: infos[i] }))
     .filter(({ it, info }) => {
       if (!state.opts.showAll && !activeOf(info).length) return false;
-      if (!numOk(it)) return false;
+      if (!numOk(it) || !fskPasst(it.fsk)) return false;
       if (state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days)) return false;
       for (const [id, st] of Object.entries(state.gsel)) {
         const c = catById(id); if (!c) continue;
@@ -4983,7 +5012,7 @@ function loadKino(reset) {
                      soon ? (a, b) => (a.date || "").localeCompare(b.date || "") : () => 0),
     () => true,
     () => setStatus(soon ? "Demnächst im Kino in Deutschland" : "Jetzt im Kino in Deutschland"),
-    { noProv: true, extra: it => it.date ? `<div class="note">${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : "seit " + fmtDate(it.date)}</div>` : "" });
+    { noProv: true, extra: it => it.date ? `<div class="note">${daysUntil(it.date) > 0 ? "Start " + fmtDate(it.date) + " (" + when(it.date) + ")" : daysUntil(it.date) < -300 ? "wieder im Kino" : "seit " + fmtDate(it.date)}</div>` : "" });
 }
 async function resolveStudios() {
   if (window.PROBE_ST) { const fest = x => studios.some(s => s.id === x.id); return [["📌 Angepinnt & gefolgt", PROBE_ST.filter(fest)], ["🎬 Erfundene Studios", PROBE_ST.filter(x => !fest(x))]]; }
@@ -5176,7 +5205,8 @@ function upcomingText(type, d) {
     return "";
   }
   const de = d.release_dates?.results?.find(r => r.iso_3166_1 === REGION);
-  const old = d.release_date && daysUntil(d.release_date) < -300;   // Film ist älter → Wiederaufführung
+  const kinoV = (de?.release_dates || []).filter(r => r.type === 2 || r.type === 3).map(r => daysUntil((r.release_date || "").slice(0, 10))), next = Math.min(...kinoV.filter(n => n >= 0));
+  const old = kinoV.some(n => n < 0 && next - n > 60) || d.release_date && daysUntil(d.release_date) < -1000;   // lief hier schon im Kino oder ist viel älter → Wiederaufführung, auch bei einer längeren Fassung
   const label = t => t === 4 ? "💻 Digital ab" : t === 5 ? "💿 DVD/Blu-ray ab" : t === 6 ? "📺 Im TV ab"
     : (t === 2 || t === 3) ? (old ? "🎬 Wieder im Kino ab" : "🎬 Kinostart ab") : "📅 Premiere";
   const future = (de?.release_dates || [])
@@ -5187,6 +5217,9 @@ function upcomingText(type, d) {
   if (d.release_date && daysUntil(d.release_date) >= 0) return `Erscheint am ${fmtDate(d.release_date)} (${when(d.release_date)})`;
   return "";
 }
+// Zahl der Freigabe, null = keine bekannt. fskPasst: derselbe Filter wie in Entdecken, für Listen auf dem Gerät
+const fskZahl = (type, d) => { const m = /\d+/.exec(fskOf(type, d) || ""); return m ? +m[0] : null; };
+const fskPasst = f => { if (state.opts.fsk == null) return true; const z = +state.opts.fsk, m = state.opts.fskMode; return f != null && (m === "lte" ? f <= z : m === "gte" ? f >= z : f === z); };
 function fskOf(type, d) {
   if (type === "movie") {
     const de = d.release_dates?.results?.find(r => r.iso_3166_1 === REGION);
@@ -5286,7 +5319,7 @@ async function pfSetz(el) {
 }
 function pfUmschalten() { if (state.view === "people" && state.pcards && $("#cList")) renderCardList(); }
 function statsInfo(type, d) {
-  const base = { genreNames: (d.genres || []).map(g => g.name), genreIds: (d.genres || []).map(g => g.id), lang: d.original_language,
+  const base = { fsk: fskZahl(type, d), genreNames: (d.genres || []).map(g => g.name), genreIds: (d.genres || []).map(g => g.id), lang: d.original_language,
                  vote: d.vote_average || 0, votes: d.vote_count || 0, date: d.release_date || d.first_air_date || "", ...(type === "tv" ? { stt: d.status || "" } : {}),
                  ctry: type === "movie" ? (d.production_countries || []).map(c => c.iso_3166_1) : (d.origin_country || []) };
   if (type === "movie") return { ...base, minutes: d.runtime || 0 };
@@ -5294,7 +5327,7 @@ function statsInfo(type, d) {
   return { ...base, minutes: ep * (d.number_of_episodes || 0), epMin: ep };
 }
 async function ensureSeenInfo(items, say) {
-  const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined || s.ctry === undefined || fertigV() && s.type === "tv" && s.stt === undefined);
+  const missing = items.filter(s => s.genreIds === undefined || s.minutes === undefined || s.ctry === undefined || state.opts.fsk != null && s.fsk === undefined || fertigV() && s.type === "tv" && s.stt === undefined);
   if (!missing.length) return;
   let n = 0; await pool(missing, 8, async s => { Object.assign(s, statsInfo(s.type, await titleDetails(s.type, s.id))); say?.(++n, missing.length); });
   saveSeen();
@@ -5598,9 +5631,10 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     if (wt) { const rts = await Promise.all(rows.map(r => runtimeOf(r.w.type, r.d))); if (run !== state.run) return; rows = rows.filter((r, i) => rts[i] > 0 && rts[i] <= wt); }
     if (wm) rows = rows.filter(r => (r.d?.genres || []).some(g => wm[1].includes(g.id)));
     const da = r => (r.info ? mineOf(r.info).length > 0 : !wl.bad.has(r.k)) ? 1 : 0;   // noch unbekannt (gerade gemerkt) steht vorn, nicht hinten
+    const zuletzt = r => progress[r.k]?.updated || r.w.updated || 0;   // gemerkte Serien haben ihr „zuletzt geschaut“ nur im Fortschritt
     const SORTF = {
       smart: (a, b) => going(b) - going(a) || da(b) - da(a)
-        || ((b.w.updated || b.w.added || 0) - (a.w.updated || a.w.added || 0)),
+        || ((zuletzt(b) || b.w.added || 0) - (zuletzt(a) || a.w.added || 0)),
       added: (a, b) => (b.w.added || b.w.started || 0) - (a.w.added || a.w.started || 0),
       next: (a, b) => nextDays(a.d) - nextDays(b.d) || going(b) - going(a),
       release: (a, b) => (b.it.date || "").localeCompare(a.it.date || ""),
@@ -5612,12 +5646,12 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
     rows.sort((a, b) => rev * cmp(a, b));
     const fav = r => (favs[r.k] ? 1 : 0);
     if (state.opts.watchFilter === "aus") rows.sort((a, b) => ausInfo(a.k).l[0].n - ausInfo(b.k).l[0].n); else rows.sort((a, b) => fav(b) - fav(a));   // ❤ zuerst, sonst gleiche Reihenfolge
-    const nextRows = state.opts.watchFilter === "all" ? res.filter(r => going(r) && r.st?.next && !progress[r.k]?.ruht).sort((a, b) => fav(b) - fav(a) || (b.w.updated || 0) - (a.w.updated || 0)) : [];
+    const nextRows = state.opts.watchFilter === "all" ? res.filter(r => going(r) && r.st?.next && !progress[r.k]?.ruht).sort((a, b) => fav(b) - fav(a) || zuletzt(b) - zuletzt(a)) : [];
     const soon = state.opts.watchFilter === "all" ? res.filter(r => r.w.type === "tv" && r.d?.next_episode_to_air?.air_date && nextDays(r.d) <= 14 && !nextRows.includes(r)) : [];
     const nxHTML = (nextRows.length || soon.length) ? `<div class="nextbar${state.opts.nxClosed ? " closed" : ""}" style="grid-column:1/-1"><h3 class="nxh" data-nxt><i class="tri">▶</i> Als Nächstes <span class="note">${nextRows.length + soon.length}</span></h3><div class="nxrow">
       ${nextRows.map(r => `<div class="nx" data-type="tv" data-id="${r.w.id}">
         <div class="nxp" style="background-image:url('${r.it.poster ? IMG + imgSz("w185") + esc(r.it.poster) : ""}')"></div>
-        <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${r.st.next.s} · F${r.st.next.e}${finTag(r.d, r.st.next.s)}</div>
+        <div class="nxt">${esc(r.it.title)}</div><div class="nxe">S${r.st.next.s} · F${r.st.next.e} <span class="note">· noch ${r.st.aired - r.st.watched}</span>${finTag(r.d, r.st.next.s)}</div>
         <button class="nxok" data-nx="${esc(r.k)}|${r.st.next.s}|${r.st.next.e}" title="Folge als gesehen abhaken">✓ gesehen</button></div>`).join("")}
       ${soon.map(r => { const ne = r.d.next_episode_to_air, n = nextDays(r.d); return `<div class="nx soon" data-type="tv" data-id="${r.w.id}">
         <div class="nxp" style="background-image:url('${r.it.poster ? IMG + imgSz("w185") + esc(r.it.poster) : ""}')"></div>
@@ -5625,7 +5659,7 @@ async function wlDraw(run, still) {   // still = im Hintergrund: nur neu zeichne
         <div class="nxwhen">📅 ${n === 0 ? "heute" : n === 1 ? "morgen" : "in " + n + " T."}</div></div>`; }).join("")}
     </div></div>` : "";
     const sig = nxHTML + rows.map(r => r.k).join();
-    if (!still || sig !== wl.sig) { wl.sig = sig; gridChunked(nxHTML, rows.map(r => Object.assign(() => wlCard(r.k), { k: r.k }))); applyLs(); }
+    if (!still || sig !== wl.sig) { wl.sig = sig; gridChunked(nxHTML, rows.map(r => Object.assign(() => wlCard(r.k), { k: r.k }))); applyLs(); nxHin(); }
     const nW = rows.filter(r => r.inWatch).length, nP = rows.filter(going).length;
     const avail = rows.filter(r => mineOf(r.info).length).length;
     const lname = lists.find(l => l.id === state.opts.watchFilter)?.name;
@@ -6333,7 +6367,7 @@ function renderDetail(type, d, prov) {
       <div id="listBox"></div>
       <div id="gmixBox"></div>
       <div id="dNote">${noteHTML(k)}</div>
-      ${type === "tv" ? `<div id="dStaf">${stafKnopf(k)}</div>` : ""}
+      ${type === "tv" && (stafAn(k) || !["Ended", "Canceled"].includes(d.status)) ? `<div id="dStaf">${stafKnopf(k)}</div>` : ""}
       <div class="sub" id="dMyRate"${s ? "" : " hidden"}>${s ? myRate(k) : ""}</div>
       ${d.tagline && cardNorm(d.tagline) !== cardNorm(title) ? `<p class="tagl">„${esc(d.tagline.trim().replace(/^["„“”]+|["„“”]+$/g, ""))}“</p>` : ""}
       <p class="ovtext clamp" id="dOv">${esc(d.overview || "Keine Beschreibung vorhanden.")}</p>
@@ -6346,7 +6380,7 @@ function renderDetail(type, d, prov) {
       <div class="dtabs" id="dTabs" role="tablist" aria-label="Mehr zu diesem Titel">${DTABS.map(([t, ic, n, ns]) => `<button role="tab" data-dtab="${t}" aria-controls="dP-${t}" id="dT-${t}" hidden>${zi(ic[type === "tv" ? 1 : 0])}<span>${type === "tv" ? ns || n : n}</span></button>`).join("")}</div>
       <div id="dPanes">
       <div class="dpane" data-dp="e" id="dP-e" role="tabpanel" aria-labelledby="dT-e" hidden>
-        <div class="dgrid${tkB() ? " mb" : ""}"><div class="entd" id="dEntd"><button data-act="ensemble" class="small coll erst" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">${tkI("ensemble", "Ensemble-Radar")}</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">${tkI("path", "Pfad")}</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">${tkI("fran", "Universum")}</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">${tkI("tcards", `${n} Karte${n === 1 ? "" : "n"}`)}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="fguide" class="small coll" data-help="Folgenführer: alle Staffeln und Folgen mit Bild, Beschreibung und Bewertung. Verrät, was passiert.">${tkI("fguide", `Folgenführer <i class="spoi">Spoiler</i>`)}</button><button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">${tkI("ephm", "Folgen-Heatmap")}</button><button data-act="epcurve" class="small coll" data-help="Serien-Kurve: Bewertung jeder Folge über die ganze Serie, Staffeln farbig">${tkI("epcurve", "Serien-Kurve")}</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">${tkI("snet", "Serien-Netz")}</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">${tkI("who", "Wann dabei?")}</button>` : ""}</div>${!d.recommendations || d.recommendations.results?.length ? `<button data-act="recs" class="small coll" data-help="Ähnliche Titel, die auf deinen Diensten laufen">${tkI("recs", "Ähnliche Titel")}</button>` : ""}<div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div></div>
+        <div class="dgrid${tkB() ? " mb" : ""}"><div class="entd" id="dEntd"><button data-act="ensemble" class="small coll erst" data-help="Ensemble-Radar: Wen aus der Besetzung kennst du schon?">${tkI("ensemble", "Ensemble-\u200bRadar")}</button><button data-act="path" class="small coll" data-help="Entdeckungspfad: von hier aus durch Personen und Titel tippen">${tkI("path", "Pfad")}</button><button data-act="fran" class="small coll" data-help="Universum: alles aus demselben Franchise oder fiktiven Universum (Wikidata) – z. B. Marvel, The Boys → Gen V">${tkI("fran", "Universum")}</button>${(() => { const n = cardList().filter(c => (c.ks || [c.k]).includes(k)).length; return n ? `<button data-act="tcards" class="small coll" data-help="Deine Sammelkarten aus diesem Titel">${tkI("tcards", `${n} Karte${n === 1 ? "" : "n"}`)}</button>` : ""; })()}${type === "tv" && (d.seasons || []).some(x => x.season_number > 0 && x.episode_count) ? `<button data-act="fguide" class="small coll" data-help="Folgenführer: alle Staffeln und Folgen mit Bild, Beschreibung und Bewertung. Verrät, was passiert.">${tkI("fguide", `Folgenführer <i class="spoi">Spoiler</i>`)}</button><button data-act="ephm" class="small coll" data-help="Folgen-Heatmap: Welche Folgen sind die besten?">${tkI("ephm", "Folgen-\u200bHeatmap")}</button><button data-act="epcurve" class="small coll" data-help="Serien-Kurve: Bewertung jeder Folge über die ganze Serie, Staffeln farbig">${tkI("epcurve", "Serien-Kurve")}</button><button data-act="snet" class="small coll" data-help="Serien-Netz: Wer spielt mit wem in welchen Folgen? Mit Staffel-Regler.">${tkI("snet", "Serien-Netz")}</button><button data-act="who" class="small coll" data-help="Wer ist wann dabei? Raster: Person × Staffel, wie viele Folgen">${tkI("who", "Wann dabei?")}</button>` : ""}</div>${!d.recommendations || d.recommendations.results?.length ? `<button data-act="recs" class="small coll" data-help="Ähnliche Titel, die auf deinen Diensten laufen">${tkI("recs", "Ähnliche Titel")}</button>` : ""}<div class="known" id="dKnown">${fx("known") ? knownCache.get(k) || "" : ""}</div></div>
         <div id="recBox"></div>
       </div>
       <div class="dpane" data-dp="r" id="dP-r" role="tabpanel" aria-labelledby="dT-r" hidden>${type === "tv" ? `
@@ -7093,7 +7127,7 @@ async function mselDo(a, lid, ein) {   // ein = nur dieser Titel (Kachelmenü)
 document.addEventListener("click", e => {
   const b = e.target.closest("#selBar [data-ms]"), l = e.target.closest("#selBar [data-msl]"); if (!b && !l) return; vib("tipp");
   if (l) { let id = l.dataset.msl; if (id === "+") { const x = newListPrompt(); if (!x) return; id = x.id; } mselDo("list", id); return; }
-  if (b.dataset.ms === "x") mselAus(); else if (b.dataset.ms === "list") $("#selLst").hidden = !$("#selLst").hidden; else mselDo(b.dataset.ms);
+  if (b.dataset.ms === "x") mselAus(); else if (b.dataset.ms === "list") $("#selLst").hidden = !$("#selLst").hidden; else if (b.dataset.ms === "move" && state.view === "watch") { const q = b.getBoundingClientRect(); maMenu(q.left, q.top); } else mselDo(b.dataset.ms);
 });
 $("#grid").addEventListener("click", e => { if (!state.tools || !["watch", "seen"].includes(state.view)) return; const c = e.target.closest("#grid > .card"); if (!c || e.target.closest(".tq, .stars")) return; e.stopPropagation(); e.preventDefault(); if (pressFired) { pressFired = false; return; } const k = keyOf(c.dataset.type, c.dataset.id); msel.has(k) ? msel.delete(k) : msel.add(k); vib("um"); if (msel.size) mselBar(); else mselAus(); }, true);
 // Die Auswahl hat einen eigenen Verlaufseintrag: Zurück beendet nur sie. Endet sie anders, kommt er wieder weg
@@ -7119,15 +7153,15 @@ function maAus() { if (!MA.an) return; const s = MA.wo === document.body; MA.an 
 // Laufzeit, Genres … für viele frisch Eingetragene: der Reihe nach holen, einmal speichern
 function statNach(l) { if (l.length) pool(l, 4, async ([k, t, id]) => { try { const x = await titleDetails(t, id); if (seen[k]) Object.assign(seen[k], statsInfo(t, x)); } catch {} }).then(saveSeen); }
 function maDo(a, arg, ks = [...MA.s.keys()]) {   // seenold, seennow, stern (arg = 1 bis 5), merk, list (arg = Liste). Schon Eingetragenes bleibt, wie es ist
-  const vor = ks.map(k => [k, watch[k] && { ...watch[k] }, seen[k] && { ...seen[k] }]), d0 = [...diary], g0 = goneL(), nach = [], T = x => plural(x, "Titel", "Titel"), jetzt = Date.now(), wo = MA.s; let n = 0, da = 0;
+  const vor = ks.map(k => [k, watch[k] && { ...watch[k] }, seen[k] && { ...seen[k] }]), d0 = [...diary], g0 = goneL(), nach = [], jetzt = Date.now(), wo = MA.s; let T = x => plural(x, "Titel", "Titel"), n = 0, da = 0, eins = ks.length === 1 && (wo.get(ks[0]) || watch[ks[0]] || seen[ks[0]] || progress[ks[0]] || itemCache.get(ks[0]))?.title; if (eins) T = () => `„${eins}“`;
   for (const k of ks) {
-    const [type, id0] = k.split(":"), id = Number(id0), it = { ...(wo.get(k) || watch[k] || seen[k] || progress[k]), type, id }, d = detailCache.get(k);
+    const [type, id0] = k.split(":"), id = Number(id0), it = { ...(wo.get(k) || watch[k] || seen[k] || progress[k] || itemCache.get(k)), type, id }, d = detailCache.get(k);
     if (a === "merk" || a === "list") {
       if (a === "merk" && watch[k]) { da++; continue; }
       watch[k] ||= { ...record(it), ...wAlt(k), added: jetzt, lastMine: mineOf(providerCache.get(k)) }; if (a === "list") watch[k].lists = [...new Set([...(watch[k].lists || []), arg])]; n++; continue;
     }
     if (seen[k] && a !== "stern") {
-      if (!state.tools || !watch[k]) { da++; continue; }   // aus der Merkliste heraus: gemerkt und gesehen zugleich → nur noch gesehen
+      if (!state.tools && state.view !== "watch" || !watch[k]) { da++; continue; }   // aus der Merkliste heraus: gemerkt und gesehen zugleich → nur noch gesehen
       seen[k] = { ...seen[k], wasWatch: watch[k] }; if (a === "seennow" && type === "movie") { seen[k].seenAt = jetzt; delete seen[k].late; if (!diary.some(x => x.k === k && x.s == null && istHeute(x.t))) logDiary(k); } delete watch[k]; n++; continue;
     }
     if (!seen[k]) {
@@ -7137,12 +7171,12 @@ function maDo(a, arg, ks = [...MA.s.keys()]) {   // seenold, seennow, stern (arg
     if (a === "stern") seen[k].rating = arg; n++;
   }
   const zu = () => { saveWatch(); saveSeen(); store.set("su_diary", diary); updateCounts(); zdNeu(); QA.dirty = true; ks.forEach(k => { const [t, id] = k.split(":"); $$(`.card[data-type="${t}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k))); }); if (["watch", "seen"].includes(state.view)) loadView(false); };
-  const rest = da ? `, ${da} ${da === 1 ? "war" : "waren"} schon da` : "", txt = { merk: `${T(n)} gemerkt${rest}`, list: `📂 ${T(n)} in „${lists.find(l => l.id === arg)?.name}“`, seenold: `👁 ${T(n)}: früher gesehen${rest}`, seennow: `👁 ${T(n)}: heute gesehen${rest}`, stern: `${"★".repeat(arg)} für ${T(n)}` }[a];
+  const rest = da ? `, ${da} ${da === 1 ? "war" : "waren"} schon da` : "", txt = { merk: `${T(n)} gemerkt${rest}`, list: `📂 ${T(n)} in „${lists.find(l => l.id === arg)?.name}“`, seenold: `👁 ${T(n)}: früher gesehen${rest}`, seennow: `👁 ${T(n)}: heute gesehen${rest}`, stern: arg ? `${"★".repeat(arg)} für ${T(n)}` : `Sterne von ${T(n)} entfernt` }[a];
   maAus(); if (state.tools) mselAus(); if (!n) { toast("Alle gewählten Titel sind schon eingetragen."); return; } vib(a === "merk" || a === "list" ? "merk" : "gesehen"); zu(); statNach(nach);
   toastUndo(txt, () => { vor.forEach(([k, w, s]) => { if (w) watch[k] = w; else delete watch[k]; if (s) seen[k] = s; else delete seen[k]; }); diary = d0; store.set("su_weg", g0); zu(); });
 }
 function maMenu(x, y) {   // Menü für alle Gewählten, auch in Merkliste und Gesehen
-  const inL = state.tools && msel.size, ks = inL ? [...msel] : [...MA.s.keys()], n = ks.length, wo = inL ? document.body : MA.wo; if (!n) return; let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; } wo.append(m); const offen = !inL || state.view === "watch";
+  const inL = state.tools && msel.size, ks = inL ? [...msel] : [...MA.s.keys()], n = ks.length, wo = inL ? document.body : MA.wo; if (!n) return; hideToast(); let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; } wo.append(m); const offen = !inL || state.view === "watch";
   m.innerHTML = `<b>${plural(n, "Titel", "Titel")} gewählt</b>${inL && offen ? "" : `<button data-mm="merk">${zi("stern")}${inL ? "Auch merken <small>(bleiben gesehen)</small>" : "Merken"}</button>`}${offen ? `<button data-mm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-mm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>` : ""}<div class="mast" role="group" aria-label="Alle bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-mms="${i}" aria-label="${plural(i, "Stern", "Sterne")} für alle">☆</button>`).join("")}</div><small class="mastn">Sterne für alle${offen ? ", zählt auch als gesehen" : ""}</small><button data-mm="aus">✕ Auswahl beenden</button>`;
   m.hidden = false; const r = m.getBoundingClientRect(); m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px"; m.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height - 12)) + "px";
   const zu = () => { m.hidden = true; document.removeEventListener("pointerdown", raus, true); }, raus = e => { if (!m.contains(e.target)) zu(); }; setTimeout(() => document.addEventListener("pointerdown", raus, true), 0);
@@ -8083,7 +8117,9 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       if (inList) tileMenu(c, x0, y0); else tileMenuAny(c, x0, y0);
     }, 550);
   }, true);
-  function placeMenu(m, c, x, y, onAct) {
+  const sterne = k => `<div class="mast" role="group" aria-label="Bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-tms="${i}" class="${i <= (seen[k]?.rating || 0) ? "an" : ""}" aria-label="${plural(i, "Stern", "Sterne")}">${i <= (seen[k]?.rating || 0) ? "★" : "☆"}</button>`).join("")}</div>${seen[k] ? "" : `<small class="mastn">Sterne: zählt auch als gesehen</small>`}`;
+  const sternTipp = (e, k) => { const n = Number(e.target.closest("[data-tms]")?.dataset.tms); if (!n) return false; const weg = n === (seen[k]?.rating || 0) ? 0 : n; if (weg) vibStern(weg); maDo("stern", weg, [k]); return true; };
+  function placeMenu(m, c, x, y, onAct, k) {
     m.hidden = false; c.classList.add("tmsel"); let frei = false; m.onpointerdown = () => { frei = true; };   // Loslassen des langen Drucks wählt nichts aus, auch wenn das Menü unter dem Finger liegt
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
@@ -8091,7 +8127,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     const close = () => { m.hidden = true; c.classList.remove("tmsel"); document.removeEventListener("pointerdown", out, true); };
     const out = e => { if (!m.contains(e.target)) close(); };
     setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
-    m.onclick = e => { const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a || (!frei && e.detail)) return; close(); onAct(a); };
+    m.onclick = e => { const a = e.target.closest("[data-tm]")?.dataset.tm; if (!frei && e.detail) return; if (e.target.closest("[data-tms]")) { close(); sternTipp(e, k); return; } if (!a) return; close(); onAct(a); };
   }
   function tileMenuAny(c, x, y) {
     const type = c.dataset.type, id = Number(c.dataset.id), k = keyOf(type, id);
@@ -8099,7 +8135,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; document.body.appendChild(m); }
     { const host = c.closest("dialog") || document.body; if (m.parentNode !== host) host.appendChild(m); }   // in Fenstern: im Fenster selbst, sonst liegt es darunter
     m.innerHTML = `<b>${esc(title)}</b><button data-tm="watch">${watch[k] ? "☆ Von der Merkliste nehmen" : seen[k] ? "☆ Auch merken <small>(bleibt gesehen)</small>" : "☆ Merken"}</button>`   // immer an derselben Stelle
-      + (seen[k] ? `<button data-tm="unseen">${zi("known")}Doch nicht gesehen</button>` : `<button data-tm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-tm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>`)
+      + (seen[k] ? `<button data-tm="unseen">${zi("known")}Doch nicht gesehen</button>` : `<button data-tm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-tm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>`) + sterne(k)
       + (seen[k] || watch[k] ? `<button data-tm="fav">${favs[k] ? zi("herz") + "Kein Liebling mehr" : zi("herz") + "Liebling"}</button>` : "")
       + (state.opts.expFeel !== false ? `<button data-tm="feel">${ghI("glas")} Auf einen Gefühls-Haufen …</button>` : "") + erinKnopf(k)
       + (state.opts.expAlch !== false ? `<button data-tm="alch">${zi("stoeb")}Mischen mit …</button>` : "") + `<button data-tm="mehrere">☑ Mehrere auswählen</button>`
@@ -8117,7 +8153,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
         if (now && type === "movie") logDiary(k);
         delete watch[k]; saveWatch(); saveSeen();
         if (!d) titleDetails(type, id).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(type, dd)); saveSeen(); } }).catch(() => {});
-        toast(now ? `👁 ${title}: gesehen (heute)` : `👁 ${title}: früher gesehen – ohne Datum`, c); vib("gesehen"); zdNeu();
+        toastStern(now ? `👁 ${title}: heute gesehen` : `👁 ${title}: früher gesehen`, k); vib("gesehen"); zdNeu();
         if (type === "tv") titleDetails("tv", id).then(dd => askAllEps(k, dd, true)).catch(() => {});
         else seenMilestone?.();
       }
@@ -8126,15 +8162,15 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); if (favs[k]) vib("merk"); toast(favs[k] ? `❤ ${title} ist ein Liebling` : `${title} ist kein Liebling mehr`, c); if (favs[k]) hgFrag(k); }
       $$(`.card[data-type="${type}"][data-id="${id}"] .badges`).forEach(b => (b.innerHTML = badgesHTML(k)));
       QA.dirty = true; updateCounts();
-    });
+    }, k);
   }
   function tileMenu(c, x, y) {
     const k = keyOf(c.dataset.type, Number(c.dataset.id)), title = c.querySelector(".title")?.firstChild?.textContent?.trim() || "Titel", v = state.view;
     let m = $("#tileMenu"); if (!m) { m = document.createElement("div"); m.id = "tileMenu"; document.body.appendChild(m); }
     if (m.parentNode !== document.body) document.body.appendChild(m);
     m.innerHTML = `<b>${esc(title)}</b>${watch[k] ? `<button data-tm="raus">☆ Von der Merkliste nehmen</button>` : v === "seen" ? `<button data-tm="also">☆ Auch merken <small>(bleibt gesehen)</small></button>` : ""}<button data-tm="fav">${favs[k] ? zi("herz") + "Kein Liebling mehr" : zi("herz") + "Liebling (steht oben)"}</button>
-      ${v === "watch" ? `<button data-tm="move">${zi("known")}Schon gesehen</button>`
-        : `${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">${zi("dreh")}Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">${zi("dreh")}Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}${erinKnopf(k)}<button data-tm="mehr">☑ Mehrere auswählen</button><button data-tm="x">✕ Abbrechen</button>`;
+      ${v === "watch" ? `<button data-tm="seenold">${zi("known")}Schon gesehen <small>(früher)</small></button><button data-tm="seennow">${zi("known")}Gerade gesehen <small>(heute)</small></button>`
+        : `${c.dataset.type === "movie" && !istHeute(seen[k]?.seenAt) ? `<button data-tm="wieder">${zi("dreh")}Heute nochmal gesehen</button>` : ""}<button data-tm="move">↩ Doch nicht gesehen <small>(→ Merkliste)</small></button>${c.dataset.type === "tv" && progress[k] ? `<button data-tm="again">${zi("dreh")}Nochmal schauen <small>(Folgen auf 0)</small></button>` : ""}`}${sterne(k)}${erinKnopf(k)}<button data-tm="mehr">☑ Mehrere auswählen</button><button data-tm="x">✕ Abbrechen</button>`;
     m.hidden = false; c.classList.add("tmsel"); let frei = false; m.onpointerdown = () => { frei = true; };   // Loslassen des langen Drucks wählt nichts aus, auch wenn das Menü unter dem Finger liegt
     const r = m.getBoundingClientRect();
     m.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2)) + "px";
@@ -8143,10 +8179,12 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
     const out = e => { if (!m.contains(e.target)) close(); };
     setTimeout(() => document.addEventListener("pointerdown", out, true), 0);
     m.onclick = e => { if (!frei && e.detail) return;
+      if (e.target.closest("[data-tms]")) { close(); sternTipp(e, k); return; }
       const a = e.target.closest("[data-tm]")?.dataset.tm; if (!a) return;
       close(); if (a === "mehr") { mselAn(k); return; }
       if (a === "erin") { erinTausch({ type: c.dataset.type, id: Number(c.dataset.id), title: watch[k]?.title || seen[k]?.title || title, poster: watch[k]?.poster || seen[k]?.poster || itemCache.get(k)?.poster || null }); return; }
       if (a === "fav") { if (favs[k]) delete favs[k]; else favs[k] = Date.now(); saveFavs(); if (favs[k]) vib("merk"); toast(favs[k] ? `❤ ${title} steht jetzt oben` : `${title} ist kein Liebling mehr`); loadView(false); }
+      if (a === "seenold" || a === "seennow") { maDo(a, null, [k]); if (c.dataset.type === "tv") titleDetails("tv", Number(c.dataset.id)).then(dd => askAllEps(k, dd, true)).catch(() => {}); }
       if (a === "move") mselDo("move", null, k);
       if (a === "raus") { const w0 = watch[k]; delete watch[k]; saveWatch(); loadView(false); toastUndo(rausTxt(k, title), () => { if (!watch[k]) watch[k] = w0; saveWatch(); loadView(false); }); }
       if (a === "also") { const s0 = seen[k]; watch[k] = { ...record(s0), ...wAlt(k), added: Date.now(), lastMine: mineOf(providerCache.get(k)) }; saveWatch(); toast(`☆ ${title}: auch auf der Merkliste – bleibt gesehen`); loadView(false); }
@@ -9295,7 +9333,7 @@ function renderNav() {
     const so = state.query ? qSort() : state.sort, on = so.key === k;
     return `<button data-sort="${k}" class="${on ? "on" : ""}">${s.label(on ? so.dir : s.def)}</button>`;
   }).join("");
-  const hasSel = Object.keys(state.gsel).length > 0, emo = state.opts.catEmoji;
+  const hasSel = Object.keys(state.gsel).length > 0 || !!numActive() || state.opts.fsk != null || !!state.opts.days, emo = state.opts.catEmoji;
   $("#cats").classList.toggle("emo", emo);
   // Aktive links: frei gewählte, dann der gemerkte Filter, daneben seine Kategorien. Danach alles, was aus ist, in eigener Reihenfolge
   const fa = fmkAkt(), rang = c => !state.gsel[c.id] ? 2 : fa && c.id in fa.m.v.gsel ? 1 : 0, vc = visibleCats(), kat = n => vc.filter(c => rang(c) === n).map(c => {
@@ -9303,7 +9341,7 @@ function renderNav() {
     return `<button data-cat="${esc(c.id)}" class="${st === 1 ? "inc" : st === 2 ? "exc" : ""}" title="${esc(nm)}" data-help="${esc(nm)}: 1× = nur das (grün), 2× = ohne das (rot), 3× = aus. Mehrere grüne müssen alle passen." data-lang>${st === 1 ? TICK : ""}${esc(emo && c.emoji ? c.emoji : nm)}</button>`;
   }).join("");
   $("#cats").innerHTML = kat(0) + (fa ? fmkBtn(fa.m, fa.st) : "") + kat(1) + fmk.filter(m => m !== fa?.m).map(m => fmkBtn(m, 0)).join("") + kat(2)
-    + (hasSel ? `<button class="add" data-cat="__reset" data-help="Kategorie-Auswahl zurücksetzen">✕${emo ? "" : " zurücksetzen"}</button>` : "")
+    + (hasSel ? `<button class="add" data-cat="__reset" data-help="Alle Filter zurücksetzen: Kategorien, Filme/Serien, Jahr, Bewertung, FSK, Land, Zeitraum und Dienste-Leiste">✕${emo ? "" : " zurücksetzen"}</button>` : "")
     + fmkNeuHTML(fa) + `<button class="add" data-cat="__add" data-help="Eigene Kategorie anlegen">+${emo ? "" : " Kategorie"}</button>`;
   if (state.groups.length) { renderProvBar(); fillWorthProviders(); }
   { const nb = $("#optNum"); nb.textContent = numLabel(); nb.className = "cyc" + (numActive() ? " c1" : ""); }
@@ -9446,11 +9484,17 @@ $("#provBar").addEventListener("click", e => {
   store.set("su_psel", state.psel);
   renderNav(); loadView(true);
 });
+// ✕ räumt alles ab, was die Treffer einschränkt: Kategorien, Art, Jahr, Bewertung, Laufzeit, FSK, Land, Zeitraum, Logo-Leiste. Mit ↶
+const filterAn = () => Object.keys(state.gsel).length > 0 || Object.keys(state.psel).length > 0 || state.type !== "all" || !!numActive() || state.opts.fsk != null || !!state.opts.days;
+function filterWeg() {
+  const v = fmkJetzt(), an = store.get("su_fmkan", null), setz = (x, a) => { state.type = x.type; state.gsel = { ...x.gsel }; state.psel = { ...x.psel }; Object.keys(FMK_O).forEach(k => { const w = x.o[k]; state.opts[k] = w === "" ? undefined : w; }); store.set("su_fmkan", a); stPut("su_type", state.type); store.set("su_gsel", state.gsel); store.set("su_psel", state.psel); saveOpts(); searchKeep(); renderNav(); loadView(true); };
+  setz({ type: "all", gsel: {}, psel: {}, o: { ...FMK_O, seenMode: v.o.seenMode, showAll: v.o.showAll } }, null); toastUndo("Alle Filter zurückgesetzt", () => setz(v, an));
+}
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; if (b.dataset.fmk) { fmkTipp(b); return; }
   const id = b.dataset.cat;
   if (id === "__add") { openCatDialog(); return; }
-  if (id === "__reset") { const a = fmkAkt(); if (a) { fmkAus(a); stPut("su_type", state.type); store.set("su_sort", state.sort); store.set("su_psel", state.psel); saveOpts(); } state.gsel = {}; }
+  if (id === "__reset") { filterWeg(); return; }
   else { const st = state.gsel[id] || 0; if (st === 2) delete state.gsel[id]; else state.gsel[id] = st + 1; }
   store.set("su_gsel", state.gsel);
   requestAnimationFrame(() => $("#cats").scrollTo({ left: 0, behavior: "smooth" }));
@@ -9571,7 +9615,7 @@ async function renderHomeNext() {
       <div class="nxp" style="background-image:url('${r.d.poster_path ? IMG + imgSz("w185") + esc(r.d.poster_path) : ""}')"></div>
       <div class="nxt">${esc(r.d.name || r.p.title || "")}</div><div class="nxe">S${r.st.next.s} · F${r.st.next.e} <span class="note">· noch ${r.st.aired - r.st.watched}</span>${finTag(r.d, r.st.next.s)}</div>
       <button class="nxok" data-nx="${esc(r.k)}|${r.st.next.s}|${r.st.next.e}" title="Folge als gesehen abhaken">✓ gesehen</button></div>`).join("")}${ruh.length ? `<button class="nxr" data-ruhauf aria-expanded="${ruhAuf}">${zi("pause")}<b>${ruh.length}</b>${ruh.length === 1 ? "ruht" : "ruhen"}</button>` : ""}${ruhAuf ? ruh.map(r => `<div class="nx ruh" data-type="tv" data-id="${r.p.id}"><div class="nxp" style="background-image:url('${r.d.poster_path ? IMG + imgSz("w185") + esc(r.d.poster_path) : ""}')"></div><div class="nxt">${esc(r.d.name || r.p.title || "")}</div><div class="nxe">ruht</div><button class="nxok" data-ruh="${esc(r.k)}">▶ wecken</button></div>`).join("") : ""}
-  </div></div>`;
+  </div></div>`; nxHin();
 }
 function gridClick(e) {
   const nxt = e.target.closest("[data-nxt]");
@@ -9597,8 +9641,10 @@ function gridClick(e) {
     const [k, ss, ee] = nxok.dataset.nx.split("|"), sN = Number(ss), eN = Number(ee);
     if (!progress[k] || (progress[k].eps[sN] || []).includes(eN)) return;   // schon abgehakt (Doppeltipp)
     const redraw = () => { if (state.view === "watch") loadWatch(); else renderHomeNext(); };
-    setSeasonEps(k, sN, [...(progress[k].eps[sN] || []), eN]); saveProgress();
-    toastUndo(`✓ S${sN}E${eN} abgehakt`, () => {   // gegen Fehltipper: Fortschritt + Tagebuch-Eintrag zurück
+    nxX = { x: nxok.closest(".nxrow")?.scrollLeft || 0, t: Date.now() }; const s0 = seen[k], w0 = watch[k], ce = progress[k].cele;
+    setSeasonEps(k, sN, [...(progress[k].eps[sN] || []), eN]); afterProg(k, true); const um = !s0 && seen[k];
+    toastUndo(`✓ S${sN}E${eN} abgehakt${um ? ", Serie liegt jetzt unter Gesehen" : ""}`, () => {
+      if (um && seen[k]?.auto) { delete seen[k]; if (w0) watch[k] = w0; saveSeen(); saveWatch(); updateCounts(); } if (progress[k]) progress[k].cele = ce;   // gegen Fehltipper: Fortschritt + Tagebuch-Eintrag zurück
       const p = progress[k]; if (p) { const l = (p.eps[sN] || []).filter(x => x !== eN); if (l.length) p.eps[sN] = l; else delete p.eps[sN]; saveProgress(); }   // nur diese Folge zurück, andere Änderungen bleiben
       for (let i = diary.length - 1; i >= 0; i--) if (diary[i].k === k && diary[i].s === sN && diary[i].e === eN) { diary.splice(i, 1); store.set("su_diary", diary); break; }
       toast(`↶ S${sN}E${eN} wieder offen`); redraw();
@@ -9758,7 +9804,8 @@ function setSeasonEps(k, s, list) {
   if (list.length) p.eps[s] = [...new Set(list)].sort((a, b) => a - b); else delete p.eps[s];
   p.updated = Date.now();
 }
-function afterProg(k) {
+let nxX = null; const nxHin = () => { const l = nxX && Date.now() - nxX.t < 8000 && $("#homeNext .nxrow, #grid .nxrow"); if (l) l.scrollLeft = nxX.x; };   // nach dem Neuzeichnen seitlich an derselben Stelle
+function afterProg(k, leise) {   // leise: die Meldung kommt vom Aufrufer
   if (progress[k] && !Object.keys(progress[k].eps).length) delete progress[k];
   const d = detailCache.get(k);
   if (progress[k] && d) {
@@ -9769,8 +9816,8 @@ function afterProg(k) {
     if (st.aired >= 3 && st.watched >= st.aired && progress[k].cele !== st.aired) {
       progress[k].cele = st.aired;
       const roll = ["Ended", "Canceled"].includes(d.status) && epAdd.k === k && epAdd.n <= 12 && fxOn("credits");   // nicht beim Nachtragen ganzer Serien
-      setTimeout(() => { if (roll) endRoll(k, d, st.aired); else confetti(["🎉", "📺", "✨", "🍿", "⭐"]); vib("fertig"); toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!${movedTxt}` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
-    } else if (auto) toast(`👁 Alle Folgen gesehen – liegt jetzt unter Gesehen. Mit 👁 oben holst du sie zurück.`);
+      setTimeout(() => { if (roll) endRoll(k, d, st.aired); else confetti(["🎉", "📺", "✨", "🍿", "⭐"]); vib("fertig"); if (!leise) toast(["Ended", "Canceled"].includes(d.status) ? `🎉 Geschafft – alle ${st.aired} Folgen gesehen!${movedTxt}` : `🎉 Aufgeholt – du bist auf dem neuesten Stand!`); }, 120);
+    } else if (auto && !leise) toast(`👁 Alle Folgen gesehen – liegt jetzt unter Gesehen. Mit 👁 oben holst du sie zurück.`);
   }
   saveProgress(); dirty = true; refreshProg();
 }
@@ -9872,7 +9919,8 @@ let lastY = 0, navToggled = 0;
 function navMini() {
   const b = $("#navMini"), on = $("#nav").classList.contains("scrolled") && fx("head"); b.classList.toggle("auf", on); if (!on) return;
   const vis = e => e && e.offsetWidth, tx = e => e.textContent.trim().replace(/\s+/g, " "), l = [...$$("#typeSeg .on, #sortSeg .on")].filter(vis).map(tx), c = [...$$("#cats .inc:not(.fmk), #cats .exc:not(.fmk)")].filter(vis).map(e => (e.classList.contains("exc") ? "ohne " : "") + (e.title || tx(e)));
-  b.innerHTML = `<b>${esc(tx($("#tabs .on") || $("#tabs button")))}</b>${[...l, ...c].map(x => " · " + esc(x)).join("")} ▾`;
+  const hk = state.view === "more" ? state.more : state.view === "people" ? { p: "people", c: "cards", r: "room" }[pMode()] : "", nm = hk ? state.view === "more" && state.studio?.name || PMODE[pMode()]?.replace(/^\S+ /, "") : "";
+  b.innerHTML = `<b>${hk ? hubZi(hk) + " " + esc(state.view === "more" ? state.studio?.name || HUB[hk][1] : nm) : esc(tx($("#tabs .on") || $("#tabs button")))}</b>${[...l, ...c].map(x => " · " + esc(x)).join("")} ▾`;
 }
 $("#navMini").addEventListener("click", () => { $("#nav").classList.remove("scrolled"); navToggled = Date.now(); lastY = scrollY; navMini(); });
 addEventListener("scroll", () => {
@@ -10382,7 +10430,7 @@ async function hgStell() {
 async function hgLies() { if (isWeb && !hgBeta() && !window.DEMO && idb.ok) try { hgS = await idb.get("su_hgs") || null; } catch {} return hgS; }
 async function hgZeig() {
   await hgLies(); const e = $("#hgStand"), an = hgAn(); if (!e) return; $("#nHg").checked = an; $("#nHg").disabled = hgBeta(); $("#hgProbe").hidden = !an || hgBeta();
-  e.textContent = hgBeta() ? "Geht nur in der normalen App, nicht in der Beta." : !an ? "" : state.opts.notify.staf === false ? "Dafür muss auch ⭐ Neue Staffeln an sein." : hgOk === false ? "⚠ Hier nicht möglich. Die App muss auf dem Startbildschirm installiert sein." : hgS?.last ? `Zuletzt nachgesehen: ${new Date(hgS.last).toLocaleString("de-DE", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })} Uhr, ${plural(hgS.n, "Serie", "Serien")}` : "Bisher noch nicht im Hintergrund gelaufen.";
+  e.textContent = hgBeta() ? "Geht nur in der normalen App, nicht in der Beta." : !an ? "" : state.opts.notify.staf === false ? "Dafür muss auch 🔔 Neue Staffeln an sein." : hgOk === false ? "⚠ Hier nicht möglich. Die App muss auf dem Startbildschirm installiert sein." : hgS?.last ? `Zuletzt nachgesehen: ${new Date(hgS.last).toLocaleString("de-DE", { day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" })} Uhr, ${plural(hgS.n, "Serie", "Serien")}` : "Bisher noch nicht im Hintergrund gelaufen.";
 }
 // 🔔 4.71: einmal von selbst anbieten, wenn man eine Serie merkt oder ⭐/❤ gibt, sonst beim Start mit ⭐-Serien. Höchstens zweimal, dazwischen eine Woche. Nur wo es wirklich geht (installierte App) und nie, wer den Schalter selbst ausgestellt hat
 async function hgGeht() {
@@ -10396,7 +10444,7 @@ async function hgFrag(k) {
   toastLater(() => {
     hgFr = 0; if (k ? !(watch[k] || stafAn(k)) : openDialogs().length || document.hidden) return; store.set("su_hgfr", { n: z.n + 1, t: Date.now() }); $("#hgFr")?.remove();
     const t = k && (staf[k]?.title || watch[k]?.title || itemCache.get(k)?.title), e = document.createElement("section"); e.id = "hgFr"; e.popover = "manual"; e.setAttribute("role", "dialog"); e.setAttribute("aria-label", "An neue Staffeln erinnern?");
-    e.innerHTML = `<b>${zi("glocke")} An neue Staffeln erinnern?</b><p>${t ? `Bei „${esc(t)}“ und allen Serien mit ⭐ oder ❤` : "Bei allen Serien mit ⭐ oder ❤"}, auch wenn die App zu ist.</p><div><button class="small" data-hgf="">Später</button><button class="on" data-hgf="1">Ja, gern</button></div>`;
+    e.innerHTML = `<b>${zi("glocke")} An neue Staffeln erinnern?</b><p>${t ? `Bei „${esc(t)}“ und allen Serien mit 🔔 oder ❤` : "Bei allen Serien mit 🔔 oder ❤"}, auch wenn die App zu ist.</p><div><button class="small" data-hgf="">Später</button><button class="on" data-hgf="1">Ja, gern</button></div>`;
     (openDialogs().at(-1) || document.body).append(e); e.showPopover();
     e.addEventListener("click", async ev => {
       const b = ev.target.closest("[data-hgf]"); if (!b) return; ev.stopPropagation(); vib("tipp"); e.remove(); if (!b.dataset.hgf) return;
@@ -10419,7 +10467,7 @@ function stafMal() {
 function stafAuf() { stafMal(); $("#hgWeg").textContent = hgAn() ? "Erinnert auch, wenn die App zu ist: an" : "Auch erinnern, wenn die App zu ist: aus"; $("#stafDlg").showModal(); if (stafKeys().some(k => staf[k]?.s == null)) stafPruef(); else { const l = stafKeys().filter(k => progress[k] && staf[k]?.nx?.d && !detailCache.has(k)); if (l.length) pool(l, 3, k => titleDetails("tv", Number(k.split(":")[1])).catch(() => {})).then(() => { if ($("#stafDlg").open) stafMal(); }); } }
 function stafWeg(k) { const alt = staf[k] && { ...staf[k] }; if (favs[k]) staf[k] = { ...stafRec(k), aus: 1 }; else delete staf[k]; stafSave(); return () => { if (alt) staf[k] = alt; else delete staf[k]; stafSave(); if ($("#stafDlg").open) stafMal(); if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k); }; }
 async function stafSchalt(k, it) {
-  if (stafAn(k)) toastUndo("Keine Erinnerung mehr an neue Staffeln", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); vib("merk"); toast("⭐ Du wirst an neue Staffeln erinnert"); stafEine(k).then(stafSave).catch(() => {}); }
+  if (stafAn(k)) toastUndo("Keine Erinnerung mehr an neue Staffeln", stafWeg(k)); else { delete staf[k]; Object.assign(stafRec(k), { title: it?.title || "", poster: it?.poster || null }); stafSave(); vib("merk"); toast("🔔 Du wirst an neue Staffeln erinnert"); stafEine(k).then(stafSave).catch(() => {}); }
   if (detailKey === k && $("#dStaf")) $("#dStaf").innerHTML = stafKnopf(k);
 }
 $("#stafList").addEventListener("click", e => { const x = e.target.closest("[data-stx]"), t = e.target.closest("[data-stt]"); if (x) { const n = staf[x.dataset.stx]?.title; const z = stafWeg(x.dataset.stx); stafMal(); toastUndo(`Keine Erinnerung mehr an ${n || "die Serie"}`, z); } else if (t) { stafOk("tv:" + t.dataset.stt); openStaffeln(Number(t.dataset.stt)); } });
@@ -11341,10 +11389,13 @@ $("#optMood").addEventListener("change", e => { state.opts.moodFilter = e.target
 const vbBild = m => { let x = 0; return `<svg viewBox="0 0 570 14" preserveAspectRatio="none" aria-hidden="true">${[].concat(m).map((d, i) => { const r = i % 2 ? "" : `<rect x="${x}" y="0" width="${d}" height="14" rx="5" ry="3"/>`; x += d; return r; }).join("")}</svg>`; };
 function vbMal() {   // Stärke und Musterbilder. Die Balken zeigen die Dauer in der gewählten Stärke
   const st = vbStufe(); $$("#vbSt [data-vbst]").forEach(b => { b.classList.toggle("on", b.dataset.vbst === st); b.setAttribute("aria-pressed", b.dataset.vbst === st); }); if (!$("#vibD").open) return;
-  $("#vibL").innerHTML = Object.entries(VIB).map(([k, [n, t, m, , p]]) => `<button type="button" data-vib="${k}"><b>${n}</b><small>${t}</small>${vbBild(vbMass(p || m))}</button>`).join("") + `<p class="help">${navigator.vibrate ? "Striche sind Stöße, Lücken sind Pausen. Spürst du nichts, hat das Gerät keinen Motor oder Vibration ist in den Handy-Einstellungen aus." : "Dieses Gerät kann im Browser nicht vibrieren. Auf dem iPhone erlaubt Apple es keiner Web-App. Die Bilder zeigen, wie es sich auf Android anfühlt."}</p>`;
+  $("#vibL").innerHTML = Object.entries(VIB).map(([k, [n, t, m, , p]]) => `<div class="vbk${vbNicht(k) ? " nix" : ""}"><button type="button" data-vib="${k}"><b>${n}</b><small>${t}</small>${vbBild(vbMass(p || m))}</button><button type="button" class="vbz" role="switch" data-vbz="${k}" aria-checked="${!vbNicht(k)}" aria-label="${n}: Vibration"><i></i></button></div>`).join("") + `<button type="button" class="small" data-vballe style="grid-column:1/-1;text-align:center;display:block">${Object.keys(VIB).some(vbNicht) ? "Alle wieder an" : "Alle aus"}</button>` + `<p class="help">${navigator.vibrate ? "Striche sind Stöße, Lücken sind Pausen. Spürst du nichts, hat das Gerät keinen Motor oder Vibration ist in den Handy-Einstellungen aus." : "Dieses Gerät kann im Browser nicht vibrieren. Auf dem iPhone erlaubt Apple es keiner Web-App. Die Bilder zeigen, wie es sich auf Android anfühlt."}</p>`;
 }
 $("#vibD").addEventListener("toggle", vbMal);
 $("#vibL").addEventListener("click", e => {
+  const z = e.target.closest("[data-vbz]"), al = e.target.closest("[data-vballe]");
+  if (z || al) { const a = { ...(state.opts.vibAus || {}) }, ks = Object.keys(VIB), alleAn = ks.some(vbNicht); if (z) { const k = z.dataset.vbz; if (a[k]) delete a[k]; else a[k] = 1; } state.opts.vibAus = z ? a : alleAn ? {} : Object.fromEntries(ks.map(k => [k, 1])); saveOpts();
+    $$("#vibL [data-vbz]").forEach(x => { const an = !vbNicht(x.dataset.vbz); x.setAttribute("aria-checked", an); x.parentNode.classList.toggle("nix", !an); }); $("#vibL [data-vballe]").textContent = ks.some(vbNicht) ? "Alle wieder an" : "Alle aus"; return; }
   const b = e.target.closest("[data-vib]"); if (!b) return; const [, , m, , p] = VIB[b.dataset.vib]; vbWill = null; clearTimeout(vbT); vbT = 0; vbEnde = 0; vbJetzt(p || m, 5, true);   // Ausprobieren geht auch, wenn Vibration aus ist
   if (!isRM()) b.querySelectorAll("rect").forEach(r => r.animate([{ opacity: .25 }, { opacity: 1 }], { duration: 160, delay: +r.getAttribute("x"), fill: "backwards" }));
 });
@@ -13803,10 +13854,10 @@ async function loadMf(reset) {
   return loadPaged(true, () => ja ? mfSource(ja) : makeSource(discoverSpecs(), sortCmp()), keep, st, { noLang: true });
 }
 function mfSource(ids) {   // feste Liste aus Wikidata, geprüft mit denselben Filtern wie Entdecken
-  const cf = searchCats(), mit = mfKw(1), ohne = mfKw(2), fskZ = d => { const m = /\d+/.exec(fskOf(d._t, d) || ""); return m ? +m[0] : null; }; ids = ids.filter(k => typesNow().includes(k.split(":")[0]));
+  const cf = searchCats(), mit = mfKw(1), ohne = mfKw(2); ids = ids.filter(k => typesNow().includes(k.split(":")[0]));
   const lade = async l => { const r = await pool(l, 8, async k => { const [t, id] = k.split(":"), d = await exDetails(t, Number(id)).catch(() => null); if (!d) return null; const it = norm(d, t), kw = kwList(d).map(x => String(x.id)); it.minutes = d.runtime || d.episode_run_time?.[0] || 0; it.ctry = t === "tv" ? d.origin_country || [] : (d.production_countries || []).map(c => c.iso_3166_1); it.stt = d.status || ""; if (state.gsel.mini && t === "tv") await titleDetails("tv", d.id).catch(() => null);
       if (!mit.every(x => x.split("|").some(y => kw.includes(y))) || ohne.some(x => x.split("|").some(y => kw.includes(y))) || mfSpr() && it.lang !== mfSpr() || cf && !cf.ok(it) || !numOk(it) || state.opts.days && (!it.date || daysUntil(it.date) < -state.opts.days || daysUntil(it.date) > 0)) return null;
-      if (state.opts.fsk != null) { const f = fskZ({ ...d, _t: t }), z = +state.opts.fsk, mo = state.opts.fskMode; if (f == null || (mo === "lte" ? f > z : mo === "gte" ? f < z : f !== z)) return null; } return it; }); return r.filter(Boolean); };
+      return fskPasst(fskZahl(t, d)) ? it : null; }); return r.filter(Boolean); };
   let i = 0, buf = null; if (state.sort.key === "pop") return { next: async () => { const l = ids.slice(i, i += 20); return lade(l); }, exhausted: () => i >= ids.length };
   return { next: async () => { if (!buf) buf = (await lade(ids.slice(0, 300))).sort(sortCmp()); return buf.splice(0, 20); }, exhausted: () => !!buf && !buf.length };
 }
@@ -16943,15 +16994,17 @@ function buzz(m, r = 1) {   // sammeln und nach dem laufenden Klick einmal ausl�
   if (vbStufe() === "aus" || !navigator.vibrate || (!r && vbSchon)) return; if (!vbWill || r >= vbWill.r) vbWill = { m, r };
   vbT ||= setTimeout(() => { const w = vbWill; vbT = 0; vbWill = null; vbJetzt(w.m, w.r); }, 0);
 }
+const vbNicht = k => !!state.opts.vibAus?.[k];   // einzeln abgeschaltete Bedeutungen
 function vib(k) {
+  if (vbNicht(k)) { if (k === "lang") vbGehalten = true; return; }
   if (k === "rast") { const n = performance.now(); if (n - vbRastT < 45) return; vbRastT = n; vbJetzt(VIB.rast[2], 1); return; }   // Bremse: schnelles Ziehen rattert nicht
   if (k === "lang") vbGehalten = true; buzz(VIB[k][2], VIB[k][3]);
 }
-const vibStern = n => n ? buzz(Array.from({ length: n * 2 - 1 }, (_, i) => VIB.sterne[2][i % 2]), 3) : vib("um");
+const vibStern = n => n ? vbNicht("sterne") || buzz(Array.from({ length: n * 2 - 1 }, (_, i) => VIB.sterne[2][i % 2]), 3) : vib("um");
 document.addEventListener("pointerdown", () => { vbGehalten = false; }, true);
 document.addEventListener("click", e => {   // Loslassen nach langem Drücken zählt nicht noch einmal, Klicks der App selbst auch nicht (Nachladen beim Scrollen)
   const t = e.target; if (!e.isTrusted || vbGehalten || !t.closest("button:not(:disabled), .card, a.btnlink, .ptile a, label.tog, [data-spa], [data-pid], .drow, .nx")) return;
-  if (t.closest("#tabs button, .dback, a.btnlink, .ptile a") || (!t.closest("button, label, .stars") && t.closest(".card, [data-pid], .drow, .nx"))) { vbJetzt(VIB.tipp[2], 0); vbSchon = true; setTimeout(() => { vbSchon = false; }, 0); }   // reines Öffnen und Wechseln: sofort, auch wenn der Aufbau danach dauert
+  if (t.closest("#tabs button, .dback, a.btnlink, .ptile a") || (!t.closest("button, label, .stars") && t.closest(".card, [data-pid], .drow, .nx"))) { if (vbNicht("tipp")) return; vbJetzt(VIB.tipp[2], 0); vbSchon = true; setTimeout(() => { vbSchon = false; }, 0); }   // reines Öffnen und Wechseln: sofort, auch wenn der Aufbau danach dauert
   else vib("tipp");
 }, true);
 document.addEventListener("change", e => { if (e.target.type === "checkbox" || e.target.type === "radio") vib("um"); }, true);
@@ -22081,7 +22134,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("logoWahl plakatFrei raumFilme raumBuch kisten kisteA lrStil lrStern mate mateAn mateAus matePreis land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics vbSt moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
+const SU_KEYS = new Set("vibAus logoWahl plakatFrei raumFilme raumBuch kisten kisteA lrStil lrStern mate mateAn mateAus matePreis land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics vbSt moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {
