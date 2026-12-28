@@ -6,7 +6,7 @@ module.exports = {
     const { step, cap, ev, w, tap, page: p } = h, da = (f, a) => p.waitForFunction(f, a, { timeout: 60000 }).catch(() => {});
     const zu = async () => { await ev(() => document.querySelectorAll('dialog[open]').forEach(d => d.close())); await w(900); };
     await step('alchemie', async cut => {
-      await ev(() => { state.opts.alchAnim = false; state.opts.alchAll = true; AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
+      await ev(() => { state.opts.alchAnim = false; state.opts.showAll = true; AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
       await da(() => document.querySelector('#alOut .alres')); await ev(() => document.querySelector('[data-al="wahl"]').click()); await da(() => /passt/.test(document.querySelector('#alSt')?.textContent || ''));
       await ev(() => document.querySelector('.alcols').scrollIntoView()); await w(500); await cap('⚗️ Selbst wählen: Zahlen als Übersicht'); cut(); await w(2000);
       await tap('.alcol:last-child [data-mk="t1462"], .alcol:last-child [data-mk]'); await cap('Antippen: Unpassendes wird sofort grau'); await w(2800);

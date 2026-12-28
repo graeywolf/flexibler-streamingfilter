@@ -44,12 +44,20 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 
 ## Videos
 - **Mit echten Titeln und Bildern, keine erfundenen Sachen.** Decks kommen in Videos nicht vor.
-- Reihenfolge: Video zu 4.76, dann das Video für Beta-Tester (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
+- Video zu 4.77 ist fertig (28.12.2026). Reihenfolge danach: Video zu 4.76 nachholen, dann das Video für Beta-Tester (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
 - Nie einen echten Schlüssel zeigen. Trailer und Buchcover sind in der Cloud-Umgebung gesperrt: Er müsste sie am Handy aufnehmen oder freigeben, daran erinnern.
 
 ## Netz in der Cloud-Umgebung
 - Nicht freigegeben (Stand 27.12.2026): `covers.openlibrary.org`, `archive.org`, `www.youtube-nocookie.com`, `en.wikipedia.org`, `s4.anilist.co`, `is1-ssl.mzstatic.com`, `api.tally.so`, `my.plus.rtl.de`.
 - Open Library war am 26.12.2026 gestört. Das Füllen der Bücherkisten ist deshalb in der App nur mit nachgestellten Antworten getestet.
+
+## Mathebuch
+- Regler vibrieren nicht von selbst, sonst brummt das Handy beim Schieben die ganze Zeit.
+- Kein Vollbild-Knopf, keine Leiste, kein automatisches Drehen: Antippen macht das Bild groß, das genügt. Er hatte es nur übersehen, deshalb steht es jetzt beim Öffnen dabei. **Merke:** Gesten kurz zeigen, sonst findet sie niemand.
+- Kein Zeitstrahl für besondere Zahlen. Pfeile und „Mehr dazu“ genügen. Er möchte dort lesen, warum bestimmte Zahlen besondere Muster geben.
+
+## 🌐 Alle
+- Überall derselbe Schalter mit rollender Weltkugel, an heißt alles. Einmal umgelegt, gilt er in der ganzen App (28.12.2026). Bei wenig Platz kleiner, aber nichts darf dadurch verrutschen. Neue Stellen immer mit `weltTog()` und `nurMeine()`, nie mit eigener Einstellung.
 
 ## Noch offen bei ihm
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?

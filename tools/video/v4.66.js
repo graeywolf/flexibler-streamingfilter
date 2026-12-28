@@ -14,7 +14,7 @@ module.exports = {
     });
     await step('strom', async (cut, ende) => {
       await ev(() => { hideToast(); toast = () => {}; });
-      await ev(async () => { for (const id of [603, 27205, 155, 120, 671, 24428, 157336, 680, 299536, 438631]) { const d = await titleDetails('movie', id); seen['movie:' + id] = { ...record(norm(d, 'movie')), ...statsInfo('movie', d), rating: 4, seenAt: Date.now() - id % 90 * 864e5 }; } saveSeen(); state.opts.strmAll = true; openStrm(); });
+      await ev(async () => { for (const id of [603, 27205, 155, 120, 671, 24428, 157336, 680, 299536, 438631]) { const d = await titleDetails('movie', id); seen['movie:' + id] = { ...record(norm(d, 'movie')), ...statsInfo('movie', d), rating: 4, seenAt: Date.now() - id % 90 * 864e5 }; } saveSeen(); state.opts.showAll = true; openStrm(); });
       await da(() => document.querySelector('#strmBox img.in')); await tap('#strmWay'); await da(() => document.querySelectorAll('#strmFly > img').length >= 4); await cap('🌊 Szenen-Strom: Neues, Gemerkte oder Gesehene'); await w(300); cut(); await w(1700); await tap('[data-sq="seen"]'); await da(() => document.querySelectorAll('#strmFly > img').length >= 4); await w(2600); ende(); await ev(() => { state.opts.strmFly = false; delete state.opts.strmSrc; }); await view('discover');
     });
     await step('rad', async (cut, ende) => {

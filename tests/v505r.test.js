@@ -21,7 +21,7 @@ const { start, check, finish } = require('./lib'); const OUT = process.env.OUT |
   const x0 = await ev(() => $('.folg').getBoundingClientRect().right); await p.click('.folg'); await w(400);
   check('Folgen schaltet und bleibt an der Stelle', await ev(() => !!follows.persons[6384] && $('.folg').getAttribute('aria-pressed') === 'true') && Math.abs(await ev(() => $('.folg').getBoundingClientRect().right) - x0) < 2); await p.click('.folg'); await w(200);
   await p.click('#credBody [data-cact="sort"]'); check('Sortierung schaltet um', await ev(() => personState.sort === 'new' && /neueste/.test($('#credBody [data-cact="sort"]').textContent)));
-  await p.click('#credBody label:has([data-cact="alltoggle"])'); await w(300); check('🌐 und 🙈 bleiben und schalten', await ev(() => personState.all && $('[data-cact="alltoggle"]').dataset.e === '🌐' && $('[data-cact="unseentoggle"]').dataset.e === '🙈')); await zu();
+  await p.click('#credBody label:has([data-welt])'); await w(300); check('🌐 und 🙈 bleiben und schalten', await ev(() => state.opts.showAll && $('#credBody [data-welt]').dataset.e === '🌐' && $('[data-cact="unseentoggle"]').dataset.e === '🙈')); await zu();
   // Kartenrückseite: die andere eigene Karte
   await ev(() => cardCheck()); await p.waitForFunction(() => cardList().filter(c => c.pid === 6384).length > 1, null, { timeout: 40000 }).catch(() => {});
   const n = await ev(() => { cardShown = cardList().filter(c => c.pid === 6384).slice(0, 1); return cardList().filter(c => c.pid === 6384).length; }); check('mehrere eigene Karten der Person', n >= 2, String(n));

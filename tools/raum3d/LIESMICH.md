@@ -23,6 +23,7 @@ nice -n 15 node run.js raum.js hi/ ecke-tag-2     # Ende der Bücherwand am link
 nice -n 15 node run.js raum.js hi/ lese-tag-1.4   # Leseecke; mit -pos die Lage der Fächer in % (LE_F in index.html)
 nice -n 15 node run.js raum.js hi/ mate           # vier Mateflaschen für den Tisch
 nice -n 15 node run.js raum.js hi/ matez-nacht-2  # Kasten und leere Flasche im Zimmer (auch tag, abend, morgen)
+nice -n 15 node run.js raum.js hi/ buch-tag-2    # Mathebuch auf den Dielen (auch abend, morgen, nacht)
 nice -n 15 node run.js raum.js hi/ sachen         # die 24 Spielsachen auf einem Blatt
 nice -n 15 node run.js raum.js hi/ liege         # Sofa-Hai zu den vier Tageszeiten (danach webp.py)
 nice -n 15 node run.js hai2.js hi/ ansichten      # Sofa-Hai von allen Seiten (Maße: hai-masse.json)

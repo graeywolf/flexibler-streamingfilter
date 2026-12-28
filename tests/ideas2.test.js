@@ -6,7 +6,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     // #12 Person: Daniel Radcliffe, ein Titel als gesehen
     await p.evaluate(() => { seen['movie:671'] = { type: 'movie', id: 671, title: 'HP1', seenAt: Date.now(), rating: 0 }; state.opts.pUnseen = false; openPerson(10980); });
     await p.waitForFunction(() => personState?.infos, null, { timeout: 60000 });
-    await p.evaluate(() => { const c = document.querySelector('[data-cact="alltoggle"]'); if (!c.checked) c.click(); }); await p.waitForTimeout(300);
+    await p.evaluate(() => { const c = document.querySelector('#credBody [data-welt]'); if (!c.checked) c.click(); }); await p.waitForTimeout(300);
     const a = await p.evaluate(() => !!document.querySelector('#personGrid .card[data-id="671"]'));
     await p.evaluate(() => document.querySelector('[data-cact="unseentoggle"]').click()); await p.waitForTimeout(300);
     const b = await p.evaluate(() => ({ gone: !document.querySelector('#personGrid .card[data-id="671"]'), help: document.querySelector('#credBody .help')?.textContent, opt: state.opts.pUnseen }));
@@ -31,7 +31,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     check('Ohne Titel (Wikidata): Grunddaten werden geladen', wd && /Matrix/.test(wd.title) && wd.poster, JSON.stringify(wd));
     // #14 Studio: Beliebt / Neueste (A24)
     await fresh(p);
-    await p.evaluate(() => { state.opts.moreMine = false; state.opts.studioSort = 'pop'; saveOpts(); state.studio = { kind: 'company', id: 41077, name: 'A24' }; state.view = 'more'; state.more = 'studio'; renderNav(); loadView(true); });
+    await p.evaluate(() => { state.opts.showAll = true; state.opts.studioSort = 'pop'; saveOpts(); state.studio = { kind: 'company', id: 41077, name: 'A24' }; state.view = 'more'; state.more = 'studio'; renderNav(); loadView(true); });
     await p.waitForFunction(() => document.querySelectorAll('#grid .card').length >= 10, null, { timeout: 60000 });
     check('Studio: Sortier-Knopf da (Beliebt)', await p.evaluate(() => !$('#studioSort').hidden && /Beliebt/.test($('#studioSort').textContent)));
     await p.click('#studioSort');
@@ -51,12 +51,12 @@ const { start, fresh, check, finish, OUT } = require('./lib');
     check('Würfel: 4× würfeln ohne Doppelte', ids.length >= 8 && new Set(ids).size === ids.length, ids.length + ' Titel, ' + new Set(ids).size + ' verschieden');
     await p.evaluate(() => $('#rndDlg').close());
     // #16 Ähnliche Titel: 🌐 Alle
-    await p.evaluate(() => { state.opts.recAll = false; state.opts.showAll = false; saveOpts(); openDetail('movie', 603); });
+    await p.evaluate(() => { state.opts.showAll = false; saveOpts(); openDetail('movie', 603); });
     await p.waitForSelector('[data-act="recs"]', { state: 'attached', timeout: 30000 }); await p.evaluate(() => dTabAuf($('#recBox'))); await p.click('[data-act="recs"]');
-    await p.waitForSelector('[data-recall]', { timeout: 60000 });
+    await p.waitForSelector('#recBox [data-welt]', { timeout: 60000 });
     const r1 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length }));
-    await p.click('#recBox label.tog'); await p.waitForFunction(() => document.querySelector('[data-recall]')?.checked, null, { timeout: 60000 }); await p.waitForTimeout(500);
-    const r2 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length, opt: state.opts.recAll }));
+    await p.click('#recBox label.tog'); await p.waitForFunction(() => document.querySelector('#recBox [data-welt]')?.checked, null, { timeout: 60000 }); await p.waitForTimeout(500);
+    const r2 = await p.evaluate(() => ({ n: document.querySelectorAll('#recBox .card').length, dim: document.querySelectorAll('#recBox .card.dim').length, opt: state.opts.showAll }));
     check('Ähnliche: Standard nur eigene, 🌐 Alle zeigt mehr (fremde abgedunkelt)', r1.dim === 0 && r2.n > r1.n && r2.dim > 0 && r2.opt === true, JSON.stringify([r1, r2]));
     await p.screenshot({ path: OUT + '/recs-all.png' });
     const tv = await p.evaluate(async () => { toast('Test-Meldung'); $('#detail').close(); await new Promise(r => setTimeout(r, 200)); const t = $('#toast'); return { open: t.matches(':popover-open'), h: t.offsetHeight, inDlg: !!t.closest('dialog:not([open])') }; });

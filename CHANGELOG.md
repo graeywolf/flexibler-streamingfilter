@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.78 – Mathebuch und ein Schalter für alle Dienste
+- **Mathebuch im Raum (P37, Schritt 1):** aufgeschlagenes Buch auf den Dielen (3D-Modell, vier Tageszeiten) und Knopf unter dem Raum. Inhaltsseite mit Formeln, darunter je Formel Bild, Formel mit den eingestellten Werten, zwei bis drei Regler mit Feinschritten, sechs Farbreihen, Zufall, Anfang, Bild sichern oder teilen. Ziehen und mit zwei Fingern vergrößern, einmal antippen zeigt nur das Bild.
+- **Schritt 2:** Mandelbrot (Hochzahl 2 bis 8, Schritte, Farbwellen, bis 10¹²-fach) und Julia (Punkt auf einer kleinen Mandelbrot-Karte wählen, Wanderung am Rand entlang). Gerechnet auf der Grafikkarte (WebGL 2): eine genaue Bahn für die Bildmitte, je Bildpunkt nur die Abweichung. In Bewegung gröber, danach in Streifen scharf. Ersatz ohne Grafikkarte von Hand, dort langsamer.
+- **Schritt 3, Endlos-Zoom:** Knopf „Endlos“ auf dem Bild bei Mandelbrot und Julia. Mandelbrot fährt auf eine kleine Kopie des Ganzen zu (zwölf ausgesuchte Wege in zufälliger Reihenfolge, aus der eigenen Ansicht heraus wird eine Kopie in der Nähe gesucht) und beginnt dort überblendet von vorn. Julia fährt auf einen festen Punkt zu, um den sich das Bild genau wiederholt. Der Knopf zählt die Vergrößerung weiter, lange drücken wählt das Tempo. Hält nach drei Minuten an, der Bildschirm bleibt so lange wach.
+- Handy quer: Bild und Regler nebeneinander, Antippen füllt den ganzen Schirm. Das große Bild zeigt unten rechts die Zoomstufe.
+- **🌐 Alle überall gleich (P29):** Statt fünf verschiedener Bedienungen für „nur meine Dienste“ gibt es an allen Stellen denselben Schalter mit rollender Weltkugel. An heißt alles, aus heißt nur deine Dienste. Einmal umgelegt, gilt er in der ganzen App, offene Fenster und die Liste dahinter ziehen nach.
+- **„Heraus“** neben „Endlos“ (bei allen Formeln, sobald hineingezoomt ist): fährt denselben Weg im gewählten Tempo zurück, nach dem Endlos-Zoom Runde für Runde. Bei Mandelbrot heißt der Knopf unten links jetzt „Tempo“, die wandernden Farben stecken im selben Menü.
+- Mandelbrot macht das Zoomen mit zwei Fingern beim Öffnen kurz vor, bis man es selbst getan hat (höchstens dreimal), und jede Formel sagt dazu, dass Antippen das Bild groß zeigt. „Mehr dazu“ erklärt, warum so tiefes Zoomen am Handy geht.
+- **Nach der ersten Rückmeldung:** Regler vibrieren nur noch auf Wunsch (Knopf „Vibration“, Standard aus). − und + laufen beim Halten fließend weiter. „Bewegen“ lange drücken: langsam, mittel, schnell, gilt auch für − und +. Zeile unter der Formel: Pfeile springen zur nächsten besonderen Stelle, in der Mitte öffnet sich „Mehr dazu“ mit Formel, Begründung für die eingestellten Zahlen und besonderen Stellen als kleine Bilder.
+- Weitere Formeln: Multiplikationskreise, Spirograph (Rad rollt sichtbar im Ring), Goldener Winkel mit einfärbbaren Spiralen.
+- Der Rechenteil `daten/mathe.js` (66 KB) lädt erst beim Öffnen und ist auch offline da. Bewegung hält nach einer Minute an. Einstellungen in `su_mathe`, in der Sicherung enthalten.
+- ⓘ „Was ist neu“: Der Stern funkelt beim Aufklappen.
+
 ## v4.77 – Folgenführer, Karten mit Glück und eine große Prüfrunde
 - **Sammelkarten:** Stufe und Holo stehen nach dem Ziehen fest (`su_cardst`) und ändern sich nicht mehr. Holo ab Silber mit Hauptrolle zu einem Drittel statt immer. „Alle auf einmal“ öffnet sämtliche Packungen, „Sammlung neu aufreißen“ (⚙ → Sammelkarten) legt die Karten zurück in Packungen, gelost wird dabei nur beim ersten Mal. „Kennst du aus“ auf der Rückseite führt zum Titel.
 - **Folgenführer** im Titel-Fenster einer Serie: Folgen mit Bild, Text und Wertung. Serienkurve, Heatmap, „Beste Folge“ und „Schwächste“ öffnen die Folge darin. Texte und Bilder ungesehener Folgen bleiben dabei verdeckt.

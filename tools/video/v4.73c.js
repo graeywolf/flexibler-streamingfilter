@@ -30,7 +30,7 @@ module.exports = {
     await zu();
     await step('nebel', async (cut, ende) => { await ev(() => openFog()); await da(() => document.querySelector('.fgc')); await w(1500); await cap('🌫 Nebelkarte: eine Bahn je Genre'); cut(); await w(2000); await tap('[data-fg="35|2000"]'); await w(2200); ende(); });
     await zu();
-    await step('strom', async (cut, ende) => { await ev(() => { state.opts.strmFly = false; state.opts.strmAll = true; openStrm(); }); await da(() => document.querySelector('#strmBox img.in')); await w(1500); await cap('🎞 Szenen-Strom: halten = Titel, noch mal halten = öffnen'); cut(); await w(1200); const halt = async () => { await p.mouse.move(200, 330); await p.mouse.down(); await w(560); await p.mouse.up(); }; await halt(); await w(1700); await halt(); await w(2200); ende(); });
+    await step('strom', async (cut, ende) => { await ev(() => { state.opts.strmFly = false; state.opts.showAll = true; openStrm(); }); await da(() => document.querySelector('#strmBox img.in')); await w(1500); await cap('🎞 Szenen-Strom: halten = Titel, noch mal halten = öffnen'); cut(); await w(1200); const halt = async () => { await p.mouse.move(200, 330); await p.mouse.down(); await w(560); await p.mouse.up(); }; await halt(); await w(1700); await halt(); await w(2200); ende(); });
     await zu();
   },
 };

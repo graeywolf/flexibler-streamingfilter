@@ -17,7 +17,7 @@ module.exports = {
     const ruhig = () => p.addStyleTag({ content: '#toast{display:none!important}' });   // keine Erfolgs-Meldungen im Bild
     // 1 · Szenen-Strom
     await step('strom', async (cut, ende) => { await ruhig();
-      await ev(() => { state.opts.strmFly = true; state.opts.strmAll = true; saveOpts(); openStrm(); }); await da(() => document.querySelectorAll('#strmFly > img').length > 5); await w(7000);
+      await ev(() => { state.opts.strmFly = true; state.opts.showAll = true; saveOpts(); openStrm(); }); await da(() => document.querySelectorAll('#strmFly > img').length > 5); await w(7000);
       await cap('🌫 Was schaue ich heute? Szenen statt Listen'); cut(); await w(3200); await ev(() => { const l = [...document.querySelectorAll('#strmFly > img')].filter(x => { const q = x.getBoundingClientRect(); return q.left > 0 && q.right < innerWidth + 60; }).sort((a, b) => b.width - a.width); if (l[0]) flyPick(l[0]); }); await w(1500); await ev(() => strmReveal(ST.pick)); await w(2200); ende(); await heim();
     });
     // 2 · Film
@@ -61,7 +61,7 @@ module.exports = {
     });
     // 8 · Alchemie, Handschrift
     await step('alchemie', async (cut, ende) => { await ruhig();
-      await ev(() => { state.opts.alchAnim = false; state.opts.alchAll = true; state.opts.alchKw = true; saveOpts(); AL.a = { type: 'movie', id: 603, title: 'Matrix', poster: seen['movie:603']?.poster }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai', poster: null }); });
+      await ev(() => { state.opts.alchAnim = false; state.opts.showAll = true; state.opts.alchKw = true; saveOpts(); AL.a = { type: 'movie', id: 603, title: 'Matrix', poster: seen['movie:603']?.poster }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai', poster: null }); });
       await da(() => document.querySelectorAll('#alOut .alwhy').length > 2); await w(900); await cap('⚗️ Zwei Filme mischen, Neues finden'); cut(); await w(1600); await ev(() => $('#alOut').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(4100); ende(); await heim();
     });
     await step('hand', async (cut, ende) => { await ruhig(); await ev(() => openHand()); await da(() => HD.rows && document.querySelector('#handBody .hand')); await w(900); await cap('🖋 Wer steckt hinter deinen Lieblingsfilmen?'); cut(); await w(4900); ende(); await heim(); });

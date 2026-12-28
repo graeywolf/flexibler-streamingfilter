@@ -16,7 +16,7 @@ module.exports = {
       await tap('#mfRow [data-mf]'); await da(() => !state.loading && document.querySelectorAll('#grid .card').length > 3); await w(2000); await ende();
     });
     await step('mischen', async cut => {
-      await ev(() => { state.opts.alchAnim = false; state.opts.alchAll = true; state.opts.alchKw = true; saveOpts(); AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
+      await ev(() => { state.opts.alchAnim = false; state.opts.showAll = true; state.opts.alchKw = true; saveOpts(); AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
       await da(() => document.querySelectorAll('#alOut .alwhy').length > 2); await cap('⚗️ Merkmale beider Titel mischen'); cut(); await w(1200);
       await ev(() => $('#alOut').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(2600); await ende();
     });

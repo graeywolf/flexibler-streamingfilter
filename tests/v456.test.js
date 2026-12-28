@@ -44,7 +44,7 @@ const { start, check, finish, OUT } = require('./lib');
   check('↶ holt es zurück', await ev(() => mst.length === 1));
 
   // Alchemie
-  await ev(() => { state.mf = []; state.searchOpen = false; state.opts.alchAnim = false; state.opts.alchAll = true; saveOpts(); renderNav(); });
+  await ev(() => { state.mf = []; state.searchOpen = false; state.opts.alchAnim = false; state.opts.showAll = true; saveOpts(); renderNav(); });
   await ev(() => { AL.a = { type: 'movie', id: 120, title: 'Der Herr der Ringe' }; AL.b = null; openAlch({ type: 'movie', id: 616, title: 'Last Samurai' }); });
   await warte(() => document.querySelector('#alOut .alres'));
   await p.click('[data-al="wahl"]');
