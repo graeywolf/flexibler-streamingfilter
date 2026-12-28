@@ -103,7 +103,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Titel und Rolle |
 | Tafel | Bei Filmreihen im Reiter „Reihe“: je Teil Bewertung, Länge, Einnahmen und Kosten, blauer Rand = gesehen. Oben steht, wie lange alles am Stück dauert. Unten umschaltbar auf die Bergtour |
 | Bilder zur Reihe | Plakate der ganzen Filmreihe stehen beim Polaroid und bei den Sammelkarten (🖼) mit zur Auswahl |
-| Vibration | ⚙ → 🎨 → Animationen: aus, leicht, normal oder kräftig. Unter „Muster fühlen“ siehst du den Rhythmus jeder Bedeutung (Gemerkt, Gesehen, je Stern ein Schlag, Seltenes, Gelöscht …) und kannst ihn ausprobieren. Beim Halten zum Löschen werden die Stöße länger. Auf dem iPhone geht Vibration im Browser nicht |
+| Vibration | ⚙ → 🎨 → Animationen: aus, leicht, normal oder kräftig. Unter „Muster fühlen“ siehst du den Rhythmus jeder Bedeutung (Gemerkt, Gesehen, je Stern ein Schlag, Seltenes, Gelöscht …) und kannst ihn ausprobieren. Beim Halten zum Löschen werden die Stöße länger. Auf dem iPhone geht Vibration im Browser nicht Der Schalter daneben stellt eine einzelne Bedeutung ab |
 | 📖 Nach dem Buch … | Im Titel-Fenster unter Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
 | 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter Inhalt und Mehr |
@@ -139,6 +139,11 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🎞 Original und Neuverfilmung | Titel-Fenster → Entdecken → Universum. Der Knopf sagt schon, ob es ein Original oder andere Fassungen gibt. Im Bild stehen sie nach Jahr, je höher desto besser bewertet, ✓ heißt gesehen |
 | 🖼 Plakate ohne Schrift | Sammelkarten ohne Foto zeigen Plakate ohne Titel darauf. Gibt es keins, bleibt das normale. Ausschalten: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
+| 🎴 Sammlung neu aufreißen | ⚙ → 🃏 Sammelkarten: legt alle Karten zurück in Packungen. Stufe und Holo werden nur beim ersten Mal neu gelost. „Alle auf einmal“ öffnet den ganzen Stapel. Deine Titel bleiben unberührt |
+| 📺 Folgenführer | Bei einer Serie im Titel-Fenster: alle Folgen mit Bild, Text und Wertung (kann spoilern). Auch über Serienkurve und Heatmap, dann bleiben Texte ungesehener Folgen verdeckt |
+| ✒ Falscher Schriftzug | Im Titel-Fenster lange auf den Schriftzug drücken → normale Schrift. Selbst wählen: ⚙ → 🛠 Entwickler |
+| ★ Schnell bewerten | Titelbild lange drücken → Sterne. Derselbe Stern nochmal nimmt die Bewertung weg |
+| 🎲 Nur Gemerktes | Im Zufall: würfelt aus deiner Merkliste statt aus allem |
 | 🗂 Kartendecks | 🃏 → 🗂 Decks: wischen = blättern, ＋ = eigenes Deck, weitergeben und einlesen |
 | 🧵 Filmfäden | 🎲 oder Statistik → Filmfäden: sechs deiner Leute und wo sie sich treffen. 🔀 holt andere Leute, ✨ tauscht alle sechs, ⇄ tauscht eine Person aus (alle aus deinen Titeln, Suche nach Name oder Titel). Gesicht antippen → „🧵 Passende Leute dazu“ baut das Bild um diese Person neu auf. 🎬 Beispiele: Star Wars, Marvel, Harry Potter und mehr, oder jede Filmreihe über die Suche. 📌 merkt ein Bild. Oben rechts wählst du, welche Titel an den Fäden hängen: gesehene, gemerkte, dazu was auf deinen Diensten läuft, was im Kino ist oder bald kommt, oder die bekanntesten. Das Auge links oben am Poster ist offen, wenn du den Titel gesehen hast, Antippen wechselt (ohne Datum, mit ↶). Filmjahr oder „Mein Weg“ |
 | 🧵 Staffel-Fäden | Lange Serien Staffel für Staffel: Jede Person ist ein Faden, das Gesicht zeigt, wo sie dazukommt, die Spitze, wo sie geht. Serie öffnen → Entdecken → „Wann dabei?“ → „Als Fäden ansehen“, oder Filmfäden → 🎬 Beispiele (dort auch jede Serie suchen) |
@@ -152,7 +157,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⚗️ Titel-Alchemie | 🎲 → ⚗️ oder lange auf eine Kachel drücken: zwei Titel mischen, die Begründung steht unter jedem Ergebnis. 🏷 mischt die Merkmale beider Titel, mit 🎛 wählst du sie selbst; die Zahl zeigt, wie viel passt. Nach dem ersten Merkmal wird grau, was nicht dazu passt |
 | 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 👆 Bedienung → 🎲 Würfel-Menü |
 | 👁 „Geschaut?“ | Nach dem Zurückkommen vom Streamingdienst fragt die App einmal, ob du fertig geschaut hast. An/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster |
-| 🎬 Seh-Kalender | Im Kalender zeigen vergangene Tage, was du geschaut hast. Tag antippen zeigt die Titel, „👁 Geschautes zeigen“ schaltet es ab |
+| 🎬 Seh-Kalender | Im Kalender zeigen vergangene Tage, was du geschaut hast. Tag antippen zeigt die Titel, „👁 Geschautes zeigen“ schaltet es ab. Die Liste beginnt mit heute, Vergangenes liegt in der Klappe „Schon vorbei“ |
 | 👋 Meldung wegwischen | Meldung unten zur Seite oder nach unten schieben |
 | 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
 | 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |

@@ -419,6 +419,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, freigegeben, nur Beta; 1 bis 5 sind Pflicht)
+**Stand 28.12.: 1 bis 5 gebaut (in Beta). Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. Offen: P29 (Schalter „nur meine Dienste“ überall gleich, mittelgroß). Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
+
 1. **Sammelkarten:** 350, 349, 352 mit 346.
 2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
 3. **Fehler:** 345, P1 bis P7, P11, P13, P16, P17, P23 bis P28, P36.

@@ -450,7 +450,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .collitem .card { width: 100%; }
   .collitem .card .meta .facts, .collitem .card .meta .gen { display: none; }
   .collitem.here .card { outline: 2px solid var(--accent); border-radius: 10px; }
-  .collitem .cnum { position: absolute; z-index: 2; left: 50%; transform: translateX(-50%); top: 6px; background: var(--accent); color: #0b1220; font-weight: 700; font-size: 12px; border-radius: 999px; min-width: 20px; text-align: center; padding: 1px 6px; }
+  .collitem .poster { position: relative; } .collitem .cnum { position: absolute; z-index: 2; right: 6px; top: 148px; background: var(--accent); color: #0b1220; font-weight: 700; font-size: 12px; border-radius: 999px; min-width: 20px; text-align: center; padding: 1px 6px; }
   .dacts .tr { font-size: 15px; font-weight: 600; background: var(--accent); color: #000; border-color: transparent; text-decoration: none; }
   .ovtext { margin: 6px 0 0; }
   .ovtext.clamp { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -1640,6 +1640,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .fgs { margin: 12px 0; } .fge { position: relative; padding: 8px; margin: -8px; border-radius: 14px; content-visibility: auto; contain-intrinsic-size: auto 120px; } .fge.ziel { background: color-mix(in srgb, var(--accent) 16%, transparent); } .fge .st { overflow: hidden; } .fge .st img { width: 100%; height: 100%; object-fit: cover; display: block; } .fge.zu .st img { filter: blur(14px); transform: scale(1.15); } .fge p { grid-column: 1 / -1; margin: 0 !important; } .fge.zu p { display: none; } .fge .small { margin-top: 6px; }
   .epgo { display: flex; align-items: center; gap: 8px; width: 100%; margin-top: 8px; justify-content: center; } button.epb { display: block; width: 100%; text-align: left; font-size: 13px; padding: 7px 10px; min-height: 0; white-space: normal; } button.epb::after { content: "›"; float: right; color: var(--muted); }
   .dgrid.mb button.coll > span { min-width: 0; max-width: calc(100% - 46px); white-space: normal; overflow-wrap: break-word; hyphens: manual; } .dgrid .spoi { display: table; margin-top: 2px; font-style: normal; font-size: 10.5px; padding: 0 7px; } @media (max-width: 400px) { .dgrid.mb button.coll > span { max-width: calc(100% - 38px); font-size: 12.5px; letter-spacing: -.25px; } .dgrid.mb button.coll > .zb { width: 38px !important; height: 24px !important; } }
+  #grid > .pstrip.nach { order: -1; } #grid > .pstrip.nach ~ .card:nth-child(-n+4) { order: -2; } #rndWo { margin: 8px 0; }
   .title .year.jt { white-space: nowrap; }
   .mast button.an { color: var(--star); } #toast .mast { justify-content: center; margin-top: 4px; } #toast .mast button { min-width: 44px; min-height: 40px; font-size: 25px; flex: 0 0 auto; padding: 4px 0; background: none !important; border: 0; margin: 0; box-shadow: none; }
   .vbk { position: relative; display: grid; } .vbk > button:first-child { padding-right: 52px !important; } .vbk.nix > button:first-child { opacity: .45; } #vibL .vbz { position: absolute; top: 0; right: 0; width: 52px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; } .vbz i { width: 32px; height: 18px; border-radius: 99px; background: var(--line); position: relative; transition: background .15s; } .vbz i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: translate .15s; } .vbz[aria-checked="true"] i { background: var(--accent); } .vbz[aria-checked="true"] i::after { translate: 14px 0; }
@@ -2754,6 +2755,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <button data-t="-1" class="small" data-help="Bis wann hast du Zeit? Es kommen nur Titel, die bis dahin zu Ende sind">bis …</button>
     </div>
     <label id="rndBis" class="rbis" hidden>Fertig sein bis <input type="time" id="rndBisT"> <span class="note" id="rndBisN"></span></label>
+    <div class="seg" id="rndWo" role="group" aria-label="Woraus würfeln?"><button class="small" data-rw="0">Alles</button><button class="small" data-rw="1">☆ Nur Gemerktes</button></div>
     <div id="rndStatus" class="help"></div>
     <div id="rndResult" class="grid mini"></div>
     <div class="actions">
@@ -3148,7 +3150,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.76";
+const VERSION = "4.77";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -4894,9 +4896,10 @@ function loadDiscover(reset) {
     () => {
       let s = `${selectionText()} · ${showAll ? "alle Anbieter (deine hervorgehoben)" : aufN(provIds)}${nmdTxt()}`;
       if (!state.shown) s = "Nichts gefunden. " + s;
-      setStatus(s + reasonsText(), false, rbHint(provIds));
+      setStatus(s + reasonsText(), false, rbHint(provIds)); if (!state.shown && filterAn()) $("#status").insertAdjacentHTML("beforeend", ` <button class="small" data-filterweg>Filter zurücksetzen</button>`);
     });
 }
+document.addEventListener("click", e => { if (e.target.closest("[data-filterweg]")) filterWeg(); });
 // „Nur gesehene“: läuft lokal über deine Gesehen-Liste, mit allen Filtern aus „Entdecken“
 async function loadSeenOnly() {
   const run = ++state.run;
@@ -4925,25 +4928,27 @@ async function loadSeenOnly() {
   setStatus(`Nur gesehene · ${selectionText()} · ${rows.length} von ${items.length}`);
 }
 
+function psNach() { const p = $("#grid > .pstrip"), c = $("#grid > .card"); if (p && c) p.classList.toggle("nach", qaNormT(itemCache.get(keyOf(c.dataset.type, Number(c.dataset.id)))?.title || "") === qaNormT(state.query)); }
 function loadSearch(reset) {
   if (reset) {   // Personen zum Suchbegriff oben als Fotoleiste
     const run = state.run + 1, q = state.query;
     tmdb("/search/person", { query: q, language: LANG }).then(r => {
       if (state.run !== run) return;
       const ps = r.results.filter(p => p.profile_path).slice(0, 12);
-      if (ps.length) $("#grid").insertAdjacentHTML("afterbegin", `<div class="pstrip">${ps.map(p => personTile({ id: p.id, name: p.name, profile_path: p.profile_path, role: deptName(p.known_for_department) })).join("")}</div>`);
+      if (ps.length) $("#grid").insertAdjacentHTML("afterbegin", `<div class="pstrip">${ps.map(p => personTile({ id: p.id, name: p.name, profile_path: p.profile_path, role: deptName(p.known_for_department) })).join("")}</div>`); psNach();
     }).catch(() => {});
   }
+  const qn = qaNormT(state.query), genau = l => qs.key === "pop" ? l.map((x, i) => [x, i]).sort((a, b) => (qaNormT(b[0].title) === qn) - (qaNormT(a[0].title) === qn) || a[1] - b[1]).map(x => x[0]) : l;
   const cf = searchCats(), on = cf && state.qAll !== state.query;   // grüne/rote Kategorien gelten auch in der Suche
   if (reset) state.qSkip = state.qOther = 0;
-  const okc = it => !on || cf.ok(it) || (state.qSkip++, false), mini = on && state.gsel.mini, map = rs => { state.qOther = (state.qOther || 0) + rs.filter(r => ["movie", "tv"].includes(r.media_type) && !typesNow().includes(r.media_type)).length; const l = rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r)); return mini ? l : l.filter(okc); };
+  const okc = it => !on || cf.ok(it) || (state.qSkip++, false), mini = on && state.gsel.mini, map = rs => { state.qOther = (state.qOther || 0) + rs.filter(r => ["movie", "tv"].includes(r.media_type) && !typesNow().includes(r.media_type)).length; const l = genau(rs.filter(r => typesNow().includes(r.media_type)).map(r => norm(r))); return mini ? l : l.filter(okc); };
   const mit = src => { if (!mini) return src; const nx = src.next; src.next = async () => { const l = await nx(); await miniLoad(l); return l.filter(okc); }; return src; };
   const params = { query: state.query, language: LANG, include_adult: false }, qs = qSort();
   return loadPaged(reset,
     () => mit(qs.key === "pop" ? makeSource([{ key: "multi", path: "/search/multi", params, map, max: on ? 8 : 0 }], () => 0) : searchSorted(params, map, qs)),
     () => true,
     () => {
-      if (on && !state.shown && state.qSkip) { state.qAll = state.query; state.qNone = true; loadSearch(true); return; }   // nichts passt: lieber alles zeigen als eine leere Seite
+      psNach(); if (on && !state.shown && state.qSkip) { state.qAll = state.query; state.qNone = true; loadSearch(true); return; }   // nichts passt: lieber alles zeigen als eine leere Seite
       const andere = () => { if (state.qOther) $("#status").insertAdjacentHTML("beforeend", ` <button class="small" data-qtyp>+ ${state.qOther} ${state.type === "movie" ? (state.qOther === 1 ? "Serie" : "Serien") : (state.qOther === 1 ? "Film" : "Filme")} zeigen</button>`); };
       if (!state.shown) { setStatus(`Nichts gefunden für „${state.query}“${state.type === "all" ? "" : state.type === "movie" ? " bei Filmen" : " bei Serien"}.`, false, state.qOther ? "" : satzT ? "Als Beschreibung verstanden: oben auf 🪄 tippen." : state.query.trim().split(/\s+/).length > 2 ? "Schreibweise prüfen oder kürzer beschreiben, z. B. „Komödie unter 90 Minuten“." : "Schreibweise prüfen oder den Originaltitel versuchen."); andere(); return; }
       const q = `Suche „${state.query}“`;
@@ -4971,11 +4976,11 @@ function searchSorted(params, map, qs) {   // die ersten 5 Seiten holen und zusa
 }
 // Steht etwas im Suchfeld, bleibt die Suche beim Antippen von Kategorie und Sortierung stehen (auch wenn gerade noch getippt wird)
 function searchKeep(sort) {   // beim Sortieren bleibt auch „Alle zeigen“ bestehen
-  clearTimeout(searchTimer); if (!sort) { state.qAll = null; state.qNone = false; }
+  clearTimeout(searchTimer); if (!sort) { state.qAll = null; state.qNone = false; state.qKat = true; }
   const q = state.searchOpen ? $("#search").value.trim() : ""; if (q !== state.query) state.qsort = null; state.query = q;
   if (!q) { $("#search").value = ""; state.searchOpen = state.mf.length > 0; } return !!q;
 }
-document.addEventListener("click", e => { if (!e.target.closest("[data-qall]")) return; state.qNone = false; state.qAll = state.qAll === state.query ? null : state.query; loadSearch(true); });
+document.addEventListener("click", e => { if (!e.target.closest("[data-qall]")) return; state.qNone = false; state.qAll = state.qAll === state.query ? null : state.query; state.qKat = !state.qAll; loadSearch(true); });
 
 // ================= Ansicht: Trends / Kino / Studios =================
 const DCLOSE = `<div class="dtop inl"><button class="dback" data-dclose title="Zurück">←</button></div>`;
@@ -8117,7 +8122,7 @@ setTimeout(() => { if (getKey()) cardCheck().catch(() => {}); }, 7000);
       if (inList) tileMenu(c, x0, y0); else tileMenuAny(c, x0, y0);
     }, 550);
   }, true);
-  const sterne = k => `<div class="mast" role="group" aria-label="Bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-tms="${i}" class="${i <= (seen[k]?.rating || 0) ? "an" : ""}" aria-label="${plural(i, "Stern", "Sterne")}">${i <= (seen[k]?.rating || 0) ? "★" : "☆"}</button>`).join("")}</div>${seen[k] ? "" : `<small class="mastn">Sterne: zählt auch als gesehen</small>`}`;
+  const sterne = k => `<div class="mast" role="group" aria-label="Bewerten">${[1, 2, 3, 4, 5].map(i => `<button data-tms="${i}" class="${i <= (seen[k]?.rating || 0) ? "an" : ""}" aria-label="${plural(i, "Stern", "Sterne")}">${i <= (seen[k]?.rating || 0) ? "★" : "☆"}</button>`).join("")}</div><small class="mastn">${!seen[k] ? "Sterne: zählt auch als gesehen" : seen[k].rating ? "Derselbe Stern nochmal: wieder weg" : "Noch ohne Sterne"}</small>`;
   const sternTipp = (e, k) => { const n = Number(e.target.closest("[data-tms]")?.dataset.tms); if (!n) return false; const weg = n === (seen[k]?.rating || 0) ? 0 : n; if (weg) vibStern(weg); maDo("stern", weg, [k]); return true; };
   function placeMenu(m, c, x, y, onAct, k) {
     m.hidden = false; c.classList.add("tmsel"); let frei = false; m.onpointerdown = () => { frei = true; };   // Loslassen des langen Drucks wählt nichts aus, auch wenn das Menü unter dem Finger liegt
@@ -8726,9 +8731,15 @@ async function rollDice(_again) {
   if (t === -1 && bis < 15) { out.classList.remove("busy"); out.innerHTML = ""; status.textContent = bis ? "Das ist zu knapp, da passt nichts mehr hinein." : "Diese Uhrzeit ist schon vorbei."; return; }
   const RT = { "-1": bis < 60 ? { tv: [8, bis] } : state.type === "tv" ? { tv: [20, Math.min(bis, 90)] } : { movie: [Math.max(60, Math.min(90, bis - 60)), bis] }, 20: { tv: [12, 30] }, 45: { tv: [31, 65] }, 90: { movie: [60, 90] }, 120: { movie: [60, 120] } }; if (eig) RT[t] = t < 60 ? { tv: [Math.max(3, t - 15), t] } : RT["-1"];
   try {
-    let specs = discoverSpecs({ "vote_average.gte": 6.5, "vote_count.gte": 50 })
+    const picks = [], used = new Set(), merk = !!state.opts.rndMerk;
+    if (merk) for (const w of shuffle(Object.values(watch))) {
+      if (picks.length >= 3 || run !== rndRun) break; const k = keyOf(w.type, w.id); if (seen[k] || RND_SHOWN.has(k)) continue;
+      const [info, d] = await Promise.all([titleProviders(w.type, w.id).catch(() => null), titleDetails(w.type, w.id).catch(() => null)]); if (!d || !state.opts.showAll && !activeOf(info).length) continue;
+      const min = await runtimeOf(w.type, d).catch(() => 0) || 0, lim = bis || t || 0; if (lim > 0 && (!min || min > lim)) continue; picks.push({ it: norm(d, w.type), info, min }); used.add(k);
+    }
+    let specs = merk ? [] : discoverSpecs({ "vote_average.gte": 6.5, "vote_count.gte": 50 })
       .map(s => ({ ...s, params: { ...s.params, sort_by: "popularity.desc" } }));
-    if (RT[t]) {
+    if (RT[t] && !merk) {
       specs = specs.filter(s => RT[t][s.key]);
       if (!specs.length) {   // Typ passt nicht zur Zeit (z. B. „nur Filme“ + 20 Min.) → passenden Typ nehmen
         const tt = Object.keys(RT[t])[0];
@@ -8738,9 +8749,8 @@ async function rollDice(_again) {
       }
       specs.forEach(s => { const [a, b] = RT[t][s.key]; s.params["with_runtime.gte"] = a; s.params["with_runtime.lte"] = b; });
     }
-    if (!specs.length) { status.textContent = "Mit dieser Auswahl gibt es nichts zu würfeln."; return; }
-    const picks = [], used = new Set();
-    for (let attempt = 0; attempt < 6 && picks.length < 3; attempt++) {
+    if (!specs.length && !merk) { status.textContent = "Mit dieser Auswahl gibt es nichts zu würfeln."; return; }
+    for (let attempt = 0; !merk && attempt < 6 && picks.length < 3; attempt++) {
       const s = specs[Math.floor(Math.random() * specs.length)];
       const first = await tmdb(s.path, { ...s.params, page: 1 });
       const pages = Math.min(first.total_pages || 1, 15);
@@ -8762,11 +8772,12 @@ async function rollDice(_again) {
     if (old.some(Boolean)) [...out.querySelectorAll(".card .poster")].forEach((e, i) => meltIn(e, old[i], i * 130));
     else [...out.children].forEach((c, i) => hopWave([c], 0, 340 + i * 90, [{ transform: `translateY(-26px) rotate(${[-5, 4, -3][i % 3]}deg)`, opacity: 0 }, { transform: `translateY(4px) rotate(${[2, -2, 1][i % 3]}deg)`, opacity: 1, offset: .7 }, { transform: "none", opacity: 1 }]));
     if (!picks.length) vib("leer");
-    status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
+    status.textContent = _again === true && picks.length ? "Alles schon gezeigt – fange von vorn an." : picks.length ? "Wie wär's damit? Antippen für Details – oder nochmal würfeln." : merk ? "Von deiner Merkliste passt gerade nichts. Mehr Zeit wählen oder aus allem würfeln." : "Nichts Passendes gefunden – Auswahl lockern oder nochmal würfeln.";
   } catch (e) { if (run === rndRun) status.textContent = errorText(e); }
   finally { if (run === rndRun) out.classList.remove("busy"); }
 }
 function renderRndFrom() {
+  if (state.opts.rndMerk) { $("#rndFrom").classList.add("ruhig"); $("#rndDlg h2 .ibt")?.classList.remove("eng"); $("#rndFrom").innerHTML = `<b class="hl">Gewürfelt wird aus deiner Merkliste.</b><br>Dienste: <b>${esc(state.opts.showAll ? "alle Anbieter" : namesOf(activeProviders()) || "–")}</b>. Kategorien und andere Filter gelten hier nicht.`; return; }
   const inc = [], exc = [];
   for (const [id, st] of Object.entries(state.gsel)) { const c = catById(id); if (c) (st === 1 ? inc : exc).push(catName(c)); }
   const cats = [inc.join(" + "), exc.length ? "ohne " + exc.join(", ") : ""].filter(Boolean).join(" · ") || "alle";
@@ -8776,7 +8787,7 @@ function renderRndFrom() {
     Dienste: <b>${esc(prov)}</b> · Kategorien: <b>${esc(cats)}</b> · ${esc(typeName(state.type))}${state.opts.fsk != null ? " · " + esc(fskLabel()) : ""}${numActive() ? " · " + esc(numText()) : ""}
     <button class="small" id="rndChange">ändern</button>`;
 }
-function renderRndTime() { $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); rndBisZeig(); }
+function renderRndTime() { $$("#rndWo button").forEach(b => { const an = (b.dataset.rw === "1") === !!state.opts.rndMerk; b.classList.toggle("on", an); b.setAttribute("aria-pressed", an); }); renderRndFrom(); $$("#rndTime button").forEach(b => b.classList.toggle("on", Number(b.dataset.t) === state.opts.rndTime)); rndBisZeig(); }
 // 🕙 Bis wann? Uhrzeit statt Dauer. rndTime = -1, die Uhrzeit steht in opts.rndBis
 let rndBisJetzt = "";
 const bisMin = z => { const m = /^(\d\d):(\d\d)$/.exec(z || ""); if (!m) return 0; const n = new Date(), d = (+m[1] * 60 + +m[2] - n.getHours() * 60 - n.getMinutes() + 1440) % 1440; return d > 720 ? 0 : d; };
@@ -8812,6 +8823,7 @@ $("#rndTime").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   state.opts.rndTime = Number(b.dataset.t); saveOpts(); rndBisZeig(true); renderRndTime(); uhr(); rollDice();
 });
+$("#rndWo").addEventListener("click", e => { const b = e.target.closest("[data-rw]"); if (!b) return; state.opts.rndMerk = b.dataset.rw === "1"; saveOpts(); vib("um"); RND_SHOWN.clear(); renderRndTime(); rollDice(); });
 $("#rndGo").addEventListener("click", () => rollDice());
 $("#rndFrom").addEventListener("click", e => {
   if (!e.target.closest("#rndChange")) return;
@@ -9596,7 +9608,7 @@ optChange("#worthLast", t => { lastSub[state.opts.worthProv] = t.value; store.se
 let searchTimer;
 $("#search").addEventListener("input", e => {
   clearTimeout(searchTimer); mfSuggest(e.target.value);
-  searchTimer = setTimeout(() => { state.query = e.target.value.trim(); state.qAll = null; state.qNone = false; if (!state.query) state.qsort = null; renderNav(); loadView(true); }, 450);
+  searchTimer = setTimeout(() => { state.query = e.target.value.trim(); state.qAll = state.qKat ? null : state.query; state.qNone = false; if (!state.query) state.qsort = null; renderNav(); loadView(true); }, 450);
 });
 // ▶ Weiterschauen: die nächste Folge jeder angefangenen Serie – oben auf der Startseite, eingeklappt bis man sie öffnet
 let homeNextRun = 0;
@@ -9890,7 +9902,7 @@ $("#peopleSearch").addEventListener("input", e => {
 });
 
 // ================= Suche, Studio folgen, Scrollen =================
-$("#btnSearch").addEventListener("click", () => { const a = $("#btnSearch").getBoundingClientRect(); state.searchOpen = true; renderNav(); $("#search").focus(); lensRun(a); });
+$("#btnSearch").addEventListener("click", () => { const a = $("#btnSearch").getBoundingClientRect(); state.searchOpen = true; state.qKat = false; renderNav(); $("#search").focus(); lensRun(a); });
 $("#searchClose").addEventListener("click", () => {
   const had = state.query; state.qsort = state.qAll = null; clearTimeout(searchTimer);
   const mf = state.mf.length; state.mf = []; mfClear();
@@ -10234,11 +10246,12 @@ function renderCalendar(auto) {
   }
   $("#calGrid").innerHTML = html;
   const inMonth = all.filter(e => e.date.startsWith(`${y}-${String(m + 1).padStart(2, "0")}`));
-  $("#calList").innerHTML = inMonth.length ? inMonth.map(e => `<div class="ce" data-k="${esc(e.k || "")}" data-d="${esc(e.date)}">
+  const zeile = e => `<div class="ce" data-k="${esc(e.k || "")}" data-d="${esc(e.date)}">
       <span class="cd">${new Date(e.date).toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" })}</span>
       ${e.poster ? `<img src="${IMG}${imgSz("w92")}${esc(e.poster)}" alt="">` : `<span class="ph"></span>`}
       <span><b>${esc(e.title || "")}</b><br><span class="note">${esc(e.note || "")}${e.auto ? "" : " · eigener Termin"}</span></span>
-      ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`).join("")
+      ${e.auto ? "" : `<button class="small cx" data-caldel="${esc(e.id)}" title="Löschen">✕</button>`}</div>`, alt = inMonth.filter(e => e.date < today), neu = inMonth.filter(e => e.date >= today);
+  $("#calList").innerHTML = inMonth.length ? (alt.length && neu.length ? `<details class="calg calalt"><summary>Schon vorbei <span class="n">${alt.length}</span></summary>${alt.map(zeile).join("")}</details>` + neu.map(zeile).join("") : inMonth.map(zeile).join(""))
     : leerHTML("klappe", "Keine Termine in diesem Monat. Eigene legst du im Titel mit der Filmklappe an.", calNaechster() ? ["cal", "Zum nächsten Termin"] : ["disc", "Titel entdecken"]);
   const mon = `${y}-${String(m + 1).padStart(2, "0")}`, G = [...SEH].filter(([ds]) => ds.startsWith(mon)).sort((a, b) => a[0].localeCompare(b[0])), gz = G.reduce((n, [, D]) => n + D.size, 0);
   if (gz) { if (!inMonth.length) $("#calList").innerHTML = ""; $("#calList").insertAdjacentHTML("beforeend", `<details class="calg"${inMonth.length ? "" : " open"}><summary>${zi("known")} Geschaut in diesem Monat <span class="n">${gz}</span></summary>${G.map(([ds, D]) => [...D.values()].map(e => `<div class="ce" data-k="${esc(e.k)}" data-d="${ds}">
@@ -10909,7 +10922,7 @@ function liquidRing(el) {
   const wave = (s, R, M) => { x.beginPath(); x.moveTo(M - R, M + R); for (let i = -R; i <= R; i += 3) x.lineTo(M + i, M + R - p * 2 * R + Math.sin(i / 11 + t * (s ? 5 : -3.6) + s * 2) * (1 + sw * 5) + i * Math.sin(t * 4.4) * sw * .16); x.lineTo(M + R, M + R); x.closePath(); };
   const f = n => {
     raf = 0; if (!c.isConnected) return; const dt = Math.min(.033, (n - (l || n - 16)) / 1000); l = n; t += dt; v += ((z - p) * 26 - v * 5) * dt; p += v * dt; sw = Math.max(0, sw * Math.pow(.36, dt)) + Math.abs(v) * dt * 1.6; const M = D / 2, R = M - 11, txt = Math.round(Math.max(0, p) * 100) + "%"; x.setTransform(q, 0, 0, q, 0, 0); x.clearRect(0, 0, D, D);
-    x.font = "800 22px system-ui"; x.textAlign = "center"; x.save(); x.beginPath(); x.arc(M, M, R, 0, 7); x.fillStyle = "#0003"; x.fill(); x.clip(); x.fillStyle = "#fff"; x.fillText(txt, M, M + 8); x.fillStyle = A; x.globalAlpha = .5; wave(0, R, M); x.fill(); x.globalAlpha = 1; wave(1, R, M); x.fill(); wave(1, R, M); x.clip(); x.fillStyle = "#0b1016"; x.fillText(txt, M, M + 8); x.restore();   // Schrift: hell über, dunkel in der Flüssigkeit
+    x.font = "800 22px system-ui"; x.textAlign = "center"; x.save(); x.beginPath(); x.arc(M, M, R, 0, 7); x.fillStyle = "#0003"; x.fill(); x.clip(); x.fillStyle = A; x.globalAlpha = .5; wave(0, R, M); x.fill(); x.globalAlpha = 1; wave(1, R, M); x.fill(); x.lineWidth = 5; x.lineJoin = "round"; x.strokeStyle = "#0b1016"; x.strokeText(txt, M, M + 8); x.fillStyle = "#fff"; x.fillText(txt, M, M + 8); x.restore();   // Schrift immer hell mit dunklem Rand, die Wasserlinie zerschneidet sie nicht
     x.lineWidth = 5; x.strokeStyle = N; x.beginPath(); x.arc(M, M, R + 6, 0, 7); x.stroke(); x.strokeStyle = A; x.lineCap = "round"; x.beginPath(); x.arc(M, M, R + 6, -1.571, -1.571 + 6.283 * Math.max(.001, Math.min(1, p))); x.stroke(); if (Math.abs(z - p) > .001 || sw > .03) raf = requestAnimationFrame(f); else l = 0;
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(f); }; el.onclick = () => { sw = Math.min(1.4, sw + .7); buzz(6); go(); };
@@ -20447,6 +20460,23 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.77": [
+           "🃏 Sammelkarten: Eine gezogene Karte behält Stufe und Holo. Holo gibt es ab Silber jetzt mit Glück statt immer, etwa jede dritte",
+           "🎴 „Alle auf einmal“ öffnet alle Packungen, „Sammlung neu aufreißen“ legt deine Karten zurück in Packungen: ⚙ → Sammelkarten",
+           "🔄 Kartenrückseite: „Kennst du aus“ ist antippbar und führt zum Titel",
+           "📺 Folgenführer im Titel-Fenster einer Serie: alle Folgen mit Bild, Text und Wertung. Texte zu Ungesehenem sind verdeckt",
+           "📈 Serienkurve und Heatmap: Folge antippen öffnet sie im Folgenführer",
+           "✒ Schriftzug passt besser zum Titel. Falscher Schriftzug? Lange drücken, dann steht die normale Schrift da",
+           "★ Titel lange drücken: gleich mit Sternen bewerten. Auch die Meldung nach „gesehen“ hat jetzt Sterne",
+           "📳 Vibration je Bedeutung abschaltbar: ⚙ → 🎨 → Animationen → „Muster fühlen“",
+           "🔙 Zurück und Reiterwechsel landen wieder an der alten Stelle, auch die Suche bleibt",
+           "🧹 ✕ in der Kategorien-Reihe räumt wirklich alle Filter ab, ↶ holt sie zurück. Der Knopf steht auch bei „Nichts gefunden“",
+           "🔎 Suche nach Namen: Ein vergessener Genre-Filter versteckt nichts mehr, der genaue Titel steht vorn",
+           "🎲 Zufall: „Nur Gemerktes“ würfelt aus deiner Merkliste",
+           "🎬 Kalender beginnt mit heute, Vergangenes liegt in einer Klappe",
+           "🔞 FSK-Filter wirkt auch bei „Nur gesehene“",
+           "📲 Einrichtung: erst installieren, dann den Schlüssel holen. RTL+ und HBO Max stehen weiter vorn",
+           "❓ ⓘ-Suche versteht mehr Wörter, z. B. bewerten, Sicherung oder Handy wechseln"],
   "4.76": [
            "🎞 Original und Neuverfilmung: Gibt es andere Fassungen, steht es im Titel-Fenster auf dem Knopf „Universum“. Darin stehen sie mit Jahr, Wertung und ✓ nebeneinander",
            "🖼 Plakate ohne Schrift auf Sammelkarten ohne Foto, der Titel steht klein darunter. Ausschalten: ⚙ → 🎨 → Sammelkarten",
@@ -21584,7 +21614,7 @@ function allAtGlanceHTML() {
       R("🎬 Kino", "Reiter 🔥/🎬/🏢 – nochmal antippen oder Umschaltleiste", "kino"),
       R("🏢 Studios &amp; Sender", "Reiter 🔥/🎬/🏢 – ☀ Sonnensystem eines Studios oben rechts · lange drücken = 📌 anpinnen", "studio"),
       R("👤 Personen", "Reiter 👤 – folgen, Netz, Wie viele Schritte", "people"),
-      R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern", "cards"),
+      R("🃏 Sammelkarten", "Reiter 👤 nochmal antippen oder Umschaltleiste · 👀 Bekannte Gesichter · ▦ Wand · 📊 Sammlung · 🗂 Decks zum Durchblättern · 🎴 „Sammlung neu aufreißen“: ⚙ → Sammelkarten", "cards"),
       R("🏆 Erfolge", "Reiter 👤/🃏/🏆 dreimal antippen – 24 Fundstücke, die in fünf Stufen wachsen. Antippen zeigt alle Stufen", "room"),
       R("☆ Merkliste", "eigene Listen, Als Nächstes, Posterwand mit Lupe, Serien-Galaxie", "watch"),
       R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen"),
@@ -21604,7 +21634,7 @@ function allAtGlanceHTML() {
       R("🧪 Stöbern", "🎲 oben – Arthouse, Channels, Themen, Laufzeit, vergessene Ecke", "explore"),
       R("🎨 Farbsuche", "🎲 oben – Titel nach Posterfarbe finden", "col"))}
     ${G("wuerfel", "Zufall &amp; Ausprobieren",
-      R("🎲 Zufall", "🎲 oben. Nach Dauer (Uhr drehen) oder „bis …“ mit Uhrzeit", "rnd"),
+      R("🎲 Zufall", "🎲 oben. Nach Dauer (Uhr drehen) oder „bis …“ mit Uhrzeit, aus allem oder nur aus deiner Merkliste", "rnd"),
       R("⚔️ Film-Duell", "🎲 oben. Zu wenig gemerkt? ✨ füllt mit Vorschlägen auf", "duel"),
       R("🍿 Filmabend", "🎲 oben", "night"),
       R("🎡 Filmabend-Rad", "🎲 oben. Auch hier füllt ✨ auf. Haken „selbst drehen“: mit dem Finger Schwung geben", "wheel"),
@@ -21631,7 +21661,7 @@ function allAtGlanceHTML() {
       R("🔁 Film nochmal gesehen", "Titel-Fenster unter den Sternen oder in Gesehen lange drücken: neuer Eintrag im Tagebuch", "seen"),
       R("✎ Zettel beim Merken", "Titel-Fenster, unter den Knöpfen gemerkter Titel"),
       R("❤ Liebling · 👁/☆ verschieben", "Kachel in Merkliste/Gesehen lange drücken"),
-      R("👁 Gesehen (früher/heute) · ☆ Merken", "jede Titel-Kachel lange drücken – überall"),
+      R("👁 Gesehen (früher/heute) · ☆ Merken · ★ Bewerten", "jede Titel-Kachel lange drücken – überall"),
       R("🗑 Liste löschen", "eigene Liste in der Merkliste lange drücken; ist sie nicht leer, kommt erst eine Warnung"),
       R("🪐 Serien-Galaxie", "Merkliste → 🪐 (bei Serien)", "galaxy"),
       R("📚 Bücherwand", "Merkliste oder Gesehen → 🖼 → 📚: die Vorlagen zu deinen Titeln, antippen zeigt Suche, Wikipedia und Reihe"))}
@@ -21651,7 +21681,7 @@ function allAtGlanceHTML() {
       R("🌍 Herkunftsland · fertig erzählte Serien", "Entdecken, auf ★ tippen, ganz unten", "num"),
       R("🎬 Neu zum Leihen und Kaufen", "Reiter Kino, dritter Knopf: digital neu in den letzten 60 Tagen"),
       R("📊 Staffeln im Vergleich", "Reiter Staffeln, aufklappen: höhere Säule = besser bewertet, gelb = beste. Staffel antippen zeigt, worum es geht (kann etwas verraten)"),
-      R("✒ Echter Schriftzug", "statt des Titels, wenn TMDB einen hat. Abschaltbar unter ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
+      R("✒ Echter Schriftzug", "statt des Titels, wenn TMDB einen hat. Falscher Schriftzug: lange drücken. Selbst auswählen: ⚙ → 🧪 Extras → 🛠 Entwickler. Abschaltbar unter ⚙ → 👆 Bedienung → 🎬 Titel-Fenster", "titleset"),
       R("Warum diese FSK?", "gepunktet unterstrichene FSK antippen, zum Beispiel „Gewalt, Bedrohung“. Meist nur bei neueren Filmen eingetragen"),
       R("🎞 Nach dem Abspann, wahre Geschichte", "kleine Zeichen neben den Bewertungen. Grüner Haken = es kommt noch eine Szene, grau = keine eingetragen. Antippen erklärt es"),
       R("♀ Frauen am Werk", "bei Filmen neben den Bewertungen: drei Punkte für Regie, Drehbuch und Hauptrolle. Voll = eine Frau dabei, Ring = nein, gestrichelt = nicht eingetragen", "titleset"),
@@ -21705,7 +21735,7 @@ function allAtGlanceHTML() {
       R("🗂 Übersicht", "als Startbild wählbar – Weiterschauen und deine meistbenutzten Bereiche", "hub"),
       R("🎛 Animations-Stil · 🧸 Kindermodus", "⚙ → 🎨 Aussehen → ✨ Animationen: Ruhig, Verspielt oder Eigene; Raupe, Rakete und Toastbrot bei Kinder &amp; Familie", "anim"),
       R("🪄 Bewegungen &amp; Animationen", "⚙ → 🎨 Aussehen → ✨ Animationen – Auge, Punkte, Figuren, Schalter, Wellen, Fenster, Planeten, Fäden … einzeln an und aus, teils in mehreren Fassungen", "anim"),
-      R("📳 Vibration mit Bedeutung", "Gemerkt, Gesehen, Sterne, Seltenes, Warnung vor dem Löschen: jedes hat sein Muster. ⚙ → 🎨 → Animationen: Stärke wählen und unter „Muster fühlen“ ausprobieren (nicht auf dem iPhone)", "store"),
+      R("📳 Vibration mit Bedeutung", "Gemerkt, Gesehen, Sterne, Seltenes, Warnung vor dem Löschen: jedes hat sein Muster. ⚙ → 🎨 → Animationen: Stärke wählen, unter „Muster fühlen“ ausprobieren und einzeln abschalten (nicht auf dem iPhone)", "store"),
       R("🎭 Genre-Animationen · 🐾 Begleiter läuft · 💡 Roter Faden", "⚙ → 🎨 Aussehen → ✨ Animationen – wie oft, zum Ansehen, an/aus", "anim"),
       R("🖼 Poster laden", "⚙ → 🎨 Aussehen → ✨ Animationen – Farbe steigt, Sofortbild, Lichtstrahl, Mosaik oder Dunkelkammer, mit Vorschau", "anim"),
       R("👤 Personen ohne Foto", "⚙ → 🎨 Aussehen – Bilder nach Genre in zehn Stilen, mehrere gleichzeitig, eigene Auswahl für den Kindermodus", "fotoset"),
@@ -21727,6 +21757,7 @@ function allAtGlanceHTML() {
       R("↩ Einstellungen rückgängig · 🕘 Verlauf · ↺ Standard", "⚙ oben rechts – ↩ lange drücken oder „:last“ suchen zeigt die letzten Änderungen · ↺ ganz unten in ⚙", "setq"),
       R("💾 Sichern &amp; Laden", "⚙ → 💾 Daten → Sichern &amp; Laden", "backup"),
       R("📥 Import aus anderen Apps", "⚙ → 💾 Daten – Letterboxd, IMDb, Trakt, Netflix", "impset"),
+      R("🗣 Sprachen · Originalsprache filtern", "⚙ → Sprachen: nur Titel in den Sprachen, die du anhakst"),
       R("🔒 Deine Daten · Speicher-Check", "⚙ → 💾 Daten → Deine Daten", "store"),
       R("🔌 Schnittstellen auf einen Blick", "⚙ → 🔑 Zugänge – was woher kommt und was es kostet", "apiset"),
       R("🍅 IMDb-Abfragen", "ⓘ – was sie verbrauchen und wo du es änderst", "omdb"),
@@ -21797,17 +21828,18 @@ function showWelcome() {
     <h2>👋 Willkommen!</h2>
     <p>Hier siehst du auf einen Blick, was auf <b>deinen</b> Streamingdiensten läuft – ohne dich durch fünf Apps zu klicken.</p>
     <ol class="steps">
+      ${isWeb && !isStandalone() ? `<li><b>Als App installieren</b> und vom Startbildschirm öffnen.${installPrompt ? ` <button class="small on" id="installBtn">Jetzt installieren</button>` : isIOS ? " In Safari: Teilen-Symbol, dann „Zum Home-Bildschirm“." : " Im Browser-Menü ⋮ „App installieren“ oder „Zum Startbildschirm hinzufügen“."}</li>` : ""}
       <li><b>Kostenlosen TMDB-Schlüssel</b> holen und eintragen (Anleitung im nächsten Fenster, dauert ca. 5 Minuten).</li>
       <li><b>Deine Dienste</b> anhaken, z. B. Netflix und Prime Video.</li>
       <li><b>Loslegen:</b> Kategorien antippen, merken, Folgen abhaken.</li>
     </ol>
-    ${isWeb && isIOS && !isStandalone() ? `<p class="eaios"><b>Auf dem iPhone zuerst:</b> Teilen-Symbol, dann „Zum Home-Bildschirm“, und die App dort öffnen. Sie hat einen eigenen Speicher. Richtest du sie hier in Safari ein, fängst du dort von vorne an.</p>` : ""}
+    ${isWeb && isIOS && !isStandalone() ? `<p class="eaios"><b>Auf dem iPhone unbedingt zuerst installieren:</b> Die App auf dem Home-Bildschirm hat einen eigenen Speicher. Richtest du sie hier in Safari ein, fängst du dort von vorne an.</p>` : ""}
     <div class="actions eaact"><button data-umsch>👀 Erst mal umschauen</button><button class="on" id="welcomeGo">Los geht's</button></div>
     <p class="note eanote">Umschauen geht ohne Schlüssel, mit erfundenen Beispieltiteln. Lieber geführt? <a href="${ANL}">Anleitung zum Mitmachen</a></p>
-    <p class="help">Tipp: <b>Lange drücken</b> auf einen Knopf erklärt ihn. Alle Symbole findest du jederzeit unter <b>ⓘ</b> oben.</p>
+    <p class="help">Tipp: <b>Lange drücken</b> auf einen Knopf erklärt ihn, auf ein Titelbild öffnet es ein Menü zum Merken, Abhaken und Bewerten. Alle Symbole findest du jederzeit unter <b>ⓘ</b> oben.</p>
     <p class="help">🔒 Deine Listen bleiben <b>nur auf diesem Gerät</b> in diesem Browser – kein Konto, kein Server. Ab und zu über ⚙ sichern schützt vor Verlust.</p>
     <p class="help">Schon eine andere Version genutzt (z. B. die HTML-Datei)? Dort ⚙ → „Sicherung herunterladen“ und hier ⚙ → „Sicherung laden“ – dann sind Merkliste &amp; Co. wieder da.</p>
-    ${isWeb && !isIOS ? `<p class="help">📲 Tipp: Über ⓘ → „App &amp; Daten“ bekommst du ein eigenes App-Symbol.</p>` : ""}`;
+    <p class="help">Ohne Installieren geht es auch, die App läuft dann einfach im Browser.</p>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
 }
 function showWhatsNew(fromVer) {
@@ -21823,9 +21855,12 @@ function showWhatsNew(fromVer) {
 $("#btnHelp").addEventListener("click", openHelp);
 // Nur ein Bereich ist offen. Klappt darüber ein langer zu, rutscht der neue sonst aus dem Bild
 $("#helpDlg").addEventListener("toggle", e => { const d = e.target; if (d.matches?.(".hsz[open]") && d.getBoundingClientRect().top < d.closest(".dlg").getBoundingClientRect().top) d.scrollIntoView({ block: "start" }); }, true);
+// Andere Wörter für dasselbe: [was jemand tippt, was in der Übersicht steht]
+const GO_WORT = [["bewerten bewertung rating note noten", "stern"], ["abhaken haken folge gesehen fortschritt episode", "folgen"], ["handy wechseln umzug neues geraet uebertragen mitnehmen", "sicher"], ["sicherung backup speichern export exportieren", "sicher"], ["sprache deutsch englisch ov untertitel", "sprach"], ["kinder jugendschutz altersfreigabe alter", "fsk"], ["loeschen entfernen", "aufraeum"], ["dunkel hell farbe design aussehen", "farb"], ["import importieren letterboxd netflix", "import"], ["benachrichtigung mitteilung erinnern erinnerung", "staffel"], ["schriftgroesse vibration brummen", "einstell"], ["zufall wuerfel", "zufall"], ["trinken energy", "mate"]].map(([a, b]) => [a.split(" "), b]);
+const goPasst = (x, w) => x.includes(w) || w.length > 3 && GO_WORT.some(([a, b]) => a.some(y => y.startsWith(w) || w.startsWith(y) && y.length > 3) && x.includes(b));
 $("#helpDlg").addEventListener("input", e => {   // Suche in „Alles auf einen Blick“
   if (e.target.id !== "goQ") return; const q = setNorm(e.target.value).split(" ").filter(Boolean); let n = 0;
-  for (const g of $$("#goGrps .gogrp")) { const t = setNorm(g.firstElementChild.textContent); let k = 0; for (const z of g.querySelectorAll(".gor")) { const x = t + " " + setNorm(z.textContent), da = q.every(w => x.includes(w)); z.hidden = !da; if (da) k++; } g.hidden = !k; g.open = !!q.length; n += k; }
+  for (const g of $$("#goGrps .gogrp")) { const t = setNorm(g.firstElementChild.textContent); let k = 0; for (const z of g.querySelectorAll(".gor")) { const x = t + " " + setNorm(z.textContent), da = q.every(w => goPasst(x, w)); z.hidden = !da; if (da) k++; } g.hidden = !k; g.open = !!q.length; n += k; }
   $("#goNix").hidden = n > 0;
 });
 $("#helpDlg").addEventListener("click", e => {
@@ -21880,7 +21915,7 @@ $("#footFeedback").addEventListener("click", e => { e.preventDefault(); openFeed
 function showInstallStep() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>✅ Fertig eingerichtet!</h2>
-    <p><b>Letzter Schritt:</b> Leg dir den Streamingfilter als App auf den Startbildschirm – dann startet er wie eine richtige App, im Vollbild und mit eigenem Symbol.</p>
+    <p>Du bist noch im Browser. Als App auf dem Startbildschirm startet der Streamingfilter im Vollbild und mit eigenem Symbol.</p>
     ${isIOS && !isStandalone() ? `<p class="eaios"><b>Auf dem iPhone:</b> Die App auf dem Home-Bildschirm hat einen eigenen Speicher und ist zuerst leer. Damit du nichts doppelt machst: hier ⚙ → 💾 Daten → „Schlüssel mitsichern“ anhaken und Sicherung herunterladen, dort über ⚙ laden.</p>` : ""}
     ${installHelpHTML()}
     <p class="help">Das Symbol kannst du vorher in ⚙ → „🎨 Farbe &amp; App-Symbol“ wählen (Dunkel, Gelb, Weiß).</p>
@@ -21912,7 +21947,7 @@ function installHelpHTML() {
   if (isStandalone()) return `<p>✅ Läuft bereits als App. Updates kommen automatisch.</p>`;
   return `${installPrompt ? `<p><button class="on" id="installBtn">📲 Jetzt installieren</button></p>` : ""}
     ${ul([
-      "<b>Android (Chrome):</b> Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“",
+      "<b>Android (Chrome, Brave, Edge):</b> Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“",
       "<b>iPhone/iPad (Safari):</b> Teilen-Symbol □↑ → „Zum Home-Bildschirm“",
       "<b>PC (Chrome/Edge):</b> Installieren-Symbol rechts in der Adressleiste"])}
     <p class="help">Wichtig fürs iPhone: Safari löscht Daten von Websites, die 7 Tage nicht geöffnet wurden. Als App auf dem Home-Bildschirm passiert das nicht. Sichern (⚙) schadet trotzdem nie.</p>`;
@@ -21960,7 +21995,7 @@ function buildProvSnap() {
   const mine = state.groups.filter(g => g.ids.some(id => chosen.has(id)));
   const before = state.groups.filter(g => !mine.includes(g) && hist.includes(g.key));
   const rest = state.groups.filter(g => !mine.includes(g) && !before.includes(g));
-  const pop = rest.filter(g => !isCh(g)).slice(0, 14);
+  const fest = rest.filter(g => !isCh(g) && wpRang(g) < 99).sort((a, b) => wpRang(a) - wpRang(b)), pop = [...fest, ...rest.filter(g => !isCh(g) && !fest.includes(g)).slice(0, Math.max(0, 16 - fest.length))];   // die bekannten zuerst, unabhängig von der Reihenfolge bei TMDB
   const amz = rest.filter(g => isCh(g) && /amazon/i.test(g.name));
   const others = rest.filter(g => !pop.includes(g) && !amz.includes(g));
   provSnap = [["✅ Deine Dienste", mine], ["🕘 Früher gewählt", before], ["⭐ Beliebt in Deutschland", pop], ["📦 Amazon-Channels", amz], ["Alle weiteren", others]];
@@ -22134,7 +22169,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("vibAus logoWahl plakatFrei raumFilme raumBuch kisten kisteA lrStil lrStern mate mateAn mateAus matePreis land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics vbSt moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
+const SU_KEYS = new Set("rndMerk vibAus logoWahl plakatFrei raumFilme raumBuch kisten kisteA lrStil lrStern mate mateAn mateAus matePreis land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics vbSt moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal zdPers zdArt zdReihe".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {

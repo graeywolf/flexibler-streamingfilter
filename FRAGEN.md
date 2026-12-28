@@ -47,3 +47,9 @@ Format:
 - **#343 Miniserie im Genre-Streifen:** nur schwarz, mit hellem Rand oder höher? → **beantwortet:** schwarz mit hellem Rand (B).
 - **#321 Lese-Rückblick:** Bücherstapel, Säulen oder Regal als Standard? → **beantwortet:** Bücherstapel, der Knopf unter dem Jahr wechselt.
 - **#310 Karten ohne Foto:** Plakat mit oder ohne Schrift? → **beantwortet:** ohne Schrift lassen.
+
+## Lauf 6 (28.12.2026, Beta 4.77)
+- **#350 Holo mit Glück:** Wie oft? → gebaut: ab Silber mit Hauptrolle etwa jede dritte Karte.
+- **#349 Serie nur teilweise gesehen:** Ab wann zählt sie fürs Holo-Los? → gebaut: ab 80 % der Folgen.
+- **P13 ✕ räumt Filter ab:** Auch „mit/ohne Gesehene“ und „alle Anbieter“? → gebaut: Die beiden bleiben stehen, sie sind eher Einstellung als Filter.
+- **P9 Namenssuche:** Ein Filter von vorher gilt nicht mehr, steht aber als Knopf daneben. Wer während der Suche eine Kategorie antippt, grenzt ein.

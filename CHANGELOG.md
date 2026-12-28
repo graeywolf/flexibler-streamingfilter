@@ -5,6 +5,23 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.77 – Folgenführer, Karten mit Glück und eine große Prüfrunde
+- **Sammelkarten:** Stufe und Holo stehen nach dem Ziehen fest (`su_cardst`) und ändern sich nicht mehr. Holo ab Silber mit Hauptrolle zu einem Drittel statt immer. „Alle auf einmal“ öffnet sämtliche Packungen, „Sammlung neu aufreißen“ (⚙ → Sammelkarten) legt die Karten zurück in Packungen, gelost wird dabei nur beim ersten Mal. „Kennst du aus“ auf der Rückseite führt zum Titel.
+- **Folgenführer** im Titel-Fenster einer Serie: Folgen mit Bild, Text und Wertung. Serienkurve, Heatmap, „Beste Folge“ und „Schwächste“ öffnen die Folge darin. Texte und Bilder ungesehener Folgen bleiben dabei verdeckt.
+- **Schriftzug:** Auswahl nach Sprache und Titel statt nur nach Stimmen. Lange drücken stellt auf normale Schrift, unter ⚙ → 🛠 Entwickler lässt sich der Schriftzug je Titel wählen (`su_logo`).
+- **Sterne beim langen Drücken** auf eine Kachel und in der Meldung nach „gesehen“.
+- **Vibration je Bedeutung** abschaltbar (`state.opts.vibAus`).
+- Zurück und Reiterwechsel merken Stelle und Suchtext, neu geöffnete Fenster beginnen oben.
+- Letzte Folge über „Als Nächstes“ oder „Weiterschauen“: Die Serie landet unter Gesehen, ↶ holt sie zurück. „Als Nächstes“ ordnet nach zuletzt geschaut und zeigt, wie viele Folgen fehlen.
+- „Schon gesehen“ fragt überall gleich: früher oder heute, auch in der Merkliste.
+- ✕ räumt alle Filter ab (Kategorien, Dienste, Jahr, FSK, Art, Zeitraum), mit ↶. Bei „Nichts gefunden“ steht der Knopf daneben.
+- FSK-Filter wirkt auch bei „Nur gesehene“.
+- Namenssuche zeigt alles, ein Filter von vorher steht als Knopf daneben. Der genaue Titel steht vor den Personen.
+- 🎲 Zufall mit „Nur Gemerktes“. Kalenderliste ab heute, Vergangenes in einer Klappe.
+- „Wieder im Kino“ statt „Kinostart“, wenn es einen früheren Start gab. Keine Staffel-Erinnerung bei beendeten Serien.
+- Einrichtung: installieren, öffnen, Schlüssel, Dienste, überall in derselben Reihenfolge. Bekannte Dienste stehen fest vorn.
+- Suche in ⓘ kennt andere Wörter für dasselbe. Abo-Check zeigt zuerst den gewählten Dienst, die Zahl im Glas ist immer lesbar. Nummern in Filmreihen verdecken die Bewertung nicht mehr.
+
 ## v4.76 – Bücherkisten, Lese-Rückblick und Vibration
 - Mehrere auswählen: Die Sterne im Menü sind nur umrandet, in der Meldung „4 Titel gemerkt“ steht kein Stern mehr davor.
 - Titel lange drücken: Loslassen löst nicht mehr versehentlich einen Knopf aus, wenn das Menü unter dem Finger aufgeht.

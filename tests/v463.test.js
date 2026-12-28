@@ -8,7 +8,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
   const meldung = () => ev(() => toastDa() ? $('#toast').textContent : ''), shot = n => p.screenshot({ path: `${OUT}/v463-${n}.png` });
   const zurueck = async () => { await p.goBack(); await w(900); };
   const liste = async (v = 'watch') => { await ev(v => { hideToast(); state.type = 'all'; state.lsq = ''; $('#lsQ').value = ''; state.opts.watchFilter = state.opts.seenFilter = 'all'; state.view = v; renderNav(); loadView(true); }, v); await warte(() => $$('#grid > .card').length); await w(900); };
-  const lang = async (k, m) => { const [t, id] = k.split(':'), c = p.locator(`#grid > .card[data-type="${t}"][data-id="${id}"] .poster`); await c.scrollIntoViewIfNeeded(); await w(200); const b = await c.boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await w(800); await p.mouse.up(); await w(250); await p.click(`#tileMenu [data-tm="${m}"]`); await w(600); };
+  const lang = async (k, m) => { const [t, id] = k.split(':'), c = p.locator(`#grid > .card[data-type="${t}"][data-id="${id}"] .poster`); await c.scrollIntoViewIfNeeded(); await w(200); const b = await c.boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await p.mouse.down(); await w(800); await p.mouse.up(); await w(250); if (m === 'move' && await ev(() => state.view === 'watch')) m = 'seennow'; await p.click(`#tileMenu [data-tm="${m}"]`); await w(600); };
   const tipp = async k => { const [t, id] = k.split(':'); await p.locator(`#grid > .card[data-type="${t}"][data-id="${id}"] .title`).click(); await w(200); };
   const tb = k => ev(k => diary.filter(x => x.k === k && x.s == null).length, k);
 
@@ -67,7 +67,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
   const nx = () => ev(() => $$('#grid .nextbar .nx').map(x => x.dataset.id).join()), haken = () => ev(() => (progress['tv:1396']?.eps?.[1] || []).join());
   await liste(); check('7 vorher in „Als Nächstes“', (await nx()).includes('1396'));
   await auf('tv', 1396); await p.click('#detailBody [data-act="watch"]'); await w(500); check('7 Entfernen: Meldung nennt den Grund', /angefangenen Serien/.test(await meldung()), await meldung()); await zu(); check('7 … sie bleibt dort', (await nx()).includes('1396'));
-  await lang('tv:1396', 'move'); check('7 „gesehen“: nicht mehr in „Als Nächstes“, Haken bleiben', !(await nx()).includes('1396') && await haken() === '1,2' && await ev(() => !!seen['tv:1396'] && !$('#grid > .card[data-id="1396"]')));
+  await lang('tv:1396', 'move'); await w(600); await ev(() => { if ($('#epAskDlg').open) $('#epAskDlg').close(); }); await w(300); check('7 „gesehen“: nicht mehr in „Als Nächstes“, Haken bleiben', !(await nx()).includes('1396') && await haken() === '1,2' && await ev(() => !!seen['tv:1396'] && !$('#grid > .card[data-id="1396"]')));
   await ev(() => { state.view = 'discover'; renderNav(); loadView(true); }); await w(2500); check('7 auch nicht in „Weiterschauen“', await ev(() => !$('#homeNext .nx[data-id="1396"]')));
   check('7 neue Folge danach: wieder dabei', await ev(() => { const s = seen['tv:1396'], a = [s.seenAt, s.addedAt, progress['tv:1396'].updated]; s.seenAt = s.addedAt = Date.parse('2010-01-01'); progress['tv:1396'].updated = 5; const f = serFertig('tv:1396', wlD('tv:1396')); [s.seenAt, s.addedAt, progress['tv:1396'].updated] = a; return !f && serFertig('tv:1396', wlD('tv:1396')); }));
 
