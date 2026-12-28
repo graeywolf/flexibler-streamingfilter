@@ -398,8 +398,9 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 
 ## Für 4.77 (Auswahl des Besitzers vom 27.12.2026, ab Montag bauen)
 - **Freigegeben:** P1 bis P7, P8, P9, P10, P11, P12, P13, P14, P15, P16, P17, P18, P19, P21, P23, P24 (Sterne schon erledigt, nur noch die Meldung), P25 bis P29, P33 bis P36.
-- **P31 Emojis in Knöpfen:** freigegeben, aber vorher zeigen, welche Knöpfe sich ändern.
-- **P32 Personen-Fenster:** erst zwei Entwürfe zeigen.
+- **P31 Emojis in Knöpfen:** gebaut (28.12.2026): „Angefangen“, „Geschautes zeigen“, „In Handy-Kalender“. Optimierer 🧮 und Spiele 🎮 behalten ihr Emoji.
+- **P32 Personen-Fenster:** gebaut (28.12.2026), Kacheln aus Entwurf A mit der Filterzeile aus Entwurf B.
+- **P36 Vibration: Muster fühlen sich am Handy alle wie ein Tick an** (28.12.2026): In der Cloud nicht nachstellbar, die App sendet je Antippen genau das richtige Muster. In der Beta gibt es dafür die Motor-Probe (⚙ → 🎨 → Vibration, ganz unten). Je nach Ergebnis: Muster als einzelne Stöße senden. Danach die Probe wieder entfernen. Beim langen Drücken auf einen Titel kam in v495 unter Last einmal ein zweiter Stoß von 20 ms, Ursache offen.
 - **P30 Serien-Genres:** „Action & Adventure“ bleibt englisch. Nicht bauen.
 - **P20, P22:** nicht gewählt. Zu P22 seine Idee: ein eigener Bereich „Angefangene“ bei Gesehen.
 - **344 Vibration je Bedeutung abschalten:** direkt dort, wo man die Muster ausprobiert. Seine drei Stufen findet er gut.

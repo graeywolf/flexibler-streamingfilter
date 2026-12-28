@@ -9,7 +9,7 @@ const { start, check, finish } = require('./lib');
   check('Schlüssel: mitkopierter Text stört nicht', k.slice(0, 4).every(x => x === tok) && k[4] === kurz, JSON.stringify(k.map(x => x.length)));
   // Knöpfe haben Namen
   check('Knöpfe mit gezeichnetem Zeichen haben einen Namen', await ev(() => ['btnNews', 'btnSearch', 'btnCats', 'btnGap', 'btnKd', 'btnGalaxy', 'btnWall'].every(i => document.getElementById(i).getAttribute('aria-label'))));
-  check('Übersicht nennt „Muster fühlen“', await ev(() => /Muster fühlen/.test(allAtGlanceHTML())));
+  check('Übersicht nennt „Muster antippen und fühlen“', await ev(() => /Muster antippen und fühlen/.test(allAtGlanceHTML())));
   // Bergtour zieht beim Markieren nach
   await ev(() => { openDetail('movie', 604); dTabAn = { k: 'movie:604', t: 'r' }; }); await p.waitForFunction(() => zdTeile.length > 2 && document.querySelector('#zdReihe .zdh small'), null, { timeout: 30000 });
   const berg = () => ev(() => document.querySelector('#zdReihe .zdh small').textContent); const v0 = await berg(); await ev(() => document.querySelector('#detailBody [data-act="seen"]').click()); await w(300); const v1 = await berg();

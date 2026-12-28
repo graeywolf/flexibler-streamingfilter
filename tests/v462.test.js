@@ -31,7 +31,7 @@ const { start, check, finish, OUT } = require('./lib');
 
   // Aussehen aufgeteilt
   await ev(() => openSettings()); await w(700); await ev(() => { $('#grpLook').open = true; }); await w(500); await p.screenshot({ path: OUT + '/v462-aussehen.png' });
-  check('Aussehen: sechs Bereiche mit Inhalt', await ev(() => $$('#grpLook .sset').length === 6 && ['fxFarb', 'fxSub', 'fxSaison', 'fxKid', 'fxFoto'].every(i => $('#' + i).children.length)));
+  check('Aussehen: sieben Bereiche mit Inhalt', await ev(() => $$('#grpLook .sset').length === 7 && ['fxFarb', 'fxSub', 'fxSaison', 'fxKid', 'fxFoto'].every(i => $('#' + i).children.length)));
   await ev(() => { $('#secKid').open = true; $('#fxKid [data-kid="off"]').click(); }); await w(400);
   check('Kindermodus schaltbar', await ev(() => state.opts.kid === 'off' && $('#fxKid .on').dataset.kid === 'off')); await ev(() => { $('#fxKid [data-kid="fam"]').click(); }); await w(300);
   await ev(() => { $('#secKid').open = false; $('#secLook').open = true; }); await w(700); await p.screenshot({ path: OUT + '/v462-farbe.png' });

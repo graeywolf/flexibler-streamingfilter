@@ -103,7 +103,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Titel und Rolle |
 | Tafel | Bei Filmreihen im Reiter „Reihe“: je Teil Bewertung, Länge, Einnahmen und Kosten, blauer Rand = gesehen. Oben steht, wie lange alles am Stück dauert. Unten umschaltbar auf die Bergtour |
 | Bilder zur Reihe | Plakate der ganzen Filmreihe stehen beim Polaroid und bei den Sammelkarten (🖼) mit zur Auswahl |
-| Vibration | ⚙ → 🎨 → Animationen: aus, leicht, normal oder kräftig. Unter „Muster fühlen“ siehst du den Rhythmus jeder Bedeutung (Gemerkt, Gesehen, je Stern ein Schlag, Seltenes, Gelöscht …) und kannst ihn ausprobieren. Beim Halten zum Löschen werden die Stöße länger. Auf dem iPhone geht Vibration im Browser nicht Der Schalter daneben stellt eine einzelne Bedeutung ab |
+| Vibration | ⚙ → 🎨 → Vibration: aus, leicht, normal oder kräftig. Darunter siehst du den Rhythmus jeder Bedeutung (Gemerkt, Gesehen, je Stern ein Schlag, Seltenes, Gelöscht …) und fühlst ihn beim Antippen. Beim Halten zum Löschen werden die Stöße länger. Auf dem iPhone geht Vibration im Browser nicht. Der Schalter daneben stellt eine einzelne Bedeutung ab |
 | 📖 Nach dem Buch … | Im Titel-Fenster unter Inhalt: Vorlage eines Films oder einer Serie (auch 🎌 Manga, 💬 Comic, 👾 Spiel). Antippen zeigt alle Bände |
 | ▶ Trailer | Unter dem Video: Staffel oder anderen Trailer wählen |
 | 💬 Meinungen · ℹ️ Mehr zum Titel | Im Titel-Fenster unter Inhalt und Mehr |
@@ -157,7 +157,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⚗️ Titel-Alchemie | 🎲 → ⚗️ oder lange auf eine Kachel drücken: zwei Titel mischen, die Begründung steht unter jedem Ergebnis. 🏷 mischt die Merkmale beider Titel, mit 🎛 wählst du sie selbst; die Zahl zeigt, wie viel passt. Nach dem ersten Merkmal wird grau, was nicht dazu passt |
 | 🔀 Türen | Im Entdeckungspfad unter der goldenen Spur: weiter über Kamera, Musik, Thema, Studio, Reihe oder Zufall. An/aus: ⚙ → 👆 Bedienung → 🎲 Würfel-Menü |
 | 👁 „Geschaut?“ | Nach dem Zurückkommen vom Streamingdienst fragt die App einmal, ob du fertig geschaut hast. An/aus: ⚙ → 👆 Bedienung → 🎬 Titel-Fenster |
-| 🎬 Seh-Kalender | Im Kalender zeigen vergangene Tage, was du geschaut hast. Tag antippen zeigt die Titel, „👁 Geschautes zeigen“ schaltet es ab. Die Liste beginnt mit heute, Vergangenes liegt in der Klappe „Schon vorbei“ |
+| 🎬 Seh-Kalender | Im Kalender zeigen vergangene Tage, was du geschaut hast. Tag antippen zeigt die Titel, „Geschautes zeigen“ schaltet es ab. Die Liste beginnt mit heute, Vergangenes liegt in der Klappe „Schon vorbei“ |
 | 👋 Meldung wegwischen | Meldung unten zur Seite oder nach unten schieben |
 | 🕘 Zuletzt angesehen | 🔍 antippen: unter dem leeren Suchfeld stehen die letzten Titel und Personen |
 | 📚 Nächster Teil | Nach „gesehen“ bei einer Filmreihe: Meldung mit „☆ Merken“. Abschaltbar: ⚙ → 🎬 Titel-Fenster |

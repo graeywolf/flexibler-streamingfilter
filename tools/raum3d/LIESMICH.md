@@ -24,7 +24,8 @@ nice -n 15 node run.js raum.js hi/ lese-tag-1.4   # Leseecke; mit -pos die Lage 
 nice -n 15 node run.js raum.js hi/ mate           # vier Mateflaschen für den Tisch
 nice -n 15 node run.js raum.js hi/ matez-nacht-2  # Kasten und leere Flasche im Zimmer (auch tag, abend, morgen)
 nice -n 15 node run.js raum.js hi/ sachen         # die 24 Spielsachen auf einem Blatt
-nice -n 15 node run.js hai2.js hi/                # Entwurf neuer Sofa-Hai von allen Seiten (Maße: hai-masse.json)
+nice -n 15 node run.js raum.js hi/ liege         # Sofa-Hai zu den vier Tageszeiten (danach webp.py)
+nice -n 15 node run.js hai2.js hi/ ansichten      # Sofa-Hai von allen Seiten (Maße: hai-masse.json)
 ```
 - `teile-…` schreibt am Ende eine Zeile `VERGLEICH`: zusammengesetzt gegen am Stück berechnet. Stand 12/2026: im Mittel 0,03 von 255, größte Abweichung 2, zu jeder Tageszeit.
 - Teile: leer, teppich, regal, pult, pflanze, sofa, hai, tisch, tv, kiste, kissen, lampe, licht.

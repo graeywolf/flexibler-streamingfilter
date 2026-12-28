@@ -1,4 +1,4 @@
-// Entwurf: neuer Sofa-Hai nach den vermessenen Maßen (hai-masse.json). node run.js hai2.js hi/ → hai2-seite, -oben, -vorn, -schraeg, -hinten
+// Der Sofa-Hai nach den vermessenen Maßen (hai-masse.json). node run.js hai2.js hi/ ansichten → hai2-seite, -oben, -vorn, -schraeg, -hinten
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import M from "./hai-masse.json";
@@ -57,6 +57,7 @@ export function hai() {
   for (let i = 0; i < Z; i++) for (const o of [0, 1]) { const t0 = -.93 + 1.86 * i / Z, t1 = -.93 + 1.86 * (i + 1) / Z, P = []; for (const [a, b] of [[t0, o], [(t0 + t1) / 2, o], [t1, o], [(t0 + t1) / 2, o ? .56 : .44]]) { const v = lippe(a, b); v.y -= 1.2 * k; v.z += Math.sign(v.z) * 1 * k; P.push(v); } const z = new THREE.BufferGeometry().setFromPoints(P); z.setIndex([0, 1, 3, 1, 2, 3]); z.computeVertexNormals(); add(new THREE.Mesh(z, zahn)); }
   return H;
 }
+if (window.ARG === "ansichten") {   // nur auf Wunsch: sechs Ansichten zum Prüfen. Der Raum holt sich nur hai()
 const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.02;
 const umg = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), .04).texture;
 function bild(name, W, H, pos, breite, ziel = [0, -.02, 0], ortho = true, up) {
@@ -69,3 +70,4 @@ function bild(name, W, H, pos, breite, ziel = [0, -.02, 0], ortho = true, up) {
 bild("schraeg", 1200, 800, [4.6, 1.9, 6.2], 24, [.1, -.05, 0], false);
 bild("seite", 1200, 560, [0, .1, 10], 4.7, [0, .1, 0]); bild("oben", 1200, 640, [0, 10, 0], 4.5, [0, 0, 0], true, [0, 0, -1]); bild("vorn", 620, 520, [10, 0, 0], 2.5, [0, .15, 0]); bild("hinten", 1200, 800, [-5.2, 2.2, 5.4], 26, [-.1, -.05, 0], false); bild("gesicht", 800, 640, [5.6, -.2, 3.2], 20, [1.35, -.05, 0], false);
 window.FERTIG = 1;
+}

@@ -10,7 +10,10 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **Folgenführer** im Titel-Fenster einer Serie: Folgen mit Bild, Text und Wertung. Serienkurve, Heatmap, „Beste Folge“ und „Schwächste“ öffnen die Folge darin. Texte und Bilder ungesehener Folgen bleiben dabei verdeckt.
 - **Schriftzug:** Auswahl nach Sprache und Titel statt nur nach Stimmen. Lange drücken stellt auf normale Schrift, unter ⚙ → 🛠 Entwickler lässt sich der Schriftzug je Titel wählen (`su_logo`).
 - **Sterne beim langen Drücken** auf eine Kachel und in der Meldung nach „gesehen“.
-- **Vibration je Bedeutung** abschaltbar (`state.opts.vibAus`).
+- **Vibration je Bedeutung** abschaltbar (`state.opts.vibAus`), eigener Abschnitt ⚙ → 🎨 → Vibration mit immer sichtbaren Mustern. In der Beta zusätzlich eine Motor-Probe.
+- **Personen-Fenster:** Folgen klein am rechten Rand, darunter Kacheln für Sonnensystem, Pfad, Karriere und Karten, dann Lebenswerk. Sortierung, 🌐 und 🙈 stehen direkt über den Titeln.
+- **Kartenrückseite:** Unter „Rollen-Karten“ stehen die eigenen anderen Karten der Person gelb und mit ✓, Antippen öffnet sie.
+- Neuer Kuschelhai auf dem Sofa (`tools/raum3d/hai2.js`). Zeichen statt Emojis bei „Angefangen“, „Geschautes zeigen“ und „In Handy-Kalender“.
 - Zurück und Reiterwechsel merken Stelle und Suchtext, neu geöffnete Fenster beginnen oben.
 - Letzte Folge über „Als Nächstes“ oder „Weiterschauen“: Die Serie landet unter Gesehen, ↶ holt sie zurück. „Als Nächstes“ ordnet nach zuletzt geschaut und zeigt, wie viele Folgen fehlen.
 - „Schon gesehen“ fragt überall gleich: früher oder heute, auch in der Merkliste.

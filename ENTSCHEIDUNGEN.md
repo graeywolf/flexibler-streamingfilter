@@ -20,6 +20,9 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - **Kartenpackungen:** Bild und Schriftzug des Titels vorn, das markanteste Genre bestimmt den Stil. Holo-Look nur bei etwa 25 % der Packungen, die eine Holo-Karte enthalten. Nach dem Öffnen verschwinden sie. Maskottchen-Packung: drei Karten, sehr selten.
 - **Karten ohne Foto:** Plakat ohne Schrift. **Im Raum:** Plakate mit Schrift, damit man jeden Titel erkennt.
 - **Miniserien** mag er sehr, daher das schwarze Stück mit hellem Rand im Genre-Streifen.
+- **Personen-Fenster (28.12.2026):** Nichts in Reiter oder Untermenüs verstecken. Nach dem Öffnen sieht man die Person und gleich das offene Lebenswerk. „Folgen“ klein, leicht durchscheinend in Akzentfarbe, immer an derselben Stelle rechts. Sonnensystem, Pfad, Karriere und Karten haben eine eigene Reihe, Filter und Sortierung stehen über den Titeln. Die rollenden Schalter 🌐 und 🙈 bleiben, er mag die Bewegung.
+- **Optimierer 🧮 und Spiele 🎮** behalten ihr Emoji. **Besitz sichtbar machen:** eigene Karten in Listen gelb markieren.
+- **Sofa-Hai:** Das neue Modell nach den Maßen ersetzt das alte.
 - **Lese-Rückblick:** Bücherstapel. **Vibration:** „normal“, die Stufen passen.
 - **Raum:** Schalter „Alles zeigen“, Schatten der Gelenklampe bleibt, das 3D-Modell bleibt Werkstatt (`tools/raum3d`). Der Mate-Zähler ist perfekt; für den Vorrat kein Textfeld, sondern Knöpfe. Kein Markenname auf der Flasche.
 - **Bedeutung der Zeichen:** Ein Stern heißt für ihn „gemerkt“ oder „Bewertung“. Sterne deshalb nicht als Schmuck vor Zahlen setzen, und wählbare Sterne nicht gefüllt zeigen, solange nichts vergeben ist.
