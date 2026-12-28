@@ -20,6 +20,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - 🎲 Zufall mit „Nur Gemerktes“. Kalenderliste ab heute, Vergangenes in einer Klappe.
 - „Wieder im Kino“ statt „Kinostart“, wenn es einen früheren Start gab. Keine Staffel-Erinnerung bei beendeten Serien.
 - Einrichtung: installieren, öffnen, Schlüssel, Dienste, überall in derselben Reihenfolge. Bekannte Dienste stehen fest vorn.
+- Alle Haken einer Staffel entfernt: ↶ holt sie jetzt auch zurück, wenn es die einzige angefangene Staffel war, und trägt im Tagebuch nichts doppelt ein.
+- Serien, die über die Staffeln hinweg weiterzählen (z. B. lange Anime): Haken in Folgenführer, Kurve und Heatmap sitzen an der richtigen Folge.
 - Suche in ⓘ kennt andere Wörter für dasselbe. Abo-Check zeigt zuerst den gewählten Dienst, die Zahl im Glas ist immer lesbar. Nummern in Filmreihen verdecken die Bewertung nicht mehr.
 
 ## v4.76 – Bücherkisten, Lese-Rückblick und Vibration

@@ -8732,10 +8732,16 @@ async function rollDice(_again) {
   const RT = { "-1": bis < 60 ? { tv: [8, bis] } : state.type === "tv" ? { tv: [20, Math.min(bis, 90)] } : { movie: [Math.max(60, Math.min(90, bis - 60)), bis] }, 20: { tv: [12, 30] }, 45: { tv: [31, 65] }, 90: { movie: [60, 90] }, 120: { movie: [60, 120] } }; if (eig) RT[t] = t < 60 ? { tv: [Math.max(3, t - 15), t] } : RT["-1"];
   try {
     const picks = [], used = new Set(), merk = !!state.opts.rndMerk;
-    if (merk) for (const w of shuffle(Object.values(watch))) {
-      if (picks.length >= 3 || run !== rndRun) break; const k = keyOf(w.type, w.id); if (seen[k] || RND_SHOWN.has(k)) continue;
-      const [info, d] = await Promise.all([titleProviders(w.type, w.id).catch(() => null), titleDetails(w.type, w.id).catch(() => null)]); if (!d || !state.opts.showAll && !activeOf(info).length) continue;
-      const min = await runtimeOf(w.type, d).catch(() => 0) || 0, lim = bis || t || 0; if (lim > 0 && (!min || min > lim)) continue; picks.push({ it: norm(d, w.type), info, min }); used.add(k);
+    if (merk) {
+      const lim = bis || t || 0, L = shuffle(Object.values(watch)).filter(w => { const k = keyOf(w.type, w.id); return !seen[k] && !RND_SHOWN.has(k) && !(lim > 0 && lim < 60 && w.type === "movie") && !(w.date && w.date > today()); });   // unter einer Stunde kommen nur Serien infrage
+      for (let i = 0; i < L.length && picks.length < 3 && run === rndRun; i += 6) {
+        const R = await Promise.all(L.slice(i, i + 6).map(async w => {
+          const info = await titleProviders(w.type, w.id).catch(() => null); if (!state.opts.showAll && !activeOf(info).length) return null;
+          const d = await titleDetails(w.type, w.id).catch(() => null), it = d && norm(d, w.type); if (!it || !it.date || it.date > today()) return null;
+          const min = await runtimeOf(w.type, d).catch(() => 0) || 0; return lim > 0 && (!min || min > lim) ? null : { it, info, min };
+        }));
+        for (const x of R) if (x && picks.length < 3) { picks.push(x); used.add(keyOf(x.it.type, x.it.id)); }
+      }
     }
     let specs = merk ? [] : discoverSpecs({ "vote_average.gte": 6.5, "vote_count.gte": 50 })
       .map(s => ({ ...s, params: { ...s.params, sort_by: "popularity.desc" } }));
@@ -9842,12 +9848,12 @@ function toggleEp(s, e) {
   if (vor && !(epFrag.k === k && Date.now() - epFrag.t < 12e4)) { epFrag = { k, t: Date.now() }; toastAct(`✓ S${s}E${e} · davor ${vor === 1 ? "ist 1 Folge" : `sind ${vor} Folgen`} offen`, vor === 1 ? "Auch abhaken" : "Alle davor auch", () => { if (detailKey === k) markUpTo(s, e); }); }
 }
 function toggleSeason(s) {
-  const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d);
+  const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d), alt = JSON.parse(JSON.stringify(p));
   const x = airedPerSeason(d).find(y => y.s === s), cur = p.eps[s] || [];
   const all = range(1, x.aired).every(e => cur.includes(e));
   setSeasonEps(k, s, all ? [] : range(1, x.aired)); vib(all ? "um" : "gesehen");
   afterProg(k);
-  if (all) toastUndo(`Staffel ${s}: ${plural(cur.length, "Haken", "Haken")} entfernt`, () => { setSeasonEps(k, s, cur); if (detailKey === k) afterProg(k); else saveProgress(); });
+  if (all) toastUndo(`Staffel ${s}: ${plural(cur.length, "Haken", "Haken")} entfernt`, () => { if (progress[k]) progress[k].eps[s] = [...new Set([...cur, ...(progress[k].eps[s] || [])])].sort((a, b) => a - b); else progress[k] = alt; if (detailKey === k) afterProg(k, true); else saveProgress(); });   // ohne Tagebuch: geschaut wurde ja nichts
 }
 function markUpTo(s, e) {
   const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d);
@@ -10726,6 +10732,8 @@ const epCrew = e => { const f = (...j) => [...new Set((e.crew || []).filter(x =>
 const crewZ = t => t ? `<span class="epcr">${esc(t)}</span>` : "";
 const epHeatCache = new Map();
 const epHeatWait = new Map();
+// Manche Serien zählen bei TMDB über die Staffeln hinweg weiter (Staffel 2 beginnt mit 62). Die Haken zählen je Staffel ab 1
+const epPlatz = (nr, i, erste) => erste > 1 ? i + 1 : nr;
 async function loadEpSeasons(id, d) {
   if (epHeatCache.has(id)) return epHeatCache.get(id);
   if (epHeatWait.has(id)) return epHeatWait.get(id);
@@ -10735,7 +10743,7 @@ async function loadEpSeasons(id, d) {
     const res = await Promise.all(chunks.map(c => tmdb(`/tv/${id}`, { language: LANG, append_to_response: c.map(n => "season/" + n).join(",") })));
     const seasons = nums.map(n => {
       const sd = res.map(r => r["season/" + n]).find(Boolean);
-      return sd ? { n, eps: (sd.episodes || []).map(e => ({ e: e.episode_number, name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date, cr: epCrew(e) })) } : null;
+      return sd ? { n, eps: (sd.episodes || []).map((e, i, l) => ({ e: e.episode_number, z: epPlatz(e.episode_number, i, l[0].episode_number), name: e.name, v: e.vote_average || 0, c: e.vote_count || 0, date: e.air_date, cr: epCrew(e) })) } : null;
     }).filter(x => x && x.eps.length);
     epHeatCache.set(id, seasons);
     return seasons;
@@ -10747,7 +10755,7 @@ async function loadEpSeasons(id, d) {
 var EPID = 0; const FOLGF = { id: 0, s: 1, e: 0, offen: false, auf: new Set(), run: 0 };
 function openFuehrer(id, { s, e, offen } = {}) {
   const k = keyOf("tv", id), d = detailCache.get(k); if (!d) return; const nx = progress[k] && progressStats(k, d).next, st = (d.seasons || []).filter(x => x.episode_count);
-  Object.assign(FOLGF, { id, s: s ?? nx?.s ?? st.find(x => x.season_number > 0)?.season_number ?? st[0]?.season_number, e: e || (nx && progressStats(k, d).watched ? nx.e : 0), offen: !!offen, auf: new Set() });
+  Object.assign(FOLGF, { id, s: s ?? nx?.s ?? st.find(x => x.season_number > 0)?.season_number ?? st[0]?.season_number, e: e || (nx && progressStats(k, d).watched ? nx.e : 0), echt: !!e, offen: !!offen, auf: new Set() });
   $("#fgT").textContent = d.name || ""; if (!$("#fgDlg").open) $("#fgDlg").showModal(); fgMal();
 }
 async function fgMal() {
@@ -10758,9 +10766,9 @@ async function fgMal() {
     const l = (await tmdb(`/tv/${FOLGF.id}/season/${FOLGF.s}`, { language: LANG })).episodes || []; let en = [];
     if (l.some(x => !x.overview)) en = (await tmdb(`/tv/${FOLGF.id}/season/${FOLGF.s}`, { language: "en-US" }).catch(() => ({}))).episodes || [];
     if (run !== FOLGF.run || !$("#fgDlg").open) return;
-    const w = new Set(progress[k]?.eps?.[FOLGF.s] || []), alle = !!seen[k] && !progress[k]?.eps, da = e => alle || w.has(e.episode_number), sperr = e => !FOLGF.offen && !da(e) && !FOLGF.auf.has(FOLGF.s + "|" + e.episode_number), zu = l.filter(sperr).length;
+    const w = new Set(progress[k]?.eps?.[FOLGF.s] || []), alle = !!seen[k] && (!watch[k] || !progress[k]?.eps), platz = new Map(l.map((e, i) => [e.episode_number, epPlatz(e.episode_number, i, l[0].episode_number)])), da = e => alle || w.has(platz.get(e.episode_number)), sperr = e => !FOLGF.offen && !da(e) && !FOLGF.auf.has(FOLGF.s + "|" + e.episode_number), zu = l.filter(sperr).length;
     B.innerHTML = kopf + (zu ? `<div class="btnrow"><button class="small" data-fgall>Alle Beschreibungen zeigen <span class="spoi">Spoiler</span></button></div>` : "") + `<div class="bisl">${l.map(e => { const n = e.episode_number, o = en.find(x => x.episode_number === n)?.overview, t = e.overview || (o ? o + " (englisch)" : "Zu dieser Folge gibt es keinen Text."), x = sperr(e);
-      return `<div class="bise fge${x ? " zu" : ""}${n === FOLGF.e ? " ziel" : ""}" data-fge="${n}"><div class="st">${e.still_path ? `<img loading="lazy" alt="" src="${IMG}${imgSz("w300")}${esc(e.still_path)}">` : ""}</div><div><span class="note">F${n}${e.vote_count >= 3 && e.vote_average ? " · ★ " + fmt1(e.vote_average) : ""}${e.air_date ? " · " + fmtDate(e.air_date) : ""}${da(e) ? " · ✓" : ""}</span><b>${esc(e.name || "Folge " + n)}</b>${x ? `<button class="small" data-fgo="${n}">Was passiert? <span class="spoi">Spoiler</span></button>` : crewZ(epCrew(e))}</div><p>${esc(t)}</p></div>`; }).join("") || `<div class="help">Zu dieser Staffel gibt es noch keine Folgen.</div>`}</div>`;
+      return `<div class="bise fge${x ? " zu" : ""}${(FOLGF.echt ? n : platz.get(n)) === FOLGF.e ? " ziel" : ""}" data-fge="${n}"><div class="st">${e.still_path ? `<img loading="lazy" alt="" src="${IMG}${imgSz("w300")}${esc(e.still_path)}">` : ""}</div><div><span class="note">F${platz.get(n)}${platz.get(n) !== n ? ` (Nr. ${n})` : ""}${e.vote_count >= 3 && e.vote_average ? " · ★ " + fmt1(e.vote_average) : ""}${e.air_date ? " · " + fmtDate(e.air_date) : ""}${da(e) ? " · ✓" : ""}</span><b>${esc(e.name || "Folge " + n)}</b>${x ? `<button class="small" data-fgo="${n}">Was passiert? <span class="spoi">Spoiler</span></button>` : crewZ(epCrew(e))}</div><p>${esc(t)}</p></div>`; }).join("") || `<div class="help">Zu dieser Staffel gibt es noch keine Folgen.</div>`}</div>`;
     const z = B.querySelector(".ziel"); B.querySelector(".fgs .on")?.scrollIntoView({ block: "nearest", inline: "center" });
     if (z) requestAnimationFrame(() => requestAnimationFrame(() => z.isConnected && z.scrollIntoView({ block: "center" })));   // Höhen stehen erst nach dem ersten Zeichnen fest
   } catch (e) { if (run === FOLGF.run) B.innerHTML = kopf + `<p>${esc(errorText(e))}</p><button class="small" data-fgr>↻ Nochmal</button>`; }
@@ -10800,7 +10808,7 @@ function renderEpCurve(id, seasons) {
   const ok = e => e.c >= 3 && e.v;
   const pts = []; let x = 0;
   const segs = seasons.map((se, si) => {
-    const x0 = x; se.eps.forEach(e => { if (ok(e)) pts.push({ x, v: e.v, s: se.n, e: e.e, si, name: e.name, c: e.c, date: e.date, seen: (done[se.n] || []).includes(e.e), cr: e.cr }); x++; });
+    const x0 = x; se.eps.forEach(e => { if (ok(e)) pts.push({ x, v: e.v, s: se.n, e: e.e, si, name: e.name, c: e.c, date: e.date, seen: (done[se.n] || []).includes(e.z), cr: e.cr }); x++; });
     const r = se.eps.filter(ok); return { n: se.n, si, x0, x1: x - 1, avg: r.length ? r.reduce((a, q) => a + q.v, 0) / r.length : 0 };
   });
   if (pts.length < 3) { $("#epBody").innerHTML = epSwitchHTML() + `<div class="help">Noch zu wenige bewertete Folgen für eine Kurve.</div>`; epSwitchBind(id, seasons); return; }
@@ -10843,7 +10851,7 @@ function renderEpHeat(id, seasons) {
   const best = [...all].sort((a, b) => b.v - a.v)[0], worst = [...all].sort((a, b) => a.v - b.v)[0];
   const rows = seasons.map(x => {
     const r = x.eps.filter(ok), avg = r.length ? r.reduce((a, e) => a + e.v, 0) / r.length : 0;
-    return `<div class="eprow"><span class="eplab">S${x.n}</span>${x.eps.map(e => `<i class="epc l${epLv(e.v, e.c)}${(done[x.n] || []).includes(e.e) ? " seen" : ""}" data-ep="${x.n}|${e.e}">${ok(e) ? fmt1(e.v) : "–"}</i>`).join("")}<span class="epavg">⌀ ${avg ? fmt1(avg) : "–"}</span></div>`;
+    return `<div class="eprow"><span class="eplab">S${x.n}</span>${x.eps.map(e => `<i class="epc l${epLv(e.v, e.c)}${(done[x.n] || []).includes(e.z) ? " seen" : ""}" data-ep="${x.n}|${e.e}">${ok(e) ? fmt1(e.v) : "–"}</i>`).join("")}<span class="epavg">⌀ ${avg ? fmt1(avg) : "–"}</span></div>`;
   }).join("");
   $("#epBody").innerHTML = epSwitchHTML() + `
     ${best ? `<div class="epbest"><button class="epb" data-epgo="${best.s}|${best.e}">🏆 Beste Folge: <b>S${best.s}E${best.e}</b> „${esc(best.name || "")}“ · ★ ${fmt1(best.v)}</button>${worst && worst !== best ? `<button class="epb" data-epgo="${worst.s}|${worst.e}">😴 Schwächste: <b>S${worst.s}E${worst.e}</b> „${esc(worst.name || "")}“ · ★ ${fmt1(worst.v)}</button>` : ""}</div>` : `<div class="help">Noch zu wenige Bewertungen.</div>`}

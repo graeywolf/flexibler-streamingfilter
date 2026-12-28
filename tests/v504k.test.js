@@ -44,6 +44,22 @@ const { start, closeDialogs, check, finish, OUT } = require('./lib');
   await ev(() => { state.opts.rndTime = 20; return rollDice(); }); check('zu wenig Zeit: klare Meldung', await ev(() => !$$('#rndResult .card').length && /Merkliste/.test($('#rndStatus').textContent)), await ev(() => $('#rndStatus').textContent));
   await ev(() => $('#rndWo [data-rw="0"]').click()); check('zurück auf alles', await ev(() => !state.opts.rndMerk));
   await w(1500); await closeDialogs(p);
+  // Funde der Code-Prüfung: Noch nicht Erschienenes, Rückgängig nach Staffel-Haken, durchgezählte Serien
+  await ev(() => { watch = { 'movie:603': { type: 'movie', id: 603, title: 'M', added: 1 } }; state.opts.rndMerk = true; state.opts.rndTime = 0; return rollDice(); });
+  check('Würfel: ein Gemerkter, ein Vorschlag', await ev(() => $$('#rndResult .card').length === 1));
+  await ev(async () => { const d = await titleDetails('movie', 603), r = d.release_date; d.release_date = '2099-01-01'; RND_SHOWN.clear(); await rollDice(); d.release_date = r; });
+  check('Würfel schlägt nichts vor, was es noch nicht gibt', await ev(() => !$$('#rndResult .card').length), await ev(() => $('#rndStatus').textContent));
+  await ev(() => { state.opts.rndMerk = false; });
+  await ev(async () => { const k = 'tv:87108'; await titleDetails('tv', 87108); progress[k] = { type: 'tv', id: 87108, title: 'C', eps: { 1: [1, 2, 3, 4, 5] }, updated: 1 }; diary = [1, 2, 3, 4, 5].map(e => ({ t: 1000 + e, k, s: 1, e })); await openDetail('tv', 87108); });
+  await p.waitForFunction(() => detailKey === 'tv:87108' && detailCache.get('tv:87108'), null, { timeout: 20000 }); await ev(() => toggleSeason(1)); await w(500);
+  check('Staffel-Haken weg', await ev(() => !progress['tv:87108'])); await ev(() => $('#toast')._undo()); await w(500);
+  check('↶ holt den Fortschritt zurück, Tagebuch bleibt', await ev(() => progress['tv:87108']?.eps[1].length === 5 && diary.filter(x => x.k === 'tv:87108' && x.s === 1).length === 5), await ev(() => JSON.stringify([progress['tv:87108']?.eps, diary.length])));
+  await closeDialogs(p);
+  await ev(async () => { const d = await titleDetails('tv', 37854); detailCache.set('tv:37854', d); progress['tv:37854'] = { type: 'tv', id: 37854, title: d.name, eps: { 1: range(1, 61), 2: [1, 2, 3] }, updated: 2 }; openFuehrer(37854, { s: 2, e: 0 }); });
+  await p.waitForSelector('#fgB .fge', { timeout: 30000 }); await w(800); await shot('durchgezaehlt');
+  const op = await ev(() => { const l = $$('#fgB .fge'); return { ok: l.slice(0, 3).every(x => /✓/.test(x.textContent)) && !/✓/.test(l[3].textContent), ziel: l[3].classList.contains('ziel'), t: l[3].querySelector('.note').textContent }; });
+  check('Durchgezählte Serie: ✓ und nächste Folge stimmen', op.ok && op.ziel, JSON.stringify(op));
+  await closeDialogs(p);
   // Suchwörter in der Hilfe
   await ev(() => openHelp()); await w(300);
   const such = q => ev(q => { const i = $('#goQ'); i.value = q; i.dispatchEvent(new Event('input', { bubbles: true })); return $$('#goGrps .gor').filter(x => !x.hidden).length; }, q);
