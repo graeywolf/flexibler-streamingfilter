@@ -1,0 +1,12 @@
+// v4.78, Schritt 1: Mathebuch im Raum
+module.exports = {
+  name: 'v4.78',
+  scenes: async h => {
+    const { step, cap, ev, w, tap, page: p } = h, da = (f, a) => p.waitForFunction(f, a, { timeout: 60000 }), zu = async () => { await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); hideToast(); }); await w(900); };
+    const zieh = (k, bis, ms) => ev(([k, bis, ms]) => new Promise(ok => { const i = document.querySelector(`[data-mbr="${k}"]`), a = Number(i.value), t0 = performance.now(), f = t => { const q = Math.min(1, (t - t0) / ms), s = q * q * (3 - 2 * q); i.value = a + (bis - a) * s; i.dispatchEvent(new Event('input', { bubbles: true })); q < 1 ? requestAnimationFrame(f) : ok(); }; requestAnimationFrame(f); }), [k, bis, ms]), fertig = () => da(() => MATHE.stand().e === 1);
+    await step('buch', async (cut, ende) => { await zu(); await ev(() => { Object.assign(state.opts, { fx_roomgeh: false, roomZeit: 'tag', roomWetter: 'klar' }); openRoom('r'); }); await p.waitForSelector('.room .rbuch'); await w(2000); await cap('📐 Neu im Raum: das Mathebuch'); cut(); await w(1500); await ev(() => $('.room .rbuch').click()); await p.waitForSelector('.mbform'); await w(2000); ende(); });
+    await step('kreise', async (cut, ende) => { await ev(() => mbAuf()); await p.waitForSelector('.mbform'); await cap('Multiplikationskreise: tausend Muster'); cut(); await w(300); await tap('[data-mb="kreise"]'); await fertig(); await w(500); await zieh('k', 160, 4200); await w(700); await tap('[data-mbp="ozean"]'); await zieh('k', 570, 2600); await w(1200); ende(); });
+    await step('spiro', async (cut, ende) => { await ev(() => mbAuf()); await p.waitForSelector('.mbform'); await ev(() => MATHE.oeffne('kreise')); await fertig(); await w(400); await cap('Spirograph: Das Rad rollt, der Stift malt'); cut(); await tap('[data-mbx="nach"]'); await fertig(); await w(900); await zieh('d', 250, 1600); await zieh('r', 640, 1800); await w(900); ende(); });
+    await step('gold', async (cut, ende) => { await ev(() => mbAuf()); await p.waitForSelector('.mbform'); await ev(() => MATHE.oeffne('spiro')); await fertig(); await w(400); await cap('Goldener Winkel: winzig verdreht, alles anders'); cut(); await tap('[data-mbx="nach"]'); await fertig(); await w(800); await zieh('w', 640, 2600); await w(500); await zieh('w', 500, 1500); await zieh('a', 750, 900); await w(1500); ende(); });
+  },
+};

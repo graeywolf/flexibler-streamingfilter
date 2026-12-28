@@ -5,6 +5,12 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.78 – Mathebuch (in Arbeit)
+- **Mathebuch im Raum (P37, Schritt 1):** aufgeschlagenes Buch auf den Dielen (3D-Modell, vier Tageszeiten) und Knopf unter dem Raum. Inhaltsseite mit Formeln, darunter je Formel Bild, Formel mit den eingestellten Werten, zwei bis drei Regler mit Feinschritten, sechs Farbreihen, Zufall, Anfang, Bild sichern oder teilen. Ziehen und mit zwei Fingern vergrößern, einmal antippen zeigt nur das Bild.
+- Formeln: Multiplikationskreise, Spirograph (Rad rollt sichtbar im Ring), Goldener Winkel mit einfärbbaren Spiralen.
+- Der Rechenteil `daten/mathe.js` (22 KB) lädt erst beim Öffnen und ist auch offline da. Bewegung hält nach einer Minute an. Einstellungen in `su_mathe`, in der Sicherung enthalten.
+- ⓘ „Was ist neu“: Der Stern funkelt beim Aufklappen.
+
 ## v4.77 – Folgenführer, Karten mit Glück und eine große Prüfrunde
 - **Sammelkarten:** Stufe und Holo stehen nach dem Ziehen fest (`su_cardst`) und ändern sich nicht mehr. Holo ab Silber mit Hauptrolle zu einem Drittel statt immer. „Alle auf einmal“ öffnet sämtliche Packungen, „Sammlung neu aufreißen“ (⚙ → Sammelkarten) legt die Karten zurück in Packungen, gelost wird dabei nur beim ersten Mal. „Kennst du aus“ auf der Rückseite führt zum Titel.
 - **Folgenführer** im Titel-Fenster einer Serie: Folgen mit Bild, Text und Wertung. Serienkurve, Heatmap, „Beste Folge“ und „Schwächste“ öffnen die Folge darin. Texte und Bilder ungesehener Folgen bleiben dabei verdeckt.

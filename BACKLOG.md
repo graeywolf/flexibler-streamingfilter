@@ -404,7 +404,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **P37 Mathebuch im Raum (freigegeben am 28.12.2026, als Nächstes nach 4.77, in drei Schritten bauen und nach jedem Schritt zeigen):**
   - **Idee des Besitzers:** ein Mathebuch (kein ganzer Mathebereich) im Raum. Es zeigt schön dargestellte Formeln, man tippt eine an, sieht das Bild und verändert es unten mit etwa zwei Reglern. Es geht ums Staunen, nicht ums Lernen. Bei manchen ein Endlos-Zoom aus der eingestellten oder einer Standard-Ansicht, für eine gewisse Zeit.
   - **Favoriten, in dieser Reihenfolge:** Mandelbrot (absoluter Favorit), Multiplikationskreise, Newton, Julia, Fibonacci-Spirale und Goldener Winkel, Penrose, Spirographen, Lissajous, Sierpinski. Weitere Möglichkeiten: Koch-Schneeflocke, Drachenkurve, Voronoi, Bifurkation, Burning Ship.
-  - **Schritt 1:** Buch im Raum, Fenster mit Auswahl, zwei bis drei Regler, Farbpaletten. Multiplikationskreise, Spirograph, Goldener Winkel (Canvas 2D).
+  - **Schritt 1 (gebaut am 28.12.2026 auf `dev`, wartet auf seine Rückmeldung):** Buch im Raum, Fenster mit Auswahl, zwei bis drei Regler, Farbpaletten. Multiplikationskreise, Spirograph, Goldener Winkel (Canvas 2D).
   - **Schritt 2:** Mandelbrot und Julia mit Reglern (WebGL, Ersatzweg ohne WebGL).
   - **Schritt 3:** Endlos-Zoom als Schleife: auf eine kleine Mandelbrot-Kopie zufahren und dort unauffällig wieder von vorn beginnen. Einfache Genauigkeit reicht etwa bis 10.000- bis 100.000-fach.
   - **Technik:** alles berechnet, keine Bilddateien, keine Bibliothek. Eigene Datei, die erst beim Öffnen lädt (auch offline und in der Beta bedenken), Ziel 20 bis 40 KB. Berechnung, Darstellung und Farben trennen.
