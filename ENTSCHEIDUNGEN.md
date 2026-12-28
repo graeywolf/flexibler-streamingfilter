@@ -44,7 +44,7 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 
 ## Videos
 - **Mit echten Titeln und Bildern, keine erfundenen Sachen.** Decks kommen in Videos nicht vor.
-- Reihenfolge: Video zu 4.76, dann das Video für Beta-Tester (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
+- Video zu 4.77 ist fertig (28.12.2026). Reihenfolge danach: Video zu 4.76 nachholen, dann das Video für Beta-Tester (312, etwa 1 Minute, die 6 bis 8 schönsten Sachen), ganz zuletzt der Rundgang (315, 4 bis 5 Minuten, `tools/video/RUNDGANG.md`). Vor dem Rundgang den Ablauf mit ihm besprechen.
 - Nie einen echten Schlüssel zeigen. Trailer und Buchcover sind in der Cloud-Umgebung gesperrt: Er müsste sie am Handy aufnehmen oder freigeben, daran erinnern.
 
 ## Netz in der Cloud-Umgebung
