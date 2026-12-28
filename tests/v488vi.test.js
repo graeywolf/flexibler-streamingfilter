@@ -10,7 +10,7 @@ const { start, check, finish } = require('./lib');
   await ev(() => { VV.length = 0; toastAct('Probe', 'Los', () => {}); $('#toast').click(); }); check('Andere Meldungsknöpfe: kein Rückgängig-Muster', !await hat('zurueck'));
   await ev(() => { VV.length = 0; }); await p.click('#detailBody [data-act="seen"]'); await w(300); check('Gesehen: eigenes Muster', await hat('gesehen'));
   await ev(() => { state.opts.haptics = false; VV.length = 0; vib('weg'); }); check('Vibration aus: still', await ev(() => !VV.length));
-  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); openSettings(); let e = $('#vibD'); for (let d = e.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; e.open = true; }); await w(500);
+  await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); openSettings(); let e = $('#vibL'); for (let d = e.parentElement; d; d = d.parentElement) if (d.tagName === 'DETAILS') d.open = true; e.open = true; }); await w(500);
   check('⚙ zeigt alle Muster ohne Seitenscrollen', await ev(() => $$('#vibL [data-vib]').length === Object.keys(VIB).length && $('#vibL').scrollWidth <= $('#vibL').clientWidth));
   await p.click('[data-vib="erfolg"]'); check('Probe vibriert auch bei ausgeschalteter Vibration und lässt den Schalter in Ruhe', await hat('erfolg') && await ev(() => state.opts.haptics === false));
   await browser.close(); finish(errors);

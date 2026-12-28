@@ -6,7 +6,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 - Persönliche Web-App (PWA) in **einer Datei**: `index.html` (Vanilla JS, kein Build-Schritt). Daten von TMDB, optional OMDb (IMDb/Rotten Tomatoes) und Wikidata.
 - Live: https://graeywolf.github.io/flexibler-streamingfilter/ (GitHub Pages, Branch `main`, Ordner `/`).
 - Genutzt vor allem als installierte App auf einem Android-Handy im **Hochformat**.
-- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), `ZEIT.md` (Entwicklungszeit zum Weiterzählen), `archiv/` (alte Versionen).
+- Weitere Dateien: `sw.js` (Offline), `version.json` (Update-Prüfung), `CHANGELOG.md`, `ANLEITUNG.md`, `TODO.md` (Ideen), `BACKLOG.md` (Arbeits-Warteschlange), `FRAGEN.md` (offene Fragen an den Besitzer), **`ENTSCHEIDUNGEN.md` (Geschmack, Verworfenes, getroffene Wahl: vor jedem Vorschlag und nach jedem Zusammenfassen lesen)**, `ZEIT.md` (Entwicklungszeit zum Weiterzählen), `archiv/` (alte Versionen).
 
 ## Kommunikation mit dem Besitzer
 - Deutsch, mit „du“, kurz und strukturiert. Fragen immer **am Ende** der Antwort.
@@ -16,10 +16,12 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
   - An jede Fassung schreiben: Stilname (Clean, Kino, Glanz, Süß), ★ falls von ihm gesternt, und wo sie landen würde (Clean / Verspielt = Standard / Kindermodus / nur zur Auswahl in ⚙). Einen Satz Begründung zur Empfehlung.
   - Die Frage selbst gehört in den Antworttext, nicht nur in die Bildunterschrift.
 - **Zu jeder Live-Version ein Video, ohne dass er danach fragt.** Es zeigt alle sichtbaren Neuerungen dieser Version. Gab es zu früheren Versionen noch keins, nachliefern. Werkzeug: `tools/video.js` mit einer Szenen-Datei `tools/video/vX.Y.js` (nur Demo-Daten). Vor dem Schicken das Kontrollbild ansehen. Videos nicht committen.
+- **An `/compact` erinnern (Wunsch vom 27.12.2026):** Nach jeder Live-Version kurz fragen, ob er jetzt `/compact` eingeben möchte. Ebenso nach einem abgeschlossenen großen Thema oder vor einer langen Pause, aber nie mitten in einer Aufgabe. Vorher alles sichern und nachtragen, was nur im Chat steht: Offenes in `BACKLOG.md` oder `FRAGEN.md`, Verworfenes, Geschmack und kleine Wünsche in `ENTSCHEIDUNGEN.md`. Zum Wochenstart oder für ein neues großes Thema stattdessen einen neuen Chat vorschlagen. **Warum:** Ein langer Verlauf kostet bei jeder Nachricht mit, besonders nach einer Pause von über einer Stunde.
 - Sagt der Besitzer „nur notieren“, wird nichts gebaut, nur in `TODO.md`/`BACKLOG.md` eingetragen.
 
 ## Datenschutz – wichtigste Regel
 - **Keine personenbezogenen Daten des Besitzers** in Dateien, Commits, Commit-Texten, Tests oder Anfragen an fremde Dienste: kein Name, keine E-Mail, kein Wohnort, keine Kinos/Orte aus seinem Alltag, keine Namen anderer eigener Repositories.
+- **Sachlich schreiben (Wunsch vom 27.12.2026):** Wer die App testet, heißt im Repository „Beta-Tester“. Nichts über Beziehungen oder Lebensumstände, auch nicht nebenbei.
 - Die private Wortliste steht **nicht** im Repository. Ist die Umgebungsvariable `PRIVATE_TERMS` gesetzt, prüft `tools/check.sh` sie mit. Ist sie nicht gesetzt: besonders sorgfältig sein.
 - Commits enthalten **keine** Zeile `Claude-Session:` und keine Links zu Sitzungen. Als Fußzeile nur `Co-Authored-By: …` (Name des Modells laut Sitzungsvorgabe, Adresse `noreply@anthropic.com`).
 - Als User-Agent für eigene Anfragen etwas Allgemeines wie `streamingfilter-test/1.0`, nie persönliche Angaben.
@@ -84,7 +86,7 @@ Diese Datei lesen Claude-Sitzungen und Hilfs-Agenten automatisch. Sie enthält a
 2. Entwicklungszeit fortschreiben: neue Zeile in `ZEIT.md` und `DEV_TIME` (Fußzeile). `VERSION`, `WHATSNEW`, `version.json`, `CHANGELOG.md` (neuer Abschnitt `## vX.Y – Titel` oben), `ANLEITUNG.md`, `TODO.md`/`BACKLOG.md` abhaken.
 3. `tools/check.sh` und `tests/run.sh` grün.
 4. Commit auf `main` (Text: `vX.Y: …`), pushen, nach ~1 Minute `version.json` live prüfen.
-5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“).
+5. Video zur Version aufnehmen und schicken (siehe „Kommunikation“). Danach an `/compact` erinnern.
 6. Hat sich das Aussehen geändert: prüfen, ob README-Bilder (`bilder/readme/`), interaktive Anleitung (`anleitung.html`), `ANLEITUNG.md` und Video-Szenen noch passen. Veraltetes in `BACKLOG.md` eintragen und dem Besitzer sagen.
 
 ## Autonomer Lauf („Lange Schicht“)
@@ -137,6 +139,9 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
   4. Prüfen, ob ein Fehler schon einmal vorkam. **Ab dem zweiten Mal reicht keine Regel mehr:** Ursache suchen und eine technische Sperre bauen.
 - **Code darf nicht am sichtbaren Text hängen** (26.12.2026: Das Feuerwerk beim Folgen prüfte auf „⭐“ im Knopf und fiel beim Zeichentausch still aus). Zustand über Klasse, `aria-pressed` oder Daten abfragen. Vor jedem Umbau von Beschriftungen in `index.html` und `tests/` nach `textContent`/`innerText` mit `includes`, `startsWith`, `match`, `test` und nach dem alten Zeichen suchen.
 - **Zu früh gesichert (zweimal passiert).** Ursache: Tests liefen im Hintergrund, während schon gesichert und veröffentlicht wurde, und nichts hielt das auf. Danach kam noch eine kleine Änderung, für die der grüne Stand nicht mehr galt. Sperre: `tools/gruen.sh test1 test2 …` lässt die betroffenen Tests laufen und merkt sich bei Grün genau diesen Stand von `index.html`. `tools/publish_beta.sh` weigert sich ohne diesen Vermerk, `tools/gruen.sh --ist` prüft ihn vor dem Sichern.
+- **Leere Prüfungen** (Lauf 6, 28.12.2026): Zwei neue Tests waren grün, ohne etwas zu prüfen (kein Treffer, Leiste zu kurz). `every` auf einer leeren Liste ist immer wahr: vorher die Anzahl prüfen und jede neue Prüfung einmal absichtlich scheitern lassen oder das Bild ansehen.
+- **Bilder jeder neuen Ansicht selbst ansehen,** auch wenn der Test grün ist: „[object Promise] Min.“ im Würfel stand nur im Bild.
+- **Testausgabe ganz in eine Datei schreiben,** nie mit `tail` kürzen. Sonst fehlen die roten Zeilen vom Anfang und der Lauf ist umsonst.
 - Gegen das Wochenlimit hilft der Wecker nicht.
 
 ## Bekannte Stolperfallen

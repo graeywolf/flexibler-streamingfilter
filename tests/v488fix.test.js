@@ -9,7 +9,7 @@ const { start, check, finish } = require('./lib');
   check('Schlüssel: mitkopierter Text stört nicht', k.slice(0, 4).every(x => x === tok) && k[4] === kurz, JSON.stringify(k.map(x => x.length)));
   // Knöpfe haben Namen
   check('Knöpfe mit gezeichnetem Zeichen haben einen Namen', await ev(() => ['btnNews', 'btnSearch', 'btnCats', 'btnGap', 'btnKd', 'btnGalaxy', 'btnWall'].every(i => document.getElementById(i).getAttribute('aria-label'))));
-  check('Übersicht nennt „Muster fühlen“', await ev(() => /Muster fühlen/.test(allAtGlanceHTML())));
+  check('Übersicht nennt „Muster antippen und fühlen“', await ev(() => /Muster antippen und fühlen/.test(allAtGlanceHTML())));
   // Bergtour zieht beim Markieren nach
   await ev(() => { openDetail('movie', 604); dTabAn = { k: 'movie:604', t: 'r' }; }); await p.waitForFunction(() => zdTeile.length > 2 && document.querySelector('#zdReihe .zdh small'), null, { timeout: 30000 });
   const berg = () => ev(() => document.querySelector('#zdReihe .zdh small').textContent); const v0 = await berg(); await ev(() => document.querySelector('#detailBody [data-act="seen"]').click()); await w(300); const v1 = await berg();
@@ -20,7 +20,7 @@ const { start, check, finish } = require('./lib');
   const an = () => ev(() => document.querySelectorAll('#zdPers rect.an').length), a0 = await an();
   const karte = p.locator('#credBody [data-type="movie"][data-id="245891"]').first(); await karte.scrollIntoViewIfNeeded(); await w(400); const b = await karte.boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + 40); await p.mouse.down(); await w(750); await p.mouse.up(); await p.waitForSelector('#tileMenu [data-tm="seennow"]'); await ev(() => { VV.length = 0; }); await p.click('#tileMenu [data-tm="seennow"]'); await w(300);
   check('Lebenswerk zieht nach', await an() === a0 + 1, a0 + ' → ' + await an()); check('Kachelmenü: Muster „Gesehen“', await ev(() => VV.at(-1) === JSON.stringify(VIB.gesehen[2])), await ev(() => VV.join(' ')));
-  check('Serie geschafft: Muster kommt nach dem Konfetti', await ev(() => { const s = [...document.scripts].map(x => x.textContent).join(''); return s.indexOf('vib("fertig"); toast(') > 0; }));
+  check('Serie geschafft: Muster kommt nach dem Konfetti', await ev(() => { const s = [...document.scripts].map(x => x.textContent).join(''); return s.indexOf('vib("fertig"); if (!leise) toast(') > 0; }));
   // Entdeckungspfad kommt zur Ruhe
   await ev(() => { document.querySelectorAll('dialog[open]').forEach(d => d.close()); }); await w(300);
   const wart = f => p.waitForFunction(f, null, { timeout: 20000 }); await ev(() => openPath({ kind: 't', type: 'movie', id: 120, title: 'Die Gefährten', poster: '' })); await wart(() => path?.doors?.length > 5);

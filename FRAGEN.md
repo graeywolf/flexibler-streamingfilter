@@ -10,6 +10,9 @@ Format:
 - **[26.12.2026] Punkt #231 – „Geschaut?“ von Anfang an eingeschaltet?** Gewählt: ja, höchstens eine Frage je Titel, abschaltbar · Antwort: _offen_
 - **[26.12.2026] Punkt #230 – Posterbilder im Kalender von Anfang an?** Gewählt: ja, Schalter direkt im Kalender · Antwort: _offen_
 - **[26.12.2026] Punkt #207 – Filmwelt als Brücke zwischen zwei Titeln?** Gewählt: nein, sonst wäre fast alles nur einen Schritt entfernt · Antwort: _offen_
+- **[27.12.2026] Punkt #350 – Was passiert mit den Karten, die schon da sind?** Mit welcher Stufe sie ursprünglich kamen, ist nicht gespeichert. Vorschlag: heutigen Stand einfrieren · Antwort: **Sammlung neu aufreißen, nach der neuen Regel** (27.12.2026)
+- **[27.12.2026] Punkt #350 – Ab Silber jede neue Hauptrolle Holo oder nur mit Glück?** Vorschlag: mit Glück, etwa jede dritte · Antwort: **ja, mit Glück** (27.12.2026)
+- **[27.12.2026] Punkt #350 – Einzelne Karten von Hand auf- oder zurückstufen?** Vorschlag: ja, auf der Kartenrückseite, höchstens bis zur gerade verdienten Stufe · Antwort: **nein**
 
 ## Erledigt
 - **Punkt #5 – Staffel-Plakate zoomen?** Entfällt, normale Plakate sind schon zoombar.
@@ -44,3 +47,9 @@ Format:
 - **#343 Miniserie im Genre-Streifen:** nur schwarz, mit hellem Rand oder höher? → **beantwortet:** schwarz mit hellem Rand (B).
 - **#321 Lese-Rückblick:** Bücherstapel, Säulen oder Regal als Standard? → **beantwortet:** Bücherstapel, der Knopf unter dem Jahr wechselt.
 - **#310 Karten ohne Foto:** Plakat mit oder ohne Schrift? → **beantwortet:** ohne Schrift lassen.
+
+## Lauf 6 (28.12.2026, Beta 4.77)
+- **#350 Holo mit Glück:** Wie oft? → gebaut: ab Silber mit Hauptrolle etwa jede dritte Karte. Passt so (28.12.2026).
+- **#349 Serie nur teilweise gesehen:** Ab wann zählt sie fürs Holo-Los? → gebaut: ab 80 % der Folgen.
+- **P13 ✕ räumt Filter ab:** Auch „mit/ohne Gesehene“ und „alle Anbieter“? → gebaut: Die beiden bleiben stehen, sie sind eher Einstellung als Filter.
+- **P9 Namenssuche:** Ein Filter von vorher gilt nicht mehr, steht aber als Knopf daneben. Wer während der Suche eine Kategorie antippt, grenzt ein.
