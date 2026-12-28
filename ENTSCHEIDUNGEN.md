@@ -51,6 +51,10 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - Nicht freigegeben (Stand 27.12.2026): `covers.openlibrary.org`, `archive.org`, `www.youtube-nocookie.com`, `en.wikipedia.org`, `s4.anilist.co`, `is1-ssl.mzstatic.com`, `api.tally.so`, `my.plus.rtl.de`.
 - Open Library war am 26.12.2026 gestört. Das Füllen der Bücherkisten ist deshalb in der App nur mit nachgestellten Antworten getestet.
 
+## Mathebuch
+- Regler vibrieren nicht von selbst, sonst brummt das Handy beim Schieben die ganze Zeit.
+- Kein Zeitstrahl für besondere Zahlen. Pfeile und „Mehr dazu“ genügen. Er möchte dort lesen, warum bestimmte Zahlen besondere Muster geben.
+
 ## Noch offen bei ihm
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
 - Bücherkisten am Handy mit der echten Buchdatenbank ausprobieren.

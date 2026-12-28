@@ -406,6 +406,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
   - **Favoriten, in dieser Reihenfolge:** Mandelbrot (absoluter Favorit), Multiplikationskreise, Newton, Julia, Fibonacci-Spirale und Goldener Winkel, Penrose, Spirographen, Lissajous, Sierpinski. Weitere Möglichkeiten: Koch-Schneeflocke, Drachenkurve, Voronoi, Bifurkation, Burning Ship.
   - **Schritt 1 (gebaut am 28.12.2026, in der Beta):** Buch im Raum, Fenster mit Auswahl, zwei bis drei Regler, Farbpaletten. Multiplikationskreise, Spirograph, Goldener Winkel (Canvas 2D).
   - **Schritt 2 (gebaut am 28.12.2026, in der Beta, wartet auf seine Rückmeldung):** Mandelbrot und Julia mit Reglern (WebGL, Ersatzweg ohne WebGL).
+  - **Seine Rückmeldung zu Schritt 1 (28.12.2026, gebaut):** Vibration abschaltbar, Tempo in drei Stufen, − und + beim Halten, besondere Muster durchschalten, Erklärung zur Formel und zu den Mustern.
   - **Schritt 3:** Endlos-Zoom als Schleife: auf eine kleine Mandelbrot-Kopie zufahren und dort unauffällig wieder von vorn beginnen. Die Rechnung aus Schritt 2 reicht bis 10¹²-fach, der Weg nach innen kann also lang sein.
   - **Technik:** alles berechnet, keine Bilddateien, keine Bibliothek. Eigene Datei, die erst beim Öffnen lädt (auch offline und in der Beta bedenken), Ziel 20 bis 40 KB. Berechnung, Darstellung und Farben trennen.
   - **Akku:** in Bewegung gröber rechnen, im Stillstand scharf, Zoom nach etwa einer Minute anhalten, bei verdecktem Fenster steht alles still, „Bewegung reduzieren“ beachten.
