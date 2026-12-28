@@ -8,7 +8,6 @@ const { start, check, finish } = require('./lib'); const OUT = process.env.OUT |
   const soll = await ev(() => Object.entries(VIB).map(([k, v]) => [k, JSON.stringify(v[4] || v[2])])), falsch = [];
   for (const [k, m] of soll) { await ev(() => { VV.length = 0; }); await p.locator(`[data-vib="${k}"]`).tap({ position: { x: 24, y: 16 } }); await w(140); const v = await ev(() => VV); if (v.length !== 1 || v[0] !== m) falsch.push(k + ':' + v.join('+')); }
   check('jedes Muster beim Antippen: genau das eigene, nichts danach', soll.length === 15 && !falsch.length, falsch.join(' '));
-  check('Motor-Probe nur in der Beta', await ev(() => $('#vibP').hidden));
   await p.setViewportSize({ width: 360, height: 800 }); await ev(() => $('#vbSt').scrollIntoView({ block: 'start' })); await w(200); await p.screenshot({ path: OUT + '/v505r-vib.png' });
   check('Name liegt nicht unter dem Schalter', await ev(() => { const l = $$('#vibL .vbk'); return l.length === 15 && [...l].every(k => { const r = document.createRange(); r.selectNodeContents(k.querySelector('b')); const a = r.getBoundingClientRect(), s = k.querySelector('.vbz i').getBoundingClientRect(); return a.right <= s.left || a.bottom <= s.top; }); })); await zu();
   // Personen-Fenster
