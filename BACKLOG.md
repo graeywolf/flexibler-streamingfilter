@@ -61,7 +61,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 309 | live 4.74 | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
 | 310 | live in 4.76 | 🖼 **Plakate ohne Schrift** nur für Karten. Im Raum mit Schrift, damit man den Titel erkennt (Entscheidung vom 27.12.2026) | TMDB-Bilder ohne Sprache |
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
-| 312 | bereit | 🎬 **Vorstellungsvideo für Beta-Tester** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
+| 312 | fertig (28.12.2026) | 🎬 **Vorstellungsvideo für Beta-Tester** mit echten Daten (Wahl aus Lauf 4) | 53 Sekunden, `tools/video/beta-tester.js` |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
 | 343 | live in 4.76 | 🤏 **Miniserie an der Kachel**: schwarzes Stück rechts im Genre-Streifen (Wunsch vom 26.12.2026) | tests/v498 |
 | 342 | live in 4.76 | 🔋 **Dauerläufer aus dem Akkutest (322)**: Packung und verdeckter Raum halten an. Später möglich: Nebelkarte und Raum mit Timer statt 60 Aufrufen, Obergrenze für detailCache | tests/v498 |
@@ -432,7 +432,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, freigegeben, nur Beta; 1 bis 5 sind Pflicht)
-**Stand 28.12. abends: 4.78 ist live (Mathebuch Schritt 1 bis 3, P29). Davor live in 4.77: 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 live in 4.78. Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
+**Stand 28.12. abends: 4.78 ist live (Mathebuch Schritt 1 bis 3, P29). Davor live in 4.77: 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 live in 4.78. Auch 7 ist fertig und seit 4.77 live: P31, P32, neuer Sofa-Hai.**
 
 1. **Sammelkarten:** 350, 349, 352 mit 346.
 2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
@@ -440,12 +440,12 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 4. **Sterne beim langen Drücken:** 351 mit P8.
 5. **Vibration je Bedeutung abschalten:** 344.
 6. **Danach, wenn Volumen bleibt:** 348 (Rest), P9, P10, P12, P14, P15, P18, P19, P21, P29, P33 bis P35.
-7. **Nur Entwürfe:** P31, P32, neuer Sofa-Hai von allen Seiten (357).
+7. **Erledigt, live in 4.77:** P31, P32, neuer Sofa-Hai.
 
 ### Nur gemeinsam mit dem Besitzer
-- **347** privates Repository (als Nächstes, am 28.12. tagsüber).
-- **Bilder (326, 357):** zuerst die Hai-Reihe fertig, dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
-- **Videos:** 4.76, danach Beta-Tester (312), Rundgang (315).
+- **347** privates Repository (wichtig, vom Besitzer am 28.12. noch einmal verschoben).
+- **Bilder (326, 357):** zuerst die Hai-Reihe fertig (Stand 28.12.: alle Szenen da, nur die Hängematte fehlt; bei Schiffskino und Schatztruhe sitzt die Augenklappe auf der anderen Seite, Bild vor dem Einbau spiegeln), dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
+- **Videos:** 4.76, danach Rundgang (315).
 
 ## Prüfrunde Lauf 5 (27.12.2026): Funde
 Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
@@ -491,8 +491,8 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 | P28 | F S | 360 Pixel: Texte laufen in Bilder oder brechen im Wort | Platz anpassen |
 | P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel → **live (4.78)**, ein Schalter gilt für die ganze App |
 | P30 | F S | Serien-Genres englisch, Statistik widerspricht sich bei Fantasy | deutsch und zusammengefasst |
-| P31 | G S–M | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
-| P32 | G M | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |
+| P31 | gebaut | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
+| P32 | gebaut | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |
 | P33 | G S | „2026 · Film“ zerreißt auf der Kachel | zusammenhalten |
 | P34 | G S | Filmreihe: Nummer liegt auf der Wertung | untere Ecke |
 | P35 | G S | Abo-Optimierer: Wasserlinie schneidet die Zahl | heller Rand, Vergleich „jetzt / beste Kombi“ |
