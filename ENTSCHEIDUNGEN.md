@@ -53,6 +53,7 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 
 ## Mathebuch
 - Regler vibrieren nicht von selbst, sonst brummt das Handy beim Schieben die ganze Zeit.
+- Kein Vollbild-Knopf, keine Leiste, kein automatisches Drehen: Antippen macht das Bild groß, das genügt. Er hatte es nur übersehen, deshalb steht es jetzt beim Öffnen dabei. **Merke:** Gesten kurz zeigen, sonst findet sie niemand.
 - Kein Zeitstrahl für besondere Zahlen. Pfeile und „Mehr dazu“ genügen. Er möchte dort lesen, warum bestimmte Zahlen besondere Muster geben.
 
 ## Noch offen bei ihm
