@@ -444,7 +444,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 
 ### Nur gemeinsam mit dem Besitzer
 - **347** privates Repository (wichtig, vom Besitzer am 28.12. noch einmal verschoben).
-- **Bilder (326, 357):** zuerst die Hai-Reihe fertig (Stand 28.12.: alle Szenen da, nur die Hängematte fehlt; bei Schiffskino und Schatztruhe sitzt die Augenklappe auf der anderen Seite, Bild vor dem Einbau spiegeln), dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
+- **Bilder (326, 357):** zuerst die Hai-Reihe fertig (Stand 28.12.: Hai-Reihe vollständig, die Mateflasche im Sand bei der Hängematte bleibt drin; Katze als Detektivin mit sechs Szenen fertig: Pinnwand, Pfotenspur, Verfolgung, Verkleidung, Nachtzug, Fall gelöst; als Nächstes Axolotl und Waschbär; bei Schiffskino und Schatztruhe sitzt die Augenklappe auf der anderen Seite, Bild vor dem Einbau spiegeln), dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
 - **Videos:** 4.76, danach Rundgang (315).
 
 ## Prüfrunde Lauf 5 (27.12.2026): Funde
