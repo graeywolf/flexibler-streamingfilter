@@ -66,13 +66,13 @@ if (want === "sachen") { const S = 176, c = document.createElement("canvas"); c.
 
 /* ---------- Raum ---------- */
 // Vier Tageszeiten: Himmel, Grundlicht, Sonne, Lampen an/aus
-const ZEIT = {
+export const ZEIT = {
   morgen: { sky: ["#6f8fc9", "#f2b8a0", "#ffe2b0"], hemi: ["#e6d9f0", "#6a4c40", 1.35], sun: ["#ffd2a6", 1.5], fen: ["#ffcf9e", 13], reg: 9 },
   tag: { sky: ["#4d9fe6", "#8fc9f3", "#d9effb"], hemi: ["#ffffff", "#8a6a55", 1.9], sun: ["#fff4e0", 1.75], fen: ["#e8f4ff", 13], reg: 9 },
   abend: { sky: ["#3a2f6b", "#c65f6a", "#ffb163"], hemi: ["#c9a4cc", "#4e3a40", .85], sun: ["#ffb088", .9], fen: ["#ff9a5c", 11], reg: 5 },
   nacht: { sky: ["#0c1334", "#16244d", "#283a6b"], hemi: ["#8d95de", "#3a3048", .55], sun: ["#aab6ff", .42], fen: ["#7f9cff", 6], reg: 2.5 },
 };
-function himmel(k) { const c = document.createElement("canvas"); c.width = 720; c.height = 560; const x = c.getContext("2d"), v = x.createLinearGradient(0, 0, 0, 470); ZEIT[k].sky.forEach((q, i) => v.addColorStop(i / 2, q)); x.fillStyle = v; x.fillRect(0, 0, 720, 560); const ball = (a, b, r, f, h) => { const q = x.createRadialGradient(a, b, r * .6, a, b, r * 4); q.addColorStop(0, h); q.addColorStop(1, h.slice(0, 7) + "00"); x.fillStyle = q; x.fillRect(0, 0, 720, 560); x.fillStyle = f; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
+export function himmel(k) { const c = document.createElement("canvas"); c.width = 720; c.height = 560; const x = c.getContext("2d"), v = x.createLinearGradient(0, 0, 0, 470); ZEIT[k].sky.forEach((q, i) => v.addColorStop(i / 2, q)); x.fillStyle = v; x.fillRect(0, 0, 720, 560); const ball = (a, b, r, f, h) => { const q = x.createRadialGradient(a, b, r * .6, a, b, r * 4); q.addColorStop(0, h); q.addColorStop(1, h.slice(0, 7) + "00"); x.fillStyle = q; x.fillRect(0, 0, 720, 560); x.fillStyle = f; x.beginPath(); x.arc(a, b, r, 0, 7); x.fill(); };
   if (k === "nacht") { for (let i = 0; i < 46; i++) { x.fillStyle = `rgba(225,235,255,${.35 + (i * 7 % 10) / 16})`; x.beginPath(); x.arc(i * 157 % 713, i * 89 % 370, 1.3 + i % 3, 0, 7); x.fill(); } ball(520, 125, 44, "#fff3cf", "#fff0bd55"); x.fillStyle = "#eadcae"; [[508, 115, 9], [534, 140, 7], [530, 108, 5]].forEach(([a, b, q]) => { x.beginPath(); x.arc(a, b, q, 0, 7); x.fill(); }); }
   if (k === "morgen") ball(180, 372, 46, "#fff0c4", "#ffdf9a99"); if (k === "abend") ball(505, 372, 52, "#ffe0a0", "#ff9a5599"); if (k === "tag") ball(545, 105, 42, "#fffbe0", "#fff6c899");
   const wolke = (a, b, z, f) => { x.fillStyle = f; [[0, 0, 40, 20], [-38, 8, 34, 15], [40, 8, 38, 16], [12, -14, 27, 19]].forEach(([p, q, m, n]) => { x.beginPath(); x.ellipse(a + p * z, b + q * z, m * z, n * z, 0, 0, 7); x.fill(); }); };

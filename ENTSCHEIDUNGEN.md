@@ -29,6 +29,7 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - **Mehr Information statt Überraschung,** wenn beides gegeneinander steht (Rollen-Karten, 27.12.2026).
 - **Lizenz:** Das Repository bekommt keine, Code und Texte sind also nicht zur Weiterverwendung freigegeben. **Werbespruch:** Der Slogan eines Films im Titel-Fenster bleibt.
 - **Bildstile für Karten (27.12.2026):** mag Street Style, Optische Welle, Systematisches Raster, Farbfeld, Holzschnitt, Botanische Skulptur, Sanfte Fabel, Mid-Century. Dazu Graffiti (sehr) und Collage (eher für anderes). Nicht: Punk-Comic, Aura. Szenen werden einzeln im Chat ausgewählt, dann beschrieben (je ein Prompt).
+- **Dachterrasse (4.82, 29.12.2026):** kleiner Knopf „Demnächst im Kino“ ohne Pfeile. Zum Blättern ist der Projektor da. Lieber ein Gegenstand im Raum als eine zusätzliche Bedienleiste.
 
 ## Zusammenarbeit
 - Er ist meist am Handy, liest Dateien im Repository nicht und sieht Zwischentexte oft nicht: Wichtiges in die Schlussantwort.

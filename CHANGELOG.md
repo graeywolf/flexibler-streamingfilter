@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.82 – Atelier und Dachterrasse
+- **🖼 Atelier rechts neben dem Zimmer:** neuer Raum im 3D-Modell (`tools/raum3d/atelier.js`), vier Tageszeiten. Gemalte Bilder hängen in sechs Rahmen, jedes dort, wo es am größten zu sehen ist. Rahmen und Tisch öffnen die Malecke.
+- **🌇 Dachterrasse hinter dem Atelier:** Leinwand mit den nächsten Kinostarts (`/movie/upcoming`), Projektor, Popcornmaschine, Teleskop und Liegestühle (`tools/raum3d/terrasse.js`). Den Himmel malt die App: Wetter, Tageszeit, Jahreszeit, echte Mondphase, Stadt mit wechselnden Fenstern.
+- **Von Raum zu Raum:** Pfeile am Rand und Wischen, zwischen Leseecke, Zimmer, Atelier und Dachterrasse. Wetter und Vorbeifliegendes auch im runden Fenster.
+
 ## v4.81 – Malecke im Raum
 - **🎨 Malecke:** Staffelei hinter dem Fernseher, schräg wie dessen Fläche. Beim Blick aufs Regal verschwindet sie, im Inventar lässt sie sich wegräumen. Im Dschungel sitzt der Tukan darauf.
 - **Nach Vorlage:** acht Begleiter und die Zimmerpflanze in vier Stufen. Die Vorlage scheint durch, Zahlen lassen sich zuschalten. Unten stehen die nötigen Farben, dazu Kräftig, Zart, Natur und selbst gemischte. Stift, Füllen, Radierer, Zurück, Wieder.
