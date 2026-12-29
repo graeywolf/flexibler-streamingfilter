@@ -455,6 +455,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 7. Merkliste: Kalender gleich nach „Alle“, „Nutzerlisten“ immer da, leer mit „Zeig mir, wo“.
 8. Sichern & Laden in drei Teilen, Warnung am Schlüssel, Erinnerung auch dort, Anleitung mit echtem Sichern.
 9. Schlüssel holen: großer Knopf „Zeig mir jeden Schritt“ direkt sichtbar, führt nur zu den drei Schlüssel-Schritten. Formular von TMDB nachgezeichnet, Texte zum Kopieren, dasselbe klein in der App.
+10. Installierte App: TMDB-Links werden kopiert, statt sich über die App zu legen, mit Weg in den Browser. Formularwerte: `http://localhost`, kurzer deutscher Zweck.
 
 ### Für den nächsten Beta-Lauf
 - **Geräte-Prüfung:** etwa zehn Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy) mal acht Ansichten, mit und ohne Tastatur, quer, große Schrift. Zusätzlich die Safari-Grundlage (WebKit) probieren.

@@ -17,7 +17,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 2. **TMDB-Schlüssel holen** (kostenlos, [wozu eigentlich?](#wozu-brauche-ich-einen-schlüssel)):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
-   - Im Formular eintragen: Anwendungsname `Streamingfilter`, Anwendungs-URL `https://graeywolf.github.io/flexibler-streamingfilter/`, Nutzungsart „Website“, Anwendungsübersicht `Private, non-commercial use. I use a personal web app to see which movies and TV shows are available on my streaming services, and to manage my own watchlist and ratings.`
+   - Im Formular eintragen: Anwendungsname `Flexibler Streamingfilter`, Anwendungs-URL `http://localhost`, Nutzungsart „Website“, Anwendungsübersicht `Private Übersicht, welche Filme und Serien auf meinen Streamingdiensten laufen`. Name, Adresse, Postleitzahl und Telefonnummer fragt TMDB auch ab.
+   - In der installierten App kopiert ein Tipp auf die TMDB-Knöpfe den Link. Füge ihn in deinem Browser ein, die App bleibt dabei offen.
    - Mit Bild und Knöpfen zum Kopieren: [Dein Schlüssel in 3 Schritten](https://graeywolf.github.io/flexibler-streamingfilter/anleitung.html#schluessel)
    - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Prüfen & übernehmen**.
 3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“, jeder Haken gilt sofort) → **Fertig, los geht’s**.
