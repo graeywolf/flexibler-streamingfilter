@@ -125,6 +125,7 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Eine Bremse für alle Klone** (Lauf 3, 26.12.2026): Mehrere Agenten testeten gleichzeitig, der Rechner war überlastet und gesunde Tests wurden rot. `tools/gruen.sh` teilt deshalb über alle Klone hinweg fünf Plätze.
 - **Während ein Testlauf läuft, `index.html` nicht anfassen,** sonst gilt der grüne Stand nicht mehr. In einer Kopie weiterbauen und danach übernehmen.
 - **Tests warten auf ein Ergebnis, nicht auf die Uhr** (`waitForFunction` statt fester Pause). v439 war zweimal rot, weil die Meldung unter Last später kam.
+- **Tests mit echten TMDB-Listen** hängen an der Tagesliste (29.12.2026: ein langer Titel machte die Meldung zweizeilig, der erste Film stand weiter unten, beides rot ohne Fehler in der App). Vor langem Drücken ausrollen lassen und Meldungen schließen. Rote Tests am letzten Live-Stand gegenprüfen, dann ist sofort klar, ob es an der neuen Version liegt.
 - **Gezeichnete Zeichen in Knöpfen** brauchen `pointer-events: none`, sonst bricht langes Drücken ab, und der Knopf braucht ein `aria-label`.
 - **Bilder nicht mitten in einer Einblendung aufnehmen.** README-Bilder erneuert `tools/readme.js` mit einem Befehl.
 - **Spät geladene Bilder dürfen die Seite nicht verschieben** (Lauf 4, 26.12.2026: Der Schriftzug kam nach dem Neuzeichnen, die Seite sprang unter dem Finger). Maße merken und beim nächsten Zeichnen gleich mitgeben.
