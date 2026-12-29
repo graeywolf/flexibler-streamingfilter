@@ -199,7 +199,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🎚 | Umfang der App: Einfach, Beschriftet, Alles oder Eigene (⚙ ganz oben) |
 | ← lange drücken | „Dein Weg“: alle Fenster, durch die du gekommen bist. Antippen springt dorthin, „Anfang“ schließt alles. Schneller: neben das Fenster tippen |
 | ✕ im Filter | Nimmt nur Land, Jahr oder Laufzeit weg. „Alle Filter zurücksetzen 🗑“ räumt alles ab |
-| 🧭 Kompass | Oben neben ⓘ: Anleitungen zum Mitmachen und der Weg zu jedem Bereich. Ausblenden im Fenster ganz unten, zurück über ⚙ → 👆 Bedienung |
+| 🧭 Kompass | Oben neben ⓘ: Anleitungen zum Mitmachen und der Weg zu jedem Bereich. Hast du alles gemacht, bleibt er da, leuchtet aber nicht mehr. Ausblenden im Fenster ganz unten, zurück über ⚙ → 👆 Bedienung |
 | ↔ Reiter oben | Gedrückt halten und ziehen: eigene Reihenfolge. Zurück über ⚙ → 👆 Bedienung |
 | 💬 Tipps am Anfang | Sprechblasen und Wisch-Pfeile bis zehn Titel, abschaltbar unter ⚙ → 👆 Bedienung |
 | 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |

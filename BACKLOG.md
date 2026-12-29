@@ -447,7 +447,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 
 ### Gesammelt für 4.80 (29.12.2026, fertig auf dev, noch nicht live)
 1. Anleitungen zum Üben: Kategorien grün/rot/aus, Gesehen, Folgen abhaken, Land. Danach stehen Übungstitel und eigene Filter wieder wie vorher.
-2. Neue Anleitungen „Zurück und Dein Weg“ und „Nutzerlisten finden“ (der Kompass kommt dafür einmal zurück).
+2. Neue Anleitungen „Zurück und Dein Weg“ und „Nutzerlisten finden“.
 3. Wege zu Bereichen im Würfel ohne Umweg über Merkliste oder Gesehen.
 4. „Personen finden“ hing, wenn zuletzt Erfolge oder Karten offen waren.
 5. Würfel-Anleitung: drei Schritte, jeder Kasten ganz im Rahmen. Durchscheinende Linie im Menü weg.
@@ -455,7 +455,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 7. Merkliste: Kalender gleich nach „Alle“, „Nutzerlisten“ immer da, leer mit „Zeig mir, wo“.
 8. Sichern & Laden in drei Teilen, Warnung am Schlüssel, Erinnerung auch dort, Anleitung mit echtem Sichern.
 9. Schlüssel holen: großer Knopf „Zeig mir jeden Schritt“ direkt sichtbar, führt nur zu den drei Schlüssel-Schritten. Formular von TMDB nachgezeichnet, Texte zum Kopieren, dasselbe klein in der App.
-10. Installierte App: TMDB-Links werden kopiert, statt sich über die App zu legen, mit Weg in den Browser. Formularwerte: `http://localhost`, kurzer deutscher Zweck.
+10. Installierte App: TMDB-Links werden kopiert, statt sich über die App zu legen, mit Weg in den Browser. Kompass bleibt nach allen Anleitungen da, nur ruhig. Formularwerte: `http://localhost`, kurzer deutscher Zweck.
 
 ### Für den nächsten Beta-Lauf
 - **Geräte-Prüfung:** etwa zehn Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy) mal acht Ansichten, mit und ohne Tastatur, quer, große Schrift. Zusätzlich die Safari-Grundlage (WebKit) probieren.

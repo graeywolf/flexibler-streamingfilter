@@ -1697,6 +1697,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   body:has(#decideDlg.fan[open]) #nav { border-color: transparent; }
   .keyanl { display: grid; grid-template-columns: 34px 1fr; gap: 0 10px; margin: 12px 0; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); text-decoration: none; } .keyanl span { grid-row: 1 / span 2; align-self: center; font-size: 24px; } .keyanl b { color: var(--accent); font-size: 16px; } .keyanl small { color: var(--muted); font-size: 13px; }
   .extb { margin: 8px 0 12px; padding: 12px 14px; border: 1px solid var(--accent, var(--akzent)); border-radius: 12px; font-size: 14px; } .extb code { display: block; margin: 6px 0; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; } .extb ol { margin: 6px 0; padding-left: 20px; } .extb li { margin: 0 0 4px; } .extb p { margin: 6px 0 8px; } .extb a { color: var(--accent, var(--akzent)); } .keyf p { margin: 8px 0 0; color: var(--muted); }
+  #btnKomp.ruhig { background: var(--card); border-color: var(--line); color: var(--text); box-shadow: none; } #btnKomp.ruhig .zi { animation: none; }
   .keyf { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; } .kfz { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); } .keyf > b { display: block; margin-bottom: 7px; } .kfz small { grid-column: 1 / -1; color: var(--muted); } .kfz span { overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; } .kfz em { color: var(--muted); font-style: normal; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
@@ -22703,7 +22704,7 @@ function gtLos(id, eig) {   // eig: selbst gebauter Weg [Name, Text, Schritte]
 function gtEnde(fertig) {
   if (!GT.th) return; clearInterval(GT.t); try { GT.el.hidePopover?.(); } catch {} GT.el.remove(); const id = GT.id; GT.th = null; kompMal();
   gtFilter(); if (GT_RAUM.includes(id)) gtRaum();
-  if (fertig) { if (GT_TH[id]) { GTS.d[id] = Date.now(); gtSpeich(); } vib("merk"); kompMal(); if ($("#kompDlg").open) kompAuf(); const n = gtFertig(); if (n === Object.keys(GT_TH).length && !GTS.alle) { GTS.alle = 1; gtSpeich(); state.opts.komp = false; saveOpts(); kompMal(); toast("🧭 Alles geschafft! Der Kompass ist jetzt weg. In ⚙ → 👆 Bedienung holst du ihn zurück."); } else if (id !== "rund") toast("✓ Geschafft"); }
+  if (fertig) { if (GT_TH[id]) { GTS.d[id] = Date.now(); gtSpeich(); } vib("merk"); kompMal(); if ($("#kompDlg").open) kompAuf(); const n = gtFertig(); if (n === Object.keys(GT_TH).length && !GTS.alle) { GTS.alle = 1; gtSpeich(); toast("🧭 Alles geschafft! Der Kompass bleibt für später da, nur ruhiger."); } else if (id !== "rund") toast("✓ Geschafft"); }
   if (GT.nach) { const f = GT.nach; GT.nach = null; setTimeout(f, 500); }
 }
 function gtFilter() { const a = GTS.alt; if (!a) return; delete GTS.alt; gtSpeich(); if ($("#numMenu")) $("#numMenu").hidden = true; const j = fmkJetzt(); if (JSON.stringify([j.type, j.gsel, j.psel, j.o]) !== JSON.stringify([a.v.type, a.v.gsel, a.v.psel, a.v.o])) filterSetz(a.v, a.an); }
@@ -22750,21 +22751,21 @@ function wegFrage(k) {   // beim ersten Öffnen über „Deine Bereiche“ oder 
     const zu = () => { clearTimeout(t); d.remove(); }, t = setTimeout(zu, 14000); d.addEventListener("click", e => { e.stopPropagation(); if (e.target.closest("[data-wj]")) { zu(); wegZeig(k); } else if (e.target.closest("[data-wn]")) zu(); }); }, 1300);
 }
 // 🧭 Fenster mit allen Themen
-function kompMal() { const b = $("#btnKomp"); b.hidden = state.opts.komp === false || gtKopf; b.style.setProperty("--p", gtFertig() / Object.keys(GT_TH).length * 100 + "%"); $("#optKomp").checked = state.opts.komp !== false; $("#optTipps").checked = state.opts.tipps !== false; }
+function kompMal() { const b = $("#btnKomp"); b.hidden = state.opts.komp === false || gtKopf; b.classList.toggle("ruhig", gtFertig() >= Object.keys(GT_TH).length); b.style.setProperty("--p", gtFertig() / Object.keys(GT_TH).length * 100 + "%"); $("#optKomp").checked = state.opts.komp !== false; $("#optTipps").checked = state.opts.tipps !== false; }
 function kompAuf() {
   const l = Object.entries(GT_TH), n = gtFertig(); $("#kompBody").innerHTML = `<div class="help">${n ? `${n} von ${l.length} geschafft` : "Such dir etwas aus, ich zeige es dir Schritt für Schritt."}</div><div class="ktp"><i style="width:${n / l.length * 100}%"></i></div>${l.map(([k, [h, p]]) => `<button class="ktz${GTS.d[k] ? " da" : ""}" data-kt="${k}"><i>${GTS.d[k] ? "✓" : ""}</i><span>${h}<small>${p}</small></span><em>${GTS.d[k] ? "nochmal" : "Zeig mir ›"}</em></button>`).join("")}
     <h3 style="margin-top:18px">Wo finde ich …?</h3><div class="ktw">${WEGE().filter(f => gtSichtbar(f)).map(f => `<button class="small" data-kw="${f[0]}">${hubZi(f[0])} ${esc(HUB[f[0]][1])}</button>`).join("")}</div>
     <div class="btnrow" style="margin-top:16px"><button class="small" data-ki>Alles andere: ⓘ durchsuchen</button><button class="small" data-kx>Kompass ausblenden</button></div>`; if (!$("#kompDlg").open) $("#kompDlg").showModal();
 }
 if (GTS.alt) setTimeout(() => { if (!GT.th) gtFilter(); }, 1500);   // mitten in einer Anleitung geschlossen
-if (GTS.alle && !GTS.v80) { GTS.v80 = 1; delete GTS.alle; if (state.opts.komp === false) { state.opts.komp = true; saveOpts(); } gtSpeich(); setTimeout(kompMal); }   // 4.80: zwei neue Anleitungen, der Kompass kommt einmal zurück
+if (GTS.alle && !GTS.v80) { GTS.v80 = 1; delete GTS.alle; if (state.opts.komp === false) { state.opts.komp = true; saveOpts(); } gtSpeich(); setTimeout(kompMal); }   // bis 4.79 verschwand der Kompass nach der letzten Anleitung, jetzt bleibt er: einmal zurückholen
 const gtSichtbar = f => !f[3] || !$(`#decideDlg [data-dec="${f[3]}"]`)?.hidden;
 $("#btnKomp").addEventListener("click", () => { vib("tipp"); GTS.b.kauf = 1; gtSpeich(); kompAuf(); });
 $("#kompDlg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || e.target.closest(".gtp")) return; const d = b.dataset, zu = f => { $("#kompDlg").close(); setTimeout(f, 220); };
   if (d.kt) zu(() => gtLos(d.kt)); else if (d.kw) zu(() => wegZeig(d.kw)); else if ("ki" in d) zu(openHelp); else if ("kx" in d) { $("#kompDlg").close(); state.opts.komp = false; saveOpts(); kompMal(); toastUndo("🧭 Kompass ausgeblendet. Zurück holst du ihn in ⚙ → 👆 Bedienung", () => { state.opts.komp = true; saveOpts(); kompMal(); }); }
 });
-optChange("#optKomp", t => { state.opts.komp = t.checked; if (t.checked) { GTS.alle = 1; gtSpeich(); } setTimeout(kompMal); }); optChange("#optTipps", t => { state.opts.tipps = t.checked; }); optChange("#optLab", t => { state.opts.lab = t.checked; });
+optChange("#optKomp", t => { state.opts.komp = t.checked; setTimeout(kompMal); }); optChange("#optTipps", t => { state.opts.tipps = t.checked; }); optChange("#optLab", t => { state.opts.lab = t.checked; });
 // 💬 Sprechblasen für Neue: der Stern fragt am häufigsten
 const BLD = [["watch", "Möchtest du mich merken? ☆"], ["seen", "Schon gesehen? Dann tipp mich an"], ["watch", "Ich setze den Titel auf deine Merkliste ☆"], ["credits", "Hier siehst du, wer mitspielt"], ["watch", "Für später merken? Tipp mich an ☆"], ["caladd", "Hier trägst du einen Abend dafür ein"]];
 const BLS = [["btnKomp", "Brauchst du Hilfe? Ich zeige dir alles"], ["btnRandom", "Keine Idee? Ich würfle etwas aus"], ["btnKomp", "Etwas unklar? Klick mich"], ["optNum", "Hier filterst du nach Land, Jahr und Bewertung"], ["tabMore", "Andere Reihenfolge? Reiter gedrückt halten und ziehen"]];
