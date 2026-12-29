@@ -1505,7 +1505,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .zds { display: flex; gap: 6px; margin-top: 9px; } .zds button { min-height: 34px; padding: 4px 13px; border-radius: 999px; font-size: 12.5px; }
   .zdi { display: flex; align-items: center; gap: 10px; margin-top: 9px; padding: 8px 10px; border-radius: 10px; background: var(--bg); font-size: 13px; line-height: 1.4; } .zdi > div { flex: 1; min-width: 0; overflow-wrap: anywhere; } .zdi button { flex: none; min-height: 36px; } .zdi small { display: block; font-size: 12.5px; color: #b3b9c5; } .zdv .sel { stroke: #fff; stroke-width: 1.4; } .zdit { display: flex; gap: 5px; white-space: nowrap; } .zdit b { overflow: hidden; text-overflow: ellipsis; } #zdPers .zdi small { min-height: 2.8em; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; } .zdpf { margin-left: auto; display: flex; gap: 6px; } .zdpf button { width: 46px; padding: 0; display: grid; place-items: center; } .zdpf .zi { width: 20px; height: 20px; pointer-events: none; }
   /* Einstieg für Neue */
-  .eaact { margin: 14px 0 6px; } .eaact button { flex: 1 1 auto; } .eanote { margin: 0 0 14px; line-height: 1.5; } .eanote a, #eaAnl { color: var(--accent); }
+  .eaact { margin: 14px 0 6px; } .eaact button { flex: 1 1 auto; } .eanote { margin: 0 0 14px; line-height: 1.5; } .eanote a { color: var(--accent); } #eaAnl { display: block; margin-top: 10px; }
   @media (max-width: 400px) { .eaact { flex-wrap: nowrap; gap: 6px; } .eaact button { padding-inline: 8px; font-size: 14px; white-space: nowrap; } }
   .eaios { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, transparent); font-size: 14px; line-height: 1.45; }
   .nokey .keyfehlt { display: inline-block; white-space: nowrap; } #keyMsg.bad { display: block; margin: 8px 0 0; }
@@ -1697,7 +1697,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   body:has(#decideDlg.fan[open]) #nav { border-color: transparent; }
   .keyanl { display: grid; grid-template-columns: 34px 1fr; gap: 0 10px; margin: 12px 0; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); text-decoration: none; } .keyanl span { grid-row: 1 / span 2; align-self: center; font-size: 24px; } .keyanl b { color: var(--accent); font-size: 16px; } .keyanl small { color: var(--muted); font-size: 13px; }
   .extb { margin: 8px 0 12px; padding: 12px 14px; border: 1px solid var(--accent, var(--akzent)); border-radius: 12px; font-size: 14px; } .extb code { display: block; margin: 6px 0; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; } .extb ol { margin: 6px 0; padding-left: 20px; } .extb li { margin: 0 0 4px; } .extb p { margin: 6px 0 8px; } .extb a { color: var(--accent, var(--akzent)); } .keyf p { margin: 8px 0 0; color: var(--muted); }
-  #btnKomp.ruhig { background: var(--card); border-color: var(--line); color: var(--text); box-shadow: none; } #btnKomp.ruhig .zi { animation: none; }
+  #btnKomp.an { background: var(--card); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 55%, transparent); } #btnKomp.an .zi { animation: kompan .9s cubic-bezier(.3, .8, .4, 1); } @keyframes kompan { 0% { rotate: 0deg; } 60% { rotate: 400deg; } 80% { rotate: 348deg; } 100% { rotate: 360deg; } } .rm #btnKomp.an .zi { animation: none; } .ktneu { display: inline-block; padding: 1px 7px; border-radius: 99px; background: var(--accent); color: #0b1220; font-size: 11px; vertical-align: 2px; } .ktz.ktm i { border: 0; color: var(--accent); }
+  .vak { color: var(--accent); text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent); }
+  #btnKomp.ruhig:not(.an) { background: var(--card); border-color: var(--line); color: var(--text); box-shadow: none; } #btnKomp.ruhig:not(.an) .zi { animation: none; }
   .keyf { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; } .kfz { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); } .keyf > b { display: block; margin-bottom: 7px; } .kfz small { grid-column: 1 / -1; color: var(--muted); } .kfz span { overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; } .kfz em { color: var(--muted); font-style: normal; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
@@ -21986,7 +21988,7 @@ const hsA = (id, ic, t, sub) => `<button id="${id}">${id === "helpFeedback" ? FB
 function openHelp() {
   $("#helpBody").innerHTML = DCLOSE + `
     <h2>${zi("m")} So funktioniert's</h2>
-    <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft. Alles bleibt in deinem Browser gespeichert. Neu hier? <a id="eaAnl" href="${ANL}">Anleitung zum Mitmachen</a></p>
+    <p class="help">Der Flexible Streamingfilter zeigt dir, was auf <b>deinen</b> Streamingdiensten läuft. Alles bleibt in deinem Browser gespeichert. Neu hier? <button class="small on" id="eaAnl">${zi("kompass")} Anleitungen im Kompass</button></p>
     <div class="hsl">${helpSec("e", "Alles auf einen Blick", "Jede Funktion suchen und hinspringen", allAtGlanceHTML())}
     ${helpSec("symb", "Symbole &amp; Bedienung", "Was die Knöpfe bedeuten", `<div class="symtab">
       <b>${zi("flamme")}</b><span>Reiter oben: ${zi("flamme")} Trends · ${zi("film")} Kino · ${zi("haus")} Studios</span>
@@ -22036,7 +22038,7 @@ function openHelp() {
       "<b>Wie viel ist weg?</b> Steht unter dem Schlüssel in ⚙ → 🔑, mit Verlauf über 35 Tage.",
       "<b>Wie genau?</b> Dienste ändern Termine manchmal kurzfristig, und nicht jeder nennt welche."]) + `<div class="btnrow"><button class="small" data-go="aus">⚙ Schlüssel eintragen</button></div>`)}
     ${helpSec("handy", "App &amp; Daten", "Installieren, sichern, mitnehmen", installHelpHTML() + `<p>🔒 Alles liegt nur in diesem Browser auf diesem Gerät, auf keinem Server. „Sichern &amp; Laden“ nimmt deine Listen mit, z. B. auf ein neues Handy.</p><div class="btnrow"><button class="small" data-go="backup">💾 Sichern &amp; Laden</button><button class="small" data-go="store">🔒 Deine Daten</button></div>`)}
-    ${helpSec("funke", `Was ist neu in v${VERSION}`, "Alle Neuerungen, neueste zuerst", newsListHTML(null))}
+    ${helpSec("funke", `Was ist neu in <span class="vak">v${VERSION}</span>`, "Alle Neuerungen, neueste zuerst", newsListHTML(null))}
     ${helpSec("sonne", "Ideen &amp; Grenzen", "Was noch kommt und wo der Haken ist", ideasHTML())}</div>
     <div class="hsl hsa">${linkDa(FEEDBACK_LINKS) ? hsA("helpFeedback", "rev", "Feedback", "Fehler melden oder Idee schicken") : ""}${linkDa(SUPPORT_LINKS) ? hsA("helpSupport", "tasse", "Unterstützen", "Wenn dir die App gefällt") : ""}${hsA("helpWelcome", "tuer", "Begrüßung nochmal zeigen", "Die erste Seite vom Anfang")}</div>`;
   if (!$("#helpDlg").open) $("#helpDlg").showModal();
@@ -22086,6 +22088,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#welcomeGo")) { $("#helpDlg").close(); openSettings(); return; }
   const go = (e.target.closest("[data-go]") || e.target.closest(".gor")?.querySelector("[data-go]"))?.dataset.go;   // die ganze Zeile zählt
   if (go) { $("#helpDlg").close(); wegFrage(go); if (GO[go]) { GO[go](); renderNav(); loadView(true); scrollTo({ top: 0 }); } else GO_FN[go]?.(); return; }
+  if (e.target.closest("#eaAnl")) { $("#helpDlg").close(); setTimeout(kompAuf, 220); return; }
   if (e.target.closest("#helpWelcome")) { showWelcome(); return; }
   if (e.target.closest("#whatsHelp")) openHelp();
   if (e.target.closest("#whatsCrawl")) crawl(VERSION);
@@ -22704,7 +22707,7 @@ function gtLos(id, eig) {   // eig: selbst gebauter Weg [Name, Text, Schritte]
 function gtEnde(fertig) {
   if (!GT.th) return; clearInterval(GT.t); try { GT.el.hidePopover?.(); } catch {} GT.el.remove(); const id = GT.id; GT.th = null; kompMal();
   gtFilter(); if (GT_RAUM.includes(id)) gtRaum();
-  if (fertig) { if (GT_TH[id]) { GTS.d[id] = Date.now(); gtSpeich(); } vib("merk"); kompMal(); if ($("#kompDlg").open) kompAuf(); const n = gtFertig(); if (n === Object.keys(GT_TH).length && !GTS.alle) { GTS.alle = 1; gtSpeich(); toast("🧭 Alles geschafft! Der Kompass bleibt für später da, nur ruhiger."); } else if (id !== "rund") toast("✓ Geschafft"); }
+  if (fertig) { if (GT_TH[id]) { GTS.d[id] = Date.now(); gtSpeich(); } vib("merk"); kompMal(); if ($("#kompDlg").open) kompAuf(); const n = gtFertig(); if (n === Object.keys(GT_TH).length && !GTS.alle) { GTS.alle = 1; GTS.alleK = Object.keys(GT_TH); gtSpeich(); toast("🧭 Alles geschafft! Der Kompass bleibt für später da, nur ruhiger."); } else if (id !== "rund") toast("✓ Geschafft"); }
   if (GT.nach) { const f = GT.nach; GT.nach = null; setTimeout(f, 500); }
 }
 function gtFilter() { const a = GTS.alt; if (!a) return; delete GTS.alt; gtSpeich(); if ($("#numMenu")) $("#numMenu").hidden = true; const j = fmkJetzt(); if (JSON.stringify([j.type, j.gsel, j.psel, j.o]) !== JSON.stringify([a.v.type, a.v.gsel, a.v.psel, a.v.o])) filterSetz(a.v, a.an); }
@@ -22751,19 +22754,24 @@ function wegFrage(k) {   // beim ersten Öffnen über „Deine Bereiche“ oder 
     const zu = () => { clearTimeout(t); d.remove(); }, t = setTimeout(zu, 14000); d.addEventListener("click", e => { e.stopPropagation(); if (e.target.closest("[data-wj]")) { zu(); wegZeig(k); } else if (e.target.closest("[data-wn]")) zu(); }); }, 1300);
 }
 // 🧭 Fenster mit allen Themen
-function kompMal() { const b = $("#btnKomp"); b.hidden = state.opts.komp === false || gtKopf; b.classList.toggle("ruhig", gtFertig() >= Object.keys(GT_TH).length); b.style.setProperty("--p", gtFertig() / Object.keys(GT_TH).length * 100 + "%"); $("#optKomp").checked = state.opts.komp !== false; $("#optTipps").checked = state.opts.tipps !== false; }
+// Mitmachen mit Beispieldaten: Reihenfolge wie FAELLE in anleitung.html
+const MITM = [["fskz", "Ich habe ein Kind", "Passende Filme, Altersfreigabe, Märchen"], ["wuerfel", "Was schaue ich heute Abend?", "Zufall, Zeit, gemeinsam entscheiden"], ["play", "Ich verfolge Serien", "Folgen abhaken, nächste Folge, Kalender"], ["geld", "Welches Abo lohnt sich?", "Merkliste gegen Dienste rechnen"], ["kiste", "Ich komme von einer anderen App", "Letterboxd, IMDb, Trakt, Netflix-Verlauf"]];
+function kompMal() { if (GTS.alle && gtFertig() < Object.keys(GT_TH).length) { delete GTS.alle; gtSpeich(); } const b = $("#btnKomp"); b.hidden = state.opts.komp === false || gtKopf; b.classList.toggle("ruhig", gtFertig() >= Object.keys(GT_TH).length); b.style.setProperty("--p", gtFertig() / Object.keys(GT_TH).length * 100 + "%"); $("#optKomp").checked = state.opts.komp !== false; $("#optTipps").checked = state.opts.tipps !== false; }
 function kompAuf() {
-  const l = Object.entries(GT_TH), n = gtFertig(); $("#kompBody").innerHTML = `<div class="help">${n ? `${n} von ${l.length} geschafft` : "Such dir etwas aus, ich zeige es dir Schritt für Schritt."}</div><div class="ktp"><i style="width:${n / l.length * 100}%"></i></div>${l.map(([k, [h, p]]) => `<button class="ktz${GTS.d[k] ? " da" : ""}" data-kt="${k}"><i>${GTS.d[k] ? "✓" : ""}</i><span>${h}<small>${p}</small></span><em>${GTS.d[k] ? "nochmal" : "Zeig mir ›"}</em></button>`).join("")}
+  const l = Object.entries(GT_TH), n = gtFertig(); $("#kompBody").innerHTML = `<div class="help">${n ? `${n} von ${l.length} geschafft` : "Such dir etwas aus, ich zeige es dir Schritt für Schritt."}</div><div class="ktp"><i style="width:${n / l.length * 100}%"></i></div>${l.map(([k, [h, p]]) => `<button class="ktz${GTS.d[k] ? " da" : ""}" data-kt="${k}"><i>${GTS.d[k] ? "✓" : ""}</i><span>${h}${GTS.alleK && !GTS.alleK.includes(k) && !GTS.d[k] ? ` <b class="ktneu">neu</b>` : ""}<small>${p}</small></span><em>${GTS.d[k] ? "nochmal" : "Zeig mir ›"}</em></button>`).join("")}
+    <h3 style="margin-top:18px">Was hast du vor?</h3><div class="help">Zum Mitmachen in der echten App, mit Beispieldaten. Deine Listen bleiben unberührt.</div>${MITM.map(([z, t, u], i) => `<button class="ktz ktm" data-km="${i}"><i>${zi(z)}</i><span>${t}<small>${u}</small></span><em>Los ›</em></button>`).join("")}
     <h3 style="margin-top:18px">Wo finde ich …?</h3><div class="ktw">${WEGE().filter(f => gtSichtbar(f)).map(f => `<button class="small" data-kw="${f[0]}">${hubZi(f[0])} ${esc(HUB[f[0]][1])}</button>`).join("")}</div>
-    <div class="btnrow" style="margin-top:16px"><button class="small" data-ki>Alles andere: ⓘ durchsuchen</button><button class="small" data-kx>Kompass ausblenden</button></div>`; if (!$("#kompDlg").open) $("#kompDlg").showModal();
+    <div class="btnrow" style="margin-top:16px"><button class="small" data-ki>Alles andere: ⓘ durchsuchen</button></div>`; if (!$("#kompDlg").open) $("#kompDlg").showModal();
 }
 if (GTS.alt) setTimeout(() => { if (!GT.th) gtFilter(); }, 1500);   // mitten in einer Anleitung geschlossen
-if (GTS.alle && !GTS.v80) { GTS.v80 = 1; delete GTS.alle; if (state.opts.komp === false) { state.opts.komp = true; saveOpts(); } gtSpeich(); setTimeout(kompMal); }   // bis 4.79 verschwand der Kompass nach der letzten Anleitung, jetzt bleibt er: einmal zurückholen
+if (GTS.alle && !GTS.v80) { GTS.v80 = 1; delete GTS.alle; GTS.alleK = Object.keys(GTS.d); if (state.opts.komp === false) { state.opts.komp = true; saveOpts(); } gtSpeich(); setTimeout(kompMal); }   // bis 4.79 verschwand der Kompass nach der letzten Anleitung, jetzt bleibt er: einmal zurückholen
 const gtSichtbar = f => !f[3] || !$(`#decideDlg [data-dec="${f[3]}"]`)?.hidden;
-$("#btnKomp").addEventListener("click", () => { vib("tipp"); GTS.b.kauf = 1; gtSpeich(); kompAuf(); });
+$("#btnKomp").addEventListener("click", () => { const b = $("#btnKomp"); if (b.classList.contains("an")) return; vib("tipp"); GTS.b.kauf = 1; gtSpeich(); b.classList.add("an"); setTimeout(kompAuf, isRM() ? 0 : 350); });   // erst dreht sich die Nadel, dann kommt das Fenster
+$("#kompDlg").addEventListener("close", () => $("#btnKomp").classList.remove("an"));
+if (location.hash === "#kompass") { history.replaceState(history.state, "", location.pathname + location.search); setTimeout(() => { if (!topDialog()) kompAuf(); }, 900); }   // zurück vom Mitmachen
 $("#kompDlg").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || e.target.closest(".gtp")) return; const d = b.dataset, zu = f => { $("#kompDlg").close(); setTimeout(f, 220); };
-  if (d.kt) zu(() => gtLos(d.kt)); else if (d.kw) zu(() => wegZeig(d.kw)); else if ("ki" in d) zu(openHelp); else if ("kx" in d) { $("#kompDlg").close(); state.opts.komp = false; saveOpts(); kompMal(); toastUndo("🧭 Kompass ausgeblendet. Zurück holst du ihn in ⚙ → 👆 Bedienung", () => { state.opts.komp = true; saveOpts(); kompMal(); }); }
+  if (d.kt) zu(() => gtLos(d.kt)); else if (d.km) location.href = ANL + "#fall" + d.km; else if (d.kw) zu(() => wegZeig(d.kw)); else if ("ki" in d) zu(openHelp);
 });
 optChange("#optKomp", t => { state.opts.komp = t.checked; setTimeout(kompMal); }); optChange("#optTipps", t => { state.opts.tipps = t.checked; }); optChange("#optLab", t => { state.opts.lab = t.checked; });
 // 💬 Sprechblasen für Neue: der Stern fragt am häufigsten

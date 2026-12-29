@@ -164,6 +164,7 @@ document.addEventListener("click", async e => {   // TMDB-Formular: Wert neben d
   try { await navigator.clipboard.writeText(s.textContent); } catch { ok = false; const r = document.createRange(); r.selectNodeContents(s); const w = getSelection(); w.removeAllRanges(); w.addRange(r); }
   b.textContent = ok ? "✓ Kopiert" : "Markiert"; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Kopieren"; }, 2500);
 });
+const VON_APP = /^#fall\d$/.test(location.hash);   // aus dem Kompass der App: gleich loslegen, danach zurück
 let fall = null, nr = 0, uhr = 0, ring = null;
 $("#faelle").innerHTML = FAELLE.map((f, i) => `<button class="fall" data-f="${i}"><span>${f.ic}</span><b>${esc(f.t)}</b><small>${esc(f.u)}</small></button>`).join("");
 const laden = () => new Promise((ja, nein) => {
@@ -177,7 +178,7 @@ async function los(i) {
 function punkte() { $("#punkte").innerHTML = (fall?.s || []).map((_, i) => `<i class="${i < nr ? "da" : i === nr ? "hier" : ""}"></i>`).join(""); }
 function schritt() {
   const s = fall.s[nr]; punkte(); clearInterval(uhr);
-  if (!s) { ringWeg(); karte("Geschafft", fall.ende); $("#karte").classList.add("fertig"); $("#zeig").hidden = true; $("#weiter").hidden = false; $("#weiter").textContent = "Zur Übersicht"; return; }
+  if (!s) { ringWeg(); karte("Geschafft", fall.ende); $("#karte").classList.add("fertig"); $("#zeig").hidden = true; $("#weiter").hidden = false; $("#weiter").textContent = VON_APP ? "Zurück zur App" : "Zur Übersicht"; return; }
   karte(s.t, s.x); $("#zeig").hidden = !s.ok; $("#weiter").hidden = !!s.ok; $("#weiter").textContent = "Weiter"; if (s.vor) frag(s.vor);
   let hin = 0; const t0 = Date.now(); uhr = setInterval(() => {
     if (s.ok && frag(s.ok)) { clearInterval(uhr); ringWeg(); $("#karte").classList.add("fertig"); setTimeout(() => { nr++; schritt(); }, 900); return; }
@@ -189,11 +190,12 @@ function ringAn(e) {   // der Ring liegt in der App selbst, im obersten Fenster,
   if (ring.parentNode !== o) o.appendChild(ring); const r = e.getBoundingClientRect(), b = Math.min(r.height, W().innerHeight - 20); Object.assign(ring.style, { left: r.left - 5 + "px", top: r.top - 5 + "px", width: r.width + 10 + "px", height: b + 10 + "px" });
 }
 function ringWeg() { ring?.remove(); }
-function ende() { clearInterval(uhr); ringWeg(); app.src = "about:blank"; $("#tour").hidden = true; $("#start").hidden = false; }
+function ende() { clearInterval(uhr); ringWeg(); if (VON_APP) return location.replace("./#kompass"); app.src = "about:blank"; $("#tour").hidden = true; $("#start").hidden = false; }
 document.addEventListener("click", e => { const b = e.target.closest("[data-f]"), g = e.target.closest("[data-gehe]"); if (b) los(+b.dataset.f); if (g) gehe(liste[+g.dataset.gehe]); });
 $("#zu").onclick = ende;
 $("#weiter").onclick = () => { if (!fall?.s?.[nr]) return ende(); nr++; schritt(); };
 $("#zeig").onclick = () => { const s = fall.s[nr]; if (s.tu) frag(s.tu); else W().document.querySelector(s.el)?.click(); };
+if (VON_APP) los(+location.hash.slice(5));
 // Alles andere ist durchsuchbar: Grundlage ist die Übersicht der App selbst, so bleibt die Suche immer aktuell
 let liste = null;
 async function listeLaden() {

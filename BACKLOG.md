@@ -455,7 +455,11 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 7. Merkliste: Kalender gleich nach „Alle“, „Nutzerlisten“ immer da, leer mit „Zeig mir, wo“.
 8. Sichern & Laden in drei Teilen, Warnung am Schlüssel, Erinnerung auch dort, Anleitung mit echtem Sichern.
 9. Schlüssel holen: großer Knopf „Zeig mir jeden Schritt“ direkt sichtbar, führt nur zu den drei Schlüssel-Schritten. Formular von TMDB nachgezeichnet, Texte zum Kopieren, dasselbe klein in der App.
-10. Installierte App: TMDB-Links werden kopiert, statt sich über die App zu legen, mit Weg in den Browser. Kompass bleibt nach allen Anleitungen da, nur ruhig. Formularwerte: `http://localhost`, kurzer deutscher Zweck.
+10. Installierte App: TMDB-Links werden kopiert, statt sich über die App zu legen, mit Weg in den Browser. Formularwerte: `http://localhost`, kurzer deutscher Zweck.
+11. Kompass bleibt nach allen Anleitungen da, nur ruhig. Neue Anleitungen lassen ihn wieder leuchten und tragen „neu“. Beim Antippen dreht sich die Nadel.
+12. „Anleitung zum Mitmachen“ aus ⓘ liegt jetzt im Kompass unter „Was hast du vor?“ und führt danach zurück.
+13. ⓘ: Versionsnummer bei „Was ist neu“ in Akzentfarbe.
+14. „Kompass ausblenden“ aus dem Kompass entfernt, geht nur noch in ⚙ → 👆 Bedienung.
 
 ### Für den nächsten Beta-Lauf
 - **Geräte-Prüfung:** etwa zehn Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy) mal acht Ansichten, mit und ohne Tastatur, quer, große Schrift. Zusätzlich die Safari-Grundlage (WebKit) probieren.

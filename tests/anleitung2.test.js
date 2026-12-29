@@ -17,6 +17,12 @@ const lauf = async ohne => {
   check(`${n} Schlüssel: eigene Daten unverändert`, vor === await p.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()))); if (ohne) check('ohne Schlüssel: keine Anfrage an TMDB', !fremd, [...api].slice(0, 5).join(' '));
   if (process.env.API) console.log([...new Set([...api].map(x => x.replace(/\d+/g, 'N')))].join('\n')); await browser.close(); return errors;
 };
+// 🧭 Aus dem Kompass: Thema startet sofort und führt zurück in den Kompass
+const ausKompass = async () => {
+  const { browser, page: p, errors } = await start({}), ev = (f, a) => p.evaluate(f, a); const mit = await ev(() => { openDialogs().forEach(d => d.close()); kompAuf(); return MITM.map(x => x[1]); }); await p.click('[data-km="3"]'); await p.waitForURL(/anleitung\.html#fall3/); await p.waitForFunction(() => document.querySelector('#titel').textContent !== 'Einen Moment', null, { timeout: 30000 });
+  check('Kompass: gleiche Themen wie in der Anleitung, startet sofort', await ev(m => JSON.stringify(m) === JSON.stringify(FAELLE.map(f => f.t)) && fall === FAELLE[3] && !document.querySelector('#tour').hidden, mit)); await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, 'komp-fall.png') });
+  await p.click('#zu'); await p.waitForFunction(() => document.querySelector('#kompDlg')?.open, null, { timeout: 15000 }); check('zurück im Kompass', await ev(() => location.hash === '')); await browser.close(); return errors;
+};
 // 🔑 Aus der App: nur der Schlüssel, Formular zum Kopieren
 const nurKey = async () => {
   const { browser, page: p, errors } = await start({}), ev = (f, a) => p.evaluate(f, a); await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); const breit = () => ev(() => document.documentElement.scrollWidth <= innerWidth);
@@ -29,4 +35,4 @@ const nurKey = async () => {
   for (const [url, q] of [['', '#secKey .keylink'], ['anleitung.html#schluessel', '#nB a.gross']]) { await p.goto('about:blank'); await p.goto(BASE + url); if (!url) { await p.waitForTimeout(1500); await ev(() => { openDialogs().forEach(d => d.close()); openSettings('#secKey'); keyEdit.hidden = false; }); await p.waitForTimeout(600); } await p.locator(q).first().click(); await p.waitForTimeout(700); check(`installiert: Link kopiert, nichts darübergelegt (${url || 'App'})`, !auf && await ev(() => navigator.clipboard.readText()) === 'https://www.themoviedb.org/signup' && await ev(() => /Adresszeile/.test(document.querySelector('.extb').textContent)) && await breit()); await p.screenshot({ path: path.join(OUT, url ? 'key-ext2.png' : 'key-ext.png') }); if (!url) check('installiert: Anleitung bleibt im selben Fenster', await ev(() => !document.querySelector('#keyAnl').target)); }
   await browser.close(); return errors;
 };
-(async () => { const e = await Promise.all([nurKey(), process.env.NUR !== 'ohne' && lauf(false), process.env.NUR !== 'mit' && lauf(true)]); finish(e.flatMap(x => x || [])); })();
+(async () => { const e = await Promise.all([nurKey(), ausKompass(), process.env.NUR !== 'ohne' && lauf(false), process.env.NUR !== 'mit' && lauf(true)]); finish(e.flatMap(x => x || [])); })();
