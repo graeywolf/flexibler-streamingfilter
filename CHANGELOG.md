@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.81 – Malecke im Raum
+- **🎨 Malecke:** Staffelei hinter dem Fernseher, schräg wie dessen Fläche. Beim Blick aufs Regal verschwindet sie, im Inventar lässt sie sich wegräumen. Im Dschungel sitzt der Tukan darauf.
+- **Nach Vorlage:** acht Begleiter und die Zimmerpflanze in vier Stufen. Die Vorlage scheint durch, Zahlen lassen sich zuschalten. Unten stehen die nötigen Farben, dazu Kräftig, Zart, Natur und selbst gemischte. Stift, Füllen, Radierer, Zurück, Wieder.
+- **Pinsel:** freies Malen in drei Dicken, Füllen mit weichem Rand. Gespeichert werden die Striche, das braucht kaum Platz.
+- **Eigenes Bild:** Foto wählen, Ausschnitt mit den Fingern verschieben und vergrößern, sechs Grade (16 bis 120 Kästchen), 7, 14 oder 21 Farben. Ausmalen oder nur verpixeln. Das Foto selbst wird nicht gespeichert.
+- **Zoom:** zwei Finger vergrößern, die runde Hand verschiebt mit einem Finger, ohne zu malen.
+- **Teilen und Speichern:** auf der Staffelei vor dem eigenen, leicht unscharfen Raum oder nur das Bild. Das neueste oder ausgewählte Bild steht im Raum.
+- **📖 Abo-Tagebuch** zusätzlich im Abo-Check.
+- **Behoben:** Bei eingeschalteter Stehlampe wirkte der Kuschelhai durchsichtig. Im Lichtbild steckte noch der alte Hai.
+
 ## v4.80 – Anleitungen zum Üben, alles im Kompass
 - **🧭 Anleitungen zum Üben:** Kategorien (nur das, ohne das, aus), Gesehen, Folgen abhaken und Land werden selbst angetippt. Übungstitel und eigene Filter stehen danach wieder wie vorher, auch nach einem Abbruch.
 - **Neu:** „Zurück und Dein Weg“ und „Nutzerlisten finden“. „Was schauen wir heute?“ zeigt jeden Bereich des Würfel-Menüs ganz im Rahmen. „Alles sichern“ legt wirklich eine Sicherung an und erklärt Inhalt, Ort und Schlüssel.

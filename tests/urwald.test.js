@@ -12,11 +12,12 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
     await p.locator('.room').screenshot({ path: path.join(OUT, `urwald-${n}.png`) });
   }
   for (const [m, n] of [[0, 0], [14, 3], [800, 5]]) { await auf(m, 'nacht'); check(`${m} Punkte: Stehlampe scheint auf die richtige Pflanze`, await p.waitForFunction(n => { const i = $('.lichts'); return i.src.endsWith(`licht-steh-${n}.webp`) && i.naturalWidth === 500; }, n, { timeout: 8000 }).then(() => true, () => false)); }
+  await auf(40, 'nacht'); check('Hai wirkt nicht durchsichtig: Lampenlicht spart ihn aus, er wird selbst heller', await ev(() => { lampOpt().s = true; lampHell(); const l = getComputedStyle($('.lichts')), h = getComputedStyle($('.hais i')); return /liege-nacht/.test(l.maskImage) && /exclude/.test(l.maskComposite) && /brightness\(1\.[3-9]/.test(h.filter); }), await ev(() => getComputedStyle($('.hais i')).filter)); await auf(800, 'nacht');
   check('alle Bilder da', await ev(async () => (await Promise.all(['tag', 'abend', 'morgen', 'nacht'].flatMap(z => [1, 2, 3, 4, 5].map(n => fetch(`${BILD}raum/wuchs-${n}-${z}.webp`).then(r => r.ok))))).every(Boolean)));
   check('Zimmer und Pflanze doppelt so fein', await ev(async () => { const g = n => new Promise(r => { const i = new Image(); i.onload = () => r(i.width); i.src = `${BILD}raum/${n}.webp`; }); return await g('zimmer-tag') === 2000 && await g('pflanze-tag') === 3240; }));
 
   await ev(() => scrollTo({ top: scrollY + $('.room').getBoundingClientRect().top - 90, behavior: 'instant' })); await w(200);
-  const weg = await ev(() => { const Q = $('.room').getBoundingClientRect(); return [[0.12, 0.63, '[data-scr="tv"]'], [0.75, 0.43, '[data-scr="pc"]'], [0.75, 0.2, '[data-scr="sky"]'], [0.52, 0.55, '[data-pfl]'], [0.17, 0.49, '[data-tukan]'], [0.94, 0.42, '[data-lampe]']].filter(([x, y, s]) => !document.elementFromPoint(Q.left + Q.width * x, Q.top + Q.height * y)?.closest(s)).map(x => x[2]).join(' '); });
+  const weg = await ev(() => { const Q = $('.room').getBoundingClientRect(); return [[0.12, 0.63, '[data-scr="tv"]'], [0.75, 0.43, '[data-scr="pc"]'], [0.75, 0.2, '[data-scr="sky"]'], [0.52, 0.55, '[data-pfl]'], [0.2, 0.34, '[data-tukan]'], [0.17, 0.49, '[data-rmal]'], [0.94, 0.42, '[data-lampe]']].filter(([x, y, s]) => !document.elementFromPoint(Q.left + Q.width * x, Q.top + Q.height * y)?.closest(s)).map(x => x[2]).join(' '); });
   check('im Urwald bleibt alles antippbar', weg === '', weg);
   await p.click('[data-tukan]'); check('Tukan antwortet', await ev(() => /Krah/.test($('#petSay').textContent)));
   await p.click('[data-pfl]'); check('Pflanze sagt es auch', await ev(() => /Urwald/.test($('#petSay').textContent)));

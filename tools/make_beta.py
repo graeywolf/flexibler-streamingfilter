@@ -37,6 +37,7 @@ if 'BILD = "bilder/"' in s:
 # 2c) Zeitstrahl- und Märchen-Daten: eigene Kopie unter beta/daten/
 s = s.replace('fetch("daten/', 'fetch("beta/daten/')
 s = s.replace('MB_JS = "daten/', 'MB_JS = "beta/daten/')
+s = s.replace('hol("daten/', 'hol("beta/daten/')
 s = s.replace('src="daten/probe.js"', 'src="beta/daten/probe.js"')
 s = s.replace('const ANL = "anleitung.html"', 'const ANL = "beta/anleitung.html"')
 # 3) Bilder/Manifeste liegen eine Ebene höher

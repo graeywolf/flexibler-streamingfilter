@@ -48,7 +48,7 @@ const { start, fresh, closeDialogs, check, finish, OUT } = require('./lib');
   // Sterne beim langen Drücken
   await da(5);
   const lang = async (sel) => { await ev(() => scrollTo(0, 0)); await w(300); const b = await p.locator(sel).first().boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height * .4); await p.mouse.down(); await w(750); await p.mouse.up(); await w(350); };
-  await ev(() => { $$('#grid > .card').find(c => !seen[keyOf(c.dataset.type, c.dataset.id)] && c.dataset.type === 'movie').id = 'zz'; $('#zz').scrollIntoView({ block: 'center' }); });
+  await ev(() => { $$('#grid > .card').find(c => !seen[keyOf(c.dataset.type, c.dataset.id)] && c.dataset.type === 'movie').id = 'zz'; $('#zz').scrollIntoView({ block: 'center' }); }); await w(700);
   const lz = async () => { const b = await p.locator('#zz .poster').boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height * .4); await p.mouse.down(); await w(750); await p.mouse.up(); await w(450); };
   await lz(); await shot('menue'); const id = await ev(() => 'movie:' + $('#zz').dataset.id);
   check('fünf leere Sterne im Menü', await ev(() => $$('#tileMenu [data-tms]').length === 5 && !/★/.test($('#tileMenu .mast').textContent)));
@@ -60,7 +60,7 @@ const { start, fresh, closeDialogs, check, finish, OUT } = require('./lib');
   await p.locator('#toast .mast button').nth(2).click(); await w(300); check('Bewerten in der Meldung', await ev(k => seen[k]?.rating === 3 && !seen[k].late, id));
   await lz(); check('vergebene Sterne sind gefüllt', await ev(() => $$('#tileMenu .mast .an').length === 3)); await p.locator('#tileMenu [data-tms="3"]').click(); await w(300); check('derselbe Stern nimmt sie weg', await ev(k => seen[k]?.rating === 0, id));
   // Merkliste: früher / heute
-  await ev(() => { watch['movie:27205'] = { type: 'movie', id: 27205, title: 'Inception', added: Date.now() }; watch['movie:157336'] = { type: 'movie', id: 157336, title: 'Interstellar', added: Date.now() }; $('#tabs [data-view="watch"]').click(); }); await w(1800); await ev(() => { document.querySelector('#grid > .card[data-id="27205"]').id = 'zz'; $('#zz').scrollIntoView({ block: 'center' }); }); await w(300); await lz(); await shot('merk');
+  await ev(() => { watch['movie:27205'] = { type: 'movie', id: 27205, title: 'Inception', added: Date.now() }; watch['movie:157336'] = { type: 'movie', id: 157336, title: 'Interstellar', added: Date.now() }; $('#tabs [data-view="watch"]').click(); }); await w(1800); await ev(() => { document.querySelector('#grid > .card[data-id="27205"]').id = 'zz'; $('#zz').scrollIntoView({ block: 'center' }); }); await w(700); await w(300); await lz(); await shot('merk');
   check('Merkliste unterscheidet früher und heute', await ev(() => !!$('#tileMenu [data-tm="seenold"]') && !!$('#tileMenu [data-tm="seennow"]')));
   await p.locator('#tileMenu [data-tm="seenold"]').click(); await w(500); check('früher: ohne Datum', await ev(() => seen['movie:27205']?.seenAt === 0 && !watch['movie:27205']));
   // Merkliste: eben geschaute Serie steht vorn
