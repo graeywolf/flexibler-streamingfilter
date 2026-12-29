@@ -209,7 +209,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🌞 | Sonnensystem eines Studios oder einer Person |
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
-| 🔔 | Neuigkeiten |
+| 🔔 | Neuigkeiten. Einzelne Meldungen mit ✕ oder durch Wischen zur Seite entfernen, ↶ holt sie zurück |
 | ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ An neue Staffel erinnern“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App und mit 🌙 (⚙ → 🔔 Benachrichtigungen) etwa einmal am Tag auch, wenn sie zu ist. In der installierten App fragt sie dich einmal von selbst danach |
 | 👋 Fragen | ⚙ ganz oben: vier Fragen stellen die App passend ein |
 | 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |

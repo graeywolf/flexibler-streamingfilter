@@ -310,6 +310,8 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .news img { width: 46px; border-radius: 6px; flex: 0 0 46px; align-self: flex-start; }
   .news.unread b::before { content: "● "; color: var(--accent); }
   .news .when { font-size: 12px; color: var(--muted); }
+  #newsList { overflow-x: clip; } .news { touch-action: pan-y; } .news > div { flex: 1; min-width: 0; } .news img { -webkit-user-drag: none; } .news.zieht { user-select: none; -webkit-user-select: none; }
+  .news .nwx { flex: 0 0 44px; width: 44px; height: 44px; margin: -6px -8px 0 0; padding: 0; border: 0; background: none; color: var(--muted); font-size: 16px; }
   /* Kategorien-Verwaltung */
   .catrow { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); font-size: 14px; }
   .catrow span { flex: 1; }
@@ -10369,9 +10371,42 @@ function renderNews() {
     + `Du folgst ${plural(Object.keys(follows.persons).length, "Person", "Personen")} und ${plural(Object.keys(follows.studios).length, "Studio", "Studios")} · ${plural(Object.keys(progress).length, "Serie", "Serien")} mit Fortschritt.`;
   $("#newsList").innerHTML = news.length ? news.map(n => `<div class="news${n.read ? "" : " unread"}" data-kind="${esc(n.kind)}" data-type="${esc(n.type)}" data-id="${n.id}">
       ${n.poster ? `<img src="${IMG}${imgSz("w92")}${esc(n.poster)}" alt="">` : ""}
-      <div><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="when">${new Date(n.at).toLocaleDateString("de-DE")}</div></div></div>`).join("")
+      <div><b>${esc(n.title)}</b><div>${esc(n.text)}</div><div class="when">${new Date(n.at).toLocaleDateString("de-DE")}</div></div>
+      <button class="nwx" aria-label="Meldung zu ${esc(n.title)} entfernen">✕</button></div>`).join("")
     : leerHTML("mond", "Noch nichts Neues. Folge Personen, hake Folgen ab oder merk dir Titel, dann melde ich mich hier.", ["leute", "Personen entdecken"]);
+  if (news.length) [...$("#newsList").children].forEach((e, i) => { e._n = news[i]; });
 }
+// Einzelne Meldung entfernen: ✕ oder zur Seite wischen. Mehrere hintereinander holt ein ↶ zusammen zurück
+let nwWeg = [];
+async function newsWeg(el, dx = 0) {
+  const n = el._n, i = news.findIndex(x => x === n || n.nid && x.nid === n.nid && x.at === n.at); if (i < 0 || el._weg) return; el._weg = true;
+  if (!undoOpen() || $("#toast")._undo !== newsHer) nwWeg = [];
+  nwWeg.push(news[i]); news = news.filter((x, j) => j !== i); saveNews();
+  toastUndo(nwWeg.length > 1 ? `${nwWeg.length} Meldungen entfernt` : "Meldung entfernt", newsHer);
+  if (!isRM()) {
+    el.style.pointerEvents = "none"; await el.animate([{ translate: dx + "px 0", opacity: Math.max(.25, 1 - Math.abs(dx) / 260) }, { translate: (dx < 0 ? -1 : 1) * el.offsetWidth + "px 0", opacity: 0 }], { duration: 160, easing: "ease-in", fill: "forwards" }).finished.catch(() => {});
+    el.style.overflow = "hidden"; await el.animate([{ height: el.offsetHeight + "px" }, { height: 0, paddingTop: 0, paddingBottom: 0 }], { duration: 140, easing: "ease-out", fill: "forwards" }).finished.catch(() => {});
+  }
+  if (!el.isConnected) return;
+  const fo = el.contains(document.activeElement), nb = el.nextElementSibling || el.previousElementSibling; el.remove();
+  if (!news.length) renderNews(); else if (fo) nb?.querySelector(".nwx")?.focus({ preventScroll: true });
+}
+function newsHer() { const da = new Set(news.map(n => n.nid).filter(Boolean)); news = [...news, ...nwWeg.filter(n => !da.has(n.nid))].sort((a, b) => b.at - a.at).slice(0, 100); nwWeg = []; saveNews(); renderNews(); }
+(() => {
+  const L = $("#newsList"); let g = null, zog = 0;
+  L.addEventListener("pointerdown", e => { const el = e.target.closest(".news"); if (!el || el._weg || g || e.button > 0) return; g = { el, x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId }; });
+  L.addEventListener("pointermove", e => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y;
+    if (!g.on) { if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { g = null; return; } if (Math.abs(dx) < 10) return; g.on = true; g.el.classList.add("zieht"); try { g.el.setPointerCapture(g.id); } catch {} }
+    g.dx = dx; g.el.style.translate = dx + "px 0"; g.el.style.opacity = Math.max(.25, 1 - Math.abs(dx) / 260);
+  });
+  const end = e => {
+    if (!g || e.pointerId !== g.id) return; const { el, dx, on } = g; g = null; if (!on) return; zog = Date.now(); el.classList.remove("zieht"); el.style.translate = el.style.opacity = "";
+    if (e.type === "pointerup" && Math.abs(dx) > 80) newsWeg(el, dx); else if (!isRM()) el.animate([{ translate: dx + "px 0" }, { translate: "0 0" }], { duration: 180, easing: "ease-out" });
+  };
+  addEventListener("pointerup", end); addEventListener("pointercancel", end); L.addEventListener("dragstart", e => e.preventDefault());
+  L.addEventListener("click", e => { const x = e.target.closest(".nwx"); if (Date.now() - zog < 350) { e.stopImmediatePropagation(); e.preventDefault(); } else if (x) { e.stopImmediatePropagation(); newsWeg(x.closest(".news")); } }, true);
+})();
 $("#btnNews").addEventListener("click", () => {
   bellRun(0);
   renderNews(); $("#newsDlg").showModal();
@@ -21795,7 +21830,7 @@ function allAtGlanceHTML() {
       R("⚖️ Geschmacks-Waage", "📊 Statistik · als Sortierung in Gesehen", "scale"),
       R("🧮 Abo-Optimierer", "Abo-Check – Dienste antippen und Mischungen vergleichen", "opti"))}
     ${G("glocke", "Hinweise &amp; Dienste",
-      R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios", "news"),
+      R("🔔 Neuigkeiten", "🔔 oben – neue Folgen, Personen &amp; Studios. Einzelne mit ✕ oder Wischen entfernen", "news"),
       R("⭐ Neue Staffeln", "Lieblingsserien: wann die nächste Staffel kommt und wo sie online ist, auch ohne Abo. Mit Erinnerung", "staf"),
       R("🌙 Neue Staffeln, auch wenn die App zu ist", "Mitteilung aufs Handy, höchstens etwa einmal am Tag geprüft · ⚙ → 🔔 Hinweise", "hg"),
       R("🏁 Staffel komplett · 🙂 Tage dabei", "🔔 und „Weiterschauen“; an/aus: ⚙ → 🔔 Hinweise"),

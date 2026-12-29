@@ -442,6 +442,9 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 6. **Danach, wenn Volumen bleibt:** 348 (Rest), P9, P10, P12, P14, P15, P18, P19, P21, P29, P33 bis P35.
 7. **Erledigt, live in 4.77:** P31, P32, neuer Sofa-Hai.
 
+### Gesammelt für 4.79 (auf `dev` fertig, noch nicht live)
+- 🔔 Neuigkeiten: einzelne Meldungen mit ✕ oder Wischen entfernen, ↶ holt sie zurück (29.12.2026, Wunsch des Besitzers).
+
 ### Nur gemeinsam mit dem Besitzer
 - **347** privates Repository (wichtig, vom Besitzer am 28.12. noch einmal verschoben).
 - **Bilder (326, 357):** zuerst die Hai-Reihe fertig (Stand 28.12.: Hai-Reihe vollständig, die Mateflasche im Sand bei der Hängematte bleibt drin; Katze als Detektivin mit sechs Szenen fertig: Pinnwand, Pfotenspur, Verfolgung, Verkleidung, Nachtzug, Fall gelöst; Axolotl fertig: Mondlandung, Schwerelos, Kometenritt, Neue Freunde, Reparatur, Sternenkino; Waschbär fertig: Der Plan, Lichtstrahlen, Tresor, Tarnung, Flucht, Beute geteilt; als Nächstes Drache, Projektor, Filmklappe, Wolf; bei Schiffskino und Schatztruhe sitzt die Augenklappe auf der anderen Seite, Bild vor dem Einbau spiegeln), dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
