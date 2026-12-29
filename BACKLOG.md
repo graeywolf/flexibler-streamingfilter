@@ -61,7 +61,7 @@ Der Besitzer setzt Punkte auf **bereit** und legt die Reihenfolge fest. Jeder Pu
 | 309 | live 4.74 | 🎞 **Filmhüllen im Regal, Trailer im Fernseher** (Wahl aus Lauf 4) | „Fundstücke nach Erfolgen“ gibt es schon: Jeder Erfolg stellt seines ins Regal |
 | 310 | live in 4.76 | 🖼 **Plakate ohne Schrift** nur für Karten. Im Raum mit Schrift, damit man den Titel erkennt (Entscheidung vom 27.12.2026) | TMDB-Bilder ohne Sprache |
 | 311 | gebaut (dev, 4.75) | 👻🤠 **Genre-Animationen überarbeiten:** Horror („Dreimal Licht“) und Western („Saloontür“) | Übrige bleiben. Horror: andere Variante. Saloontür: zu neu und sauber, schwingt zu lange hin und her, das nervt. Also kürzer, kein Pendeln, alt und schmutzig, oder ganz weg. Seine Idee: Duell, zwei Revolverhelden, ein Schuss geht durch das Titelbild. Entwürfe als Bildfolge oder Video zeigen, erst dann einbauen |
-| 312 | bereit | 🎬 **Vorstellungsvideo für Beta-Tester** mit echten Daten (Wahl aus Lauf 4) | nach der Live-Version, siehe 105 |
+| 312 | fertig (28.12.2026) | 🎬 **Vorstellungsvideo für Beta-Tester** mit echten Daten (Wahl aus Lauf 4) | 53 Sekunden, `tools/video/beta-tester.js` |
 | 313 | gebaut (dev, 4.75) | 📖 **Bücher-Bereich:** Bücher suchen und merken | nach 4.74 und den Animationen. Erst Skizze: Wo sitzt der Reiter, was kann er? Open Library (Titel, Autor, Cover) |
 | 343 | live in 4.76 | 🤏 **Miniserie an der Kachel**: schwarzes Stück rechts im Genre-Streifen (Wunsch vom 26.12.2026) | tests/v498 |
 | 342 | live in 4.76 | 🔋 **Dauerläufer aus dem Akkutest (322)**: Packung und verdeckter Raum halten an. Später möglich: Nebelkarte und Raum mit Timer statt 60 Aufrufen, Obergrenze für detailCache | tests/v498 |
@@ -420,6 +420,8 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **353 Fehler: Schriftzug in fremder Sprache** (Fund bei „True Beauty“, tv:112888: zeigt „Belleza Verdadera“). Ursache: Bei TMDB ist ein spanischer Schriftzug als deutsch eingetragen (`/47LjDKnraqNiOOqYRYaqOH8Rn0Y.png`), `logoWahl` nimmt immer zuerst „de“. Lösung: 1. Ist der deutsche Titel gleich dem englischen, den besser bewerteten aus „de“ und „en“ nehmen (hier der englische mit Stimme), 2. weder „de“ noch „en“ vorhanden: normale Schrift statt eines anderssprachigen Schriftzugs, auch ohne Sprachangabe nur bei gleichem Titel prüfen, 3. kleine Sperrliste für bekannte falsche Bilder, 4. langes Drücken auf den Schriftzug: „Falscher Schriftzug, normale Schrift nehmen“, wird je Titel gemerkt. Gilt auch für Kartenpackungen (zweite Auswahl in `index.html`, Suche nach `iso_639_1 === "de"`).
 - **355 Schriftzug selbst aussuchen:** Schalter unter ⚙ bei den Entwicklerfunktionen, Standard aus. Ist er an, zeigt das Titel-Fenster am Schriftzug einen Knopf: alle Schriftzüge des Titels von TMDB als Auswahl (Sprache dabei, deutsche und englische zuerst, dazu „normale Schrift“), Vorschau, dann mit „Übernehmen“ je Titel speichern. Bedienung wie die Bildauswahl bei den Sammelkarten (`cardImgOn`). Eigener Speicher in `BACKUP_KEYS`, „Zurück auf automatisch“ anbieten. Dunkle Schriftzüge auf dunklem Grund lesbar machen. Die Wahl gilt auch für Kartenpackungen. Ersetzt Punkt 4 von 353 nicht, das lange Drücken geht auch ohne Schalter. Testfall: True Beauty hat gelb, weiß, schwarz und rosa.
 - **356 „Was passiert in den Folgen?“ auch für nicht angefangene Serien:** „Was bisher geschah“ gibt es nur bei angefangenen Serien mit offener nächster Folge (`bisSeen`). Zusätzlich ein eigener Punkt im Serien-Fenster: Folgenführer mit allen Staffeln und Folgen (Bild, Kurzbeschreibung, Bewertung), daneben in Rot „Spoilergefahr“. Beim Öffnen zählt das als Zustimmung, danach nicht bei jeder Folge nachfragen. Dieselbe Ansicht ist das Ziel aus Kurve und Heatmap (354): zusammen bauen.
+- **README-Bild `filtern.webp`** zeigt noch den alten Knopf „🌐 Alle“ statt des Schalters (seit 4.78). Mit `tools/readme.js` beim nächsten Mal erneuern.
+- **Stand Kartenbilder (326/357), 28.12.2026:** Der Besitzer erzeugt sie selbst, Claude schreibt Szene und Text. Grundstil `@softfable`, immer 2:3, je Stil ein neuer Gemini-Chat mit dem ursprünglichen Hai-Bild. Fertig: Ausguck, Steuerrad. Texte geliefert: Hängematte, Schiffskino, Popcorn-Kanone, Schatztruhe, Seekarte, Sturm, Schatzinsel, Unterwasser. Bilder erst nach Rücksprache einbauen, nicht ins öffentliche Repository.
 - **357 Bilder mit einem Bildgenerator (Idee, erst ausprobieren):** Der Besitzer erzeugt Bilder von Hand, Claude liefert Vorlage und Text und bereitet das Ergebnis auf (freistellen, verkleinern, einbauen, bewegen). Bester erster Einsatz: Motive für die Maskottchen-Karten (326). Danach Raum im Skizzen-Stil als zusätzliche Auswahl. Regeln: **keine TMDB-Bilder oder Plakate hineingeben** (TMDB-Bedingung), keine echten Personen, keine Marken, Schrift immer in der App setzen statt im Bild, Metadaten entfernen. Nicht für Bedienoberflächen, dort entstehen falsche Texte und Zahlen. **Stand 27.12.2026:** Erste Lieferung (21 Bilder, ZIP beim Besitzer) geprüft. Brauchbar: 8 Begleiter-Karten (832 × 1248; Waschbär und Drache: Papierrand abschneiden, Axolotl: kleine Flagge am Ärmel übermalen), 5 Bögen mit je 9 Dingen (Magenta sauber entfernt, Probe gelungen; Blätter für Abenteuer, Gegenstände für Grusel, Science-Fiction, Fantasy). Raumbilder unbrauchbar: aus einem App-Bildschirmfoto entstanden, Knopf und Begleiter mit im Bild. Einbau erst nach seiner Auswahl. **Stile (Auswahl des Besitzers, 27.12.2026):** mag Street Style, Optische Welle, Systematisches Raster, Farbfeld, Holzschnitt, Botanische Skulptur, Sanfte Fabel, Mid-Century. Nicht: Punk-Comic, Aura. Art déco noch offen. Vorschlag: gezeichneter Aquarellstil bleibt Grundstil (Sanfte Fabel sieht fast gleich aus), dazu je Begleiter eine seltene Sonderkarte im eigenen Stil: Hai Holzschnitt, Axolotl Mid-Century, Waschbär Street Style, Drache Botanische Skulptur, Filmklappe Optische Welle, Projektor Raster, Wolf Farbfeld, Katze Art déco. **Zuerst eine Hai-Piraten-Reihe:** Grundstil @softfable festgelegt, Hai im Ausguck mit Fernrohr gefällt ihm. Weitere Szenen: Schatztruhe, Seekarte, Hängematte, Kanone mit Popcorn, Sturm, Schatzinsel, Unterwasser-Wrack, Schiffskino. Alles in 2:3. **Monstera (27.12.2026):** sechs Wuchsstufen gezeichnet auf Magenta, dazu Fassungen in Holzschnitt, Art déco, Punk-Comic, Mid-Century, Sanfte Fabel (Bilder beim Besitzer). Bei Stufe 5 und 6 ist das Blatt rechts unten verformt, Fehler aus der Vorlage, vor dem Einbau ausbessern. Blätterbogen 2 enthält fast nur Monstera, Farn/Palme/Banane aus Bogen 1 nehmen. Weitere Idee: Blaupausen-Fassung einer Karte als sehr seltene Variante, Beschriftung dann selbst setzen. **Sofa-Hai:** Heute aus wenigen einfachen Körpern (`tools/raum3d/raum.js`, `akt = "hai"`). **Vorlage ist da und ausgemessen: `tools/raum3d/hai-masse.json`** (bereit). Neues Modell aus einer glatten Hülle statt einzelner Kugeln, mit Kiemen, Maul, Zähnen und Naht. Keine Marke und kein Produktname in App, Dateien oder Texten.
 - **354 Folgen-Kurve und Heatmap: Folge öffnen.** Tipp auf einen Punkt zeigt unten die Folge, die Zeile wird zum Knopf: „Was passiert?“ mit Kurzbeschreibung und Bild der Folge, Sprung zur Folge in der Staffel. Gilt für **alle** Folgen, nicht nur die beste (ausdrücklicher Wunsch); „Beste Folge“ oben ist nur eine Abkürzung dazu. Bei noch nicht gesehenen Folgen die Beschreibung erst nach einem Tipp zeigen (Spoiler). Fehlt sie auf Deutsch, die englische mit Hinweis nehmen, sonst sagen, dass es keine gibt.
 - **352 „Kennst du aus“ auf der Kartenrückseite antippbar:** Jeder Film und jede Serie dort öffnet direkt das Titel-Fenster (`cardKnownList`), so wie es bei „Bekannt für“ schon geht (`data-ck`). Bei zusammengefassten Filmreihen erst die Teile zeigen. Zusammen mit 346 bauen.
@@ -430,7 +432,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 - **Personen-Reiter:** Mehrere Personen auswählen geht nicht. Fragen, ob er das möchte (z. B. mehreren folgen).
 
 ### Plan Beta-Lauf 6 (Nacht auf den 28.12.2026, freigegeben, nur Beta; 1 bis 5 sind Pflicht)
-**Stand 28.12. abends: 4.78 ist live (Mathebuch Schritt 1 bis 3, P29). Davor live in 4.77: 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 live in 4.78. Von 7 liegen Entwürfe vor, Auswahl durch den Besitzer: P31, P32 (Kacheln oder Reiter), Sofa-Hai (`tools/raum3d/hai2.js`).**
+**Stand 28.12. abends: 4.78 ist live (Mathebuch Schritt 1 bis 3, P29). Davor live in 4.77: 1 bis 5 gebaut. Von 6 gebaut: 348, P9, P10, P12, P14, P15, P18, P19, P21, P33 bis P35. P29 live in 4.78. Auch 7 ist fertig und seit 4.77 live: P31, P32, neuer Sofa-Hai.**
 
 1. **Sammelkarten:** 350, 349, 352 mit 346.
 2. **Folgen und Schriftzüge:** 354 mit 356, 353, 355.
@@ -438,12 +440,23 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 4. **Sterne beim langen Drücken:** 351 mit P8.
 5. **Vibration je Bedeutung abschalten:** 344.
 6. **Danach, wenn Volumen bleibt:** 348 (Rest), P9, P10, P12, P14, P15, P18, P19, P21, P29, P33 bis P35.
-7. **Nur Entwürfe:** P31, P32, neuer Sofa-Hai von allen Seiten (357).
+7. **Erledigt, live in 4.77:** P31, P32, neuer Sofa-Hai.
+
+### In 4.79 (29.12.2026)
+- 🔔 löschen, 🔍 Suche leer, 📱 Tastatur, 🃏 Rückseite (am Gerät bestätigen lassen), 🏙 Plakat, 🌍 woanders, 🧭 Kompass mit Führung B, Startmenü, Stufe „Beschriftet“, Sprechblasen, Wisch-Hinweise, Wegweiser, Land oben im Filter, Reiter verschieben.
+
+### Für den nächsten Beta-Lauf
+- **Geräte-Prüfung:** etwa zehn Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy) mal acht Ansichten, mit und ohne Tastatur, quer, große Schrift. Zusätzlich die Safari-Grundlage (WebKit) probieren.
+- **Nach 4.79:** README-Bilder, `anleitung.html` und Video-Szenen zeigen noch die alte Kopf- und Filterzeile.
+
+### Nur notiert
+- **Vorgabe „So benutzt es der Entwickler“** in ⚙: stellt Reihenfolge, Umfang und Aussehen so ein. Braucht zuerst seine Einstellungen (nur Optionen, keine Listen).
+- **Personen ausblenden:** eine Person überall sperren, egal in welcher Aufgabe (Schauspiel, Regie, Drehbuch, Musik). Ihre Titel erscheinen dann nirgends mehr.
 
 ### Nur gemeinsam mit dem Besitzer
-- **347** privates Repository (als Nächstes, am 28.12. tagsüber).
-- **Bilder (326, 357):** zuerst die Hai-Reihe fertig, dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
-- **Videos:** 4.76, danach Beta-Tester (312), Rundgang (315).
+- **347** privates Repository (wichtig, vom Besitzer am 28.12. noch einmal verschoben).
+- **Bilder (326, 357):** zuerst die Hai-Reihe fertig (Stand 28.12.: Hai-Reihe vollständig, die Mateflasche im Sand bei der Hängematte bleibt drin; Katze als Detektivin mit sechs Szenen fertig: Pinnwand, Pfotenspur, Verfolgung, Verkleidung, Nachtzug, Fall gelöst; Axolotl fertig: Mondlandung, Schwerelos, Kometenritt, Neue Freunde, Reparatur, Sternenkino; Waschbär fertig: Der Plan, Lichtstrahlen, Tresor, Tarnung, Flucht, Beute geteilt; als Nächstes Drache, Projektor, Filmklappe, Wolf; bei Schiffskino und Schatztruhe sitzt die Augenklappe auf der anderen Seite, Bild vor dem Einbau spiegeln), dann einzelne Szenen in einem zweiten Stil, danach Begleiter für Begleiter genauso. Szenen und Stile stehen bei 357. Danach Auswahl und Einbau als Maskottchen-Karten.
+- **Videos:** 4.76, danach Rundgang (315).
 
 ## Prüfrunde Lauf 5 (27.12.2026): Funde
 Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
@@ -489,8 +502,8 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 | P28 | F S | 360 Pixel: Texte laufen in Bilder oder brechen im Wort | Platz anpassen |
 | P29 | G M | Fünf Bedienungen für „nur meine Dienste“, teils umgekehrt | überall der Schalter mit der Weltkugel → **live (4.78)**, ein Schalter gilt für die ganze App |
 | P30 | F S | Serien-Genres englisch, Statistik widerspricht sich bei Fantasy | deutsch und zusammengefasst |
-| P31 | G S–M | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
-| P32 | G M | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |
+| P31 | gebaut | Übrige Emojis in Knöpfen (Raum, „Kennst du das?“, Optimierer …) | gezeichnete Zeichen |
+| P32 | gebaut | Personen-Fenster: sieben Bedienelemente vor dem Lebenswerk | ordnen |
 | P33 | G S | „2026 · Film“ zerreißt auf der Kachel | zusammenhalten |
 | P34 | G S | Filmreihe: Nummer liegt auf der Wertung | untere Ecke |
 | P35 | G S | Abo-Optimierer: Wasserlinie schneidet die Zahl | heller Rand, Vergleich „jetzt / beste Kombi“ |

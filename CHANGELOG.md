@@ -5,6 +5,17 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.79 – Kompass und neues Startmenü
+- **🧭 Kompass** neben ⓘ: neun Anleitungen zum Mitmachen. Die Stelle ist umrandet, alles andere abgedunkelt und gesperrt, weiter geht es erst nach dem richtigen Tipp. Beenden nur durch Gedrückthalten. Ring und Liste zeigen den Fortschritt. Sind alle geschafft, verschwindet der Knopf (⚙ → 👆 Bedienung holt ihn zurück). Darunter „Wo finde ich …?“ mit dem Weg zu 17 Bereichen.
+- **👋 Startmenü** mit zwei Fragen statt vier: Aussehen (Vorschau je Stufe, „Einfach“ vorgewählt) und Akzentfarbe (färbt sofort). Kinder, Import und genauere Fragen am Ende. Die Frage nach Emoji-Kategorien ist entfallen, der Schalter bleibt in ⚙.
+- **🏷 Stufe „Beschriftet“** zwischen Einfach und Alles: alle Funktionen, unter den Zeichen steht ihr Name. „Einfach“ ist jetzt auch beschriftet.
+- **💬 Für Neue** (unter zehn Titel, höchstens 45 Tage): Sprechblasen am Stern und anderen Knöpfen, Wisch-Hinweise an Leisten (höchstens zweimal), „Zeig mir den Weg“ beim ersten Öffnen eines Bereichs. Abschaltbar.
+- **↔ Reiter:** Merkliste und Gesehen stehen neben Entdecken. Gedrückt halten und ziehen verschiebt jeden Reiter, ⚙ → 👆 Bedienung stellt die übliche Reihenfolge wieder her.
+- **🌍 Filter:** Herkunftsland steht oben, Knopf heißt „★ Filter“, Zeitraum mit Uhr statt Kalender. In der Kopfzeile steht „Flexibler“ klein über „Streamingfilter“.
+- **🔍 Suche** (Entdecken und Personen) ist nach einem Reiterwechsel leer, die Zurück-Geste holt sie wieder.
+- **🏙 Lebenswerk** mit Plakat, **🌍 „So heißt der Film woanders“** auf- und zuklappbar, **🔔** einzelne Meldungen löschen.
+- **Behoben:** Mit offener Tastatur griffen im Hochformat die Regeln für „Handy quer“ und Leisten lagen übereinander (Samsung). Auf der Kartenrückseite schien der Schriftzug der Vorderseite durch.
+
 ## v4.78 – Mathebuch und ein Schalter für alle Dienste
 - **Mathebuch im Raum (P37, Schritt 1):** aufgeschlagenes Buch auf den Dielen (3D-Modell, vier Tageszeiten) und Knopf unter dem Raum. Inhaltsseite mit Formeln, darunter je Formel Bild, Formel mit den eingestellten Werten, zwei bis drei Regler mit Feinschritten, sechs Farbreihen, Zufall, Anfang, Bild sichern oder teilen. Ziehen und mit zwei Fingern vergrößern, einmal antippen zeigt nur das Bild.
 - **Schritt 2:** Mandelbrot (Hochzahl 2 bis 8, Schritte, Farbwellen, bis 10¹²-fach) und Julia (Punkt auf einer kleinen Mandelbrot-Karte wählen, Wanderung am Rand entlang). Gerechnet auf der Grafikkarte (WebGL 2): eine genaue Bahn für die Bildmitte, je Bildpunkt nur die Abweichung. In Bewegung gröber, danach in Streifen scharf. Ersatz ohne Grafikkarte von Hand, dort langsamer.

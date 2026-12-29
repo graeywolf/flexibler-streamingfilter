@@ -61,12 +61,12 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 
 | Symbol | Bedeutung |
 |---|---|
-| 🔍 | Titel oder Person suchen (zeigt alle Anbieter) |
+| 🔍 | Titel oder Person suchen (zeigt alle Anbieter). Nach einem Reiterwechsel ist die Suche leer, die Zurück-Geste holt sie wieder |
 | Dienst-Logo ✓ / ⊘ | 1× nur dieser Dienst · 2× diesen ausblenden · 3× normal |
 | Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne). Lange drücken: Reihenfolge ändern |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
-| 📅 | Zeitraum (zuletzt erschienen: 30 Tage bis 1 Jahr) |
-| ★ (🎚 Zahlen-Filter) | Bewertung, Erscheinungsjahr, Laufzeit – jeweils ≥ ab / ≤ bis / = genau |
+| 🕘 | Zeitraum (zuletzt erschienen: 30 Tage bis 1 Jahr) |
+| ★ Filter | Herkunftsland (z. B. nur britische Serien), Bewertung, Erscheinungsjahr, Laufzeit – jeweils ≥ ab / ≤ bis / = genau |
 | FSK | Altersfreigabe für Filme & Serien: aus → 0 → 6 → 12 → 16 → 18. Standard: genau diese Stufe. Lange drücken: = genau / ≤ bis / ≥ ab |
 | 🌐 Alle | Schalter: aus = nur deine Dienste, an = auch alle anderen Titel. Einmal umgelegt, gilt er überall in der App (Liste, Personen, Ähnliche Titel, Stöbern, Duell, Filmabend, Rad …) |
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
@@ -100,7 +100,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
 | ♀ Frauen am Werk | Neben den Bewertungen eines Films: Haben Frauen Regie geführt, das Drehbuch geschrieben oder eine der beiden Hauptrollen? Antippen zeigt, wer. Abschaltbar in ⚙ |
-| Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Titel und Rolle |
+| Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Plakat, Titel und Rolle |
 | Tafel | Bei Filmreihen im Reiter „Reihe“: je Teil Bewertung, Länge, Einnahmen und Kosten, blauer Rand = gesehen. Oben steht, wie lange alles am Stück dauert. Unten umschaltbar auf die Bergtour |
 | Bilder zur Reihe | Plakate der ganzen Filmreihe stehen beim Polaroid und bei den Sammelkarten (🖼) mit zur Auswahl |
 | Vibration | ⚙ → 🎨 → Vibration: aus, leicht, normal oder kräftig. Darunter siehst du den Rhythmus jeder Bedeutung (Gemerkt, Gesehen, je Stern ein Schlag, Seltenes, Gelöscht …) und fühlst ihn beim Antippen. Beim Halten zum Löschen werden die Stöße länger. Auf dem iPhone geht Vibration im Browser nicht. Der Schalter daneben stellt eine einzelne Bedeutung ab |
@@ -193,7 +193,10 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🔍 | Ganz oben in ⚙: Einstellung suchen und gleich umschalten |
 | ↩ | In ⚙ oben rechts: letzte Änderung zurücknehmen (bis zu 50). Lange drücken, 🕘 Verlauf oder „:last“ in der Suche zeigt die letzten 10 |
 | ↺ | Ganz unten in ⚙: alles auf Standard. Listen, Dienste und Schlüssel bleiben |
-| 🎚 | Umfang der App: Einfach, Normal oder Eigene (⚙ ganz oben) |
+| 🎚 | Umfang der App: Einfach, Beschriftet, Alles oder Eigene (⚙ ganz oben) |
+| 🧭 Kompass | Oben neben ⓘ: Anleitungen zum Mitmachen und der Weg zu jedem Bereich. Ausblenden im Fenster ganz unten, zurück über ⚙ → 👆 Bedienung |
+| ↔ Reiter oben | Gedrückt halten und ziehen: eigene Reihenfolge. Zurück über ⚙ → 👆 Bedienung |
+| 💬 Tipps am Anfang | Sprechblasen und Wisch-Pfeile bis zehn Titel, abschaltbar unter ⚙ → 👆 Bedienung |
 | 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
 | 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → Reiter 📺 Staffeln |
@@ -209,7 +212,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🌞 | Sonnensystem eines Studios oder einer Person |
 | ⤢ | In den lebendigen Grafiken: alles ins Bild holen |
 | ★ ✓ ▶ auf dem Poster | gemerkt · gesehen · am Schauen |
-| 🔔 | Neuigkeiten |
+| 🔔 | Neuigkeiten. Einzelne Meldungen mit ✕ oder durch Wischen zur Seite entfernen, ↶ holt sie zurück |
 | ⭐ Neue Staffeln | in 🔔, oder im Serien-Fenster „☆ An neue Staffel erinnern“. ❤ Serien sind von selbst dabei. Geprüft wird beim Öffnen der App und mit 🌙 (⚙ → 🔔 Benachrichtigungen) etwa einmal am Tag auch, wenn sie zu ist. In der installierten App fragt sie dich einmal von selbst danach |
 | 👋 Fragen | ⚙ ganz oben: vier Fragen stellen die App passend ein |
 | 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |
