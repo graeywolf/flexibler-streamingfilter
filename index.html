@@ -3231,7 +3231,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.79";
+const VERSION = "4.80";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -20636,6 +20636,17 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.80": [
+           "🧭 Anleitungen zum Ausprobieren: Kategorien, Gesehen, Folgen und Land tippst du jetzt selbst durch. Danach ist alles wieder wie vorher",
+           "🧵 Zwei neue Anleitungen: „Zurück und Dein Weg“ und „Nutzerlisten finden“",
+           "🌙 Im Kompass neu „Was hast du vor?“: Heute Abend, Serien, Kind, Abo oder andere App, zum Mitmachen mit Beispieldaten",
+           "✨ Der Kompass bleibt da, auch wenn du alles kennst. Kommt eine Anleitung dazu, leuchtet er wieder",
+           "🔑 Schlüssel holen ist leichter: Das Formular siehst du vorher, die Texte dafür kannst du kopieren",
+           "★ Filter: ✕ hinter Land, Jahr und Laufzeit, unten „Alle Filter zurücksetzen 🗑“",
+           "📅 In der Merkliste steht der Kalender gleich nach „Alle“. „Nutzerlisten“ ist immer da und zeigt dir, wo du welche findest",
+           "💾 Sichern & Laden ist aufgeräumt, die Erinnerung alle 30 Tage liegt jetzt auch dort",
+           "🎲 „Wo finde ich …?“ führt ohne Umweg zum Würfel",
+           "🔧 Behoben: Die Anleitung „Personen finden“ blieb hängen, wenn zuletzt Karten oder Erfolge offen waren"],
   "4.79": [
            "🧭 Neu oben: der Kompass. Er zeigt dir Schritt für Schritt, wie etwas geht, und du tippst selbst mit. Dazu der Weg zu fast jedem Bereich",
            "👋 Neues Startmenü: erst wählen, wie viel du sehen willst, dann deine Farbe. Beides siehst du sofort",
@@ -21865,7 +21876,7 @@ function allAtGlanceHTML() {
       R("🗺 Nebelkarte", "🎲 oben oder 📊 Statistik – Lücken im Filmwissen", "fog"),
       R("🎧 Märchen anhören", "bei Filter Kinder oder Familie über den Titeln, sonst ⚙ → 🎨 Aussehen → 🧸 Kindermodus", "mrch"))}
     ${G("stern", "Merkliste &amp; Gesehen",
-      R("📋 Nutzerlisten", "Listen von anderen merken: im Titel unter „Was kommt darin vor?“ lange drücken, danach in der Merkliste", "ul"),
+      R("📋 Nutzerlisten", "Listen von anderen merken: im Titel unter „Was kommt darin vor?“ lange drücken, danach in der Merkliste. Dort zeigt dir ein Knopf, wo du welche findest", "ul"),
       R("⏳ Läuft bald aus", "warnt, bevor Gemerktes verschwindet: Merkliste, Titel-Fenster und 🔔 · eigener Schlüssel in ⚙", "aus"),
       R("🎬 Kalender", "Merkliste → Filmklappe mit dem heutigen Tag; im Titel-Fenster trägt dieselbe Klappe den Titel ein. Vergangene Tage zeigen, was du geschaut hast", "cal"),
       R("📖 Was bisher geschah", "Serie öffnen → 📺 Fortschritt; nach drei Wochen Pause gleich darüber"),
@@ -21963,7 +21974,7 @@ function allAtGlanceHTML() {
       R("📱 Kurzbefehle", "App-Symbol auf dem Startbildschirm lange drücken"),
       R("🪝 Teilen-Fänger", "in anderen Apps: Teilen → Streamingfilter"),
       R("🧭 Namen unter den Emoji-Reitern", "⚙ → 👆 Bedienung – 🔥 Trends, 🎬 Kino, 🏢 Studios als Leiste statt nur Zeichen", "tidyset"),
-      R("🧭 Kompass", "Oben neben ⓘ: zeigt Schritt für Schritt, wie etwas geht und wo es liegt. Verschwindet, wenn alles geschafft ist, und kommt in ⚙ → 👆 Bedienung zurück", "komp"),
+      R("🧭 Kompass", "Oben neben ⓘ: zeigt Schritt für Schritt, wie etwas geht und wo es liegt, mit Beispieldaten zum Mitmachen. Leuchtet, solange du etwas noch nicht kennst. Ausblenden: ⚙ → 👆 Bedienung", "komp"),
       R("↔ Reiter verschieben", "Reiter oben gedrückt halten und ziehen. ⚙ → 👆 Bedienung stellt die übliche Reihenfolge wieder her", "kompset"),
       R("🏷 Beschriftete Knöpfe · 💬 Sprechblasen", "⚙ → 👆 Bedienung – unter jedem Zeichen steht, was es tut. Neue bekommen am Anfang kleine Tipps und Wisch-Hinweise", "kompset"),
       R("ⓘ Erklärungen", "kleines ⓘ neben Überschriften und Schaltern – Antippen klappt die Erklärung auf und zu"),
@@ -22098,7 +22109,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "29.12.2026", hours: 116 };
+const DEV_TIME = { from: "18.12.2026", to: "29.12.2026", hours: 118 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {

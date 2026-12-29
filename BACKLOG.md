@@ -445,7 +445,7 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 ### In 4.79 (29.12.2026)
 - 🔔 löschen, 🔍 Suche leer, 📱 Tastatur, 🃏 Rückseite (am Gerät bestätigen lassen), 🏙 Plakat, 🌍 woanders, 🧭 Kompass mit Führung B, Startmenü, Stufe „Beschriftet“, Sprechblasen, Wisch-Hinweise, Wegweiser, Land oben im Filter, Reiter verschieben.
 
-### Gesammelt für 4.80 (29.12.2026, fertig auf dev, noch nicht live)
+### In 4.80 (29.12.2026)
 1. Anleitungen zum Üben: Kategorien grün/rot/aus, Gesehen, Folgen abhaken, Land. Danach stehen Übungstitel und eigene Filter wieder wie vorher.
 2. Neue Anleitungen „Zurück und Dein Weg“ und „Nutzerlisten finden“.
 3. Wege zu Bereichen im Würfel ohne Umweg über Merkliste oder Gesehen.

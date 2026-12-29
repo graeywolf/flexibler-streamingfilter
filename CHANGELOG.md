@@ -5,6 +5,19 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.80 – Anleitungen zum Üben, alles im Kompass
+- **🧭 Anleitungen zum Üben:** Kategorien (nur das, ohne das, aus), Gesehen, Folgen abhaken und Land werden selbst angetippt. Übungstitel und eigene Filter stehen danach wieder wie vorher, auch nach einem Abbruch.
+- **Neu:** „Zurück und Dein Weg“ und „Nutzerlisten finden“. „Was schauen wir heute?“ zeigt jeden Bereich des Würfel-Menüs ganz im Rahmen. „Alles sichern“ legt wirklich eine Sicherung an und erklärt Inhalt, Ort und Schlüssel.
+- **Kompass:** bleibt nach der letzten Anleitung da, dann ohne Leuchten. Kommt eine Anleitung dazu, leuchtet er wieder und sie trägt „neu“. Beim Antippen dreht sich die Nadel. Ausblenden nur noch in ⚙ → 👆 Bedienung.
+- **„Was hast du vor?“** im Kompass: die fünf Themen aus der Anleitung zum Mitmachen, bisher in ⓘ. Sie starten sofort und führen in den Kompass zurück.
+- **Wege** zu Bereichen im Würfel-Menü beginnen direkt beim Würfel.
+- **🔑 Schlüssel holen:** Knopf „Zeig mir jeden Schritt“ direkt sichtbar, Formular von TMDB nachgezeichnet, Texte zum Kopieren auch in der App. In der installierten App kopieren die Knöpfe den Link, statt eine Seite über die App zu legen.
+- **★ Filter:** ✕ hinter Land, Jahr und Laufzeit, „Alle Filter zurücksetzen 🗑“ mit ↶.
+- **Merkliste:** Kalender gleich nach „Alle“, „Nutzerlisten“ immer sichtbar.
+- **💾 Sichern & Laden** in drei Teilen, Warnung beim Mitsichern des Schlüssels, Erinnerung alle 30 Tage auch dort.
+- **ⓘ:** Versionsnummer in Akzentfarbe.
+- **Behoben:** „Personen finden“ blieb hängen, wenn zuletzt Karten oder Erfolge offen waren. Im Würfel-Menü schien eine Linie der Leiste dahinter durch.
+
 ## v4.79 – Kompass und neues Startmenü
 - **🧭 Kompass** neben ⓘ: neun Anleitungen zum Mitmachen. Die Stelle ist umrandet, alles andere abgedunkelt und gesperrt, weiter geht es erst nach dem richtigen Tipp. Beenden nur durch Gedrückthalten. Ring und Liste zeigen den Fortschritt. Sind alle geschafft, verschwindet der Knopf (⚙ → 👆 Bedienung holt ihn zurück). Darunter „Wo finde ich …?“ mit dem Weg zu 17 Bereichen.
 - **👋 Startmenü** mit zwei Fragen statt vier: Aussehen (Vorschau je Stufe, „Einfach“ vorgewählt) und Akzentfarbe (färbt sofort). Kinder, Import und genauere Fragen am Ende. Die Frage nach Emoji-Kategorien ist entfallen, der Schalter bleibt in ⚙.
