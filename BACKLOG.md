@@ -524,3 +524,13 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 | P34 | G S | Filmreihe: Nummer liegt auf der Wertung | untere Ecke |
 | P35 | G S | Abo-Optimierer: Wasserlinie schneidet die Zahl | heller Rand, Vergleich „jetzt / beste Kombi“ |
 | P36 | F S | Kleinkram: Text sagt Stern statt Glocke, Zeichen kleben am Text, „gesehen“ mal blau | angleichen |
+
+## Gesammelt für 4.81
+- **361 Abo-Tagebuch auch im Abo-Check** (Wunsch vom 29.12.2026): gebaut auf `dev`, Knopf „Tagebuch“ neben dem Optimierer. In Statistik und ⚙ bleibt es. Test `v475`.
+- **P39 Malecke im Raum** (Idee des Besitzers, 29.12.2026): Konzept und Skizze, **noch nicht freigegeben**.
+  - Drei Arten: nach Vorlage, freies Pixelmalen, freies Malen wie in einem Malprogramm (das letzte noch in Klammern, Bildschirm vielleicht zu klein).
+  - Vorlagen: die Begleiter, der Hai, die Zimmerpflanze in mittlerer Größe. Sie scheinen blass durch, unten stehen nur die nötigen Farben.
+  - Stufen zum Einstellen: 16, 24, 36 und 56 Kästchen hoch. Die leichteste auch für Jüngere und Ungeduldige. Die Umrechnung aus den vorhandenen Bildern ist ausprobiert. Dunkle Einzelkästchen am Rand müssen weg, die kleinen Stufen brauchen Nacharbeit von Hand.
+  - Hineinzoomen ist wichtig, damit man gut trifft. Hauptfarben unten, eigene Farbtöne über Verlauf und heller/dunkler.
+  - Fertige Bilder speichern und teilen, als Leinwand auf einer Staffelei mit dem Raum dahinter.
+  - Später: Lieblingsposter oder eigene Bilder als Pixelvorlage. Eigene Bilder bleiben auf dem Gerät.

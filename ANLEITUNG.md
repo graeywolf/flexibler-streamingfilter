@@ -223,7 +223,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🔖 Filter merken | Entdecken filtern, dann in der Kategorien-Reihe antippen. Antippen: grün, dann rot (alles darin ausschließen), dann aus. Lange drücken: umbenennen, löschen |
 | ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Staffeln |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
-| 📔 Abo-Tagebuch | ⚙ → Meine Dienste, ganz unten, oder in der Statistik. Welchen Dienst du wann hattest, was du dort geschaut hast, ob es sich gelohnt hat. Zweite Seite: 📼 Wann lief was? |
+| 📔 Abo-Tagebuch | Im Abo-Check auf „Tagebuch“, in der Statistik oder ⚙ → Meine Dienste, ganz unten. Welchen Dienst du wann hattest, was du dort geschaut hast, ob es sich gelohnt hat. Zweite Seite: 📼 Wann lief was? |
 | 🏁 Abo-Endspurt | Im Abo-Tagebuch beim Dienst auf „Was will ich hier noch schauen?“ tippen. Mit eingetragenem Ende: „Reicht die Zeit?“ |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass (ins runde Feld tippen: leicht oder schwer, ruhig oder spannend. Eine Welle bringt passende Titel, antippen öffnet sie) |
 | ⓘ | Hilfe in der App |
