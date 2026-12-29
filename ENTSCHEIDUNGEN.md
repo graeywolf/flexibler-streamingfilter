@@ -74,7 +74,7 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - Kalender gehört nach vorn in die Merkliste, er ist öfter gefragt als einzelne Listen.
 - „Alles schließen“-Knopf oben rechts: er ist unsicher, ob er stört. Vorerst nicht gebaut, weil Tippen neben das Fenster und „Dein Weg → Anfang“ dasselbe tun.
 
-- **Malecke** (29.12.2026): Vorlage scheint durch (A), Zahlen (B) nur auf Wunsch. Die nötigen Farben stehen direkt unten, daneben zwei bis drei weitere Farbbereiche, damit man kreativ abweichen kann (lila Hai). Teilen-Bild mit Staffelei vor dem **eigenen** Raum, leicht unscharf. Im Raum steht die Staffelei hinter dem Fernseher, gedreht wie dessen Fläche, nicht parallel zur Wand, beim Blick aufs Regal verschwindet sie, damit man das ganze Regal sieht.
+- **Malecke** (29.12.2026): Vorlage scheint durch (A), Zahlen (B) nur auf Wunsch. Die nötigen Farben stehen direkt unten, daneben zwei bis drei weitere Farbbereiche, damit man kreativ abweichen kann (lila Hai). Teilen-Bild mit Staffelei vor dem **eigenen** Raum, leicht unscharf. Im Raum steht die Staffelei hinter dem Fernseher, gedreht wie dessen Fläche, nicht parallel zur Wand, beim Blick aufs Regal verschwindet sie, damit man das ganze Regal sieht. Zum Verschieben beim Malen genügt eine kleine runde Hand ohne Wort („das rafft man schon“).
 
 ## Noch offen bei ihm
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
