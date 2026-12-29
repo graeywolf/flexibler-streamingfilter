@@ -16,7 +16,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   check('Zimmer und Pflanze doppelt so fein', await ev(async () => { const g = n => new Promise(r => { const i = new Image(); i.onload = () => r(i.width); i.src = `${BILD}raum/${n}.webp`; }); return await g('zimmer-tag') === 2000 && await g('pflanze-tag') === 3240; }));
 
   await ev(() => scrollTo({ top: scrollY + $('.room').getBoundingClientRect().top - 90, behavior: 'instant' })); await w(200);
-  const weg = await ev(() => { const Q = $('.room').getBoundingClientRect(); return [[0.12, 0.63, '[data-scr="tv"]'], [0.75, 0.43, '[data-scr="pc"]'], [0.75, 0.2, '[data-scr="sky"]'], [0.52, 0.55, '[data-pfl]'], [0.17, 0.49, '[data-tukan]'], [0.94, 0.42, '[data-lampe]']].filter(([x, y, s]) => !document.elementFromPoint(Q.left + Q.width * x, Q.top + Q.height * y)?.closest(s)).map(x => x[2]).join(' '); });
+  const weg = await ev(() => { const Q = $('.room').getBoundingClientRect(); return [[0.12, 0.63, '[data-scr="tv"]'], [0.75, 0.43, '[data-scr="pc"]'], [0.75, 0.2, '[data-scr="sky"]'], [0.52, 0.55, '[data-pfl]'], [0.2, 0.34, '[data-tukan]'], [0.17, 0.49, '[data-rmal]'], [0.94, 0.42, '[data-lampe]']].filter(([x, y, s]) => !document.elementFromPoint(Q.left + Q.width * x, Q.top + Q.height * y)?.closest(s)).map(x => x[2]).join(' '); });
   check('im Urwald bleibt alles antippbar', weg === '', weg);
   await p.click('[data-tukan]'); check('Tukan antwortet', await ev(() => /Krah/.test($('#petSay').textContent)));
   await p.click('[data-pfl]'); check('Pflanze sagt es auch', await ev(() => /Urwald/.test($('#petSay').textContent)));
