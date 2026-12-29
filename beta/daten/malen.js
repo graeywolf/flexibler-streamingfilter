@@ -103,7 +103,7 @@
 
   // ---------- Eigenes Bild als Vorlage ----------
   // E: { b: Foto (verkleinert), n: Kästchen an der langen Seite, k: Farben, a: Format, z: Vergrößerung, x, y: Mitte des Ausschnitts von 0 bis 1 }
-  const GRADE = [[16, "Leicht"], [24, "Mittel"], [36, "Fein"], [56, "Sehr fein"], [80, "Extra"]], FARBZAHL = [[7, "7 Farben"], [14, "14 Farben"], [21, "21 Farben"]], FORMATE = [["ganz", "Ganzes Bild"], ["hoch", "Hochformat"], ["quadrat", "Quadrat"]]; let E = null;
+  const GRADE = [[16, "Leicht"], [24, "Mittel"], [36, "Fein"], [56, "Sehr fein"], [80, "Extra"], [120, "Ultra"]], FARBZAHL = [[7, "7 Farben"], [14, "14 Farben"], [21, "21 Farben"]], FORMATE = [["ganz", "Ganzes Bild"], ["hoch", "Hochformat"], ["quadrat", "Quadrat"]]; let E = null;
   function fotoHolen() {
     if (A.l.length >= HOECHST || A.l.filter(x => x.v === "eigen").length >= EIGEN_HOECHST) { O.sag(`Es passen ${A.l.length >= HOECHST ? HOECHST : `${EIGEN_HOECHST} eigene`} Bilder hinein. Lösch erst eins unter „Meine Bilder“`); return; }
     const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.hidden = true; i.className = "mldatei"; i.onchange = () => { const f = i.files[0]; i.remove(); if (f) fotoAuf(f); }; $(".mldatei", O.body)?.remove(); O.body.append(i); i.click();
@@ -119,7 +119,7 @@
     E.x = kl(E.x, B / 2 / b.width, 1 - B / 2 / b.width); E.y = kl(E.y, H / 2 / b.height, 1 - H / 2 / b.height); return { w, h, b_: B, H, l: E.x * b.width - B / 2, o: E.y * b.height - H / 2 };
   }
   function fotoRechnen(grob) {
-    const r = ausschnitt(), S = 6, c = document.createElement("canvas"); c.width = r.w * S; c.height = r.h * S; const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(E.b, r.l, r.o, r.b_, r.H, 0, 0, c.width, c.height);
+    const r = ausschnitt(), S = E.n > 80 ? 4 : 6, c = document.createElement("canvas"); c.width = r.w * S; c.height = r.h * S; const g = c.getContext("2d", { willReadFrequently: true }); g.imageSmoothingQuality = "high"; g.drawImage(E.b, r.l, r.o, r.b_, r.H, 0, 0, c.width, c.height);
     const d = g.getImageData(0, 0, c.width, c.height).data, P = []; for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) { let R = 0, G = 0, B = 0, a = 0; for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const k = ((j * S + y) * c.width + i * S + x) * 4, t = d[k + 3]; R += d[k] * t; G += d[k + 1] * t; B += d[k + 2] * t; a += t; } P.push(a > S * S * 127 ? lab(R / a, G / a, B / a) : null); }   // Durchsichtiges gehört nicht zur Vorlage
     Object.assign(E, r, farben(P, E.k, r.w, grob ? 3 : 12)); fotoZeig();
   }
@@ -189,7 +189,7 @@
     for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) {
       const k = j * B.w + i, x = X(i), y = Y(j), b = X(i + 1) - x, h = Y(j + 1) - y, c = B.c[k], v = B.v ? B.v.z[k] : -1;
       if (c) { g.fillStyle = B.p[c - 1]; g.fillRect(x, y, b, h); if (w < 1) { const q = 1 - Math.abs((i / B.w + j / B.h) / 2 * 1.3 - w * 1.6 + .15) * 7; if (q > 0) { g.fillStyle = `rgba(255,255,255,${q * .7})`; g.fillRect(x, y, b, h); } } continue; }
-      if (v >= 0) { const an = B.v.p[v] === B.f && B.werk !== "radier"; g.globalAlpha = A.o.zahlen ? an ? .4 : .13 : an ? .62 : .3; g.fillStyle = B.v.p[v]; g.fillRect(x, y, b, h); g.globalAlpha = 1; g.fillStyle = "#1b1a2838"; g.fillRect(x, y, b, L); g.fillRect(x, y, L, h); g.fillRect(x, y + h, b, L); g.fillRect(x + b, y, L, h);
+      if (v >= 0) { const an = B.v.p[v] === B.f && B.werk !== "radier"; g.globalAlpha = A.o.zahlen ? an ? .4 : .13 : an ? .62 : .3; g.fillStyle = B.v.p[v]; g.fillRect(x, y, b, h); g.globalAlpha = 1; if (s > 5) { g.fillStyle = "#1b1a2838"; g.fillRect(x, y, b, L); g.fillRect(x, y, L, h); g.fillRect(x, y + h, b, L); g.fillRect(x + b, y, L, h); }
         if (zahl) { g.fillStyle = an ? "#14141c" : "#14141c99"; g.fillText(v + 1, x + b / 2, y + h * .54); } else if (an) { g.fillStyle = "#14141c66"; const q = Math.max(1, b * .16); g.fillRect(x + (b - q) / 2, y + (h - q) / 2, q, q); } }
       else if (!B.v || s > 13) { g.fillStyle = "#1b1a2814"; g.fillRect(x, y, b, L); g.fillRect(x, y, L, h); }
     }
