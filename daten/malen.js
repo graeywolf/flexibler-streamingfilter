@@ -326,6 +326,6 @@
     auf(o) {
       O = o; const x = o.stand() || {}; A = { l: Array.isArray(x.l) ? x.l.filter(e => e && o.lesen(e)) : [], f: Array.isArray(x.f) ? x.f.filter(f => /^#[0-9a-f]{6}$/.test(f)).slice(0, 7) : [], o: { n: 24, ...x.o } }; if (!STUFEN.some(s => s[0] === A.o.n)) A.o.n = 24;
       if (!an) { an = true; const d = O.dlg; d.addEventListener("click", klick); d.addEventListener("input", regler); d.addEventListener("pointerdown", runter); d.addEventListener("pointermove", bewegt); ["pointerup", "pointercancel"].forEach(n => d.addEventListener(n, hoch)); d.addEventListener("wheel", rad, { passive: false }); d.addEventListener("close", () => { sichern(true); B = T = E = null; ansicht = ""; F.clear(); griff = null; O.body.innerHTML = ""; O.raumNeu(); }); addEventListener("resize", () => { if (ansicht === "malen") messen(); else if (ansicht === "foto") fotoZeig(); }); document.addEventListener("visibilitychange", () => { if (document.hidden) sichern(true); }); addEventListener("pagehide", () => sichern(true)); }
-      start();
+      start(); const e = o.bild && A.l.find(x => x.i === o.bild), b = e && (e.b ? neuPinsel(e) : laden(e)); if (b) auf(b);
     }, zurueck, _: { get B() { return B; }, get T() { return T; }, get A() { return A; }, get E() { return E; }, eigene: eigeneVorlage, geaendert: () => geaendert(), lage, raumFoto } };
 })();
