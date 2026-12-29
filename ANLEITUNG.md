@@ -224,7 +224,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ⏸ Serie ruht | in „Weiterschauen“ lange drücken, oder im Serien-Fenster unter 📺 Staffeln |
 | ✂ Dienst kündigen | ⚙ → Meine Dienste, ganz unten |
 | 📔 Abo-Tagebuch | Im Abo-Check auf „Tagebuch“, in der Statistik oder ⚙ → Meine Dienste, ganz unten. Welchen Dienst du wann hattest, was du dort geschaut hast, ob es sich gelohnt hat. Zweite Seite: 📼 Wann lief was? |
-| 🎨 Malecke | Erfolge → Raum, die Staffelei hinter dem Fernseher oder der Knopf darunter. Begleiter, Hai und Pflanze als Pixelbild ausmalen (vier Stufen, auf Wunsch mit Zahlen) oder frei pixeln. Ein Finger malt, zwei vergrößern. „Fertig“ teilt oder speichert das Bild, auf der Staffelei vor deinem eigenen Raum oder allein. Dein neuestes oder ausgewähltes Bild steht im Raum. |
+| 🎨 Malecke | Erfolge → Raum, die Staffelei hinter dem Fernseher oder der Knopf darunter. Begleiter, Hai und Pflanze als Pixelbild ausmalen (vier Stufen, auf Wunsch mit Zahlen) frei pixeln oder mit dem Pinsel malen (drei Dicken, Füllen, Radierer, Zurück). Ein Finger malt, zwei vergrößern. „Fertig“ teilt oder speichert das Bild, auf der Staffelei vor deinem eigenen Raum oder allein. Dein neuestes oder ausgewähltes Bild steht im Raum. |
 | 🏁 Abo-Endspurt | Im Abo-Tagebuch beim Dienst auf „Was will ich hier noch schauen?“ tippen. Mit eingetragenem Ende: „Reicht die Zeit?“ |
 | 🎲 | Was schauen wir heute? Zufall, ⚔️ Film-Duell, 🍿 Filmabend, 🎡 Filmabend-Rad (Haken „selbst drehen“: mit dem Finger Schwung geben) oder 🧭 Stimmungs-Kompass (ins runde Feld tippen: leicht oder schwer, ruhig oder spannend. Eine Welle bringt passende Titel, antippen öffnet sie) |
 | ⓘ | Hilfe in der App |

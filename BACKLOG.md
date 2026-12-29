@@ -527,8 +527,8 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 
 ## Gesammelt für 4.81
 - **361 Abo-Tagebuch auch im Abo-Check** (Wunsch vom 29.12.2026): gebaut auf `dev`, Knopf „Tagebuch“ neben dem Optimierer. In Statistik und ⚙ bleibt es. Test `v475`.
-- **P39 Malecke im Raum** (Idee des Besitzers, 29.12.2026): **Schritt 1 gebaut** auf `dev`. Test `v481mal`.
+- **P39 Malecke im Raum** (Idee des Besitzers, 29.12.2026): **Schritt 1 gebaut**, zum Ausprobieren in der Beta. Test `v481mal`.
   - Gebaut: neun Vorlagen (acht Begleiter und die Pflanze) in vier Stufen, durchscheinend, Zahlen zum Zuschalten. Unten die nötigen Farben, dazu Kräftig, Zart, Natur und selbst gemischte. Jede Farbe geht überall. Füllen, Radierer, Zurück und Wieder, Zoom mit zwei Fingern, leere Leinwand, sichert von selbst (`su_mal`, höchstens 40 Bilder).
   - Gebaut: Teilen und Speichern, auf der Staffelei vor dem eigenen Raum (weich gezeichnet) oder nur das Bild. Staffelei im Raum hinter dem Fernseher, schräg wie dessen Fläche, beim Blick aufs Regal ausgeblendet, im Inventar abschaltbar. Im Urwald sitzt der Tukan auf der Staffelei (sonst wäre er verdeckt). Test `urwald`.
-  - Schritt 2, offen: freies Malen mit Pinsel wie in einem Malprogramm.
+  - **Schritt 2 gebaut** auf `dev`: freies Malen mit Pinsel in drei Dicken, Füllen mit weichem Rand, Radierer, Zurück und Wieder, Zoom. Gespeichert werden die Striche als Text (etwa 5 bis 40 KB je Bild, höchstens 15 Pinselbilder), dazu eine kleine Vorschau. Test `v481pinsel`.
   - Schritt 3, offen: Lieblingsposter oder eigene Bilder als Pixelvorlage. Eigene Bilder bleiben auf dem Gerät.
