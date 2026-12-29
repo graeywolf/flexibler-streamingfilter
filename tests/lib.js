@@ -39,6 +39,7 @@ async function start({ omdb = true, seen = null } = {}) {
     if (omdb) localStorage[pre + 'omdb'] = 'test';
     localStorage[pre + 'providers'] = '[8,9,337,30,350]';
     localStorage[pre + 'lastver'] = '9.9';
+    localStorage[pre + 'gt'] = '{"aus":1}';   // keine Sprechblasen und Wisch-Hinweise für Neue
     localStorage[pre + 'gladeat'] = String(Date.now());   // Startbild gilt heute als gezeigt
     if (seen) { const now = Date.now(), S = {}; seen.forEach(([t, id], i) => S[t + ':' + id] = { type: t, id, title: t + id, rating: 4, seenAt: now - i * 1e6 }); localStorage[pre + 'seen'] = JSON.stringify(S); }
   }, [pre, omdb, seen]);

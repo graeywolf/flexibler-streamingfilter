@@ -59,6 +59,14 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 ## 🌐 Alle
 - Überall derselbe Schalter mit rollender Weltkugel, an heißt alles. Einmal umgelegt, gilt er in der ganzen App (28.12.2026). Bei wenig Platz kleiner, aber nichts darf dadurch verrutschen. Neue Stellen immer mit `weltTog()` und `nurMeine()`, nie mit eigener Einstellung.
 
+## Einstieg für Neue (29.12.2026)
+- **Führung B „Mitmachen“** gewählt (A nur erklären, C Begleiter nicht). Beenden nur durch Halten.
+- **Startmenü:** Anfang nicht überladen, zwei bis drei Schritte, alle durchlaufen. „Einfach“ vorgewählt, Akzentfarbe live. Emoji-Kategorien nicht mehr anbieten, der Schalter bleibt in ⚙ („dafür gibt es keinen Markt“).
+- **Beschriften statt erklären:** Zeichen für Neue mit Wort darunter, wie die Leiste Trends, Kino, Studios.
+- **App-Name** wird nicht gekürzt, „Flexibler“ darf kleiner sein.
+- **Reiter:** Merkliste und Gesehen neben Entdecken, die Dreier-Reiter weiter rechts, alles durch Halten verschiebbar.
+- Sprechblasen und Wegweiser mag er, sie sollen am Anfang öfter kommen und dann aufhören.
+
 ## Noch offen bei ihm
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
 - Bücherkisten am Handy mit der echten Buchdatenbank ausprobieren.

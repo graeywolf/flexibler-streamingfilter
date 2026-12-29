@@ -65,8 +65,8 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | Dienst-Logo ✓ / ⊘ | 1× nur dieser Dienst · 2× diesen ausblenden · 3× normal |
 | Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne). Lange drücken: Reihenfolge ändern |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
-| 📅 | Zeitraum (zuletzt erschienen: 30 Tage bis 1 Jahr) |
-| ★ (🎚 Zahlen-Filter) | Bewertung, Erscheinungsjahr, Laufzeit – jeweils ≥ ab / ≤ bis / = genau |
+| 🕘 | Zeitraum (zuletzt erschienen: 30 Tage bis 1 Jahr) |
+| ★ Filter | Herkunftsland (z. B. nur britische Serien), Bewertung, Erscheinungsjahr, Laufzeit – jeweils ≥ ab / ≤ bis / = genau |
 | FSK | Altersfreigabe für Filme & Serien: aus → 0 → 6 → 12 → 16 → 18. Standard: genau diese Stufe. Lange drücken: = genau / ≤ bis / ≥ ab |
 | 🌐 Alle | Schalter: aus = nur deine Dienste, an = auch alle anderen Titel. Einmal umgelegt, gilt er überall in der App (Liste, Personen, Ähnliche Titel, Stöbern, Duell, Filmabend, Rad …) |
 | 👥 📂 👁 ☆ ▶ | Im Titel-Fenster: Mitwirkende · eigene Listen · gesehen · merken · Trailer |
@@ -193,7 +193,10 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🔍 | Ganz oben in ⚙: Einstellung suchen und gleich umschalten |
 | ↩ | In ⚙ oben rechts: letzte Änderung zurücknehmen (bis zu 50). Lange drücken, 🕘 Verlauf oder „:last“ in der Suche zeigt die letzten 10 |
 | ↺ | Ganz unten in ⚙: alles auf Standard. Listen, Dienste und Schlüssel bleiben |
-| 🎚 | Umfang der App: Einfach, Normal oder Eigene (⚙ ganz oben) |
+| 🎚 | Umfang der App: Einfach, Beschriftet, Alles oder Eigene (⚙ ganz oben) |
+| 🧭 Kompass | Oben neben ⓘ: Anleitungen zum Mitmachen und der Weg zu jedem Bereich. Ausblenden im Fenster ganz unten, zurück über ⚙ → 👆 Bedienung |
+| ↔ Reiter oben | Gedrückt halten und ziehen: eigene Reihenfolge. Zurück über ⚙ → 👆 Bedienung |
+| 💬 Tipps am Anfang | Sprechblasen und Wisch-Pfeile bis zehn Titel, abschaltbar unter ⚙ → 👆 Bedienung |
 | 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |
 | ‹ › | Im Titel-Fenster oben rechts: vorheriger/nächster Titel der Liste. ← führt direkt zur Liste zurück |
 | 📖 | Was bisher geschah: letzte gesehene Folgen mit Bild und Text. Serie öffnen → Reiter 📺 Staffeln |

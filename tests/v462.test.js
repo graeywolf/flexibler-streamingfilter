@@ -43,13 +43,11 @@ const { start, check, finish, OUT } = require('./lib');
   await p.fill('#setQ', ''); await zu();
 
   // Fragen
-  await ev(() => einAuf()); await w(400); await p.click('[data-einw="find"]'); await p.click('[data-einw="merk"]'); await p.click('[data-ein="weiter"]'); await p.click('[data-md="easy"]'); await w(300);
-  check('neue Frage: Emojis oder Wörter?', await ev(() => /Emojis oder Wörter/.test($('#mdH').textContent) && document.querySelectorAll('[data-einz]').length === 2)); await p.screenshot({ path: OUT + '/v462-frage.png' });
-  await p.click('[data-einz="emo"]'); await p.click('[data-eins="clean"]'); await w(900); await p.screenshot({ path: OUT + '/v462-fertig.png' });
+  await ev(() => einAuf()); await w(400); await p.click('[data-md="easy"]'); await p.click('[data-ein="weiter"]'); check('keine Frage nach Emojis mehr', await ev(() => !document.querySelector('[data-einz]') && document.querySelectorAll('[data-einfa]').length > 4)); await p.click('[data-ein="weiter"]'); await w(500);
+  await p.click('[data-ein="mehr"]'); await p.click('[data-einw="find"]'); await p.click('[data-einw="merk"]'); await p.click('[data-ein="weiter"]'); await p.click('[data-eins="clean"]'); await w(900); await p.screenshot({ path: OUT + '/v462-fertig.png' });
   const o = await ev(() => ({ emo: state.opts.catEmoji, tidy: tidy(), glade: state.opts.glade, t: $('#mdB').innerText }));
-  check('Antworten wirken', o.emo === true && !o.tidy && o.glade === 'off' && /Einfach · Nur Emojis · Ruhig/.test(o.t) && /Kennst du das/.test(o.t), JSON.stringify(o));
-  const b = await p.locator('.einlang').boundingBox(); await p.mouse.move(b.x + 40, b.y + 15); await p.mouse.down(); await w(800); await p.mouse.up(); check('lange drücken üben', /Genau so/.test(await meldung()));
-  await p.click('[data-ein="un"]'); await w(700); check('↶ nimmt alles zurück', await ev(() => appMode() === 'normal' && !state.opts.catEmoji && state.opts.glade !== 'off' && !document.querySelector('[data-ein="un"]'))); await zu();
+  check('Antworten wirken', !o.emo && o.tidy && o.glade === 'off' && /Einfach · Blau · Ruhig/.test(o.t) && /Kennst du das/.test(o.t), JSON.stringify(o));
+  await p.click('[data-ein="un"]'); await w(700); check('↶ nimmt alles zurück', await ev(() => appMode() === 'normal' && state.opts.glade !== 'off' && !document.querySelector('[data-ein="un"]'))); await zu();
 
   await browser.close(); finish(errors);
 })();
