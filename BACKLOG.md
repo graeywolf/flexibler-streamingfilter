@@ -444,6 +444,23 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 
 ### Gesammelt für 4.79 (auf `dev` fertig, noch nicht live)
 - 🔔 Neuigkeiten: einzelne Meldungen mit ✕ oder Wischen entfernen, ↶ holt sie zurück (29.12.2026, Wunsch des Besitzers).
+- 🔍 Suche (Entdecken und Personen) ist nach einem Reiterwechsel leer, die Zurück-Geste holt sie wieder. Filter bleiben (Beta-Tester).
+- 📱 Offene Tastatur im Hochformat: Leisten schoben sich ineinander, weil die Regeln für „Handy quer“ griffen (Samsung). Jetzt erst ab 520 px Breite.
+- 🃏 Kartenrückseite: Schriftzug der Vorderseite schien gespiegelt durch (Samsung). Die Vorderseite ist umgedreht jetzt ausgeblendet. Am Gerät noch bestätigen lassen.
+- 🏙 Lebenswerk: kleines Plakat beim ausgewählten Titel.
+- 🌍 „So heißt der Film woanders“: Tippen auf den Kasten klappt auf und wieder zu.
+
+### Rückmeldung Beta-Tester (29.12.2026): Einstieg, erst besprechen
+- **Führung am Anfang** durch die App mit Umrandung und Schritten, nicht aus Versehen überspringbar (Beenden durch Halten). Skizzen A Erklären, B Mitmachen (Empfehlung), C Begleiter liegen beim Besitzer.
+- **Startmenü:** Anfänger als Vorgabe, Mittel und Alles mit Vorschaubildern, Hinweis „jederzeit änderbar“. Heute gibt es nur Einfach und Alles, wer überspringt, bekommt Alles.
+- **Kompass-Knopf** neben ⓘ: Handlung wählen, geführt werden, Fortschritt. Verschwindet, wenn alles geschafft ist oder auf Wunsch, in ⚙ wieder einschaltbar. Der Platz in der Kopfzeile ist knapp.
+- **Wegweiser beim ersten Mal** je Hauptfunktion (z. B. Kalender): zeigt den Weg, nicht nur das Ziel.
+- **Wisch-Hinweis** an den seitlich scrollbaren Leisten.
+- **Herkunftsland** ist zu versteckt (im ★-Menü ganz unten), Beschriftung verbessern.
+- **Geräte-Prüfung:** wichtige Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy), je mit und ohne Tastatur, quer und mit großer Schrift. Kandidat für einen Beta-Lauf.
+
+### Nur notiert
+- **Personen ausblenden:** eine Person überall sperren, egal in welcher Aufgabe (Schauspiel, Regie, Drehbuch, Musik). Ihre Titel erscheinen dann nirgends mehr.
 
 ### Nur gemeinsam mit dem Besitzer
 - **347** privates Repository (wichtig, vom Besitzer am 28.12. noch einmal verschoben).

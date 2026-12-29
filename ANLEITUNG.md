@@ -61,7 +61,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 
 | Symbol | Bedeutung |
 |---|---|
-| 🔍 | Titel oder Person suchen (zeigt alle Anbieter) |
+| 🔍 | Titel oder Person suchen (zeigt alle Anbieter). Nach einem Reiterwechsel ist die Suche leer, die Zurück-Geste holt sie wieder |
 | Dienst-Logo ✓ / ⊘ | 1× nur dieser Dienst · 2× diesen ausblenden · 3× normal |
 | Kategorie grün / rot | 1× nur das · 2× ohne das · 3× aus (aktive stehen vorne). Lange drücken: Reihenfolge ändern |
 | 👁 aus / mit / nur | Gesehene ausblenden · mit anzeigen · nur gesehene |
@@ -100,7 +100,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🏷 Merkmal-Suche | 🔍 antippen und „Elefant“, „spielt in Island“, „gedreht in Berlin“ oder „Oscar 2024“ tippen. Vorschlag 1× antippen = mit, 2× = ohne, 3× = weg |
 | 👭 ✓ / ✗ / ~ | Bechdel-Test neben den Bewertungen eines Films: Reden zwei Frauen über etwas anderes als einen Mann? |
 | ♀ Frauen am Werk | Neben den Bewertungen eines Films: Haben Frauen Regie geführt, das Drehbuch geschrieben oder eine der beiden Hauptrollen? Antippen zeigt, wer. Abschaltbar in ⚙ |
-| Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Titel und Rolle |
+| Lebenswerk | Bei Personen: jedes Haus ein Jahr, jedes Fenster ein Titel, die hellen hast du gesehen. Antippen zeigt Plakat, Titel und Rolle |
 | Tafel | Bei Filmreihen im Reiter „Reihe“: je Teil Bewertung, Länge, Einnahmen und Kosten, blauer Rand = gesehen. Oben steht, wie lange alles am Stück dauert. Unten umschaltbar auf die Bergtour |
 | Bilder zur Reihe | Plakate der ganzen Filmreihe stehen beim Polaroid und bei den Sammelkarten (🖼) mit zur Auswahl |
 | Vibration | ⚙ → 🎨 → Vibration: aus, leicht, normal oder kräftig. Darunter siehst du den Rhythmus jeder Bedeutung (Gemerkt, Gesehen, je Stern ein Schlag, Seltenes, Gelöscht …) und fühlst ihn beim Antippen. Beim Halten zum Löschen werden die Stöße länger. Auf dem iPhone geht Vibration im Browser nicht. Der Schalter daneben stellt eine einzelne Bedeutung ab |
