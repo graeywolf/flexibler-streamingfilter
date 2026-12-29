@@ -525,11 +525,11 @@ Art: F = nachgestellter Fehler, G = Geschmack. Aufwand S/M.
 | P35 | G S | Abo-Optimierer: Wasserlinie schneidet die Zahl | heller Rand, Vergleich „jetzt / beste Kombi“ |
 | P36 | F S | Kleinkram: Text sagt Stern statt Glocke, Zeichen kleben am Text, „gesehen“ mal blau | angleichen |
 
-## Gesammelt für 4.81
+## v4.81 (live)
 - **361 Abo-Tagebuch auch im Abo-Check** (Wunsch vom 29.12.2026): gebaut auf `dev`, Knopf „Tagebuch“ neben dem Optimierer. In Statistik und ⚙ bleibt es. Test `v475`.
 - **P39 Malecke im Raum** (Idee des Besitzers, 29.12.2026): **Schritt 1 gebaut**, zum Ausprobieren in der Beta. Test `v481mal`.
   - Gebaut: neun Vorlagen (acht Begleiter und die Pflanze) in vier Stufen, durchscheinend, Zahlen zum Zuschalten. Unten die nötigen Farben, dazu Kräftig, Zart, Natur und selbst gemischte. Jede Farbe geht überall. Füllen, Radierer, Zurück und Wieder, Zoom mit zwei Fingern, leere Leinwand, sichert von selbst (`su_mal`, höchstens 40 Bilder).
   - Gebaut: Teilen und Speichern, auf der Staffelei vor dem eigenen Raum (weich gezeichnet) oder nur das Bild. Staffelei im Raum hinter dem Fernseher, schräg wie dessen Fläche, beim Blick aufs Regal ausgeblendet, im Inventar abschaltbar. Im Urwald sitzt der Tukan auf der Staffelei (sonst wäre er verdeckt). Test `urwald`.
   - **Schritt 2 gebaut** auf `dev`: freies Malen mit Pinsel in drei Dicken, Füllen mit weichem Rand, Radierer, Zurück und Wieder, Zoom. Gespeichert werden die Striche als Text (etwa 5 bis 40 KB je Bild, höchstens 15 Pinselbilder), dazu eine kleine Vorschau. Test `v481pinsel`.
   - Rückmeldung nach der Beta (29.12.2026): flüssig, die drei Dicken passen. Dazu gebaut: eine kleine runde Hand ohne Text unten rechts im vergrößerten Bild, zum Verschieben. Farbe oder Werkzeug antippen malt weiter.
-  - **Schritt 3 gebaut**: „Eigenes Bild“ als Vorlage. Format (ganz, hoch, Quadrat), fünf Grade bis 80 Kästchen, 7/14/21 Farben, Ausschnitt mit den Fingern, sofort sichtbar. „Ausmalen“ oder „Nur verpixeln“. Durchsichtiges gehört nicht zur Vorlage. Gespeichert werden nur die Kästchen, höchstens 15 eigene. Test `v481foto`. Lieblingsposter direkt aus der App: nicht gebaut, der Besitzer wollte einfach jedes Bild hochladen können.
+  - **Schritt 3 gebaut**: „Eigenes Bild“ als Vorlage. Format (ganz, hoch, Quadrat), sechs Grade bis 120 Kästchen („Ultra“ auf Wunsch des Besitzers), 7/14/21 Farben, Ausschnitt mit den Fingern, sofort sichtbar. „Ausmalen“ oder „Nur verpixeln“. Durchsichtiges gehört nicht zur Vorlage. Gespeichert werden nur die Kästchen, höchstens 15 eigene. Test `v481foto`. Lieblingsposter direkt aus der App: nicht gebaut, der Besitzer wollte einfach jedes Bild hochladen können.
