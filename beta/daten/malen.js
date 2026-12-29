@@ -10,7 +10,7 @@
   const kl = (x, a, b) => Math.min(b, Math.max(a, x)), $ = (q, w = document) => w.querySelector(q);
   const SVG = d => `<svg class="zi" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`, Z = {
     pinsel: SVG('<path d="M20 3.500c-4 2-8 5.500-10 9l2.500 2.500c3.500-2 6-7 7.500-11.500zM9.500 13.500c-2 0-3.500 1.500-3.500 3.500 0 1.500-1 2.500-2.500 3 3.500 1.500 8.500 0 8.500-4z"/>'), stift: SVG('<path d="M4 20l1-4.500L16.500 4 20 7.500 8.500 19zM14 6.500l3.500 3.500"/>'), fuell: SVG('<path d="M10.500 4l8 8-7 7a2 2 0 0 1-2.800 0l-4.700-4.700a2 2 0 0 1 0-2.800zM4 13h14M20.500 15.500c1 1.500 1.500 2.300 1.500 3a1.500 1.500 0 0 1-3 0c0-.7.500-1.500 1.500-3z"/>'),
-    radier: SVG('<path d="M9 19l-5-5a1.500 1.500 0 0 1 0-2L12 4a1.500 1.500 0 0 1 2 0l6 6a1.500 1.500 0 0 1 0 2l-7 7zM8 8l8 8M9 19h11"/>'), zurueck: SVG('<path d="M8 5L4 9l4 4M4 9h9a6 6 0 0 1 0 12h-3"/>'), vor: SVG('<path d="M16 5l4 4-4 4M20 9h-9a6 6 0 0 0 0 12h3"/>'), haken: SVG('<path d="M5 12.500l4.500 4.500L19 7.500"/>'), ganz: SVG('<path d="M10 4v6H4M14 20v-6h6M10 10L4 4M14 14l6 6"/>') };
+    radier: SVG('<path d="M9 19l-5-5a1.500 1.500 0 0 1 0-2L12 4a1.500 1.500 0 0 1 2 0l6 6a1.500 1.500 0 0 1 0 2l-7 7zM8 8l8 8M9 19h11"/>'), zurueck: SVG('<path d="M8 5L4 9l4 4M4 9h9a6 6 0 0 1 0 12h-3"/>'), vor: SVG('<path d="M16 5l4 4-4 4M20 9h-9a6 6 0 0 0 0 12h3"/>'), haken: SVG('<path d="M5 12.500l4.500 4.500L19 7.500"/>'), hand: SVG('<path d="M7.500 12.500V6.200a1.400 1.400 0 0 1 2.800 0v4.300-6a1.400 1.400 0 0 1 2.800 0v6-5a1.400 1.400 0 0 1 2.800 0v5.500-3a1.400 1.400 0 0 1 2.800 0v6.500c0 4-2.600 6.500-6 6.500-3 0-4.500-1.300-6-3.800L4 13.700a1.400 1.400 0 0 1 2.300-1.500l1.200 1.600"/>'), ganz: SVG('<path d="M10 4v6H4M14 20v-6h6M10 10L4 4M14 14l6 6"/>') };
   let O = null, A = null, B = null, ansicht = "", raf = 0, spar = 0;
 
   // ---------- Farben ----------
@@ -93,9 +93,9 @@
 
   // ---------- Malen ----------
   function auf(b) {
-    B = b; ansicht = "malen"; B.zur = []; B.wieder = []; B.werk = "stift"; B.dick ??= 1; B.tab = B.v ? "vorlage" : "kraft"; B.f = B.v ? B.v.p[0] : FARBEN.kraft[1][3]; if (B.M) B.f = FARBEN.kraft[1][10]; B.fertig = B.v ? stand(B).n === stand(B).von : false; B.z = 1; B.x = B.y = 0;
+    B = b; ansicht = "malen"; B.zur = []; B.wieder = []; B.werk = "stift"; B.hand = null; B.dick ??= 1; B.tab = B.v ? "vorlage" : "kraft"; B.f = B.v ? B.v.p[0] : FARBEN.kraft[1][3]; if (B.M) B.f = FARBEN.kraft[1][10]; B.fertig = B.v ? stand(B).n === stand(B).von : false; B.z = 1; B.x = B.y = 0;
     O.kopf.innerHTML = `<button data-mlz aria-label="Zur Übersicht">←</button><h2>${titel(B.e)}</h2><button class="mlteil" data-mlt="teilen">${O.zi("teilen")}Fertig</button>`;
-    O.body.innerHTML = `<div class="mlmal">${B.v ? `<div class="mlstand"><div class="mlbalk"></div><b></b></div>` : ""}<div class="mlb"><canvas aria-label="Leinwand"></canvas><button class="mlganz" data-mlt="ganz" hidden>${Z.ganz}Ganzes Bild</button></div>${B.M ? `<div class="mldick" role="group" aria-label="Wie dick?">${DICKE.map(([t, d], i) => `<button data-mld="${i}" aria-label="${t}"><i style="--d:${[5, 12, 24][i]}px"></i></button>`).join("")}</div>` : ""}
+    O.body.innerHTML = `<div class="mlmal">${B.v ? `<div class="mlstand"><div class="mlbalk"></div><b></b></div>` : ""}<div class="mlb"><canvas aria-label="Leinwand"></canvas><div class="mlnah" hidden><button class="mlganz" data-mlt="ganz">${Z.ganz}Ganzes Bild</button><button class="mlganz" data-mlt="hand" aria-pressed="false">${Z.hand}Bewegen</button></div></div>${B.M ? `<div class="mldick" role="group" aria-label="Wie dick?">${DICKE.map(([t, d], i) => `<button data-mld="${i}" aria-label="${t}"><i style="--d:${[5, 12, 24][i]}px"></i></button>`).join("")}</div>` : ""}
       <div class="mltabs">${[...(B.v ? [["vorlage", "Vorlage"]] : []), ...Object.entries(FARBEN).map(([k, [t]]) => [k, t]), ["eigen", "Eigene"]].map(([k, t]) => `<button data-mlf="${k}">${t}</button>`).join("")}</div><div class="mlp"></div>
       <div class="mlw">${[["stift", B.M ? "Pinsel" : "Stift"], ["fuell", "Füllen"], ["radier", "Radierer"], ["zurueck", "Zurück"], ["vor", "Wieder"]].map(([k, t]) => `<button data-mlt="${k}">${B.M && k === "stift" ? Z.pinsel : Z[k]}<span>${t}</span></button>`).join("")}${B.v ? `<button data-mlt="zahlen"><b>123</b><span>Zahlen</span></button>` : ""}</div></div>`;
     palette(); knoepfe(); messen(); hinweis();
@@ -112,16 +112,17 @@
   function mischZeig() { const [h, s, l] = B.hsl, P = $(".mlmix", O.body); if (!P) return; $("i", P).style.background = vonHsl(h, s, l); P.style.setProperty("--mh", `hsl(${h} 90% 55%)`); P.style.setProperty("--mr", vonHsl(h, 1, kl(l, .25, .75))); P.style.setProperty("--mg", vonHsl(h, 0, kl(l, .25, .75))); P.style.setProperty("--mm", vonHsl(h, s, .5)); }
   function dickZeig() { O.body.querySelectorAll("[data-mld]").forEach((b, i) => { b.classList.toggle("on", i === B.dick); b.setAttribute("aria-pressed", i === B.dick); b.style.setProperty("--f", B.werk === "radier" ? PAPIER : B.f); }); }
   function farbZeig() {   // gewählte Farbe, Haken bei fertigen, Zahlen
-    if (B.M) dickZeig(); const S = B.v && stand(B); O.body.querySelectorAll("[data-mlc]").forEach((b, i) => { const an = b.dataset.mlc === B.f && B.werk !== "radier"; b.classList.toggle("on", an); b.setAttribute("aria-pressed", an); if (B.tab === "vorlage") { const voll = S.da[i] === S.alle[i]; b.innerHTML = !S.alle[i] ? "" : voll ? Z.haken : A.o.zahlen ? i + 1 : ""; b.hidden = !S.alle[i]; b.setAttribute("aria-label", `Farbe ${i + 1}, ${voll ? "fertig" : `noch ${S.alle[i] - S.da[i]}`}`); } });
+    if (B.M) dickZeig(); const S = B.v && stand(B); O.body.querySelectorAll("[data-mlc]").forEach((b, i) => { const an = b.dataset.mlc === B.f && B.werk !== "radier" && !B.hand; b.classList.toggle("on", an); b.setAttribute("aria-pressed", an); if (B.tab === "vorlage") { const voll = S.da[i] === S.alle[i]; b.innerHTML = !S.alle[i] ? "" : voll ? Z.haken : A.o.zahlen ? i + 1 : ""; b.hidden = !S.alle[i]; b.setAttribute("aria-label", `Farbe ${i + 1}, ${voll ? "fertig" : `noch ${S.alle[i] - S.da[i]}`}`); } });
     if (!S) return; $(".mlbalk", O.body).innerHTML = B.v.p.map((f, i) => S.alle[i] ? `<i style="flex:${S.alle[i]};--f:${f};--v:${(S.da[i] / S.alle[i] * 100).toFixed(1)}%"></i>` : "").join(""); $(".mlstand b", O.body).textContent = S.n === S.von ? "Fertig" : `${S.n} von ${S.von}`;
   }
   function knoepfe() {
-    O.body.querySelectorAll(".mlw [data-mlt]").forEach(b => { const k = b.dataset.mlt, an = k === "zahlen" ? A.o.zahlen : k === B.werk; if (k === "zurueck") b.disabled = !B.zur.length; else if (k === "vor") b.disabled = !B.wieder.length; else { b.classList.toggle("on", !!an); b.setAttribute("aria-pressed", !!an); } });
+    const H = $("[data-mlt=hand]", O.body); H.classList.toggle("on", !!B.hand); H.setAttribute("aria-pressed", !!B.hand);
+    O.body.querySelectorAll(".mlw [data-mlt]").forEach(b => { const k = b.dataset.mlt, an = k === "zahlen" ? A.o.zahlen : k === B.werk && !B.hand; if (k === "zurueck") b.disabled = !B.zur.length; else if (k === "vor") b.disabled = !B.wieder.length; else { b.classList.toggle("on", !!an); b.setAttribute("aria-pressed", !!an); } });
   }
   function messen() { const C = $(".mlb canvas", O.body); if (!C) return; const r = C.parentNode.getBoundingClientRect(), d = Math.min(3, devicePixelRatio || 1); B.W = r.width; B.H = r.height; C.width = Math.round(r.width * d); C.height = Math.round(r.height * d); B.d = d; B.s0 = Math.min(r.width / B.w, r.height / B.h); halten(); zeichnen(); }
   const hoechstZ = () => B.M ? 8 : Math.max(1, 64 / B.s0);
   function halten() {   // Vergrößerung und Lage in Grenzen: Das Bild bleibt immer im Blick
-    B.z = kl(B.z, 1, hoechstZ()); const s = B.s0 * B.z, mx = Math.max(0, (B.w * s - B.W) / 2), my = Math.max(0, (B.h * s - B.H) / 2); B.x = kl(B.x, -mx, mx); B.y = kl(B.y, -my, my); const g = $(".mlganz", O.body); if (g) g.hidden = B.z < 1.05;
+    B.z = kl(B.z, 1, hoechstZ()); const s = B.s0 * B.z, mx = Math.max(0, (B.w * s - B.W) / 2), my = Math.max(0, (B.h * s - B.H) / 2) + (B.z > 1.05 ? 64 : 0); B.x = kl(B.x, -mx, mx); B.y = kl(B.y, -my, my); const g = $(".mlnah", O.body); if (g) g.hidden = B.z < 1.05; if (B.hand && B.z < 1.05) { B.hand = null; knoepfe(); farbZeig(); }
   }
   const lage = () => { const s = B.s0 * B.z; return [B.W / 2 + B.x - B.w * s / 2, B.H / 2 + B.y - B.h * s / 2, s]; };
   const zeichnen = () => { if (!raf) raf = requestAnimationFrame(bild); };
@@ -188,13 +189,14 @@
   const zwei = () => { const [a, b] = [...F.values()]; return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1])) }; };
   function runter(e) {
     if (ansicht !== "malen" || !e.target.closest(".mlb canvas") || e.button > 0) return; e.preventDefault(); $(".mbfinger", O.body)?.remove(); F.set(e.pointerId, [e.clientX, e.clientY]); try { e.target.setPointerCapture(e.pointerId); } catch {}
-    if (F.size === 2) { if (B.zug) { if (B.M) B.M.getContext("2d").drawImage(B.R, 0, 0); else B.c = B.zug.alt; B.zug = null; zeichnen(); } griff = { ...zwei(), z: B.z, bx: B.x, by: B.y }; return; } if (F.size > 2 || griff) return;
+    if (F.size === 2) { if (B.zug) { if (B.M) B.M.getContext("2d").drawImage(B.R, 0, 0); else B.c = B.zug.alt; B.zug = null; zeichnen(); } griff = { ...zwei(), z: B.z, bx: B.x, by: B.y }; return; } if (F.size > 2 || griff) return; if (B.hand) { B.hand = { x: e.clientX, y: e.clientY, bx: B.x, by: B.y }; return; }
     if (B.M) { pinselAn(punkt(e.clientX, e.clientY)); return; }
     B.zug = { alt: B.c.slice(), neu: false }; const p = feld(e.clientX, e.clientY); if (B.werk === "fuell") fuellen(...p); else setzen(...p); B.zug.p = p; zeichnen();
   }
   function bewegt(e) {
     if (!F.has(e.pointerId)) return; F.set(e.pointerId, [e.clientX, e.clientY]);
     if (griff && F.size === 2) { const n = zwei(), r = $(".mlb canvas", O.body).getBoundingClientRect(); B.z = kl(griff.z * n.d / griff.d, 1, hoechstZ()); const q = B.z / griff.z, mx = r.left + r.width / 2, my = r.top + r.height / 2; B.x = n.x - mx - (griff.x - mx - griff.bx) * q; B.y = n.y - my - (griff.y - my - griff.by) * q; halten(); zeichnen(); return; }
+    if (B?.hand && !griff) { B.x = B.hand.bx + e.clientX - B.hand.x; B.y = B.hand.by + e.clientY - B.hand.y; halten(); zeichnen(); return; }
     if (!B?.zug || B.werk === "fuell") return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { if (B.M) { pinselZug(punkt(q.clientX, q.clientY)); continue; } const p = feld(q.clientX, q.clientY); if (p[0] !== B.zug.p[0] || p[1] !== B.zug.p[1]) { strich(B.zug.p, p); B.zug.p = p; } } zeichnen();
   }
   function hoch(e) { if (!F.delete(e.pointerId)) return; if (!F.size) { griff = null; if (B?.zug) gemalt(); } }
@@ -249,17 +251,17 @@
   function klick(e) {
     const q = s => e.target.closest(s), t = q("[data-mlt]")?.dataset.mlt, v = q("[data-mlv]"), b = q("[data-mle]"), s = q("[data-mls]"), f = q("[data-mlf]"), c = q("[data-mlc]"), a = q("[data-mla]"), k = q("[data-mld]"); if (k || t || v || b || s || f || c || a) O.tipp();
     if (q("[data-mlz]")) { O.tipp(); zurueck(); } else if (s) { A.o.n = +s.dataset.mls; O.schreiben(A); const y = O.body.scrollTop; start(); O.body.scrollTop = y; }
-    else if (v) { if (A.l.length >= HOECHST) { O.sag(`Es passen ${HOECHST} Bilder hinein. Lösch erst eins unter „Meine Bilder“`); return; } auf(neu(v.dataset.mlv, A.o.n)); } else if (k) { B.dick = +k.dataset.mld; if (B.werk === "fuell") B.werk = "stift"; knoepfe(); farbZeig(); }
+    else if (v) { if (A.l.length >= HOECHST) { O.sag(`Es passen ${HOECHST} Bilder hinein. Lösch erst eins unter „Meine Bilder“`); return; } auf(neu(v.dataset.mlv, A.o.n)); } else if (k) { B.dick = +k.dataset.mld; B.hand = null; if (B.werk === "fuell") B.werk = "stift"; knoepfe(); farbZeig(); }
     else if (b && A.l[b.dataset.mle].b) { const x = neuPinsel(A.l[b.dataset.mle]); x ? auf(x) : O.sag("Dieses Bild lässt sich nicht öffnen"); }
     else if (t === "blatt") { if (A.l.length >= HOECHST || A.l.filter(x => x.b).length >= PINSEL_HOECHST) O.sag(`Es passen ${A.l.length >= HOECHST ? `${HOECHST} Bilder` : `${PINSEL_HOECHST} Pinselbilder`} hinein. Lösch erst eins unter „Meine Bilder“`); else auf(neuPinsel()); } else if (b) { const x = laden(A.l[b.dataset.mle]); x ? auf(x) : O.sag("Dieses Bild lässt sich nicht öffnen"); }
-    else if (f) { B.tab = f.dataset.mlf; B.hsl = null; palette(); messen(); } else if (c) { B.f = c.dataset.mlc; B.hsl = zuHsl(B.f); if (B.werk === "radier") B.werk = "stift"; knoepfe(); farbZeig(); if (B.tab === "eigen") palette(); zeichnen(); } else if (a) art(a.dataset.mla);
-    else if (t === "zurueck") rueck(B.zur, B.wieder); else if (t === "vor") rueck(B.wieder, B.zur); else if (t === "ganz") { B.z = 1; halten(); zeichnen(); }
+    else if (f) { B.tab = f.dataset.mlf; B.hsl = null; palette(); messen(); } else if (c) { B.f = c.dataset.mlc; B.hand = null; B.hsl = zuHsl(B.f); if (B.werk === "radier") B.werk = "stift"; knoepfe(); farbZeig(); if (B.tab === "eigen") palette(); zeichnen(); } else if (a) art(a.dataset.mla);
+    else if (t === "zurueck") rueck(B.zur, B.wieder); else if (t === "vor") rueck(B.wieder, B.zur); else if (t === "hand") { B.hand = B.hand ? null : {}; knoepfe(); farbZeig(); } else if (t === "ganz") { B.z = 1; halten(); zeichnen(); }
     else if (t === "zahlen") { A.o.zahlen = !A.o.zahlen; O.schreiben(A); knoepfe(); farbZeig(); zeichnen(); if (A.o.zahlen && B.s0 * B.z < 9) O.sag("Mit zwei Fingern vergrößern, dann siehst du die Zahlen"); }
     else if (t === "teilen") fertig(); else if (t === "senden") hinaus(true); else if (t === "laden") hinaus(false); else if (t === "weg") weg();
     else if (t === "raum") { const an = !B.e.s; A.l.forEach(x => delete x.s); if (an) B.e.s = 1; O.schreiben(A); raumKnopf(); O.raumNeu(); O.sag(an ? "Steht jetzt auf der Staffelei im Raum" : "Im Raum steht wieder dein neuestes Bild"); }
-    else if (t) { B.werk = t; knoepfe(); farbZeig(); zeichnen(); }
+    else if (t) { B.werk = t; B.hand = null; knoepfe(); farbZeig(); zeichnen(); }
   }
-  function regler(e) { const k = e.target.dataset?.mlr; if (!k) return; const v = +e.target.value; B.hsl[{ h: 0, s: 1, l: 2 }[k]] = k === "h" ? v : v / 100; B.f = vonHsl(...B.hsl); if (B.werk === "radier") { B.werk = "stift"; knoepfe(); } mischZeig(); farbZeig(); zeichnen(); }
+  function regler(e) { const k = e.target.dataset?.mlr; if (!k) return; const v = +e.target.value; B.hsl[{ h: 0, s: 1, l: 2 }[k]] = k === "h" ? v : v / 100; B.f = vonHsl(...B.hsl); if (B.hand) { B.hand = null; knoepfe(); } if (B.werk === "radier") { B.werk = "stift"; knoepfe(); } mischZeig(); farbZeig(); zeichnen(); }
   function zurueck() { if (ansicht === "fertig") { const b = B; T = null; const n = b.M ? b : laden(b.e); n ? auf(n) : start(); return true; } if (ansicht === "malen") { start(); return true; } return false; }
   let an = false;
   window.MALEN = {
