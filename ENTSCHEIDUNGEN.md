@@ -67,6 +67,11 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - **Reiter:** Merkliste und Gesehen neben Entdecken, die Dreier-Reiter weiter rechts, alles durch Halten verschiebbar.
 - Sprechblasen und Wegweiser mag er, sie sollen am Anfang öfter kommen und dann aufhören.
 
+- **Anleitungen zum Üben** (29.12.2026): Alles, was erklärt wird, soll man dort auch antippen können und danach wieder rückgängig machen. Wege immer der kürzeste.
+- **Hilfe zum Schlüssel** (29.12.2026): nie in einem Untermenü verstecken, ohne Umwege ans Ziel, und alles zum Eintragen kopierbar mit Bild vom Formular.
+- Kalender gehört nach vorn in die Merkliste, er ist öfter gefragt als einzelne Listen.
+- „Alles schließen“-Knopf oben rechts: er ist unsicher, ob er stört. Vorerst nicht gebaut, weil Tippen neben das Fenster und „Dein Weg → Anfang“ dasselbe tun.
+
 ## Noch offen bei ihm
 - Mehrere Personen auf einmal auswählen, zum Beispiel um ihnen zu folgen: gewünscht?
 - Bücherkisten am Handy mit der echten Buchdatenbank ausprobieren.

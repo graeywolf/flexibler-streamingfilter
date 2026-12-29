@@ -766,7 +766,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   #numMenu .nmr { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
   #numMenu .nmr button { padding: 4px 9px; font-size: 13px; text-align: center; } #numMenu .nmr button.on { background: var(--accent); color: #0b1220; border-color: var(--accent); font-weight: 700; }
   #numMenu .nmr.ops button { min-width: 3.6em; } #numMenu .nmr input { width: 5.2em; padding: 4px 6px; }
-  #numMenu .nmreset { margin-top: 8px; }
+  #numMenu .nmreset { margin-top: 8px; } #numMenu .nmr button.nmx { color: var(--bad, #ff6b6b); border-color: color-mix(in srgb, var(--bad, #ff6b6b) 55%, var(--line)); min-width: 36px; min-height: 32px; font-weight: 700; }
   /* v4.15 Serien-Kurve */
   .epsw { margin-bottom: 8px; } svg.epcurve { width: 100%; height: auto; display: block; margin: 6px 0 4px; touch-action: pan-y; }
   svg.epcurve .epline { fill: none; stroke: rgba(255,255,255,.18); stroke-width: 1; } svg.epcurve .epsep { stroke: rgba(255,255,255,.12); stroke-dasharray: 2 3; }
@@ -1692,6 +1692,11 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .evm { display: flex; gap: 5px; margin-top: 9px; padding: 8px; border-radius: 10px; background: var(--bg); overflow: hidden; align-items: flex-start; pointer-events: none; } .evm > span { display: grid; justify-items: center; gap: 2px; font: 500 10px/1.1 system-ui, sans-serif; color: var(--muted); flex: none; } .evm s { text-decoration: none; display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 7px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-size: 12.5px; } .evm s.an { background: var(--accent); color: #06121f; font-weight: 650; border-color: var(--accent); } .evm .zi { width: 15px; height: 15px; }
   .einfb { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 12px 0; } .einfb button { aspect-ratio: 1; padding: 0; min-height: 0; border-radius: 50%; border: 3px solid var(--bg); } .einfb button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--text); }
   #tabs button.tzieh { z-index: 5; scale: 1.07; box-shadow: 0 6px 18px #000a; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 22%, var(--card)); color: var(--text); transition: none; }
+  .bktr { border-top: 1px solid color-mix(in srgb, var(--text) 32%, transparent); margin-top: 16px; padding-top: 12px; } .bktr h3 { margin: 0 0 8px; font-size: 15px; } .bktr .row + h3 { margin-top: 14px; }
+  .gtf > * { flex: none; white-space: nowrap; } .gtf:has([data-gtw]:not([hidden])) b { display: none; }
+  body:has(#decideDlg.fan[open]) #nav { border-color: transparent; }
+  .keyanl { display: grid; grid-template-columns: 34px 1fr; gap: 0 10px; margin: 12px 0; padding: 12px 14px; border: 2px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--text); text-decoration: none; } .keyanl span { grid-row: 1 / span 2; align-self: center; font-size: 24px; } .keyanl b { color: var(--accent); font-size: 16px; } .keyanl small { color: var(--muted); font-size: 13px; }
+  .keyf { margin: 8px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; font-size: 13px; } .kfz { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 10px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); } .keyf > b { display: block; margin-bottom: 7px; } .kfz small { grid-column: 1 / -1; color: var(--muted); } .kfz span { overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; } .kfz em { color: var(--muted); font-style: normal; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2618,27 +2623,35 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     </details>
     <details class="sgrp" id="grpData"><summary><span>💾 Daten<small>Sichern, Import, Speicher, Bilder</small></span></summary>
     <details class="sset" id="secBackup"><summary>💾 Sichern &amp; Laden</summary>
-      <div data-ex="set" data-ii class="help">Sichert Merkliste, Listen, Gesehen, Bewertungen, Fortschritt, eigene Kategorien, Studios und Einstellungen – z. B. für ein neues Handy.</div>
-      <div class="row">
-        <button id="bkDownload">⬇ Sicherung herunterladen</button>
-        <button id="bkCopy">📋 Sicherung kopieren</button>
+      <div id="bkTeil">
+        <div data-ex="set" data-ii class="help">Sichert Merkliste, Listen, Gesehen, Bewertungen, Fortschritt, eigene Kategorien, Studios und Einstellungen – z. B. für ein neues Handy.</div>
+        <div class="row">
+          <button id="bkDownload">⬇ Sicherung herunterladen</button>
+          <button id="bkCopy">📋 Sicherung kopieren</button>
+        </div>
         <label class="tog"><input type="checkbox" id="bkKeys"> Schlüssel mitsichern</label>
+        <div class="help" id="bkKeyT" hidden>⚠ Diese Datei nicht weitergeben. Der Schlüssel gehört nur dir, jeder braucht seinen eigenen.</div>
+        <label class="tog"><input type="checkbox" id="bkErin"> Alle 30 Tage ans Sichern erinnern</label>
       </div>
-      <div class="row" style="margin-top:8px">
-        <button id="bkLoadFile">⬆ Sicherung laden (Datei)</button>
-        <input type="file" id="bkFile" accept=".json,application/json" hidden>
+      <div class="bktr"><h3>⬆ Laden</h3>
+        <div class="row">
+          <button id="bkLoadFile">⬆ Sicherung laden (Datei)</button>
+          <input type="file" id="bkFile" accept=".json,application/json" hidden>
+          <button data-dxin>📥 Deck oder Kategorie einlesen</button>
+        </div>
+        <div class="help">Oder Sicherungstext hier einfügen:</div>
+        <textarea id="bkText" placeholder="{ … }"></textarea>
+        <div class="row"><button id="bkLoadText" class="small">Aus Text laden</button></div>
       </div>
-      <div class="row" style="margin-top:8px"><button data-dxin>📥 Deck oder Kategorie einlesen</button></div>
-      <div class="help">Oder Sicherungstext hier einfügen:</div>
-      <textarea id="bkText" placeholder="{ … }"></textarea>
-      <div class="row"><button id="bkLoadText" class="small">Aus Text laden</button></div>
-      <div class="row" style="margin-top:8px">
-        <button id="csvSeen" class="small">Gesehen als CSV</button>
-        <button id="csvWatch" class="small">Merkliste als CSV</button>
+      <div class="bktr"><h3>📤 Für andere Programme</h3>
+        <div class="row">
+          <button id="csvSeen" class="small">Gesehen als CSV</button>
+          <button id="csvWatch" class="small">Merkliste als CSV</button>
+        </div>
+        <h3>Für Letterboxd</h3>
+        <div data-ex="set" class="help">CSV im Letterboxd-Format (nur Filme – Letterboxd kennt keine Serien). Bei Letterboxd unter Einstellungen → Import hochladen.</div>
+        <div class="row"><button id="lbSeen" class="small">Gesehen + Sterne</button><button id="lbWatch" class="small">Merkliste</button></div>
       </div>
-      <h3 style="margin-top:14px">📤 Für Letterboxd</h3>
-      <div data-ex="set" class="help">CSV im Letterboxd-Format (nur Filme – Letterboxd kennt keine Serien). Bei Letterboxd unter Einstellungen → Import hochladen.</div>
-      <div class="row"><button id="lbSeen" class="small">Gesehen + Sterne</button><button id="lbWatch" class="small">Merkliste</button></div>
     </details>
     <details class="sset" id="secImport"><summary>📥 Aus anderen Apps übernehmen <span class="note">(Letterboxd, IMDb, Trakt, Netflix)</span></summary>
       <div class="help">Export-Datei der anderen App wählen – wird nur hier im Browser gelesen:
@@ -2672,11 +2685,12 @@ if (/[?&]demo=1/.test(location.search)) (() => {
         </div>
         <button id="keySave" class="on keygo">Prüfen &amp; übernehmen</button><span class="keymsg" id="keyMsg" role="status"></span>
         <div class="keywhy"><b>❗ Ohne diesen Schlüssel kann die App keine Filme und Serien laden.</b> Er ist kostenlos und sehr einfach einzurichten, ungefähr 5 Minuten, nur einmal.</div>
-        <details class="keywozu"><summary>Wozu ist der gut, und warum brauche ich einen eigenen?</summary><p>Er ist wie ein Bibliotheksausweis. Die App selbst enthält keine Filme. Sie holt Titel, Bilder und wo etwas läuft jedes Mal frisch bei TMDB und zeigt dabei deinen Schlüssel vor.</p><p>TMDB gibt jeden Schlüssel an eine Person, man darf ihn nicht weiterreichen. Ein gemeinsamer wäre für alle sichtbar und könnte jederzeit gesperrt werden. <a href="anleitung.html#schluessel" target="_blank" rel="noopener">Schritt für Schritt mit Übung ↗</a></p></details>
+        <a class="keyanl" href="anleitung.html#schluessel" target="_blank" rel="noopener"><span>🔑</span><b>Zeig mir jeden Schritt ↗</b><small>Mit Bild vom Formular und Texten zum Kopieren</small></a>
+        <details class="keywozu"><summary>Wozu ist der gut, und warum brauche ich einen eigenen?</summary><p>Er ist wie ein Bibliotheksausweis. Die App selbst enthält keine Filme. Sie holt Titel, Bilder und wo etwas läuft jedes Mal frisch bei TMDB und zeigt dabei deinen Schlüssel vor.</p><p>TMDB gibt jeden Schlüssel an eine Person, man darf ihn nicht weiterreichen. Ein gemeinsamer wäre für alle sichtbar und könnte jederzeit gesperrt werden.</p></details>
         <ol class="keysteps">
           <li><b>Konto anlegen.</b> TMDB ist die Film-Datenbank, aus der alles kommt.<a class="keylink" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">1. TMDB-Konto anlegen ↗</a></li>
           <li><b>E-Mail bestätigen.</b> TMDB schickt dir eine Mail, dort den Link antippen. Danach hierher zurück.</li>
-          <li><b>Schlüssel beantragen.</b> Eingeloggt diese Seite öffnen und den Zweck „persönlich/privat“ wählen. Fragt TMDB nach der App, reicht z. B. „Mein Streamingfilter, nur für mich“.<a class="keylink" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">2. Schlüssel beantragen ↗</a><span class="note">📱 Die Seite ist nicht fürs Handy gemacht. Klemmt etwas: im Browser-Menü „Desktopwebsite“ einschalten oder am Computer machen.</span></li>
+          <li><b>Schlüssel beantragen.</b> Eingeloggt diese Seite öffnen und den Zweck „persönlich/privat“ wählen.<a class="keylink" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">2. Schlüssel beantragen ↗</a><div class="keyf"><b>Das trägst du dort ein:</b><div class="kfz"><small>Anwendungsname</small><span>Streamingfilter</span><button type="button" class="small" data-kop aria-label="Anwendungsname kopieren">Kopieren</button></div><div class="kfz"><small>Anwendungs-URL</small><span>https://graeywolf.github.io/flexibler-streamingfilter/</span><button type="button" class="small" data-kop aria-label="Anwendungs-URL kopieren">Kopieren</button></div><div class="kfz"><small>Nutzungsart</small><span>Website ▾</span><em>auswählen</em></div><div class="kfz"><small>Anwendungsübersicht</small><span>Private, non-commercial use. I use a personal web app to see which movies and TV shows are available on my streaming services, and to manage my own watchlist and ratings.</span><button type="button" class="small" data-kop aria-label="Anwendungsübersicht kopieren">Kopieren</button></div></div><span class="note">📱 Die Seite ist nicht fürs Handy gemacht. Klemmt etwas: im Browser-Menü „Desktopwebsite“ einschalten oder am Computer machen.</span></li>
           <li><b>Kopieren und oben einfügen</b>, dann „Prüfen &amp; übernehmen“. Fertig!</li>
         </ol>
         <div class="keytwo"><b>Dort stehen zwei. Welcher ist richtig?</b> Beide gehen, nimm einfach einen:<br>• <b>API-Schlüssel</b> (API Key): kurz, 32 Zeichen<br>• <b>Lesezugriffs-Token</b> (API Read Access Token): sehr lang, beginnt mit <code>eyJ</code></div>
@@ -3411,7 +3425,7 @@ const leerKn = B => B.length ? `<div class="leer">${B.map(([a, t], i) => `<butto
 const leerHTML = (bild, text, ...B) => `<div class="leerk">${leerBild(bild)}<p>${esc(text)}</p>${leerKn(B)}</div>`;
 function leer(bild, text, ...B) { setStatus(text); if (getKey()) $("#status").innerHTML = leerHTML(bild, text, ...B); }
 const leerZu = f => () => { openDialogs().forEach(d => d.close()); f(); }, leerFeld = (q, f) => () => { const i = $(q); i.value = ""; f(); i.focus(); };
-const LEER_A = { pack: () => openPack(), dxin: () => $("#dxFile").click(), disc: leerZu(() => GO_FN.disc()), serie: leerZu(() => { state.type = "tv"; GO_FN.disc(); }), leute: leerZu(() => { GO.people(); renderNav(); loadView(true); scrollTo({ top: 0 }); }), dienste: leerZu(() => GO_FN.setdienst()), add: () => openQuickAdd(true), merk: () => openQuickAdd(), dfuell: e => duelFuell(e), wfuell: e => wheelFuell(e), imp: () => GO_FN.impset(), such: () => lsUeberall(),
+const LEER_A = { ulweg: () => gtLos("ul"), pack: () => openPack(), dxin: () => $("#dxFile").click(), disc: leerZu(() => GO_FN.disc()), serie: leerZu(() => { state.type = "tv"; GO_FN.disc(); }), leute: leerZu(() => { GO.people(); renderNav(); loadView(true); scrollTo({ top: 0 }); }), dienste: leerZu(() => GO_FN.setdienst()), add: () => openQuickAdd(true), merk: () => openQuickAdd(), dfuell: e => duelFuell(e), wfuell: e => wheelFuell(e), imp: () => GO_FN.impset(), such: () => lsUeberall(),
   alle: () => { state.opts[state.view === "seen" ? "seenFilter" : "watchFilter"] = "all"; if (state.view === "seen") state.opts.seenCat = null; saveOpts(); renderNav(); loadView(true); }, locker: () => { state.opts.wTime = 0; state.opts.wMood = ""; saveOpts(); renderNav(); loadView(true); }, typ: () => { state.type = "all"; renderNav(); loadView(true); },
   pq: leerFeld("#peopleSearch", () => { state.pquery = ""; loadPeople(); }), sq: leerFeld("#studioSearch", () => showStudios()), cq: leerFeld("#cQ", () => { cardQ = ""; renderCardList(); }),
   cal: () => { const n = calNaechster(); if (n) { calMonth = new Date(+n.date.slice(0, 4), +n.date.slice(5, 7) - 1, 1); renderCalendar($("#calDlg")._all.filter(e => e.auto)); } } };
@@ -4010,15 +4024,16 @@ function numApply() { saveOpts(); renderNav(); clearTimeout(numT); numT = setTim
 function numMenu() {
   let m = $("#numMenu");
   if (!m) { m = document.createElement("div"); m.id = "numMenu"; m.className = "popmenu"; document.body.append(m); }
+  const kreuz = (f, n) => `<button class="nmx" data-nmx="${f}" aria-label="${n} zurücksetzen">✕</button>`;
   const ops = f => `<div class="nmr ops">${["gte", "lte", "eq"].map(k => `<button class="${numM(f) === k ? "on" : ""}" data-nmo="${f}:${k}">${NUM_SYM[k]} ${{ gte: "ab", lte: "bis", eq: "genau" }[k]}</button>`).join("")}</div>`;
-  const vals = (f, list, unit = "") => `<div class="nmr">${[0, ...list].map(x => `<button class="${numV(f) === x ? "on" : ""}" data-nmv="${f}:${x}">${x ? x + unit : "aus"}</button>`).join("")}${f === "vote" ? "" : `<input type="number" inputmode="numeric" data-nmi="${f}" placeholder="${f === "year" ? "Jahr" : "Min."}" value="${numV(f) && !list.includes(numV(f)) ? numV(f) : ""}">`}</div>`;
+  const vals = (f, list, unit = "") => `<div class="nmr">${[0, ...list].map(x => `<button class="${numV(f) === x ? "on" : ""}" data-nmv="${f}:${x}">${x ? x + unit : "aus"}</button>`).join("")}${f === "vote" ? "" : `<input type="number" inputmode="numeric" data-nmi="${f}" placeholder="${f === "year" ? "Jahr" : "Min."}" value="${numV(f) && !list.includes(numV(f)) ? numV(f) : ""}">${numV(f) ? kreuz(f, f === "year" ? "Jahr" : "Laufzeit") : ""}`}</div>`;
   const paint = () => {
-    m.innerHTML = `<h5>🌍 Herkunftsland</h5><div class="nmr"><select data-nml aria-label="Herkunftsland"><option value="">alle Länder</option>${LAENDER.map(c => `<option value="${c}"${c === landV() ? " selected" : ""}>${flagOf(c)} ${esc(regionName(c))}</option>`).join("")}</select></div>
+    m.innerHTML = `<h5>🌍 Herkunftsland</h5><div class="nmr"><select data-nml aria-label="Herkunftsland"><option value="">alle Länder</option>${LAENDER.map(c => `<option value="${c}"${c === landV() ? " selected" : ""}>${flagOf(c)} ${esc(regionName(c))}</option>`).join("")}</select>${landV() ? kreuz("land", "Land") : ""}</div>
       <h5>★ Bewertung <span class="note">(TMDB · genau 7 = 7,0–7,9)</span></h5>${ops("vote")}${vals("vote", [5, 6, 7, 8, 9])}
       <h5>📅 Erscheinungsjahr</h5>${ops("year")}${vals("year", [2020, 2010, 2000, 1990, 1980])}
       <h5>⏱ Laufzeit <span class="note">(Serien: pro Folge · genau = ±10 Min.)</span></h5>${ops("rt")}${vals("rt", [30, 45, 60, 90, 120, 150], "′")}
       <h5>📺 Serien</h5><div class="nmr"><button class="${fertigV() ? "" : "on"}" data-nmf="0">alle</button><button class="${fertigV() ? "on" : ""}" data-nmf="1">nur fertig erzählte</button></div>
-      <button class="small nmreset" data-nmr>Alles hier aus</button>`;
+      <button class="small nmreset" data-nmr>Alle Filter zurücksetzen 🗑</button>`;
   };
   paint(); m.hidden = false;
   const r = $("#optNum").getBoundingClientRect(), mr = m.getBoundingClientRect();
@@ -4032,7 +4047,8 @@ function numMenu() {
     if (o) { const [f, k] = o.dataset.nmo.split(":"); state.opts[NUM_DEF[f][1]] = k; }
     else if (v) { const [f, x] = v.dataset.nmv.split(":"); state.opts[NUM_DEF[f][0]] = Number(x); }
     else if (e.target.closest("[data-nmf]")) state.opts.fertig = e.target.closest("[data-nmf]").dataset.nmf === "1";
-    else if (e.target.closest("[data-nmr]")) { Object.values(NUM_DEF).forEach(([k]) => state.opts[k] = 0); state.opts.land = ""; state.opts.fertig = false; }
+    else if (e.target.closest("[data-nmx]")) { const f = e.target.closest("[data-nmx]").dataset.nmx; vib("tipp"); if (f === "land") state.opts.land = ""; else state.opts[NUM_DEF[f][0]] = 0; }
+    else if (e.target.closest("[data-nmr]")) { vib("um"); filterWeg(); paint(); return; }
     else return;
     paint(); numApply();
   };
@@ -5618,14 +5634,14 @@ function listChipsHTML() {
   const v = state.view;
   const f = v === "watch" ? state.opts.watchFilter : state.opts.seenFilter;
   const chip = (id, label, help = "") => `<button data-lf="${esc(id)}" class="${f === id ? "inc" : ""}"${help ? ` data-help="${esc(help)}"` : ""}>${/^<svg/.test(label) ? label : esc(label)}</button>`;
-  if (v === "watch") return `<button class="add qa" data-lf="__qa" data-help="Schnell merken: Titel sprechen oder tippen und direkt merken – auch ganze Listen aus Screenshots einfügen">＋ Titel</button>` + chip("all", "Alle") + (ulist.length || f === "ul" ? chip("ul", "📋 Nutzerlisten", "Listen von anderen, die du mit ★ gemerkt hast") : "") + chip("going", zi("play") + "Angefangen", "Serien, bei denen du Folgen abgehakt hast")
+  if (v === "watch") return `<button class="add qa" data-lf="__qa" data-help="Schnell merken: Titel sprechen oder tippen und direkt merken – auch ganze Listen aus Screenshots einfügen">＋ Titel</button>` + chip("all", "Alle") + `<button class="add" data-lf="__cal" data-help="Kalender: neue Folgen, Starts und eigene Termine">${clapHTML()}Kalender</button>` + chip("ul", "📋 Nutzerlisten", "Listen von anderen, die du mit ★ gemerkt hast") + chip("going", zi("play") + "Angefangen", "Serien, bei denen du Folgen abgehakt hast")
     + chip("new", "Neu & bald", "Neue Folge oder Staffel, oder bald digital") + chip("anime", "Anime")
     + (Object.values(watch).some(goneNote) || f === "gone" ? chip("gone", "⚠ Weg", "Gemerkte Titel, die in den letzten 30 Tagen einen deiner Dienste verlassen haben") : "")
     + (f === "aus" || getSa() && ausKeys().some(k => ausInfo(k)) ? chip("aus", "⏳ Läuft bald aus", "Gemerkte und angefangene Titel, die in den nächsten 31 Tagen einen deiner Dienste verlassen. Was zuerst geht, steht oben") : "")
     + lists.map(l => chip(l.id, l.name, "Eigene Liste – im Titel über 📂 befüllen · lange drücken = löschen")).join("")
     + (lists.some(l => l.id === f) ? `<button class="add" data-lf="__edit" data-help="Diese Liste umbenennen oder löschen">✎</button>` : "")
     + `<button class="add" data-lf="__new" data-help="Eigene Liste anlegen, z. B. „🎄 Weihnachten“">＋ Liste</button>`
-    + `<button class="add" data-lf="__cal" data-help="Kalender: neue Folgen, Starts und eigene Termine">${clapHTML()}Kalender</button>`;
+    ;
   return chip("all", "Alle") + chip("new", "Neu & bald", "Gesehene Serien mit neuer Folge oder Staffel – gerade erschienen oder bald") + chip("rated", "★ bewertet") + chip("top", "★ 4+", "Deine Lieblinge: 4 oder 5 Sterne")
     + chip("unrated", "unbewertet") + chip("anime", "Anime");
 }
@@ -9613,9 +9629,10 @@ $("#provBar").addEventListener("click", e => {
 });
 // ✕ räumt alles ab, was die Treffer einschränkt: Kategorien, Art, Jahr, Bewertung, Laufzeit, FSK, Land, Zeitraum, Logo-Leiste. Mit ↶
 const filterAn = () => Object.keys(state.gsel).length > 0 || Object.keys(state.psel).length > 0 || state.type !== "all" || !!numActive() || state.opts.fsk != null || !!state.opts.days;
+const filterSetz = (x, a) => { state.type = x.type; state.gsel = { ...x.gsel }; state.psel = { ...x.psel }; Object.keys(FMK_O).forEach(k => { const w = x.o[k]; state.opts[k] = w === "" ? undefined : w; }); store.set("su_fmkan", a); stPut("su_type", state.type); store.set("su_gsel", state.gsel); store.set("su_psel", state.psel); saveOpts(); searchKeep(); renderNav(); loadView(true); };
 function filterWeg() {
-  const v = fmkJetzt(), an = store.get("su_fmkan", null), setz = (x, a) => { state.type = x.type; state.gsel = { ...x.gsel }; state.psel = { ...x.psel }; Object.keys(FMK_O).forEach(k => { const w = x.o[k]; state.opts[k] = w === "" ? undefined : w; }); store.set("su_fmkan", a); stPut("su_type", state.type); store.set("su_gsel", state.gsel); store.set("su_psel", state.psel); saveOpts(); searchKeep(); renderNav(); loadView(true); };
-  setz({ type: "all", gsel: {}, psel: {}, o: { ...FMK_O, seenMode: v.o.seenMode, showAll: v.o.showAll } }, null); toastUndo("Alle Filter zurückgesetzt", () => setz(v, an));
+  const v = fmkJetzt(), an = store.get("su_fmkan", null);
+  filterSetz({ type: "all", gsel: {}, psel: {}, o: { ...FMK_O, seenMode: v.o.seenMode, showAll: v.o.showAll } }, null); toastUndo("Alle Filter zurückgesetzt", () => filterSetz(v, an));
 }
 $("#cats").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; if (b.dataset.fmk) { fmkTipp(b); return; }
@@ -13954,7 +13971,7 @@ async function ulSeite(id, page) {   // TMDB liefert große Listen seitenweise, 
 }
 async function ulBild(id) { try { const r = await ulSeite(id, 1), x = ulist.find(y => y.id === id); if (!x) return; x.n = r.n; x.p = r.its.map(y => y.poster).filter(Boolean).slice(0, 3); ulSave(); } catch {} }
 function ulShow() {
-  GRID_VIEW = ""; $("#more").hidden = true; ulist.length ? setStatus("Listen, die andere bei TMDB angelegt haben. Antippen öffnet sie, ★ nimmt sie wieder weg.") : leer("brett", "Noch keine Liste gemerkt. Im Titel unter 🏷 Inhalt „Was kommt darin vor?“ aufklappen und eine Liste lange drücken.", ["disc", "Titel entdecken"]);
+  GRID_VIEW = ""; $("#more").hidden = true; ulist.length ? setStatus("Listen, die andere bei TMDB angelegt haben. Antippen öffnet sie, ★ nimmt sie wieder weg.") : leer("brett", "Noch keine Liste gemerkt. Im Titel unter 🏷 Inhalt „Was kommt darin vor?“ aufklappen und eine Liste lange drücken.", ["ulweg", "Zeig mir, wo"], ["disc", "Titel entdecken"]);
   $("#grid").innerHTML = ulist.length ? `<div class="ulk">${ulist.map(x => `<div class="ulz"><button class="ulo" data-ulo="${x.id}"><span class="ulp">${x.p?.length ? x.p.map(q => `<img src="${IMG}${imgSz("w154")}${esc(q)}" alt="" loading="lazy">`).join("") : "<i>📋</i>"}</span><span><b>${esc(x.name)}</b><small>${plural(x.n, "Titel", "Titel")}${x.d ? " · " + esc(x.d) : ""}</small></span></button><button class="uls" data-uls="${x.id}" aria-label="Nicht mehr merken">★</button></div>`).join("")}</div>` : "";
 }
 const UL = { id: 0, run: 0, page: 0, hab: new Set(), g: 0 };
@@ -21780,6 +21797,11 @@ const GO = {
   books: () => { state.view = "books"; },
   sterne: () => { state.view = "seen"; state.opts.seenFilter = "all"; state.opts.seenCat = null; state.opts.seenRev = false; state.opts.listSort = "rating"; if (wallOn("seen")) { state.opts.wallSort = "rating"; state.opts.wallBuch = state.opts.wallBlob = false; } saveOpts(); },
 };
+document.addEventListener("click", async e => {   // TMDB-Formular: Wert neben dem Knopf kopieren
+  const b = e.target.closest("[data-kop]"); if (!b) return; const s = b.previousElementSibling; let ok = true;
+  try { await navigator.clipboard.writeText(s.textContent); } catch { ok = false; const r = document.createRange(); r.selectNodeContents(s); const w = getSelection(); w.removeAllRanges(); w.addRange(r); }
+  b.textContent = ok ? "✓ Kopiert" : "Markiert"; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Kopieren"; }, 2500);
+});
 const ANL = "anleitung.html";
 const GO_FN = { mathe: () => mbAuf(), dx: () => { cardOpt.sort = "deck"; cardOpt.miss = false; state.view = "people"; state.pcards = true; renderNav(); loadView(true); scrollTo({ top: 0 }); }, spiele: () => ksAuf(), mate: () => mateAuf(), lese: () => lrAuf(), wand: () => openWand(), ul: () => { state.view = "watch"; state.opts.watchFilter = "ul"; state.opts.wallIn_watch = false; saveOpts(); renderNav(); loadView(true); }, hg: () => openSettings("#secNotify"), aus: () => openSettings("#secAus"), nmd: () => openSettings("#secNmd"), satz: () => { state.view = "discover"; state.searchOpen = true; state.mf = []; $("#search").value = ""; state.query = ""; renderNav(); loadView(true); scrollTo({ top: 0 }); mfRender(); }, mst: () => { state.view = "discover"; state.searchOpen = true; renderNav(); loadView(true); scrollTo({ top: 0 }); if (!mst.length) toast("Noch kein Merkmal gemerkt. Im Titel-Fenster bei „Was kommt darin vor?“ lange auf eins drücken."); }, anl: () => { location.href = ANL; }, mrch: () => openMaerchen(), zeit: () => openZeit(), url: () => openSettings("#secUrl"), disc: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, setdienst: () => openSettings("#secProv"), dec: () => openDecide(),  omset: () => openSettings("#secOmdb"), omdev: () => openDev(), omdb: () => omdbHelp(), impset: () => openSettings("#secImport"), setq: () => { openSettings(); $("#setQ").focus(); }, hub: () => openHub(), rnd: () => openRandom(), duel: () => openDuel(), night: () => openNight(), comp: () => openCompass(), wheel: () => openWheel(), alch: () => openAlch(), feel: () => openFeel(), strm: () => openStrm(), fog: () => openFog(), hand: () => openHand(), col: () => openColq(), scale: () => openScale(), rec: () => openRecipes(), exp: () => openSettings("#secExp"), explore: () => openExplore(), opti: () => openOpti(),
   uni: () => openUniverse(), faden: () => openFaeden(), galaxy: () => openGalaxy(), cal: () => openCalendar(), staf: () => stafAuf(), kuend: () => kuendAuf(), abo: () => aboAuf(), lz: () => aboAuf("w"), ein: () => einAuf(), fmk: () => { state.view = "discover"; renderNav(); loadView(true); scrollTo({ top: 0 }); }, news: () => $("#btnNews").click(), net: () => openNet(), hop: () => openHop(),
@@ -22348,7 +22370,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   renderKeyState(); renderCatManage(); renderLook(); renderDataInfo(); renderLangs(); nmdSet(); renderAmpSet(); $("#apiBox").innerHTML = apiHTML(); urlSet();
   $("#kinoName").value = state.opts.kino || ""; $("#kinoCount").textContent = state.opts.kino ? "· " + state.opts.kino : "";
   $("#nEp").checked = state.opts.notify.ep; $("#nFollow").checked = state.opts.notify.follow; $("#nWatch").checked = state.opts.notify.watch; $("#nStaf").checked = state.opts.notify.staf !== false;
-  $("#nBackup").checked = state.opts.notify.backup; hgZeig();
+  $("#nBackup").checked = $("#bkErin").checked = !!state.opts.notify.backup; hgZeig();
   $("#nPush").checked = !!state.opts.notify.push && typeof Notification !== "undefined" && Notification.permission === "granted";
   dialogSelection = [...(state.selected || [])];
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
@@ -22481,7 +22503,8 @@ $("#hgProbe").addEventListener("click", async e => {
   setTimeout(() => { if (e.target.disabled) { e.target.disabled = false; e.target.textContent = "Jetzt testen"; toast("Keine Antwort. Bitte die App einmal neu starten"); } }, 45000);
 });
 $("#settings").addEventListener("close", hgBald);
-$("#nBackup").addEventListener("change", e => { state.opts.notify.backup = e.target.checked; saveOpts(); });
+["#nBackup", "#bkErin"].forEach(q => $(q).addEventListener("change", e => { state.opts.notify.backup = $("#nBackup").checked = $("#bkErin").checked = e.target.checked; saveOpts(); }));
+$("#bkKeys").addEventListener("change", e => { $("#bkKeyT").hidden = !e.target.checked; });
 $("#dataInfo").addEventListener("click", e => { if (e.target.closest("#dataBackup")) { $("#bkDownload").click(); setTimeout(renderDataInfo, 300); } });
 async function showProvidersInDialog() {
   if (!getKey()) { $("#provHint").hidden = false; $("#provFilterRow").hidden = true; $("#provList").innerHTML = ""; return; }
@@ -22570,9 +22593,11 @@ const GTS = Object.assign({ d: {}, w: {}, b: {}, z: {} }, store.get("su_gt", nul
 const GT = { th: null, i: 0, t: 0, el: null, seit: 0, z0: 0 }, gtKopf = window !== window.top;   // in der Anleitung (eingebettet) ohne Kompass
 const neuling = () => !GTS.aus && !gtKopf && state.opts.tipps !== false && Object.keys(watch).length + Object.keys(seen).length < 10 && Date.now() - Number(localStorage.getItem("su_since") || 0) < 45 * 864e5;
 const gtSicht = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== "hidden"; };
-const gtStart0 = () => { openDialogs().reverse().forEach(d => d.close()); if ($("#numMenu")) $("#numMenu").hidden = true; state.view = "discover"; state.studio = null; state.searchOpen = false; state.query = $("#search").value = ""; state.mf = []; renderNav(); loadView(true); scrollTo({ top: 0, behavior: "instant" }); };
-// Schritt: el = Stelle, h/p = Text, bis = erst weiter, wenn das stimmt, z = so viele Schritte zurück, wenn die Stelle weg ist
-const gtAuf = (h, p) => ({ el: "#grid .card", h, p, bis: () => $("#detail").open });
+const gtStart0 = () => { openDialogs().reverse().forEach(d => d.close()); if ($("#numMenu")) $("#numMenu").hidden = true; state.view = "discover"; pSet("p"); state.more = "trend"; state.pquery = ""; if ($("#peopleSearch")) $("#peopleSearch").value = ""; state.studio = null; state.searchOpen = false; state.query = $("#search").value = ""; state.mf = []; renderNav(); loadView(true); scrollTo({ top: 0, behavior: "instant" }); };
+// Schritt: el = Stelle, h/p = Text, bis = erst weiter, wenn das stimmt, z = so viele Schritte zurück, wenn die Stelle weg ist, frei = Stelle darf benutzt werden, weiter geht es über den Knopf, f = welche Stelle gemeint ist
+const gtAuf = (h, p) => ({ el: "#grid .card", f: c => { const k = c.dataset.type + ":" + c.dataset.id; return !seen[k] && !watch[k] && !progress[k]; }, h, p, bis: () => $("#detail").open });
+const gtHaken = () => Object.values(progress[detailKey]?.eps || {}).reduce((n, l) => n + l.length, 0), gtSel = n => Object.values(state.gsel).filter(x => !n || x === n).length;
+const gtIphone = () => isIOS && isWeb && !isStandalone();
 const GT_TH = {
   rund: ["Die ersten Schritte", "Titel öffnen, merken, wiederfinden", [
     { el: "#grid .card", h: "Das ist ein Titel", p: "Oben links steht die Bewertung, unten der Dienst, auf dem er läuft." },
@@ -22582,7 +22607,9 @@ const GT_TH = {
     { el: '#tabs [data-view="watch"]', h: "Deine Merkliste", p: "Hier liegt alles, was du dir gemerkt hast. Tippe darauf.", bis: () => state.view === "watch" },
     { el: '#tabs [data-view="discover"]', h: "Neues finden", p: "Unter „Entdecken“ stehen alle Titel auf deinen Diensten. Tippe darauf.", bis: () => state.view === "discover" },
     { el: "#typeSeg", h: "Nur Serien?", p: "Tippe auf „Serien“. Mit „Alle“ kommt der Rest zurück.", bis: () => state.type === "tv" },
-    { el: "#cats", h: "Kategorien", p: "Einmal antippen: nur das. Zweimal: ohne das. Nach links wischen zeigt mehr." },
+    { el: '#cats button[data-cat]:not([data-cat^="__"])', h: "Kategorien", p: "Tippe die Kategorie einmal an. Dann siehst du nur noch solche Titel.", bis: () => gtSel(1) > 0 },
+    { el: "#cats button.inc", h: "Grün heißt: nur das", p: "Tippe sie noch einmal an.", bis: () => gtSel(2) > 0 },
+    { el: "#cats button.exc", h: "Rot heißt: ohne das", p: "Jetzt fehlen genau diese Titel. Ein dritter Tipp schaltet sie wieder aus.", bis: () => !gtSel() },
     { el: "#btnKomp", h: "Brauchst du später Hilfe?", p: "Der Kompass zeigt dir alles noch einmal. Tippe ihn an.", bis: () => $("#kompDlg").open }]],
   suche: ["Etwas suchen", "Titel, Person oder Thema", [
     { el: "#btnSearch", h: "Die Suche", p: "Tippe auf die Lupe.", bis: () => state.searchOpen },
@@ -22590,9 +22617,10 @@ const GT_TH = {
     { el: "#grid", h: "Deine Treffer", p: "Dunkle Titel laufen gerade nicht auf deinen Diensten." },
     { el: "#searchClose", h: "Suche beenden", p: "Mit dem ✕ kommst du zurück. Ein Reiterwechsel leert sie auch.", bis: () => !state.searchOpen }]],
   ges: ["Gesehen und bewerten", "Abhaken und Sterne vergeben", [
-    gtAuf("Such dir einen Titel aus", "Tippe das Bild an."),
-    { el: '#detailBody [data-act="seen"]', h: "Schon gesehen?", p: "Tippe auf das Auge. Ein zweiter Tipp nimmt es wieder weg.", bis: () => !!seen[detailKey], z: 1 },
+    gtAuf("Nur zum Üben", "Wir nehmen einfach den ersten Titel. Am Ende nehmen wir ihn wieder heraus. Tippe das Bild an."),
+    { el: '#detailBody [data-act="seen"]', h: "Schon gesehen?", p: "Tippe auf das Auge.", bis: () => !!seen[detailKey], z: 1 },
     { el: "#dMyRate", h: "Deine Sterne", p: "Tippe so viele Sterne an, wie er dir wert ist.", bis: () => (seen[detailKey]?.rating || 0) > 0 },
+    { el: '#detailBody [data-act="seen"]', h: "Und wieder zurück", p: "Das war nur geübt. Tippe noch einmal auf das Auge, dann gilt der Titel als nicht gesehen.", bis: () => !seen[detailKey] },
     { el: "#detail .dback", h: "Fertig", p: "Alles Gesehene findest du im Reiter „Gesehen“.", bis: () => !$("#detail").open }]],
   cal: ["Kalender finden", "Wann kommt die nächste Folge?", [
     { el: '#tabs [data-view="watch"]', h: "Der Weg zum Kalender", p: "Er liegt in der Merkliste. Tippe darauf.", bis: () => state.view === "watch" },
@@ -22602,38 +22630,78 @@ const GT_TH = {
     { el: "#typeSeg", h: "Erst die Art", p: "Tippe auf „Serien“.", bis: () => state.type === "tv" },
     { el: "#optNum", h: "Der Filter", p: "Hier stecken Land, Bewertung, Jahr und Laufzeit. Tippe darauf.", bis: () => gtSicht($("#numMenu")) },
     { el: "#numMenu [data-nml]", h: "Land wählen", p: "Nimm zum Beispiel das Vereinigte Königreich.", bis: () => !!landV(), z: 1 },
-    { el: "#optNum", h: "Das war es", p: "Am Knopf siehst du, dass ein Filter an ist. Das ✕ vorn bei den Kategorien räumt alle Filter ab." }]],
+    { el: "#optNum", h: "Das war es", p: "Am Knopf siehst du, dass ein Filter an ist. Zum Zurücksetzen tippe ihn noch einmal an.", bis: () => gtSicht($("#numMenu")) },
+    { el: '#numMenu [data-nmx="land"]', h: "Wieder alle Länder", p: "Das ✕ nimmt nur das Land weg. Ganz unten setzt „Alle Filter zurücksetzen“ alles zurück. Tippe auf das ✕.", bis: () => !landV(), z: 1 }]],
   serie: ["Folgen abhaken", "Wissen, wo du stehengeblieben bist", [
     { el: "#typeSeg", h: "Serien zeigen", p: "Tippe auf „Serien“.", bis: () => state.type === "tv" },
     gtAuf("Eine Serie öffnen", "Tippe ein Bild an."),
     { el: "#dT-r", h: "Staffeln", p: "Tippe auf diesen Reiter.", bis: () => $("#dT-r")?.getAttribute("aria-selected") === "true", z: 1 },
-    { el: "#dP-r", h: "Dein Fortschritt", p: "Hier hakst du Folgen ab. Die App merkt sich, welche als Nächstes dran ist.", z: 1 }]],
+    { el: "#dProg summary", h: "Dein Fortschritt", p: "Tippe darauf, dann siehst du alle Folgen.", bis: () => !!$("#dProg")?.open, z: 1 },
+    { el: "#dProgBody .ep:not(:disabled)", h: "Eine Folge abhaken", p: "Tippe auf die Folge. Lange drücken hakt alles bis dorthin ab.", bis: () => gtHaken() > 0 },
+    { el: "#dProg summary", h: "Wie weit bist du?", p: "Der Balken zeigt die ganze Serie, bei Kinderserien ist es ein Würmchen. Darüber steht, wie viele Folgen noch fehlen, meist auch, wie viele Stunden das sind." },
+    { el: "#dProgBody .ep.w", h: "Und wieder zurück", p: "Das war nur geübt. Tippe die Folge noch einmal an, dann ist der Haken weg.", bis: () => !gtHaken() },
+    { el: '#detailBody [data-act="seen"]', h: "Alles auf einmal", p: "Hast du eine Serie ganz gesehen, tippe später hier auf das Auge. Die App bietet dann an, alle Folgen abzuhaken." }]],
   pers: ["Personen finden", "Wer hat worin mitgespielt?", [
     { el: "#tabPeople", h: "Personen", p: "Tippe hier. Noch ein Tipp zeigt deine Sammelkarten, ein dritter die Erfolge.", bis: () => state.view === "people" },
     { el: "#peopleSearch", h: "Name eingeben", p: "Tippe zum Beispiel „Keanu“ ein.", bis: () => state.pquery.length > 2 },
     { el: "#grid .people", h: "Person öffnen", p: "Tippe ein Gesicht an. Dort stehen alle Titel, und du kannst ihr folgen.", bis: () => $("#credDlg").open }]],
   rnd: ["Was schauen wir heute?", "Zufall, Duell und Filmabend", [
     { el: "#btnRandom", h: "Keine Idee?", p: "Tippe auf den Würfel.", bis: () => $("#decideDlg").open },
-    { el: "#decideDlg .dlg", h: "Such dir etwas aus", p: "Oben gibt es einen Zufallstitel, darunter Spiele und Ideen für den Filmabend.", z: 1 }]],
+    { el: "#decideDlg .wmg:nth-child(1)", h: "Für heute Abend", p: "Ein Zufallstitel, ein Duell deiner Merkliste oder ein Film für mehrere Leute.", z: 1 },
+    { el: "#decideDlg .wmg:nth-child(2)", h: "Zum Stöbern", p: "Andere Wege zu neuen Titeln: nach Laune, Farbe, Zeit und mehr.", z: 1 },
+    { el: "#decideDlg .wmg:nth-child(3)", h: "Zum Spielen", p: "Verbindungen zwischen Stars finden oder Karten wischen.", z: 1 }]],
+  navi: ["Zurück und Dein Weg", "Schnell heraus, wenn du tief drin bist", [
+    gtAuf("Erst ein Stück hinein", "Tippe das Bild an."),
+    { el: '#detailBody [data-act="credits"]', h: "Weiter zu den Leuten", p: "Hier stehen alle, die mitspielen. Tippe darauf.", bis: () => $("#credDlg").open, z: 1 },
+    { el: "#credBody [data-pid]", h: "Noch einen Schritt", p: "Tippe eine Person an.", bis: () => String(trailCred || "").startsWith("p:"), z: 1 },
+    { el: "#credDlg .dback", h: "Dein Weg", p: "Ein Tipp auf den Pfeil geht einen Schritt zurück. Halte ihn jetzt gedrückt.", bis: () => !!$("#spur"), z: 1 },
+    { el: "#spur", h: "Hierhin springen", p: "Hier steht dein ganzer Weg. Jedes Bild bringt dich dorthin. Tippe auf „Anfang“, das schließt alles.", bis: () => !topDialog(), z: 1 },
+    { el: "#nav", h: "Noch schneller", p: "Oder tippe neben das Fenster, auf den dunklen Rand. Auch das schließt alles auf einmal. Die Zurück-Geste geht immer nur einen Schritt." }]],
+  ul: ["Nutzerlisten finden", "Listen, die andere angelegt haben", [
+    { vor: () => { if (state.opts.watchFilter === "ul") state.opts.watchFilter = "all"; }, el: '#tabs [data-view="watch"]', h: "Hier landen sie", p: "Gemerkte Listen liegen in der Merkliste. Tippe darauf.", bis: () => state.view === "watch" },
+    { el: '[data-lf="ul"]', h: "Nutzerlisten", p: "Tippe hier. Am Anfang ist noch alles leer.", bis: () => state.opts.watchFilter === "ul", z: 1 },
+    { el: '#tabs [data-view="discover"]', h: "Jetzt eine finden", p: "Listen findest du in jedem Titel. Tippe auf „Entdecken“.", bis: () => state.view === "discover" },
+    gtAuf("Einen Titel öffnen", "Tippe das Bild an."),
+    { el: "#dT-i", h: "Reiter Inhalt", p: "Tippe hier.", bis: () => $("#dT-i")?.getAttribute("aria-selected") === "true", z: 1 },
+    { el: "#dFeat summary", h: "Was kommt darin vor?", p: "Tippe zum Aufklappen.", bis: () => !!$("#dFeat")?.open, z: 1 },
+    { el: "[data-ftlists]", h: "Listen von Nutzern", p: "Tippe darauf, dann sucht die App alle Listen mit diesem Titel.", bis: () => !!$("[data-ftli]") || /Keine Themenliste/.test($("[data-ftlists]")?.textContent || "") },
+    { el: ".ftl", h: "Liste merken", p: "Antippen zeigt die Titel. Lange drücken merkt die Liste mit ★, dann steht sie in der Merkliste unter „Nutzerlisten“.", frei: 1 }]],
   sich: ["Alles sichern", "Damit deine Listen nicht verloren gehen", [
     { el: "#btnSettings", h: "Einstellungen", p: "Deine Listen liegen nur auf diesem Gerät. Tippe auf das Zahnrad.", bis: () => $("#settings").open },
-    { vor: () => openSettings("#secBackup"), el: "#secBackup", h: "Sichern & Laden", p: "Lade hier ab und zu eine Sicherung herunter. Damit ziehst du auch auf ein neues Handy um." }]] };
+    { vor: () => openSettings("#secBackup"), el: "#bkTeil", h: "Sichern", p: () => "In der Sicherung steckt alles: Merkliste, Gesehen, Sterne, Folgen, eigene Listen und Einstellungen." + (gtIphone() ? " Auf dem iPhone besonders wichtig: Safari löscht Daten nach 7 Tagen ohne Besuch. Als App auf dem Home-Bildschirm passiert das nicht." : "") },
+    { el: "label:has(#bkKeys)", h: "Dein Schlüssel", p: "Mit Haken ist auch dein persönlicher API-Schlüssel dabei, mit dem die App Filmdaten holt. Praktisch fürs neue Handy. Wichtig: So eine Datei nie weitergeben, jeder braucht seinen eigenen Schlüssel.", frei: 1 },
+    { vor: () => { GT.sich = store.get("su_lastbackup", 0); }, el: "#bkDownload", h: "Jetzt sichern", p: "Tippe darauf. Die Datei kommt in deinen Download-Ordner.", bis: () => store.get("su_lastbackup", 0) !== GT.sich },
+    { el: "#bkDownload", h: "Gesichert", p: () => `Dein Stand ist gespeichert: ${Object.keys(watch).length} gemerkt, ${Object.keys(seen).length} gesehen. Mach das etwa einmal im Monat und immer, wenn viel dazugekommen ist.` },
+    { el: "label:has(#bkErin)", h: "Soll ich dich erinnern?", p: "Mit Haken meldet sich die App, wenn die letzte Sicherung über 30 Tage her ist.", frei: 1 },
+    { el: "#bkLoadFile", h: "Wieder laden", p: "Auf einem neuen Handy holst du damit alles zurück." }]] };
+const GT_ART = { ges: "movie" }, GT_RAUM = ["rund", "ges", "serie"];   // feste Art beim Start · Themen, die einen Übungstitel benutzen
+// Übungstitel wieder so hinstellen, wie er vorher war (auch nach einem Abbruch)
+function gtRaum() {
+  const u = GT.ueb; GT.ueb = null; if (!u) return; const k = u.k, neu = { s: !u.s && seen[k], w: !u.w && watch[k], p: !u.p && progress[k] }, di = diary.filter(x => x.k === k && x.t >= u.t);
+  if (!neu.s && !neu.w && !neu.p) { if (!u.s) goneTake(k); if (di.length) { diary = diary.filter(x => !di.includes(x)); store.set("su_diary", diary); } return; }
+  const setz = an => { [[seen, "s"], [watch, "w"], [progress, "p"]].forEach(([o, f]) => { if (neu[f]) { if (an) o[k] = neu[f]; else delete o[k]; } }); diary = diary.filter(x => !di.includes(x)); if (an) diary.push(...di); store.set("su_diary", diary); saveSeen(); saveWatch(); saveProgress(); updateCounts(); loadView(true); };
+  const n = (neu.s || neu.w || neu.p).title || "Der Titel"; setz(false); toastLater(() => toastUndo(`Nur geübt: „${n}“ steht wieder wie vorher`, () => setz(true)));
+}
 function gtLos(id, eig) {   // eig: selbst gebauter Weg [Name, Text, Schritte]
-  gtEnde(); const T = eig || GT_TH[id]; if (!T) return; gtStart0(); if (state.type !== "all") { state.type = "all"; stPut("su_type", "all"); renderNav(); loadView(true); } if (id === "land" && landV()) { state.opts.land = undefined; numApply(); }
+  gtEnde(); const T = eig || GT_TH[id]; if (!T) return; gtStart0();
+  if (!eig) { if (!GTS.alt) { GTS.alt = { v: fmkJetzt(), an: store.get("su_fmkan", null) }; gtSpeich(); } const o = fmkJetzt().o; filterSetz({ type: GT_ART[id] || "all", gsel: {}, psel: {}, o: { ...FMK_O, seenMode: o.seenMode, showAll: o.showAll } }, null); }   // ohne Filter üben, danach kommen die eigenen zurück
+  GT.ueb = null;
   const e = document.createElement("div"); e.className = "gtp"; e.innerHTML = "<i></i><i></i><i></i><i></i><div class=\"gtr\"></div><div class=\"gtb\" role=\"dialog\" aria-label=\"Anleitung\"></div>"; if (toastTop) e.popover = "manual";
   Object.assign(GT, { th: T, id, i: -1, el: e }); $("#btnKomp").hidden = false; e.addEventListener("click", gtKlick); ["pointerdown", "pointerup", "touchstart", "touchmove"].forEach(n => e.addEventListener(n, x => x.stopPropagation(), { passive: true })); gtHalt(e);
   gtWeiter(); GT.t = setInterval(gtTick, 140);
 }
 function gtEnde(fertig) {
-  if (!GT.th) return; clearInterval(GT.t); try { GT.el.hidePopover?.(); } catch {} GT.el.remove(); const id = GT.id; GT.th = null; kompMal(); if (id === "rund" && state.type !== "all") { state.type = "all"; stPut("su_type", "all"); renderNav(); loadView(true); }
+  if (!GT.th) return; clearInterval(GT.t); try { GT.el.hidePopover?.(); } catch {} GT.el.remove(); const id = GT.id; GT.th = null; kompMal();
+  gtFilter(); if (GT_RAUM.includes(id)) gtRaum();
   if (fertig) { if (GT_TH[id]) { GTS.d[id] = Date.now(); gtSpeich(); } vib("merk"); kompMal(); if ($("#kompDlg").open) kompAuf(); const n = gtFertig(); if (n === Object.keys(GT_TH).length && !GTS.alle) { GTS.alle = 1; gtSpeich(); state.opts.komp = false; saveOpts(); kompMal(); toast("🧭 Alles geschafft! Der Kompass ist jetzt weg. In ⚙ → 👆 Bedienung holst du ihn zurück."); } else if (id !== "rund") toast("✓ Geschafft"); }
   if (GT.nach) { const f = GT.nach; GT.nach = null; setTimeout(f, 500); }
 }
+function gtFilter() { const a = GTS.alt; if (!a) return; delete GTS.alt; gtSpeich(); if ($("#numMenu")) $("#numMenu").hidden = true; const j = fmkJetzt(); if (JSON.stringify([j.type, j.gsel, j.psel, j.o]) !== JSON.stringify([a.v.type, a.v.gsel, a.v.psel, a.v.o])) filterSetz(a.v, a.an); }
 const gtFertig = () => Object.keys(GT_TH).filter(k => GTS.d[k]).length;
 function gtWeiter(n = 1) {
   GT.i += n; const L = GT.th[2], s = L[GT.i]; if (!s) { gtEnde(true); return; } GT.seit = Date.now(); GT.weg = 0; GT.hin = 0; s.vor?.();
   if (s.bis?.()) { gtWeiter(); return; }   // ist schon so
-  GT.el.querySelector(".gtb").innerHTML = `<div class="einp">${L.map((_, i) => `<i${i <= GT.i ? ' class="on"' : ""}></i>`).join("")}</div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p><div class="gtf"><button class="small gth" aria-label="Anleitung beenden"><span>Beenden: gedrückt halten</span></button>${s.bis ? `<b>Jetzt du</b><button class="on" data-gtw hidden>Weiter ›</button>` : `<button class="on" data-gtw>${GT.i === L.length - 1 ? "Fertig" : "Weiter ›"}</button>`}</div>`;
+  GT.el.querySelector(".gtb").innerHTML = `<div class="einp">${L.map((_, i) => `<i${i <= GT.i ? ' class="on"' : ""}></i>`).join("")}</div><h4>${esc(s.h)}</h4><p>${esc(typeof s.p === "function" ? s.p() : s.p)}</p><div class="gtf"><button class="small gth" aria-label="Anleitung beenden"><span>Beenden: gedrückt halten</span></button>${s.bis ? `<b>Jetzt du</b><button class="on" data-gtw hidden>Weiter ›</button>` : `<button class="on" data-gtw>${GT.i === L.length - 1 ? "Fertig" : "Weiter ›"}</button>`}</div>`;
   gtTick();
 }
 function gtKlick(e) {
@@ -22645,23 +22713,24 @@ function gtHalt(e) {
   let t = 0; const aus = () => { clearTimeout(t); e.querySelector(".gth")?.classList.remove("hz"); };
   e.addEventListener("pointerdown", x => { const b = x.target.closest(".gth"); if (!b) return; b.classList.add("hz"); t = setTimeout(() => { vib("merk"); gtEnde(); toast("Beendet. Der 🧭 Kompass oben zeigt dir alles, wann du willst."); }, 900); }); ["pointerup", "pointercancel", "pointerleave"].forEach(n => e.addEventListener(n, aus)); e.addEventListener("contextmenu", x => x.preventDefault());
 }
+addEventListener("pointerdown", () => { GT.druck = Date.now(); }, true); ["pointerup", "pointercancel"].forEach(n => addEventListener(n, () => setTimeout(() => { GT.druck = 0; }, 80), true));   // Finger noch unten: Loslassen träfe sonst schon die nächste Fläche
 function gtTick() {
-  const e = GT.el, s = GT.th?.[2][GT.i]; if (!s) return; if (s.bis?.()) { vib("tipp"); gtWeiter(); return; }
+  const e = GT.el, s = GT.th?.[2][GT.i]; if (!s) return; if (!GT.ueb && $("#detail").open && detailKey) { const k = detailKey; GT.ueb = { k, s: seen[k], w: watch[k], p: progress[k], t: Date.now() }; } if (GT.druck && Date.now() - GT.druck < 4000) return; if (s.bis?.()) { vib("tipp"); gtWeiter(); return; }
   const host = topDialog() || document.body; if (e.parentElement !== host) { try { e.hidePopover?.(); } catch {} host.append(e); } if (toastTop && !e.matches(":popover-open")) { try { e.showPopover(); } catch {} }
-  const z = $$(s.el).find(gtSicht), fremd = z && host !== document.body && !host.contains(z), W = innerWidth, H = innerHeight, R = e.querySelector(".gtr"), B = e.querySelector(".gtb"), I = [...e.querySelectorAll(":scope > i")];
+  const Z = $$(s.el).filter(gtSicht), z = s.f && Z.find(s.f) || Z[0], fremd = z && host !== document.body && !host.contains(z), W = innerWidth, H = innerHeight, R = e.querySelector(".gtr"), B = e.querySelector(".gtb"), I = [...e.querySelectorAll(":scope > i")];
   if (fremd || !z && host !== document.body && host.id !== "detail" && host.id !== "settings" && host.id !== "credDlg") { e.classList.add("weg"); GT.weg = 0; return; } e.classList.remove("weg");   // ein anderes Fenster ist offen: Platz machen, bis es zu ist
   if (!z) { GT.weg ||= Date.now(); if (Date.now() - GT.weg > 2500 && s.z) { GT.i -= s.z + 1; gtWeiter(); return; } if (Date.now() - GT.weg < 700) return; } else GT.weg = 0;
   const w = e.querySelector("[data-gtw]"); if (w?.hidden && (Date.now() - GT.seit > 15000 || !z && Date.now() - GT.weg > 5000)) w.hidden = false;   // nie festhängen
   if (z && !GT.hin) { GT.hin = 1; const q = z.getBoundingClientRect(); if (q.left < 0 || q.right > W + 1 || q.top < 0 || q.bottom > H && q.height < H * .7) z.scrollIntoView({ block: "center", inline: "center", behavior: "instant" }); }
-  R.classList.toggle("ohne", !z); R.classList.toggle("puls", !!z && !!s.bis); const q = z?.getBoundingClientRect(), m = 5, x0 = q ? Math.max(4, q.left - m) : W / 2, y0 = q ? Math.max(4, q.top - m) : H * .4, x1 = q ? Math.min(W - 4, q.right + m) : W / 2, hoch = q && q.height > H * .55, y1 = q ? Math.min(hoch ? H * .6 : H - 4, q.bottom + m) : H * .4;
-  R.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`; const zu = s.bis ? [[0, 0, W, y0], [0, y1, W, H - y1], [0, y0, x0, y1 - y0], [x1, y0, W - x1, y1 - y0]] : [[0, 0, W, H], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
-  I.forEach((n, i) => { const [a, b, c, d] = zu[i]; n.style.cssText = `left:${a}px;top:${b}px;width:${c}px;height:${d}px`; }); const bh = B.offsetHeight; B.style.top = (y1 + 16 + bh < H - 8 ? y1 + 16 : y0 - 16 - bh > 8 ? y0 - 16 - bh : H - bh - 12) + "px";
+  R.classList.toggle("ohne", !z); R.classList.toggle("puls", !!z && !!(s.bis || s.frei)); const q = z?.getBoundingClientRect(), m = 5, x0 = q ? Math.max(4, q.left - m) : W / 2, y0 = q ? Math.max(4, q.top - m) : H * .4, x1 = q ? Math.min(W - 4, q.right + m) : W / 2, bh = B.offsetHeight, hoch = q && q.height > H * .55 && q.top - m - bh < 24, y1 = q ? Math.min(hoch ? H * .6 : H - 4, q.bottom + m) : H * .4;
+  R.style.cssText = `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px`; const zu = s.bis || s.frei ? [[0, 0, W, y0], [0, y1, W, H - y1], [0, y0, x0, y1 - y0], [x1, y0, W - x1, y1 - y0]] : [[0, 0, W, H], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]];
+  I.forEach((n, i) => { const [a, b, c, d] = zu[i]; n.style.cssText = `left:${a}px;top:${b}px;width:${c}px;height:${d}px`; }); B.style.top = (y1 + 16 + bh < H - 8 ? y1 + 16 : y0 - 16 - bh > 8 ? y0 - 16 - bh : H - bh - 12) + "px";
 }
 // Wegweiser: zeigt den Weg zu einem Bereich, statt ihn nur zu öffnen
 const WEGE = () => FADEN.filter(f => HUB[f[0]] && f[0] !== "room"), wegTx = { watch: "Er liegt in der Merkliste.", seen: "Er liegt bei „Gesehen“.", people: "Er liegt bei den Personen." };
 function wegZeig(k) {
   const f = FADEN.find(x => x[0] === k); if (!f || !HUB[k]) return; const n = HUB[k][1], s = [];
-  if (f[1]) s.push({ el: f[1] === "people" ? "#tabPeople" : `#tabs [data-view="${f[1]}"]`, h: `Der Weg: ${n}`, p: "Zuerst hier antippen.", bis: () => state.view === f[1] });
+  if (f[1] && !f[3]) s.push({ el: f[1] === "people" ? "#tabPeople" : `#tabs [data-view="${f[1]}"]`, h: `Der Weg: ${n}`, p: "Zuerst hier antippen.", bis: () => state.view === f[1] });
   s.push({ el: f[2], h: f[3] ? "Der Würfel" : n, p: f[3] ? "Tippe hier." : "Hier ist es. Merk dir die Stelle.", ...(f[3] ? { bis: () => $("#decideDlg").open } : {}) }); if (f[3] && f[3] !== "rnd") s.push({ el: `#decideDlg [data-dec="${f[3]}"]`, h: n, p: "Hier ist es. Merk dir die Stelle.", z: 1 });
   gtLos("weg", [n, "", s]);
 }
@@ -22677,6 +22746,8 @@ function kompAuf() {
     <h3 style="margin-top:18px">Wo finde ich …?</h3><div class="ktw">${WEGE().filter(f => gtSichtbar(f)).map(f => `<button class="small" data-kw="${f[0]}">${hubZi(f[0])} ${esc(HUB[f[0]][1])}</button>`).join("")}</div>
     <div class="btnrow" style="margin-top:16px"><button class="small" data-ki>Alles andere: ⓘ durchsuchen</button><button class="small" data-kx>Kompass ausblenden</button></div>`; if (!$("#kompDlg").open) $("#kompDlg").showModal();
 }
+if (GTS.alt) setTimeout(() => { if (!GT.th) gtFilter(); }, 1500);   // mitten in einer Anleitung geschlossen
+if (GTS.alle && !GTS.v80) { GTS.v80 = 1; delete GTS.alle; if (state.opts.komp === false) { state.opts.komp = true; saveOpts(); } gtSpeich(); setTimeout(kompMal); }   // 4.80: zwei neue Anleitungen, der Kompass kommt einmal zurück
 const gtSichtbar = f => !f[3] || !$(`#decideDlg [data-dec="${f[3]}"]`)?.hidden;
 $("#btnKomp").addEventListener("click", () => { vib("tipp"); GTS.b.kauf = 1; gtSpeich(); kompAuf(); });
 $("#kompDlg").addEventListener("click", e => {

@@ -17,6 +17,8 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 2. **TMDB-Schlüssel holen** (kostenlos, [wozu eigentlich?](#wozu-brauche-ich-einen-schlüssel)):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
+   - Im Formular eintragen: Anwendungsname `Streamingfilter`, Anwendungs-URL `https://graeywolf.github.io/flexibler-streamingfilter/`, Nutzungsart „Website“, Anwendungsübersicht `Private, non-commercial use. I use a personal web app to see which movies and TV shows are available on my streaming services, and to manage my own watchlist and ratings.`
+   - Mit Bild und Knöpfen zum Kopieren: [Dein Schlüssel in 3 Schritten](https://graeywolf.github.io/flexibler-streamingfilter/anleitung.html#schluessel)
    - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Prüfen & übernehmen**.
 3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“, jeder Haken gilt sofort) → **Fertig, los geht’s**.
    Wer noch im Browser ist, bekommt danach den Hinweis „Letzter Schritt: als App installieren“. Wer ein anderes App-Symbol möchte (Dunkel, Gelb, Weiß), wählt es **vor dem Installieren** unter ⚙ → „🎨 Farbe & App-Symbol“.
@@ -194,6 +196,8 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ↩ | In ⚙ oben rechts: letzte Änderung zurücknehmen (bis zu 50). Lange drücken, 🕘 Verlauf oder „:last“ in der Suche zeigt die letzten 10 |
 | ↺ | Ganz unten in ⚙: alles auf Standard. Listen, Dienste und Schlüssel bleiben |
 | 🎚 | Umfang der App: Einfach, Beschriftet, Alles oder Eigene (⚙ ganz oben) |
+| ← lange drücken | „Dein Weg“: alle Fenster, durch die du gekommen bist. Antippen springt dorthin, „Anfang“ schließt alles. Schneller: neben das Fenster tippen |
+| ✕ im Filter | Nimmt nur Land, Jahr oder Laufzeit weg. „Alle Filter zurücksetzen 🗑“ räumt alles ab |
 | 🧭 Kompass | Oben neben ⓘ: Anleitungen zum Mitmachen und der Weg zu jedem Bereich. Ausblenden im Fenster ganz unten, zurück über ⚙ → 👆 Bedienung |
 | ↔ Reiter oben | Gedrückt halten und ziehen: eigene Reihenfolge. Zurück über ⚙ → 👆 Bedienung |
 | 💬 Tipps am Anfang | Sprechblasen und Wisch-Pfeile bis zehn Titel, abschaltbar unter ⚙ → 👆 Bedienung |

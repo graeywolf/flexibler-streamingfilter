@@ -26,7 +26,7 @@ const { start, check, finish, OUT } = require('./lib');
   await zu();
 
   // Nutzerlisten
-  check('ohne gemerkte Liste kein Knopf', await ev(() => { state.view = 'watch'; renderNav(); return !document.querySelector('[data-lf="ul"]'); }));
+  check('Nutzerlisten-Knopf auch ohne gemerkte Liste', await ev(() => { state.view = 'watch'; renderNav(); return !!document.querySelector('[data-lf="ul"]'); }));
   await ev(() => openDetail('movie', 278)); await warte(() => detailKey === 'movie:278' && $('#dFeat')); await ev(() => { dTabAuf($('#dFeat')); $('#dFeat').open = true; }); await warte(() => $('[data-ftlists]')); await w(500); await ev(() => $('[data-ftlists]').click());
   check('Listen da', await warte(() => document.querySelectorAll('[data-ftli]').length > 1)); await w(500);
   check('Kopf klappt zu und wieder auf', await ev(() => { const k = () => $('[data-ftlists]'), r = [k().getAttribute('aria-expanded')]; k().click(); r.push(k().getAttribute('aria-expanded'), $$('[data-ftli]').length); k().click(); r.push(k().getAttribute('aria-expanded')); return r.join(); }) === 'true,false,0,true');

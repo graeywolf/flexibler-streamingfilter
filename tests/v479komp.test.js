@@ -5,25 +5,46 @@ const { start, check, finish, OUT } = require('./lib');
   const ev = (f, a) => p.evaluate(f, a), w = t => p.waitForTimeout(t), bis = (f, a, t = 20000) => p.waitForFunction(f, a, { timeout: t }).then(() => true, () => false);
   await ev(() => openDialogs().forEach(d => d.close())); await bis(() => document.querySelector('#grid .card'));
   check('Kompass ist da, noch leer', await ev(() => gtSicht($('#btnKomp')) && gtFertig() === 0));
-  await p.click('#btnKomp'); await w(400); const themen = await ev(() => [...document.querySelectorAll('[data-kt]')].map(b => b.dataset.kt)); check('neun Themen und die Wege', themen.length === 9 && await ev(() => document.querySelectorAll('[data-kw]').length > 12)); await p.screenshot({ path: OUT + '/komp-liste.png' }); await ev(() => $('#kompDlg').close());
+  await p.click('#btnKomp'); await w(400); const themen = await ev(() => [...document.querySelectorAll('[data-kt]')].map(b => b.dataset.kt)); check('elf Themen und die Wege', themen.length === 11 && await ev(() => document.querySelectorAll('[data-kw]').length > 12)); await p.screenshot({ path: OUT + '/komp-liste.png' }); await ev(() => $('#kompDlg').close());
 
   // jede Stelle echt antippen: Liegt etwas davor, scheitert der Klick
-  const TUN = { '#grid .card': '#grid .card .poster', '#typeSeg': '#typeSeg [data-type="tv"]', '#dMyRate': '#dMyRate .stars span:nth-child(4)', '#grid .people': '#grid .people [data-pid]' };
+  const TUN = { '#grid .card': '#grid .card .poster', '#typeSeg': '#typeSeg [data-type="tv"]', '#dMyRate': '#dMyRate .stars span:nth-child(4)', '#grid .people': '#grid .people [data-pid]', '#spur': '#spur [data-sj="-1"]' };
   const schritt = async () => {
     const s = await ev(() => { const s = GT.th?.[2][GT.i]; return s && { i: GT.i, id: GT.id, el: s.el, bis: !!s.bis, z: [...document.querySelectorAll(s.el)].some(gtSicht), weg: GT.el.classList.contains('weg') }; }); if (!s) return false;
     if (s.weg) { await ev(() => { const d = topDialog(); (d.querySelector('[data-dclose], button.on, button'))?.click(); }); await w(500); return true; }
     if (!s.z) { await w(500); return true; } await w(450);
     if (!s.bis) await p.click('[data-gtw]', { timeout: 4000 });
     else if (s.el === '#searchBox') await p.fill('#search', 'matrix'); else if (s.el === '#peopleSearch') await p.fill('#peopleSearch', 'keanu'); else if (s.el.includes('data-nml')) await p.selectOption('#numMenu [data-nml]', 'GB');
+    else if (s.el === '#credDlg .dback') { await bis(() => !/Lade …/.test($('#credBody').textContent), null, 9000); await w(300); const b = await p.locator(s.el).boundingBox(); await p.mouse.move(b.x + 15, b.y + 15); await p.mouse.down(); await w(700); await p.mouse.up(); }
     else await p.click((TUN[s.el] || s.el) + ' >> visible=true >> nth=0', { timeout: 5000 });
     await bis(i => !GT.th || GT.i !== i, s.i, 6000); return true;
   };
+  const stand = () => ev(() => JSON.stringify([state.type, state.gsel, state.opts.land || '', Object.keys(watch).sort(), Object.keys(seen).sort(), Object.keys(progress).sort(), diary.length]));
+  await ev(() => { state.type = 'tv'; state.gsel = { anime: 2 }; store.set('su_gsel', state.gsel); state.opts.land = 'JP'; saveOpts(); renderNav(); loadView(true); }); await w(800);
   for (const t of themen) {
+    await ev(() => { state.pcards = false; state.proom = true; }); const vor = await stand();   // zuletzt bei den Erfolgen gewesen
     await ev(t => gtLos(t), t); let n = 0, f = ''; try { while (n++ < 40 && await schritt()); } catch (e) { f = e.message.split('\n')[0] + ' bei ' + await ev(() => GT.th?.[2][GT.i]?.el); }
-    check(`Anleitung „${t}“ bis zum Ende`, !f && await ev(t => !GT.th && !!GTS.d[t], t), f || String(n)); if (f) await p.screenshot({ path: OUT + `/komp-fehler-${t}.png` }); await ev(() => { gtEnde(); openDialogs().forEach(d => d.close()); if (state.opts.land) { state.opts.land = undefined; numApply(); } hideToast(); }); await w(700);
+    check(`Anleitung „${t}“ bis zum Ende`, !f && await ev(t => !GT.th && !!GTS.d[t], t), f || String(n)); if (f) await p.screenshot({ path: OUT + `/komp-fehler-${t}.png` }); await ev(() => { gtEnde(); openDialogs().forEach(d => d.close()); hideToast(); }); await w(700);
+    const nach = await stand(); check(`„${t}“: danach alles wie vorher, auch die Filter`, nach === vor, vor + ' → ' + nach);
   }
-  check('alles geschafft: Kompass ist weg', await ev(() => gtFertig() === 9 && $('#btnKomp').hidden && state.opts.komp === false));
+  check('alles geschafft: Kompass ist weg', await ev(() => gtFertig() === 11 && $('#btnKomp').hidden && state.opts.komp === false));
   await ev(() => { $('#optKomp').click(); }); await w(400); check('in ⚙ wieder einschaltbar', await ev(() => gtSicht($('#btnKomp'))));
+
+  // mittendrin abgebrochen: Übungstitel ist wieder weg, mit ↶ bleibt er
+  await ev(() => { hideToast(); gtLos('rund'); }); for (let i = 0; i < 5; i++) await schritt(); const mitte = await ev(() => Object.keys(watch).length); await ev(() => { gtEnde(); openDialogs().forEach(d => d.close()); }); await bis(() => toastDa() && /Nur geübt/.test($('#toast').textContent)); const weg = await ev(() => Object.keys(watch).length); await ev(() => $('#toast').click()); await w(300); check('Übung abgebrochen: Titel wieder weg, ↶ behält ihn', mitte > weg && await ev(() => Object.keys(watch).length) === mitte, mitte + '/' + weg); await ev(() => { for (const k in watch) if (Date.now() - watch[k].added < 6e4) delete watch[k]; saveWatch(); hideToast(); filterWeg(); hideToast(); }); await w(500);
+
+  // Filterfenster: ✕ einzeln, 🗑 alles
+  await ev(() => { state.opts.land = 'GB'; state.opts.yearN = 0; saveOpts(); renderNav(); numMenu(); }); await p.click('[data-nmv="year:2010"]'); await p.click('[data-nmv="rt:45"]'); await w(200); check('✕ an Land, Jahr und Laufzeit', await ev(() => [...document.querySelectorAll('[data-nmx]')].map(b => b.dataset.nmx).join() === 'land,year,rt')); await p.screenshot({ path: OUT + '/komp-filter.png' });
+  await p.click('[data-nmx="year"]'); check('✕ nimmt nur das Jahr weg', await ev(() => landV() === 'GB' && numActive() && !document.querySelector('[data-nmx="year"]') && !!document.querySelector('[data-nmx="rt"]'))); await p.click('[data-nmr]'); await w(300); check('Alle Filter zurücksetzen', await ev(() => !numActive() && !landV() && !document.querySelector('[data-nmx]'))); await ev(() => { $('#numMenu').hidden = true; hideToast(); });
+
+  // Merkliste: Kalender gleich nach „Alle“, Nutzerlisten auch ohne Liste
+  await ev(() => { state.view = 'watch'; state.opts.watchFilter = 'all'; renderNav(); loadView(true); }); check('Reihenfolge in der Merkliste', await ev(() => [...document.querySelectorAll('#listChips [data-lf]')].slice(0, 4).map(b => b.dataset.lf).join() === '__qa,all,__cal,ul')); await p.click('[data-lf="ul"]'); await w(400); check('leer: Knopf zeigt, wo es Listen gibt', await ev(() => !!document.querySelector('[data-leer="ulweg"]'))); await p.screenshot({ path: OUT + '/komp-ul.png' }); await p.click('[data-leer="ulweg"]'); await w(300); check('und startet die Anleitung', await ev(() => GT.id === 'ul')); await ev(() => { gtEnde(); state.opts.watchFilter = 'all'; saveOpts(); });
+
+  // Sichern: Hinweis zum Schlüssel, Erinnerung an zwei Stellen gleich
+  await ev(() => openSettings('#secBackup')); await w(600); await ev(() => { $('#bkKeys').click(); $('#bkErin').click(); }); check('Schlüssel-Hinweis, Erinnerung gleich in 🔔', await ev(() => !$('#bkKeyT').hidden && $('#bkErin').checked === $('#nBackup').checked && state.opts.notify.backup === $('#bkErin').checked)); await p.screenshot({ path: OUT + '/komp-sich.png' }); await ev(() => { $('#bkKeys').click(); $('#bkErin').click(); $('#settings').close(); }); await w(300);
+
+  // Würfel-Menü: jeder Kasten ganz im Rahmen
+  await ev(() => gtLos('rnd')); await w(500); await p.click('#btnRandom'); const ganz = []; for (let i = 0; i < 3; i++) { await w(1000); ganz.push(await ev(() => { const a = GT.el.querySelector('.gtr').getBoundingClientRect(), b = [...document.querySelectorAll(GT.th[2][GT.i].el)][0].getBoundingClientRect(), t = GT.el.querySelector('.gtb').getBoundingClientRect(); return a.top <= b.top + 1 && a.bottom >= Math.min(b.bottom, innerHeight - 5) - 1 && (t.bottom <= a.top + 1 || t.top >= a.bottom - 1); })); await p.click('[data-gtw]'); } check('Würfel-Menü: jeder Bereich ganz im Rahmen', ganz.length === 3 && ganz.every(Boolean), ganz.join()); await ev(() => { openDialogs().forEach(d => d.close()); hideToast(); }); await w(500);
 
   // Beenden nur durch Halten, daneben tippen tut nichts
   await ev(() => gtLos('land')); await w(700); await p.mouse.click(200, 700); await w(300); check('daneben tippen öffnet nichts', await ev(() => !!GT.th && !topDialog()));
@@ -31,6 +52,7 @@ const { start, check, finish, OUT } = require('./lib');
 
   // Wege: alle Stellen gibt es wirklich
   const wege = await ev(() => WEGE().filter(gtSichtbar).map(f => f[0])), aus = [];
+  check('Würfel-Wege beginnen beim Würfel', await ev(() => { const l = WEGE().filter(f => f[3] && gtSichtbar(f)); return l.length > 5 && l.every(f => { wegZeig(f[0]); const ok = GT.th[2][0].el === '#btnRandom' && GT.th[2].length < 3; gtEnde(); return ok; }); }));
   for (const k of wege) { await ev(k => wegZeig(k), k); let n = 0; try { while (n++ < 25 && await schritt()); } catch (e) { aus.push(k + ': ' + e.message.split('\n')[0]); } if (await ev(() => !!GT.th)) { aus.push(k + ' ' + await ev(() => [GT.i, GT.el.className, topDialog()?.id, state.view, document.querySelectorAll('#decideDlg [data-dec="duel"]').length, $('#toast').textContent].join())); await p.screenshot({ path: OUT + '/komp-duel.png' }); } await ev(() => { gtEnde(); openDialogs().forEach(d => d.close()); }); await w(200); }
   check(`alle ${wege.length} Wege führen ans Ziel`, wege.length > 12 && !aus.length, aus.join(' | '));
 
