@@ -21,7 +21,7 @@ const BASE = process.env.BASE || 'http://localhost:8769/';
   await ev(() => { $('#detail').close(); for (const i of [603, 13, 27205]) watch['movie:' + i] = { type: 'movie', id: i, title: 'T' + i, added: Date.now() }; openDetail('movie', 550); }); await p.waitForFunction(() => detailKey === 'movie:550' && $('#detailBody .dacts [data-act="watch"]'), null, { timeout: 20000 });
   await ev(() => $('#detail').close()); await w(500);
   await ev(() => openHelp()); await ev(() => { [...document.querySelectorAll('#helpBody .helpsec')][1].open = true; }); await w(600); await shot('hilfe'); check('ⓘ: Reiter erklärt, Weg zur Anleitung', await ev(() => /Trends · +Kino/.test($('#helpBody .symtab').textContent) && !!$('#eaAnl')));
-  await p.click('#eaAnl'); await p.waitForURL(/anleitung\.html/, { timeout: 8000 }); check('Anleitung geht auf', true); await p.context().close();
+  await p.click('#eaAnl'); await p.waitForFunction(() => document.querySelector('#kompDlg').open, null, { timeout: 8000 }); check('ⓘ führt in den Kompass', await ev(() => document.querySelectorAll('#kompBody [data-km]').length === 5)); await p.context().close();
   p = await neu({ userAgent: devices['iPhone 13'].userAgent }); await p.goto(BASE); await p.waitForSelector('#welcomeGo'); await w(600); await shot('iphone');
   check('iPhone: erst auf den Home-Bildschirm, Knöpfe sichtbar', await ev(() => /Home-Bildschirm/.test($('#helpBody .eaios').textContent)) && await ev(() => { $('#welcomeGo').scrollIntoView({ block: 'nearest' }); return true; }) && await drin('#welcomeGo'));
   await b.close(); finish(errors);

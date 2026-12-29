@@ -17,6 +17,9 @@ Er ist eine einzige HTML-Datei: herunterladen, im Browser öffnen, fertig. Merkl
 2. **TMDB-Schlüssel holen** (kostenlos, [wozu eigentlich?](#wozu-brauche-ich-einen-schlüssel)):
    - Konto auf [themoviedb.org](https://www.themoviedb.org/signup) anlegen und die E-Mail bestätigen.
    - Einstellungen → [API](https://www.themoviedb.org/settings/api) → Schlüssel beantragen und „persönlich“ wählen.
+   - Im Formular eintragen: Anwendungsname `Flexibler Streamingfilter`, Anwendungs-URL `http://localhost`, Nutzungsart „Website“, Anwendungsübersicht `Private Übersicht, welche Filme und Serien auf meinen Streamingdiensten laufen`. Name, Adresse, Postleitzahl und Telefonnummer fragt TMDB auch ab.
+   - In der installierten App kopiert ein Tipp auf die TMDB-Knöpfe den Link. Füge ihn in deinem Browser ein, die App bleibt dabei offen.
+   - Mit Bild und Knöpfen zum Kopieren: [Dein Schlüssel in 3 Schritten](https://graeywolf.github.io/flexibler-streamingfilter/anleitung.html#schluessel)
    - Den „API-Schlüssel“ kopieren und in der App unter ⚙ → „🔑 TMDB-Schlüssel“ einfügen → **Prüfen & übernehmen**.
 3. **Deine Dienste anhaken** (⚙ → „📺 Meine Dienste“, jeder Haken gilt sofort) → **Fertig, los geht’s**.
    Wer noch im Browser ist, bekommt danach den Hinweis „Letzter Schritt: als App installieren“. Wer ein anderes App-Symbol möchte (Dunkel, Gelb, Weiß), wählt es **vor dem Installieren** unter ⚙ → „🎨 Farbe & App-Symbol“.
@@ -194,7 +197,9 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | ↩ | In ⚙ oben rechts: letzte Änderung zurücknehmen (bis zu 50). Lange drücken, 🕘 Verlauf oder „:last“ in der Suche zeigt die letzten 10 |
 | ↺ | Ganz unten in ⚙: alles auf Standard. Listen, Dienste und Schlüssel bleiben |
 | 🎚 | Umfang der App: Einfach, Beschriftet, Alles oder Eigene (⚙ ganz oben) |
-| 🧭 Kompass | Oben neben ⓘ: Anleitungen zum Mitmachen und der Weg zu jedem Bereich. Ausblenden im Fenster ganz unten, zurück über ⚙ → 👆 Bedienung |
+| ← lange drücken | „Dein Weg“: alle Fenster, durch die du gekommen bist. Antippen springt dorthin, „Anfang“ schließt alles. Schneller: neben das Fenster tippen |
+| ✕ im Filter | Nimmt nur Land, Jahr oder Laufzeit weg. „Alle Filter zurücksetzen 🗑“ räumt alles ab |
+| 🧭 Kompass | Oben neben ⓘ: kurze Anleitungen, „Was hast du vor?“ zum Mitmachen mit Beispieldaten (Kind, heute Abend, Serien, Abo, andere App) und der Weg zu jedem Bereich. Kommt eine Anleitung dazu, leuchtet er wieder und sie trägt „neu“. Hast du alles gemacht, bleibt er da, leuchtet aber nicht mehr. Ausblenden nur über ⚙ → 👆 Bedienung |
 | ↔ Reiter oben | Gedrückt halten und ziehen: eigene Reihenfolge. Zurück über ⚙ → 👆 Bedienung |
 | 💬 Tipps am Anfang | Sprechblasen und Wisch-Pfeile bis zehn Titel, abschaltbar unter ⚙ → 👆 Bedienung |
 | 🃏 | Im Personen-Fenster: alle deine Karten dieser Person |

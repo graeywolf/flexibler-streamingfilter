@@ -27,6 +27,9 @@
   .ueb { margin: 0 0 14px; padding: 12px; border-radius: 14px; background: var(--bg); } .ueb small { display: block; color: var(--leise); margin-bottom: 4px; } .ueb button { width: 100%; margin-bottom: 10px; text-align: left; font-family: ui-monospace, monospace; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ueb button:last-child { margin: 0; } .ueb .puls { border-color: var(--akzent); box-shadow: 0 0 0 3px #4fb0ff44; } .ueb .ok { border-color: var(--gut); }
   .gw { display: flex; gap: 6px; margin: 0 0 14px; } .gw button { flex: 1; padding: 8px 4px; } .ins { margin: 0 0 12px; padding-left: 24px; } .ins li { margin-bottom: 18px; } .ins img { display: block; width: 100%; max-width: 420px; height: auto; margin-top: 10px; border-radius: 14px; } .ins .gross { margin: 10px 0 0; } #nB .kl { color: var(--leise); font-size: 14px; margin: 8px 0 0; } #nB [data-gt] > .kl { margin: 0 0 12px; } .nz svg { flex: none; }
   .nz { display: flex; align-items: center; gap: 12px; max-width: 420px; margin-top: 10px; padding: 14px; border-radius: 14px; background: #2a2d36; } .nz span { flex: 1; min-width: 0; padding: 9px 14px; border-radius: 12px; background: var(--bg); color: var(--leise); } .nz .hier3 { color: var(--text); outline: 4px solid #ffd34d; outline-offset: 2px; } .nz i { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font: 700 26px/1 system-ui; } .nz.li { flex-direction: column; align-items: stretch; } .nz.li span { display: flex; justify-content: space-between; align-items: center; } .nz em { width: 42px; height: 24px; border-radius: 12px; background: radial-gradient(circle at 30px 12px, #fff 9px, #0000 10px) var(--gut); }
+  .extb { margin: 0 0 14px; padding: 12px 14px; border: 1px solid var(--akzent); border-radius: 12px; font-size: 14px; } .extb code { display: block; margin: 6px 0; overflow-wrap: anywhere; user-select: all; -webkit-user-select: all; } .extb ol { margin: 6px 0; padding-left: 20px; } #nB .extb p { margin: 6px 0 8px; } .extb a, #heim { color: var(--akzent); } #heim { display: none; margin-bottom: 14px; } @media (display-mode: standalone) { body.nurkey #heim { display: inline-block; } }
+  .fo { margin: 0 0 14px; padding: 14px; border-radius: 14px; background: #f4f6fa; color: #1d2330; } .fo > p { margin: 0 0 10px; color: #566076; font-size: 13px; } .foz { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-items: center; margin-bottom: 12px; } .foz:last-child { margin: 0; } .foz small { grid-column: 1 / -1; font-size: 14px; } .foz span { padding: 9px 11px; border: 1px solid #b9c1d0; border-radius: 7px; background: #fff; font-size: 14px; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; } .foz button { background: #0b6fc2; border-color: #0b6fc2; color: #fff; font-size: 14px; padding: 6px 13px; } .foz em { color: #566076; font-size: 13px; font-style: normal; }
+  body.nurkey #start > :not(h1):not(#neu):not(#heim), body.nurkey #neu summary { display: none; } body.nurkey #neu { padding-top: 16px; }
   h2 { font-size: 18px; margin: 30px 0 10px; }
   #suche { width: 100%; min-height: 48px; border-radius: 14px; border: 1px solid var(--linie); background: var(--flaeche); padding: 0 16px; }
   #treffer { margin-top: 8px; }
@@ -46,6 +49,7 @@
 </head>
 <body>
 <main id="start">
+  <a id="heim" href="./">← Zurück zur App</a>
   <h1>Was möchtest du machen?</h1>
   <p>Such dir etwas aus. Du bedienst dabei die echte App mit Beispieldaten. Deine eigenen Daten bleiben unberührt.</p>
   <details id="neu"><summary><span>🔑</span><b>Ich fange gerade an</b><small>Aufs Handy legen, Schlüssel holen, Dienste anhaken</small></summary>
@@ -131,13 +135,14 @@ const NEU = [
   ["Wozu brauche ich einen Schlüssel?", `<div class="weg"><span><b>📱</b>App fragt</span><i>🔑 →</i><span><b>🎬</b>TMDB prüft</span><i>→</i><span><b>🍿</b>Filme kommen</span></div><p>Die App selbst enthält keine Filme. Titel, Bilder und wo etwas läuft, holt sie jedes Mal frisch bei der Film-Datenbank TMDB.</p><p>Dabei zeigt sie deinen Schlüssel vor, wie einen <b>Bibliotheksausweis</b>. Ohne ihn gibt TMDB nichts heraus.</p>`],
   ["Warum bekomme ich keinen fertigen?", `<p>TMDB gibt jeden Schlüssel an <b>eine Person</b>, man darf ihn nicht weiterreichen. Hinter der App steht auch keine Firma mit eigenem Server: Ein gemeinsamer Schlüssel wäre für alle sichtbar und könnte jederzeit gesperrt werden. Dann ginge die App bei niemandem mehr.</p><p>Deshalb holt sich jeder einmal seinen eigenen. Er kostet nichts, bleibt in deinem Browser und geht nur an TMDB.</p>`],
   ["Konto bei TMDB anlegen", `<p>Name, Passwort, E-Mail. TMDB schickt dir eine Mail, dort den Link antippen. Danach kommst du hierher zurück.</p><a class="gross" href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">TMDB-Konto anlegen ↗</a>`],
-  ["Schlüssel beantragen", `<p>Eingeloggt diese Seite öffnen und den Zweck <b>„persönlich“</b> wählen. Fragt TMDB nach der App, reicht „Mein Streamingfilter, nur für mich“.</p><a class="gross" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Schlüssel beantragen ↗</a><p>Klemmt die Seite am Handy: im Browser-Menü „Desktopwebsite“ einschalten oder kurz an den Computer gehen.</p>`],
+  ["Schlüssel beantragen", `<p>Eingeloggt diese Seite öffnen und den Zweck <b>„persönlich“</b> wählen. Dann kommt ein Formular.</p><a class="gross" href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Schlüssel beantragen ↗</a><div class="fo"><p>So sieht das Formular aus (nachgezeichnet). Kopiere jedes Feld und füge es bei TMDB ein.</p><div class="foz"><small>Anwendungsname</small><span>Flexibler Streamingfilter</span><button type="button" class="small" data-kop aria-label="Anwendungsname kopieren">Kopieren</button></div><div class="foz"><small>Anwendungs-URL</small><span>http://localhost</span><button type="button" class="small" data-kop aria-label="Anwendungs-URL kopieren">Kopieren</button></div><div class="foz"><small>Nutzungsart</small><span>Website ▾</span><em>auswählen</em></div><div class="foz"><small>Anwendungsübersicht</small><span>Private Übersicht, welche Filme und Serien auf meinen Streamingdiensten laufen</span><button type="button" class="small" data-kop aria-label="Anwendungsübersicht kopieren">Kopieren</button></div></div><p>„localhost“ heißt: Die App läuft nur für dich, eine eigene Webseite brauchst du nicht.</p><p>TMDB fragt auch nach <b>Name, Adresse, Postleitzahl und Telefonnummer</b>. Die trägst du selbst ein.</p><p>Klemmt die Seite am Handy: im Browser-Menü „Desktopwebsite“ einschalten oder kurz an den Computer gehen.</p>`],
   ["Kopieren und einfügen", `<p>Probier es hier einmal aus, mit einem erfundenen Schlüssel:</p><div class="ueb"><small>So steht es bei TMDB</small><button data-ue="1" class="puls">a1b2c3d4e5f6… antippen zum Kopieren</button><small>So sieht es in der App aus, unter ⚙ → 🔑</small><button data-ue="2">Schlüssel hier einfügen</button><button data-ue="3">Prüfen &amp; übernehmen</button></div><p id="uT">Bei TMDB stehen zwei, ein kurzer und ein sehr langer. Beide gehen.</p>`],
   ["Dienste anhaken", `<p>Hake in der App an, was du hast, zum Beispiel Netflix. Dann ist sie fertig.</p><p>Liegt sie schon auf deinem Handy? Dann öffne sie <b>vom Startbildschirm</b>, nicht hier im Browser.</p><a class="gross" href="./">Am Computer: App hier öffnen</a>`],
 ];
-let nS = 0, uS = 0;
+const KEYM = location.hash === "#schluessel", NVON = KEYM ? 3 : 0, NBIS = KEYM ? 5 : NEU.length - 1;   // aus der App: nur die Schritte zum Schlüssel
+let nS = NVON, uS = 0;
 function neuMal() {
-  $("#nP").innerHTML = NEU.map((_, i) => `<i class="${i < nS ? "da" : i === nS ? "hier" : ""}"></i>`).join(""); $("#nB").innerHTML = `<h3>${NEU[nS][0]}</h3>${NEU[nS][1]}`; $("#nZ").hidden = !nS; $("#nW").hidden = nS === NEU.length - 1; uS = 0; gwMal();
+  $("#nP").innerHTML = NEU.map((_, i) => i < NVON || i > NBIS ? "" : `<i class="${i < nS ? "da" : i === nS ? "hier" : ""}"></i>`).join(""); $("#nB").innerHTML = `<h3>${NEU[nS][0]}</h3>${NEU[nS][1]}`; $("#nZ").hidden = nS === NVON; $("#nW").hidden = nS === NBIS; if (KEYM && nS === NBIS) $("#nB").insertAdjacentHTML("beforeend", "<p><b>Jetzt du:</b> Geh zurück zur App und füge deinen Schlüssel unter ⚙ → 🔑 ein.</p>"); uS = 0; gwMal();
 }
 $("#nW").onclick = () => { nS++; neuMal(); $("#neu").scrollIntoView({ block: "start" }); }; $("#nZ").onclick = () => { nS--; neuMal(); $("#neu").scrollIntoView({ block: "start" }); };
 $("#nB").addEventListener("click", e => {
@@ -145,7 +150,21 @@ $("#nB").addEventListener("click", e => {
   const b = e.target.closest("[data-ue]"); if (!b || +b.dataset.ue !== uS + 1) return; uS++; b.classList.remove("puls"); b.classList.add("ok"); $(`[data-ue="${uS + 1}"]`)?.classList.add("puls");
   if (uS === 1) b.textContent = "✓ kopiert"; if (uS === 2) b.textContent = "a1b2c3d4e5f6…"; if (uS === 3) b.textContent = "✓ Schlüssel passt"; $("#uT").textContent = ["Jetzt in der App ins Feld tippen und einfügen.", "Und bestätigen.", "Genau so geht es mit deinem echten Schlüssel. Den gibst du nur in der App ein, nie woanders."][uS - 1];
 });
-neuMal(); if (location.hash === "#neu") $("#neu").open = true; if (location.hash === "#schluessel") { $("#neu").open = true; nS = 1; neuMal(); }
+neuMal(); if (location.hash === "#neu") $("#neu").open = true; if (KEYM) { $("#neu").open = true; document.body.classList.add("nurkey"); $("h1").textContent = "🔑 Dein Schlüssel in 3 Schritten"; } addEventListener("hashchange", () => location.reload());
+// Als App installiert: Ein Link nach außen legt sich über die App. Deshalb kopieren und im Browser einfügen, die App bleibt offen
+document.addEventListener("click", async e => {
+  const a = e.target.closest('#grpKey a[href^="https:"], #nB a[href^="https:"]'); if (!a || a.dataset.direkt || !(matchMedia("(display-mode: standalone)").matches || navigator.standalone)) return; e.preventDefault();
+  let k = a.nextElementSibling; if (!k?.classList.contains("extb")) { k = document.createElement("div"); k.className = "extb"; a.after(k); }
+  let ok = true; try { await navigator.clipboard.writeText(a.href); } catch { ok = false; }
+  k.innerHTML = `<b>${ok ? "✓ Link kopiert" : "Diesen Link kopieren"}</b><code>${a.href}</code><ol><li>Home-Taste drücken oder nach Hause wischen</li><li>Deinen Browser öffnen</li><li>Link oben in die Adresszeile einfügen</li></ol><p>Die App bleibt offen. Tippe auf ihr Symbol, wenn du hier etwas nachlesen oder kopieren willst.</p><a href="${a.href}" target="_blank" rel="noopener" data-direkt="1">Doch hier öffnen</a>`;
+  k.scrollIntoView({ block: "nearest", behavior: "smooth" });
+});
+document.addEventListener("click", async e => {   // TMDB-Formular: Wert neben dem Knopf kopieren
+  const b = e.target.closest("[data-kop]"); if (!b) return; const s = b.previousElementSibling; let ok = true;
+  try { await navigator.clipboard.writeText(s.textContent); } catch { ok = false; const r = document.createRange(); r.selectNodeContents(s); const w = getSelection(); w.removeAllRanges(); w.addRange(r); }
+  b.textContent = ok ? "✓ Kopiert" : "Markiert"; clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = "Kopieren"; }, 2500);
+});
+const VON_APP = /^#fall\d$/.test(location.hash);   // aus dem Kompass der App: gleich loslegen, danach zurück
 let fall = null, nr = 0, uhr = 0, ring = null;
 $("#faelle").innerHTML = FAELLE.map((f, i) => `<button class="fall" data-f="${i}"><span>${f.ic}</span><b>${esc(f.t)}</b><small>${esc(f.u)}</small></button>`).join("");
 const laden = () => new Promise((ja, nein) => {
@@ -159,7 +178,7 @@ async function los(i) {
 function punkte() { $("#punkte").innerHTML = (fall?.s || []).map((_, i) => `<i class="${i < nr ? "da" : i === nr ? "hier" : ""}"></i>`).join(""); }
 function schritt() {
   const s = fall.s[nr]; punkte(); clearInterval(uhr);
-  if (!s) { ringWeg(); karte("Geschafft", fall.ende); $("#karte").classList.add("fertig"); $("#zeig").hidden = true; $("#weiter").hidden = false; $("#weiter").textContent = "Zur Übersicht"; return; }
+  if (!s) { ringWeg(); karte("Geschafft", fall.ende); $("#karte").classList.add("fertig"); $("#zeig").hidden = true; $("#weiter").hidden = false; $("#weiter").textContent = VON_APP ? "Zurück zur App" : "Zur Übersicht"; return; }
   karte(s.t, s.x); $("#zeig").hidden = !s.ok; $("#weiter").hidden = !!s.ok; $("#weiter").textContent = "Weiter"; if (s.vor) frag(s.vor);
   let hin = 0; const t0 = Date.now(); uhr = setInterval(() => {
     if (s.ok && frag(s.ok)) { clearInterval(uhr); ringWeg(); $("#karte").classList.add("fertig"); setTimeout(() => { nr++; schritt(); }, 900); return; }
@@ -171,11 +190,12 @@ function ringAn(e) {   // der Ring liegt in der App selbst, im obersten Fenster,
   if (ring.parentNode !== o) o.appendChild(ring); const r = e.getBoundingClientRect(), b = Math.min(r.height, W().innerHeight - 20); Object.assign(ring.style, { left: r.left - 5 + "px", top: r.top - 5 + "px", width: r.width + 10 + "px", height: b + 10 + "px" });
 }
 function ringWeg() { ring?.remove(); }
-function ende() { clearInterval(uhr); ringWeg(); app.src = "about:blank"; $("#tour").hidden = true; $("#start").hidden = false; }
+function ende() { clearInterval(uhr); ringWeg(); if (VON_APP) return location.replace("./#kompass"); app.src = "about:blank"; $("#tour").hidden = true; $("#start").hidden = false; }
 document.addEventListener("click", e => { const b = e.target.closest("[data-f]"), g = e.target.closest("[data-gehe]"); if (b) los(+b.dataset.f); if (g) gehe(liste[+g.dataset.gehe]); });
 $("#zu").onclick = ende;
 $("#weiter").onclick = () => { if (!fall?.s?.[nr]) return ende(); nr++; schritt(); };
 $("#zeig").onclick = () => { const s = fall.s[nr]; if (s.tu) frag(s.tu); else W().document.querySelector(s.el)?.click(); };
+if (VON_APP) los(+location.hash.slice(5));
 // Alles andere ist durchsuchbar: Grundlage ist die Übersicht der App selbst, so bleibt die Suche immer aktuell
 let liste = null;
 async function listeLaden() {

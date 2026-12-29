@@ -445,6 +445,22 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 ### In 4.79 (29.12.2026)
 - 🔔 löschen, 🔍 Suche leer, 📱 Tastatur, 🃏 Rückseite (am Gerät bestätigen lassen), 🏙 Plakat, 🌍 woanders, 🧭 Kompass mit Führung B, Startmenü, Stufe „Beschriftet“, Sprechblasen, Wisch-Hinweise, Wegweiser, Land oben im Filter, Reiter verschieben.
 
+### In 4.80 (29.12.2026)
+1. Anleitungen zum Üben: Kategorien grün/rot/aus, Gesehen, Folgen abhaken, Land. Danach stehen Übungstitel und eigene Filter wieder wie vorher.
+2. Neue Anleitungen „Zurück und Dein Weg“ und „Nutzerlisten finden“.
+3. Wege zu Bereichen im Würfel ohne Umweg über Merkliste oder Gesehen.
+4. „Personen finden“ hing, wenn zuletzt Erfolge oder Karten offen waren.
+5. Würfel-Anleitung: drei Schritte, jeder Kasten ganz im Rahmen. Durchscheinende Linie im Menü weg.
+6. Filter: ✕ an Land, Jahr, Laufzeit, „Alle Filter zurücksetzen 🗑“ (mit ↶).
+7. Merkliste: Kalender gleich nach „Alle“, „Nutzerlisten“ immer da, leer mit „Zeig mir, wo“.
+8. Sichern & Laden in drei Teilen, Warnung am Schlüssel, Erinnerung auch dort, Anleitung mit echtem Sichern.
+9. Schlüssel holen: großer Knopf „Zeig mir jeden Schritt“ direkt sichtbar, führt nur zu den drei Schlüssel-Schritten. Formular von TMDB nachgezeichnet, Texte zum Kopieren, dasselbe klein in der App.
+10. Installierte App: TMDB-Links werden kopiert, statt sich über die App zu legen, mit Weg in den Browser. Formularwerte: `http://localhost`, kurzer deutscher Zweck.
+11. Kompass bleibt nach allen Anleitungen da, nur ruhig. Neue Anleitungen lassen ihn wieder leuchten und tragen „neu“. Beim Antippen dreht sich die Nadel.
+12. „Anleitung zum Mitmachen“ aus ⓘ liegt jetzt im Kompass unter „Was hast du vor?“ und führt danach zurück.
+13. ⓘ: Versionsnummer bei „Was ist neu“ in Akzentfarbe.
+14. „Kompass ausblenden“ aus dem Kompass entfernt, geht nur noch in ⚙ → 👆 Bedienung.
+
 ### Für den nächsten Beta-Lauf
 - **Geräte-Prüfung:** etwa zehn Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy) mal acht Ansichten, mit und ohne Tastatur, quer, große Schrift. Zusätzlich die Safari-Grundlage (WebKit) probieren.
 - **Nach 4.79:** README-Bilder, `anleitung.html` und Video-Szenen zeigen noch die alte Kopf- und Filterzeile.
