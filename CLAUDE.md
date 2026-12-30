@@ -146,6 +146,7 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - Gegen das Wochenlimit hilft der Wecker nicht.
 
 ## Bekannte Stolperfallen
+- **TMDB-Bilder auslesen (Canvas):** TMDB schickt die Leseerlaubnis nur auf Nachfrage und ohne `Vary`. Liegt das angezeigte Bild schon im Zwischenspeicher, scheitert `crossOrigin` bei derselben Adresse. Darum eine andere Größe oder `?ft` anhängen. **Tests mit `route()` haben keinen Zwischenspeicher** und zeigen den Fehler nicht, dort nachstellen (`v483ft`).
 - Programmgesteuertes Schließen vieler Fenster in Tests kann den Verlauf bis `about:blank` zurückspringen lassen → zwischen Testteilen neu laden (`fresh()` in `tests/lib.js`).
 - Beim Start erscheint ggf. „Neu in Version“ – in Tests offene Fenster schließen.
 - Wird ein Git-Befehl einmalig von einer automatischen Prüfung abgelehnt, denselben Befehl einmal wiederholen.

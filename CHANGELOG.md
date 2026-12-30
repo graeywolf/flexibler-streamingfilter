@@ -6,6 +6,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ---
 
 ## v4.83 – Farbtropfen und Radio
+- **🎨 Farbfeld statt drei Regler:** In der Malecke unter „Eigene“ mit dem Finger über die Fläche ziehen (rechts kräftiger, oben heller), darunter nur noch der Farbton.
+- **⬅ Pfeil zur Leseecke:** Im Zimmer steht jetzt auch links ein Pfeil, am Bücherregal.
 - **💧 Farbtropfen:** Im Atelier auf den beklecksten Hocker oder die Farbdosen tippen, dann schwebt ein Tropfen über der ganzen App. Antippen, Finger auf ein Plakat legen, loslassen: Die Farbe ist gemerkt, mit Farbcode und Herkunft („aus Dune“). Eine Lupe zeigt die Bildpunkte unter dem Finger. Ziehen verschiebt ihn, lange drücken räumt ihn weg.
 - **🎨 Gesammelte Farben in der Malecke:** eigener Reiter mit Tropfen-Zeichen, Farbcode kopieren, einzelne Farben entfernen (mit ↶), höchstens 60. Sie sind in der Sicherung enthalten.
 - **📻 Radio auf der Fensterbank** (im Inventar einschalten): laufende Aktionen, Zurücksetzungen des letzten halben Jahres als Bild und neue Modelle bei Claude, ChatGPT, Gemini, Grok und Meta. Daten von claude-resets.com (CC BY 4.0), abgefragt höchstens alle drei Stunden und nur, wenn die App offen ist. Leuchtet die Senderskala, gibt es etwas Neues.

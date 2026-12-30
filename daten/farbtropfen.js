@@ -7,8 +7,9 @@
   const hex = d => "#" + [d[0], d[1], d[2]].map(v => v.toString(16).padStart(2, "0")).join("");
 
   // ---------- Stelle nachmalen ----------
-  function bild(u, eigen) {   // Bilder von TMDB brauchen eine zweite, lesbare Fassung. Gleich nach dem Laden wird neu gemalt
-    let e = B.get(u); if (!e) { if (B.size > 60) B.delete(B.keys().next().value); e = { ok: 0 }; const i = e.i = new Image(); if (!eigen) i.crossOrigin = "anonymous"; e.p = new Promise(r => { i.onload = () => { e.ok = 1; r(); neu(); }; i.onerror = () => { e.ok = -1; r(); }; }); i.src = u; B.set(u, e); } return e;
+  // Bilder von TMDB brauchen eine zweite, lesbare Fassung, mit Zusatz in der Adresse: TMDB schickt die Leseerlaubnis nur auf Nachfrage, im Zwischenspeicher liegt das angezeigte Bild schon ohne. Gleich nach dem Laden wird neu gemalt
+  function bild(u, eigen) {
+    let e = B.get(u); if (!e) { if (B.size > 60) B.delete(B.keys().next().value); e = { ok: 0 }; const i = e.i = new Image(); if (!eigen) i.crossOrigin = "anonymous"; e.p = new Promise(r => { i.onload = () => { e.ok = 1; r(); neu(); }; i.onerror = () => { e.ok = -1; r(); }; }); i.src = eigen ? u : u + (u.includes("?") ? "&" : "?") + "ft"; B.set(u, e); } return e;
   }
   const nah = u => { try { const x = new URL(u, document.baseURI); return x.protocol === "data:" || x.protocol === "blob:" || x.origin === location.origin; } catch { return false; } };
   const teile = s => { const l = []; let t = 0, a = 0; for (let i = 0; i < s.length; i++) { const z = s[i]; if (z === "(") t++; else if (z === ")") t--; else if (z === "," && !t) { l.push(s.slice(a, i).trim()); a = i + 1; } } l.push(s.slice(a).trim()); return l; };
@@ -26,7 +27,7 @@
       const M = e.getScreenCTM?.(); if (e.tagName === "image") { const u = e.href.baseVal; if (u) { const b = bild(u, nah(u)); if (warte(b)) g.drawImage(b.i, r.left, r.top, r.width, r.height); } }
       else if (M) { const p = form(e); if (p) { g.transform(M.a, M.b, M.c, M.d, M.e, M.f); if (/^rgb/.test(s.fill)) { g.globalAlpha = a * +s.fillOpacity; g.fillStyle = s.fill; g.fill(p, s.fillRule); } if (/^rgb/.test(s.stroke) && parseFloat(s.strokeWidth)) { g.globalAlpha = a * +s.strokeOpacity; g.strokeStyle = s.stroke; g.lineWidth = parseFloat(s.strokeWidth) / (s.vectorEffect === "non-scaling-stroke" ? Math.hypot(M.a, M.b) || 1 : 1); g.lineCap = s.strokeLinecap; g.stroke(p); } } } g.restore(); return;
     }
-    g.beginPath(); g.rect(r.left, r.top, r.width, r.height); g.clip(); if (s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.webkitBackgroundClip !== "text") { g.fillStyle = s.backgroundColor; g.fillRect(r.left, r.top, r.width, r.height); }
+    g.beginPath(); g.rect(r.left, r.top, r.width, r.height); g.clip(); if (s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.webkitBackgroundClip !== "text") { g.fillStyle = s.backgroundColor; g.fillRect(r.left, r.top, r.width, r.height); if (a === 1 && s.backgroundColor.startsWith("rgb(")) st.zu = false; }
     if (s.backgroundImage !== "none" && s.webkitBackgroundClip !== "text") {
       const l = teile(s.backgroundImage), gr = teile(s.backgroundSize), ps = teile(s.backgroundPosition), bm = teile(s.backgroundBlendMode); for (let i = l.length - 1; i >= 0; i--) {
         const m = /^url\((["']?)(.*)\1\)$/.exec(l[i]), G = gr[i % gr.length], P = ps[i % ps.length]; if (l[i] === "none") continue; if (bm[i % bm.length] !== "normal" && bm[i % bm.length]) g.globalCompositeOperation = bm[i % bm.length];
@@ -49,13 +50,13 @@
   function neu() { if (S && !raf) raf = requestAnimationFrame(() => { raf = 0; if (S) zeigen(); }); }
   function zeigen() {
     S.st = malen(S.x, S.y); const L = q(".ftlup"), k = q(".ftlup canvas"), x = k.getContext("2d"), D = S.st.d; k.width = k.height = N * GR; if (D) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { x.fillStyle = hex(D.subarray((j * N + i) * 4)); x.fillRect(i * GR, j * GR, GR, GR); }
-    x.strokeStyle = "#000a"; x.lineWidth = 4; x.strokeRect(H * GR, H * GR, GR, GR); x.strokeStyle = "#fff"; x.lineWidth = 2; x.strokeRect(H * GR, H * GR, GR, GR); q(".ftlup b").textContent = S.st.f || "nicht lesbar"; L.style.setProperty("--f", S.st.f || "#444");
+    x.strokeStyle = "#000a"; x.lineWidth = 4; x.strokeRect(H * GR, H * GR, GR, GR); x.strokeStyle = "#fff"; x.lineWidth = 2; x.strokeRect(H * GR, H * GR, GR, GR); const gut = S.st.f && !S.st.zu && !S.st.warte.length; q(".ftlup b").textContent = gut ? S.st.f : S.st.zu ? "nicht lesbar" : "lädt …"; L.style.setProperty("--f", gut ? S.st.f : "#444");
     const G = 150, oben = S.y - G - 72; L.hidden = false; L.style.left = Math.min(innerWidth - G - 6, Math.max(6, S.x - G / 2)) + "px"; L.style.top = (oben > 6 ? oben : S.y + 48) + "px";
   }
   const stelle = e => { S.x = Math.min(innerWidth - 1, Math.max(0, e.clientX)); S.y = Math.min(innerHeight - 1, Math.max(0, e.clientY)); neu(); };
   async function nehmen() {
     const s = S; if (raf) { cancelAnimationFrame(raf); raf = 0; } let st = malen(s.x, s.y); for (let i = 0; i < 3 && st.warte.length; i++) { await Promise.race([Promise.all(st.warte), new Promise(r => setTimeout(r, 1800))]); if (S !== s) return; st = malen(s.x, s.y); }
-    S = null; q(".ftlup").hidden = true; setzen(false); if (!st.f || st.warte.length || st.zu && !st.l.length) { O.sag("Hier lässt sich die Farbe gerade nicht lesen"); return; } O.gemerkt(st.f, st.l); farbe(st.f);
+    S = null; q(".ftlup").hidden = true; setzen(false); if (!st.f || st.warte.length || st.zu) { O.sag("Hier lässt sich die Farbe gerade nicht lesen"); return; } O.gemerkt(st.f, st.l); farbe(st.f);
   }
 
   // ---------- Knopf ----------
