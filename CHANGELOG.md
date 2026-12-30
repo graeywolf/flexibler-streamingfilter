@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.83 – Farbtropfen und Radio
+- **🎨 Farbfeld statt drei Regler:** In der Malecke unter „Eigene“ mit dem Finger über die Fläche ziehen (rechts kräftiger, oben heller), darunter nur noch der Farbton.
+- **⬅ Pfeil zur Leseecke:** Im Zimmer steht jetzt auch links ein Pfeil, am Bücherregal.
+- **💧 Farbtropfen:** Im Atelier auf den beklecksten Hocker oder die Farbdosen tippen, dann schwebt ein Tropfen über der ganzen App. Der Hocker wackelt ab und zu, damit man ihn findet. Antippen, Finger auf ein Plakat legen, loslassen: Die Farbe ist gemerkt, mit Farbcode und Herkunft („aus Dune“). Eine Lupe zeigt die Bildpunkte unter dem Finger. Ziehen verschiebt ihn, lange drücken räumt ihn weg.
+- **🖼 Bilder im Atelier groß:** Bild oder Wand antippen, dann fährt die Ansicht an alle sechs Rahmen heran (eigenes scharfes Bild). Noch einmal antippen öffnet das Bild, der Knopf unten rechts führt zurück.
+- **Drehen von Raum zu Raum:** Der nächste Raum wird vorher fertig gezeichnet, der Drehpunkt bleibt fest. Bekannt: Auf manchen Handys flackert es auf dem Rückweg aus Atelier und Dachterrasse noch kurz.
+- **🎨 Gesammelte Farben in der Malecke:** eigener Reiter mit Tropfen-Zeichen, Farbcode kopieren, einzelne Farben entfernen (mit ↶), höchstens 60. Sie sind in der Sicherung enthalten.
+- **📻 Radio auf der Fensterbank** (im Inventar einschalten): laufende Aktionen, Zurücksetzungen des letzten halben Jahres als Bild und neue Modelle bei Claude, ChatGPT, Gemini, Grok und Meta. Daten von claude-resets.com (CC BY 4.0), abgefragt höchstens alle drei Stunden und nur, wenn die App offen ist. Leuchtet die Senderskala, gibt es etwas Neues.
+- **🗞 Neuigkeiten im Radio:** neue Funktionen von Claude, ChatGPT, Gemini und Mistral, je Dienst und Tag zusammengefasst. Eine GitHub-Aktion (`radio.yml`, `tools/radio_sammeln.js`) liest einmal täglich die offiziellen Feeds und legt `radio.json` auf den Branch `radio-daten`. Kein Schlüssel nötig.
+
 ## v4.82 – Atelier und Dachterrasse
 - **🖼 Atelier rechts neben dem Zimmer:** neuer Raum im 3D-Modell (`tools/raum3d/atelier.js`), vier Tageszeiten. Gemalte Bilder hängen in sechs Rahmen, jedes dort, wo es am größten zu sehen ist. Rahmen und Tisch öffnen die Malecke.
 - **🌇 Dachterrasse hinter dem Atelier:** Leinwand mit den nächsten Kinostarts (`/movie/upcoming`), Projektor, Popcornmaschine, Teleskop und Liegestühle (`tools/raum3d/terrasse.js`). Den Himmel malt die App: Wetter, Tageszeit, Jahreszeit, echte Mondphase, Stadt mit wechselnden Fenstern.

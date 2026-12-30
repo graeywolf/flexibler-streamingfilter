@@ -6,7 +6,9 @@ const R = Math.PI / 180, W = 1000, H = 1160, KY = 6.2, KZ = 13.2, SCHUB = 595, w
 export const RAHMEN = [[322, 202, 140, 168], [518, 226, 112, 134], [219, 412, 124, 92], [373, 396, 74, 74], [497, 406, 70, 84], [612, 394, 60, 50]];
 const PX = 1160 / 2 / Math.tan(15 * R), WZ = -3.9, PU = PX / (KZ - WZ), wx = x => (x - 500) / PU, wy = y => KY - (y - 580 + SCHUB) / PU;   // Punkte des Bildes → Stelle an der Wand
 
-export function atelierBild(zeit, { S = 1, pos = 0 } = {}) {
+// hocker: "" = mit, "ohne" = nur sein Schatten bleibt, "maske" = weiß auf schwarz. In der App ist er ein eigenes Bild, damit er wackeln kann
+export function atelierBild(zeit, { S = 1, pos = 0, hocker = "" } = {}) {
+  let HO = null;
   const Z = ZEIT[zeit], r = g.rend(W * S, H * S), s = new THREE.Scene(); s.background = new THREE.Color("#15121f"); const dunkel = zeit === "nacht" || zeit === "abend";
   const M = c => { const e = c[0] === "*", k = e ? c.slice(1) : c; return new THREE.MeshStandardMaterial(e ? { color: "#000", emissive: k, emissiveIntensity: 1 } : { color: k, roughness: .82 }); };
   const add = (l, x = 0, y = 0, z = 0, ry = 0) => { const G = g.prims(l, M); G.position.set(x, y, z); G.rotation.y = ry * R; s.add(G); return G; };
@@ -41,7 +43,7 @@ export function atelierBild(zeit, { S = 1, pos = 0 } = {}) {
     const b = add([["b", "#8a6238", 0, .02, 0, .52, .02, .36], ["b", "#f7f3ea", .01, .065, 0, .5, .035, .34], ...Array.from({ length: 11 }, (_, i) => ["o", "#2b2d3d", -.5, .065, -.3 + i * .06, .05, .011, 0, 0, 0, 0])], -1.62, O, -1.72, -4);
     pinsel(-1.2, O + .03, -2.46, .55, "#c98642", 0, 84, 1.3); }
   // Hocker mit Farbklecksen
-  { const X = -.52, ZT = -1.5, Y = 1.12, B = [[1, 1], [-1, 1], [1, -1], [-1, -1]]; const G = add([["y", h2, 0, Y, 0, .5, .075, .5], ["y", h1, 0, Y - .08, 0, .46, .03, .46]], X, 0, ZT, 45);
+  { const X = -.52, ZT = -1.5, Y = 1.12, B = [[1, 1], [-1, 1], [1, -1], [-1, -1]]; const G = HO = add([["y", h2, 0, Y, 0, .5, .075, .5], ["y", h1, 0, Y - .08, 0, .46, .03, .46]], X, 0, ZT, 45);
     for (const [a, b] of B) { const v = new THREE.Vector3(a * .42, 0, b * .42), o = new THREE.Vector3(a * .24, Y - .08, b * .24), l = v.distanceTo(o), m = netz(new RoundedBoxGeometry(.13, l, .13, 3, .035), h1, 0, 0, 0, G); m.position.copy(v).add(o).multiplyScalar(.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), o.clone().sub(v).normalize()); }
     for (const [x, z, b] of [[0, 1, 1], [0, -1, 1], [1, 0, 0], [-1, 0, 0]]) netz(new RoundedBoxGeometry(b ? .68 : .07, .08, b ? .07 : .68, 3, .025), h1, x * .355, .38, z * .355, G);
     const klecks = (x, z, c, k) => { for (let i = 0; i < 7; i++) { const a = i * .9 + x * 9, w = i ? k * zf(1.1, .55) : 0, m = netz(new THREE.CylinderGeometry(1, 1, .012, 20), c, x + Math.cos(a) * w, Y + .077 + i * .0006, z + Math.sin(a) * w, G); m.scale.set(i ? k * zf(.6, .3) : k * .8, 1, i ? k * zf(.6, .3) : k * .8); m.castShadow = false; } };
@@ -69,9 +71,18 @@ export function atelierBild(zeit, { S = 1, pos = 0 } = {}) {
   s.add(new THREE.HemisphereLight(...Z.hemi)); const d = new THREE.DirectionalLight(...Z.sun); d.position.set(5, 9, 8); d.castShadow = true; d.shadow.mapSize.set(4096, 4096); Object.assign(d.shadow.camera, { left: -7, right: 7, top: 9, bottom: -5, near: .1, far: 26 }); d.shadow.radius = 7; d.shadow.bias = -.0006; d.shadow.normalBias = .03; s.add(d);
   const li = (c, i, w2, x, y, z, sh) => { const p = new THREE.PointLight(c, i, w2, 1.6); p.position.set(x, y, z); if (sh) { p.castShadow = true; p.shadow.mapSize.set(1024, 1024); p.shadow.radius = 6; p.shadow.bias = -.002; p.shadow.normalBias = .04; } s.add(p); };
   li(Z.fen[0], Z.fen[1], 11, 2, 4.6, -1.4); li("#ffd9a8", Z.reg * .8, 8, -1.2, 6.2, 1.2); if (dunkel) { for (const x of [-1.6, -.7, .2]) li("#ffcf8a", 3.4, 7, x, 5.6, -2.3, x === -.7); li("#ffb566", 13, 10, -.6, 4.6, 1.4); s.add(new THREE.HemisphereLight("#ffcf9a", "#8a5c40", .35)); }
-  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 80); cam.position.set(0, KY, KZ); cam.setViewOffset(W, H, 0, SCHUB, W, H); cam.updateMatrixWorld(); r.render(s, cam);
+  const cam = new THREE.PerspectiveCamera(30, W / H, .1, 80); cam.position.set(0, KY, KZ); cam.setViewOffset(W, H, 0, SCHUB, W, H); cam.updateMatrixWorld();
+  if (hocker === "ohne") HO.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.colorWrite = m.material.depthWrite = false; } });
+  if (hocker === "maske") { const da = new Set(); HO.traverse(m => da.add(m)); s.background = new THREE.Color("#000"); s.traverse(m => { if (m.isMesh) m.material = new THREE.MeshBasicMaterial({ color: da.has(m) ? "#fff" : "#000", side: THREE.DoubleSide, toneMapped: false }); }); }
+  r.render(s, cam);
   const c = document.createElement("canvas"); c.width = W * S; c.height = H * S; c.getContext("2d").drawImage(r.domElement, 0, 0);
   if (pos) { const P = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x + 1) * 50, (1 - v.y) * 50]; }; console.log("RAHMEN " + JSON.stringify(lage.map(([a, b, e, f]) => { const p = P(a, b, WZ + .004), q = P(e, f, WZ + .004); return [p[0], p[1], q[0] - p[0], q[1] - p[1]].map(v => +v.toFixed(2)); }))); }
   return c;
 }
-if (want.startsWith("atelier-")) { const [, z, k, pos] = want.split("-"), S = +k || 1, c = atelierBild(z, { S, pos: !!pos }), d = document.createElement("div"); d.className = "blatt"; d.dataset.n = `atelier-${z}`; d.style.cssText = `width:${500 * S}px;padding:0`; c.style.cssText = "width:100%;display:block"; d.append(c); document.body.append(d); }
+const HOCKER = [315, 675, 235, 275];   // Ausschnitt in Punkten, steht in index.html bei .athoc
+if (want.startsWith("hocker-")) { const [, z, k] = want.split("-"), S = +k || 2, a = atelierBild(z, { S }), m = atelierBild(z, { S, hocker: "maske" }), [x, y, w, h] = HOCKER.map(v => v * S), A = a.getContext("2d").getImageData(x, y, w, h), B = m.getContext("2d").getImageData(x, y, w, h).data;
+  let l = 1e9, r = 0, o = 1e9, u = 0; for (let i = 0; i < B.length; i += 4) { A.data[i + 3] = B[i]; if (B[i] > 40) { const p = i / 4, X = p % w, Y = Math.floor(p / w); l = Math.min(l, X); r = Math.max(r, X); o = Math.min(o, Y); u = Math.max(u, Y); } } console.log("Hocker liegt bei", [l, r, o, u].map((v, i) => (v / S + (i < 2 ? HOCKER[0] : HOCKER[1])).toFixed(1)).join());
+  const c = document.createElement("canvas"); c.width = w; c.height = h; c.getContext("2d").putImageData(A, 0, 0); const d = document.createElement("div"); d.className = "blatt"; d.dataset.n = `hocker-${z}`; d.style.cssText = `width:${w / 2}px;padding:0;background:none`; document.documentElement.style.background = document.body.style.background = "none"; c.style.cssText = "width:100%;display:block"; d.append(c); document.body.append(d); }
+// Ausschnitt mit den sechs Rahmen fürs Vergrößern, Lage steht in index.html bei .atnah
+if (want.startsWith("bilder-")) { const [, z, k] = want.split("-"), S = +k || 2.2, [x, y, w, h] = [105, 30, 580, 672.8].map(v => v * S), a = atelierBild(z, { S, hocker: "ohne" }), c = document.createElement("canvas"); c.width = Math.round(w); c.height = Math.round(h); c.getContext("2d").drawImage(a, -x, -y); const d = document.createElement("div"); d.className = "blatt"; d.dataset.n = `atelier-nah-${z}`; d.style.cssText = `width:${c.width / 2}px;padding:0`; c.style.cssText = "width:100%;display:block"; d.append(c); document.body.append(d); }
+if (want.startsWith("atelier-")) { const [, z, k, pos] = want.split("-"), S = +k || 1, c = atelierBild(z, { S, pos: !!pos, hocker: "ohne" }), d = document.createElement("div"); d.className = "blatt"; d.dataset.n = `atelier-${z}`; d.style.cssText = `width:${500 * S}px;padding:0`; c.style.cssText = "width:100%;display:block"; d.append(c); document.body.append(d); }
