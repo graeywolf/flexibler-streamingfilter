@@ -1,0 +1,38 @@
+# Sammler fürs Radio im Raum: liest einmal am Tag die offiziellen Neuigkeiten-Feeds und legt radio.json auf den Branch „radio-daten“.
+# Braucht keine Schlüssel. Der Branch hat immer nur einen Commit, main bleibt unberührt.
+name: Radio-Sammler
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/radio_sammeln.js', '.github/workflows/radio.yml']
+permissions:
+  contents: write
+concurrency:
+  group: radio
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Bisherige Datei holen
+        run: |
+          mkdir -p aus
+          if git fetch -q --depth 1 origin radio-daten; then git show FETCH_HEAD:radio.json > alt.json; fi
+      - name: Feeds lesen
+        run: node tools/radio_sammeln.js alt.json aus/radio.json
+      - name: Auf den Branch radio-daten legen
+        run: |
+          cd aus
+          git init -q -b radio-daten
+          git add radio.json
+          git -c user.name='github-actions[bot]' -c user.email='noreply@github' commit -qm 'Radio: Neuigkeiten'
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/$GITHUB_REPOSITORY.git" radio-daten
+        env:
+          TOKEN: ${{ github.token }}
