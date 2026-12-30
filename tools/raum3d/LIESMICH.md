@@ -22,6 +22,7 @@ nice -n 15 node run.js raum.js hi/ neu-tag-1      # Vorschau: Zimmer mit allen T
 nice -n 15 node run.js raum.js hi/ ecke-tag-2     # Ende der Bücherwand am linken Rand, vor kleinem und großem Fernseher
 nice -n 15 node run.js raum.js hi/ lese-tag-1.4   # Leseecke; mit -pos die Lage der Fächer in % (LE_F in index.html)
 nice -n 15 node run.js terrasse.js hi/ terrasse-tag-1.4   # Dachterrasse, Himmel durchsichtig; mit -pos Leinwand, Linse und Birnen in % (TE_ECK, TE_LINSE, TE_BIRNE in index.html)
+nice -n 15 node run.js atelier.js hi/ bilder-tag-2.2   # Ausschnitt mit den Bilderrahmen fürs Vergrößern (atelier-nah-…)
 nice -n 15 node run.js atelier.js hi/ hocker-tag-2   # Hocker als eigenes Bild, wackelt in der App
 nice -n 15 node run.js atelier.js hi/ atelier-tag-1.4   # Atelier ohne Hocker (nur sein Schatten); mit -pos die Lage der Bilderrahmen in % (AT_R in index.html)
 nice -n 15 node run.js raum.js hi/ mate           # vier Mateflaschen für den Tisch
