@@ -14,6 +14,6 @@ for z in ('tag','abend','morgen','nacht'): ab(f'lese-{z}',f'lese-{z}',82); [ab(f
 for z in ('tag','abend','morgen','nacht'): ab(f'atelier-{z}',f'atelier-{z}',84,1000/1400); ab(f'terrasse-{z}',f'terrasse-{z}',84,1000/1400,True)
 for z in ('tag','abend','morgen','nacht'): ab(f'liege-{z}',f'liege-{z}',84,alpha=True)   # Sofa-Hai
 ab('mate','mate',84,alpha=True)
-for z in ('tag','abend','morgen','nacht'): ab('kasten-'+z,'kasten-'+z,84,alpha=True); ab('leer-mate-'+z,'leer-mate-'+z,84,alpha=True); ab('karten-'+z,'karten-'+z,84,alpha=True); ab('buch-'+z,'buch-'+z,84,alpha=True)
+for z in ('tag','abend','morgen','nacht'): ab('kasten-'+z,'kasten-'+z,84,alpha=True); ab('leer-mate-'+z,'leer-mate-'+z,84,alpha=True); ab('karten-'+z,'karten-'+z,84,alpha=True); ab('buch-'+z,'buch-'+z,84,alpha=True); ab('radio-'+z,'radio-'+z,84,alpha=True)
 ab('sachen','sachen',82,alpha=True)
 print('\nzusammen',g//1024,'KB')

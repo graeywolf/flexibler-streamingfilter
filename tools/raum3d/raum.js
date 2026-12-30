@@ -188,6 +188,8 @@ export function raumBild(zeit, { pf = null, hai: mitHai = 0, fb = 0, st: steh = 
   // Sammelkarten: Stapel und drei lose auf dem Teppich
   if (stil.karten) { akt = "karten"; const G = kartenTeile(); G.position.set(1.15, .08, 1.05); G.rotation.y = -.35; s.add(G); }
   // Mathebuch: liegt aufgeschlagen auf den Dielen vor dem Hundekissen
+  // Radio: steht auf der Fensterbank zwischen Einmachglas und Glücksrad, die Antenne zeigt schräg zur Fenstermitte
+  if (stil.radio) { akt = "radio"; const G = radioTeile(); G.position.set(1.69, 3.61, -3.68); G.rotation.y = -.1; G.scale.setScalar(1.15); s.add(G); }
   if (stil.buch) { akt = "buch"; const G = buchTeile(); G.position.set(1.5, .03, 3.6); G.rotation.y = -.16; G.scale.setScalar(.94); s.add(G); }
   if (stil.mate !== undefined) { akt = "mate"; const m = mateTeile(), G = stil.mate === "kasten" ? m.kasten() : new THREE.Group(); if (stil.mate === "kasten") { G.scale.setScalar(.28); G.position.set(-.82, .01, 3.05); G.rotation.y = .5; } else { const f = m.flaschen[stil.mate](0); f.rotation.z = -Math.PI / 2; f.position.set(-1.4, .43, 0); G.add(f); G.scale.setScalar(.3); G.position.set(.85, .05, 3.0); G.rotation.y = .3; } G.traverse(x => { if (x.material?.envMap) x.material.envMapIntensity = { nacht: .25, abend: .4 }[zeit] || .6; }); s.add(G);
     akt = "matesch"; const q = document.createElement("canvas"); q.width = q.height = 128; const v = q.getContext("2d"), h = v.createRadialGradient(64, 64, 26, 64, 64, 63); h.addColorStop(0, "#000c"); h.addColorStop(.45, "#0007"); h.addColorStop(1, "#0000"); v.fillStyle = h; v.fillRect(0, 0, 128, 128); const pl = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(q), transparent: true, depthWrite: false })); pl.rotation.x = -Math.PI / 2; if (stil.mate === "kasten") { pl.scale.set(1.75, 1.6, 1); pl.position.set(-.78, .02, 3.1); } else { pl.scale.set(1.15, .5, 1); pl.position.set(.85, .045, 3.03); } s.add(pl); }
@@ -370,3 +372,14 @@ let BU = null; function buchTeile() { if (BU) return BU.clone();
 // buch-<zeit>-<größe>: Mathebuch, Ausschnitt MBU steht in index.html bei .rbuch
 if (want.startsWith("buch-")) { const [, z, k] = want.split("-"), S = +k || 2, l = schicht(raumBild(z, { S }), raumBild(z, { S, stil: { buch: 1 } }), raumBild(z, { S, stil: { buch: 1 }, maske: "buch" })); console.log("Buch liegt bei", l.rand.map(v => (v / S).toFixed(1)).join()); const f = MBU, d = document.createElement("canvas"); d.width = f[2] * S; d.height = f[3] * S; d.getContext("2d").drawImage(l, -f[0] * S, -f[1] * S); blatt("buch-" + z, d, d.width / 2); }
 window.FERTIG = 1;
+function radioTeile() {
+  const T = "#d9603c", C = "#d8c49a", M = "#8b90a6", D = "#3a2f3d", w = 38, l = .42, sx = Math.sin(w * R), cx = Math.cos(w * R), G = g.prims([
+    ["b", T, 0, .24, 0, .37, .21, .13], ["b", C, 0, .24, .11, .33, .17, .04], ["b", D, -.23, .025, 0, .05, .025, .1], ["b", D, .23, .025, 0, .05, .025, .1],
+    ["y", D, -.15, .24, .15, .135, .012, .135, 90, 0, 0], ["o", M, -.15, .24, .158, .13, .016], ...[-.07, -.035, 0, .035, .07].map(y => ["b", M, -.15, .24 + y, .166, Math.sqrt(.0121 - y * y) * .95, .007, .006]),
+    ["b", "#26313f", .155, .31, .152, .13, .05, .01], ["b", "#ffd98f", .155, .31, .16, .118, .038, .006], ["b", rt, .11, .31, .168, .007, .036, .005], ...[-.08, -.04, 0, .04, .08].map(x => ["b", D, .155 + x, .325, .167, .003, .012, .003]),
+    ["y", "#a8702c", .09, .175, .165, .045, .022, .045, 90, 0, 0], ["y", "#a8702c", .22, .175, .165, .045, .022, .045, 90, 0, 0], ["b", D, .09, .195, .19, .005, .02, .004], ["b", D, .228, .195, .19, .005, .02, .004],
+    ["b", M, 0, .55, 0, .27, .018, .03], ["b", M, -.26, .49, 0, .018, .07, .03], ["b", M, .26, .49, 0, .018, .07, .03],
+    ["e", M, .31, .46, -.07, .034, .034, .034], ["y", M, .31 + sx * l * .5, .46 + cx * l * .5, -.07, .014, l * .5, .014, 0, 0, -w], ["y", M, .31 + sx * l * 1.35, .46 + cx * l * 1.35, -.07, .009, l * .45, .009, 0, 0, -w], ["e", rt, .31 + sx * l * 1.82, .46 + cx * l * 1.82, -.07, .028, .028, .028]], toon); return G; }
+// radio-<zeit>-<größe>: Radio auf der Fensterbank, Ausschnitt MRA steht in index.html bei .rradio
+const MRA = [605, 270, 190, 160];
+if (want.startsWith("radio-")) { const [, z, k] = want.split("-"), S = +k || 2, l = schicht(raumBild(z, { S }), raumBild(z, { S, stil: { radio: 1 } }), raumBild(z, { S, stil: { radio: 1 }, maske: "radio" })); console.log("Radio liegt bei", l.rand.map(v => (v / S).toFixed(1)).join()); const f = MRA, d = document.createElement("canvas"); d.width = f[2] * S; d.height = f[3] * S; d.getContext("2d").drawImage(l, -f[0] * S, -f[1] * S); blatt("radio-" + z, d, d.width / 2); }

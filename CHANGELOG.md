@@ -5,6 +5,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.83 – Farbtropfen und Radio
+- **💧 Farbtropfen:** Im Atelier auf den beklecksten Hocker oder die Farbdosen tippen, dann schwebt ein Tropfen über der ganzen App. Antippen, Finger auf ein Plakat legen, loslassen: Die Farbe ist gemerkt, mit Farbcode und Herkunft („aus Dune“). Eine Lupe zeigt die Bildpunkte unter dem Finger. Ziehen verschiebt ihn, lange drücken räumt ihn weg.
+- **🎨 Gesammelte Farben in der Malecke:** eigener Reiter mit Tropfen-Zeichen, Farbcode kopieren, einzelne Farben entfernen (mit ↶), höchstens 60. Sie sind in der Sicherung enthalten.
+- **📻 Radio auf der Fensterbank** (im Inventar einschalten): laufende Aktionen, Zurücksetzungen des letzten halben Jahres als Bild und neue Modelle bei Claude, ChatGPT, Gemini, Grok und Meta. Daten von claude-resets.com (CC BY 4.0), abgefragt höchstens alle drei Stunden und nur, wenn die App offen ist. Leuchtet die Senderskala, gibt es etwas Neues.
+
 ## v4.82 – Atelier und Dachterrasse
 - **🖼 Atelier rechts neben dem Zimmer:** neuer Raum im 3D-Modell (`tools/raum3d/atelier.js`), vier Tageszeiten. Gemalte Bilder hängen in sechs Rahmen, jedes dort, wo es am größten zu sehen ist. Rahmen und Tisch öffnen die Malecke.
 - **🌇 Dachterrasse hinter dem Atelier:** Leinwand mit den nächsten Kinostarts (`/movie/upcoming`), Projektor, Popcornmaschine, Teleskop und Liegestühle (`tools/raum3d/terrasse.js`). Den Himmel malt die App: Wetter, Tageszeit, Jahreszeit, echte Mondphase, Stadt mit wechselnden Fenstern.
