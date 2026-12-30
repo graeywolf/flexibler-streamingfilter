@@ -1,9 +1,10 @@
 // Radio im Raum: Zurücksetzungen, Aktionen und neue Modelle bei Claude, ChatGPT und anderen. Lädt erst, wenn das Radio an ist.
+// Neuigkeiten: radio.json vom Branch „radio-daten“, täglich gesammelt von tools/radio_sammeln.js aus den offiziellen Feeds
 // Quelle: claude-resets.com (frei abrufbar, CC BY 4.0, Nennung im Fenster). Kein Schlüssel, es wird nichts über den Nutzer geschickt.
 // Fremde Texte werden geprüft und immer als Text gezeigt, nie als HTML
 (() => {
-  const URL_R = "https://claude-resets.com/api/resets", URL_M = "https://claude-resets.com/api/model-events", STD = 36e5, TAG = 864e5, HOECHST = 260;
-  const WER = { claude: ["Claude", "#e58f66"], codex: ["ChatGPT", "#56c2a0"], gemini: ["Gemini", "#7aa2f7"], grok: ["Grok", "#b8bfd0"], muse: ["Meta", "#ab90ee"] };
+  const URL_R = "https://claude-resets.com/api/resets", URL_M = "https://claude-resets.com/api/model-events", URL_F = "https://raw.githubusercontent.com/graeywolf/flexibler-streamingfilter/radio-daten/radio.json", STD = 36e5, TAG = 864e5, HOECHST = 260;
+  const WER = { claude: ["Claude", "#e58f66"], codex: ["ChatGPT", "#56c2a0"], gemini: ["Gemini", "#7aa2f7"], grok: ["Grok", "#b8bfd0"], muse: ["Meta", "#ab90ee"], mistral: ["Mistral", "#e8c15a"] };
   const WO = { codex: "ChatGPT und Codex", gemini: "in Antigravity, Googles Programmierwerkzeug", grok: "Grok Bot", muse: "Muse Code" };
   const LINKS = [["Claude", "https://claude.com/changelog"], ["ChatGPT", "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"], ["Gemini", "https://blog.google/products/gemini/"], ["Mistral", "https://mistral.ai/news"]];
   let O = null, D = null, laeuft = null, fehler = false, art = "alles", wer = "", mehr = 25;
@@ -27,11 +28,16 @@
     for (const e of Array.isArray(m?.events) ? m.events : []) { const t = zeit(e?.date), n = text(e?.model, 60); if (t && n && WER[e.provider] && ["release", "retirement"].includes(e.kind)) l.push({ w: e.provider, t, a: e.kind === "release" ? "neu" : "weg", n, u: link(e.source) }); }
     return l.sort((a, b) => b.t - a.t).slice(0, HOECHST);
   }
+  function lesenF(j) {   // Neuigkeiten: höchstens 60 je Dienst
+    const l = []; for (const k of Object.keys(WER)) l.push(...(Array.isArray(j?.l) ? j.l : []).filter(e => e?.w === k).map(e => ({ w: k, t: zeit(e.t), a: "funk", n: text(e.n, 140), x: text(e.x, 260), u: link(e.u) })).filter(e => e.t && e.n).sort((a, b) => b.t - a.t).slice(0, 60)); return l;
+  }
+  const buendel = l => { const m = new Map(); for (const e of l) { const k = e.w + new Date(e.t).toDateString(); if (m.has(k)) m.get(k).l.push(e); else m.set(k, { w: e.w, t: e.t, a: "funk", l: [e] }); } return [...m.values()]; };   // je Dienst und Tag ein Eintrag
   const hol = async u => { const c = new AbortController(), z = setTimeout(() => c.abort(), 12000); try { const r = await fetch(u, { signal: c.signal, credentials: "omit", referrerPolicy: "no-referrer" }); if (!r.ok) throw 0; return await r.json(); } finally { clearTimeout(z); } };
   function laden(sofort) {
-    D ||= O.lesen(); if (!D || !Array.isArray(D.l) || !D.l.every(e => WER[e?.w] && e.t && e.a)) D = null; if (!sofort && D && Date.now() - D.t < 3 * STD) return Promise.resolve(false);
-    return laeuft ||= (async () => { try { const [r, m] = await Promise.all([hol(URL_R), hol(URL_M).catch(() => null)]), l = lesen(r, m); if (!l.length) throw 0; if (!m && D) l.push(...D.l.filter(e => e.a === "neu" || e.a === "weg")); l.sort((a, b) => b.t - a.t); D = { t: Date.now(), g: D ? D.g : 0, l }; fehler = false; O.schreiben(D); return true; } catch { fehler = true; return false; } finally { laeuft = null; } })();
+    D ||= O.lesen(); if (!D || !Array.isArray(D.l) || !D.l.every(e => WER[e?.w] && e.t && e.a)) D = null; if (!sofort && D?.f && Date.now() - D.t < 3 * STD) return Promise.resolve(false);
+    return laeuft ||= (async () => { try { const [r, m, f] = await Promise.all([hol(URL_R), hol(URL_M).catch(() => null), hol(URL_F).catch(() => null)]), l = lesen(r, m), n = lesenF(f); if (!l.length) throw 0; if (!m && D) l.push(...D.l.filter(e => e.a === "neu" || e.a === "weg")); l.sort((a, b) => b.t - a.t); D = { t: Date.now(), g: D ? D.g : 0, l, f: n.length ? n : fs() }; fehler = false; O.schreiben(D); return true; } catch { fehler = true; return false; } finally { laeuft = null; } })();
   }
+  const fs = () => Array.isArray(D?.f) ? D.f.filter(e => WER[e?.w] && e.t && e.n) : [];
   const istNeu = () => { const e = D?.l.find(x => x.a !== "weg"); return !!e && e.t > (D.g || 0); };
 
   // ---------- Ansicht ----------
@@ -51,20 +57,22 @@
     return `<div class="rdbild"><div class="rdmon" aria-hidden="true">${M.map(([t, m]) => `<span style="left:${X(t) / 3}%">${m}</span>`).join("")}</div>${z}<div class="rdleg"><span><i class="r"></i>zurückgesetzt</span><span><i class="g"></i>zum Einlösen</span><span><i class="n"></i>neues Modell</span></div></div>`;
   }
   function eintrag(e) {
+    if (e.a === "funk") { const eins = e.l.length === 1; return `<details class="rde" style="--f:${WER[e.w][1]}"><summary><i class="f"></i><span><b>${WER[e.w][0]}: ${eins ? `<bdi lang="en">${esc(e.l[0].n)}</bdi>` : `${e.l.length} Neuigkeiten`}</b><small>${tag(e.t, new Date(e.t).getFullYear() !== new Date().getFullYear())}${eins ? "" : `<bdi lang="en"> · ${esc(e.l[0].n)} …</bdi>`}</small></span></summary>${e.l.map(x => `<div class="rdf" lang="en">${eins ? "" : x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)}</a>` : `<b>${esc(x.n)}</b>`}${x.x ? `<span>${esc(x.x)}</span>` : ""}${eins && x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer" lang="de">Quelle ansehen</a>` : ""}</div>`).join("")}</details>`; }
     const x = e.a === "neu" || e.a === "weg", s = e.w !== "claude" && !x ? WO[e.w] || "" : !x && e.s ? `für ${wen(e.s)}` : "";
     return `<details class="rde" style="--f:${WER[e.w][1]}"${x && !e.u ? " data-leer" : ""}><summary><i class="${e.a === "gut" ? "g" : e.a === "reset" ? "r" : e.a === "neu" ? "n" : "p"}"></i><span><b>${esc(titel(e))}</b><small>${tag(e.t, new Date(e.t).getFullYear() !== new Date().getFullYear())}${x ? "" : `, ${uhr(e.t)}`}${s ? ` · ${esc(s)}` : ""}${e.b ? ` · bis ${tag(e.b)}, ${uhr(e.b)}` : ""}</small></span></summary>${x || !e.n ? "" : `<q lang="en">${esc(e.n)}</q>`}${e.u ? `<a href="${esc(e.u)}" target="_blank" rel="noopener noreferrer">Quelle ansehen</a>` : ""}</details>`;
   }
   function malen() {
     if (!O.dlg.open) return; const b = O.body, y = b.scrollTop;
     if (!D) { b.innerHTML = `${O.zu}<h2>Radio</h2><div class="rdleer">${fehler ? `<b>Kein Empfang</b><span>Die Nachrichten ließen sich nicht laden.</span><button data-rdneu>Noch einmal versuchen</button>` : `<b>Sender wird gesucht …</b>`}</div>`; return; }
-    const l = D.l.filter(e => (!wer || e.w === wer) && (art === "alles" || (art === "modell") === (e.a === "neu" || e.a === "weg"))), J = jetzt();
-    b.innerHTML = `${O.zu}<h2>Radio</h2><p class="note rdsub">Zurücksetzungen, Aktionen und neue Modelle bei Claude, ChatGPT und anderen</p>
+    const l = [...D.l, ...buendel(fs())].filter(e => (!wer || e.w === wer) && (art === "alles" || art === (e.a === "funk" ? "funk" : e.a === "neu" || e.a === "weg" ? "modell" : "reset"))).sort((a, b) => b.t - a.t), J = jetzt();
+    b.innerHTML = `${O.zu}<h2>Radio</h2><p class="note rdsub">Zurücksetzungen, Aktionen, neue Modelle und Funktionen bei Claude, ChatGPT und anderen</p>
       <h3>Läuft gerade</h3>${J.length ? J.map(({ e, s, b }) => `<div class="rdj" style="--f:${WER[e.w][1]}"><b>${esc(titel(e))}</b><span>${s ? `für ${esc(wen(s))}<br>` : ""}bis ${tag(b, new Date(b).getFullYear() !== new Date().getFullYear())}, ${uhr(b)} Uhr</span><em>${noch(b)}</em></div>`).join("") : `<p class="note">Gerade ist keine laufende Aktion bekannt.</p>`}
       <h3>Letztes halbes Jahr</h3>${bild()}
-      <h3>Verlauf${wer ? `: ${WER[wer][0]}` : ""}</h3><div class="segs rdart">${[["alles", "Alles"], ["reset", "Volumen"], ["modell", "Modelle"]].map(([k, t]) => `<button class="small${art === k ? " on" : ""}" data-rda="${k}" aria-pressed="${art === k}">${t}</button>`).join("")}${wer ? `<button class="small" data-rdw="${wer}">Alle Dienste</button>` : ""}</div>
+      <h3>Verlauf${wer ? `: ${WER[wer][0]}` : ""}</h3><div class="segs rdart">${[["alles", "Alles"], ["reset", "Volumen"], ["modell", "Modelle"], ["funk", "Neuigkeiten"]].map(([k, t]) => `<button class="small${art === k ? " on" : ""}" data-rda="${k}" aria-pressed="${art === k}">${t}</button>`).join("")}</div>
+      <div class="rdwer">${Object.entries(WER).filter(([k]) => D.l.some(e => e.w === k) || fs().some(e => e.w === k)).map(([k, [n, f]]) => `<button class="small${wer === k ? " on" : ""}" data-rdw="${k}" aria-pressed="${wer === k}" style="--f:${f}"><i></i>${n}</button>`).join("")}</div>
       ${l.slice(0, mehr).map(eintrag).join("") || `<p class="note">Dazu gibt es noch nichts.</p>`}${l.length > mehr ? `<button class="small rdmehr" data-rdm>Ältere zeigen</button>` : ""}
-      <h3>Neue Funktionen nachlesen</h3><p class="note">Diese Seiten sind auf Englisch und öffnen sich im Browser.</p><div class="btnrow rdl">${LINKS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div>
-      <p class="note rdq2">Stand: ${tag(D.t)}, ${uhr(D.t)} Uhr${fehler ? ". Neuere Nachrichten ließen sich gerade nicht laden" : ""}. <button class="linkb" data-rdneu>Neu abfragen</button><br>Daten: <a href="https://claude-resets.com/" target="_blank" rel="noopener noreferrer">claude-resets.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), hier gekürzt und übersetzt. Ohne Gewähr, keine Seite der Anbieter. Zeiten in deiner Ortszeit.</p>`;
+      <h3>Mehr nachlesen</h3><p class="note">Diese Seiten sind auf Englisch und öffnen sich im Browser.</p><div class="btnrow rdl">${LINKS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</div>
+      <p class="note rdq2">Stand: ${tag(D.t)}, ${uhr(D.t)} Uhr${fehler ? ". Neuere Nachrichten ließen sich gerade nicht laden" : ""}. <button class="linkb" data-rdneu>Neu abfragen</button><br>Daten: <a href="https://claude-resets.com/" target="_blank" rel="noopener noreferrer">claude-resets.com</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), hier gekürzt und übersetzt. Neuigkeiten einmal täglich aus den offiziellen Feeds. Ohne Gewähr, keine Seite der Anbieter. Zeiten in deiner Ortszeit.</p>`;
     b.scrollTop = y;
   }
   function klick(e) {
@@ -77,5 +85,5 @@
     start(o) { O = o; D = null; },   // nur Daten holen, für das Lämpchen im Raum
     async pruefen() { await laden(false); O.licht(istNeu()); },
     async auf() { if (!an) { an = true; O.dlg.addEventListener("click", klick); } art = "alles"; wer = ""; mehr = 25; D ||= O.lesen(); if (!Array.isArray(D?.l)) D = null; malen(); O.body.scrollTop = 0; await laden(false); gehoert(); malen(); },
-    _: { lesen, bisAus, modell, titel, jetzt, istNeu, get D() { return D; }, set D(x) { D = x; } } };
+    _: { lesen, lesenF, buendel, bisAus, modell, titel, jetzt, istNeu, get D() { return D; }, set D(x) { D = x; } } };
 })();
