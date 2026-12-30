@@ -5,7 +5,7 @@
 **Zeigt dir, welche Filme und Serien auf deinen Streamingdiensten in Deutschland laufen.**
 Du filterst, merkst dir Titel und hakst Folgen ab. Kostenlos, ohne Anmeldung bei der App, fürs Handy gemacht.
 
-### [▶ App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/) · [👀 Erst mal umschauen](https://graeywolf.github.io/flexibler-streamingfilter/?demo=1)
+### [▶ App öffnen](https://graeywolf.github.io/flexibler-streamingfilter/) · [👀 Erst mal umschauen](https://graeywolf.github.io/flexibler-streamingfilter/?demo=1) · [✨ Alle Funktionen ansehen](https://graeywolf.github.io/flexibler-streamingfilter/funktionen.html)
 
 „Umschauen“ geht sofort und ohne Schlüssel, mit einer kleinen erfundenen Beispiel-Welt.
 
