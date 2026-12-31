@@ -1,5 +1,5 @@
 // Wandkalender im Raum: Countdowns bis zu einem Tag oder seit einem Tag. Lädt erst beim ersten Öffnen.
-// Gerechnet wird in index.html (wkZiel, wkTage), hier liegen nur Fenster und Eingabe. su_countdown = { l: [{ i, n Name, d Datum, s Symbol, f Farbe, j jährlich, k Titel, q Anlass }] }
+// Gerechnet wird in index.html (wkZiel, wkTage), hier liegen nur Fenster und Eingabe. su_countdown = { l: [{ i, n Name, d Datum, s Symbol, f Farbe, j jährlich, w immer an der Wand, k Titel, q Anlass }] }
 (() => {
   const FARB = ["#ffc9d4", "#ffd9b0", "#fff0a8", "#cdeeb6", "#b5ecdd", "#b9e2fb", "#c5cdfb", "#dcc8f8", "#f6c6ec", "#dfe3ec"];
   const SYM = "Kalender,Konfetti,Torte,Geschenk,Ringe,Herz,Weihnachtsbaum,Kürbis,Osterei,Sektgläser,Flugzeug,Auto,Zug,Schiff,Strand,Zelt,Erde,Hotel,Spiele,Filmklappe,Musik,Gitarre,Bücher,Farbpalette,Fußball,Pokal,Laufschuh,Hantel,Lotus,Burger,Pizza,Kaffee,Bier,Kuchen,Haus,Aktentasche,Doktorhut,Geldsack,Wecker,Sanduhr,Rakete,Stern,Feuer,Regenbogen,Hund,Katze,Tablette,Stethoskop,Flagge USA,Flagge Deutschland".split(",");
@@ -16,7 +16,7 @@
 
   function karte(e) {
     const t = O.tage(e), z = O.ziel(e), h = O.heute(), jahre = e.j && [2, 4, 5].includes(e.s) ? +z.slice(0, 4) - +e.d.slice(0, 4) : 0, l = lang(h, z, t < 0);
-    return `<button class="wkk${t === 0 ? " heute" : ""}" data-wke="${esc(e.i)}" style="--f:${FARB[e.f]}" aria-label="${esc(e.n)}: ${t === 0 ? "heute" : t > 0 ? `noch ${mz(t, "Tag", "Tage")}` : `seit ${mz(-t, "Tag", "Tagen")}`}, bearbeiten">${bild(e.s)}<span><b>${esc(e.n)}</b><small>${tag(z)}${jahre > 0 ? ` · ${mz(jahre, "Jahr", "Jahre")}` : ""}</small>${l && t ? `<small>${t < 0 ? "seit " : ""}${l}</small>` : ""}</span><em>${t === 0 ? "Heute" : `${t < 0 ? "seit" : ""}<u>${Math.abs(t).toLocaleString("de-DE")}</u>${Math.abs(t) === 1 ? "Tag" : t < 0 ? "Tagen" : "Tage"}`}</em></button>`;
+    return `<button class="wkk${t === 0 ? " heute" : ""}" data-wke="${esc(e.i)}" style="--f:${FARB[e.f]}" aria-label="${esc(e.n)}: ${t === 0 ? "heute" : t > 0 ? `noch ${mz(t, "Tag", "Tage")}` : `seit ${mz(-t, "Tag", "Tagen")}`}, bearbeiten">${bild(e.s)}<span><b>${esc(e.n)}</b><small>${tag(z)}${jahre > 0 ? ` · ${mz(jahre, "Jahr", "Jahre")}` : ""}</small>${l && t ? `<small>${t < 0 ? "seit " : ""}${l}</small>` : ""}${e.w ? `<small class="wkw">Hängt fest am Kalender</small>` : ""}</span><em>${t === 0 ? "Heute" : `${t < 0 ? "seit" : ""}<u>${Math.abs(t).toLocaleString("de-DE")}</u>${Math.abs(t) === 1 ? "Tag" : t < 0 ? "Tagen" : "Tage"}`}</em></button>`;
   }
   const wo = x => x.q === "kino" ? "Kinostart" : x.q === "digi" ? "Digital" : x.q === "eigen" ? "Dein Termin" : "Neue Staffel";
   function liste() {
@@ -29,17 +29,17 @@
   function form() {
     const neu = !E.i; return `<div class="wkf" style="--f:${FARB[E.f]}"><h2>${neu ? "Neuer Countdown" : "Bearbeiten"}</h2>${neu ? `<div class="wkv">${VOR.map((v, i) => `<button class="small" data-wkv="${i}">${bild(v[1])}${v[0]}</button>`).join("")}</div>` : ""}
       <div class="wkz">${bild(E.s)}<input type="text" id="wkN" maxlength="60" placeholder="Name" aria-label="Name" value="${esc(E.n)}"></div>
-      <label class="wkd">Datum <input type="date" id="wkD" min="1900-01-01" max="2199-12-31" value="${E.d}"></label><label class="tog"><input type="checkbox" id="wkJ"${E.j ? " checked" : ""}> Jedes Jahr wiederholen</label><p class="note wkh">Liegt der Tag in der Vergangenheit, zählt der Countdown hoch.</p>
+      <label class="wkd">Datum <input type="date" id="wkD" min="1900-01-01" max="2199-12-31" value="${E.d}"></label><label class="tog"><input type="checkbox" id="wkJ"${E.j ? " checked" : ""}> Jedes Jahr wiederholen</label><label class="tog"><input type="checkbox" id="wkW"${E.w ? " checked" : ""}> Immer am Kalender zeigen</label><p class="note wkh">Liegt der Tag in der Vergangenheit, zählt der Countdown hoch.</p>
       <div class="wkfa" role="group" aria-label="Farbe">${FARB.map((f, i) => `<button data-wkf="${i}" class="${i === E.f ? "on" : ""}" aria-pressed="${i === E.f}" style="--c:${f}" aria-label="Farbe ${i + 1}"></button>`).join("")}</div>
       <div class="wkg" role="group" aria-label="Symbol">${SYM.map((n, i) => `<button data-wks="${i}" class="${i === E.s ? "on" : ""}" aria-pressed="${i === E.s}" aria-label="${n}">${bild(i)}</button>`).join("")}</div>
       <div class="wku"><button data-wkx>Abbrechen</button><button class="on" data-wko>Speichern</button></div>${neu ? "" : `<div class="btnrow">${E.k ? `<button class="small" data-wkt>Titel öffnen</button>` : ""}<button class="small" data-wkl>Entfernen</button></div>`}</div>`;
   }
   const malen = oben => { if (!O.dlg.open) return; const y = O.body.scrollTop; O.body.innerHTML = E ? form() : liste(); O.body.scrollTop = oben ? 0 : y; };
-  const merk = () => { if (!E || !O.body.querySelector("#wkN")) return; E.n = O.body.querySelector("#wkN").value; E.d = O.body.querySelector("#wkD").value; E.j = O.body.querySelector("#wkJ").checked; };
+  const merk = () => { if (!E || !O.body.querySelector("#wkN")) return; E.n = O.body.querySelector("#wkN").value; E.d = O.body.querySelector("#wkD").value; E.j = O.body.querySelector("#wkJ").checked; E.w = O.body.querySelector("#wkW").checked; };
   const sichern = l => { if (!O.schreiben(l)) O.nein("Der Speicher ist voll, das wurde nicht gesichert"); };
   function speichern() {
     merk(); E.n = E.n.trim(); if (!E.n) { O.nein("Gib dem Countdown einen Namen"); O.body.querySelector("#wkN").focus(); return; } if (!O.ok(E)) { O.nein("Wähle ein Datum"); return; }
-    const l = O.lesen(), i = l.findIndex(e => e.i === E.i); if (i >= 0) { if (l[i].d !== E.d) delete E.q; l[i] = E; } else l.push({ ...E, i: "c" + Date.now().toString(36) }); sichern(l); E = null; malen(true);
+    const l = O.lesen(), i = l.findIndex(e => e.i === E.i); if (E.w) l.forEach(e => delete e.w); else delete E.w; /* höchstens einer hängt fest */ if (i >= 0) { if (l[i].d !== E.d) delete E.q; l[i] = E; } else l.push({ ...E, i: "c" + Date.now().toString(36) }); sichern(l); E = null; malen(true);
   }
   // Kinostart oder Staffel verschoben? Nur übernommene Termine ziehen mit
   function nachziehen() {
@@ -60,7 +60,7 @@
 #wkB h3{margin:20px 0 8px;font-size:15px}#wkB .note{margin:0 0 8px}.wkneu{width:100%;min-height:46px;margin:6px 0 10px}
 #wkB .wkk{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;margin:0 0 9px;padding:11px 14px;border:0;border-radius:18px;background:linear-gradient(120deg,color-mix(in srgb,var(--f) 82%,#fff),var(--f));color:#33222c;text-align:left}
 .wkk span{display:grid;gap:1px;min-width:0}.wkk b{font-size:16px;line-height:1.2;overflow-wrap:anywhere}.wkk small{font-size:12.5px;color:#33222cd0}.wkk em{display:grid;justify-items:center;font:600 12px/1.2 inherit;font-style:normal;text-align:center}.wkk u{font-size:29px;font-weight:800;line-height:1.05;text-decoration:none}
-.wkk.heute{outline:3px solid #fff;outline-offset:-6px}.wkk.heute em{font-size:18px;font-weight:800}
+#wkB .wkw{font-weight:700;color:#33222c}.wkk.heute{outline:3px solid #fff;outline-offset:-6px}.wkk.heute em{font-size:18px;font-weight:800}
 #wkB .wkm{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:11px;align-items:center;width:100%;margin:0;padding:7px 4px;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--text);text-align:left}.wkm img{width:38px;aspect-ratio:2/3;object-fit:cover;border-radius:6px}.wkm span{display:grid;min-width:0}.wkm b{font-size:14.5px;overflow-wrap:anywhere}.wkm small{color:var(--muted);font-size:12.5px}.wkm em{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:#06121c;font:700 21px/1 inherit;font-style:normal}
 .wkleer{display:grid;justify-items:center;gap:6px;padding:14px 0;text-align:center;color:var(--muted)}.wkleer b{color:var(--text);font-size:17px}.wkleer .wks{width:92px}
 .wkv{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 14px}#wkB .wkv button{display:inline-flex;align-items:center;gap:6px;min-height:40px}.wkv .wks{width:24px}

@@ -3295,7 +3295,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.83";
+const VERSION = "4.84";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -19537,11 +19537,11 @@ function jsDazu(n) { const hol = u => new Promise((ok, no) => { const s = docume
 const rdHilf = () => ({ dlg: $("#rdDlg"), body: $("#rdB"), zu: DCLOSE, esc, lesen: () => store.get("su_radio", null), schreiben: d => { stPut("su_radio", JSON.stringify(d)); }, tipp: () => vib("tipp"), sag: t => toast(t), licht: an => $$(".rradio").forEach(b => b.classList.toggle("neu", an)) });
 async function rdAuf() { if (!await jsDazu("radio")) { toastNein("Das Radio lädt beim ersten Mal aus dem Netz. Versuch es gleich noch einmal"); return; } if (!state.opts.radio) { state.opts.radio = true; saveOpts(); } raiseDlg($("#rdDlg")); RADIO.start(rdHilf()); RADIO.auf(); }
 async function rdLicht() { if (!state.opts.radio || !$(".rradio") || !await jsDazu("radio") || $("#rdDlg").open) return; RADIO.start(rdHilf()); RADIO.pruefen(); }
-// 📅 Wandkalender (wk): su_countdown = { l: [{ i, n Name, d Datum, s Symbol, f Farbe, j jährlich, k Titel, q Anlass }] }. Das Fenster liegt in daten/countdown.js
+// 📅 Wandkalender (wk): su_countdown = { l: [{ i, n Name, d Datum, s Symbol, f Farbe, j jährlich, w immer an der Wand, k Titel, q Anlass }] }. Das Fenster liegt in daten/countdown.js
 const wkUTC = d => { const [y, m, t] = d.split("-").map(Number); return Date.UTC(y, m - 1, t); }, wkOk = e => !!e && typeof e.n === "string" && /^\d{4}-\d\d-\d\d$/.test(e.d) && new Date(wkUTC(e.d)).toISOString().startsWith(e.d);
 const wkLes = () => { const l = store.get("su_countdown", null)?.l; return (Array.isArray(l) ? l : []).filter(wkOk).map(e => ({ ...e, i: String(e.i), s: e.s >= 0 && e.s < 50 ? e.s | 0 : 0, f: e.f >= 0 && e.f < 10 ? e.f | 0 : 0 })); };
 const wkZiel = (e, h = today()) => { if (!e.j || e.d >= h) return e.d; const md = e.d.slice(5); for (let y = +h.slice(0, 4); ; y++) { const d = `${y}-${md === "02-29" && new Date(Date.UTC(y, 2, 0)).getUTCDate() < 29 ? "02-28" : md}`; if (d >= h) return d; } };   // jährlich: das nächste Mal
-const wkTage = (e, h = today()) => Math.round((wkUTC(wkZiel(e, h)) - wkUTC(h)) / 864e5), wkNaechster = () => { const l = wkLes().map(e => [wkTage(e), e]), v = l.filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]); return v[0] || l.sort((a, b) => b[0] - a[0])[0] || null; };   // kommt nichts mehr, zählt der jüngste hoch
+const wkTage = (e, h = today()) => Math.round((wkUTC(wkZiel(e, h)) - wkUTC(h)) / 864e5), wkNaechster = () => { const l = wkLes().map(e => [wkTage(e), e]), v = l.filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]); return l.find(x => x[1].w) || v[0] || l.sort((a, b) => b[0] - a[0])[0] || null; };   // kommt nichts mehr, zählt der jüngste hoch
 document.documentElement.style.setProperty("--symb", `url("${BILD}raum/symbole.webp")`);
 const wkDa = () => !state.opts.raumOhne?.kal, wkNeu = () => { const b = $(".rkal"); if (b) b.outerHTML = wkHTML(); };
 function wkHTML() {
@@ -20900,6 +20900,12 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.84": [
+           "📅 Neu an der Wand im Raum: ein Kalender mit Countdowns. Antippen, dann Geburtstage, Urlaub und alles andere mit eigenem Symbol und eigener Farbe anlegen",
+           "🎬 Kinostarts und neue Staffeln aus deiner Merkliste hängst du mit einem Tipp an den Kalender. Verschiebt sich der Termin, zieht der Countdown mit",
+           "🎉 Vergangene Tage zählen hoch, zum Beispiel „seit 100 Tagen“. Mit „Immer am Kalender zeigen“ hängt ein Termin fest an der Wand",
+           "⏰ Neu in der Leseecke: Der Wecker auf dem Tisch ist ein Timer. Kreis mit dem Finger aufziehen, auch über eine Stunde hinaus. Läuft er, siehst du nur den Kreis",
+           "🍅 Pomodoro im Timer: Lernen und Pause im Wechsel, Zeiten und Runden stellst du selbst ein. Am Ende kommt Ton, Vibration oder beides"],
   "4.83": [
            "🖼 Atelier: Tipp auf ein Bild, dann siehst du alle sechs Rahmen groß",
            "💧 Neu im Atelier: der Farbtropfen. Tipp auf die bekleckste Sitzfläche, dann schwebt er über der ganzen App und nimmt Farben von Plakaten auf",
@@ -22401,7 +22407,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "30.12.2026", hours: 127 };
+const DEV_TIME = { from: "18.12.2026", to: "31.12.2026", hours: 131 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {

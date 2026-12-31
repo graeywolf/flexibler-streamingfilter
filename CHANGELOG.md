@@ -8,7 +8,7 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 ## v4.84 – Wandkalender und Timer
 - **📅 Wandkalender im Zimmer:** zeigt die Tage bis zum nächsten Termin, antippen öffnet die Countdowns als bunte Karten. Name, Datum, 50 eigene Symbole, zehn Farben, Vorlagen, jährliche Wiederholung (29. Februar sonst am 28.), Vergangenes zählt hoch. Monate nach dem Kalender gerechnet.
 - **🎬 Kinostarts und neue Staffeln** aus der Merkliste mit einem Tipp übernehmen. Verschiebt sich der Termin, zieht der Countdown mit. Auch aus der Filmklappe im Titel-Fenster.
-- **Am Kalender wahlweise** das Gesicht mit Zahl (Standard) oder das Symbol des Termins. Im Inventar abnehmbar.
+- **Am Kalender wahlweise** das Gesicht mit Zahl (Standard) oder das Symbol des Termins. Im Inventar abnehmbar. Mit „Immer am Kalender zeigen“ hängt ein Termin fest, auch einer, der hochzählt.
 - **⏰ Konzentrations-Timer:** Wecker auf dem Tisch der Leseecke. Kreis mit dem Finger aufziehen, über 60 Minuten hinaus liegt die nächste Runde dunkler darüber (bis 4 Stunden). Läuft er, ist nur der Kreis zu sehen; Uhrzeit und Zahlenkranz zuschaltbar.
 - **Pomodoro** mit eigener Lern- und Pausenzeit und Runden, eigene Timer mit Name und Farbe, drei Klänge, Ton, Vibration, beides oder stumm. Der Bildschirm bleibt an, solange er offen läuft; Neuladen übersteht er.
 - Beides liegt in eigenen Dateien (`daten/countdown.js`, `daten/timer.js`) und lädt erst beim ersten Öffnen.
