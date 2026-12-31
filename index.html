@@ -8613,7 +8613,7 @@ async function openPerson(pid, fresh = false, wahl = null) {
     }
     if (!p.profile_path) pgenTop(p.id, [...map.values()].sort((a, b) => (b.popularity || 0) - (a.popularity || 0)));
     if (weg()) return; personState = { p, items, works: [...map.values()].map(r => norm(r)).sort((a, b) => b.votes - a.votes), infos: null, sort: "pop", ...wahl, roles, epTot: personState?.p?.id === p.id ? personState.epTot : new Map() };
-    renderPerson();
+    renderPerson(); socNach(p);
     viewedPut("p:" + p.id, p.name, "", p.profile_path);
     personState.infos = await Promise.all(items.map(it => titleProviders(it.type, it.id).catch(() => null)));
     if (weg()) return; renderPerson(); fillEpTotals(p.id);
@@ -8635,7 +8635,7 @@ function renderPerson() {
     <div class="phead"><div class="ph${p.deathday ? " dead" : ""}" data-cact="pgallery" data-help="Antippen: Fotos groß ansehen" ${ph(p.profile_path, "w300")}>${p.profile_path ? "" : noPic(p.id)}${hutOf(p)}</div>
       <div><h2>${esc(p.name)}</h2><div class="sub">${esc(meta)}</div>${auch.length ? `<div class="sub pauch">Auch: ${esc(auch.join(", "))}</div>` : ""}
         ${p.imdb_id || (state.opts.devWd && p.external_ids?.wikidata_id) ? `<div class="links">${p.imdb_id ? `<a href="https://www.imdb.com/name/${esc(p.imdb_id)}/" target="_blank" rel="noopener" title="Bei IMDb öffnen">IMDb</a>` : ""}<a href="https://www.themoviedb.org/person/${p.id}" target="_blank" rel="noopener" title="Bei TMDB öffnen">TMDB</a>${state.opts.devWd && p.external_ids?.wikidata_id ? `<a href="https://www.wikidata.org/wiki/${esc(p.external_ids.wikidata_id)}" target="_blank" rel="noopener" title="Bei Wikidata öffnen">Wikidata</a>` : ""}</div>` : ""}
-        ${socHTML(p)}
+        <div id="pSoc">${socHTML(p)}</div>
         ${p.biography ? `<div class="bio" data-cact="bio">${esc(p.biography)}</div>` : ""}</div></div>
     <div class="pfol">${mkOn() ? `<button class="small" data-cact="mkcard" data-help="Eine eigene Sammelkarte dieser Person bauen: Titel, Grad und Bild wählen">${zi("tcards")}Karte erzeugen</button>` : ""}<button class="small folg" data-cact="follow" aria-pressed="${!!follows.persons[p.id]}">${follows.persons[p.id] ? zi("stern", "voll") + "Gefolgt" : zi("stern") + "Folgen"}</button></div>
     <div class="prow">
@@ -14898,7 +14898,16 @@ $("#mrDlg").addEventListener("click", e => {
 $("#mrDlg").addEventListener("change", e => { if (e.target.id === "mrS" && MR.a) MR.a.currentTime = +e.target.value; });
 $("#mrDlg").addEventListener("close", () => { if (MR.an) { MR.a.pause(); MR.an = false; } MR.i = -1; $("#mrP").hidden = true; $("#mrP").dataset.i = ""; });
 document.addEventListener("click", e => { if (e.target.closest("[data-mropen]")) { vib("tipp"); openMaerchen(); } });
-// 🔗 Social Media einer Person (zugeklappt)
+// 🔗 Social Media einer Person (zugeklappt). Hat TMDB gar nichts, kommen die Profile aus Wikidata
+const SOC_WD = [["instagram_id", "P2003"], ["tiktok_id", "P7085"], ["youtube_id", "P2397"], ["twitter_id", "P2002"], ["facebook_id", "P2013"]], socDa = new Map();
+async function socNach(p) {
+  const x = p.external_ids, q = x?.wikidata_id; if (!/^Q\d+$/.test(q || "") || SOC_WD.some(([k]) => x[k])) return;
+  try {
+    if (!socDa.has(q)) { const r = await wdSparql(`SELECT ?p ?v WHERE { VALUES (?p ?d) { ${SOC_WD.map(([k, w]) => `("${k}" wdt:${w})`).join(" ")} } wd:${q} ?d ?v }`), o = {}; for (const z of r) o[z.p.value] ||= z.v.value; socDa.set(q, o); }
+    for (const [k] of SOC_WD) if (socDa.get(q)[k]) x[k] = socDa.get(q)[k];
+    if (personState?.p === p && $("#pSoc")) $("#pSoc").innerHTML = socHTML(p);
+  } catch { }   // Wikidata gerade nicht da: beim nächsten Öffnen wieder
+}
 function socHTML(p) {
   const x = p.external_ids || {}, ok = v => /^@?[\w.\-]{1,100}$/.test(v || "") ? v.replace(/^@/, "") : "", l = [["Instagram", ok(x.instagram_id), "https://www.instagram.com/"], ["TikTok", ok(x.tiktok_id), "https://www.tiktok.com/@"], ["YouTube", ok(x.youtube_id), /^UC[\w-]{22}$/.test(x.youtube_id || "") ? "https://www.youtube.com/channel/" : "https://www.youtube.com/@"], ["X", ok(x.twitter_id), "https://x.com/"], ["Facebook", ok(x.facebook_id), "https://www.facebook.com/"]].filter(y => y[1]);
   return l.length ? `<details class="psoc"><summary>${zi("link")} Social Media</summary><div class="links">${l.map(([n, v, u]) => `<a href="${u}${esc(v)}" target="_blank" rel="noopener noreferrer" data-copy="${esc(v)}" data-help="Lange drücken kopiert den Namen">${n}</a>`).join("")}</div></details>` : "";
