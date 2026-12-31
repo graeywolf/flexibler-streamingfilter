@@ -56,7 +56,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | **Gesehen** | Alles Geschaute mit deinen Sternen, filter- und sortierbar |
 | **Bücher** | Titel oder Autor suchen, ＋ merkt. Buch antippen: Gemerkt, Lese ich, Gelesen, Sterne, Lieblingsbuch, Verfilmungen und die ganze Reihe |
 | **Abo-Check** | Lohnt sich ein Monat bei einem Dienst, den du nicht hast? 🧮 Optimierer für deine Merkliste. „Tarife“ zeigt Preis, Bild, Geräte, Werbung und Download des Dienstes (auch: Dienst in der Leiste lange drücken) |
-| **Statistik** | ✨ Jahr als Story, geschaute Zeit, 📔 Seh-Jahr, Dein Geschmack (auch als Netz), 🌍 Filmwelt, Bewertungen |
+| **Statistik** | ✨ Jahr als Story, geschaute Zeit, ⏳ Deine Zeit, 📔 Seh-Jahr, Dein Geschmack (auch als Netz), 🌍 Filmwelt, Bewertungen |
 
 ---
 
@@ -170,6 +170,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 📤 Teilen | Knopf im Titel-Fenster, einschaltbar unter ⚙ → 🎬 Titel-Fenster |
 | 📱 App-Symbol lange drücken | Kurzbefehle: Suchen, Was schauen?, Schnell merken, Merkliste (Android, installierte App) |
 | 📅 Rückblick | In der Statistik: was du heute vor einem Jahr, einem halben Jahr oder einem Monat geschaut hast |
+| ⏳ Deine Zeit | Oben in der Statistik: Stunden am Tag, in der Woche oder in 30 Tagen. Seitlich wischen wechselt die Woche, ein Tipp auf den Tag zeigt, was es war. „War früher“ nimmt etwas heraus, „Höhe und Rahmen“ stellt die Balken und deinen eigenen Rahmen ein |
 | 🗓 Letzte 30 Tage | Oben in der Statistik: was du im letzten Monat geschaut hast, ▲/▼ im Vergleich zum Monat davor |
 | ⚡ | Merkliste vom letzten Mal – wird gerade im Hintergrund frisch geprüft |
 | 🧭 Übersichtlich-Modus | ⚙ → 🧭: Umschaltleiste unter 🔥/🎬/🏢 und 👤/🃏/🏆, Sprungleiste in der Statistik. Aus = Bedienung wie bis 4.3 |

@@ -1759,6 +1759,22 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   /* Wandkalender (wk), Fenster in daten/countdown.js, und Wecker (tm), Fenster in daten/timer.js */
   .room .rkal { position: absolute; z-index: 0; left: 44%; top: 38.8%; width: 10%; height: 9.5%; min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; } .rkal::after { content: ""; position: absolute; inset: -9% -10%; } .rkal > i { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 4%; filter: drop-shadow(2px 4px 3px #0008) brightness(calc(var(--kh, .93) + var(--ls, 0) * .25)); } .rkal svg { width: 100%; height: 100%; display: block; } .rkal .wks { position: absolute; left: 21%; top: 38%; width: 52%; aspect-ratio: 1; background: var(--symb) 0 0 / 1000% 500% no-repeat; } .rkal.bald > i { animation: rkal 9s 2s infinite; } @keyframes rkal { 0%, 10%, 100% { transform: none; } 2% { transform: rotate(-6deg); } 4% { transform: rotate(5deg); } 6% { transform: rotate(-3deg); } 8% { transform: rotate(1.5deg); } } @media (prefers-reduced-motion: reduce) { .rkal.bald > i { animation: none; } }
   .rminv .wkinv { position: relative; background: center / 78% auto no-repeat; } .lein .letm { position: absolute; left: 35.8%; top: 81.2%; width: 9.6%; aspect-ratio: 1; min-height: 0; padding: 0; border: 0; background: none; } .lein .letm.hin { top: 79%; left: 37.4%; } .letm::after { content: ""; position: absolute; inset: -8% -6%; } .letm img { width: 100%; display: block; pointer-events: none; filter: drop-shadow(1px 4px 3px #0007) brightness(var(--ph, .96)); } .letm i { position: absolute; left: 27.5%; top: 38.5%; width: 45%; height: 45%; border-radius: 50%; pointer-events: none; }
+  /* ⏳ Deine Zeit (zv) */
+  .zv { --zvs: var(--accent); --zvf: var(--star); position: relative; z-index: 2; touch-action: pan-y; } .zvs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .zvs button { min-height: 40px; }
+  .zvk { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; } .zvk span { font-weight: 600; } .zvk button { width: 44px; min-height: 40px; padding: 0; border: 0; background: none; box-shadow: none; color: var(--text); font-size: 26px; line-height: 1; } .zvk button:disabled { opacity: .25; }
+  .zvg0 { text-align: center; font-size: 15px; } .zvg0 b { font-size: 29px; font-weight: 800; font-variant-numeric: tabular-nums; } .zvh { display: grid; justify-items: center; min-height: 19px; font-size: 13px; color: #b3b9c5; text-align: center; } .zvh .wen { color: #7ddc9a; }
+  .zvch { position: relative; margin: 16px 0 0 20px; } .zvch > em { position: absolute; left: 0; right: 0; height: 0; border-top: 1px solid var(--line); pointer-events: none; } .zvch u { position: absolute; left: -18px; top: -8px; font: 11.5px/1.3 inherit; font-style: normal; font-size: 11.5px; line-height: 15px; color: var(--muted); text-decoration: none; } .zvch .zvr { border-top: 2px dashed #ff8fa3; z-index: 3; }
+  .zvbs { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); } .zvbs button { display: block; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); font-size: 14px; line-height: 1.3; text-align: center; opacity: 1; } .zvbs b, .zvbs small { display: block; font-weight: 500; } .zvbs b { margin-top: 6px; } .zvbs small { min-height: 16px; font-size: 12px; color: #b3b9c5; white-space: nowrap; } .zvbs .hd b { font-weight: 800; color: var(--accent); } .eng small { margin: 5px -8px 0; }
+  .zvb { display: block; position: relative; height: var(--h); width: min(64%, 30px); margin: auto; transform-origin: 50% 100%; } .eng .zvb { width: 74%; } .zvl { position: absolute; inset: 0; overflow: hidden; } .zvst { position: absolute; left: 0; right: 0; border-radius: 6px 6px 0 0; overflow: hidden; } .eng .zvst { border-radius: 3px 3px 0 0; } .zvst i { display: block; } .zv i.f { background: var(--zvf); } .zv i.s { background: var(--zvs); }
+  .ue { position: relative; z-index: 4; } .zvo { position: absolute; bottom: 100%; left: 0; right: 0; pointer-events: none; opacity: .5; } .zvg { position: absolute; inset: 0; overflow: hidden; } .zvg.r { transform: translateX(-4px); } .zvg.c { transform: translateX(4px); } .zvg.r i { background: #ff2e63 !important; } .zvg.c i { background: #17e9e1 !important; }
+  .zvo s { position: absolute; left: -7px; width: 22px; height: 4px; top: 22%; background: var(--zvf); box-shadow: 12px 0 0 #17e9e1; } .zvo s + s { left: 6px; top: 48%; height: 3px; box-shadow: -13px 0 0 #ff2e63; } .zvo s + s + s { left: -5px; top: 74%; } .eng .zvo s { width: 9px; left: -3px; box-shadow: 5px 0 0 #17e9e1; } .ue q { quotes: none; position: absolute; left: 50%; translate: -50% 0; padding: 1px 6px; border-radius: 8px; background: #e9ebf0; color: #101217; font-weight: 800; font-size: 12.5px; white-space: nowrap; pointer-events: none; }
+  .zv.wart .zvb { transform: scaleY(0); } .zv.los .zvb { animation: zvhoch .5s cubic-bezier(.2, .9, .3, 1.08) backwards; animation-delay: calc(var(--i) * 45ms); } .zv.los .eng .zvb { animation-delay: calc(var(--i) * 12ms); }
+  .zv.los .zvo { animation: zvaus 2.6s .5s linear backwards; } .zv.los .zvg { animation: zvgl .42s .5s steps(1) 5; } .zv.los .zvg.c { animation-direction: reverse; } .zv.los .zvo s { animation: zvgl .3s .5s steps(1) 7 reverse; }
+  @keyframes zvhoch { from { transform: scaleY(0); } } @keyframes zvaus { 0%, 80% { opacity: 1; } } @keyframes zvgl { 0% { transform: translateX(-7px); } 18% { transform: translate(5px, 3px); } 36% { transform: translateX(-2px) skewX(-14deg); } 54% { transform: translate(8px, -4px); } 72% { transform: translateX(0) skewX(9deg); } 88% { transform: translate(-5px, 2px); } }
+  .zvleg { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px; font-size: 12.5px; color: #b3b9c5; } .zvleg span { display: flex; align-items: center; gap: 5px; } .zvleg i { width: 11px; height: 11px; border-radius: 3px; } .zvleg .li { width: 16px; height: 0; border-top: 2px dashed #ff8fa3; border-radius: 0; } .zvhin { margin-top: 6px; text-align: center; }
+  .zvu svg { display: block; width: min(56%, 220px); margin: 8px auto 12px; } .zvu text { text-anchor: middle; fill: var(--text); } .zvu .kl { fill: var(--muted); } .zv.los .zvu svg { animation: zvrein .4s ease-out; } @keyframes zvrein { from { opacity: 0; transform: rotate(-40deg) scale(.9); } }
+  .zvz { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 11px; align-items: center; padding: 7px 0; border-top: 1px solid var(--line); } .zvz.nt .zvp, .zvz.nt b { opacity: .6; } .zvz b { display: block; font-size: 14.5px; line-height: 1.25; overflow-wrap: anywhere; } .zvz small { font-size: 12.5px; color: #b3b9c5; } .zvz .zvp { width: 40px; min-height: 0; aspect-ratio: 2/3; padding: 0; border: 0; border-radius: 6px; background: #252b38 center/cover; display: grid; place-items: center; } .zvz .small { min-height: 40px; } .zv h4 { margin: 14px 0 6px; font-size: 13.5px; }
+  .zve { margin-top: 10px; border-top: 1px solid var(--line); } .zve summary { padding: 11px 0 3px; font-size: 13.5px; color: #b3b9c5; } .zve > span { display: block; margin: 8px 0 5px; font-size: 13.5px; } .zve > div { display: flex; gap: 6px; } .zve > div button { flex: 1; min-height: 40px; padding: 6px 2px; }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -2637,6 +2653,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
       <label class="tog" data-help="Zeigt in der Merkliste ein Auswahlfeld 🎭 Stimmung: leicht, spannend, gruselig, fantastisch, nachdenklich, romantisch."><input type="checkbox" id="optMood"> 🎭 Stimmungs-Filter in der Merkliste</label>
       <label class="tog" data-help="Markierst du eine Serie als gesehen, fragt die App kurz, ob du alle bisher erschienenen Folgen gesehen hast – dann sind sie im 📺 Fortschritt abgehakt und neue Staffeln fallen auf."><input type="checkbox" id="optAskEps"> 👁 Bei Serien nachfragen: alle Folgen gesehen?</label>
       <div data-ex="set" data-ii class="help">Hakt alle erschienenen Folgen ab, ohne sie im Tagebuch als heute geschaut zu zählen. Neue Staffeln stehen dann unter ▶ und 🔔.</div>
+      <label class="tog" style="margin-top:8px" data-help="Hakst du eine ganze Staffel oder alle Folgen davor ab, zählt das entweder für heute oder als früher gesehen. Davon hängt „Deine Zeit“ in der Statistik ab.">⏳ Ganze Staffel abgehakt: <select id="optWannEp"><option value="">nachfragen</option><option value="heute">heute geschaut</option><option value="alt">früher gesehen</option></select></label>
       <label class="tog" style="margin-top:8px" data-help="Hakst du bei einer abgeschlossenen oder abgesetzten Serie die letzte Folge ab, landet sie automatisch unter Gesehen. Mit 👁 im Titel holst du sie zurück."><input type="checkbox" id="optAutoSeen"> ✓ Alle Folgen abgehakt → automatisch zu Gesehen <span class="note">(nur bei abgeschlossenen &amp; abgesetzten Serien)</span></label>
       <label class="tog"><input type="checkbox" id="optYearBox"> ✨ „Dein Jahr“ in der Statistik zeigen</label>
       <div style="margin-top:10px"><button class="small" id="kdResetNo" data-help="❓ Kennst du das? merkt sich, was du nicht gesehen hast, damit es nicht wieder kommt. Hier vergisst die App das wieder.">❓ „Nicht gesehen“ vergessen</button> <span class="note" id="kdNoCount"></span></div>
@@ -3187,6 +3204,15 @@ if (/[?&]demo=1/.test(location.search)) (() => {
     </div>
   </div>
 </dialog>
+<dialog id="zvDlg">
+  <div class="dlg">
+    <h2>Wann geschaut?</h2>
+    <p id="zvT"></p>
+    <label class="tog" style="margin:8px 0 2px"><input type="checkbox" id="zvOff"> Nicht mehr fragen, immer so</label>
+    <div class="note" style="margin-bottom:10px">Änderbar: ⚙ → Merkliste &amp; Gesehen</div>
+    <div class="actions"><button data-zvf="heute">Heute</button><button data-zvf="alt" class="on">Schon früher</button></div>
+  </div>
+</dialog>
 <dialog id="epAskDlg">
   <div class="dlg">
     <h2>👁 Alles gesehen?</h2>
@@ -3295,7 +3321,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
 "use strict";
 
 // ================= Grundeinstellungen =================
-const VERSION = "4.84";
+const VERSION = "4.85";
 // ===== Unterstützen: hier die eigenen Links eintragen (leer = Knopf fehlt) =====
 const SUPPORT_LINKS = {
   kofi: "",     // z. B. "https://ko-fi.com/DEINNAME"
@@ -3604,7 +3630,9 @@ function toastStern(text, k) {   // Meldung mit Sternen zum gleich Bewerten
   t.append(b); toastRun(8000);
 }
 function toastAct(text, label, fn, ms = 8000) {
-  toast(text);
+  toast(text); toastKnopf(label, fn, ms);
+}
+function toastKnopf(label, fn, ms = 8000) {   // hängt einen Knopf an die gerade gezeigte Meldung
   const t = $("#toast"), b = document.createElement("button");
   b.className = "small tbtn"; b.textContent = label; b.onclick = e => { e.stopPropagation(); hideToast(); fn(); };
   t.append(" ", b); toastRun(ms);
@@ -6072,6 +6100,7 @@ async function loadStats() {
       ${lang ? `<button class="tile" data-lb="movie:${lang.id}"><div class="v">${lang.minutes} Min.</div><div class="l">längster: ${esc(lang.title)}</div></button>` : laender ? `<div class="tile"><div class="v">${laender}</div><div class="l">${laender === 1 ? "Land" : "Länder"}</div></div>` : ""}
     </div>
     <div class="sxl sxg${tuer.length % 2 ? " un" : ""}">${story ? statTuer([`class="voll" data-story="${sy}"`, "funke", `Dein Jahr ${sy}`, "als Story ansehen"]) : ""}${tuer.map(k => statTuer(ST_TUER[k])).join("")}</div>
+    ${zvHTML()}
     ${monthHTML()}
     ${worldHTML(items)}
     ${heatmapHTML(months.map(({ y, m }, i) => [y + "-" + m, monthCount[i]]))}
@@ -6085,7 +6114,7 @@ async function loadStats() {
     </div>`}
     ${best.length ? `<div class="panel"><h3 class="sxh">${zi("herz")}Deine Lieblinge</h3><div class="sxr"><div class="lbr">${best.map(s => `<button class="vw" data-lb="${s.type}:${s.id}"><span class="vwp"${s.poster ? ` style="background-image:url('${IMG}${imgSz("w185")}${esc(s.poster)}')"` : ""}>${s.poster ? "" : zi("film")}</span><span class="vwn">${esc(s.title)}</span><span class="note">${"★".repeat(s.rating)}</span></button>`).join("")}</div></div></div>` : ""}`;
   box.querySelectorAll(".hmwrap, .tl").forEach(w => (w.scrollLeft = w.scrollWidth));
-  statJump();
+  zvLos(); statJump();
   setStatus(`Statistik · ${typeName(state.type)}`);
 }
 
@@ -6115,14 +6144,99 @@ function lookbackHTML() {
 }
 $("#stats").addEventListener("click", e => { const b = e.target.closest("[data-lb]"); if (b) { const [t, id] = b.dataset.lb.split(":"); openDetail(t, Number(id)); } });
 
+// ⏳ Deine Zeit (zv): Tag, Woche, 30 Tage mit immer gleicher Höhe. Was über die Höhe geht, bricht als Anzeigefehler oben aus.
+// Quelle ist das Tagebuch. nt = nachgetragen: mehrere Staffeln oder viele Filme in einem Rutsch abgehakt, zählt nicht als geschaut (außer v = selbst bestätigt)
+const ZV = { a: "woche", t: null, auf: false }; let zvC = null;
+const zvTag = (t, n = 0) => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime(); };
+const zvHm = m => { m = Math.round(m); return `${m / 60 | 0}:${String(m % 60).padStart(2, "0")}`; };
+function zvDaten() {
+  if (zvC) return zvC; queueMicrotask(() => { zvC = null; });
+  const film = k => k.startsWith("movie:"), min = k => film(k) ? seen[k]?.minutes || 110 : seen[k]?.epMin || progress[k]?.epMin || epRt[k.slice(3)] || 45, da = new Set(diary.map(x => x.k));
+  const l = diary.filter(x => x.k && x.t).map(x => ({ t: x.t, k: x.k, s: x.s, e: x.e, imp: x.imp, v: x.v, x }));
+  for (const [k, x] of Object.entries(seen)) if (film(k) && x.seenAt > 1e11 && !x.late && !da.has(k)) l.push({ t: x.seenAt, k, imp: x.imp });
+  l.sort((a, b) => a.t - b.t); l.forEach(x => { x.f = film(x.k); x.m = min(x.k); });
+  // In einem Rutsch: weniger als zehn Minuten Abstand, kürzer als jeder Film
+  const kett = new Map(), zu = c => { if (c[0].f ? c.length >= 4 : c.length >= 12 && new Set(c.map(x => x.s)).size > 1) c.forEach(x => { if (!x.v) x.nt = 1; }); };
+  for (const x of l) { const g = x.f ? "f" : x.k, c = kett.get(g), z = c?.at(-1); if (z && (x.t - z.t <= 6e5 || x.imp && z.imp && zvTag(x.t) === zvTag(z.t))) c.push(x); else { if (c) zu(c); kett.set(g, [x]); } } kett.forEach(zu);
+  // Mehr als 24 Stunden an einem Tag gibt es nicht: die größten Brocken raus
+  const tage = new Map(); for (const x of l) if (!x.nt) { const d = zvTag(x.t); (tage.get(d) || tage.set(d, []).get(d)).push(x); }
+  for (const t of tage.values()) { let s = t.reduce((a, x) => a + (x.v ? 0 : x.m), 0); if (s <= 1440) continue; const g = new Map(); t.forEach(x => { if (!x.v) (g.get(x.k) || g.set(x.k, []).get(x.k)).push(x); }); for (const c of [...g.values()].sort((a, b) => b.length * b[0].m - a.length * a[0].m)) { if (s <= 1440) break; c.forEach(x => { x.nt = 1; s -= x.m; }); } }
+  return zvC = l;
+}
+const zvSum = (a, b) => { const r = { f: 0, s: 0, m: 0, l: [] }; for (const x of zvDaten()) if (x.t >= a && x.t < b) { r.l.push(x); if (!x.nt) { r[x.f ? "f" : "s"] += x.m; r.m += x.m; } } return r; };
+function zvRaum() {   // Zeitraum um den gewählten Tag: [Anfang, Ende, Name, davor-Name]
+  const h = zvTag(Date.now()), t = ZV.t = Math.min(ZV.t ?? h, h), kurz = (x, j) => new Date(x).toLocaleDateString("de-DE", { day: "numeric", month: "short", ...(j ? { year: "numeric" } : {}) }), wie = Math.round((h - t) / 864e5);
+  if (ZV.a === "tag") return { a: t, b: zvTag(t, 1), n: wie < 2 ? ["Heute", "Gestern"][wie] : new Date(t).toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" }), v: wie ? "am Tag davor" : "gestern", w: 1 };
+  if (ZV.a === "woche") { const a = zvTag(t, -((new Date(t).getDay() + 6) % 7)), b = zvTag(a, 7), w = Math.round((zvTag(h, -((new Date(h).getDay() + 6) % 7)) - a) / 6048e5); return { a, b, n: w < 2 ? ["Diese Woche", "Letzte Woche"][w] : `${kurz(a)} bis ${kurz(zvTag(b, -1), new Date(a).getFullYear() !== new Date().getFullYear())}`, v: w ? "in der Woche davor" : "letzte Woche", w: 7 }; }
+  const n = Math.floor(wie / 30), b = zvTag(h, 1 - n * 30), a = zvTag(b, -30); return { a, b, n: n ? `${kurz(a)} bis ${kurz(zvTag(b, -1))}` : "Letzte 30 Tage", v: "in den 30 Tagen davor", w: 30 };
+}
+function zvSatz(r, sum) {   // läuft der Zeitraum noch, zählt der Vergleich nur bis zur selben Uhrzeit
+  const jetzt = Date.now(), offen = jetzt < r.b && r.w < 30, va = zvTag(r.a, -r.w), v = zvSum(va, offen ? va + (jetzt - r.a) : r.a).m, x = sum.m - v, rahm = state.opts.zeitRahm | 0, z = [];
+  if (v) z.push(Math.abs(x) < 10 ? `<span>So viel wie ${r.v}</span>` : `<span class="${x < 0 ? "wen" : ""}">${zvHm(Math.abs(x))} Std. ${x < 0 ? "weniger" : "mehr"} als ${r.v}${offen ? " bis jetzt" : ""}</span>`);
+  if (rahm) { if (r.w === 1) { const y = rahm * 60 - sum.m; z.push(`<span>${y >= 0 ? `${offen ? "noch " : ""}${zvHm(y)} Std. ${offen ? "in deinem" : "unter deinem"} Rahmen` : `${zvHm(-y)} Std. über deinem Rahmen`}</span>`); } else { let ok = 0, n = 0; for (let d = Math.max(r.a, zvTag(zvDaten()[0].t)); d < r.b && d <= jetzt; d = zvTag(d, 1)) { n++; if (zvSum(d, zvTag(d, 1)).m <= rahm * 60) ok++; } z.push(`<span>An ${ok} von ${n} ${n === 1 ? "Tag" : "Tagen"} in deinem Rahmen</span>`); } }
+  return z.join("");
+}
+function zvBalken(r) {
+  const H = 116, mx = [3, 5, 8].includes(state.opts.zeitMax) ? state.opts.zeitMax : 5, px = m => m / 60 / mx * H, rahm = state.opts.zeitRahm | 0, heute = zvTag(Date.now()), tage = []; for (let d = r.a; d < r.b; d = zvTag(d, 1)) tage.push(d);
+  const st = (f, s, o) => `<span class="zvst" style="${o}"><i class="f" style="height:${f}px"></i><i class="s" style="height:${s}px"></i></span>`;
+  return `<div class="zvch${r.w > 7 ? " eng" : ""}" style="--h:${H}px;--n:${tage.length}">${Array.from({ length: mx > 5 ? 5 : mx + 1 }, (_, i) => mx > 5 ? i * 2 : i).map(h => `<em style="bottom:calc(100% - ${H}px + ${px(h * 60)}px)"><u>${h}</u></em>`).join("")}${rahm && rahm <= mx ? `<em class="zvr" style="bottom:calc(100% - ${H}px + ${px(rahm * 60)}px)"></em>` : ""}
+    <div class="zvbs">${tage.map((d, i) => { const x = zvSum(d, zvTag(d, 1)), k = Math.min(1, mx * 180 / (x.m || 1)), f = px(x.f) * k, s = px(x.s) * k, ue = f + s > H + 1, dt = new Date(d), nt = x.l.some(y => y.nt), o = Math.min(f + s - H, 2 * H);
+      return `<button data-zvt="${d}" class="${ue ? "ue" : ""}${d === heute ? " hd" : ""}"${d > heute ? " disabled" : ""} style="--i:${i}" aria-label="${dt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" })}: ${zvHm(x.m)} Stunden${nt ? ", dazu Nachgetragenes" : ""}"><span class="zvb"><span class="zvl">${st(f, s, "bottom:0")}</span>${ue ? `<span class="zvo" style="height:${o}px">${["r", "c", ""].map(q => `<span class="zvg ${q}">${st(f, s, `bottom:-${H}px`)}</span>`).join("")}<s></s><s></s><s></s></span><q style="bottom:${H + o + 3}px">${zvHm(x.m)}</q>` : ""}</span>${r.w > 7 ? `<small>${(tage.length - 1 - i) % 7 === 0 ? `${dt.getDate()}.` : ""}</small>` : `<b>${dt.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "")}</b><small>${d > heute ? "" : x.m ? zvHm(x.m) : nt ? "+" : "–"}</small>`}</button>`; }).join("")}</div></div>
+    <div class="zvleg"><span><i class="s"></i>Serien</span><span><i class="f"></i>Filme</span>${rahm ? `<span><i class="li"></i>dein Rahmen ${rahm} Std.</span>` : ""}</div><div class="note zvhin">Tippe auf einen Tag, dann siehst du, was es war.</div>`;
+}
+function zvUhr(r, x) {   // 24 Stunden im Kreis: vom Abhaken aus rückwärts gerechnet, deshalb ungefähr
+  const P = (R, h) => { const w = h / 12 * Math.PI; return `${(50 + R * Math.sin(w)).toFixed(2)} ${(50 - R * Math.cos(w)).toFixed(2)}`; }, bo = []; let vor = Infinity;
+  for (const y of x.l.filter(y => !y.nt && !y.imp).reverse()) { const e = Math.min(y.t, vor), a = Math.max(r.a, e - y.m * 6e4); vor = a; if (e - a > 6e4) bo.push([(a - r.a) / 36e5, Math.min(24, (e - r.a) / 36e5), y.f]); }
+  const gr = new Map(); x.l.forEach((y, i) => { const g = y.k + (y.nt ? "|n" : ""); (gr.get(g) || gr.set(g, []).get(g)).push(y); }); const G = [...gr].sort((a, b) => a[0].endsWith("|n") - b[0].endsWith("|n") || b[1].length * b[1][0].m - a[1].length * a[1][0].m);
+  const inf = k => seen[k] || watch[k] || progress[k] || itemCache.get(k) || recent[k]?.d || {}, folg = l => { const s = [...new Set(l.map(y => y.s).filter(y => y != null))].sort((a, b) => a - b), e = l.map(y => y.e).filter(y => y != null).sort((a, b) => a - b); return `${!s.length ? "" : s.length > 1 ? `Staffel ${s[0]} bis ${s.at(-1)} · ` : e.length > 1 ? `S${s[0]} E${e[0]} bis E${e.at(-1)} · ` : `S${s[0]} E${e[0]} · `}${plural(l.length, "Folge", "Folgen")}`; };
+  const zeile = ([g, l]) => { const k = l[0].k, i = inf(k), po = i.poster || i.poster_path, n = l[0].nt; return `<div class="zvz${n ? " nt" : ""}"><button class="zvp" data-lb="${esc(k)}" aria-label="${esc(i.title || i.name || "Titel")} öffnen"${po ? ` style="background-image:url('${IMG}${imgSz("w92")}${esc(po)}')"` : ""}>${po ? "" : zi("film")}</button><div><b>${esc(i.title || i.name || "Titel")}</b><small>${l[0].f ? "Film" : folg(l)} · ${zvHm(l.reduce((a, y) => a + y.m, 0))} Std.</small></div><button class="small" data-zv${n ? "m" : "w"}="${esc(g)}">${n ? "Doch mitzählen" : "War früher"}</button></div>`; };
+  const ja = G.filter(y => !y[0].endsWith("|n")), nein = G.filter(y => y[0].endsWith("|n"));
+  return `<div class="zvu"><svg viewBox="0 0 100 100" role="img" aria-label="${zvHm(x.m)} Stunden geschaut"><circle cx="50" cy="50" r="40" fill="none" stroke="#2f3442" stroke-width="13"/>${bo.map(([a, b, f]) => `<path d="M${P(40, a)}A40 40 0 ${b - a > 12 ? 1 : 0} 1 ${P(40, Math.min(b, a + 23.99))}" fill="none" stroke="var(--zv${f ? "f" : "s"})" stroke-width="13"/>`).join("")}${[0, 6, 12, 18].map(h => { const [a, b] = P(28.5, h).split(" "); return `<text x="${a}" y="${+b + 2.3}" font-size="6.5" class="kl">${h}</text>`; }).join("")}<text x="50" y="52" font-size="15" font-weight="800">${zvHm(x.m)}</text><text x="50" y="60" font-size="6.5" class="kl">Stunden</text></svg></div>
+    ${ja.length ? `${ja.map(zeile).join("")}` : `<p class="note zvhin">An diesem Tag nichts geschaut.</p>`}${nein.length ? `<h4>Nachgetragen, zählt nicht mit</h4>${nein.map(zeile).join("")}` : ""}${bo.length ? `<div class="note zvhin" data-ex="graph">Die Uhr rechnet vom Abhaken zurück und ist deshalb ungefähr.</div>` : ""}`;
+}
+function zvInnen() {
+  const r = zvRaum(), x = zvSum(r.a, r.b), h = Date.now(), erst = zvDaten()[0]?.t ?? h, seg = (l, w, k) => l.map(([v, t]) => `<button class="small${v === w ? " on" : ""}" data-zvo="${k}:${v}" aria-pressed="${v === w}">${t}</button>`).join("");
+  return `<h3 class="sxh">${zi("dauer")}Deine Zeit</h3><div class="zvs">${[["tag", "Tag"], ["woche", "Woche"], ["mon", "30 Tage"]].map(([k, t]) => `<button class="small${ZV.a === k ? " on" : ""}" data-zva="${k}" aria-pressed="${ZV.a === k}">${t}</button>`).join("")}</div>
+    <div class="zvk"><button data-zvd="-1" aria-label="Zurück"${r.a <= erst ? " disabled" : ""}>‹</button><span>${r.n}</span><button data-zvd="1" aria-label="Weiter"${r.b > h ? " disabled" : ""}>›</button></div>
+    ${r.w === 1 ? "" : `<div class="zvg0"><b>${zvHm(x.m)}</b> Std.</div>`}<div class="zvh">${zvSatz(r, x)}</div>${r.w === 1 ? zvUhr(r, x) : zvBalken(r)}
+    <details class="zve"${ZV.auf ? " open" : ""}><summary>Höhe und Rahmen</summary><span>Balken gehen bis</span><div>${seg([[3, "3 Std."], [5, "5 Std."], [8, "8 Std."]], state.opts.zeitMax || 5, "zeitMax")}</div><span>Dein Rahmen am Tag</span><div>${seg([[0, "Aus"], [1, "1 Std."], [2, "2 Std."], [3, "3 Std."], [4, "4 Std."]], state.opts.zeitRahm | 0, "zeitRahm")}</div></details>`;
+}
+let zvIO = null;
+const zvHTML = () => zvDaten().length ? `<div class="panel zv" id="zv">${zvInnen()}</div>` : "";
+function zvLos() {   // Balken fahren hoch, sobald das Feld zu sehen ist
+  const b = $("#zv"); if (!b) return; b.classList.remove("los"); if (isRM()) return; b.classList.add("wart");
+  zvIO?.disconnect(); zvIO = new IntersectionObserver(l => { if (!l.some(e => e.isIntersecting)) return; zvIO.disconnect(); b.classList.remove("wart"); b.classList.add("los"); }, { threshold: .35 }); zvIO.observe(b);
+}
+function zvNeu(los) { zvC = null; const b = $("#zv"); if (!b) return; b.innerHTML = zvInnen(); if (los) zvLos(); else b.classList.remove("los", "wart"); const m = $("#stats .mon"); if (!los && m) { const h = monthHTML(); if (h) m.outerHTML = h; else m.remove(); } }
+function zvGeh(n) { const r = zvRaum(), h = Date.now(); if (n > 0 ? r.b > h : r.a <= (zvDaten()[0]?.t ?? h)) return; ZV.t = zvTag(n > 0 ? r.b : r.a, n > 0 ? (r.w === 30 ? 29 : 0) : -1); vib("tipp"); zvNeu(true); }
+const zvWeg = (l, txt) => {   // „War früher“: raus aus dem Tagebuch, der Titel bleibt gesehen
+  const d0 = diary, X = new Set(l.map(y => y.x).filter(Boolean)), S = l.filter(y => y.f && seen[y.k] && zvTag(seen[y.k].seenAt) === zvTag(y.t)).map(y => [y.k, seen[y.k].seenAt]); diary = diary.filter(y => !X.has(y)); store.set("su_diary", diary); S.forEach(([k]) => { seen[k].seenAt = 0; seen[k].late = 1; }); if (S.length) saveSeen(); dirty = true; zvNeu();
+  toastUndo(txt, () => { diary = [...diary, ...X].sort((a, b) => a.t - b.t); store.set("su_diary", diary); S.forEach(([k, t]) => { if (seen[k]) { seen[k].seenAt = t; delete seen[k].late; } }); if (S.length) saveSeen(); zvNeu(); });
+};
+$("#stats").addEventListener("click", e => {
+  const q = a => e.target.closest(`#zv [data-${a}]`)?.getAttribute("data-" + a); let v;
+  if ((v = q("zva"))) { vib("tipp"); ZV.a = v; zvNeu(true); } else if ((v = q("zvd"))) zvGeh(+v); else if ((v = q("zvt"))) { vib("tipp"); ZV.a = "tag"; ZV.t = +v; zvNeu(true); }
+  else if ((v = q("zvo"))) { const [k, n] = v.split(":"); vib("tipp"); state.opts[k] = +n; saveOpts(); ZV.auf = true; zvNeu(); }
+  else if ((v = q("zvw") || q("zvm"))) { const n = v.endsWith("|n"), k = v.replace("|n", ""), r = zvRaum(), l = zvSum(r.a, r.b).l.filter(y => y.k === k && !!y.nt === n), t = (seen[k] || progress[k] || itemCache.get(k))?.title || "Titel"; vib("tipp");
+    if (!n) zvWeg(l, `„${t}“ zählt als früher gesehen`); else { l.forEach(y => { if (y.x) y.x.v = 1; else diary.push({ t: y.t, k, v: 1 }); }); diary.sort((a, b) => a.t - b.t); store.set("su_diary", diary); zvNeu(); toast(`„${t}“ zählt jetzt mit`); } }
+});
+{ let x0 = null, y0 = 0; const B = $("#stats"); B.addEventListener("touchstart", e => { x0 = e.touches.length === 1 && e.target.closest("#zv") ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true }); B.addEventListener("touchend", e => { if (x0 == null) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null; if (Math.abs(dx) > 45 && Math.abs(dx) > 1.6 * Math.abs(dy)) zvGeh(dx < 0 ? 1 : -1); }, { passive: true }); }
+// Ganze Staffel oder „alle davor“ abgehakt: heute geschaut oder früher? Einmal gemerkt, fragt es nicht mehr
+function zvFrag(k, ab) {
+  const l = diary.filter(x => x.k === k && x.t >= ab && x.s != null); if (l.length < 4) return; const t = progress[k]?.title || seen[k]?.title || "Serie", D = $("#zvDlg");
+  const tu = w => { if (w === "alt") { const X = new Set(l); diary = diary.filter(x => !X.has(x)); } else l.forEach(x => { x.v = 1; }); store.set("su_diary", diary); dirty = true; };
+  if (state.opts.wannEp) { tu(state.opts.wannEp); return; }
+  $("#zvT").innerHTML = `<b>${esc(t)}</b>: ${plural(l.length, "Folge", "Folgen")} auf einmal abgehakt.`; $("#zvOff").checked = false; raiseDlg(D);
+  D.onclick = e => { const w = e.target.closest("[data-zvf]")?.dataset.zvf; if (!w) return; vib("tipp"); tu(w); if ($("#zvOff").checked) { state.opts.wannEp = w; saveOpts(); } D.close(); toast(w === "alt" ? "Zählt als früher gesehen" : "Zählt für heute"); };
+}
 // 🗓 Letzte 30 Tage im Vergleich zu den 30 Tagen davor (aus dem Tagebuch)
 function monthHTML() {
   const now = Date.now(), D = 30 * 864e5;
-  const part = (a, b) => diary.filter(x => x.t >= a && x.t < b);
+  const part = (a, b) => zvDaten().filter(x => !x.nt && x.t >= a && x.t < b);
   const cur = part(now - D, now + 1), prev = part(now - 2 * D, now - D);
   if (!cur.length && !prev.length) return "";
   const calc = arr => { const ep = arr.filter(x => x.k.startsWith("tv:")).length, mv = new Set(arr.filter(x => x.k.startsWith("movie:")).map(x => x.k));
-    const min = [...mv].reduce((a, k) => a + (seen[k]?.minutes || 110), 0) + ep * 45;
+    const min = arr.reduce((a, x) => a + x.m, 0);
     return { ep, mv: mv.size, h: Math.round(min / 60), t: new Set(arr.map(x => x.k)).size }; };
   const a = calc(cur), b = calc(prev);
   const dl = (x, y) => y || x ? (x > y ? `<small class="up">▲ ${x - y}</small>` : x < y ? `<small class="dn">▼ ${y - x}</small>` : `<small>＝</small>`) : "";
@@ -6141,9 +6255,7 @@ function monthHTML() {
 // 📔 Seh-Heatmap: ein Kästchen pro Tag (letzte 53 Wochen), dunkler = mehr geschaut
 function dayEvents() {
   const m = new Map(), add = (t, kind) => { const d = isoD(new Date(t)); const o = m.get(d) || { f: 0, e: 0 }; o[kind]++; m.set(d, o); };
-  diary.forEach(x => add(x.t, x.s ? "e" : "f"));
-  const logged = new Set(diary.filter(x => !x.s).map(x => x.k));
-  Object.values(seen).forEach(s => { if (s.seenAt && s.type === "movie" && !logged.has(keyOf(s.type, s.id))) add(s.seenAt, "f"); });
+  zvDaten().forEach(x => { if (!x.nt) add(x.t, x.f ? "f" : "e"); });   // ohne Nachgetragenes
   return m;
 }
 // Das ganze Jahr in zwei Halbjahren untereinander, ohne Wischen. monate: [["Jahr-Monat", gesehene Titel]], steht als Zahl und Strich am Monat
@@ -6803,7 +6915,7 @@ $("#detail").addEventListener("click", e => {
         const alt = goneTake(k), mw = !!watch[k]; if (alt) Object.assign(seen[k], alt); if (it.type === "movie" && (!alt || istHeute(alt.seenAt))) logDiary(k);
         delete watch[k]; saveWatch();
         const wt = mw ? " und von der Merkliste genommen" : ""; const nach = f => { const q = $("#epAskDlg"); if (q.open) q.addEventListener("close", () => setTimeout(() => { if (!toastDa() && detailKey === k && $("#detail").open) f(); }, 60), { once: true }); else f(); };   // bei Serien erst nach „Alles gesehen?“
-        setTimeout(() => nach(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); }), 0);
+        setTimeout(() => nach(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); if (!alt && it.type === "movie") toastKnopf("War früher", () => sdSet(k, 0)); }), 0);
       }
       saveSeen(); dirty = true; vib("gesehen"); refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
       if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
@@ -7258,7 +7370,7 @@ function tqClick(b) {
       seen[k] = { ...record({ ...it, type: c.dataset.type, id: Number(c.dataset.id) }), seenAt: Date.now(), rating: 0, ...(d ? statsInfo(c.dataset.type, d) : {}), ...(watch[k] ? { wasWatch: watch[k] } : {}) };
       delete watch[k];
       if (!d) titleDetails(c.dataset.type, Number(c.dataset.id)).then(dd => { if (seen[k]) { Object.assign(seen[k], statsInfo(c.dataset.type, dd)); saveSeen(); } }).catch(() => {});
-      toast("👁 → Gesehen", b); vib("gesehen");
+      toast("👁 → Gesehen", b); if (c.dataset.type === "movie") toastKnopf("War früher", () => sdSet(k, 0)); vib("gesehen");
       if (fx("bounce") && !isRM()) b.animate([{ transform: "scaleY(1)" }, { transform: "scaleY(.1)" }, { transform: "scaleY(1)" }], { duration: 350 });
     }
   } else {
@@ -10044,19 +10156,19 @@ function toggleEp(s, e) {
 function toggleSeason(s) {
   const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d), alt = JSON.parse(JSON.stringify(p));
   const x = airedPerSeason(d).find(y => y.s === s), cur = p.eps[s] || [];
-  const all = range(1, x.aired).every(e => cur.includes(e));
+  const all = range(1, x.aired).every(e => cur.includes(e)), ab = Date.now();
   setSeasonEps(k, s, all ? [] : range(1, x.aired)); vib(all ? "um" : "gesehen");
-  afterProg(k);
+  afterProg(k); if (!all) zvFrag(k, ab);
   if (all) toastUndo(`Staffel ${s}: ${plural(cur.length, "Haken", "Haken")} entfernt`, () => { if (progress[k]) progress[k].eps[s] = [...new Set([...cur, ...(progress[k].eps[s] || [])])].sort((a, b) => a - b); else progress[k] = alt; if (detailKey === k) afterProg(k, true); else saveProgress(); });   // ohne Tagebuch: geschaut wurde ja nichts
 }
 function markUpTo(s, e) {
-  const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d);
+  const k = detailKey, d = detailCache.get(k), p = ensureProg(k, d), ab = Date.now();
   for (const x of airedPerSeason(d)) {
     if (x.s < s) setSeasonEps(k, x.s, range(1, x.aired));
     else if (x.s === s) setSeasonEps(k, x.s, [...(p.eps[x.s] || []), ...range(1, e)]);
   }
   afterProg(k);
-  vib("gesehen"); toast(`Bis S${s}E${e} als gesehen markiert`);
+  vib("gesehen"); toast(`Bis S${s}E${e} als gesehen markiert`); zvFrag(k, ab);
 }
 // langes Drücken auf eine Folge = bis hierhin abhaken
 let epTimer = null, epLong = false;
@@ -11587,6 +11699,7 @@ async function tintDetail(k, path) {
   const d = $("#detail"); d.style.setProperty("--pc", c); d.style.setProperty("--accent", c); d.classList.add("pc");
 }
 $("#optFx").addEventListener("change", e => { state.opts.fx = e.target.checked; saveOpts(); applyMotion(); renderFxSub(); refreshFxViews(); });
+$("#optWannEp").addEventListener("change", e => { state.opts.wannEp = e.target.value; saveOpts(); });
 $("#optAskEps").addEventListener("change", e => { state.opts.askEps = e.target.checked; saveOpts(); });
 function renderBtnChips() { $("#btnChips").innerHTML = BTNS.map(b => `<button class="small${btnOn(b) ? " on" : ""}" data-btn="${b[0]}">${b[1]}</button>`).join(""); }
 $("#btnChips").addEventListener("click", e => { const b = BTNS.find(x => x[0] === e.target.closest("[data-btn]")?.dataset.btn); if (!b) return; state.opts.btns = { ...(state.opts.btns || {}), [b[0]]: !btnOn(b) }; saveOpts(); applyBtns(); renderBtnChips(); });
@@ -20910,6 +21023,16 @@ $("#wheelBody").addEventListener("change", e => {
 });
 
 const WHATSNEW = {
+  "4.85": [
+           "⏳ Neu in der Statistik: „Deine Zeit“. Wie lange hast du am Tag, in der Woche oder in 30 Tagen geschaut? Seitlich wischen wechselt die Woche",
+           "📏 Die Balken sind in jeder Woche gleich hoch gemessen, zwei Stunden sehen immer gleich aus. Mehr als fünf Stunden passen nicht hinein, was dann passiert, siehst du",
+           "🔎 Tipp auf einen Tag: Eine Uhr zeigt, wann du geschaut hast, darunter steht, was es war. „War früher“ nimmt Nachgetragenes wieder heraus",
+           "🎯 Wer weniger schauen will, stellt einen eigenen Rahmen ein, zum Beispiel zwei Stunden am Tag. Er liegt als Linie über den Balken",
+           "👁 Ganze Staffel abgehakt? Die App fragt, ob es heute war oder schon früher, auf Wunsch nur einmal. Bei Filmen steht „War früher“ gleich in der Meldung",
+           "🔧 „Letzte 30 Tage“ zählt keine auf einmal abgehakten Serien mehr mit und zeigt wieder echte Stunden",
+           "📅 Countdowns mit Uhrzeit: Die letzten 24 Stunden zählen in Stunden und Minuten, passend dazu gibt es Neujahr als Vorlage",
+           "🎉 Count-up hat jetzt einen eigenen Knopf, etwa für „Neues Zuhause seit 50 Tagen“",
+           "👤 Instagram, TikTok und Co. stehen wieder bei mehr Personen: Fehlen sie bei TMDB, kommen sie aus Wikidata"],
   "4.84": [
            "📅 Neu an der Wand im Raum: ein Kalender mit Countdowns. Antippen, dann Geburtstage, Urlaub und alles andere mit eigenem Symbol und eigener Farbe anlegen",
            "🎬 Kinostarts und neue Staffeln aus deiner Merkliste hängst du mit einem Tipp an den Kalender. Verschiebt sich der Termin, zieht der Countdown mit",
@@ -22148,6 +22271,7 @@ function allAtGlanceHTML() {
       R("👁 Gesehen", "Sterne, 🆕 Neu &amp; bald, 🏷 Kategorien, ☑ offene Folgen, ▦ Posterwand mit 🔎 Lupe", "seen"),
       R("📖 Bücher", "Reiter Bücher: Titel oder Autor suchen, merken, Sterne, Lieblingsbuch, Verfilmungen und Reihe, zwei Kisten als eigene Ordner, auf Wunsch füllen sie sich selbst nach Genre. Merken geht auch im Titel-Fenster → Inhalt", "books"),
       R("💶 Abo-Check", "lohnt sich ein Monat? · Abo-Optimierer · Knopf „Tarife“: Preise, Bild, Geräte, Download (oder Dienst in der Leiste lange drücken)", "worth"),
+      R("⏳ Deine Zeit", "Statistik, oben: wie lange du am Tag, in der Woche oder in 30 Tagen geschaut hast, getrennt nach Serien und Filmen. Die Höhe bleibt immer gleich, sehr lange Tage brechen oben aus. Tag antippen zeigt, was es war, dort nimmt „War früher“ Nachgetragenes heraus. Auf Wunsch mit eigenem Rahmen als Linie", "stats"),
       R("📊 Statistik", "📅 Rückblick (vor einem Jahr), 30 Tage, Jahres-Story, Universum, Heatmap, Zeitstrahl, Radar, Weltkarte", "stats"))}
     ${G("suche", "Entdecken &amp; Suchen",
       R("🪄 Suche in Worten", "🔍 „Krimi nach 2015 unter 2 Stunden“ stellt die Filter ein", "satz"),
@@ -22417,7 +22541,7 @@ $("#helpDlg").addEventListener("click", e => {
   if (e.target.closest("#installBtn")) doInstall();
 });
 // ⏱ Entwicklungszeit – von Hand nachtragen (geschätzt: Zeit in der Claude-App, am PC und beim Testen, siehe ZEIT.md)
-const DEV_TIME = { from: "18.12.2026", to: "31.12.2026", hours: 131 };
+const DEV_TIME = { from: "18.12.2026", to: "31.12.2026", hours: 133 };
 const devTimeText = () => `ca. ${DEV_TIME.hours} Stunden Entwicklung (${DEV_TIME.from} – ${DEV_TIME.to})`;
 // ☕ Unterstützen
 function openSupport() {
@@ -22590,7 +22714,7 @@ function renderLook() {
   $("#optFx").checked = state.opts.fx !== false; renderFxSub(); renderGcols();
   vbMal();
   $("#optMood").checked = !!state.opts.moodFilter;
-  $("#optAskEps").checked = state.opts.askEps !== false;
+  $("#optWannEp").value = state.opts.wannEp || ""; $("#optAskEps").checked = state.opts.askEps !== false;
   { const n = Object.keys(kdMem.no).length; $("#kdNoCount").textContent = n ? `(${plural(n, "Titel", "Titel")})` : ""; $("#kdResetNo").disabled = !n; }
   $("#optAutoSeen").checked = state.opts.autoSeen !== false;
   $("#optEndAt").checked = !!state.opts.endAt; $("#optPName").value = pNam(); $("#optTStil").value = tkB() ? "bild" : "zi"; $("#optSuche").value = SUCHEN[state.opts.suche] ? state.opts.suche : "google"; $("#optFeat").checked = state.opts.feat !== false; for (const [id, o] of [["optStPin", "stPin"], ["optBech", "bech"], ["optFaw", "faw"], ["optZei", "zei"], ["optTLogo", "titelLogo"], ["optVorl", "vorl"], ["optRev", "rev"], ["optMx", "mx"], ["optOst", "ost"], ["optBuch", "buchwand"]]) $("#" + id).checked = state.opts[o] !== false; $("#optStrm").checked = state.opts.expStrm !== false; renderBtnChips();
@@ -22709,7 +22833,7 @@ function setVals() {   // alle Schalter so stellen, wie es gespeichert ist
   $("#optOmNote").checked = state.opts.omNote !== false; $("#optDelWarn").checked = state.opts.delWarn !== false;
 }
 // ↩ Einstellungen zurücknehmen: Was eine Bedienung ändert, ist ein Schritt, auch wenn ein Schalter viele andere mitstellt
-const SU_KEYS = new Set("komp tipps lab tabO rndMerk vibAus logoWahl plakatFrei raumFilme raumBuch kisten kisteA lrStil lrStern mate mateAn mateAus matePreis land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics vbSt moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal radio kalBild zdPers zdArt zdReihe".split(" "));
+const SU_KEYS = new Set("wannEp zeitMax zeitRahm komp tipps lab tabO rndMerk vibAus logoWahl plakatFrei raumFilme raumBuch kisten kisteA lrStil lrStern mate mateAn mateAus matePreis land fertig zdStil titelLogo zei tstil gfxN feelArt langs langFilter langMinVotes langPopular catEmoji accent icon posterColor fx haptics vbSt moodFilter reduceMotion glade gladeArt genreCol holoGlare holoDots tvmaze cardImg cardLogo cardDeath shareBtn nextPart losAsk lstNav deStart feat stPin bech faw vorl buchwand dtab suche pName nmd rev mx ost trip endAt btns amp askEps autoSeen yearBox delWarn tidy dayCnt notify exAll exOff imgSaver heroMax heroScenes omdbDays omNote careerSrc einM expDoors expFeel expAlch expStrm expColq alchAnim devWd cardMk dev kid pet petW faden gfxT gfxL pst pstKid wzFell teppich raumAlles raumTv raumRegal radio kalBild zdPers zdArt zdReihe".split(" "));
 const suIs = k => SU_KEYS.has(k) || /^(fx|v)_/.test(k), SU_SUB = new Set(["btns", "notify", "amp", "genreCol", "exOff"]), SU_ST = ["su_providers", "su_hiddencats", "su_catorder", "su_catemoji"];
 const SU = { l: store.get("su_setund", []), snap: null, t: 0, el: null, busy: false }, SU_MAX = 50;
 function suFlat() {

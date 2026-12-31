@@ -5,6 +5,16 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.85 – Deine Zeit
+- **⏳ Deine Zeit in der Statistik:** Tag, Woche oder 30 Tage, Serien und Filme getrennt, seitlich wischen wechselt den Zeitraum. Dazu ein Satz zum Vergleich („3 Std. weniger als letzte Woche bis jetzt“).
+- **Feste Höhe:** Die Balken gehen immer bis 5 Stunden (wählbar 3 oder 8). Was darüber liegt, bricht flackernd oben aus, ragt in die Anzeige darüber und wird danach durchsichtig. Bei reduzierter Bewegung ohne Flackern.
+- **Tag antippen:** Uhr mit 24 Stunden (vom Abhaken aus zurückgerechnet) und die Titel des Tages mit Folgen und Dauer. „War früher“ nimmt sie heraus, „Doch mitzählen“ holt sie zurück.
+- **Eigener Rahmen** von 1 bis 4 Stunden am Tag als Linie, freiwillig.
+- **Nachgetragenes zählt nicht mit:** mehrere Staffeln einer Serie (ab 12 Folgen) oder ab vier Filme in einem Rutsch, und alles, was einen Tag über 24 Stunden brächte. Gilt auch für „Letzte 30 Tage“ und das Seh-Jahr. Eine einzelne Staffel an einem Tag zählt.
+- **Nachfrage beim Abhaken** ab vier Folgen: heute oder schon früher, mit „Nicht mehr fragen“ (änderbar unter ⚙ → Merkliste & Gesehen). Filme haben „War früher“ in der Meldung.
+- **📅 Countdowns:** Uhrzeit als freiwilliges Feld, unter 24 Stunden in Stunden und Minuten, Vorlage Neujahr. Count-up mit eigenem Knopf, Umschalter und Vorlagen.
+- **👤 Social Media bei Personen:** Hat TMDB keine Profile, kommen sie aus Wikidata.
+
 ## v4.84 – Wandkalender und Timer
 - **📅 Wandkalender im Zimmer:** zeigt die Tage bis zum nächsten Termin, antippen öffnet die Countdowns als bunte Karten. Name, Datum, 50 eigene Symbole, zehn Farben, Vorlagen, jährliche Wiederholung (29. Februar sonst am 28.), Vergangenes zählt hoch. Monate nach dem Kalender gerechnet.
 - **🎬 Kinostarts und neue Staffeln** aus der Merkliste mit einem Tipp übernehmen. Verschiebt sich der Termin, zieht der Countdown mit. Auch aus der Filmklappe im Titel-Fenster.
