@@ -84,3 +84,4 @@ Gesammelt am 27.12.2026 aus dem Chat, damit beim Zusammenfassen nichts verloren 
 - Person öffnen, mehrere Titel auswählen, zurückwischen: Endet die Auswahl und bleibt das Fenster offen?
 - Einladungstext für Beta-Tester (213), Adresse für „Unterstützen“.
 - **Funktionen-Seite `funktionen.html` (30.12.2026, sein Wunsch):** Seite zum Verlinken mit 116 Funktionen, Stand v4.80, im README verlinkt. Bilder und Clips in `bilder/funktionen/`. Zeigt anders als die README-Bilder echte Filmplakate.
+- **Wandkalender und Timer (31.12.2026):** Kalender in Größe C (10 % der Raumbreite), Gesicht mit Zahl als Standard, Symbol des Termins zur Wahl. Seine 50 Kawaii-Symbole dürfen ins Repository (`bilder/raum/symbole.webp`). Schlank neu geschrieben statt seinen Entwurf zu übernehmen; ohne Tags, Symbol-Pakete, Hochladen und Export. Timer: Wecker auf dem Tisch der Leseecke, ruhige Ansicht nur mit Kreis als Standard, über 60 Minuten eine dunklere zweite Runde.
