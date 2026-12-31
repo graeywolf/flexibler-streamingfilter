@@ -14,15 +14,16 @@ module.exports = {
       for (let s = 1; s <= 4; s++) for (let e = 1; e <= 20; e++) diary.push({ t: um(-3, 17) + s * 100 + e, k: 'tv:2316', s, e });
       diary.sort((a, b) => a.t - b.t); store.set('su_diary', diary); saveSeen(); saveProgress(); ZV.a = 'woche'; ZV.t = zvTag(mo, -7); ZV.auf = false; });
     const stat = async () => { await ev(() => { state.view = 'stats'; renderNav(); loadView(true); }); await da(() => $('#zv')); await w(900); };
+    const vor = () => ev(() => { ZV.a = 'woche'; ZV.t = zvTag(Date.now(), -((new Date().getDay() + 6) % 7) - 7); });   // nach jeder Szene lädt die Seite neu
     const mitte = () => ev(() => scrollTo({ top: $('#zv').getBoundingClientRect().top + scrollY - 250, behavior: 'smooth' }));
     await step('woche', async (cut, ende) => {
       await daten(); await stat(); await unten('⏳ Neu in der Statistik: Deine Zeit'); cut(); await w(1200); await mitte(); await w(2300); await unten('Mehr als 5 Stunden? Passt nicht hinein'); await w(2600); await unten('Andere Woche, gleiche Höhe'); await p.click('#zv [data-zvd="-1"]'); await w(2400); await p.click('#zv [data-zvd="1"]'); await w(1600); ende(); await heim();
     });
     await step('tag', async (cut, ende) => {
-      await stat(); await mitte(); await w(1500); await unten('Tag antippen: Was war es?'); cut(); await w(900); await p.locator('.zvbs button').nth(5).click(); await w(3200); await p.click('#zv [data-zvd="-1"]'); await unten('Auf einmal Abgehaktes zählt nicht mit'); await w(1000); await ev(() => $('.zvz.nt').scrollIntoView({ block: 'center', behavior: 'smooth' })); await w(2600); ende(); await heim();
+      await vor(); await stat(); await mitte(); await w(1500); await unten('Tag antippen: Was war es?'); cut(); await w(900); await p.locator('.zvbs button').nth(5).click(); await w(3200); await p.click('#zv [data-zvd="-1"]'); await unten('Auf einmal Abgehaktes zählt nicht mit'); await w(1000); await ev(() => $('.zvz.nt').scrollIntoView({ block: 'center', behavior: 'smooth' })); await w(2600); ende(); await heim();
     });
     await step('rahmen', async (cut, ende) => {
-      await ev(() => { ZV.a = 'woche'; ZV.auf = true; }); await stat(); await mitte(); await w(3600); await unten('🎯 Eigener Rahmen, wenn du magst'); await ev(() => scrollBy({ top: 150, behavior: 'smooth' })); await w(900); cut(); await p.click('[data-zvo="zeitRahm:2"]'); await w(2600); await p.click('[data-zva="mon"]'); await unten('Oder 30 Tage auf einen Blick'); await w(3000); ende(); await heim();
+      await vor(); await ev(() => { ZV.auf = true; }); await stat(); await mitte(); await w(3600); await unten('🎯 Eigener Rahmen, wenn du magst'); await ev(() => scrollBy({ top: 150, behavior: 'smooth' })); await w(900); cut(); await p.click('[data-zvo="zeitRahm:2"]'); await w(2600); await p.click('[data-zva="mon"]'); await unten('Oder 30 Tage auf einen Blick'); await w(3000); ende(); await heim();
     });
     await step('frage', async (cut, ende) => {
       await ev(() => openDetail('tv', 1396)); await da(() => detailCache.get('tv:1396') && $('#dProgBody')); await w(1200); await oben('👁 Ganze Staffel abgehakt? Heute oder früher'); cut(); await ev(() => toggleSeason(1)); await w(2600); await p.click('label:has(#zvOff)'); await w(900); await p.click('[data-zvf="alt"]'); await w(1500); ende(); await heim();
