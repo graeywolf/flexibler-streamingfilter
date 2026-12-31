@@ -3,7 +3,8 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
 (async () => {
   const { browser, page: p, errors } = await start({}), w = t => p.waitForTimeout(t), ev = (f, a) => p.evaluate(f, a);
   const auf = async (m, z = 'tag') => { await ev(([m, z]) => { hideToast(); state.opts.fx_roomgeh = false; state.opts.roomZeit = z; state.opts.roomWetter = 'klar'; store.set('su_pflanze', { s: 0, e: 0, m }); GO.raum(); renderNav(); loadView(true); scrollTo({ top: 0, behavior: 'instant' }); }, [m, z]); await w(1000); };
-  const lang = async s => { await p.locator(s).scrollIntoViewIfNeeded(); const b = await p.locator(s).boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height * 0.35); await p.mouse.down(); await w(700); await p.mouse.up(); await w(200); };
+  // drückt dort, wo die Pflanze frei liegt (Kalender und Maskottchen stehen je nach Größe davor); mindestens ein Viertel muss frei sein
+  const lang = async s => { await p.locator(s).scrollIntoViewIfNeeded(); const [frei, x, y] = await ev(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(), l = []; for (let j = 1; j < 20; j++) for (let i = 1; i < 20; i++) { const x = r.x + r.width * i / 20, y = r.y + r.height * j / 20; if (document.elementFromPoint(x, y)?.closest('[data-pfl]') === e) l.push([Math.abs(i - 10) + Math.abs(j - 10) / 9, x, y]); } l.sort((a, b) => a[0] - b[0]); return [l.length / 361, ...(l[0] || [0, 0, 0]).slice(1)]; }, s); if (frei < .25) check('Pflanze liegt frei genug', false, String(frei)); await p.mouse.move(x, y); await p.mouse.down(); await w(700); await p.mouse.up(); await w(200); };
 
   await auf(50); check('50 Punkte: ausgewachsen, noch keine Ranken', await ev(() => pflanze().st === 5 && !$('.wuchs')));
   for (const [m, n] of [[90, 1], [150, 2], [260, 3], [460, 4], [800, 5]]) {
