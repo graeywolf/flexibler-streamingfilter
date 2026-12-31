@@ -9,7 +9,7 @@ const { start, fresh, closeDialogs, check, finish, OUT, BASE, PAGE } = require('
     await p.evaluate(() => openDetail('movie', 671));
     await p.waitForSelector('#detail [data-act="seen"]', { timeout: 30000 });
     await p.click('#detail [data-act="seen"]');
-    await p.waitForSelector('#toast .tbtn', { timeout: 20000 });
+    await p.waitForFunction(() => /Kammer/.test(document.querySelector('#toast').textContent), null, { timeout: 20000 }).catch(() => {});
     check('📚 Nächster Teil wird angeboten, noch nicht gemerkt', await p.evaluate(() => !watch['movie:672'] && /Kammer/.test(document.querySelector('#toast').textContent)));
     await p.screenshot({ path: OUT + '/l3-nextpart.png' });
     await p.click('#toast .tbtn'); await p.waitForTimeout(300);

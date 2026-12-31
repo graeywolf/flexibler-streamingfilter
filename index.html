@@ -3607,7 +3607,7 @@ function ansagen() {   // Vorlese-Hilfe: Meldung in eine unsichtbare Zeile im ob
 }
 function dlgName(d) { const NM = { gallery: "Bilder", gladeDlg: "Startbild", hubDlg: "Schnellauswahl", packDlg: "Kartenpäckchen", storyDlg: "Dein Jahr", cardDlg: "Sammelkarte", endDlg: "Abspann", crawlDlg: "Vorspann" }, t = d.querySelector("h2, h3")?.textContent.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, "").replace(/\s+/g, " ").trim(); d.setAttribute("aria-label", (NM[d.id] || t || "Fenster").slice(0, 90)); }
 const toastDa = () => { const t = $("#toast"); return toastTop ? t.matches(":popover-open") : !t.hidden; };
-const sternWeg = () => { const t = $("#toast"); if (/jetzt Sterne vergeben$/.test(t.textContent) && !t._undo) { clearTimeout(toastTimer); hideToast(); } };   // „jetzt Sterne vergeben“ ist nach dem Bewerten oder Schließen überholt
+const sternWeg = () => { const t = $("#toast"); if (/jetzt Sterne vergeben/.test(t.textContent) && !t._undo) { clearTimeout(toastTimer); hideToast(); } };   // „jetzt Sterne vergeben“ ist nach dem Bewerten oder Schließen überholt
 $("#detail").addEventListener("close", () => sternWeg());
 function fadeToast() {   // von selbst weg: kurz absinken, dann schließen
   const t = $("#toast"); if (!fxOn("msg")) { hideToast(); return; }
@@ -6915,7 +6915,7 @@ $("#detail").addEventListener("click", e => {
         const alt = goneTake(k), mw = !!watch[k]; if (alt) Object.assign(seen[k], alt); if (it.type === "movie" && (!alt || istHeute(alt.seenAt))) logDiary(k);
         delete watch[k]; saveWatch();
         const wt = mw ? " und von der Merkliste genommen" : ""; const nach = f => { const q = $("#epAskDlg"); if (q.open) q.addEventListener("close", () => setTimeout(() => { if (!toastDa() && detailKey === k && $("#detail").open) f(); }, 60), { once: true }); else f(); };   // bei Serien erst nach „Alles gesehen?“
-        setTimeout(() => nach(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); if (!alt && it.type === "movie") toastKnopf("War früher", () => sdSet(k, 0)); }), 0);
+        setTimeout(() => nach(() => { if (alt && !istHeute(alt.seenAt)) toastAct(`👁 Wieder gesehen${alt.rating ? `, mit deinen ${"★".repeat(alt.rating)}` : ""}${alt.seenAt ? ` vom ${datDe(alt.seenAt)}` : ""}`, "Datum: heute", () => sdSet(k, Date.now())); else toast(alt?.rating ? `👁 Wieder gesehen, mit deinen ${"★".repeat(alt.rating)}` : `👁 Als gesehen markiert${wt} – jetzt Sterne vergeben`); if (!alt && it.type === "movie") toastKnopf("War früher", () => sdSet(k, 0), 4500); }), 0);
       }
       saveSeen(); dirty = true; vib("gesehen"); refreshActs(k); if (!fx("auge")) animIc("seen", "a-blink");
       if (seen[k] && it.type === "tv") askAllEps(k, detailCache.get(k));
