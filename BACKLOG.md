@@ -471,9 +471,16 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 13. ⓘ: Versionsnummer bei „Was ist neu“ in Akzentfarbe.
 14. „Kompass ausblenden“ aus dem Kompass entfernt, geht nur noch in ⚙ → 👆 Bedienung.
 
+### Plan Beta-Lauf 7 (Nacht auf den 02.01.2027, freigegeben, nur Beta)
+1. **Geräte-Prüfung** samt iPhone-Größen (Liste unten).
+2. **Tempo mit vielen Titeln** (127): messen, nur das Langsamste ändern.
+3. **Fremder Prüfer** für alles seit 4.78.
+4. **P50 Drehort-Globus.**
+5. **P52 Mathebuch: Newton, Penrose, Lissajous, Sierpinski.** Ohne Endlos-Zoom. Wie bei den anderen Seiten: Erklärung, besondere Formen zum Auswählen, Farben änderbar. Penrose: Lila mit Orange gefällt ihm sehr, als erste Farbe. Dazu erzählen, welche Kacheln sich sonst nie wiederholen (auch die einzelne Kachel „Hut“).
+Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch. Nicht in diesem Lauf: Flackern (P43), README-Bilder, Kino-Foyer, Karte der Fantasiewelten (später).
+
 ### Für den nächsten Beta-Lauf
-- **Ziele (besprochen am 01.01.2027, Start wartet auf sein „los“):** 1. Geräte-Prüfung samt iPhone (unten), 2. Tempo mit vielen Titeln (127), 3. fremder Prüfer für alles seit 4.78. Vorgeschlagen, noch nicht bestätigt: P43 Flackern mit zwei bis drei Fassungen zum Umschalten. README-Bilder haben keine Priorität.
-- **P50 Drehort-Globus** (er findet die Idee cool, 01.01.2027, **vorschlag**): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
+- **P50 Drehort-Globus** (01.01.2027, **bereit, Beta-Lauf 7**): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
 - **P51 Morse-Trainer** (01.01.2027, **Idee**): entsteht zuerst als eigene Web-App in einem anderen Chat. Danach gemeinsam entscheiden, ob eine kleine Fassung in die App kommt (z. B. Gegenstand im Raum, erst beim Öffnen geladen). Thematisch nicht nötig.
 - **Geräte-Prüfung:** etwa zehn Handygrößen (kleine und große Samsung, Pixel, iPhone SE bis Pro Max, Falthandy) mal acht Ansichten, mit und ohne Tastatur, quer, große Schrift. Zusätzlich die Safari-Grundlage (WebKit) probieren.
 - **Nach 4.79:** README-Bilder, `anleitung.html` und Video-Szenen zeigen noch die alte Kopf- und Filterzeile.
