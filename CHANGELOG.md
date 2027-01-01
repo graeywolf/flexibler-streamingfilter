@@ -5,6 +5,13 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## In der Beta (kommt mit v4.86)
+- **🌍 Drehort-Globus** (🎲): drehbare Weltkugel mit den Drehorten von 14.261 Titeln. Gesehenes golden, Gemerktes blau. Genaue Orte als Punkt, Gegenden als Ring, Länder als Fläche. Suche, alle Drehorte eines Titels mit Bögen, zufälliger Ort. Daten aus Wikidata (CC0), Umrisse von Natural Earth (gemeinfrei).
+- **📐 Mathebuch:** vier neue Formeln. Penrose mit sechs Kachelarten (auch der „Hut“), Newton, Lissajous, Sierpinski. Neue Farben „Lila und Orange“ und „Wald“.
+- **Deine Zeit:** Folgen zählen mit ihrer echten Länge statt pauschal 45 Minuten. Zurückgenommene Folgen verschwinden auch aus dem Tagebuch, ↶ holt sie zurück. Die Ansicht wandert über Nacht mit, Tage nie über 24 Stunden, Uhr stimmt am Tag der Zeitumstellung.
+- **Countdown, Timer, Malecke:** gehen bei vollem Speicher nicht mehr still verloren, zwei offene Fenster überschreiben sich nicht mehr, abgelaufene Countdowns lassen sich neu datieren.
+- **Sicherung:** Die Warnung vor einer älteren Sicherung nennt auch Malbilder, Countdowns und Farben.
+
 ## v4.85 – Deine Zeit
 - **⏳ Deine Zeit in der Statistik:** Tag, Woche oder 30 Tage, Serien und Filme getrennt, seitlich wischen wechselt den Zeitraum. Dazu ein Satz zum Vergleich („3 Std. weniger als letzte Woche bis jetzt“).
 - **Feste Höhe:** Die Balken gehen immer bis 5 Stunden (wählbar 3 oder 8). Was darüber liegt, bricht flackernd oben aus, ragt in die Anzeige darüber und wird danach durchsichtig. Bei reduzierter Bewegung ohne Flackern.

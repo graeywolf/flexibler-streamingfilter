@@ -55,15 +55,20 @@
     if (p.length < 2) { g.arc(...p[0], d / 2, 0, 7); g.fill(); } else { g.moveTo(...p[0]); for (let i = 1; i < p.length - 1; i++) g.quadraticCurveTo(...p[i], (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2); g.lineTo(...p.at(-1)); g.stroke(); }
     return [Math.min(...u) - d, Math.min(...v) - d, Math.max(...u) + d, Math.max(...v) + d];
   }
+  let kennt = new Set();   // Bilder, die dieses Fenster schon einmal hatte
+  function schreib() {   // zwei Fenster offen: Bilder aus dem anderen übernehmen, statt sie zu überschreiben
+    const l = O.stand()?.l; if (Array.isArray(l)) for (const e of l) { if (!e?.i || !O.lesen(e)) continue; const i = A.l.findIndex(x => x.i === e.i); if (i < 0) { if (!kennt.has(e.i)) A.l.push(e); } else if (A.l[i] !== B?.e && e.t > A.l[i].t) A.l[i] = e; }
+    A.l.forEach(e => kennt.add(e.i)); return O.schreiben(A);
+  }
   function sichernPinsel() {
     if (!B.neu) return; B.neu = false; const z = B.l.map(alsStrich).join(";"), c = document.createElement("canvas"); [c.width, c.height] = [200, 240]; const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(B.M, 0, 0, 200, 240);
-    B.lang = z.length; Object.assign(B.e, { b: c.toDataURL("image/webp", .85), z, k: B.l.length, t: Date.now() }); if (!A.l.includes(B.e)) A.l.unshift(B.e); O.schreiben(A);
+    B.lang = z.length; Object.assign(B.e, { b: c.toDataURL("image/webp", .85), z, k: B.l.length, t: Date.now() }); if (!A.l.includes(B.e)) A.l.unshift(B.e); schreib();
   }
   function sichern(gleich) {
     clearTimeout(spar); if (!B) return; if (!gleich) { spar = setTimeout(() => sichern(true), 500); return; } if (B.M) { sichernPinsel(); return; }
     if (!B.neu) return; B.neu = false;
     const nr = new Map(), p = [], c = B.c.map(x => { if (!x) return 0; if (!nr.has(x)) { p.push(B.p[x - 1]); nr.set(x, p.length); } return nr.get(x); });   // nur Farben, die noch vorkommen
-    Object.assign(B.e, { p, d: packen(c), t: Date.now() }); if (!A.l.includes(B.e)) A.l.unshift(B.e); O.schreiben(A);
+    Object.assign(B.e, { p, d: packen(c), t: Date.now() }); if (!A.l.includes(B.e)) A.l.unshift(B.e); schreib();
   }
   function malen(g, B, x0, y0, s, geist) {   // geist: Unausgemaltes der Vorlage blass zeigen
     if (B.M) { g.imageSmoothingQuality = "high"; g.drawImage(B.M, x0, y0, B.w * s, B.h * s); return; }
@@ -246,7 +251,7 @@
   }
   function rueck(von, zu) { if (!von.length) return; if (B.M) { const a = von.pop(), g = B.M.getContext("2d"); zu.push({ x: a.x, y: a.y, l: a.l ? null : B.l.pop(), d: g.getImageData(a.x, a.y, a.d.width, a.d.height) }); if (a.l) B.l.push(a.l); g.putImageData(a.d, a.x, a.y); O.tipp(); geaendert(); return; } zu.push(B.c.slice()); B.c = von.pop(); O.tipp(); geaendert(); }
   function hinweis() {   // Gesten kurz zeigen, sonst findet sie niemand
-    if (B.v) $(".mlteil", O.kopf).classList.toggle("on", B.fertig); if (A.o.wink) return; A.o.wink = 1; O.schreiben(A); const f = document.createElement("div"); f.className = "mbfinger"; f.innerHTML = "<i></i><i></i><b>Ein Finger malt<br>Zwei Finger vergrößern</b>"; $(".mlb", O.body).append(f); setTimeout(() => f.remove(), 3500);
+    if (B.v) $(".mlteil", O.kopf).classList.toggle("on", B.fertig); if (A.o.wink) return; A.o.wink = 1; schreib(); const f = document.createElement("div"); f.className = "mbfinger"; f.innerHTML = "<i></i><i></i><b>Ein Finger malt<br>Zwei Finger vergrößern</b>"; $(".mlb", O.body).append(f); setTimeout(() => f.remove(), 3500);
   }
 
   // Ein Finger malt, zwei vergrößern und verschieben
@@ -314,20 +319,20 @@
     } catch { T && (T.raum = "leer"); return bildAus(O.zimmer()); }
   }
   async function hinaus(teilen) { const t = T, k = t.art, c = await t.c[k], b = await new Promise(r => c.toBlob(r, "image/png")), n = `${titel(B.e).toLowerCase().replace(/[^a-zäöüß]+/g, "-")}-gemalt.png`; if (b) teilen ? O.teile(b, n) : O.lade(b, n); }
-  async function weg() { const e = B.e; if (!await O.loeschen(titel(e), B.M ? Math.max(1, B.l.length) : e.v ? stand(B).n : B.c.filter(Boolean).length, !!B.M)) return; A.l = A.l.filter(x => x !== e); O.schreiben(A); B = null; start(); O.raumNeu(); }
+  async function weg() { const e = B.e; if (!await O.loeschen(titel(e), B.M ? Math.max(1, B.l.length) : e.v ? stand(B).n : B.c.filter(Boolean).length, !!B.M)) return; A.l = A.l.filter(x => x !== e); schreib(); B = null; start(); O.raumNeu(); }
 
   function klick(e) {
     const q = s => e.target.closest(s), t = q("[data-mlt]")?.dataset.mlt, v = q("[data-mlv]"), b = q("[data-mle]"), s = q("[data-mls]"), f = q("[data-mlf]"), c = q("[data-mlc]"), a = q("[data-mla]"), k = q("[data-mld]"), E3 = q("[data-mlea], [data-mlen], [data-mlek]"); if (E3 || k || t || v || b || s || f || c || a) O.tipp();
     const G = q("[data-mlg]")?.dataset.mlg; if (G) { O.tipp(); if (G === "hol") O.tropfen(); else if (G === "weg") { const f = B.f; O.farbeWeg(f); window.MALEN.farbenNeu(); } else navigator.clipboard?.writeText(B.f).then(() => O.sag(`${B.f} kopiert`), () => O.sag("Kopieren ging nicht")); return; }
-    if (q("[data-mlz]")) { O.tipp(); zurueck(); } else if (s) { A.o.n = +s.dataset.mls; O.schreiben(A); const y = O.body.scrollTop; start(); O.body.scrollTop = y; }
-    else if (v) { if (A.l.length >= HOECHST) { O.sag(`Es passen ${HOECHST} Bilder hinein. Lösch erst eins unter „Meine Bilder“`); return; } auf(neu(v.dataset.mlv, A.o.n)); } else if (E3) { const x = E3.dataset; if (x.mlea) { E.a = x.mlea; E.z = 1; E.x = E.y = .5; } else if (x.mlen) A.o.fn = E.n = +x.mlen; else A.o.fk = E.k = +x.mlek; O.schreiben(A); fotoRechnen(); } else if (t === "foto") fotoHolen(); else if (t === "los" || t === "gleich") fotoFertig(t === "gleich"); else if (k) { B.dick = +k.dataset.mld; B.hand = null; if (B.werk === "fuell") B.werk = "stift"; knoepfe(); farbZeig(); }
+    if (q("[data-mlz]")) { O.tipp(); zurueck(); } else if (s) { A.o.n = +s.dataset.mls; schreib(); const y = O.body.scrollTop; start(); O.body.scrollTop = y; }
+    else if (v) { if (A.l.length >= HOECHST) { O.sag(`Es passen ${HOECHST} Bilder hinein. Lösch erst eins unter „Meine Bilder“`); return; } auf(neu(v.dataset.mlv, A.o.n)); } else if (E3) { const x = E3.dataset; if (x.mlea) { E.a = x.mlea; E.z = 1; E.x = E.y = .5; } else if (x.mlen) A.o.fn = E.n = +x.mlen; else A.o.fk = E.k = +x.mlek; schreib(); fotoRechnen(); } else if (t === "foto") fotoHolen(); else if (t === "los" || t === "gleich") fotoFertig(t === "gleich"); else if (k) { B.dick = +k.dataset.mld; B.hand = null; if (B.werk === "fuell") B.werk = "stift"; knoepfe(); farbZeig(); }
     else if (b && A.l[b.dataset.mle].b) { const x = neuPinsel(A.l[b.dataset.mle]); x ? auf(x) : O.sag("Dieses Bild lässt sich nicht öffnen"); }
     else if (t === "blatt") { if (A.l.length >= HOECHST || A.l.filter(x => x.b).length >= PINSEL_HOECHST) O.sag(`Es passen ${A.l.length >= HOECHST ? `${HOECHST} Bilder` : `${PINSEL_HOECHST} Pinselbilder`} hinein. Lösch erst eins unter „Meine Bilder“`); else auf(neuPinsel()); } else if (b) { const x = laden(A.l[b.dataset.mle]); x ? auf(x) : O.sag("Dieses Bild lässt sich nicht öffnen"); }
     else if (f) { B.tab = f.dataset.mlf; B.hsv = null; palette(); messen(); } else if (c) { B.f = c.dataset.mlc; B.hand = null; B.hsv = zuHsv(B.f); if (B.werk === "radier") B.werk = "stift"; knoepfe(); farbZeig(); if (B.tab === "eigen" || B.tab === "tropf") { const y = $(".mlgfa", O.body)?.scrollTop; palette(); if (y) $(".mlgfa", O.body).scrollTop = y; } zeichnen(); } else if (a) art(a.dataset.mla);
     else if (t === "zurueck") rueck(B.zur, B.wieder); else if (t === "vor") rueck(B.wieder, B.zur); else if (t === "hand") { B.hand = B.hand ? null : {}; knoepfe(); farbZeig(); } else if (t === "ganz") { B.z = 1; halten(); zeichnen(); }
-    else if (t === "zahlen") { A.o.zahlen = !A.o.zahlen; O.schreiben(A); knoepfe(); farbZeig(); zeichnen(); if (A.o.zahlen && B.s0 * B.z < 9) O.sag("Mit zwei Fingern vergrößern, dann siehst du die Zahlen"); }
+    else if (t === "zahlen") { A.o.zahlen = !A.o.zahlen; schreib(); knoepfe(); farbZeig(); zeichnen(); if (A.o.zahlen && B.s0 * B.z < 9) O.sag("Mit zwei Fingern vergrößern, dann siehst du die Zahlen"); }
     else if (t === "teilen") fertig(); else if (t === "senden") hinaus(true); else if (t === "laden") hinaus(false); else if (t === "weg") weg();
-    else if (t === "raum") { const an = !B.e.s; A.l.forEach(x => delete x.s); if (an) B.e.s = 1; O.schreiben(A); raumKnopf(); O.raumNeu(); O.sag(an ? "Steht jetzt auf der Staffelei im Raum" : "Im Raum steht wieder dein neuestes Bild"); }
+    else if (t === "raum") { const an = !B.e.s; A.l.forEach(x => delete x.s); if (an) B.e.s = 1; schreib(); raumKnopf(); O.raumNeu(); O.sag(an ? "Steht jetzt auf der Staffelei im Raum" : "Im Raum steht wieder dein neuestes Bild"); }
     else if (t) { B.werk = t; B.hand = null; knoepfe(); farbZeig(); zeichnen(); }
   }
   function regler(e) { if (e.target.dataset?.mlr !== "h") return; B.hsv = [+e.target.value, B.hsv[1], B.hsv[2]]; mischen(); }
@@ -335,7 +340,7 @@
   let an = false;
   window.MALEN = {
     auf(o) {
-      O = o; const x = o.stand() || {}; A = { l: Array.isArray(x.l) ? x.l.filter(e => e && o.lesen(e)) : [], f: Array.isArray(x.f) ? x.f.filter(f => /^#[0-9a-f]{6}$/.test(f)).slice(0, 7) : [], o: { n: 24, ...x.o } }; if (!STUFEN.some(s => s[0] === A.o.n)) A.o.n = 24;
+      O = o; const x = o.stand() || {}; A = { l: Array.isArray(x.l) ? x.l.filter(e => e && o.lesen(e)) : [], f: Array.isArray(x.f) ? x.f.filter(f => /^#[0-9a-f]{6}$/.test(f)).slice(0, 7) : [], o: { n: 24, ...x.o } }; if (!STUFEN.some(s => s[0] === A.o.n)) A.o.n = 24; kennt = new Set(A.l.map(e => e.i));
       if (!an) { an = true; const d = O.dlg; d.addEventListener("click", klick); d.addEventListener("input", regler); d.addEventListener("keydown", feldTaste); d.addEventListener("pointerdown", e => { const F = e.target.closest?.(".mlfeld"); if (!F || fzug) return; e.preventDefault(); F.setPointerCapture(e.pointerId); fzug = { F, id: e.pointerId }; feldZug(e); }); d.addEventListener("pointermove", e => { if (fzug?.id === e.pointerId) feldZug(e); }); ["pointerup", "pointercancel"].forEach(n => d.addEventListener(n, e => { if (fzug?.id === e.pointerId) fzug = null; })); d.addEventListener("pointerdown", runter); d.addEventListener("pointermove", bewegt); ["pointerup", "pointercancel"].forEach(n => d.addEventListener(n, hoch)); d.addEventListener("wheel", rad, { passive: false }); d.addEventListener("close", () => { sichern(true); B = T = E = null; ansicht = ""; F.clear(); griff = null; O.body.innerHTML = ""; O.raumNeu(); }); addEventListener("resize", () => { if (ansicht === "malen") messen(); else if (ansicht === "foto") fotoZeig(); }); document.addEventListener("visibilitychange", () => { if (document.hidden) sichern(true); }); addEventListener("pagehide", () => sichern(true)); }
       start(); const e = o.bild && A.l.find(x => x.i === o.bild), b = e && (e.b ? neuPinsel(e) : laden(e)); if (b) auf(b);
     }, zurueck, farbenNeu() { if (ansicht === "malen" && B?.tab === "tropf") palette(); }, _: { get B() { return B; }, get T() { return T; }, get A() { return A; }, get E() { return E; }, eigene: eigeneVorlage, geaendert: () => geaendert(), lage, raumFoto } };

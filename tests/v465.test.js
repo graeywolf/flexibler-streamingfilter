@@ -9,7 +9,7 @@ const { start, check, finish, OUT } = require('./lib'), path = require('path');
   for (const [W, H] of [[360, 740], [360, 780], [412, 839]]) {
     await p.setViewportSize({ width: W, height: H }); await ev(() => openDecide()); await w(1300); if (W === 360) await shot('wuerfel-' + H);
     const m = await ev(() => { const d = $('#decideDlg .dlg'), l = $$('#decideDlg [data-dec]').map(x => x.getBoundingClientRect()); return [l.length, d.scrollHeight - d.clientHeight, Math.round(l.at(-1).bottom), $$('#decideDlg b, #decideDlg small').filter(x => x.scrollWidth > x.clientWidth + 1 && x.offsetHeight).length, l.every(r => r.left >= 0 && r.right <= innerWidth + 1)]; });
-    check(`🎲 passt bei ${W} × ${H} ohne Scrollen`, m[0] === 16 && m[1] <= 0 && m[2] <= H && !m[3] && m[4], m.join(' ')); await zu();
+    check(`🎲 passt bei ${W} × ${H} ohne Scrollen`, m[0] === 17 && m[1] <= 0 && m[2] <= H && !m[3] && m[4], m.join(' ')); await zu();
   }
   await p.setViewportSize({ width: 360, height: 780 });
   for (const [a, d] of [['hop', 'hopDlg'], ['kd', 'kdDlg'], ['faden', 'fdDlg']]) { await ev(() => openDecide()); await w(900); await p.click(`[data-dec="${a}"]`); await w(500); check('🎲 öffnet ' + d, await ev(d => document.getElementById(d).open && !$('#decideDlg').open, d)); await zu(); }
