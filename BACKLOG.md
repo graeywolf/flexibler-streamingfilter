@@ -476,29 +476,29 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 2. **Tempo mit vielen Titeln** (127): messen, nur das Langsamste ändern. Vier Änderungen gebaut. Offen: Statistik rechnet bei 2000 Titeln 0,9 s am Stück, Sammelkarten und Raum lasten im Ruhezustand einen Kern aus (Ursache unbekannt).
 3. **Fremder Prüfer** für alles seit 4.78: 16 Fehler gefunden, alle behoben (`tests/v486fehler.test.js`).
 4. **P50 Drehort-Globus.**
-5. **P52 Mathebuch: Newton, Penrose, Lissajous, Sierpinski (in Beta).** Ohne Endlos-Zoom. Wie bei den anderen Seiten: Erklärung, besondere Formen zum Auswählen, Farben änderbar. Penrose: Lila mit Orange gefällt ihm sehr, als erste Farbe. Dazu erzählen, welche Kacheln sich sonst nie wiederholen (auch die einzelne Kachel „Hut“).
+5. **P52 Mathebuch: Newton, Penrose, Lissajous, Sierpinski (live in 4.86).** Ohne Endlos-Zoom. Wie bei den anderen Seiten: Erklärung, besondere Formen zum Auswählen, Farben änderbar. Penrose: Lila mit Orange gefällt ihm sehr, als erste Farbe. Dazu erzählen, welche Kacheln sich sonst nie wiederholen (auch die einzelne Kachel „Hut“).
 Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch. Nicht in diesem Lauf: Flackern (P43), README-Bilder, Kino-Foyer, Karte der Fantasiewelten (später).
 
 ### Plan Beta-Lauf 8 (02.01.2027, besprochen, **Start erst auf sein Stichwort**, nur Beta)
 Rückmeldung zur Beta: Mathebuch klappt gut, den Globus findet er richtig toll, die Bögen auch. Ihm fehlt mehr zu den Orten („Hobbiton … da fehlt mir irgendwie was“).
-1. **P53 Ortskarte mit Inhalt:** (**in Beta**, Lauf 8) Foto des Ortes (Wikidata `P18`, Wikimedia Commons, mit Urheber und Lizenz), ein Satz zum Ort, Link zu Wikipedia, geteilter Genre-Balken. Gemessen für 5.952 Orte: Bild 92 %, deutscher Satz 86 %, deutscher Wikipedia-Artikel 71 %, englischer 85 %.
-2. **P54 Spielt in … / gedreht in …:** (**in Beta**, Lauf 8) Schauplatz (`P840`) neben dem Drehort (`P915`), bei rund 14.000 Filmen gibt es beides. Auf der Kugel zwei Farben.
-3. **P55 Genrefarben auf dem Globus** (**in Beta**, Lauf 8) (seine Idee): umschaltbar, Punkt in der Farbe des häufigsten Genres (vorhandene Genrefarben der App). Gesehen und gemerkt müssen erkennbar bleiben.
-4. **P56 Drehorte im Titel-Fenster:** (**in Beta**, Lauf 8) unter „Mehr“ oder in einem Reiter, nicht oben.
-5. **P57 Globus als Gegenstand im Raum** (**in Beta**, Lauf 8), antippen öffnet ihn, zeigt den Drehort des zuletzt gesehenen Films.
-6. **P58 Filmreise:** (**in Beta**, Lauf 8) Die Kugel fliegt die gesehenen Filme der Reihe nach ab.
-- **P59 Was wurde dort gedreht?** (**in Beta**, Lauf 8) Nur als Versuch: Sätze aus dem Wikipedia-Artikel des Films, in denen der Ort vorkommt, mit Quelle und Link, erst beim Antippen geladen. In Wikidata steht das fast nie (39 Angaben). Aus dem Rechenzentrum sperrt Wikipedia (429), prüfen kann er es nur am Handy.
+1. **P53 Ortskarte mit Inhalt:** (**live in 4.86**, Lauf 8) Foto des Ortes (Wikidata `P18`, Wikimedia Commons, mit Urheber und Lizenz), ein Satz zum Ort, Link zu Wikipedia, geteilter Genre-Balken. Gemessen für 5.952 Orte: Bild 92 %, deutscher Satz 86 %, deutscher Wikipedia-Artikel 71 %, englischer 85 %.
+2. **P54 Spielt in … / gedreht in …:** (**live in 4.86**, Lauf 8) Schauplatz (`P840`) neben dem Drehort (`P915`), bei rund 14.000 Filmen gibt es beides. Auf der Kugel zwei Farben.
+3. **P55 Genrefarben auf dem Globus** (**live in 4.86**, Lauf 8) (seine Idee): umschaltbar, Punkt in der Farbe des häufigsten Genres (vorhandene Genrefarben der App). Gesehen und gemerkt müssen erkennbar bleiben.
+4. **P56 Drehorte im Titel-Fenster:** (**live in 4.86**, Lauf 8) unter „Mehr“ oder in einem Reiter, nicht oben.
+5. **P57 Globus als Gegenstand im Raum** (**live in 4.86**, Lauf 8), antippen öffnet ihn, zeigt den Drehort des zuletzt gesehenen Films.
+6. **P58 Filmreise:** (**live in 4.86**, Lauf 8) Die Kugel fliegt die gesehenen Filme der Reihe nach ab.
+- **P59 Was wurde dort gedreht?** (**live in 4.86**, Lauf 8) Nur als Versuch: Sätze aus dem Wikipedia-Artikel des Films, in denen der Ort vorkommt, mit Quelle und Link, erst beim Antippen geladen. In Wikidata steht das fast nie (39 Angaben). Aus dem Rechenzentrum sperrt Wikipedia (429), prüfen kann er es nur am Handy.
 - **Reihenfolge der Bögen** ist der kürzeste Weg, nicht die Drehfolge (Drehdaten gibt es nur bei rund 240 Angaben). In der App dazuschreiben.
 - Fotos vom Dreh selbst: keine freie Quelle.
 Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch.
 
-- **P60 Rückmeldung zu Lauf 8** (02.01.2027, **in Beta**, Test `v486ebene`): Ebene beim einzelnen Titel, Ort mit beidem als Kreis und Raute, ganze Kugel zeigen, Genre fliegt hin und klappt Titel auf, Filmreise für Gemerktes, Milchglas im Folgenführer.
+- **P60 Rückmeldung zu Lauf 8** (02.01.2027, **live in 4.86**, Test `v486ebene`): Ebene beim einzelnen Titel, Ort mit beidem als Kreis und Raute, ganze Kugel zeigen, Genre fliegt hin und klappt Titel auf, Filmreise für Gemerktes, Milchglas im Folgenführer.
 
 ### Später, eigenes Projekt
 - **Klang sehen** (gefällt ihm): zwei Töne spielen und dabei ihre Lissajous-Figur sehen. Vielleicht als Zusatz auf der Lissajous-Seite im Mathebuch.
 
 ### Für den nächsten Beta-Lauf
-- **P50 Drehort-Globus** (01.01.2027, **in Beta**, `daten/globus.js`, Daten über `tools/drehorte.py`): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
+- **P50 Drehort-Globus** (01.01.2027, **live in 4.86**, `daten/globus.js`, Daten über `tools/drehorte.py`): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
 - **P51 Morse-Trainer** (01.01.2027, **Idee**): entsteht zuerst als eigene Web-App in einem anderen Chat. Danach gemeinsam entscheiden, ob eine kleine Fassung in die App kommt (z. B. Gegenstand im Raum, erst beim Öffnen geladen). Thematisch nicht nötig.
 - **Geräte-Prüfung (02.01.2027, erledigt):** 12 Größen mal 19 Ansichten, fünf von sieben Funden behoben. Offen:
   - Gesehen bei 344 bis 360 px: lange Sortiernamen werden abgeschnitten.
