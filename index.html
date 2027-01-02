@@ -14610,12 +14610,12 @@ function langBild(st) {   // [[Staffel, [Minuten je Folge]]]
   return `<div class="mk"><b>${zi("dauer")}Wie lang die Folgen sind</b><div class="flg" aria-hidden="true">${st.map(([s, l]) => { const d = l.filter(Boolean), v = viele ? [Math.round(d.reduce((p, q) => p + q, 0) / (d.length || 1))] : l; return `<span style="flex-grow:${viele ? 1 : l.length}"><span>${v.map((m, i) => `<i${!viele && s === top[1] && i + 1 === top[2] ? ' class="max"' : ""} style="height:${(m / top[0] * 100).toFixed(0)}%"></i>`).join("")}</span><small>${st.length > 12 ? s : "S" + s}</small></span>`; }).join("")}</div>${viele ? '<div class="note">Durchschnitt je Staffel</div>' : ""}<div>${mi === top[0] ? `Alle ${mi} Minuten` : `${mi} bis ${top[0]} Minuten · <b>S${top[1]} E${top[2]}</b> ist die längste`} · zusammen ${Math.round(sum / 60)} Std.</div></div>`;
 }
 async function mxZusatz(k) {   // erst beim Aufklappen laden
-  const m = MX.get(k), d = detailCache.get(k), [t, id] = k.split(":"); if (!m || !d || m.zus) return; m.zus = 1;
+  const m = MX.get(k), d = detailCache.get(k), [t, id] = k.split(":"); if (m && d && !m.ort && !m.ortL) { m.ortL = 1; orLoad(k).then(l => { m.ort = l; if (l.length) mxPaint(k); }).catch(() => {}).finally(() => { m.ortL = 0; }); }
+  if (!m || !d || m.zus) return; m.zus = 1;
   const a = tmdb(`/${t}/${id}/${t === "tv" ? "aggregate_credits" : "credits"}`, { language: LANG }).then(r => { m.team = teamZahl(r.crew); mxPaint(k); });
   const S = (d.seasons || []).filter(x => x.season_number > 0 && x.episode_count).map(x => x.season_number).slice(0, 40), b = t !== "tv" || !S.length ? 0 : (async () => {
     const o = []; for (let i = 0; i < S.length; i += 20) { const c = S.slice(i, i + 20), r = await tmdb(`/tv/${id}`, { language: LANG, append_to_response: c.map(n => "season/" + n).join(",") }); c.forEach(n => { const l = (r["season/" + n]?.episodes || []).filter(e => e.air_date && e.air_date <= today()).map(e => e.runtime || 0); if (l.some(Boolean)) o.push([n, l]); }); }
     if (o.reduce((s, x) => s + x[1].filter(Boolean).length, 0) > 2) m.len = o; mxPaint(k); })();
-  if (!m.ort) orLoad(k).then(l => { m.ort = l; if (l.length) mxPaint(k); }).catch(() => {});
   const f = await Promise.allSettled([a, b]); if (f.some(x => x.status === "rejected")) m.zus = 0;
 }
 // ℹ️ Mehr zum Titel (zugeklappt)
@@ -19725,7 +19725,7 @@ function jsDazu(n) { const hol = u => new Promise((ok, no) => { const s = docume
 // 🌍 Drehort-Globus (gb): daten/globus.js zeichnet, daten/drehorte.json (Wikidata) und daten/welt.json (Natural Earth) baut tools/drehorte.py
 const gbPl = new Map();
 const GB_GN = { 28: "Action", 12: "Abenteuer", 16: "Animation", 35: "Komödie", 80: "Krimi", 99: "Doku", 18: "Drama", 10751: "Familie", 14: "Fantasy", 36: "Historie", 27: "Horror", 10402: "Musik", 9648: "Mystery", 10749: "Liebe", 878: "Science-Fiction", 53: "Thriller", 10752: "Krieg", 37: "Western" };
-const gbHolen = async n => { const r = await fetch("daten/" + ({ drehorte: "drehorte", orte: "orte", welt: "welt", weltfein: "weltfein" })[n] + ".json"); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
+const gbLaedt = {}, gbHolen = n => gbLaedt[n] ||= gbHolen0(n).finally(() => { delete gbLaedt[n]; }), gbHolen0 = async n => { const r = await fetch("daten/" + ({ drehorte: "drehorte", orte: "orte", welt: "welt", weltfein: "weltfein" })[n] + ".json"); if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); };
 async function gbAuf(ziel) {   // ziel: gleich zu einem Titel, siehe zeig() in globus.js
   raiseDlg($("#gbDlg")); if (!await jsDazu("globus")) { $("#gbDlg").close(); toastNein("Der Globus lädt beim ersten Mal aus dem Netz. Versuch es gleich noch einmal"); return; }
   await GLOBUS.auf({ dlg: $("#gbDlg"), body: $("#gbB"), blatt: $("#gboDlg"), blattB: $("#gboB"), blattAuf: () => raiseDlg($("#gboDlg")), esc, zi, pf: ZI_PF, rm: isRM, tipp: () => vib("tipp"), sag: t => toast(t), stand: k => seen[k] ? 1 : watch[k] ? 2 : 0, auf: (t, id) => openDetail(t, id), ziel: ziel?.k ? ziel : null, holen: gbHolen, sparql: wdSparql,
@@ -19735,10 +19735,10 @@ async function gbAuf(ziel) {   // ziel: gleich zu einem Titel, siehe zeig() in g
 $("#gbDlg").addEventListener("close", () => window.GLOBUS?.zu());
 // Der Globus auf dem Wandbrett im Raum: goldener Punkt = Drehort des zuletzt gesehenen Titels. Der Ort wird gemerkt, damit die große Liste nur nach einem neuen Titel lädt
 const glDa = () => !state.opts.raumOhne?.glob, glSvg = `<svg viewBox="0 0 100 122" aria-hidden="true"><path d="M2 110h96v7a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8a5a38"/><path d="M2 108h96v5H2z" fill="#b8824f"/><path d="M34 108q0-7 10-8h12q10 1 10 8z" fill="#c9973f"/><path d="M47 88h6v14h-6z" fill="#a87a2e"/><path d="M50 6a41 41 0 1 1-29 70" fill="none" stroke="#e2b458" stroke-width="4.500" stroke-linecap="round" transform="rotate(14 50 46)"/><circle cx="60" cy="6" r="3.600" fill="#f4d07c"/></svg>`, glLetzte = () => Object.entries(seen).filter(([, x]) => x.seenAt > 1e9).sort((a, b) => b[1].seenAt - a[1].seenAt).slice(0, 40).map(x => x[0]);
-const glOrt = () => { const x = store.get("su_gbort", null), l = glLetzte(); return x && x.z === (l[0] || "") ? x.o : undefined; };
+const glOrt = () => { const x = store.get("su_gbort", null), l = glLetzte(); return x && x.z === l.join() ? x.o : undefined; };
 function glHTML() { const o = glOrt(); return `<button class="rglob" data-rglob style="--kh:${{ nacht: .62, abend: .84 }[roomZeit()] || .93}" aria-label="Drehort-Globus${o ? `: ${esc(o[1])}, hier entstand ${esc(o[4])}` : ""}"><i><canvas data-x="2.4"></canvas>${glSvg}</i></button>`; }
 async function glRaum() {
-  if (!$(".rglob") || !await jsDazu("globus")) return; let o = glOrt(); const l = glLetzte(); if (o === undefined) { o = null; try { if (l.length) o = await GLOBUS.ortVon(l, gbHolen); store.set("su_gbort", { z: l[0] || "", o }); } catch {} const b = $(".rglob"); if (b && o) b.setAttribute("aria-label", `Drehort-Globus: ${o[1]}, hier entstand ${o[4]}`); }
+  if (!$(".rglob") || !await jsDazu("globus")) return; let o = glOrt(); const l = glLetzte(); if (o === undefined) { o = null; try { if (l.length) o = await GLOBUS.ortVon(l, gbHolen); store.set("su_gbort", { z: l.join(), o }); } catch {} const b = $(".rglob"); if (b && o) b.setAttribute("aria-label", `Drehort-Globus: ${o[1]}, hier entstand ${o[4]}`); }
   const c = $(".rglob canvas"); if (c) GLOBUS.klein(c, o ? [[o[2], o[3], "#ffc14d"]] : [], gbHolen).catch(() => {});
 }
 // 📍 Schauplätze und Drehorte im Reiter „Mehr“ (Wikidata)

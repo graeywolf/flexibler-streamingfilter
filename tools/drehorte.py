@@ -4,7 +4,7 @@ Aufruf: tools/drehorte.py ORDNER [--holen]   (--holen lädt alles von query.wiki
         Die Karte daten/welt.json stammt aus Natural Earth (gemeinfrei), Paket world-atlas 2, Datei countries-50m.json bzw. countries-110m.json: tools/drehorte.py ORDNER --welt PAKETORDNER
 Format: {"l":[[Land, ISO-Nummer],…], "o":[[Name, Breite, Länge, Index in l oder -1, Art 0=genauer Ort 1=Gegend 2=ganzes Land 3=erfunden oder ohne Lage],…], "t":[[0=Film 1=Serie, TMDB-Nummer, Titel, Bekanntheit, [Drehorte: Index in o,…], [TMDB-Genres, das eigenste zuerst], [Schauplätze: Index in o,…]],…]}
         orte.json: [[Bilddatei bei Wikimedia Commons, Kurztext, Wikipedia-Artikel "de:…" oder "en:…"],…], gleiche Reihenfolge wie "o", leer = unbekannt"""
-import collections, concurrent.futures as F, json, os, pathlib, re, subprocess, sys, urllib.parse
+import hashlib, collections, concurrent.futures as F, json, os, pathlib, re, subprocess, sys, urllib.parse
 W = pathlib.Path(sys.argv[1]); TABU = re.compile(os.environ['PRIVATE_TERMS'], re.I) if os.environ.get('PRIVATE_TERMS') else None
 NAME = 'SERVICE wikibase:label { bd:serviceParam wikibase:language "de,mul,en". }'
 def frag(q):
@@ -82,6 +82,7 @@ for q, o in zip(Q2, O2):
     b = mehr.get(q, {}); v = lambda k: urllib.parse.unquote(b[k]['value']) if k in b else ''; wiki = lambda k, l: l + ':' + v(k).split('/wiki/', 1)[1].replace('_', ' ') if k in b else ''
     bild = v('bild').split('FilePath/', 1)[-1]; text = b.get('text', {}).get('value', ''); text = '' if len(text) > 110 or TABU and TABU.search(text) else text
     M.append([bild if re.search(r'\.(jpe?g|png|webp)$', bild, re.I) and not (TABU and TABU.search(bild)) else '', text, wiki('wd', 'de') or wiki('we', 'en')])
-pathlib.Path('daten/drehorte.json').write_text(json.dumps({'q': 'Wikidata (CC0)', 'l': L, 'o': O2, 't': t}, ensure_ascii=False, separators=(',', ':')))
-pathlib.Path('daten/orte.json').write_text(json.dumps(M, ensure_ascii=False, separators=(',', ':')))
+v = hashlib.sha1(json.dumps(O2).encode()).hexdigest()[:10]   # gleiche Kennung in beiden Dateien, sie hängen über die Reihenfolge zusammen
+pathlib.Path('daten/drehorte.json').write_text(json.dumps({'q': 'Wikidata (CC0)', 'id': v, 'l': L, 'o': O2, 't': t}, ensure_ascii=False, separators=(',', ':')))
+pathlib.Path('daten/orte.json').write_text(json.dumps({'id': v, 'm': M}, ensure_ascii=False, separators=(',', ':')))
 print(len(t), 'Titel', sum(1 for x in t if x[4]), 'mit Drehort', sum(1 for x in t if x[6]), 'mit Schauplatz', sum(1 for x in t if x[4] and x[6]), 'beides', sum(1 for x in t if x[5]), 'mit Genre;', len(O2), 'Orte', collections.Counter(o[4] for o in O2), len(L), 'Länder'); print('je Ort', [sum(1 for m in M if m[i]) for i in range(3)], 'Genres', collections.Counter(x[5][0] for x in t if x[5]).most_common()); print('Erfunden:', [O2[i][0] for i, _ in collections.Counter({neu[o]: n for o, n in nutzt.items() if O[o][4] == 3}).most_common(60)])
