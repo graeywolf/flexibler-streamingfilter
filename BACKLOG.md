@@ -479,6 +479,22 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 5. **P52 Mathebuch: Newton, Penrose, Lissajous, Sierpinski (in Beta).** Ohne Endlos-Zoom. Wie bei den anderen Seiten: Erklärung, besondere Formen zum Auswählen, Farben änderbar. Penrose: Lila mit Orange gefällt ihm sehr, als erste Farbe. Dazu erzählen, welche Kacheln sich sonst nie wiederholen (auch die einzelne Kachel „Hut“).
 Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch. Nicht in diesem Lauf: Flackern (P43), README-Bilder, Kino-Foyer, Karte der Fantasiewelten (später).
 
+### Plan Beta-Lauf 8 (02.01.2027, besprochen, **Start erst auf sein Stichwort**, nur Beta)
+Rückmeldung zur Beta: Mathebuch klappt gut, den Globus findet er richtig toll, die Bögen auch. Ihm fehlt mehr zu den Orten („Hobbiton … da fehlt mir irgendwie was“).
+1. **P53 Ortskarte mit Inhalt:** Foto des Ortes (Wikidata `P18`, Wikimedia Commons, mit Urheber und Lizenz), ein Satz zum Ort, Link zu Wikipedia, geteilter Genre-Balken. Gemessen für 5.952 Orte: Bild 92 %, deutscher Satz 86 %, deutscher Wikipedia-Artikel 71 %, englischer 85 %.
+2. **P54 Spielt in … / gedreht in …:** Schauplatz (`P840`) neben dem Drehort (`P915`), bei rund 14.000 Filmen gibt es beides. Auf der Kugel zwei Farben.
+3. **P55 Genrefarben auf dem Globus** (seine Idee): umschaltbar, Punkt in der Farbe des häufigsten Genres (vorhandene Genrefarben der App). Gesehen und gemerkt müssen erkennbar bleiben.
+4. **P56 Drehorte im Titel-Fenster:** unter „Mehr“ oder in einem Reiter, nicht oben.
+5. **P57 Globus als Gegenstand im Raum**, antippen öffnet ihn, zeigt den Drehort des zuletzt gesehenen Films.
+6. **P58 Filmreise:** Die Kugel fliegt die gesehenen Filme der Reihe nach ab.
+- **P59 Was wurde dort gedreht?** Nur als Versuch: Sätze aus dem Wikipedia-Artikel des Films, in denen der Ort vorkommt, mit Quelle und Link, erst beim Antippen geladen. In Wikidata steht das fast nie (39 Angaben). Aus dem Rechenzentrum sperrt Wikipedia (429), prüfen kann er es nur am Handy.
+- **Reihenfolge der Bögen** ist der kürzeste Weg, nicht die Drehfolge (Drehdaten gibt es nur bei rund 240 Angaben). In der App dazuschreiben.
+- Fotos vom Dreh selbst: keine freie Quelle.
+Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch.
+
+### Später, eigenes Projekt
+- **Klang sehen** (gefällt ihm): zwei Töne spielen und dabei ihre Lissajous-Figur sehen. Vielleicht als Zusatz auf der Lissajous-Seite im Mathebuch.
+
 ### Für den nächsten Beta-Lauf
 - **P50 Drehort-Globus** (01.01.2027, **in Beta**, `daten/globus.js`, Daten über `tools/drehorte.py`): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
 - **P51 Morse-Trainer** (01.01.2027, **Idee**): entsteht zuerst als eigene Web-App in einem anderen Chat. Danach gemeinsam entscheiden, ob eine kleine Fassung in die App kommt (z. B. Gegenstand im Raum, erst beim Öffnen geladen). Thematisch nicht nötig.
