@@ -10,6 +10,8 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 - **📐 Mathebuch:** vier neue Formeln. Penrose mit sechs Kachelarten (auch der „Hut“), Newton, Lissajous, Sierpinski. Neue Farben „Lila und Orange“ und „Wald“.
 - **Deine Zeit:** Folgen zählen mit ihrer echten Länge statt pauschal 45 Minuten. Zurückgenommene Folgen verschwinden auch aus dem Tagebuch, ↶ holt sie zurück. Die Ansicht wandert über Nacht mit, Tage nie über 24 Stunden, Uhr stimmt am Tag der Zeitumstellung.
 - **Countdown, Timer, Malecke:** gehen bei vollem Speicher nicht mehr still verloren, zwei offene Fenster überschreiben sich nicht mehr, abgelaufene Countdowns lassen sich neu datieren.
+- **⚡ Schneller mit vielen Titeln** (gemessen mit 1000 gemerkten und 1000 gesehenen, gebremster Prozessor): Kalender 14,4 → 0,2 s, Sammelkarten 11,9 → 1,5 s, Start bis zum ersten Poster 3,5 → 2,0 s, Aussetzer nach dem Abhaken deutlich kürzer. Fertig geschaute Serien werden höchstens einmal am Tag nachgesehen.
+- **Schmale Handys und Querformat** (12 Größen geprüft): „Kennst du aus“ und der Zeitraum sind wieder ganz lesbar, Würfel-Menü ohne Überlappung. Quer liegen die Kopfknöpfe nicht mehr auf „Statistik“, der Timer zeigt Kreis und Knöpfe nebeneinander.
 - **Sicherung:** Die Warnung vor einer älteren Sicherung nennt auch Malbilder, Countdowns und Farben.
 
 ## v4.85 – Deine Zeit

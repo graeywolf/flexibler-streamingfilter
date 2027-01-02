@@ -1125,7 +1125,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   @media (max-width: 345px) { #settings .dtop + h2 { font-size: 17px; } .sback { right: 10px; gap: 2px; } .sback button { min-width: 36px; padding: 0 7px; } }
   @media (orientation: landscape) and (max-height: 500px) and (min-width: 520px) {   /* Handy quer: Kopf und Filter in wenigen Zeilen, damit Platz für Titel bleibt. Die Mindestbreite schließt das hochkant gehaltene Handy mit offener Tastatur aus (Samsung) */
     html header { position: absolute; right: 0; left: auto; top: 0; padding: 5px 12px 0 0; z-index: 6; } html header.saik { padding-top: 5px; } header h1, header canvas.sai { display: none !important; }
-    nav { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px 7px; } nav > .tabs { flex: 1 1 100%; max-width: calc(100% - 184px); } nav > .subtabs:not([hidden]) { flex: 1 1 100%; }
+    nav { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 7px 12px 7px; } nav > .tabs { flex: 1 1 100%; max-width: calc(100% - 226px); } nav > .subtabs:not([hidden]) { flex: 1 1 100%; }
     nav > .row2, .ctl:not([hidden]) > * { flex: 1 1 calc(50% - 8px); min-width: 0; margin: 0; } .ctl:not([hidden]) { display: contents; } .ctl > [hidden] { display: none; } .ctl > details.seasons:not([hidden]) { flex-basis: 100%; }
     #demoBar { padding-right: 190px; }
     #detail, #credDlg, #settings, #helpDlg, #newsDlg { width: min(860px, 94vw); max-height: 96vh; } #detail > .dlg, #credDlg > .dlg, #settings > .dlg, #helpDlg > .dlg { max-height: 96vh; }
@@ -1793,6 +1793,9 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .gbzahl { display: flex; gap: 20px; align-items: baseline; } .gbzahl div { display: flex; align-items: baseline; gap: 5px; } .gbzahl b { font-size: 26px; line-height: 1; } .gbzahl span { color: #b4bfd5; font-size: 14px; } .gbzahl p { margin: 0 0 0 auto; text-align: right; font-size: 13px; line-height: 1.3; } .gbzahl small { color: #93a0bb; font-size: 12px; } @media (max-width: 390px) { .gbzahl { gap: 14px; } .gbzahl p small, .gbzahl p br { display: none; } }
   .gbl { flex: 1; display: flex; flex-direction: column; justify-content: space-between; } .gbl button { display: grid; grid-template-columns: 124px 1fr 40px; gap: 8px; align-items: center; padding: 0; border: 0; background: none; text-align: left; flex: 1; min-height: 0; font-size: 13.5px; } .gbl span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gbl i { height: 11px; width: var(--b); border-radius: 99px; background: #9fb0cf; } .gbl.s i { background: #ffc14d; } .gbl.w i { background: #6aa5ff; } .gbl b { text-align: right; font-weight: 600; }
   @media (orientation: landscape) and (max-height: 560px) { #gbB { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 340px; } .gbkopf { grid-column: 2; position: static; } .gbkopf > button { top: 8px; } #gbInf { right: 352px; } #gbLupe { right: 402px; } #gbG { grid-area: 1 / 1 / 3 / 2; } #gbU, #gbU:has(.gbr):has(.gbo) { grid-area: 2 / 2; height: auto; border-radius: 18px 0 0 0; } .gbtop { position: absolute; z-index: 2; } #gbS, #gbI { left: auto; width: 300px; max-height: calc(100% - 64px); } .gbwt .gbo { max-height: 180px; } }
+  /* Lauf 7: schmale Handys */
+  @media (max-width: 380px) { .dgrid .kh .kt { white-space: normal; overflow: visible; line-height: 1.15; } .filters.frow #optDays { min-width: 77px; } .filters.frow { gap: 4px; } }
+  @media (max-width: 350px) { .wmg button { grid-template-columns: 34px minmax(0, 1fr) 46px; } .wmg:not(.dec3) .pic { width: 46px; } #decideDlg .wmg:not(.dec3) small { font-size: 12px; } }
   /* v4.0 Sammelkarten */
   #cInfo .copenc { display: flex; justify-content: center; margin-top: 6px; }
   .cscene.tb { background: #15171d; }
@@ -1863,6 +1866,7 @@ if (/[?&]demo=1/.test(location.search)) (() => {
   .phead .ph.dead::after { content: "†"; position: absolute; right: 7px; bottom: 3px; font-size: 26px; line-height: 1.1; color: #fff; text-shadow: 0 1px 4px #000, 0 0 2px #000; pointer-events: none; }
   .cpr .ph.dead::after { content: "†"; position: absolute; right: 4px; bottom: 2px; font-size: 18px; color: #fff; text-shadow: 0 1px 3px #000; }
   .cbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 2px 0 10px; }
+  #cList > .cgrp { content-visibility: auto; contain-intrinsic-size: auto 240px; } #cList > .cgrp:first-child { content-visibility: visible; } #cList > .cgrid > .ccard { content-visibility: auto; contain-intrinsic-size: auto 192px; } .cwall > .ccard { content-visibility: auto; contain-intrinsic-size: auto 96px; }   /* 4.86: nur zeichnen und laden, was zu sehen ist */
   .cgh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 18px 0 8px; }
   .cgh b { font-size: 15px; }
   .cgh .note { font-size: 12px; }
@@ -5778,8 +5782,11 @@ function wlPut(k, d) {   // nur das, was Kacheln, Sortierung und Filter brauchen
   wl.m[k] = { t: Date.now(), d: o, p: providerCache.get(k) || wl.m[k]?.p || null }; wl.neu = true;
 }
 function wlSave() {
-  if (!wl.neu) return; wl.neu = false; saveWatch(); if (!bigIdb) return;
-  const o = {}, alt = Date.now() - 90 * 864e5; for (const k in wl.m) if ((watch[k] || progress[k]) && wl.m[k].t > alt) o[k] = wl.m[k]; idb.set("su_watchinfo", o).catch(() => {});
+  if (!wl.neu) return; wl.neu = false; saveWatch(); wlKeep();
+}
+const wlRuht = k => wlFresh(k) && !(wl.m[k].d.next_episode_to_air?.air_date <= today());   // heute schon nachgesehen, und seitdem ist keine Folge fällig geworden
+function wlKeep() {
+  if (!bigIdb) return; const o = {}, alt = Date.now() - 90 * 864e5; for (const k in wl.m) if ((watch[k] || progress[k]) && wl.m[k].t > alt) o[k] = wl.m[k]; idb.set("su_watchinfo", o).catch(() => {});
 }
 // Als „gesehen“ markiert, danach nichts mehr abgehakt und keine neue Folge erschienen: fertig, auch wenn Haken fehlen. Wieder gemerkt = wird nochmal geschaut
 function serFertig(k, d) { const s = seen[k]; if (!s || watch[k]) return false; const t = Math.max(s.seenAt || 0, s.addedAt || 0), l = d?.last_episode_to_air?.air_date; return (progress[k]?.updated || 0) <= t && (!l || l <= isoD(new Date(t))); }
@@ -7666,10 +7673,10 @@ function cardList() {
     if (!o) { c.ks = [c.k]; mm.set(key, c); }
     else { o.ks.push(c.k); o.done = o.done || c.done; o.lead = o.lead || c.lead; o.ts = Math.max(o.ts, c.ts); }
   }
-  const res = [...mm.values()];
+  const res = [...mm.values()], reihe = new Map(); for (const k of cardSources()) { const co = cardIdx[k]?.coll; if (co) (reihe.get(co) || reihe.set(co, []).get(co)).push(k); }   // 4.86: einmal nach Filmreihe sortiert statt je Karte alles durchsucht (bei 2000 Titeln über eine Sekunde)
   res.forEach(c => {
     const co = !c.k.startsWith("tv:") && c.e.coll && cardColl[c.e.coll]?.ids?.length > 1 ? c.e.coll : 0; if (!co) return;
-    const ks = cardSources().filter(k => cardIdx[k]?.coll === co && ((cardIdx[k].all || []).includes(c.pid) || cardIdx[k].main.some(m => m[0] === c.pid)))
+    const ks = (reihe.get(co) || []).filter(k => ((cardIdx[k].all || []).includes(c.pid) || cardIdx[k].main.some(m => m[0] === c.pid)))
       .sort((a, b) => (cardIdx[a].start || "").localeCompare(cardIdx[b].start || ""));
     c.ks = [...new Set([...c.ks, ...ks])]; c.collName = cardColl[co].n;
     const ys = c.ks.map(k => cardIdx[k]?.y).filter(Boolean).sort(); c.yr = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : ys[0] + "–" + ys[ys.length - 1]) : "";
@@ -9953,15 +9960,20 @@ $("#search").addEventListener("input", e => {
   searchTimer = setTimeout(() => { state.query = e.target.value.trim(); state.qAll = state.qKat ? null : state.query; state.qNone = false; if (!state.query) state.qsort = null; renderNav(); loadView(true); }, 450);
 });
 // ▶ Weiterschauen: die nächste Folge jeder angefangenen Serie – oben auf der Startseite, eingeklappt bis man sie öffnet
-let homeNextRun = 0;
+let homeNextRun = 0, homeNach = false;
 async function renderHomeNext() {
   const box = $("#homeNext"); if (!box) return;
   const run = ++homeNextRun;
   const ent = Object.entries(progress).filter(([, p]) => p.type === "tv");
   if (state.view !== "discover" || state.query || state.mf.length || !ent.length) { box.innerHTML = ""; return; }
-  const res = await Promise.all(ent.map(async ([k, p]) => { const d = await titleDetails("tv", p.id).catch(() => null); return { k, p, d, st: d ? progressStats(k, d) : null }; }));
+  await wlReady(); if (run !== homeNextRun) return;
+  // 4.86: Fertig geschaute Serien halten den Start nicht mehr auf: Ihr Stand ist gemerkt, nachgesehen wird danach und höchstens einmal am Tag
+  const mach = ([k, p], d) => ({ k, p, d, st: d ? progressStats(k, d) : null }), dran = r => !!r?.st?.next && !!wlGoing(r), fertig = new Set(ent.filter(e => { const d = !detailCache.has(e[0]) && wl.m[e[0]]?.d; return d && !dran(mach(e, d)); }));
+  const hol = (l, n) => pool(l, n, async e => mach(e, await titleDetails("tv", e[1].id).catch(() => null))), frag = ent.filter(e => !fertig.has(e)), neu = frag.some(([k]) => !detailCache.has(k)), res = await hol(frag, 6);
   if (run !== homeNextRun || state.view !== "discover" || state.query) return;
-  const rows = res.filter(r => r.st?.next && wlGoing(r)).sort((a, b) => (b.p.updated || 0) - (a.p.updated || 0));
+  const nach = homeNach ? [] : [...fertig].filter(([k]) => !wlRuht(k)); if (neu && !nach.length) wlKeep();
+  if (nach.length) { homeNach = true; hol(nach, 3).then(l => { homeNach = false; wlKeep(); if (l.some(dran) && state.view === "discover") renderHomeNext(); }); }
+  const rows = res.filter(dran).sort((a, b) => (b.p.updated || 0) - (a.p.updated || 0));
   if (!rows.length) { box.innerHTML = ""; return; }
   const ruh = rows.filter(r => r.p.ruht), wach = rows.filter(r => !r.p.ruht); if (!ruh.length) ruhAuf = false; rows.length = 0; rows.push(...wach);
   box.innerHTML = `<div class="nextbar${state.opts.nxHomeOpen ? "" : " closed"}" data-home><h3 class="nxh" data-nxt><i class="tri">▶</i> Weiterschauen <span class="note">${rows.length}</span></h3><div class="nxrow">
@@ -10538,13 +10550,11 @@ $("#calAddSave").addEventListener("click", () => {
   store.set("su_cal", calEntries); if ($("#calAddWk").checked) wkHilf().schreiben([...wkLes().filter(e => e.k !== k || e.q !== "eigen"), wkAusTermin({ title: it.title || "Termin", date, k, q: "eigen" })]); $("#calAddDlg").close();
   toast(`📅 ${it.title} am ${fmtDate(date)} eingetragen`); if (detailKey === k) { refreshActs(k); animIc("caladd", "a-cal"); }
 });
-async function calAutoEntries(immer) {
+async function calAutoEntries(immer, sofort) {   // sofort: nur was schon bekannt ist, ohne Anfrage
   if (state.opts.calAuto === false && !immer) return [];
-  const keys = [...new Set([...Object.keys(watch), ...Object.keys(progress), ...stafKeys()])];
-  const out = [];
-  await Promise.all(keys.map(async k => {
-    const [type, id] = k.split(":"); const rec = watch[k] || progress[k];
-    const d = await titleDetails(type, Number(id)).catch(() => null); if (!d) return;
+  await wlReady(); const keys = calKeys();
+  const mach = (k, d) => {
+    const type = k.split(":")[0], rec = watch[k] || progress[k] || {}, out = []; if (!d) return out;
     if (type === "tv") {
       const ne = d.next_episode_to_air;
       if (ne?.air_date) out.push({ date: ne.air_date, k, title: d.title || d.name || rec.title, poster: d.poster_path || rec.poster, note: `S${ne.season_number}E${ne.episode_number}${ne.episode_number === 1 ? " · neue Staffel" : ""}`, auto: true });
@@ -10555,15 +10565,26 @@ async function calAutoEntries(immer) {
         if (day && daysUntil(day) >= -31 && (x.type === 3 || x.type === 4)) out.push({ date: day, k, title: d.title || d.name || rec.title, poster: d.poster_path || rec.poster, note: x.type === 3 ? "🎬 Kinostart" : "💻 Digital", auto: true });
       }
     }
-  }));
-  return out;
+    return out;
+  };
+  if (sofort) return keys.flatMap(k => mach(k, wlD(k)));
+  const l = await pool(keys, 8, async k => mach(k, calDa(k) ? wlD(k) : await titleDetails(k.split(":")[0], Number(k.split(":")[1])).catch(() => wlD(k)))); return l.flatMap(x => x || []);
+}
+const calKeys = () => [...new Set([...Object.keys(watch), ...Object.keys(progress), ...stafKeys()])], calDa = k => detailCache.has(k) || wlRuht(k);
+// 4.86: Bekannte Termine stehen sofort da, nachgesehen wird dahinter. Neu gezeichnet wird nur, wenn sich dadurch etwas ändert
+let calRun = 0;
+async function calZeig() {
+  const run = ++calRun, da = await calAutoEntries(false, true), an = state.opts.calAuto !== false, hier = () => run === calRun && $("#calDlg").open; if (!hier()) return;
+  const fehlt = an && calKeys().some(k => !wlD(k)), alt = an && calKeys().some(k => !calDa(k)); renderCalendar(da); if (!alt) return;
+  if (fehlt) $("#calList").insertAdjacentHTML("afterbegin", "<div class='help'>Lade Termine …</div>");
+  const neu = await calAutoEntries(); wlKeep(); if (hier() && (fehlt || JSON.stringify(neu) !== JSON.stringify(da))) renderCalendar(neu);
 }
 async function openCalendar() {
   { const n = new Date(); calMonth = new Date(n.getFullYear(), n.getMonth(), 1); }   // 4.15: startet immer beim aktuellen Monat
   $("#calAuto").checked = state.opts.calAuto !== false; $("#calSeh").checked = state.opts.calSeh !== false;
   $("#calH span").innerHTML = clapHTML(); $("#calDlg").showModal();
   $("#calList").innerHTML = "<div class='help'>Lade Termine …</div>";
-  renderCalendar(await calAutoEntries());
+  await calZeig();
 }
 const calNaechster = () => { const h = today(), m = isoD(calMonth).slice(0, 7); return ($("#calDlg")._all || []).find(e => e.date >= h && e.date.slice(0, 7) !== m); };
 // 👁 Seh-Kalender: was an einem Tag geschaut wurde, je Titel und Tag einmal (Tagebuch, dazu das Gesehen-Datum)
@@ -10616,7 +10637,7 @@ $("#calGrid").addEventListener("click", e => {
 });
 $("#calPrev").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() - 1, 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); labMonat(-1); });
 $("#calNext").addEventListener("click", () => { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + 1, 1); renderCalendar(($("#calDlg")._all || []).filter(e => e.auto)); labMonat(1); });
-$("#calAuto").addEventListener("change", async e => { state.opts.calAuto = e.target.checked; saveOpts(); renderCalendar(await calAutoEntries()); });
+$("#calAuto").addEventListener("change", async e => { state.opts.calAuto = e.target.checked; saveOpts(); await calZeig(); });
 $("#calList").addEventListener("click", e => {
   const del = e.target.closest("[data-caldel]");
   if (del) {
@@ -16112,7 +16133,7 @@ async function openGalaxy() {
   $("#spStatus").textContent = "Rechne Fortschritt …";
   const last = {}; for (const x of diary) if (x.k && x.s != null && keys.includes(x.k)) last[x.k] = Math.max(last[x.k] || 0, x.t);
   let fertig = 0; const zahl = () => { fertig++; if (galaxy === me) $("#spStatus").textContent = `Rechne Fortschritt … ${fertig} von ${keys.length}`; };
-  const rows = await pool(keys, 6, async k => { try { const d = await Promise.race([titleDetails("tv", Number(k.slice(3))), new Promise((_, no) => setTimeout(no, 15000))]); zahl(); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status, d }; } catch { return null; } });
+  const rows = await pool(keys, 8, async k => { try { const d = await Promise.race([titleDetails("tv", Number(k.slice(3))), new Promise((_, no) => setTimeout(no, 15000))]); zahl(); const st = progressStats(k, d); return { k, id: Number(k.slice(3)), title: d.name, poster: d.poster_path, st, last: last[k] || progress[k].started || Date.now(), status: d.status, d }; } catch { return null; } });
   if (galaxy !== me) return;
   const da = rows.filter(r => r && r.st.aired);
   if (!da.length) { $("#spStatus").innerHTML = rows.some(Boolean) ? "Von deinen angefangenen Serien ist noch keine Folge erschienen." : `Die Serien ließen sich gerade nicht laden. <button class="small" data-spa="gneu">↻ Nochmal</button>`; return; }
@@ -17747,7 +17768,7 @@ $("#secStart").addEventListener("click", e => { const b = e.target.closest("[dat
 
 // 🎴 Packung: neue Karten warten hier, bis sie aufgerissen werden (höchstens fünf je Packung). In der Sammlung sind sie sofort.
 const PK = { list: [], demo: false, busy: false };
-const packCards = () => { const m = new Map(cardList().map(c => [c.id, c])); return packQ.map(id => m.get(id)).filter(Boolean); };
+const packCards = () => { if (!packQ.length) return []; const m = new Map(cardList().map(c => [c.id, c])); return packQ.map(id => m.get(id)).filter(Boolean); };
 // Karten auf Packungen verteilen: ab drei neuen Karten bekommt ein Titel seine eigene, der Rest kommt gemischt in die Plakatwand
 function pkTeilen(l) {
   const m = new Map(), out = [], rest = []; for (const c of l) m.set(c.k, [...(m.get(c.k) || []), c]);
