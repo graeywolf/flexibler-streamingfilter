@@ -481,13 +481,13 @@ Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch. Nicht in dies
 
 ### Plan Beta-Lauf 8 (02.01.2027, besprochen, **Start erst auf sein Stichwort**, nur Beta)
 Rückmeldung zur Beta: Mathebuch klappt gut, den Globus findet er richtig toll, die Bögen auch. Ihm fehlt mehr zu den Orten („Hobbiton … da fehlt mir irgendwie was“).
-1. **P53 Ortskarte mit Inhalt:** Foto des Ortes (Wikidata `P18`, Wikimedia Commons, mit Urheber und Lizenz), ein Satz zum Ort, Link zu Wikipedia, geteilter Genre-Balken. Gemessen für 5.952 Orte: Bild 92 %, deutscher Satz 86 %, deutscher Wikipedia-Artikel 71 %, englischer 85 %.
-2. **P54 Spielt in … / gedreht in …:** Schauplatz (`P840`) neben dem Drehort (`P915`), bei rund 14.000 Filmen gibt es beides. Auf der Kugel zwei Farben.
-3. **P55 Genrefarben auf dem Globus** (seine Idee): umschaltbar, Punkt in der Farbe des häufigsten Genres (vorhandene Genrefarben der App). Gesehen und gemerkt müssen erkennbar bleiben.
-4. **P56 Drehorte im Titel-Fenster:** unter „Mehr“ oder in einem Reiter, nicht oben.
-5. **P57 Globus als Gegenstand im Raum**, antippen öffnet ihn, zeigt den Drehort des zuletzt gesehenen Films.
-6. **P58 Filmreise:** Die Kugel fliegt die gesehenen Filme der Reihe nach ab.
-- **P59 Was wurde dort gedreht?** Nur als Versuch: Sätze aus dem Wikipedia-Artikel des Films, in denen der Ort vorkommt, mit Quelle und Link, erst beim Antippen geladen. In Wikidata steht das fast nie (39 Angaben). Aus dem Rechenzentrum sperrt Wikipedia (429), prüfen kann er es nur am Handy.
+1. **P53 Ortskarte mit Inhalt:** (**in Beta**, Lauf 8) Foto des Ortes (Wikidata `P18`, Wikimedia Commons, mit Urheber und Lizenz), ein Satz zum Ort, Link zu Wikipedia, geteilter Genre-Balken. Gemessen für 5.952 Orte: Bild 92 %, deutscher Satz 86 %, deutscher Wikipedia-Artikel 71 %, englischer 85 %.
+2. **P54 Spielt in … / gedreht in …:** (**in Beta**, Lauf 8) Schauplatz (`P840`) neben dem Drehort (`P915`), bei rund 14.000 Filmen gibt es beides. Auf der Kugel zwei Farben.
+3. **P55 Genrefarben auf dem Globus** (**in Beta**, Lauf 8) (seine Idee): umschaltbar, Punkt in der Farbe des häufigsten Genres (vorhandene Genrefarben der App). Gesehen und gemerkt müssen erkennbar bleiben.
+4. **P56 Drehorte im Titel-Fenster:** (**in Beta**, Lauf 8) unter „Mehr“ oder in einem Reiter, nicht oben.
+5. **P57 Globus als Gegenstand im Raum** (**in Beta**, Lauf 8), antippen öffnet ihn, zeigt den Drehort des zuletzt gesehenen Films.
+6. **P58 Filmreise:** (**in Beta**, Lauf 8) Die Kugel fliegt die gesehenen Filme der Reihe nach ab.
+- **P59 Was wurde dort gedreht?** (**in Beta**, Lauf 8) Nur als Versuch: Sätze aus dem Wikipedia-Artikel des Films, in denen der Ort vorkommt, mit Quelle und Link, erst beim Antippen geladen. In Wikidata steht das fast nie (39 Angaben). Aus dem Rechenzentrum sperrt Wikipedia (429), prüfen kann er es nur am Handy.
 - **Reihenfolge der Bögen** ist der kürzeste Weg, nicht die Drehfolge (Drehdaten gibt es nur bei rund 240 Angaben). In der App dazuschreiben.
 - Fotos vom Dreh selbst: keine freie Quelle.
 Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch.

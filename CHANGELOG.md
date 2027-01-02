@@ -7,6 +7,11 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ## In der Beta (kommt mit v4.86)
 - **🌍 Drehort-Globus** (🎲): drehbare Weltkugel mit den Drehorten von 14.261 Titeln. Gesehenes golden, Gemerktes blau. Genaue Orte als Punkt, Gegenden als Ring, Länder als Fläche. Suche, alle Drehorte eines Titels mit Bögen, zufälliger Ort. Daten aus Wikidata (CC0), Umrisse von Natural Earth (gemeinfrei).
+- **Globus, zweiter Teil:** Orte zeigen Foto, Kurzbeschreibung und Genres als geteilten Balken. „Mehr über diesen Ort“ öffnet großes Foto mit Urheber, den Anfang des Wikipedia-Artikels und Sätze über den Dreh (beim Antippen aus Wikipedia, Quelle und Lizenz stehen dabei).
+- **Gedreht oder spielt:** Umschalter auf dem Globus, dazu Schauplätze von 13.640 Titeln. Beim einzelnen Titel stehen beide getrennt, erfundene Orte wie Mittelerde ohne Punkt. Im Titel-Fenster unter „Mehr zum Titel“ mit kleiner Kugel.
+- **Genrefarben auf dem Globus**, umschaltbar und nach Genre filterbar.
+- **✈️ Filmreise:** fliegt deine gesehenen Titel nach Datum ab und zählt die Kilometer.
+- **🌐 Globus im Raum** auf einem Wandbrett, mit einem Drehort des zuletzt gesehenen Titels.
 - **📐 Mathebuch:** vier neue Formeln. Penrose mit sechs Kachelarten (auch der „Hut“), Newton, Lissajous, Sierpinski. Neue Farben „Lila und Orange“ und „Wald“.
 - **Deine Zeit:** Folgen zählen mit ihrer echten Länge statt pauschal 45 Minuten. Zurückgenommene Folgen verschwinden auch aus dem Tagebuch, ↶ holt sie zurück. Die Ansicht wandert über Nacht mit, Tage nie über 24 Stunden, Uhr stimmt am Tag der Zeitumstellung.
 - **Countdown, Timer, Malecke:** gehen bei vollem Speicher nicht mehr still verloren, zwei offene Fenster überschreiben sich nicht mehr, abgelaufene Countdowns lassen sich neu datieren.
