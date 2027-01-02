@@ -10,7 +10,8 @@
     const x = O.lesen() || {}; T = { m: zahl(x.m, 1, MAX, 30), p: !!x.p, la: zahl(x.la, 1, 120, 25), pa: zahl(x.pa, 1, 60, 5), ru: zahl(x.ru, 1, 12, 4), f: zahl(x.f, 0, 7, 0), n: typeof x.n === "string" ? x.n.slice(0, 30) : "", zahl: !!x.zahl, kranz: !!x.kranz, ton: TON[x.ton] ? x.ton : "glocke", al: AL[x.al] ? x.al : "beides",
       eig: Array.isArray(x.eig) ? x.eig.filter(e => e && typeof e.n === "string" && +e.m > 0).slice(0, 20).map(e => ({ n: e.n.slice(0, 30), m: zahl(e.m, 1, MAX, 30), f: zahl(e.f, 0, 7, 0) })) : [{ n: "Lesen", m: 30, f: 5 }, { n: "Arbeiten", m: 45, f: 0 }, { n: "Kurze Pause", m: 5, f: 4 }] };
   }
-  const merk = () => O.schreiben(T), laufMerk = () => O.lauf(L), uhrzeit = t => new Date(t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  let fest = true;   // liegt der laufende Timer im Speicher? Dann gilt, was dort steht, auch wenn ein anderes Fenster ihn beendet hat
+  const merk = () => O.schreiben(T), laufMerk = () => { fest = O.lauf(L) !== false; }, uhrzeit = t => new Date(t).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
   const rest = () => !L ? T.p ? T.la * MIN : T.m * MIN : L.rest ?? Math.max(0, L.e - Date.now()), laeuft = () => !!L && L.rest == null;
   const klar = ms => { const s = Math.ceil(ms / 1000), h = s / 3600 | 0, z = x => String(x).padStart(2, "0"); return h ? `${h}:${z(s / 60 % 60 | 0)}:${z(s % 60)}` : `${z(s / 60 | 0)}:${z(s % 60)}`; }, worte = m => m >= 60 ? `${m / 60 | 0} Std.${m % 60 ? ` ${m % 60} Min.` : ""}` : m === 1 ? "1 Minute" : `${m} Minuten`;
 
@@ -36,6 +37,7 @@
   }
   function tick() {
     if (laeuft() && L.e <= Date.now()) {
+      if (fest) { const s = O.lauf(); if (!s || s.t !== L.t || s.ph !== L.ph || s.ru !== L.ru || s.rest != null) { L = s && s.e > 0 && (s.rest > 0 || s.e > Date.now()) ? s : null; malen(); takt(); return; } }
       let e = L.e, n; while (L && L.e <= Date.now()) { e = L.e; n = weiter(e); if (!n) { fertig(e); return; } L = n; } laufMerk(); malen();   // war die App zu, geht es beim richtigen Abschnitt weiter
       if (Date.now() - e < 9e4) { const s = L.ph === "p" ? `Pause, ${worte(L.po.pa)}` : `Weiter geht es, Runde ${L.ru} von ${L.po.ru}`; signal(true); if (!O.dlg.open) O.sag(s); if (document.hidden) O.melden(s); }
     }
@@ -117,6 +119,7 @@
 .tmfa{display:grid;grid-template-columns:repeat(8,32px);gap:10px}#tmB .tmfa button{width:32px;height:32px;min-height:0;min-width:0;padding:0;border:3px solid #0f1015;border-radius:50%;background:var(--c);outline:2px solid transparent;position:relative}.tmfa button::after{content:"";position:absolute;inset:-8px -6px}#tmB .tmfa .on{outline-color:#eef0f5}
 #tmB details{width:min(100%,380px)}#tmB summary{min-height:44px;display:flex;align-items:center;justify-content:center;color:#aab0bf;cursor:pointer}.tmsch{display:flex;align-items:center;gap:10px;min-height:44px}.tmsch input{width:20px;height:20px}
 .tmend{margin:auto;display:grid;justify-items:center;gap:14px;text-align:center}.tmend img{width:170px;transform-origin:50% 90%;animation:tmkl .5s ease-in-out infinite}.tmend h2{font-size:28px!important}.tmend p{margin:0 0 12px;color:#aab0bf}@keyframes tmkl{0%,100%{rotate:-6deg}50%{rotate:6deg}}@media(prefers-reduced-motion:reduce){.tmend img{animation:none}}
+@media(orientation:landscape) and (max-height:500px){#tmDlg:not(.an,.aus) .dlg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-content:start;justify-items:center;column-gap:26px}#tmDlg:not(.an,.aus) #tmB>*{grid-column:2}#tmDlg:not(.an,.aus) #tmB .dtop{position:absolute;left:16px;top:16px}#tmDlg:not(.an,.aus) #tmB .tmr{grid-column:1;grid-row:1/span 14;width:min(100%,calc(100dvh - 40px));align-self:start;position:sticky;top:0}}
 #tmBl{position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:5;width:54px;height:54px;min-height:0;padding:6px;border:0;border-radius:50%;background:#14151be8;box-shadow:0 3px 12px #0009;animation:tmda .7s ease-out}@keyframes tmda{0%{scale:.2}55%{scale:1.45}100%{scale:1}}@media (prefers-reduced-motion:reduce){#tmBl{animation:none}}#tmBl i{display:block;width:100%;height:100%;border-radius:50%;pointer-events:none}#tmBl.pau{opacity:.6}`;
   let an = false;
   window.TIMER = {

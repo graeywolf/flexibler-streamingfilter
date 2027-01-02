@@ -5,6 +5,22 @@ Daten von TMDB, Verfügbarkeit von JustWatch (über TMDB), optional IMDb/Rotten 
 
 ---
 
+## v4.86 – Drehort-Globus
+- **🌍 Drehort-Globus** (🎲): drehbare Weltkugel mit den Drehorten von 14.261 Titeln. Gesehenes golden, Gemerktes blau. Genaue Orte als Punkt, Gegenden als Ring, Länder als Fläche. Suche, alle Drehorte eines Titels mit Bögen, zufälliger Ort. Daten aus Wikidata (CC0), Umrisse von Natural Earth (gemeinfrei).
+- **Globus, zweiter Teil:** Orte zeigen Foto, Kurzbeschreibung und Genres als geteilten Balken. „Mehr über diesen Ort“ öffnet großes Foto mit Urheber, den Anfang des Wikipedia-Artikels und Sätze über den Dreh (beim Antippen aus Wikipedia, Quelle und Lizenz stehen dabei).
+- **Gedreht oder spielt:** Umschalter auf dem Globus, dazu Schauplätze von 13.640 Titeln. Beim einzelnen Titel stehen beide getrennt, erfundene Orte wie Mittelerde ohne Punkt. Umschalten wechselt dort auch die Linien (golden oder türkis), Kreis und Raute zusammen heißt: gedreht und spielt hier. Im Titel-Fenster unter „Mehr zum Titel“ mit kleiner Kugel.
+- **Genrefarben auf dem Globus**, umschaltbar. Ein Genre antippen fliegt dorthin, wo deine Titel am dichtesten liegen, und klappt sie unten auf. Ein Plakat darin zeigt den Titel auf der Karte.
+- **✈️ Filmreise:** fliegt deine gesehenen Titel nach Datum ab und zählt die Kilometer, bei „Gemerkt“ die Merkliste nach dem Tag des Merkens.
+- **Ganze Kugel zeigen:** Knopf rechts auf der Karte, sobald man nah dran ist. Die Auswahl bleibt.
+- **Folgenführer:** Bild und Text ungesehener Folgen liegen immer hinter Milchglas, antippen macht beides klar. **Behoben:** Bei einer als gesehen markierten Serie blieben zurückgenommene Folgen offen lesbar.
+- **🌐 Globus im Raum** auf einem Wandbrett, mit einem Drehort des zuletzt gesehenen Titels.
+- **📐 Mathebuch:** vier neue Formeln. Penrose mit sechs Kachelarten (auch der „Hut“), Newton, Lissajous, Sierpinski. Neue Farben „Lila und Orange“ und „Wald“.
+- **Deine Zeit:** Folgen zählen mit ihrer echten Länge statt pauschal 45 Minuten. Zurückgenommene Folgen verschwinden auch aus dem Tagebuch, ↶ holt sie zurück. Die Ansicht wandert über Nacht mit, Tage nie über 24 Stunden, Uhr stimmt am Tag der Zeitumstellung.
+- **Countdown, Timer, Malecke:** gehen bei vollem Speicher nicht mehr still verloren, zwei offene Fenster überschreiben sich nicht mehr, abgelaufene Countdowns lassen sich neu datieren.
+- **⚡ Schneller mit vielen Titeln** (gemessen mit 1000 gemerkten und 1000 gesehenen, gebremster Prozessor): Kalender 14,4 → 0,2 s, Sammelkarten 11,9 → 1,5 s, Start bis zum ersten Poster 3,5 → 2,0 s, Aussetzer nach dem Abhaken deutlich kürzer. Fertig geschaute Serien werden höchstens einmal am Tag nachgesehen.
+- **Schmale Handys und Querformat** (12 Größen geprüft): „Kennst du aus“ und der Zeitraum sind wieder ganz lesbar, Würfel-Menü ohne Überlappung. Quer liegen die Kopfknöpfe nicht mehr auf „Statistik“, der Timer zeigt Kreis und Knöpfe nebeneinander.
+- **Sicherung:** Die Warnung vor einer älteren Sicherung nennt auch Malbilder, Countdowns und Farben.
+
 ## v4.85 – Deine Zeit
 - **⏳ Deine Zeit in der Statistik:** Tag, Woche oder 30 Tage, Serien und Filme getrennt, seitlich wischen wechselt den Zeitraum. Dazu ein Satz zum Vergleich („3 Std. weniger als letzte Woche bis jetzt“).
 - **Feste Höhe:** Die Balken gehen immer bis 5 Stunden (wählbar 3 oder 8). Was darüber liegt, bricht flackernd oben aus, ragt in die Anzeige darüber und wird danach durchsichtig. Bei reduzierter Bewegung ohne Flackern.

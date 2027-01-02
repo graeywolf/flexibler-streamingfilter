@@ -114,6 +114,9 @@ Erst messen (gedrosselt wie ein Mittelklasse-Handy, erfundene Titel), dann nur d
   - Gesehen: 0,06 bis 0,3 s. Suche in Listen, erster Buchstabe: 0,05 bis 0,7 s. Statistik 0,2 bis 0,6 s, Posterwand 0,2 bis 1,3 s, Extra-Fenster höchstens 1,7 s.
   - Speicher bei 2000 + 2000 Titeln: 1,3 MB von rund 5 MB. Start 1,2 bis 1,8 s, kaum abhängig von der Menge.
   - Noch offen: offline, Akku, langes Benutzen, Dateigröße.
+- **Zweiter Durchgang am 01.01.2027 (4.86), 2000 Titel, 4-fach gedrosselt, Median aus 3, vorher → nachher:** Start bis erstes Poster 6,2 → 1,8 s, Sammelkarten 26 → 3,2 s, Kalender 29 → 0,2 s, Titel öffnen 1,7 → 0,5 s, Aussetzer nach dem Abhaken 1,3 bis 1,5 → 0,2 s. `tests/v486tempo.test.js` prüft die Richtigkeit.
+  - Noch offen: Sammelkarten schreiben weiter alle Karten auf einmal (2,4 s Aussetzer bei 9000 Karten), Statistik 0,8 s am Stück (Rückblick rechnet je Eintrag und Jahr ein Datum aus), der allererste Kalender und der erste Start am Tag laden weiter je Titel eine Anfrage, jetzt aber im Hintergrund.
+  - Für `tools/tempo.js`: Die SVG-Testbilder machen Ansichten mit vielen Hintergrundbildern etwa achtmal zu langsam, besser JPEG nehmen. Und angefangene Serien (`su_progress`) mit anlegen, sonst fällt der langsame Start nicht auf.
 - **App-Start:** Zeit bis zum ersten Poster, mit leerem und mit vollem Speicher, dazu offline.
 - **Statistik und Extra-Fenster** bei vielen Titeln: Universum, Galaxie, Netz, Nebelkarte, Farbsuche, Geschmacks-Waage, Jahresrückblick.
 - **Speicher:** Wie voll wird der Browser-Speicher (meist rund 5 MB) bei 2000 Titeln, und was passiert, wenn er voll ist?

@@ -40,7 +40,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
   await p.locator('#detail [data-act="fguide"]').scrollIntoViewIfNeeded(); await shot('knopf');
   await p.locator('#detail [data-act="fguide"]').click();
   await p.waitForFunction(() => $$('#fgB .fge').length > 5, null, { timeout: 20000 }); await w(900); await shot('fuehrer');
-  check('nicht angefangen: alle Folgen mit Text und Spoilergefahr', await ev(() => !$('#fgB .zu') && $('#fgB .fge p').textContent.length > 20 && /Spoilergefahr/.test($('#fgDlg h2').textContent)));
+  check('nicht angefangen: alle Folgen mit Text, hinter Milchglas', await ev(() => $$('#fgB .zu').length > 5 && $('#fgB .fge p').textContent.length > 20 && /Spoilergefahr/.test($('#fgDlg h2').textContent)));
   await ev(() => $('#fgDlg').close()); await fresh(p);
   // aus der Kurve
   await auf('tv', 1396); await ev(() => { progress['tv:1396'] = { eps: { 1: [1, 2] }, updated: Date.now(), title: 'Breaking Bad' }; EPV = 'curve'; openEpHeat(1396, detailCache.get('tv:1396')); });
@@ -49,7 +49,7 @@ const { start, fresh, check, finish, OUT } = require('./lib');
   const ziel = await ev(() => $('#epInfo [data-epgo]').dataset.epgo); await p.locator('#epInfo [data-epgo]').click();
   await p.waitForFunction(() => $('#fgB .ziel'), null, { timeout: 20000 }); await w(900); await shot('ziel');
   check('Kurve öffnet genau diese Folge, Text verdeckt', await ev(z => { const e = $('#fgB .ziel'), b = e.getBoundingClientRect(); return FOLGF.s + '|' + e.dataset.fge === z && e.classList.contains('zu') && b.top > 0 && b.bottom < innerHeight; }, ziel));
-  await p.locator('#fgB .ziel [data-fgo]').click(); check('ein Tipp zeigt den Text', await ev(() => !$('#fgB .ziel').classList.contains('zu') && $('#fgB .ziel p').offsetHeight > 10));
+  await p.locator('#fgB .ziel .fgau').click(); check('ein Tipp zeigt den Text', await ev(() => !$('#fgB .ziel').classList.contains('zu') && $('#fgB .ziel p').offsetHeight > 10));
   await p.locator('#fgB [data-fgs="1"]').click(); await p.waitForFunction(() => $$('#fgB .fge').length === 7, null, { timeout: 15000 });
   check('gesehene Folgen sind offen, andere verdeckt', await ev(() => $$('#fgB .fge.zu').length === 5));
   check('Hochformat ohne seitliches Scrollen', await ev(() => $('#fgDlg .dlg').scrollWidth <= $('#fgDlg .dlg').clientWidth + 1));
