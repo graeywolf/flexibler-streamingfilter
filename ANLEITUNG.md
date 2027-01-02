@@ -83,10 +83,10 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🗂 Reiter im Titel | Unter den Diensten: Entdecken, Reihe (bei Serien 📺 Staffeln), Inhalt, Mehr. Dein Reiter wird für Filme und Serien getrennt gemerkt, angefangene Serien starten bei Staffeln |
 | 📅 Datum | Im Titel-Fenster neben den Sternen: ändern, wann du den Titel gesehen hast |
 | 🌍 Drehort-Globus | 🎲 → Drehort-Globus: drehbare Weltkugel mit den Drehorten von über 14.000 Titeln. Gesehenes leuchtet golden, Gemerktes blau. Punkt = genauer Ort, Ring = Gegend, ganze Länder leuchten als Fläche. Ort oder Land antippen zeigt die Titel, der Knopf unter einem Plakat alle Orte dieses Titels. Die goldene Linie ist der kürzeste Weg, nicht die Reihenfolge der Dreharbeiten. 🔍 sucht Orte, Länder und Titel, „Irgendwohin“ fliegt an einen zufälligen Ort. Zwei Finger oder zweimal tippen vergrößern |
-| 🗺️ Globus: Gedreht oder spielt | Umschalter oben links auf dem Globus. Beim einzelnen Titel: goldener Punkt = gedreht, türkise Raute = spielt dort. Auch im Titel-Fenster unter „Mehr zum Titel“ |
-| 🎨 Globus: Genres | Färbt Orte nach ihrem häufigsten Genre. Ein Genre antippen zeigt nur dieses |
+| 🗺️ Globus: Gedreht oder spielt | Umschalter oben links auf dem Globus. Beim einzelnen Titel: goldener Kreis = gedreht, türkise Raute = spielt dort, beides zusammen = beides. Die Linien folgen der gewählten Ansicht. Auch im Titel-Fenster unter „Mehr zum Titel“ |
+| 🎨 Globus: Genres | Färbt Orte nach ihrem häufigsten Genre. Ein Genre antippen fliegt zu deinen Titeln und klappt sie unten auf, ✕ führt zurück |
 | 📍 Globus: Mehr über diesen Ort | Foto, Beschreibung, Link zu Wikipedia, dazu Sätze über die Dreharbeiten (braucht Internet, manchmal auf Englisch, kann etwas verraten) |
-| ✈️ Filmreise | Globus → Filmreise: deine gesehenen Titel nach Datum, mit Kilometern. Schieber, Pfeile und Tempo zum Steuern |
+| ✈️ Filmreise | Globus → Filmreise: deine gesehenen Titel nach Datum, mit Kilometern. Ist oben „Gemerkt“ gewählt, reist sie durch die Merkliste. Schieber, Pfeile und Tempo zum Steuern |
 | 🌐 Globus im Raum | Wandbrett links vom Fenster, antippen öffnet den letzten Titel auf dem Globus. Wegräumen im Inventar |
 | 🕰 Zeitstrahl | 🎲 → Zeitstrahl: unten durchziehen, oben erscheint, was in dieser Zeit spielt. „↕ Liste“ zeigt alle Titel links und die Leiste rechts. Zeiten ohne Titel sind kurz und laufen im Zeitraffer durch. 📳 gibt bei jedem Zeitraum mit Titeln ein kleines Tak (an/aus oben). Auf der dünnen Linie oben ist jedes Jahr gleich breit. 🔍 sucht einen Titel und fährt hin, bei mehreren Zeiten von der ersten bis zur letzten. 〰 verbindet Titel, die zu mehreren Zeiten spielen, mit farbigen Linien (Antippen nennt den Titel, ↓ ↑ springt zur nächsten Zeit). „Reihen“ zeigt Filmreihen, Universen und Buchreihen als Balken untereinander, auch weit in der Zukunft (Dune, Star Trek). Antippen klappt die Titel mit Quelle auf, 📌 heftet eine Reihe zum Vergleichen oben an, die Auswahl darüber vergrößert einen Teil der Achse. Alle Angaben sind ohne Gewähr. ⓘ sagt, woher die Zeiten kommen und wie genau sie sind, dort kannst du auch Fehler melden |
 | 🎵 Soundtrack | Im Titel-Fenster unter Inhalt aufklappen und ein Lied antippen: 30 Sekunden Hörprobe |
@@ -152,7 +152,7 @@ Was gefällt dir, was nervt, was fehlt? In der App **ganz unten auf Feedback** t
 | 🖼 Plakate ohne Schrift | Sammelkarten ohne Foto zeigen Plakate ohne Titel darauf. Gibt es keins, bleibt das normale. Ausschalten: ⚙ → 🎨 Aussehen → 🃏 Sammelkarten |
 | 🖼 Anderes Kartenbild | Karte groß öffnen → 🖼 → ‹ › · Liste und Export: ⚙ → 🃏 Sammelkarten |
 | 🎴 Sammlung neu aufreißen | ⚙ → 🃏 Sammelkarten: legt alle Karten zurück in Packungen. Stufe und Holo werden nur beim ersten Mal neu gelost. „Alle auf einmal“ öffnet den ganzen Stapel. Deine Titel bleiben unberührt |
-| 📺 Folgenführer | Bei einer Serie im Titel-Fenster: alle Folgen mit Bild, Text und Wertung (kann spoilern). Auch über Serienkurve und Heatmap, dann bleiben Texte ungesehener Folgen verdeckt |
+| 📺 Folgenführer | Bei einer Serie im Titel-Fenster: alle Folgen mit Bild, Text und Wertung. Bei ungesehenen Folgen liegen Bild und Text hinter Milchglas, ein Tipp auf eins davon macht beides klar. Auch über Serienkurve und Heatmap |
 | ✒ Falscher Schriftzug | Im Titel-Fenster lange auf den Schriftzug drücken → normale Schrift. Selbst wählen: ⚙ → 🛠 Entwickler |
 | ★ Schnell bewerten | Titelbild lange drücken → Sterne. Derselbe Stern nochmal nimmt die Bewertung weg |
 | 🎲 Nur Gemerktes | Im Zufall: würfelt aus deiner Merkliste statt aus allem |

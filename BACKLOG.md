@@ -492,6 +492,8 @@ Rückmeldung zur Beta: Mathebuch klappt gut, den Globus findet er richtig toll, 
 - Fotos vom Dreh selbst: keine freie Quelle.
 Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch.
 
+- **P60 Rückmeldung zu Lauf 8** (02.01.2027, **in Beta**, Test `v486ebene`): Ebene beim einzelnen Titel, Ort mit beidem als Kreis und Raute, ganze Kugel zeigen, Genre fliegt hin und klappt Titel auf, Filmreise für Gemerktes, Milchglas im Folgenführer.
+
 ### Später, eigenes Projekt
 - **Klang sehen** (gefällt ihm): zwei Töne spielen und dabei ihre Lissajous-Figur sehen. Vielleicht als Zusatz auf der Lissajous-Seite im Mathebuch.
 
