@@ -476,11 +476,11 @@ Verworfen: Kerze mit Uhrzeit, Kinowoche von damals, Filmrolle (in einem Jahr neu
 2. **Tempo mit vielen Titeln** (127): messen, nur das Langsamste ändern. Vier Änderungen gebaut. Offen: Statistik rechnet bei 2000 Titeln 0,9 s am Stück, Sammelkarten und Raum lasten im Ruhezustand einen Kern aus (Ursache unbekannt).
 3. **Fremder Prüfer** für alles seit 4.78: 16 Fehler gefunden, alle behoben (`tests/v486fehler.test.js`).
 4. **P50 Drehort-Globus.**
-5. **P52 Mathebuch: Newton, Penrose, Lissajous, Sierpinski (gebaut).** Ohne Endlos-Zoom. Wie bei den anderen Seiten: Erklärung, besondere Formen zum Auswählen, Farben änderbar. Penrose: Lila mit Orange gefällt ihm sehr, als erste Farbe. Dazu erzählen, welche Kacheln sich sonst nie wiederholen (auch die einzelne Kachel „Hut“).
+5. **P52 Mathebuch: Newton, Penrose, Lissajous, Sierpinski (in Beta).** Ohne Endlos-Zoom. Wie bei den anderen Seiten: Erklärung, besondere Formen zum Auswählen, Farben änderbar. Penrose: Lila mit Orange gefällt ihm sehr, als erste Farbe. Dazu erzählen, welche Kacheln sich sonst nie wiederholen (auch die einzelne Kachel „Hut“).
 Modelle: Opus baut und prüft, Sonnet sieht Bildschirmfotos durch. Nicht in diesem Lauf: Flackern (P43), README-Bilder, Kino-Foyer, Karte der Fantasiewelten (später).
 
 ### Für den nächsten Beta-Lauf
-- **P50 Drehort-Globus** (01.01.2027, **gebaut**, `daten/globus.js`, Daten über `tools/drehorte.py`): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
+- **P50 Drehort-Globus** (01.01.2027, **in Beta**, `daten/globus.js`, Daten über `tools/drehorte.py`): drehbare Weltkugel mit Drehorten, Antippen zeigt die Titel, eigene gesehene und gemerkte hervorgehoben. Quelle Wikidata (`P915` mit Koordinaten), geprüft am 02.01.2027: rund 22.800 Filme und 2.900 Serien mit TMDB-Nummer. Ganze Länder neben genauen Orten, also verschieden darstellen. Weltkarte aus freien Daten, kein Google Maps.
 - **P51 Morse-Trainer** (01.01.2027, **Idee**): entsteht zuerst als eigene Web-App in einem anderen Chat. Danach gemeinsam entscheiden, ob eine kleine Fassung in die App kommt (z. B. Gegenstand im Raum, erst beim Öffnen geladen). Thematisch nicht nötig.
 - **Geräte-Prüfung (02.01.2027, erledigt):** 12 Größen mal 19 Ansichten, fünf von sieben Funden behoben. Offen:
   - Gesehen bei 344 bis 360 px: lange Sortiernamen werden abgeschnitten.
