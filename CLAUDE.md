@@ -147,6 +147,7 @@ Gilt, sobald er einen längeren Lauf ankündigt: Nachtlauf, Beta-Lauf, Hilfs-Age
 - **Leere Prüfungen** (Lauf 6, 28.12.2026): Zwei neue Tests waren grün, ohne etwas zu prüfen (kein Treffer, Leiste zu kurz). `every` auf einer leeren Liste ist immer wahr: vorher die Anzahl prüfen und jede neue Prüfung einmal absichtlich scheitern lassen oder das Bild ansehen.
 - **Bilder jeder neuen Ansicht selbst ansehen,** auch wenn der Test grün ist: „[object Promise] Min.“ im Würfel stand nur im Bild.
 - **Testausgabe ganz in eine Datei schreiben,** nie mit `tail` kürzen. Sonst fehlen die roten Zeilen vom Anfang und der Lauf ist umsonst.
+- **Zwei Dateien, die über die Reihenfolge zusammenhängen** (`drehorte.json`, `orte.json`; Lauf 8, 02.01.2027), brauchen eine gemeinsame Kennung, sonst passen nach einem Update Fotos und Orte nicht zusammen. Zahlen in einer Legende müssen genauso zählen wie der Filter dahinter.
 - Gegen das Wochenlimit hilft der Wecker nicht.
 
 ## Bekannte Stolperfallen
