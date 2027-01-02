@@ -17,7 +17,7 @@ module.exports = {
     });
     await step('ort', async (cut, ende) => {
       await globus(); await mitte('📍 Ort antippen: Was ist das?'); await ev(() => GLOBUS._.flieg(-38, 175, 5)); await ruhe(); await w(300); cut(); await ev(() => { const g = GLOBUS._, D = g.D, i = D.o.findIndex(o => o[0] === 'Hobbiton Drehort'); g.ortZeig({ o: [i], n: 1, s: 1, w: 0, v: D.v[i], art: 0 }); g.flieg(D.o[i][1], D.o[i][2], 10); }); await w(3200);
-      if (W) { await p.click('.gbmeh'); await w(1800); await unten('Mit Foto, Wikipedia und Sätzen zum Dreh'); await w(1500); await ev(() => { $('.gbD summary').click(); }); await w(900); await ev(() => $('.gbD').scrollIntoView({ behavior: 'smooth', block: 'start' })); await w(3000); } ende(); await heim();
+      await p.click('.gbmeh'); await unten('Mit Foto und Link zu Wikipedia'); await da(() => $('.gbF img')?.complete || !$('.gbF')); await w(3000); ende(); await heim();
     });
     await step('ebene', async (cut, ende) => {
       await globus(); await ev(() => GLOBUS._.zeig({ k: 'movie:27205' })); await mitte('🗺️ Hier wurde „Inception“ gedreht'); cut(); await w(3800); await mitte('… und hier spielt er'); await p.click('[data-gbm="spiel"]'); await w(3600); ende(); await heim();
@@ -29,7 +29,7 @@ module.exports = {
       await globus(); await ev(() => { GLOBUS._.S.dreh = 0; }); await p.click('#gbR'); await p.click('.gbrk [data-gbr="x"]'); await mitte('✈️ Filmreise: deine Titel der Reihe nach'); cut(); await w(6500); await ev(() => { const g = GLOBUS._; g.reiseHin(g.S.reise.l.length - 1, true); g.reiseEnde(); }); await mitte('So weit bist du gekommen'); await w(3200); ende(); await heim();
     });
     await step('raum', async (cut, ende) => {
-      await ev(() => openRoom('r')); await da(() => $('.rglob canvas')?.width > 60); await w(1800); await ev(() => rmNah(true, 'nah', true)); await ev(() => { const r = $('.rglob'); r.closest('.room').parentElement.scrollLeft = 0; }); await w(900); await unten('🌐 Er steht auch in deinem Raum'); cut(); await w(3000); ende(); await heim();
+      await ev(() => openRoom('r')); await da(() => $('.rglob canvas')?.width > 60); await w(1800); await unten('🌐 Er steht auch in deinem Raum'); cut(); await w(3000); ende(); await heim();
     });
     await step('mehr', async (cut, ende) => {
       await ev(() => openDetail('movie', 597)); await da(() => detailCache.get('movie:597') && $('#dMx')); await w(1000); await ev(() => { dTabAuf('m'); $('#dMx').open = true; }); await da(() => $('.ortk canvas')?.width > 100); await ev(() => $('.ortk').scrollIntoView({ block: 'center' })); await w(900); await unten('📍 Und in jedem Titel unter „Mehr zum Titel“'); cut(); await w(3200); ende(); await heim();
